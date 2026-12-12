@@ -1,0 +1,10 @@
+/* Theme stylesheet entry: the main site's design system + blog post styles. Compiled by scripts/build-wp-theme.mjs. */
+@import "../../src/index.css";
+@import "./blog-content.css";
+
+@layer components {
+  .dark .icon-moon, html:not(.dark) .icon-sun { display: none; }
+  .blog-content pre { padding: 1.1rem 1.25rem; }
+  .blog-content :where(h2, h3) { scroll-margin-top: 6rem; }
+  .blog-content > :first-child { margin-top: 0; }
+}

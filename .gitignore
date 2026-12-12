@@ -4,3 +4,5 @@ dist
 *.local
 public/r
 dist-ssr
+dist-theme
+dist-ssr-theme

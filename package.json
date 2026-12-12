@@ -8,7 +8,8 @@
     "build": "node sandbox/build.mjs && node scripts/build-registry.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:theme": "node scripts/build-wp-theme.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

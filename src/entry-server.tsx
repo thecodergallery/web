@@ -1,6 +1,8 @@
 // Pre-render entry: renders a route to HTML in Node. Used only by scripts/prerender.mjs.
 import { StrictMode } from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { SiteFooter } from '@/components/site/SiteFooter';
 import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 import { ssrHead, type Head } from '@/lib/useSeo';
@@ -47,4 +49,13 @@ async function renderRaw(url: string): Promise<{ html: string; head: Head | null
   const dec = new TextDecoder();
   for await (const chunk of prelude as unknown as AsyncIterable<Uint8Array | string>) html += typeof chunk === "string" ? chunk : dec.decode(chunk, { stream: true });
   return { html, head: ssrHead.current };
+}
+
+/** The site footer as static HTML, for the WordPress theme (scripts/build-wp-theme.mjs). */
+export function renderFooter(): string {
+  return renderToStaticMarkup(
+    <StaticRouter location="/blog/">
+      <SiteFooter />
+    </StaticRouter>,
+  );
 }
