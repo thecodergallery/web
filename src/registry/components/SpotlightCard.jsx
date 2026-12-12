@@ -1,0 +1,36 @@
+import { useRef } from 'react';
+import './SpotlightCard.css';
+
+/**
+ * SpotlightCard — a card with a soft glow that follows the cursor,
+ * plus a matching border highlight. Zero dependencies.
+ */
+export default function SpotlightCard({
+  children,
+  spotlightColor = 'rgba(255, 138, 61, 0.22)',
+  size = 380, // glow diameter in px
+  className = '',
+  ...rest
+}) {
+  const ref = useRef(null);
+
+  const handleMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+  };
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={handleMove}
+      className={`spotlight-card ${className}`}
+      style={{ '--spot-color': spotlightColor, '--spot-size': `${size}px` }}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}

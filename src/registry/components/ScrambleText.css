@@ -1,0 +1,5 @@
+.scramble-text {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-wrap;
+}

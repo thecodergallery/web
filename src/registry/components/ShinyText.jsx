@@ -1,0 +1,27 @@
+import './ShinyText.css';
+
+/**
+ * ShinyText — a light sweep that glides across text on a loop.
+ * Pure CSS animation. Zero dependencies.
+ */
+export default function ShinyText({
+  text = 'Shiny text',
+  speed = 3, // seconds per sweep
+  baseColor = '#8A93A0',
+  shineColor = '#FFFFFF',
+  disabled = false,
+  className = '',
+}) {
+  return (
+    <span
+      className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}
+      style={{
+        '--shiny-speed': `${speed}s`,
+        '--shiny-base': baseColor,
+        '--shiny-shine': shineColor,
+      }}
+    >
+      {text}
+    </span>
+  );
+}

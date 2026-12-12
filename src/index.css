@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CoderGallery design system (ported from DESIGN.md). :root = light, .dark = dark (default). */
+@layer base {
+  :root {
+    --background: 60 9% 98%; --foreground: 210 25% 6%; --card: 0 0% 100%; --raised: 60 8% 95%; --overlay: 60 4% 92%;
+    --fg-2: 213 11% 33%; --fg-3: 213 8% 45%;
+    --brand: 13 70% 42%; --brand-2: 337 71% 43%; --grad-from: 13 70% 42%; --grad-to: 337 71% 43%; --brand-tint: 15 80% 95%;
+    --primary-foreground: 0 0% 100%;
+    --success: 158 64% 30%;
+    --border: 180 1% 87%; --line-subtle: 210 25% 6% / 0.08; --line-strong: 210 25% 6% / 0.18;
+    --code-bg: 210 22% 9%; --code-foreground: 216 16% 90%;
+    --shadow-color: 210 25% 6%;
+    --card-shadow: 0 1px 2px rgb(12 16 20 / .04), 0 8px 24px -12px rgb(12 16 20 / .10);
+    --inner-hl: inset 0 1px 0 rgb(255 255 255 / .9);
+    --blob-opacity: .22; --grain-opacity: .035;
+    --stage: 210 25% 6%;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 210 25% 6%; --foreground: 216 16% 94%; --card: 210 22% 9%; --raised: 210 20% 12%; --overlay: 210 19% 15%;
+    --fg-2: 213 10% 67%; --fg-3: 214 9% 52%;
+    --brand: 17 100% 64%; --brand-2: 336 85% 61%; --grad-from: 17 100% 64%; --grad-to: 336 85% 61%; --brand-tint: 15 40% 14%;
+    --primary-foreground: 210 25% 6%;
+    --success: 152 55% 52%;
+    --border: 210 9% 18%; --line-subtle: 0 0% 100% / 0.07; --line-strong: 0 0% 100% / 0.18;
+    --code-bg: 210 25% 5%; --code-foreground: 216 16% 90%;
+    --shadow-color: 210 60% 2%;
+    --card-shadow: none;
+    --inner-hl: inset 0 1px 0 rgb(255 255 255 / .05);
+    --blob-opacity: .30; --grain-opacity: .045;
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-background text-foreground; font-family: 'Geist', system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
+  h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.03em; }
+  ::selection { background: hsl(var(--brand) / 0.22); }
+  :focus-visible { outline: 2px solid hsl(var(--brand)); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .display { font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
+  .h-hero { font-size: clamp(2.75rem, 7vw, 6rem); }
+  .h-section { font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+  .lede { font-size: 1.0625rem; line-height: 1.65; color: hsl(var(--fg-2)); }
+  .mono-label { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .text-brand-gradient { background-image: linear-gradient(115deg, hsl(var(--grad-from)), hsl(var(--grad-to))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bg-brand-gradient { background-image: linear-gradient(115deg, hsl(var(--grad-from)), hsl(var(--grad-to))); }
+
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; border-radius: 999px; padding: .7rem 1.35rem; font-weight: 600; font-size: .95rem;
+    color: hsl(var(--primary-foreground)); background-image: linear-gradient(115deg, hsl(var(--grad-from)), hsl(var(--grad-to)));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 1px 2px rgb(12 16 20 / .2); transition: box-shadow 200ms ease, filter 200ms ease; }
+  .btn-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 10px 32px -8px hsl(var(--grad-from) / .65); filter: brightness(1.04); }
+  .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; border-radius: 999px; padding: .7rem 1.25rem; font-weight: 500; font-size: .95rem;
+    color: hsl(var(--foreground)); border: 1px solid hsl(var(--line-strong)); background: hsl(var(--card) / .55); backdrop-filter: blur(10px); transition: background-color 180ms ease, border-color 180ms ease; }
+  .btn-secondary:hover { background: hsl(var(--raised)); border-color: hsl(var(--brand) / .45); }
+  .btn-arrow { transition: transform 200ms cubic-bezier(.22,1,.36,1); }
+  .btn-primary:hover .btn-arrow, .btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+  .chip { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; border: 1px solid hsl(var(--line-strong)); background: hsl(var(--card) / .6);
+    padding: .35rem .8rem; font-family: 'Geist Mono', monospace; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: hsl(var(--fg-2)); }
+  .chip-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background-image: linear-gradient(115deg, hsl(var(--grad-from)), hsl(var(--grad-to))); }
+
+  .card-spot { position: relative; isolation: isolate; overflow: hidden; background: hsl(var(--card)); border: 1px solid hsl(var(--line-subtle)); border-radius: 14px;
+    box-shadow: var(--inner-hl), var(--card-shadow); transition: border-color 200ms ease, transform 250ms cubic-bezier(.22,1,.36,1); }
+  .card-spot::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 250ms ease; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), hsl(var(--grad-from) / .14), transparent 45%); }
+  .card-spot:hover::before { opacity: 1; }
+  @media (hover: hover) { .card-spot:hover { transform: translateY(-3px); border-color: hsl(var(--brand) / .35); } }
+  .panel { border-radius: 24px; border: 1px solid hsl(var(--line-subtle)); background: hsl(var(--card)); box-shadow: var(--inner-hl), var(--card-shadow); }
+
+  .glass-nav { background: hsl(var(--background) / .62); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid hsl(var(--line-strong)); box-shadow: var(--inner-hl), 0 12px 32px -18px rgb(0 0 0 / .45); }
+  .grid-mask { background-image: linear-gradient(hsl(var(--foreground) / .06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / .06) 1px, transparent 1px);
+    background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%); }
+  .mesh-blob { position: absolute; border-radius: 999px; filter: blur(90px); opacity: var(--blob-opacity); }
+  .mesh-a { background: hsl(var(--grad-from)); animation: drift-a 22s ease-in-out infinite alternate; }
+  .mesh-b { background: hsl(var(--grad-to)); animation: drift-b 26s ease-in-out infinite alternate; }
+  .site-grain { position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .wordmark-outline { font-weight: 700; letter-spacing: -0.05em; line-height: .8; font-size: 14vw; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px hsl(var(--line-strong)); }
+
+  /* The component stage is always dark: components are designed for dark heroes. */
+  .stage { background: hsl(210 25% 6%); color: #EDEFF2; }
+  .code-block { background: hsl(var(--code-bg)); color: hsl(var(--code-foreground)); font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.7; }
+
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal.is-in { opacity: 1; transform: none; }
+}
+
+@keyframes drift-a { from { transform: translate3d(-6%, -4%, 0) scale(1); } to { transform: translate3d(8%, 6%, 0) scale(1.12); } }
+@keyframes drift-b { from { transform: translate3d(6%, 4%, 0) scale(1.08); } to { transform: translate3d(-8%, -6%, 0) scale(.95); } }
+:root .lucide { stroke-width: 1.5; flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .mesh-a, .mesh-b { animation: none; }
+  html { scroll-behavior: auto !important; }
+}

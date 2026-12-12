@@ -1,0 +1,79 @@
+.grid-beams {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.grid-beams__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--gb-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gb-line) 1px, transparent 1px);
+  background-size: var(--gb-cell) var(--gb-cell);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, #000 45%, transparent 95%);
+}
+
+.grid-beams__beam {
+  position: absolute;
+  opacity: 0;
+  animation-name: grid-beam-x;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+}
+
+.grid-beams__beam--x {
+  left: 0;
+  width: 160px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gb-color));
+  box-shadow: 0 0 14px 1px var(--gb-color);
+}
+
+.grid-beams__beam--y {
+  top: 0;
+  width: 1.5px;
+  height: 160px;
+  background: linear-gradient(180deg, transparent, var(--gb-color));
+  box-shadow: 0 0 14px 1px var(--gb-color);
+  animation-name: grid-beam-y;
+}
+
+.grid-beams__beam--x.is-reverse {
+  background: linear-gradient(270deg, transparent, var(--gb-color));
+  animation-direction: reverse;
+}
+
+.grid-beams__beam--y.is-reverse {
+  background: linear-gradient(0deg, transparent, var(--gb-color));
+  animation-direction: reverse;
+}
+
+.grid-beams__content {
+  position: relative;
+  height: 100%;
+}
+
+@keyframes grid-beam-x {
+  0% { transform: translateX(-160px); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateX(var(--gb-w, 1600px)); opacity: 0; }
+}
+
+@keyframes grid-beam-y {
+  0% { transform: translateY(-160px); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateY(var(--gb-h, 1000px)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-beams__beam {
+    display: none;
+  }
+}

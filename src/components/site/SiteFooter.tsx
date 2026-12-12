@@ -1,0 +1,65 @@
+import { Link } from 'react-router-dom';
+import { Logo } from './Logo';
+import { INSTAGRAM } from './SiteNav';
+import { categories, registry } from '@/registry';
+
+export function SiteFooter() {
+  const cols = [
+    { title: 'Components', links: categories.map((c) => ({ label: c, to: `/components?category=${encodeURIComponent(c)}` })) },
+    {
+      title: 'Learn',
+      links: [
+        { label: 'JavaScript', to: '/learn/javascript' },
+        { label: 'React', to: '/learn/react' },
+        { label: 'TypeScript', to: '/learn/typescript' },
+        { label: 'Playground', to: '/playground' },
+      ],
+    },
+    {
+      title: 'CoderGallery',
+      links: [
+        { label: 'Blog', to: '/blog/', external: true },
+        { label: 'Instagram', to: INSTAGRAM, external: true },
+      ],
+    },
+  ];
+  return (
+    <footer className="relative mt-24 overflow-hidden border-t border-line-subtle">
+      <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div>
+          <Logo />
+          <p className="mt-4 max-w-xs text-sm text-fg-2">
+            {registry.length} free animated React components, beginner lessons and a playground. Copy, paste, ship.
+          </p>
+        </div>
+        {cols.map((c) => (
+          <div key={c.title}>
+            <div className="mono-label text-fg-3">{c.title}</div>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {c.links.map((l) => (
+                <li key={l.label}>
+                  {'external' in l && l.external ? (
+                    <a href={l.to} className="text-fg-2 transition hover:text-foreground" {...(l.to.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link to={l.to} className="text-fg-2 transition hover:text-foreground">
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="container flex flex-col items-start justify-between gap-2 pb-6 text-xs text-fg-3 sm:flex-row">
+        <span>© {new Date().getFullYear()} CoderGallery. Components are free to use in personal and commercial projects.</span>
+        <span>Built by Saifullah Khan</span>
+      </div>
+      <div className="pointer-events-none select-none overflow-hidden px-4 pb-2" aria-hidden="true">
+        <div className="wordmark-outline">CoderGallery</div>
+      </div>
+    </footer>
+  );
+}
