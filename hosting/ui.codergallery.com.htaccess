@@ -1,0 +1,24 @@
+# ui.codergallery.com -> codergallery.com/components (upload as the .htaccess of ui.codergallery.com at cutover).
+# The old site used hash routes (#/components/<slug>); browsers keep the hash through a 301, and the new
+# site turns /components#/components/<slug> into /components/<slug> (LegacyHash in src/App.tsx).
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:source|lib)/LiquidGradient(?:[./].*)?$ https://codergallery.com/components/liquid-gradient [R=301,L]
+  RewriteRule ^(?:source|lib)/ParticleField(?:[./].*)?$ https://codergallery.com/components/particle-field [R=301,L]
+  RewriteRule ^(?:source|lib)/GridBeams(?:[./].*)?$ https://codergallery.com/components/grid-beams [R=301,L]
+  RewriteRule ^(?:source|lib)/Aurora(?:[./].*)?$ https://codergallery.com/components/aurora [R=301,L]
+  RewriteRule ^(?:source|lib)/SplitText(?:[./].*)?$ https://codergallery.com/components/split-text [R=301,L]
+  RewriteRule ^(?:source|lib)/ShinyText(?:[./].*)?$ https://codergallery.com/components/shiny-text [R=301,L]
+  RewriteRule ^(?:source|lib)/ScrambleText(?:[./].*)?$ https://codergallery.com/components/scramble-text [R=301,L]
+  RewriteRule ^(?:source|lib)/RotatingText(?:[./].*)?$ https://codergallery.com/components/rotating-text [R=301,L]
+  RewriteRule ^(?:source|lib)/SpotlightCard(?:[./].*)?$ https://codergallery.com/components/spotlight-card [R=301,L]
+  RewriteRule ^(?:source|lib)/TiltCard(?:[./].*)?$ https://codergallery.com/components/tilt-card [R=301,L]
+  RewriteRule ^(?:source|lib)/BorderBeam(?:[./].*)?$ https://codergallery.com/components/border-beam [R=301,L]
+  RewriteRule ^(?:source|lib)/Dock(?:[./].*)?$ https://codergallery.com/components/dock [R=301,L]
+  RewriteRule ^(?:source|lib)/Magnet(?:[./].*)?$ https://codergallery.com/components/magnet [R=301,L]
+  RewriteRule ^(?:source|lib)/ClickSpark(?:[./].*)?$ https://codergallery.com/components/click-spark [R=301,L]
+  RewriteRule ^(?:source|lib)/VelocityMarquee(?:[./].*)?$ https://codergallery.com/components/velocity-marquee [R=301,L]
+  RewriteRule ^(?:source|lib)/ScrollHighlight(?:[./].*)?$ https://codergallery.com/components/scroll-highlight [R=301,L]
+  RewriteRule ^ https://codergallery.com/components [R=301,L]
+</IfModule>

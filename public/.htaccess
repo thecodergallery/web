@@ -21,6 +21,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^blog$ /blog/ [L,R=301]
   RewriteRule ^blog/ - [L]
 
+  # Old Lovable-site URLs -> new pages (generated at build time by scripts/prerender.mjs)
+  # @legacy-redirects
+
   # One URL per page: /learn/ and /learn.html -> /learn
   RewriteRule ^(.+)/$ /$1 [L,R=301]
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]

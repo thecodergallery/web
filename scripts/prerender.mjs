@@ -57,6 +57,40 @@ for (const route of list) {
   fs.writeFileSync(path.join(DIST, '404.html'), page(html, head, null).replace(' data-path=""', ''));
 }
 
+// Redirects from the old Lovable site (codergallery.com before the move) into .htaccess
+{
+  const lessons = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/learn/index.json'), 'utf8'));
+  const lines = [];
+  for (const c of lessons) {
+    const full = JSON.parse(fs.readFileSync(path.join(ROOT, `src/content/learn/${c.slug}.json`), 'utf8'));
+    for (const m of full.modules)
+      for (const l of m.lessons) {
+        const to = `/learn/${c.slug}/${l.slug}`;
+        lines.push(`RewriteRule ^lessons/${c.slug}/${l.id}/?$ ${to} [R=301,L]`);
+        lines.push(`RewriteCond %{QUERY_STRING} (^|&)lesson=${l.id}(&|$)`, `RewriteRule ^course/${c.slug}/?$ ${to}? [R=301,L]`);
+      }
+  }
+  const first = (c) => `/learn/${c}/${lessons.find((x) => x.slug === c).modules[0].lessons[0].slug}`;
+  lines.push(
+    // course pages, overviews, leftovers such as the final assessments
+    'RewriteRule ^(?:course|courses|lessons)/(javascript|react|typescript)(?:/.*)?$ /learn/$1? [R=301,L]',
+    'RewriteRule ^(javascript|react|typescript)/?$ /learn/$1 [R=301,L]',
+    'RewriteRule ^typescript/(?:syllabus|final-assessment)/?$ /learn/typescript [R=301,L]',
+    'RewriteRule ^(?:course|courses|catalog|learning-paths|resources|interview-prep|mock-interview|coding-challenges)(?:/.*)?$ /learn? [R=301,L]',
+    // Instagram short links (/go/<keyword>); the query string (utm_*) is kept
+    `RewriteRule ^go/javascript/?$ ${first('javascript')} [R=301,L]`,
+    `RewriteRule ^go/react/?$ ${first('react')} [R=301,L]`,
+    `RewriteRule ^go/typescript/?$ ${first('typescript')} [R=301,L]`,
+    'RewriteRule ^go/useeffect/?$ /learn/react/useeffect-side-effects [R=301,L]',
+    'RewriteRule ^go(?:/.*)?$ /links [R=301,L]',
+    // accounts, certificates and products are gone
+    'RewriteRule ^(?:login|signup|forgot-password|reset-password|dashboard|profile|certificate|final-test|admin|verify|credential|u|products|revine|privacy)(?:/.*)?$ /? [R=302,L]',
+  );
+  const ht = path.join(DIST, '.htaccess');
+  fs.writeFileSync(ht, fs.readFileSync(ht, 'utf8').replace('  # @legacy-redirects', lines.map((l) => '  ' + l).join('\n')));
+  console.log(`legacy redirects: ${lines.length} lines`);
+}
+
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(DIST, 'sitemap.xml'),

@@ -1,0 +1,59 @@
+# Staging: the built site lives in /web (pulled from github.com/thecodergallery/web, branch 'deploy').
+# These rules mirror web/.htaccess (production), with every path mapped into /web.
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+DirectorySlash Off
+ErrorDocument 404 /web/404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Never expose git folders or old build folders
+  RewriteRule (^|/)\.git - [F,L]
+  RewriteRule ^(app|site)(/|$) - [F,L]
+
+  # WordPress lives in /blog with its own .htaccess (same as production)
+  RewriteRule ^blog$ /blog/ [L,R=301]
+  RewriteRule ^blog/ - [L]
+
+  # Already mapped into /web: stop here
+  RewriteCond %{ENV:REDIRECT_STATUS} !^$
+  RewriteRule ^web/ - [L]
+
+  # One URL per page: /learn/ and /learn.html -> /learn
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]
+  RewriteCond %1 !^(sandbox/|404$|index$|web/)
+  RewriteRule ^ /%1 [L,R=301]
+
+  # Home
+  RewriteRule ^$ web/index.html [L]
+
+  # Pre-rendered pages: /learn/javascript -> web/learn/javascript.html
+  RewriteCond %{DOCUMENT_ROOT}/web/$1.html -f
+  RewriteRule ^(.+)$ web/$1.html [L]
+
+  # Real files from /web
+  RewriteCond %{DOCUMENT_ROOT}/web/$1 -f
+  RewriteRule ^(.+)$ web/$1 [L]
+
+  # Anything else: let web/.htaccess decide (old-URL redirects, then 404)
+  RewriteRule ^(.*)$ web/$1 [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|svg|png|jpg|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

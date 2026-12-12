@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { SiteNav } from '@/components/site/SiteNav';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import Home from '@/pages/Home';
@@ -10,6 +10,19 @@ import LearnCourse from '@/pages/learn/LearnCourse';
 const LearnLesson = lazy(() => import('@/pages/learn/LearnLesson'));
 const Playground = lazy(() => import('@/pages/Playground'));
 import NotFound from '@/pages/NotFound';
+import Links from '@/pages/Links';
+
+/** ui.codergallery.com used hash routes (#/components/<slug>). Its 301 keeps the hash, so finish the job here. */
+function LegacyHash() {
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    const m = hash.match(/^#\/components(?:\/([a-z0-9-]+))?/);
+    if (m) navigate(m[1] ? `/components/${m[1]}` : '/components', { replace: true });
+    else if (hash === '#/' || hash === '#/pro') navigate('/components', { replace: true });
+  }, [hash, navigate]);
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -23,6 +36,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <LegacyHash />
       <div className="site-grain" aria-hidden="true" />
       <SiteNav />
       <main>
@@ -34,6 +48,7 @@ export default function App() {
           <Route path="/learn/:course" element={<LearnCourse />} />
           <Route path="/learn/:course/:lesson" element={<Suspense fallback={<div className="min-h-screen" />}><LearnLesson /></Suspense>} />
           <Route path="/playground" element={<Suspense fallback={<div className="min-h-screen" />}><Playground /></Suspense>} />
+          <Route path="/links" element={<Links />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
