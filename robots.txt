@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /sandbox/
+
+Sitemap: https://codergallery.com/sitemap.xml
+Sitemap: https://codergallery.com/blog/wp-sitemap.xml
