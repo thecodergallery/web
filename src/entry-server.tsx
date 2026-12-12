@@ -44,6 +44,7 @@ async function renderRaw(url: string): Promise<{ html: string; head: Head | null
     { progressiveChunkSize: Number.MAX_SAFE_INTEGER },
   );
   let html = '';
-  for await (const chunk of prelude) html += chunk;
+  const dec = new TextDecoder();
+  for await (const chunk of prelude as unknown as AsyncIterable<Uint8Array | string>) html += typeof chunk === "string" ? chunk : dec.decode(chunk, { stream: true });
   return { html, head: ssrHead.current };
 }
