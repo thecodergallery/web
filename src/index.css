@@ -88,6 +88,28 @@
   .stage { background: hsl(210 25% 6%); color: #EDEFF2; }
   .code-block { background: hsl(var(--code-bg)); color: hsl(var(--code-foreground)); font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.7; }
 
+  /* Lesson text */
+  .lesson-prose { --tw-prose-body: hsl(var(--fg-2)); --tw-prose-headings: hsl(var(--foreground)); --tw-prose-bold: hsl(var(--foreground)); --tw-prose-links: hsl(var(--brand));
+    --tw-prose-bullets: hsl(var(--brand)); --tw-prose-counters: hsl(var(--fg-3)); --tw-prose-code: hsl(var(--foreground)); --tw-prose-hr: hsl(var(--border));
+    --tw-prose-quotes: hsl(var(--foreground)); --tw-prose-quote-borders: hsl(var(--brand)); --tw-prose-th-borders: hsl(var(--line-strong)); --tw-prose-td-borders: hsl(var(--border));
+    --tw-prose-pre-bg: hsl(var(--code-bg)); --tw-prose-pre-code: hsl(var(--code-foreground)); font-size: 1.0625rem; line-height: 1.75; }
+  .lesson-prose :where(code):not(:where(pre *)) { background: hsl(var(--raised)); border: 1px solid hsl(var(--line-subtle)); border-radius: 6px; padding: .1em .35em; font-weight: 500; font-size: .88em; }
+  .lesson-prose :where(code):not(:where(pre *))::before, .lesson-prose :where(code):not(:where(pre *))::after { content: none; }
+  .lesson-prose pre { border-radius: 12px; border: 1px solid hsl(var(--line-subtle)); font-family: 'Geist Mono', monospace; font-size: 13px; }
+  .lesson-prose table { display: block; overflow-x: auto; }
+
+  /* Static syntax colours for lesson code (lezer class names) */
+  .hl .tok-keyword, .hl .tok-operatorKeyword { color: #FF9E7A; }
+  .hl .tok-string, .hl .tok-string2 { color: #9EE6B8; }
+  .hl .tok-number, .hl .tok-bool, .hl .tok-atom { color: #F7C873; }
+  .hl .tok-comment { color: #6B7785; font-style: italic; }
+  .hl .tok-variableName.tok-definition, .hl .tok-propertyName.tok-definition { color: #8CC8FF; }
+  .hl .tok-typeName, .hl .tok-className, .hl .tok-namespace { color: #F58BB8; }
+  .hl .tok-propertyName { color: #C7D2DD; }
+  .hl .tok-punctuation, .hl .tok-operator { color: #9AA6B2; }
+  .hl .tok-tagName { color: #FF9E7A; }
+  .hl .tok-attributeName { color: #8CC8FF; }
+
   .reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms cubic-bezier(.22,1,.36,1), transform 600ms cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
   .reveal.is-in { opacity: 1; transform: none; }
 }
