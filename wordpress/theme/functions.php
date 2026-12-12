@@ -77,3 +77,14 @@ function cg_reading_time($post = null) {
 
 add_filter('excerpt_length', fn() => 28);
 add_filter('excerpt_more', fn() => '…');
+
+// Hostinger's default blog/.htaccess caches every response for a week (ExpiresDefault), which would hide
+// new posts from returning visitors and from the site's "Latest posts". Pages and API answers revalidate.
+$cg_no_cache = function () {
+  if (!headers_sent()) header('Cache-Control: no-cache, must-revalidate');
+};
+add_action('send_headers', $cg_no_cache);
+add_filter('rest_pre_serve_request', function ($served) use ($cg_no_cache) {
+  $cg_no_cache();
+  return $served;
+});
