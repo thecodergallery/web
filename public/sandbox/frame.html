@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; font-family: system-ui, sans-serif; color: #EDEFF2; background: #0C1014; }
+  #root { padding: 20px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid #ffffff2a; background: #1E252C; color: inherit; cursor: pointer; }
+  input { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid #ffffff2a; background: #12171C; color: inherit; }
+</style>
+<script src="/sandbox/runtime.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var send = function (type, args) {
+    parent.postMessage({ source: 'cg-sandbox', type: type, args: args }, '*');
+  };
+  var fmt = function (v) {
+    if (typeof v === 'string') return v;
+    if (v instanceof Error) return v.name + ': ' + v.message;
+    try { return JSON.stringify(v, function (k, x) { return typeof x === 'function' ? '[Function]' : x === undefined ? '[undefined]' : x; }, 2); }
+    catch (e) { return String(v); }
+  };
+  ['log', 'info', 'warn', 'error'].forEach(function (level) {
+    console[level] = function () {
+      send('console', { level: level, text: Array.prototype.map.call(arguments, fmt).join(' ') });
+    };
+  });
+  window.addEventListener('error', function (e) { send('console', { level: 'error', text: e.message }); });
+  window.addEventListener('unhandledrejection', function (e) { send('console', { level: 'error', text: 'Unhandled promise: ' + fmt(e.reason) }); });
+
+  var modules = { react: window.React, 'react-dom/client': window.ReactDOMClient };
+  var require = function (name) {
+    if (modules[name]) return modules[name];
+    throw new Error('Only "react" can be imported in the playground (tried "' + name + '").');
+  };
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.source !== 'cg-playground') return;
+    var exports = {};
+    var module = { exports: exports };
+    try {
+      new Function('require', 'module', 'exports', 'React', d.code)(require, module, exports, window.React);
+      var App = module.exports.default || exports.default;
+      if (d.mode === 'react') {
+        if (typeof App !== 'function') throw new Error('Export a component: export default function App() { ... }');
+        window.ReactDOMClient.createRoot(document.getElementById('root')).render(window.React.createElement(App));
+      }
+      send('done', {});
+    } catch (err) {
+      send('console', { level: 'error', text: err && err.message ? err.name + ': ' + err.message : String(err) });
+      send('done', {});
+    }
+  });
+  send('ready', {});
+})();
+</script>
+</body>
+</html>
