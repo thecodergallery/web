@@ -2,7 +2,7 @@
 # /blog/* is WordPress (its own .htaccess lives in /blog). Everything else is static:
 # every public page is pre-rendered to <path>.html at build time (scripts/prerender.mjs).
 Options -Indexes -MultiViews
-DirectoryIndex index.html
+DirectoryIndex index.html index.php
 # /learn is both learn.html and the learn/ folder: don't redirect it to /learn/
 DirectorySlash Off
 ErrorDocument 404 /404.html
@@ -18,7 +18,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
   # Leave WordPress alone
-  RewriteRule ^blog(/.*)?$ - [L]
+  RewriteRule ^blog$ /blog/ [L,R=301]
+  RewriteRule ^blog/ - [L]
 
   # One URL per page: /learn/ and /learn.html -> /learn
   RewriteRule ^(.+)/$ /$1 [L,R=301]
