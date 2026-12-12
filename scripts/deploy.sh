@@ -1,0 +1,17 @@
+#!/bin/sh
+# Build the site and add the output as a new commit on the 'deploy' branch.
+# Staging (Hostinger) pulls that branch into the /web folder of the site.
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+npm run build >/dev/null
+rm -rf /tmp/cg-deploy
+git clone -q --depth 1 --branch deploy https://github.com/thecodergallery/web /tmp/cg-deploy
+cd /tmp/cg-deploy
+find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+cp -r "$ROOT/dist/." .
+git add -A
+if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+git -c user.name="CoderGallery" -c user.email="hello@codergallery.com" commit -qm "Build from main $(git -C "$ROOT" rev-parse --short HEAD)"
+git push -q origin deploy
+echo "deploy branch updated: $(git rev-parse --short HEAD)"
