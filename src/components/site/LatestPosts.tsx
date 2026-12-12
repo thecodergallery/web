@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 interface Post {
   id: number;
@@ -8,7 +8,7 @@ interface Post {
   title: { rendered: string };
 }
 
-/** Latest WordPress posts from /blog. Hidden if the blog can't be reached (e.g. local dev). */
+/** Latest WordPress posts from /blog (homepage only; styled by .cg-home). Hidden if the blog can't be reached (e.g. local dev). */
 export function LatestPosts() {
   const [posts, setPosts] = useState<Post[]>([]);
   useEffect(() => {
@@ -24,24 +24,29 @@ export function LatestPosts() {
     return t.value;
   };
   return (
-    <section className="container py-16">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <section className="container pb-24">
+      <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <div className="mono-label text-brand">From the blog</div>
-          <h2 className="h-section mt-3">Fresh reads.</h2>
+          <span className="meta">From the journal</span>
+          <h2 className="h-title mt-4">
+            Fresh <em>reads.</em>
+          </h2>
         </div>
-        <a href="/blog/" className="btn-secondary">
-          All posts <ArrowRight size={16} className="btn-arrow" />
+        <a href="/blog/" className="h-link">
+          All posts <ArrowRight size={15} className="h-arrow" />
         </a>
       </div>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
+      <ul className="mt-12">
         {posts.map((p) => (
-          <a key={p.id} href={p.link} className="card-spot block p-6">
-            <div className="font-mono text-xs text-fg-3">{new Date(p.date).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
-            <h3 className="mt-3 text-lg font-semibold leading-snug">{decode(p.title.rendered)}</h3>
-          </a>
+          <li key={p.id} className="rule">
+            <a href={p.link} className="work group grid items-baseline gap-2 py-6 sm:grid-cols-[10rem_1fr_auto] sm:gap-8">
+              <span className="meta">{new Date(p.date).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              <h3 className="work-title text-xl font-medium leading-snug tracking-tight">{decode(p.title.rendered)}</h3>
+              <ArrowUpRight size={18} className="muted hidden sm:block" />
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

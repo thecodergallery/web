@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -123,3 +123,58 @@
   .mesh-a, .mesh-b { animation: none; }
   html { scroll-behavior: auto !important; }
 }
+
+/* ── Homepage (2026-12 revamp) ─────────────────────────────────────────────
+   Gallery palette, flat colours only: warm ink, bone, sage, a touch of clay.
+   Scoped to .cg-home so the rest of the site is untouched for now. */
+.cg-home {
+  --h-bg: #F4F1EA; --h-surface: #FBFAF6; --h-sunk: #ECE8DF; --h-ink: #171715; --h-muted: #5E5B54; --h-dim: #8A867C;
+  --h-line: rgb(23 23 21 / .10); --h-line-2: rgb(23 23 21 / .20);
+  --h-accent: #4F6B4A; --h-accent-soft: #DDE5D5; --h-clay: #B65E3E;
+  --h-stage: #121210; --h-on-stage: #ECE8DF;
+  --h-btn: #171715; --h-btn-fg: #F4F1EA;
+  background: var(--h-bg); color: var(--h-ink);
+}
+.dark .cg-home {
+  --h-bg: #0F0F0E; --h-surface: #151513; --h-sunk: #1B1B18; --h-ink: #ECE8DF; --h-muted: #A29E94; --h-dim: #6F6C64;
+  --h-line: rgb(236 232 223 / .08); --h-line-2: rgb(236 232 223 / .16);
+  --h-accent: #B3C7A6; --h-accent-soft: #1E241C; --h-clay: #D98E6E;
+  --h-stage: #121210; --h-on-stage: #ECE8DF;
+  --h-btn: #ECE8DF; --h-btn-fg: #121210;
+}
+.cg-home .serif { font-family: 'Instrument Serif', 'Times New Roman', serif; font-weight: 400; letter-spacing: -0.01em; }
+.cg-home .h-display { font-size: clamp(3rem, 7.4vw, 6.4rem); font-weight: 500; letter-spacing: -0.045em; line-height: .95; text-wrap: balance; }
+.cg-home .h-display em, .cg-home .h-title em { white-space: nowrap; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--h-accent); }
+.cg-home .h-title { font-size: clamp(2.1rem, 4.4vw, 3.6rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
+.cg-home .meta { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--h-dim); }
+.cg-home .muted { color: var(--h-muted); }
+.cg-home .rule { border-top: 1px solid var(--h-line); }
+.cg-home .rule-2 { border-top: 1px solid var(--h-line-2); }
+
+.cg-home .h-btn { display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: .75rem 1.35rem; border-radius: 999px; font-weight: 500; font-size: .95rem;
+  background: var(--h-btn); color: var(--h-btn-fg); transition: transform 220ms cubic-bezier(.22,1,.36,1), background-color 200ms ease; }
+.cg-home .h-btn:hover { background: var(--h-accent); color: var(--h-bg); }
+.dark .cg-home .h-btn:hover { color: #121210; }
+.cg-home .h-btn:active { transform: scale(.98); }
+.cg-home .h-link { display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; color: var(--h-ink);
+  background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 2px; transition: background-size 300ms cubic-bezier(.22,1,.36,1), color 200ms; }
+.cg-home .h-link:hover { background-size: 100% 1px; color: var(--h-accent); }
+.cg-home .h-arrow { transition: transform 240ms cubic-bezier(.22,1,.36,1); }
+.cg-home a:hover .h-arrow { transform: translateX(3px); }
+
+/* A framed work: mat + hairline, like a print on a wall. */
+.cg-home .frame { background: var(--h-surface); border: 1px solid var(--h-line); border-radius: 4px; padding: 10px; transition: border-color 250ms ease; }
+.cg-home .frame-stage { background: var(--h-stage); color: var(--h-on-stage); border-radius: 2px; overflow: hidden; position: relative; }
+.cg-home .work:hover .frame { border-color: var(--h-line-2); }
+.cg-home .work .work-title { transition: color 200ms ease; }
+.cg-home .work:hover .work-title { color: var(--h-accent); }
+.cg-home .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--h-clay); display: inline-block; }
+.cg-home .panel-h { background: var(--h-surface); border: 1px solid var(--h-line); border-radius: 6px; transition: border-color 250ms ease; }
+.cg-home a.panel-h:hover { border-color: var(--h-line-2); }
+.cg-home .chip-h { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--h-line-2); border-radius: 999px; padding: .3rem .75rem; }
+.cg-home .code-h { background: var(--h-stage); color: #CFCBC2; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.75; border-radius: 4px; }
+.cg-home .code-h .k { color: #D98E6E; } .cg-home .code-h .s { color: #B3C7A6; } .cg-home .code-h .c { color: #6F6C64; } .cg-home .code-h .t { color: #E3C98A; }
+.cg-home ::selection { background: var(--h-accent-soft); }
+/* Let the homepage palette run behind the nav and footer too. */
+body:has(.cg-home) { background: #F4F1EA; }
+.dark body:has(.cg-home) { background: #0F0F0E; }
