@@ -17,3 +17,6 @@ DNS before the move: `@ A 185.158.133.1` (Lovable), `www CNAME codergallery.com.
 Release: `sh scripts/deploy.sh`, then Hostinger "Deploy website Git repository" (branch `deploy`,
 directory `web`) for codergallery.com and for staging, then `/blog/?cg_theme_sync=<token>` on each
 if the theme changed. The sync tokens are only on the servers.
+
+Old blog (full-linen-ram-81.hostingersite.com): its `.htaccess` 301-redirects every URL to the same path
+under codergallery.com/blog/ (wp-admin still works). Delete the "CoderGallery move" block to undo.
