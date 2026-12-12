@@ -13,7 +13,7 @@
   <?php endif; ?>
 
   <?php
-  $cats = get_categories(['hide_empty' => true, 'exclude' => [get_option('default_category')]]);
+  $cats = array_values(array_filter(get_categories(['hide_empty' => true]), fn($c) => $c->slug !== 'uncategorized'));
   if ($cats && !is_search()) : ?>
     <div class="mt-8 flex flex-wrap gap-2" aria-label="Categories">
       <a href="<?php echo esc_url(home_url('/')); ?>" class="rounded-full px-4 py-1.5 text-sm transition <?php echo is_home() ? 'bg-brand-gradient font-medium text-[hsl(var(--primary-foreground))]' : 'border border-line-strong text-fg-2 hover:text-foreground'; ?>">All</a>

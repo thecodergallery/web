@@ -31,13 +31,11 @@ add_action('init', function () {
   foreach (get_posts(['post_type' => ['post', 'page'], 'post_status' => 'any', 'numberposts' => -1]) as $p) wp_delete_post($p->ID, true);
 
   // Terms
-  $catMap = [];
   foreach ([['category', $data['categories']], ['post_tag', $data['tags']]] as [$tax, $list]) {
     foreach ($list as $t) {
       $ex = get_term_by('slug', $t['slug'], $tax);
-      if ($ex) { wp_update_term($ex->term_id, $tax, ['name' => $t['name'], 'description' => $t['description']]); $catMap[$tax][$t['id']] = $ex->term_id; continue; }
-      $r = wp_insert_term($t['name'], $tax, ['slug' => $t['slug'], 'description' => $t['description']]);
-      if (!is_wp_error($r)) $catMap[$tax][$t['id']] = $r['term_id'];
+      if ($ex) { wp_update_term($ex->term_id, $tax, ['name' => $t['name'], 'description' => $t['description']]); continue; }
+      wp_insert_term($t['name'], $tax, ['slug' => $t['slug'], 'description' => $t['description']]);
     }
   }
 
