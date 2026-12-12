@@ -1,4 +1,5 @@
-# Staging: the built site lives in /web (pulled from github.com/thecodergallery/web, branch 'deploy').
+# Root .htaccess for codergallery.com and staging. The built site lives in /web
+# (pulled from github.com/thecodergallery/web, branch 'deploy' with the Hostinger Git deploy).
 # These rules mirror web/.htaccess (production), with every path mapped into /web.
 Options -Indexes -MultiViews
 DirectoryIndex index.html index.php
@@ -9,8 +10,11 @@ ErrorDocument 404 /web/404.html
   RewriteEngine On
   RewriteBase /
 
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Force HTTPS and drop www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
   # Never expose git folders or old build folders
   RewriteRule (^|/)\.git - [F,L]

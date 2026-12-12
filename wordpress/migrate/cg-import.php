@@ -24,6 +24,8 @@ add_action('init', function () {
   if (!is_array($data) || empty($data['posts'])) wp_send_json(['ok' => false, 'error' => 'bad export'], 502);
 
   $log = [];
+  // Hostinger installs WordPress with http:// addresses; the site is served over https.
+  foreach (['home', 'siteurl'] as $opt) update_option($opt, set_url_scheme(get_option($opt), 'https'));
   $old = untrailingslashit($data['source']);
   $new = untrailingslashit(home_url());
 
