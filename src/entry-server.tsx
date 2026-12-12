@@ -1,0 +1,49 @@
+// Pre-render entry: renders a route to HTML in Node. Used only by scripts/prerender.mjs.
+import { StrictMode } from 'react';
+import { prerenderToNodeStream } from 'react-dom/static';
+import { StaticRouter } from 'react-router-dom/server';
+import App from './App';
+import { ssrHead, type Head } from '@/lib/useSeo';
+import { courseIndex, preloadAllCourses } from '@/lib/learn';
+import { registry } from '@/registry';
+
+export function routes(): string[] {
+  return [
+    '/',
+    '/components',
+    ...registry.map((r) => `/components/${r.slug}`),
+    '/learn',
+    ...courseIndex.flatMap((c) => [`/learn/${c.slug}`, ...c.modules.flatMap((m) => m.lessons.map((l) => `/learn/${c.slug}/${l.slug}`))]),
+    '/playground',
+  ];
+}
+
+let warm: Promise<void> | null = null;
+
+export async function render(url: string): Promise<{ html: string; head: Head | null }> {
+  await preloadAllCourses();
+  // Lazy routes suspend the first time they render. Render one of each once and throw the result
+  // away, so real pages come out as plain HTML instead of streaming placeholders and scripts.
+  warm ??= (async () => {
+    const lesson = courseIndex[0].modules[0].lessons[0].slug;
+    for (const u of ['/playground', `/learn/${courseIndex[0].slug}/${lesson}`]) await renderRaw(u);
+  })();
+  await warm;
+  return renderRaw(url);
+}
+
+async function renderRaw(url: string): Promise<{ html: string; head: Head | null }> {
+  ssrHead.current = null;
+  const { prelude } = await prerenderToNodeStream(
+    <StrictMode>
+      <StaticRouter location={url} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <App />
+      </StaticRouter>
+    </StrictMode>,
+    // Never split big pages into streamed chunks: the output is a finished static file.
+    { progressiveChunkSize: Number.MAX_SAFE_INTEGER },
+  );
+  let html = '';
+  for await (const chunk of prelude) html += chunk;
+  return { html, head: ssrHead.current };
+}

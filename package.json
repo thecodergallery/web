@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node sandbox/build.mjs && node scripts/build-registry.mjs && vite build",
+    "build": "node sandbox/build.mjs && node scripts/build-registry.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "lint": "oxlint",
     "preview": "vite preview"

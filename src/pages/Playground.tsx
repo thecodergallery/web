@@ -85,6 +85,10 @@ export default function Playground() {
   const [frameKey, setFrameKey] = useState(0);
   const [copied, setCopied] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
+  // The editor only loads in the browser (the page is pre-rendered without it).
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMounted(true), []);
   const pending = useRef<string | null>(null);
 
   const switchLang = (l: Lang) => {
@@ -183,7 +187,7 @@ export default function Playground() {
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <div className="h-[460px] overflow-hidden rounded-2xl border border-line-subtle bg-code lg:h-[560px]">
           <Suspense fallback={<div className="h-full animate-pulse bg-code" />}>
-            <Editor key={lang} value={code} language={lang} onChange={setCode} onRun={run} />
+            {mounted && <Editor key={lang} value={code} language={lang} onChange={setCode} onRun={run} />}
           </Suspense>
         </div>
         <div className="flex h-[460px] flex-col overflow-hidden rounded-2xl border border-line-subtle bg-code lg:h-[560px]">

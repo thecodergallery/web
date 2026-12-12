@@ -1,10 +1,16 @@
 import { useEffect } from 'react';
 
-const SITE = 'https://codergallery.com';
+export const SITE = 'https://codergallery.com';
+
+export type Head = { title: string; description: string; path: string; noindex?: boolean };
+
+/** During pre-rendering the page's head values are collected here (see src/entry-server.tsx). */
+export const ssrHead: { current: Head | null } = { current: null };
 
 /** Sets title, description and canonical for client-side navigation.
  *  The pre-render step writes the same values into each page's static HTML. */
-export function useSeo(title: string, description: string, path: string) {
+export function useSeo(title: string, description: string, path: string, noindex = false) {
+  if (typeof document === 'undefined') ssrHead.current = { title, description, path, noindex };
   useEffect(() => {
     document.title = title;
     const set = (selector: string, attr: string, value: string, create: () => HTMLElement) => {

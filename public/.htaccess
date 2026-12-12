@@ -1,7 +1,11 @@
 # CoderGallery routing
-# /blog/* is WordPress (its own .htaccess lives in /blog). Everything else is the React app.
-Options -Indexes
+# /blog/* is WordPress (its own .htaccess lives in /blog). Everything else is static:
+# every public page is pre-rendered to <path>.html at build time (scripts/prerender.mjs).
+Options -Indexes -MultiViews
 DirectoryIndex index.html
+# /learn is both learn.html and the learn/ folder: don't redirect it to /learn/
+DirectorySlash Off
+ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -16,13 +20,21 @@ DirectoryIndex index.html
   # Leave WordPress alone
   RewriteRule ^blog(/.*)?$ - [L]
 
-  # Real files and folders are served as they are (including pre-rendered pages)
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+  # One URL per page: /learn/ and /learn.html -> /learn
+  RewriteRule ^(.+)/$ /$1 [L,R=301]
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]
+  RewriteCond %1 !^(sandbox/|404$|index$)
+  RewriteRule ^ /%1 [L,R=301]
 
-  # Everything else goes to the app
-  RewriteRule ^ /index.html [L]
+  # Pre-rendered pages: /learn/javascript -> learn/javascript.html
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # Real files are served as they are; anything else is a 404 (404.html shows the site's not-found page)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^$ - [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -34,7 +46,7 @@ DirectoryIndex index.html
     Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useSeo } from '@/lib/useSeo';
 
 export default function NotFound() {
-  useSeo('Page not found | CoderGallery', 'This page does not exist.', '/404');
+  useSeo('Page not found | CoderGallery', 'This page does not exist.', '/404', true);
   return (
     <div className="container flex min-h-[70vh] flex-col items-center justify-center pt-28 text-center">
       <div className="font-mono text-sm text-brand">404</div>
