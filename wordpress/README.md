@@ -37,5 +37,8 @@ one WordPress to another with the same slugs, dates and raw block content, rewri
 4. Upload `cg-import.php` (same token, `CG_IMPORT_SOURCE` = old blog URL + `?cg_export=<token>`) to the new blog.
 5. Open `https://<site>/blog/?cg_import=<token>`. It returns JSON with the new post URLs.
 
+6. Replace `blog/.htaccess` with `wordpress/blog.htaccess`. Hostinger's installer adds
+   `ExpiresDefault "access plus 1 weeks"`, which makes browsers keep blog pages and API answers for a week.
+
 Rehearsed on staging (timely-blueviolet-caterpillar-27.hostingersite.com/blog) on 2026-12-13: 5 posts,
 2 draft pages and 1 PDF moved, all slugs unchanged.
