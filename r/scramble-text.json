@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble-text",
+  "type": "registry:component",
+  "title": "Scramble Text",
+  "description": "Text that decrypts itself out of random glyphs, on scroll, on hover, or both.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/scramble-text",
+  "categories": [
+    "text-animations"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/ScrambleText/ScrambleText.jsx",
+      "type": "registry:component",
+      "content": "import { useCallback, useEffect, useRef, useState } from 'react';\nimport './ScrambleText.css';\n\n/**\n * ScrambleText — text that decrypts itself, left to right, out of random\n * glyphs. Plays when it scrolls into view and/or on hover. Zero dependencies.\n */\nexport default function ScrambleText({\n  text = 'Decrypting the future',\n  trigger = 'both', // 'view' | 'hover' | 'both'\n  speed = 30, // ms per frame\n  scramble = 6, // random frames before each letter settles\n  characters = '!<>-_\\\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',\n  as: Tag = 'span',\n  className = '',\n}) {\n  const ref = useRef(null);\n  const timer = useRef(0);\n  const [out, setOut] = useState(text);\n\n  const play = useCallback(() => {\n    clearInterval(timer.current);\n    let frame = 0;\n    const total = text.length * 1 + scramble;\n    timer.current = setInterval(() => {\n      const settled = Math.max(0, frame - scramble);\n      setOut(\n        Array.from(text)\n          .map((ch, i) => {\n            if (ch === ' ' || i < settled) return ch;\n            return characters[Math.floor(Math.random() * characters.length)];\n          })\n          .join('')\n      );\n      if (frame++ >= total) {\n        clearInterval(timer.current);\n        setOut(text);\n      }\n    }, speed);\n  }, [text, speed, scramble, characters]);\n\n  useEffect(() => {\n    setOut(text);\n    if (trigger === 'hover') return;\n    const el = ref.current;\n    const io = new IntersectionObserver(([e]) => {\n      if (e.isIntersecting) {\n        play();\n        io.disconnect();\n      }\n    });\n    io.observe(el);\n    return () => {\n      io.disconnect();\n      clearInterval(timer.current);\n    };\n  }, [text, trigger, play]);\n\n  return (\n    <Tag\n      ref={ref}\n      aria-label={text}\n      className={`scramble-text ${className}`}\n      onMouseEnter={trigger !== 'view' ? play : undefined}\n    >\n      <span aria-hidden=\"true\">{out}</span>\n    </Tag>\n  );\n}\n"
+    },
+    {
+      "path": "registry/components/ScrambleText/ScrambleText.css",
+      "type": "registry:component",
+      "content": ".scramble-text {\n  display: inline-block;\n  font-variant-numeric: tabular-nums;\n  white-space: pre-wrap;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shiny-text",
+  "type": "registry:component",
+  "title": "Shiny Text",
+  "description": "A light sweep glides across your text, perfect for badges and CTAs.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/shiny-text",
+  "categories": [
+    "text-animations"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/ShinyText/ShinyText.jsx",
+      "type": "registry:component",
+      "content": "import './ShinyText.css';\n\n/**\n * ShinyText — a light sweep that glides across text on a loop.\n * Pure CSS animation. Zero dependencies.\n */\nexport default function ShinyText({\n  text = 'Shiny text',\n  speed = 3, // seconds per sweep\n  baseColor = '#8A93A0',\n  shineColor = '#FFFFFF',\n  disabled = false,\n  className = '',\n}) {\n  return (\n    <span\n      className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}\n      style={{\n        '--shiny-speed': `${speed}s`,\n        '--shiny-base': baseColor,\n        '--shiny-shine': shineColor,\n      }}\n    >\n      {text}\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "registry/components/ShinyText/ShinyText.css",
+      "type": "registry:component",
+      "content": ".shiny-text {\n  display: inline-block;\n  color: transparent;\n  background-image: linear-gradient(\n    110deg,\n    var(--shiny-base) 0%,\n    var(--shiny-base) 40%,\n    var(--shiny-shine) 50%,\n    var(--shiny-base) 60%,\n    var(--shiny-base) 100%\n  );\n  background-size: 250% 100%;\n  background-repeat: no-repeat;\n  -webkit-background-clip: text;\n  background-clip: text;\n  animation: shiny-text-sweep var(--shiny-speed, 3s) linear infinite;\n}\n\n.shiny-text.is-disabled {\n  animation: none;\n  background-position: 0 0;\n}\n\n@keyframes shiny-text-sweep {\n  from {\n    background-position: 100% 0;\n  }\n  to {\n    background-position: 0% 0;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .shiny-text {\n    animation: none;\n  }\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "type": "registry:component",
+  "title": "Border Beam",
+  "description": "A card whose border carries a travelling beam of light.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/border-beam",
+  "categories": [
+    "cards-ui"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/BorderBeam/BorderBeam.jsx",
+      "type": "registry:component",
+      "content": "import './BorderBeam.css';\n\n/**\n * BorderBeam — a card whose border carries a travelling beam of light.\n * Pure CSS, works in every modern browser. Zero dependencies.\n */\nexport default function BorderBeam({\n  children,\n  colors = ['#FF8A3D', '#FF3D8B'],\n  duration = 4, // seconds per lap\n  borderWidth = 1.5, // px\n  radius = 20, // px\n  className = '',\n}) {\n  return (\n    <div\n      className={`border-beam ${className}`}\n      style={{\n        '--bb-c1': colors[0],\n        '--bb-c2': colors[1] || colors[0],\n        '--bb-duration': `${duration}s`,\n        '--bb-width': `${borderWidth}px`,\n        '--bb-radius': `${radius}px`,\n      }}\n    >\n      <span className=\"border-beam__spin\" aria-hidden=\"true\" />\n      <div className=\"border-beam__content\">{children}</div>\n    </div>\n  );\n}\n"
+    },
+    {
+      "path": "registry/components/BorderBeam/BorderBeam.css",
+      "type": "registry:component",
+      "content": ".border-beam {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  padding: var(--bb-width);\n  border-radius: var(--bb-radius);\n  background: rgba(255, 255, 255, 0.08);\n}\n\n/* a big rotating conic gradient, clipped to the border by the content box */\n.border-beam__spin {\n  position: absolute;\n  z-index: -1;\n  top: 50%;\n  left: 50%;\n  width: 200%;\n  aspect-ratio: 1;\n  translate: -50% -50%;\n  background: conic-gradient(\n    from 0deg,\n    transparent 0deg 250deg,\n    var(--bb-c1) 300deg,\n    var(--bb-c2) 345deg,\n    transparent 360deg\n  );\n  animation: border-beam-spin var(--bb-duration) linear infinite;\n}\n\n.border-beam__content {\n  position: relative;\n  height: 100%;\n  border-radius: calc(var(--bb-radius) - var(--bb-width));\n  background: #12171d;\n}\n\n@keyframes border-beam-spin {\n  to {\n    rotate: 360deg;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .border-beam__spin {\n    animation: none;\n  }\n}\n"
+    }
+  ]
+}
