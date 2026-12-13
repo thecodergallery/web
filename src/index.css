@@ -203,6 +203,8 @@
 .cg-home .copy-h { display: inline-grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px; color: #CFCBC2; border: 1px solid rgb(236 232 223 / .14); transition: border-color 180ms, color 180ms; }
 .cg-home .copy-h:hover { color: #ECE8DF; border-color: rgb(236 232 223 / .4); }
 
+.cg-home .cp-pop { background: var(--h-surface); border: 1px solid var(--h-line-2); border-radius: 8px; box-shadow: 0 24px 48px -24px rgb(0 0 0 / .5); }
+
 @media (prefers-reduced-motion: reduce) {
   .cg-home .enter, .cg-home .exh-slide { animation: none; }
   .cg-home .exh-fill.is-run { animation: none; }

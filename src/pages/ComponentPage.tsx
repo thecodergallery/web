@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, Code2, Eye, RotateCcw, Terminal } from 'lucide-react';
 import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
 import { CopyButton } from '@/components/gallery/CopyButton';
+import { ColorPicker } from '@/components/gallery/ColorPicker';
 import { useSeo } from '@/lib/useSeo';
 import { Reveal } from '@/components/site/Reveal';
 import { pad, toned } from '@/components/gallery/ComponentCard';
@@ -20,13 +21,10 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
       );
     case 'color':
       return (
-        <label className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           {label}
-          <span className="flex items-center gap-2">
-            <span className="font-mono text-xs text-fg-3">{String(value)}</span>
-            <input type="color" value={String(value)} onChange={(e) => onChange(e.target.value)} className="h-8 w-10 cursor-pointer rounded-md border border-line-strong bg-transparent" />
-          </span>
-        </label>
+          <ColorPicker value={String(value)} onChange={onChange} label={c.label} />
+        </div>
       );
     case 'toggle':
       return (
