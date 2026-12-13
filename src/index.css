@@ -72,7 +72,7 @@
   .card-spot:hover { border-color: hsl(var(--line-strong)); }
   .panel { border-radius: 6px; border: 1px solid hsl(var(--line-subtle)); background: hsl(var(--card)); }
 
-  .glass-nav { background: hsl(var(--background) / .62); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  .glass-nav { background: hsl(var(--background) / .72); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
     border: 1px solid hsl(var(--line-strong)); box-shadow: 0 12px 32px -22px rgb(0 0 0 / .35); }
   .grid-mask { background-image: linear-gradient(hsl(var(--foreground) / .06) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / .06) 1px, transparent 1px);
     background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 55% at 50% 30%, #000 20%, transparent 75%); }

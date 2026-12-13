@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { useTheme } from '@/lib/theme';
+import { GitHubStars } from './GitHubStars';
 
 export const NAV = [
   { label: 'Components', to: '/components' },
@@ -50,6 +51,7 @@ export function SiteNav() {
           )}
         </div>
         <div className="flex items-center gap-1.5">
+          <GitHubStars />
           <ThemeToggle />
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn-primary hidden !min-h-[40px] !px-4 !py-2 !text-[14px] sm:inline-flex">
             Follow @codergallery
