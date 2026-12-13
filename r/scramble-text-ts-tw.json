@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble-text-ts-tw",
+  "type": "registry:component",
+  "title": "Scramble Text (TypeScript + Tailwind CSS)",
+  "description": "Text that decrypts itself out of random glyphs, on scroll, on hover, or both.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/scramble-text",
+  "categories": [
+    "text-animations"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/ScrambleText/ScrambleText.tsx",
+      "type": "registry:component",
+      "content": "import { useCallback, useEffect, useRef, useState, type ElementType } from 'react';\n\n\n/**\n * ScrambleText — text that decrypts itself, left to right, out of random\n * glyphs. Plays when it scrolls into view and/or on hover. Tailwind CSS. Zero dependencies.\n */\nexport interface ScrambleTextProps {\n  text?: string;\n  trigger?: 'view' | 'hover' | 'both';\n  /** Ms per frame. */\n  speed?: number;\n  /** Random frames before each letter settles. */\n  scramble?: number;\n  characters?: string;\n  as?: ElementType;\n  className?: string;\n}\n\nexport default function ScrambleText({\n  text = 'Decrypting the future',\n  trigger = 'both',\n  speed = 30,\n  scramble = 6,\n  characters = '!<>-_\\\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',\n  as: Tag = 'span',\n  className = '',\n}: ScrambleTextProps) {\n  const ref = useRef<HTMLElement>(null);\n  const timer = useRef<ReturnType<typeof setInterval>>(undefined);\n  const [out, setOut] = useState(text);\n\n  const play = useCallback(() => {\n    clearInterval(timer.current);\n    let frame = 0;\n    const total = text.length + scramble;\n    timer.current = setInterval(() => {\n      const settled = Math.max(0, frame - scramble);\n      setOut(\n        Array.from(text)\n          .map((ch, i) => {\n            if (ch === ' ' || i < settled) return ch;\n            return characters[Math.floor(Math.random() * characters.length)];\n          })\n          .join(''),\n      );\n      if (frame++ >= total) {\n        clearInterval(timer.current);\n        setOut(text);\n      }\n    }, speed);\n  }, [text, speed, scramble, characters]);\n\n  useEffect(() => {\n    setOut(text);\n    if (trigger === 'hover') return;\n    const el = ref.current;\n    if (!el) return;\n    const io = new IntersectionObserver(([e]) => {\n      if (e.isIntersecting) {\n        play();\n        io.disconnect();\n      }\n    });\n    io.observe(el);\n    return () => {\n      io.disconnect();\n      clearInterval(timer.current);\n    };\n  }, [text, trigger, play]);\n\n  return (\n    <Tag ref={ref} aria-label={text} className={`inline-block whitespace-pre-wrap tabular-nums ${className}`} onMouseEnter={trigger !== 'view' ? play : undefined}>\n      <span aria-hidden=\"true\">{out}</span>\n    </Tag>\n  );\n}\n"
+    }
+  ]
+}

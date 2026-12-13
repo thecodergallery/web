@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card-ts-tw",
+  "type": "registry:component",
+  "title": "Spotlight Card (TypeScript + Tailwind CSS)",
+  "description": "A card with a soft glow and border light that follow your cursor.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/spotlight-card",
+  "categories": [
+    "cards-ui"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/SpotlightCard/SpotlightCard.tsx",
+      "type": "registry:component",
+      "content": "import { useRef, type CSSProperties, type HTMLAttributes, type PointerEvent, type ReactNode } from 'react';\n\n/**\n * SpotlightCard — a card with a soft glow that follows the cursor,\n * plus a matching border highlight. Tailwind CSS (v3 or v4). Zero dependencies.\n */\nexport interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {\n  children?: ReactNode;\n  spotlightColor?: string;\n  /** Glow diameter in px. */\n  size?: number;\n  className?: string;\n}\n\nconst GLOW =\n  'pointer-events-none absolute inset-0 -z-10 opacity-0 [transition:opacity_0.4s_ease] group-hover:opacity-100 [background:radial-gradient(calc(var(--spot-size)/2)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_100%)]';\nconst EDGE =\n  'pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 [transition:opacity_0.4s_ease] group-hover:opacity-100 [background:radial-gradient(calc(var(--spot-size)/3)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_100%)] [filter:saturate(2)_brightness(1.6)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude]';\n\nexport default function SpotlightCard({\n  children,\n  spotlightColor = 'rgba(255, 138, 61, 0.22)',\n  size = 380,\n  className = '',\n  style,\n  ...rest\n}: SpotlightCardProps) {\n  const ref = useRef<HTMLDivElement>(null);\n\n  const handleMove = (e: PointerEvent<HTMLDivElement>) => {\n    const el = ref.current;\n    if (!el) return;\n    const rect = el.getBoundingClientRect();\n    el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);\n    el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);\n  };\n\n  return (\n    <div\n      ref={ref}\n      onPointerMove={handleMove}\n      className={`group relative isolate overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#12171d] p-7 ${className}`}\n      {...rest}\n      style={{ '--spot-x': '50%', '--spot-y': '50%', ...style, '--spot-color': spotlightColor, '--spot-size': `${size}px` } as CSSProperties}\n    >\n      {/* soft glow */}\n      <span className={GLOW} aria-hidden=\"true\" />\n      {children}\n      {/* border highlight */}\n      <span className={EDGE} aria-hidden=\"true\" />\n    </div>\n  );\n}\n"
+    }
+  ]
+}

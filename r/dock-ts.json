@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dock-ts",
+  "type": "registry:component",
+  "title": "Dock (TypeScript + CSS)",
+  "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/dock",
+  "categories": [
+    "cards-ui"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/Dock/Dock.tsx",
+      "type": "registry:component",
+      "content": "import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'react';\nimport './Dock.css';\n\n/**\n * Dock — a macOS-style dock: icons swell smoothly as the cursor passes\n * over them, with labels on hover. Zero dependencies.\n */\nexport interface DockItem {\n  icon: ReactNode;\n  label?: string;\n  href?: string;\n  onClick?: () => void;\n}\n\nexport interface DockProps {\n  items?: DockItem[];\n  /** Icon size at rest, in px. */\n  baseSize?: number;\n  /** Icon size at the cursor, in px. */\n  magnification?: number;\n  /** Px of influence around the cursor. */\n  distance?: number;\n  className?: string;\n}\n\nexport default function Dock({\n  items = [],\n  baseSize = 48,\n  magnification = 78,\n  distance = 140,\n  className = '',\n}: DockProps) {\n  const refs = useRef<(HTMLElement | null)[]>([]);\n\n  const size = (d: number) => {\n    if (d > distance) return baseSize;\n    const t = Math.cos((d / distance) * (Math.PI / 2)); // 1 at cursor → 0 at edge\n    return baseSize + (magnification - baseSize) * t;\n  };\n\n  const onMove = (e: PointerEvent<HTMLElement>) => {\n    refs.current.forEach((el) => {\n      if (!el) return;\n      const r = el.getBoundingClientRect();\n      const s = size(Math.abs(e.clientX - (r.left + r.width / 2)));\n      el.style.width = el.style.height = `${s}px`;\n    });\n  };\n\n  const onLeave = () => {\n    refs.current.forEach((el) => {\n      if (el) el.style.width = el.style.height = `${baseSize}px`;\n    });\n  };\n\n  return (\n    <nav\n      className={`dock ${className}`}\n      onPointerMove={onMove}\n      onPointerLeave={onLeave}\n      style={{ '--dock-base': `${baseSize}px` } as CSSProperties}\n    >\n      {items.map((item, i) => {\n        const content = (\n          <>\n            <span className=\"dock__icon\">{item.icon}</span>\n            {item.label && <span className=\"dock__label\">{item.label}</span>}\n          </>\n        );\n        const setRef = (el: HTMLElement | null) => {\n          refs.current[i] = el;\n        };\n        return item.href ? (\n          <a key={item.label || i} ref={setRef} className=\"dock__item\" href={item.href} onClick={item.onClick} aria-label={item.label}>\n            {content}\n          </a>\n        ) : (\n          <button key={item.label || i} ref={setRef} type=\"button\" className=\"dock__item\" onClick={item.onClick} aria-label={item.label}>\n            {content}\n          </button>\n        );\n      })}\n    </nav>\n  );\n}\n"
+    },
+    {
+      "path": "registry/components/Dock/Dock.css",
+      "type": "registry:component",
+      "content": ".dock {\n  display: inline-flex;\n  align-items: flex-end;\n  gap: 10px;\n  height: calc(var(--dock-base) + 20px);\n  padding: 10px 12px;\n  border-radius: 22px;\n  background: rgba(23, 29, 36, 0.7);\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  backdrop-filter: blur(16px);\n  -webkit-backdrop-filter: blur(16px);\n  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);\n}\n\n.dock__item {\n  position: relative;\n  flex: none;\n  width: var(--dock-base);\n  height: var(--dock-base);\n  display: grid;\n  place-items: center;\n  padding: 0;\n  border: 1px solid rgba(255, 255, 255, 0.1);\n  border-radius: 28%;\n  background: linear-gradient(180deg, #232b34, #161b21);\n  color: #edeff2;\n  cursor: pointer;\n  transition: width 0.18s ease-out, height 0.18s ease-out;\n}\n\n.dock__icon {\n  width: 46%;\n  height: 46%;\n  display: grid;\n  place-items: center;\n}\n\n.dock__icon svg {\n  width: 100%;\n  height: 100%;\n}\n\n.dock__label {\n  position: absolute;\n  bottom: calc(100% + 10px);\n  left: 50%;\n  translate: -50% 4px;\n  padding: 4px 9px;\n  border-radius: 7px;\n  background: #edeff2;\n  color: #0c1014;\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.15s, translate 0.15s;\n}\n\n.dock__item:hover .dock__label,\n.dock__item:focus-visible .dock__label {\n  opacity: 1;\n  translate: -50% 0;\n}\n"
+    }
+  ]
+}

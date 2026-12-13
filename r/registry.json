@@ -26,6 +26,64 @@
       ]
     },
     {
+      "name": "liquid-gradient-ts",
+      "type": "registry:component",
+      "title": "Liquid Gradient (TypeScript + CSS)",
+      "description": "A flowing, film-grain gradient painted on the GPU. Follows the cursor like liquid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/liquid-gradient",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LiquidGradient/LiquidGradient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/LiquidGradient/LiquidGradient.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-gradient-tw",
+      "type": "registry:component",
+      "title": "Liquid Gradient (JavaScript + Tailwind CSS)",
+      "description": "A flowing, film-grain gradient painted on the GPU. Follows the cursor like liquid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/liquid-gradient",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LiquidGradient/LiquidGradient.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-gradient-ts-tw",
+      "type": "registry:component",
+      "title": "Liquid Gradient (TypeScript + Tailwind CSS)",
+      "description": "A flowing, film-grain gradient painted on the GPU. Follows the cursor like liquid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/liquid-gradient",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LiquidGradient/LiquidGradient.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "particle-field",
       "type": "registry:component",
       "title": "Particle Field",
@@ -43,6 +101,64 @@
         },
         {
           "path": "registry/components/ParticleField/ParticleField.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "particle-field-ts",
+      "type": "registry:component",
+      "title": "Particle Field (TypeScript + CSS)",
+      "description": "A living constellation: particles drift, link up and scatter away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/particle-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ParticleField/ParticleField.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ParticleField/ParticleField.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "particle-field-tw",
+      "type": "registry:component",
+      "title": "Particle Field (JavaScript + Tailwind CSS)",
+      "description": "A living constellation: particles drift, link up and scatter away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/particle-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ParticleField/ParticleField.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "particle-field-ts-tw",
+      "type": "registry:component",
+      "title": "Particle Field (TypeScript + Tailwind CSS)",
+      "description": "A living constellation: particles drift, link up and scatter away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/particle-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ParticleField/ParticleField.tsx",
           "type": "registry:component"
         }
       ]
@@ -70,6 +186,64 @@
       ]
     },
     {
+      "name": "grid-beams-ts",
+      "type": "registry:component",
+      "title": "Grid Beams (TypeScript + CSS)",
+      "description": "A blueprint grid with beams of light racing along its lines. Pure CSS.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grid-beams",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GridBeams/GridBeams.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GridBeams/GridBeams.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "grid-beams-tw",
+      "type": "registry:component",
+      "title": "Grid Beams (JavaScript + Tailwind CSS)",
+      "description": "A blueprint grid with beams of light racing along its lines. Pure CSS.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grid-beams",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GridBeams/GridBeams.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "grid-beams-ts-tw",
+      "type": "registry:component",
+      "title": "Grid Beams (TypeScript + Tailwind CSS)",
+      "description": "A blueprint grid with beams of light racing along its lines. Pure CSS.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grid-beams",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GridBeams/GridBeams.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "aurora",
       "type": "registry:component",
       "title": "Aurora",
@@ -87,6 +261,64 @@
         },
         {
           "path": "registry/components/Aurora/Aurora.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "aurora-ts",
+      "type": "registry:component",
+      "title": "Aurora (TypeScript + CSS)",
+      "description": "Soft, slowly drifting colour light for hero sections. Pure CSS, zero JavaScript cost.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/aurora",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Aurora/Aurora.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Aurora/Aurora.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "aurora-tw",
+      "type": "registry:component",
+      "title": "Aurora (JavaScript + Tailwind CSS)",
+      "description": "Soft, slowly drifting colour light for hero sections. Pure CSS, zero JavaScript cost.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/aurora",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Aurora/Aurora.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "aurora-ts-tw",
+      "type": "registry:component",
+      "title": "Aurora (TypeScript + Tailwind CSS)",
+      "description": "Soft, slowly drifting colour light for hero sections. Pure CSS, zero JavaScript cost.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/aurora",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Aurora/Aurora.tsx",
           "type": "registry:component"
         }
       ]
@@ -114,6 +346,64 @@
       ]
     },
     {
+      "name": "split-text-ts",
+      "type": "registry:component",
+      "title": "Split Text (TypeScript + CSS)",
+      "description": "Letters rise into place, one by one, as the heading scrolls into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitText/SplitText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SplitText/SplitText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-text-tw",
+      "type": "registry:component",
+      "title": "Split Text (JavaScript + Tailwind CSS)",
+      "description": "Letters rise into place, one by one, as the heading scrolls into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitText/SplitText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-text-ts-tw",
+      "type": "registry:component",
+      "title": "Split Text (TypeScript + Tailwind CSS)",
+      "description": "Letters rise into place, one by one, as the heading scrolls into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitText/SplitText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",
@@ -131,6 +421,64 @@
         },
         {
           "path": "registry/components/ShinyText/ShinyText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shiny-text-ts",
+      "type": "registry:component",
+      "title": "Shiny Text (TypeScript + CSS)",
+      "description": "A light sweep glides across your text, perfect for badges and CTAs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/shiny-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ShinyText/ShinyText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ShinyText/ShinyText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shiny-text-tw",
+      "type": "registry:component",
+      "title": "Shiny Text (JavaScript + Tailwind CSS)",
+      "description": "A light sweep glides across your text, perfect for badges and CTAs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/shiny-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ShinyText/ShinyText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shiny-text-ts-tw",
+      "type": "registry:component",
+      "title": "Shiny Text (TypeScript + Tailwind CSS)",
+      "description": "A light sweep glides across your text, perfect for badges and CTAs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/shiny-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ShinyText/ShinyText.tsx",
           "type": "registry:component"
         }
       ]
@@ -158,6 +506,64 @@
       ]
     },
     {
+      "name": "scramble-text-ts",
+      "type": "registry:component",
+      "title": "Scramble Text (TypeScript + CSS)",
+      "description": "Text that decrypts itself out of random glyphs, on scroll, on hover, or both.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scramble-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrambleText/ScrambleText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ScrambleText/ScrambleText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text-tw",
+      "type": "registry:component",
+      "title": "Scramble Text (JavaScript + Tailwind CSS)",
+      "description": "Text that decrypts itself out of random glyphs, on scroll, on hover, or both.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scramble-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrambleText/ScrambleText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text-ts-tw",
+      "type": "registry:component",
+      "title": "Scramble Text (TypeScript + Tailwind CSS)",
+      "description": "Text that decrypts itself out of random glyphs, on scroll, on hover, or both.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scramble-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrambleText/ScrambleText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "rotating-text",
       "type": "registry:component",
       "title": "Rotating Text",
@@ -175,6 +581,64 @@
         },
         {
           "path": "registry/components/RotatingText/RotatingText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rotating-text-ts",
+      "type": "registry:component",
+      "title": "Rotating Text (TypeScript + CSS)",
+      "description": "Cycles through words with a staggered letter roll and a smooth width change.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/rotating-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RotatingText/RotatingText.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/RotatingText/RotatingText.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rotating-text-tw",
+      "type": "registry:component",
+      "title": "Rotating Text (JavaScript + Tailwind CSS)",
+      "description": "Cycles through words with a staggered letter roll and a smooth width change.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/rotating-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RotatingText/RotatingText.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rotating-text-ts-tw",
+      "type": "registry:component",
+      "title": "Rotating Text (TypeScript + Tailwind CSS)",
+      "description": "Cycles through words with a staggered letter roll and a smooth width change.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/rotating-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RotatingText/RotatingText.tsx",
           "type": "registry:component"
         }
       ]
@@ -202,6 +666,64 @@
       ]
     },
     {
+      "name": "spotlight-card-ts",
+      "type": "registry:component",
+      "title": "Spotlight Card (TypeScript + CSS)",
+      "description": "A card with a soft glow and border light that follow your cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/spotlight-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SpotlightCard/SpotlightCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SpotlightCard/SpotlightCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card-tw",
+      "type": "registry:component",
+      "title": "Spotlight Card (JavaScript + Tailwind CSS)",
+      "description": "A card with a soft glow and border light that follow your cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/spotlight-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SpotlightCard/SpotlightCard.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card-ts-tw",
+      "type": "registry:component",
+      "title": "Spotlight Card (TypeScript + Tailwind CSS)",
+      "description": "A card with a soft glow and border light that follow your cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/spotlight-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SpotlightCard/SpotlightCard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:component",
       "title": "Tilt Card",
@@ -219,6 +741,64 @@
         },
         {
           "path": "registry/components/TiltCard/TiltCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card-ts",
+      "type": "registry:component",
+      "title": "Tilt Card (TypeScript + CSS)",
+      "description": "A 3D card that tilts toward the cursor with a moving glare.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tilt-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TiltCard/TiltCard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TiltCard/TiltCard.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card-tw",
+      "type": "registry:component",
+      "title": "Tilt Card (JavaScript + Tailwind CSS)",
+      "description": "A 3D card that tilts toward the cursor with a moving glare.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tilt-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TiltCard/TiltCard.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card-ts-tw",
+      "type": "registry:component",
+      "title": "Tilt Card (TypeScript + Tailwind CSS)",
+      "description": "A 3D card that tilts toward the cursor with a moving glare.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tilt-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TiltCard/TiltCard.tsx",
           "type": "registry:component"
         }
       ]
@@ -246,6 +826,64 @@
       ]
     },
     {
+      "name": "border-beam-ts",
+      "type": "registry:component",
+      "title": "Border Beam (TypeScript + CSS)",
+      "description": "A card whose border carries a travelling beam of light.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/border-beam",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BorderBeam/BorderBeam.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BorderBeam/BorderBeam.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "border-beam-tw",
+      "type": "registry:component",
+      "title": "Border Beam (JavaScript + Tailwind CSS)",
+      "description": "A card whose border carries a travelling beam of light.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/border-beam",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BorderBeam/BorderBeam.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "border-beam-ts-tw",
+      "type": "registry:component",
+      "title": "Border Beam (TypeScript + Tailwind CSS)",
+      "description": "A card whose border carries a travelling beam of light.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/border-beam",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BorderBeam/BorderBeam.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dock",
       "type": "registry:component",
       "title": "Dock",
@@ -263,6 +901,64 @@
         },
         {
           "path": "registry/components/Dock/Dock.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dock-ts",
+      "type": "registry:component",
+      "title": "Dock (TypeScript + CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Dock/Dock.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dock-tw",
+      "type": "registry:component",
+      "title": "Dock (JavaScript + Tailwind CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dock-ts-tw",
+      "type": "registry:component",
+      "title": "Dock (TypeScript + Tailwind CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.tsx",
           "type": "registry:component"
         }
       ]
@@ -290,6 +986,64 @@
       ]
     },
     {
+      "name": "magnet-ts",
+      "type": "registry:component",
+      "title": "Magnet (TypeScript + CSS)",
+      "description": "Buttons and icons that lean toward the cursor, then spring back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/magnet",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Magnet/Magnet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Magnet/Magnet.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "magnet-tw",
+      "type": "registry:component",
+      "title": "Magnet (JavaScript + Tailwind CSS)",
+      "description": "Buttons and icons that lean toward the cursor, then spring back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/magnet",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Magnet/Magnet.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "magnet-ts-tw",
+      "type": "registry:component",
+      "title": "Magnet (TypeScript + Tailwind CSS)",
+      "description": "Buttons and icons that lean toward the cursor, then spring back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/magnet",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Magnet/Magnet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "click-spark",
       "type": "registry:component",
       "title": "Click Spark",
@@ -307,6 +1061,64 @@
         },
         {
           "path": "registry/components/ClickSpark/ClickSpark.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "click-spark-ts",
+      "type": "registry:component",
+      "title": "Click Spark (TypeScript + CSS)",
+      "description": "Bursts of sparks wherever you click. Canvas based, idle when nothing moves.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/click-spark",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ClickSpark/ClickSpark.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ClickSpark/ClickSpark.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "click-spark-tw",
+      "type": "registry:component",
+      "title": "Click Spark (JavaScript + Tailwind CSS)",
+      "description": "Bursts of sparks wherever you click. Canvas based, idle when nothing moves.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/click-spark",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ClickSpark/ClickSpark.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "click-spark-ts-tw",
+      "type": "registry:component",
+      "title": "Click Spark (TypeScript + Tailwind CSS)",
+      "description": "Bursts of sparks wherever you click. Canvas based, idle when nothing moves.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/click-spark",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ClickSpark/ClickSpark.tsx",
           "type": "registry:component"
         }
       ]
@@ -334,6 +1146,64 @@
       ]
     },
     {
+      "name": "velocity-marquee-ts",
+      "type": "registry:component",
+      "title": "Velocity Marquee (TypeScript + CSS)",
+      "description": "An endless marquee that speeds up and flips direction with your scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/velocity-marquee",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VelocityMarquee/VelocityMarquee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/VelocityMarquee/VelocityMarquee.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "velocity-marquee-tw",
+      "type": "registry:component",
+      "title": "Velocity Marquee (JavaScript + Tailwind CSS)",
+      "description": "An endless marquee that speeds up and flips direction with your scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/velocity-marquee",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VelocityMarquee/VelocityMarquee.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "velocity-marquee-ts-tw",
+      "type": "registry:component",
+      "title": "Velocity Marquee (TypeScript + Tailwind CSS)",
+      "description": "An endless marquee that speeds up and flips direction with your scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/velocity-marquee",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VelocityMarquee/VelocityMarquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "scroll-highlight",
       "type": "registry:component",
       "title": "Scroll Highlight",
@@ -351,6 +1221,64 @@
         },
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-highlight-ts",
+      "type": "registry:component",
+      "title": "Scroll Highlight (TypeScript + CSS)",
+      "description": "A paragraph that lights up word by word as you scroll through it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-highlight",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollHighlight/ScrollHighlight.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ScrollHighlight/ScrollHighlight.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-highlight-tw",
+      "type": "registry:component",
+      "title": "Scroll Highlight (JavaScript + Tailwind CSS)",
+      "description": "A paragraph that lights up word by word as you scroll through it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-highlight",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollHighlight/ScrollHighlight.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-highlight-ts-tw",
+      "type": "registry:component",
+      "title": "Scroll Highlight (TypeScript + Tailwind CSS)",
+      "description": "A paragraph that lights up word by word as you scroll through it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-highlight",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollHighlight/ScrollHighlight.tsx",
           "type": "registry:component"
         }
       ]
