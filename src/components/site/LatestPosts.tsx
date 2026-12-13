@@ -12,7 +12,7 @@ interface Post {
 export function LatestPosts() {
   const [posts, setPosts] = useState<Post[]>([]);
   useEffect(() => {
-    fetch('/blog/wp-json/wp/v2/posts?per_page=3&_fields=id,link,date,title')
+    fetch('/blog/wp-json/wp/v2/posts?per_page=3&_fields=id,link,date,title', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : []))
       .then((d) => Array.isArray(d) && setPosts(d))
       .catch(() => {});

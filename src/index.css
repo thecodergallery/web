@@ -185,3 +185,25 @@
 .cg-home .field-h:focus { border-color: var(--h-ink); }
 .cg-home .field-h::placeholder { color: var(--h-dim); }
 .cg-home .serif-num { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--h-accent); }
+
+/* Entrance that needs no JavaScript: plays on first paint (pre-rendered HTML), used above the fold. */
+.cg-home .enter { animation: cg-enter 700ms cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes cg-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Hero exhibition: slide fade, progress hairlines, round arrow buttons */
+.cg-home .exh-slide { animation: cg-fade 700ms ease both; }
+@keyframes cg-fade { from { opacity: 0; } to { opacity: 1; } }
+.cg-home .exh-track { position: relative; height: 1px; background: var(--h-line-2); overflow: hidden; }
+.cg-home .exh-fill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--h-ink); }
+.cg-home .exh-fill.is-done { transform: scaleX(1); opacity: .45; }
+.cg-home .exh-fill.is-run { animation: cg-fill var(--d) linear both; }
+@keyframes cg-fill { to { transform: scaleX(1); } }
+.cg-home .exh-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--h-line-2); color: var(--h-ink); transition: border-color 180ms, background-color 180ms; }
+.cg-home .exh-btn:hover { border-color: var(--h-ink); background: var(--h-sunk); }
+.cg-home .copy-h { display: inline-grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px; color: #CFCBC2; border: 1px solid rgb(236 232 223 / .14); transition: border-color 180ms, color 180ms; }
+.cg-home .copy-h:hover { color: #ECE8DF; border-color: rgb(236 232 223 / .4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-home .enter, .cg-home .exh-slide { animation: none; }
+  .cg-home .exh-fill.is-run { animation: none; }
+}

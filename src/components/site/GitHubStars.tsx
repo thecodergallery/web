@@ -64,7 +64,8 @@ function StarIcon() {
 /** Pill in the nav: GitHub mark + live star count (just "Star" until the repo has some). */
 export function GitHubStars({ className = '' }: { className?: string }) {
   const stars = useGitHubStars();
-  const label = stars ? formatStars(stars) : 'Star';
+  // A count only helps once it's social proof; below that the pill just says "Star".
+  const label = stars && stars >= 50 ? formatStars(stars) : 'Star';
   return (
     <a
       href={GITHUB_URL}
