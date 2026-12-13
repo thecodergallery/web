@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { flatLessons, getCourseIndex, lessonCount, useProgress } from '@/lib/learn';
 import { useSeo } from '@/lib/useSeo';
 import NotFound from '@/pages/NotFound';
+import { PageHeader } from '@/components/site/PageHeader';
+import { Reveal } from '@/components/site/Reveal';
 
 export default function LearnCourse() {
   const { course: slug } = useParams();
@@ -19,41 +21,46 @@ export default function LearnCourse() {
   const starts = course.modules.map((_, i) => course.modules.slice(0, i).reduce((s, m) => s + m.lessons.length, 0));
 
   return (
-    <div className="container max-w-4xl pb-16 pt-36">
-      <Link to="/learn" className="inline-flex items-center gap-1.5 text-sm text-fg-2 hover:text-foreground">
-        <ArrowLeft size={15} /> All courses
-      </Link>
-      <div className="mono-label mt-6 text-brand">{course.tagline}</div>
-      <h1 className="display mt-3 text-5xl sm:text-6xl">{course.title}</h1>
-      <p className="lede mt-4 max-w-2xl">{course.description}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Link to={`/learn/${course.slug}/${next.slug}`} className="btn-primary">
-          {done.length ? 'Continue' : 'Start the course'} <ArrowRight size={17} className="btn-arrow" />
-        </Link>
-        <span className="text-sm text-fg-3">
-          {course.modules.length} modules · {lessons.length} lessons · {done.length} done
-        </span>
-      </div>
+    <div className="container max-w-4xl pb-16 pt-32 sm:pt-40">
+      <PageHeader
+        eyebrow={
+          <Link to="/learn" className="h-link !text-[11.5px]">
+            <ArrowLeft size={13} className="h-arrow" /> The reading room
+          </Link>
+        }
+        aside={course.tagline}
+        title={course.title}
+        lede={course.description}
+      >
+        <Reveal i={3}>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link to={`/learn/${course.slug}/${next.slug}`} className="h-btn">
+              {done.length ? 'Continue' : 'Start the course'} <ArrowRight size={16} className="h-arrow" />
+            </Link>
+            <span className="meta">
+              {course.modules.length} modules · {lessons.length} lessons · {done.length} done
+            </span>
+          </div>
+        </Reveal>
+      </PageHeader>
 
-      <ol className="mt-14 space-y-6">
+      <ol className="mt-16">
         {course.modules.map((m, mi) => (
-          <li key={m.id} className="panel p-6">
-            <div className="flex items-baseline gap-3">
-              <span className="font-mono text-xs text-fg-3">{String(mi + 1).padStart(2, '0')}</span>
-              <h2 className="text-xl">{m.title}</h2>
+          <li key={m.id} className="rule-2 grid gap-4 pb-10 pt-8 sm:grid-cols-[9rem_1fr] sm:gap-8">
+            <div>
+              <span className="meta">Module {String(mi + 1).padStart(2, '0')}</span>
+              <h2 className="mt-2 text-xl font-medium tracking-tight">{m.title}</h2>
             </div>
-            <ul className="mt-4 divide-y divide-line-subtle">
+            <ul>
               {m.lessons.map((l, li) => {
                 const n = starts[mi] + li + 1;
                 const isDone = done.includes(l.slug);
                 return (
-                  <li key={l.slug}>
-                    <Link to={`/learn/${course.slug}/${l.slug}`} className="group flex items-center gap-3 py-3 text-[15px]">
-                      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[11px] ${isDone ? 'border-transparent bg-brand-gradient text-[hsl(var(--primary-foreground))]' : 'border-line-strong text-fg-3'}`}>
-                        {isDone ? <Check size={13} /> : n}
-                      </span>
-                      <span className="flex-1 text-fg-2 transition group-hover:text-foreground">{l.title}</span>
-                      <ArrowRight size={15} className="text-fg-3 opacity-0 transition group-hover:opacity-100" />
+                  <li key={l.slug} className={li ? 'rule' : ''}>
+                    <Link to={`/learn/${course.slug}/${l.slug}`} className="work group flex items-center gap-4 py-3.5 text-[15px]">
+                      <span className={`meta w-6 shrink-0 ${isDone ? '!text-[color:var(--h-accent)]' : ''}`}>{isDone ? <Check size={14} /> : String(n).padStart(2, '0')}</span>
+                      <span className="work-title flex-1">{l.title}</span>
+                      <ArrowRight size={15} className="h-arrow muted opacity-0 transition group-hover:opacity-100" />
                     </Link>
                   </li>
                 );

@@ -34,6 +34,18 @@ export default function Editor({ value, language, onChange, onRun }: Props) {
         closeBrackets(),
         javascript({ jsx: language === 'react', typescript: language === 'typescript' }),
         oneDark,
+        // Re-tint One Dark to the gallery's warm stage colours.
+        EditorView.theme(
+          {
+            '&': { backgroundColor: '#121210', color: '#CFCBC2' },
+            '.cm-gutters': { backgroundColor: '#121210', color: '#5A5852', border: 'none' },
+            '.cm-activeLine': { backgroundColor: 'rgb(236 232 223 / .04)' },
+            '.cm-activeLineGutter': { backgroundColor: 'rgb(236 232 223 / .04)', color: '#A29E94' },
+            '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': { backgroundColor: 'rgb(179 199 166 / .22) !important' },
+            '.cm-cursor': { borderLeftColor: '#ECE8DF' },
+          },
+          { dark: true },
+        ),
         keymap.of([
           { key: 'Mod-Enter', run: () => (cb.current.onRun(), true) },
           ...closeBracketsKeymap,
@@ -45,9 +57,9 @@ export default function Editor({ value, language, onChange, onRun }: Props) {
           if (u.docChanged) cb.current.onChange(u.state.doc.toString());
         }),
         Prec.highest(EditorView.theme({
-          '&': { height: '100%', fontSize: '13.5px', backgroundColor: 'hsl(210 25% 5%)' },
+          '&': { height: '100%', fontSize: '13.5px', backgroundColor: '#121210' },
           '.cm-scroller': { fontFamily: "'Geist Mono', ui-monospace, monospace", lineHeight: '1.7' },
-          '.cm-gutters': { backgroundColor: 'hsl(210 25% 5%)', border: 'none' },
+          '.cm-gutters': { backgroundColor: '#121210', border: 'none' },
           '.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'rgb(255 255 255 / 0.04)' },
         }, { dark: true })),
       ],

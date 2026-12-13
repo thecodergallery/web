@@ -34,7 +34,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <>
+    <div className="cg-home min-h-screen">
       <ScrollToTop />
       <LegacyHash />
       <div className="site-grain" aria-hidden="true" />
@@ -53,6 +53,6 @@ export default function App() {
         </Routes>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

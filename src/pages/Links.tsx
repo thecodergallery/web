@@ -24,72 +24,80 @@ export default function Links() {
   }, []);
   const decode = (s: string) => Object.assign(document.createElement('textarea'), { innerHTML: s }).value;
 
-  const row = 'card-spot flex items-center gap-4 p-4';
+  const row = 'rule py-5';
   return (
-    <div className="container max-w-lg pb-10 pt-28 sm:pt-32">
-      <p className="text-center text-sm text-fg-2">Built by Saifullah Khan · @codergallery</p>
-      <h1 className="display mt-3 text-center text-4xl">
-        Learn it. <span className="text-brand-gradient">Ship it.</span>
+    <div className="container max-w-lg pb-16 pt-28 sm:pt-36">
+      <div className="rule flex items-center justify-between pt-4">
+        <span className="meta">@codergallery</span>
+        <span className="meta">Since 2016</span>
+      </div>
+      <h1 className="h-page mt-10 !text-5xl">
+        Learn it. <em>Ship it.</em>
       </h1>
+      <p className="muted mt-4">Everything from the page in one place. Built by Saifullah Khan.</p>
 
-      <div className="mt-8 space-y-3">
-        <Link to="/components" className={row}>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-gradient text-[hsl(var(--primary-foreground))]">
-            <Boxes size={20} />
-          </span>
-          <span className="flex-1">
-            <span className="block font-semibold">Free React components</span>
-            <span className="text-sm text-fg-2">{registry.length} animated, copy-paste, zero dependencies</span>
-          </span>
-          <ArrowRight size={18} className="text-fg-3" />
-        </Link>
-        {courseIndex.map((c) => (
-          <Link key={c.slug} to={`/learn/${c.slug}`} className={row}>
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold text-[#0C1014]" style={{ background: c.color }}>
-              {c.lang.toUpperCase()}
+      <ul className="mt-10 [&>li:last-child]:border-b [&>li:last-child]:border-[color:var(--h-line)]">
+        <li className={row}>
+          <Link to="/components" className="work group flex w-full items-center gap-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[color:var(--h-line-2)]">
+              <Boxes size={19} />
             </span>
             <span className="flex-1">
-              <span className="block font-semibold">{c.title} course</span>
-              <span className="text-sm text-fg-2">
-                {lessonCount(c)} free lessons · no sign-up
-              </span>
+              <span className="work-title block font-medium">Free React components</span>
+              <span className="muted text-sm">{registry.length} animated, copy-paste, zero dependencies</span>
             </span>
-            <ArrowRight size={18} className="text-fg-3" />
+            <ArrowRight size={17} className="h-arrow muted" />
           </Link>
+        </li>
+        {courseIndex.map((c) => (
+          <li key={c.slug} className={row}>
+            <Link to={`/learn/${c.slug}`} className="work group flex w-full items-center gap-5">
+              <span className="meta grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[color:var(--h-line-2)] !text-[11px] !text-[color:var(--h-ink)]">{c.lang.toUpperCase()}</span>
+              <span className="flex-1">
+                <span className="work-title block font-medium">{c.title} course</span>
+                <span className="muted text-sm">{lessonCount(c)} free lessons · no sign-up</span>
+              </span>
+              <ArrowRight size={17} className="h-arrow muted" />
+            </Link>
+          </li>
         ))}
-        <Link to="/playground" className={row}>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-raised">
-            <Terminal size={20} />
-          </span>
-          <span className="flex-1">
-            <span className="block font-semibold">Playground</span>
-            <span className="text-sm text-fg-2">Run JS, React and TypeScript in your browser</span>
-          </span>
-          <ArrowRight size={18} className="text-fg-3" />
-        </Link>
-      </div>
+        <li className={row}>
+          <Link to="/playground" className="work group flex w-full items-center gap-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-[color:var(--h-line-2)]">
+              <Terminal size={19} />
+            </span>
+            <span className="flex-1">
+              <span className="work-title block font-medium">Playground</span>
+              <span className="muted text-sm">Run JS, React and TypeScript in your browser</span>
+            </span>
+            <ArrowRight size={17} className="h-arrow muted" />
+          </Link>
+        </li>
+      </ul>
 
       {posts.length > 0 && (
         <>
-          <div className="mono-label mt-10 flex items-center gap-2 text-fg-3">
-            <BookOpen size={14} /> Latest posts
+          <div className="meta mt-12 flex items-center gap-2">
+            <BookOpen size={13} /> From the journal
           </div>
-          <div className="mt-3 space-y-2">
+          <ul className="mt-3">
             {posts.map((p) => (
-              <a key={p.id} href={p.link} className="flex items-center justify-between gap-3 rounded-xl border border-line-subtle px-4 py-3 text-[15px] transition hover:border-brand/40 hover:bg-raised">
-                <span>{decode(p.title.rendered)}</span>
-                <ArrowRight size={16} className="shrink-0 text-fg-3" />
-              </a>
+              <li key={p.id} className="rule">
+                <a href={p.link} className="work group flex items-center justify-between gap-3 py-4 text-[15px]">
+                  <span className="work-title">{decode(p.title.rendered)}</span>
+                  <ArrowRight size={16} className="h-arrow muted shrink-0" />
+                </a>
+              </li>
             ))}
-            <a href="/blog/" className="block px-1 pt-1 text-sm text-brand">
-              All posts
-            </a>
-          </div>
+          </ul>
+          <a href="/blog/" className="h-link mt-3 text-sm">
+            All posts <ArrowRight size={14} className="h-arrow" />
+          </a>
         </>
       )}
 
-      <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn-primary mt-10 w-full">
-        Follow @codergallery on Instagram <ArrowUpRight size={16} />
+      <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="h-btn mt-12 w-full justify-center">
+        Follow @codergallery on Instagram <ArrowUpRight size={16} className="h-arrow" />
       </a>
     </div>
   );

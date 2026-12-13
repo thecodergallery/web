@@ -3,12 +3,12 @@
 <head>
   <meta charset="<?php bloginfo('charset'); ?>" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0C1014" />
+  <meta name="theme-color" content="#0F0F0E" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script>(function(){try{var t=localStorage.getItem('cg-theme');document.documentElement.classList.toggle('dark',t?t==='dark':true)}catch(e){}})();</script>
   <?php wp_head(); ?>
 </head>
-<body <?php body_class(); ?>>
+<body <?php body_class('cg-home'); ?>>
 <?php wp_body_open(); ?>
 <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
 <div class="site-grain" aria-hidden="true"></div>
@@ -21,7 +21,7 @@ $cg_ig = 'https://instagram.com/codergallery';
     <?php get_template_part('parts/logo'); ?>
     <div class="hidden items-center gap-1 md:flex">
       <?php foreach ($cg_nav as [$label, $href]) : $active = $label === 'Blog'; ?>
-        <a href="<?php echo esc_attr($href); ?>" class="rounded-full px-3.5 py-2 text-[14.5px] transition <?php echo $active ? 'bg-raised text-foreground' : 'text-fg-2 hover:text-foreground'; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
+        <a href="<?php echo esc_attr($href); ?>" class="rounded-full px-3.5 py-2 text-[14.5px] transition <?php echo $active ? 'bg-[color:var(--h-sunk)] text-foreground' : 'text-fg-2 hover:text-foreground'; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
       <?php endforeach; ?>
     </div>
     <div class="flex items-center gap-1.5">

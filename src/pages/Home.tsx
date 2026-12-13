@@ -1,48 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { registry, type RegistryItem } from '@/registry';
+import { ComponentCard, SAGE, pad } from '@/components/gallery/ComponentCard';
 import ParticleField from '@/registry/components/ParticleField.jsx';
-import { LiveMount } from '@/components/gallery/LiveMount';
 import { Reveal } from '@/components/site/Reveal';
 import { LatestPosts } from '@/components/site/LatestPosts';
 import { INSTAGRAM } from '@/components/site/SiteNav';
 import { useSeo } from '@/lib/useSeo';
 import { courseIndex, lessonCount } from '@/lib/learn';
 
-/* Flat gallery tones used to re-light the demos on this page (the stage is always dark). */
-const SAGE = '#B3C7A6';
-const CLAY = '#D98E6E';
-const TONE: Record<string, string> = { color: SAGE, spotlightColor: SAGE, sparkColor: SAGE, color1: SAGE, color2: CLAY };
-const toned = (item: RegistryItem) => {
-  const v = { ...item.defaults };
-  for (const k of Object.keys(TONE)) if (k in v) v[k] = TONE[k];
-  return v;
-};
-
 const FEATURED = ['split-text', 'border-beam', 'grid-beams', 'scramble-text', 'spotlight-card', 'dock'];
-const pad = (n: number) => String(n).padStart(2, '0');
-
-function Work({ item, n }: { item: RegistryItem; n: number }) {
-  return (
-    <Link to={`/components/${item.slug}`} className="work group block">
-      <div className="frame">
-        <LiveMount className="frame-stage pointer-events-none h-56 sm:h-60">
-          <div className={`absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 ${item.fullBleed ? '' : 'flex items-center justify-center'}`}>
-            {item.preview(toned(item))}
-          </div>
-        </LiveMount>
-      </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <div className="flex items-baseline gap-3">
-          <span className="meta">No. {pad(n)}</span>
-          <h3 className="work-title text-[17px] font-medium tracking-tight">{item.name}</h3>
-        </div>
-        <span className="meta">{item.category}</span>
-      </div>
-      <p className="muted mt-1.5 line-clamp-1 text-sm">{item.tagline}</p>
-    </Link>
-  );
-}
 
 export default function Home() {
   useSeo(
@@ -56,7 +23,7 @@ export default function Home() {
   const hero = registry.find((r) => r.slug === 'particle-field');
 
   return (
-    <div className="cg-home">
+    <div>
       {/* Hero */}
       <section className="container pb-20 pt-32 sm:pt-40">
         <Reveal>
@@ -152,7 +119,7 @@ export default function Home() {
         <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {works.map((item, i) => (
             <Reveal key={item.slug} i={i % 3}>
-              <Work item={item} n={numberOf(item.slug)} />
+              <ComponentCard item={item} n={numberOf(item.slug)} />
             </Reveal>
           ))}
         </div>

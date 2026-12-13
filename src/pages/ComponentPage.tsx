@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, Bot, Code2, Eye, RotateCcw, Terminal } from 'luc
 import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { useSeo } from '@/lib/useSeo';
+import { Reveal } from '@/components/site/Reveal';
+import { pad, toned } from '@/components/gallery/ComponentCard';
 import NotFound from './NotFound';
 
 function ControlField({ c, value, onChange }: { c: Control; value: unknown; onChange: (v: unknown) => void }) {
@@ -13,7 +15,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
       return (
         <label className="block space-y-1.5">
           {label}
-          <input value={String(value)} onChange={(e) => onChange(e.target.value)} className="w-full rounded-lg border border-line-strong bg-background px-3 py-2 text-sm outline-none focus:border-brand" />
+          <input value={String(value)} onChange={(e) => onChange(e.target.value)} className="field-h !rounded-md px-3 py-2 text-sm" />
         </label>
       );
     case 'color':
@@ -34,7 +36,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
             role="switch"
             aria-checked={Boolean(value)}
             onClick={() => onChange(!value)}
-            className={`relative h-6 w-11 rounded-full transition ${value ? 'bg-brand-gradient' : 'bg-overlay'}`}
+            className={`relative h-6 w-11 rounded-full transition ${value ? 'bg-[color:var(--h-accent)]' : 'bg-overlay'}`}
           >
             <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${value ? 'left-[22px]' : 'left-0.5'}`} />
           </button>
@@ -46,7 +48,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
           {label}
           <div className="flex flex-wrap gap-1.5">
             {c.options.map((o) => (
-              <button key={o} onClick={() => onChange(o)} className={`rounded-full border px-3 py-1 text-[13px] transition ${value === o ? 'border-brand bg-brand-tint text-brand' : 'border-line-strong text-fg-2'}`}>
+              <button key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={`tab-h !px-3 !py-1 !text-[13px] ${value === o ? 'is-on' : ''}`}>
                 {o}
               </button>
             ))}
@@ -60,7 +62,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
             {label}
             <span className="font-mono text-xs text-fg-3">{String(value)}</span>
           </span>
-          <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[hsl(var(--brand))]" />
+          <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[color:var(--h-accent)]" />
         </label>
       );
   }
@@ -69,11 +71,11 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
 function CodeBlock({ code }: { code: string }) {
   return (
     <div className="relative">
-      <pre className="code-block max-h-[520px] overflow-auto rounded-xl p-5">
+      <pre className="code-block hl max-h-[520px] overflow-auto rounded p-5">
         <code>{code}</code>
       </pre>
       <div className="absolute right-3 top-3">
-        <CopyButton text={code} className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-white/80 transition hover:bg-white/20" />
+        <CopyButton text={code} className="grid h-8 w-8 place-items-center rounded-md bg-white/10 text-white/80 transition hover:bg-white/20" />
       </div>
     </div>
   );
@@ -82,12 +84,12 @@ function CodeBlock({ code }: { code: string }) {
 export default function ComponentPage() {
   const { slug = '' } = useParams();
   const item = getItem(slug);
-  const [values, setValues] = useState(item?.defaults ?? {});
+  const [values, setValues] = useState(item ? toned(item) : {});
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
   const [file, setFile] = useState(0);
 
   useEffect(() => {
-    setValues(item?.defaults ?? {});
+    setValues(item ? toned(item) : {});
     setTab('preview');
     setFile(0);
   }, [item]);
@@ -104,17 +106,23 @@ export default function ComponentPage() {
   if (!item) return <NotFound />;
 
   return (
-    <div className="container pb-10 pt-32">
-      <Link to="/components" className="inline-flex items-center gap-1.5 text-sm text-fg-2 hover:text-foreground">
-        <ArrowLeft size={15} /> All components
-      </Link>
-
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <div className="mono-label text-brand">{item.category}</div>
-          <h1 className="display mt-2 text-4xl sm:text-5xl">{item.name}</h1>
-          <p className="lede mt-3 max-w-2xl">{item.tagline}</p>
+    <div className="container pb-16 pt-32 sm:pt-36">
+      <Reveal>
+        <div className="rule flex items-center justify-between gap-4 pt-4">
+          <Link to="/components" className="h-link meta !text-[11.5px]">
+            <ArrowLeft size={13} className="h-arrow" /> The collection
+          </Link>
+          <span className="meta">
+            No. {pad(index + 1)} · {item.category}
+          </span>
         </div>
+      </Reveal>
+
+      <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
+        <Reveal i={1}>
+          <h1 className="h-page">{item.name}</h1>
+          <p className="muted mt-4 max-w-2xl text-[1.0625rem] leading-relaxed">{item.tagline}</p>
+        </Reveal>
         <div className="flex flex-wrap gap-2">
           <CopyButton text={aiPrompt(item)} label="Copy prompt for AI" icon={<Bot size={15} />} />
           <CopyButton text={installCommand(item.slug)} label="Copy install command" icon={<Terminal size={15} />} />
@@ -122,7 +130,7 @@ export default function ComponentPage() {
       </div>
 
       {/* Tabs */}
-      <div className="mt-8 flex gap-1 rounded-full border border-line-strong p-1 sm:inline-flex" role="tablist">
+      <div className="mt-10 flex gap-2 sm:inline-flex" role="tablist">
         {(
           [
             ['preview', 'Preview', Eye],
@@ -134,7 +142,7 @@ export default function ComponentPage() {
             role="tab"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm transition ${tab === key ? 'bg-raised font-medium text-foreground' : 'text-fg-2'}`}
+            className="tab-h inline-flex flex-1 items-center justify-center gap-2 !px-5"
           >
             <Icon size={15} /> {label}
           </button>
@@ -143,13 +151,15 @@ export default function ComponentPage() {
 
       {tab === 'preview' ? (
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_300px]">
-          <div className="stage relative h-[460px] overflow-hidden rounded-2xl border border-line-subtle sm:h-[540px]">
+          <div className="frame">
+          <div className="frame-stage relative h-[460px] sm:h-[540px]">
             <div className={`absolute inset-0 ${item.fullBleed ? '' : 'flex items-center justify-center p-6'}`}>{item.preview(values)}</div>
+          </div>
           </div>
           <aside className="panel space-y-5 p-5">
             <div className="flex items-center justify-between">
-              <span className="mono-label text-fg-3">Customise</span>
-              <button onClick={() => setValues(item.defaults)} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
+              <span className="meta">Customise</span>
+              <button onClick={() => setValues(toned(item))} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
                 <RotateCcw size={13} /> Reset
               </button>
             </div>
@@ -161,7 +171,7 @@ export default function ComponentPage() {
       ) : (
         <div className="mt-4 space-y-8">
           <section>
-            <h2 className="text-xl font-semibold">1. Install</h2>
+            <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">I.</span>Install</h2>
             <p className="mt-1 text-sm text-fg-2">With the shadcn CLI in any React project:</p>
             <div className="mt-3">
               <CodeBlock code={installCommand(item.slug)} />
@@ -169,10 +179,10 @@ export default function ComponentPage() {
             <p className="mt-3 text-sm text-fg-2">Or copy the two files below into your project. No other dependencies.</p>
           </section>
           <section>
-            <h2 className="text-xl font-semibold">2. Source</h2>
+            <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">II.</span>Source</h2>
             <div className="mt-3 flex gap-2">
               {item.files.map((f, i) => (
-                <button key={f.name} onClick={() => setFile(i)} className={`rounded-full border px-3.5 py-1.5 font-mono text-[13px] ${file === i ? 'border-brand bg-brand-tint text-brand' : 'border-line-strong text-fg-2'}`}>
+                <button key={f.name} onClick={() => setFile(i)} aria-pressed={file === i} className={`tab-h !py-1.5 font-mono !text-[13px] ${file === i ? 'is-on' : ''}`}>
                   {f.name}
                 </button>
               ))}
@@ -184,22 +194,22 @@ export default function ComponentPage() {
         </div>
       )}
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Usage</h2>
+      <section className="rule mt-14 pt-10">
+        <h2 className="text-2xl font-medium tracking-tight">Usage</h2>
         <p className="mt-1 text-sm text-fg-2">Updates as you change the controls in Preview.</p>
         <div className="mt-3">
           <CodeBlock code={usage} />
         </div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-semibold">Props</h2>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-line-subtle">
+      <section className="mt-14">
+        <h2 className="text-2xl font-medium tracking-tight">Props</h2>
+        <div className="panel-h mt-4 overflow-x-auto">
           <table className="w-full min-w-[620px] text-left text-sm">
-            <thead className="bg-raised text-fg-2">
+            <thead>
               <tr>
                 {['Prop', 'Type', 'Default', 'Description'].map((h) => (
-                  <th key={h} className="px-4 py-3 font-medium">
+                  <th key={h} className="meta px-4 py-3 font-normal">
                     {h}
                   </th>
                 ))}
@@ -208,7 +218,7 @@ export default function ComponentPage() {
             <tbody>
               {item.props.map(([name, type, def, desc]) => (
                 <tr key={name} className="border-t border-line-subtle">
-                  <td className="px-4 py-3 font-mono text-[13px] text-brand">{name}</td>
+                  <td className="px-4 py-3 font-mono text-[13px]" style={{ color: 'var(--h-accent)' }}>{name}</td>
                   <td className="px-4 py-3 font-mono text-[13px] text-fg-2">{type}</td>
                   <td className="px-4 py-3 font-mono text-[13px] text-fg-2">{def}</td>
                   <td className="px-4 py-3 text-fg-2">{desc}</td>
@@ -219,12 +229,12 @@ export default function ComponentPage() {
         </div>
       </section>
 
-      <Link to={`/components/${next.slug}`} className="card-spot group mt-12 flex items-center justify-between p-6">
+      <Link to={`/components/${next.slug}`} className="work group rule-2 mt-16 flex items-center justify-between pt-8">
         <div>
-          <div className="mono-label text-fg-3">Next component</div>
-          <div className="mt-1 text-xl font-semibold">{next.name}</div>
+          <div className="meta">Next work · No. {pad(registry.indexOf(next) + 1)}</div>
+          <div className="work-title h-title mt-3">{next.name}</div>
         </div>
-        <ArrowRight className="text-fg-3 transition group-hover:translate-x-1 group-hover:text-brand" />
+        <ArrowRight size={28} className="h-arrow muted" />
       </Link>
     </div>
   );

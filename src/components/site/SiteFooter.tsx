@@ -24,17 +24,17 @@ export function SiteFooter() {
     },
   ];
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line-subtle">
+    <footer className="relative mt-24 overflow-hidden border-t border-[color:var(--h-line-2)]">
       <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm text-fg-2">
+          <p className="muted mt-4 max-w-xs text-sm">
             {registry.length} free animated React components, beginner lessons and a playground. Copy, paste, ship.
           </p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <div className="mono-label text-fg-3">{c.title}</div>
+            <div className="meta">{c.title}</div>
             <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map((l) => (
                 <li key={l.label}>
