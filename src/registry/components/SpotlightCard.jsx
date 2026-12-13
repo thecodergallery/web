@@ -10,6 +10,7 @@ export default function SpotlightCard({
   spotlightColor = 'rgba(255, 138, 61, 0.22)',
   size = 380, // glow diameter in px
   className = '',
+  style = {},
   ...rest
 }) {
   const ref = useRef(null);
@@ -27,8 +28,8 @@ export default function SpotlightCard({
       ref={ref}
       onPointerMove={handleMove}
       className={`spotlight-card ${className}`}
-      style={{ '--spot-color': spotlightColor, '--spot-size': `${size}px` }}
       {...rest}
+      style={{ ...style, '--spot-color': spotlightColor, '--spot-size': `${size}px` }}
     >
       {children}
     </div>

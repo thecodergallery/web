@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Bot, SlidersHorizontal, Terminal } from 'lucide-react';
+import { ArrowRight, AtSign, Bot, SlidersHorizontal, Terminal } from 'lucide-react';
 import meta from '@/registry/meta.json';
 import { aiPrompt, installCommand, registry, type RegistryItem } from '@/registry';
 import { ComponentCard } from '@/components/gallery/ComponentCard';
@@ -8,7 +8,7 @@ import { CopyButton } from '@/components/gallery/CopyButton';
 import { Exhibition } from '@/components/site/Exhibition';
 import { Reveal } from '@/components/site/Reveal';
 import { LatestPosts } from '@/components/site/LatestPosts';
-import { INSTAGRAM } from '@/components/site/SiteNav';
+import { InstagramProof } from '@/components/site/InstagramProof';
 import { useSeo } from '@/lib/useSeo';
 import { courseIndex, lessonCount } from '@/lib/learn';
 
@@ -58,7 +58,21 @@ export default function Home() {
                 Open the playground <ArrowRight size={15} className="h-arrow" />
               </Link>
             </div>
-            <p className="enter meta mt-10 flex flex-wrap items-center gap-x-3 gap-y-2" style={{ ['--i' as string]: 4 }}>
+            <a
+              href="https://instagram.com/codergallery"
+              target="_blank"
+              rel="noreferrer"
+              className="enter work group mt-10 inline-flex items-center gap-3"
+              style={{ ['--i' as string]: 4 }}
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-[color:var(--h-line-2)]">
+                <AtSign size={16} />
+              </span>
+              <span className="text-[15px]">
+                <span className="work-title font-medium">138K developers</span> <span className="muted">follow @codergallery</span>
+              </span>
+            </a>
+            <p className="enter meta mt-6 flex flex-wrap items-center gap-x-3 gap-y-2" style={{ ['--i' as string]: 5 }}>
               <span>Works with</span>
               <span className="chip-h">Cursor</span>
               <span className="chip-h">Claude</span>
@@ -80,7 +94,7 @@ export default function Home() {
             {[
               [String(registry.length), 'Components'],
               [String(lessons), 'Free lessons'],
-              ['138K', 'On Instagram'],
+              ['4', 'Code versions each'],
               ['$0', 'Price, forever'],
             ].map(([n, label], i) => (
               <div key={label} className={`py-7 ${i ? 'md:border-l md:border-[color:var(--h-line)] md:pl-7' : ''} ${i % 2 ? 'border-l border-[color:var(--h-line)] pl-6 md:pl-7' : ''}`}>
@@ -145,7 +159,7 @@ export default function Home() {
                 From gallery <em>to your app.</em>
               </h2>
             </div>
-            <p className="muted max-w-sm">No package to add and nothing to configure. Each piece is one JSX file and one CSS file, yours to keep.</p>
+            <p className="muted max-w-sm">No package to add and nothing to configure. Pick JavaScript or TypeScript, plain CSS or Tailwind; the code is yours to keep.</p>
           </div>
         </Reveal>
 
@@ -250,22 +264,7 @@ export default function Home() {
 
       <LatestPosts />
 
-      {/* Instagram */}
-      <section className="container pb-8 pt-8">
-        <Reveal>
-          <div className="rule-2 grid grid-cols-1 items-end gap-8 pt-14 md:grid-cols-[1.4fr_1fr]">
-            <h2 className="h-title">
-              A new piece <em>every week.</em>
-            </h2>
-            <div className="md:justify-self-end">
-              <p className="muted max-w-sm">Each drop goes out on Instagram first, with the code here. Join 138K developers following along.</p>
-              <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="h-btn mt-6">
-                Follow @codergallery <ArrowUpRight size={16} className="h-arrow" />
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <InstagramProof />
     </div>
   );
 }

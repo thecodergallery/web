@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Bot, Code2, Eye, RotateCcw, Terminal } from 'lucide-react';
-import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Bot, Code2, Eye, Heart, LayoutList, RotateCcw, Terminal, X } from 'lucide-react';
+import { aiPrompt, filesFor, getItem, installCommand, registry, type Control } from '@/registry';
+import { ComponentSidebar } from '@/components/gallery/ComponentSidebar';
+import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
+import { useFlavor } from '@/lib/flavor';
+import { useFavorites } from '@/lib/favorites';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { ColorPicker } from '@/components/gallery/ColorPicker';
 import { useSeo } from '@/lib/useSeo';
@@ -85,12 +89,18 @@ export default function ComponentPage() {
   const [values, setValues] = useState(item ? toned(item) : {});
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
   const [file, setFile] = useState(0);
+  const [flavor, setFlavor] = useFlavor();
+  const { isFav, toggle } = useFavorites();
+  const [browse, setBrowse] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     setValues(item ? toned(item) : {});
     setTab('preview');
     setFile(0);
+    setBrowse(false);
   }, [item]);
+  useEffect(() => setFile(0), [flavor.lang, flavor.styling]);
 
   useSeo(
     item ? `${item.name}: free animated React component | CoderGallery` : 'Component not found | CoderGallery',
@@ -100,30 +110,98 @@ export default function ComponentPage() {
 
   const index = registry.findIndex((r) => r.slug === slug);
   const next = registry[(index + 1) % registry.length];
+  const prev = registry[(index - 1 + registry.length) % registry.length];
   const usage = useMemo(() => (item ? item.usage(values, item.defaults) : ''), [item, values]);
+  const files = item ? filesFor(item, flavor) : [];
+
+  // ← / → move between works (ignored while typing)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || t.getAttribute('role') === 'slider') return;
+      if (e.key === 'ArrowRight') navigate(`/components/${next.slug}`);
+      if (e.key === 'ArrowLeft') navigate(`/components/${prev.slug}`);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navigate, next.slug, prev.slug]);
+
+  useEffect(() => {
+    if (!browse) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setBrowse(false);
+    window.addEventListener('keydown', esc);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', esc);
+      document.body.style.overflow = '';
+    };
+  }, [browse]);
+
   if (!item) return <NotFound />;
+  const fav = isFav(item.slug);
 
   return (
     <div className="container pb-16 pt-32 sm:pt-36">
+      <div className="grid gap-12 lg:grid-cols-[208px_minmax(0,1fr)]">
+      <aside className="hidden lg:block">
+        <div className="side-scroll sticky top-28 max-h-[calc(100vh-8.5rem)] overflow-y-auto pb-8 pr-2">
+          <ComponentSidebar current={item.slug} />
+        </div>
+      </aside>
+
+      {browse && (
+        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="All components">
+          <button type="button" className="absolute inset-0 bg-black/50" aria-label="Close" onClick={() => setBrowse(false)} />
+          <div className="sheet-h absolute inset-y-0 left-0 w-[86%] max-w-[340px] overflow-y-auto p-5 pt-6">
+            <div className="mb-5 flex items-center justify-between">
+              <span className="meta">The collection</span>
+              <button type="button" onClick={() => setBrowse(false)} className="exh-btn" aria-label="Close">
+                <X size={15} />
+              </button>
+            </div>
+            <ComponentSidebar current={item.slug} onNavigate={() => setBrowse(false)} />
+          </div>
+        </div>
+      )}
+
+      <div className="min-w-0">
       <Reveal>
         <div className="rule flex items-center justify-between gap-4 pt-4">
           <Link to="/components" className="h-link meta !text-[11.5px]">
             <ArrowLeft size={13} className="h-arrow" /> The collection
           </Link>
-          <span className="meta">
-            No. {pad(index + 1)} · {item.category}
+          <span className="flex items-center gap-4">
+            <button type="button" onClick={() => setBrowse(true)} className="h-link meta !text-[11.5px] lg:!hidden">
+              <LayoutList size={13} /> All {registry.length}
+            </button>
+            <span className="meta hidden sm:inline">
+              No. {pad(index + 1)} · {item.category}
+            </span>
           </span>
         </div>
       </Reveal>
 
       <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
         <Reveal i={1}>
-          <h1 className="h-page">{item.name}</h1>
+          <div className="flex items-center gap-4">
+            <h1 className="h-page">{item.name}</h1>
+            <button
+              type="button"
+              onClick={() => toggle(item.slug)}
+              aria-pressed={fav}
+              aria-label={fav ? 'Remove from favourites' : 'Add to favourites'}
+              title={fav ? 'Remove from favourites' : 'Add to favourites'}
+              className={`fav-h ${fav ? 'is-on' : ''}`}
+            >
+              <Heart size={18} className={fav ? 'fill-current' : ''} />
+            </button>
+          </div>
           <p className="muted mt-4 max-w-2xl text-[1.0625rem] leading-relaxed">{item.tagline}</p>
         </Reveal>
-        <div className="flex flex-wrap gap-2">
-          <CopyButton text={aiPrompt(item)} label="Copy prompt for AI" icon={<Bot size={15} />} />
-          <CopyButton text={installCommand(item.slug)} label="Copy install command" icon={<Terminal size={15} />} />
+        <div className="flex flex-wrap items-center gap-2">
+          <FlavorSwitch value={flavor} onChange={setFlavor} className="mr-1" />
+          <CopyButton text={aiPrompt(item, flavor)} label="Copy prompt for AI" icon={<Bot size={15} />} />
+          <CopyButton text={installCommand(item.slug, flavor)} label="Copy install command" icon={<Terminal size={15} />} />
         </div>
       </div>
 
@@ -169,24 +247,33 @@ export default function ComponentPage() {
       ) : (
         <div className="mt-4 space-y-8">
           <section>
-            <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">I.</span>Install</h2>
-            <p className="mt-1 text-sm text-fg-2">With the shadcn CLI in any React project:</p>
-            <div className="mt-3">
-              <CodeBlock code={installCommand(item.slug)} />
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">I.</span>Install</h2>
+                <p className="mt-1 text-sm text-fg-2">
+                  With the shadcn CLI in any React project{flavor.styling === 'tw' ? ' that uses Tailwind CSS (v3 or v4)' : ''}:
+                </p>
+              </div>
+              <FlavorSwitch value={flavor} onChange={setFlavor} />
             </div>
-            <p className="mt-3 text-sm text-fg-2">Or copy the two files below into your project. No other dependencies.</p>
+            <div className="mt-3">
+              <CodeBlock code={installCommand(item.slug, flavor)} />
+            </div>
+            <p className="mt-3 text-sm text-fg-2">
+              Or copy {files.length > 1 ? `the ${files.length} files` : 'the file'} below into your project. No other dependencies.
+            </p>
           </section>
           <section>
             <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">II.</span>Source</h2>
             <div className="mt-3 flex gap-2">
-              {item.files.map((f, i) => (
+              {files.map((f, i) => (
                 <button key={f.name} onClick={() => setFile(i)} aria-pressed={file === i} className={`tab-h !py-1.5 font-mono !text-[13px] ${file === i ? 'is-on' : ''}`}>
                   {f.name}
                 </button>
               ))}
             </div>
             <div className="mt-3">
-              <CodeBlock code={item.files[file].code} />
+              <CodeBlock code={(files[file] ?? files[0]).code} />
             </div>
           </section>
         </div>
@@ -227,13 +314,27 @@ export default function ComponentPage() {
         </div>
       </section>
 
-      <Link to={`/components/${next.slug}`} className="work group rule-2 mt-16 flex items-center justify-between pt-8">
-        <div>
-          <div className="meta">Next work · No. {pad(registry.indexOf(next) + 1)}</div>
-          <div className="work-title h-title mt-3">{next.name}</div>
-        </div>
-        <ArrowRight size={28} className="h-arrow muted" />
-      </Link>
+      <div className="rule-2 mt-16 grid gap-8 pt-8 sm:grid-cols-2">
+        <Link to={`/components/${prev.slug}`} className="work group flex items-center gap-5">
+          <ArrowLeft size={24} className="muted shrink-0" />
+          <div>
+            <div className="meta">Previous · No. {pad(registry.indexOf(prev) + 1)}</div>
+            <div className="work-title mt-2 text-2xl font-medium tracking-tight sm:text-3xl">{prev.name}</div>
+          </div>
+        </Link>
+        <Link to={`/components/${next.slug}`} className="work group flex items-center justify-end gap-5 text-right">
+          <div>
+            <div className="meta">Next · No. {pad(registry.indexOf(next) + 1)}</div>
+            <div className="work-title mt-2 text-2xl font-medium tracking-tight sm:text-3xl">{next.name}</div>
+          </div>
+          <ArrowRight size={24} className="h-arrow muted shrink-0" />
+        </Link>
+      </div>
+      <p className="meta mt-6 hidden text-center lg:block">
+        Tip: <kbd className="kbd-h inline-grid">←</kbd> <kbd className="kbd-h inline-grid">→</kbd> to move between works · <kbd className="kbd-h inline-grid">/</kbd> to search
+      </p>
+      </div>
+      </div>
     </div>
   );
 }

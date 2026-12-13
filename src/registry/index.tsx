@@ -588,15 +588,48 @@ export const registry: RegistryItem[] = meta.items.map((m) => ({
 export const getItem = (slug: string) => registry.find((r) => r.slug === slug);
 
 export const SITE_URL = 'https://codergallery.com';
-export const installCommand = (slug: string) => `npx shadcn@latest add ${SITE_URL}/r/${slug}.json`;
 
-export function aiPrompt(item: RegistryItem) {
-  const files = item.files.map((f) => `--- ${f.name} ---\n${f.code.trim()}`).join('\n\n');
+/* Every component ships in four flavours. JS + CSS is the source the site runs; the others live in /flavors
+   (TS + CSS and TS + Tailwind written by hand, JS + Tailwind generated from TS + Tailwind by scripts/gen-flavors.mjs). */
+export type Lang = 'js' | 'ts';
+export type Styling = 'css' | 'tw';
+export interface Flavor {
+  lang: Lang;
+  styling: Styling;
+}
+export const DEFAULT_FLAVOR: Flavor = { lang: 'js', styling: 'css' };
+const flavorRaw = import.meta.glob('/flavors/*/*.{tsx,jsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+/** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw'. */
+export const flavorSuffix = (f: Flavor) => `${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
+
+export function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR): { name: string; code: string }[] {
+  if (f.lang === 'js' && f.styling === 'css') return item.files;
+  const ext = f.lang === 'ts' ? 'tsx' : 'jsx';
+  const dir = `${f.lang}-${f.styling}`;
+  const main = { name: `${item.file}.${ext}`, code: flavorRaw[`/flavors/${dir}/${item.file}.${ext}`] ?? '' };
+  return f.styling === 'css' ? [main, item.files[1]] : [main];
+}
+
+export const installCommand = (slug: string, f: Flavor = DEFAULT_FLAVOR) => `npx shadcn@latest add ${SITE_URL}/r/${slug}${flavorSuffix(f)}.json`;
+
+export function aiPrompt(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
+  const list = filesFor(item, f);
+  const files = list.map((x) => `--- ${x.name} ---\n${x.code.trim()}`).join('\n\n');
+  const where = list.length > 1 ? `these ${list.length} files exactly as written, next to each other` : 'this file exactly as written';
+  const notes = [
+    '- It has zero dependencies besides React, and it respects prefers-reduced-motion.',
+    f.styling === 'tw'
+      ? '- It is styled with Tailwind CSS (works with v3 and v4). My project must have Tailwind set up; keep the class names as they are. The small <style> block inside holds keyframes Tailwind cannot express.'
+      : "- Keep the CSS file next to the component and don't change the CSS class names.",
+    f.lang === 'ts' ? '- It is written in TypeScript with typed props; keep the types.' : '- If my project uses TypeScript, ask for the TypeScript version instead of converting it.',
+    "- Don't change the animation logic.",
+  ].join('\n');
   return `Add the "${item.name}" React component from CoderGallery (${SITE_URL}/components/${item.slug}) to my project.
 
 What it does: ${item.tagline}
 
-1. Create these two files exactly as written, next to each other (for example in src/components/${item.file}/):
+1. Create ${where} (for example in src/components/${item.file}/):
 
 ${files}
 
@@ -605,7 +638,5 @@ ${files}
 ${item.usage(item.defaults, item.defaults)}
 
 Notes:
-- It has zero dependencies besides React, and it respects prefers-reduced-motion.
-- If my project uses TypeScript, keep the .jsx file as is or convert it to .tsx with typed props.
-- Don't change the animation logic or the CSS class names.`;
+${notes}`;
 }
