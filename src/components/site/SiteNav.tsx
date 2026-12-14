@@ -41,7 +41,7 @@ export function SiteNav() {
         <div className="hidden items-center gap-1 md:flex">
           {NAV.map((n) =>
             n.external ? (
-              <a key={n.to} href={n.to} className="rounded-full px-3.5 py-2 text-[14.5px] text-fg-2 transition hover:text-foreground">
+              <a key={n.to} href={n.to} className="whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] text-fg-2 transition hover:text-foreground lg:px-3.5">
                 {n.label}
               </a>
             ) : (
