@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Bot, Code2, Eye, Heart, LayoutList, RotateCcw, Terminal, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bot, Code2, Eye, Heart, LayoutList, Monitor, RotateCcw, Smartphone, Terminal, X } from 'lucide-react';
 import { aiPrompt, filesFor, getItem, installCommand, registry, type Control } from '@/registry';
 import { ComponentSidebar } from '@/components/gallery/ComponentSidebar';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
@@ -92,6 +92,7 @@ export default function ComponentPage() {
   const [flavor, setFlavor] = useFlavor();
   const { isFav, toggle } = useFavorites();
   const [browse, setBrowse] = useState(false);
+  const [device, setDevice] = useState<'desktop' | 'phone'>('desktop');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -99,6 +100,7 @@ export default function ComponentPage() {
     setTab('preview');
     setFile(0);
     setBrowse(false);
+    setDevice('desktop');
   }, [item]);
   useEffect(() => setFile(0), [flavor.lang, flavor.styling]);
 
@@ -224,8 +226,51 @@ export default function ComponentPage() {
           </button>
         ))}
       </div>
+      {item.section && tab === 'preview' && (
+        <div className="mt-4 flex gap-2 sm:ml-3 sm:mt-0 sm:inline-flex" role="group" aria-label="Preview size">
+          {(
+            [
+              ['desktop', 'Desktop', Monitor],
+              ['phone', 'Phone', Smartphone],
+            ] as const
+          ).map(([key, label, Icon]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={device === key}
+              onClick={() => setDevice(key)}
+              className={`tab-h inline-flex flex-1 items-center justify-center gap-2 !px-4 ${device === key ? 'is-on' : ''}`}
+            >
+              <Icon size={15} /> {label}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {tab === 'preview' ? (
+      {tab === 'preview' && item.section ? (
+        <div className="mt-4 space-y-4">
+          <div className="frame">
+            <div className="frame-stage relative h-[560px] sm:h-[680px]">
+              <div className={`absolute inset-y-0 left-1/2 -translate-x-1/2 transition-[width] duration-300 ${device === 'phone' ? 'w-[390px] max-w-full border-x border-white/10' : 'w-full'}`}>
+                {item.preview(values)}
+              </div>
+            </div>
+          </div>
+          <aside className="panel p-5">
+            <div className="flex items-center justify-between">
+              <span className="meta">Customise</span>
+              <button onClick={() => setValues(toned(item))} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
+                <RotateCcw size={13} /> Reset
+              </button>
+            </div>
+            <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+              {item.controls.map((c) => (
+                <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
+              ))}
+            </div>
+          </aside>
+        </div>
+      ) : tab === 'preview' ? (
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_300px]">
           <div className="frame">
           <div className="frame-stage relative h-[460px] sm:h-[540px]">

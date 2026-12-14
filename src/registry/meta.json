@@ -1,6 +1,12 @@
 {
-  "categories": ["Backgrounds", "Text Animations", "Cards & UI", "Scroll & Cursor"],
+  "categories": ["Sections", "Backgrounds", "Text Animations", "Cards & UI", "Scroll & Cursor"],
   "items": [
+    { "slug": "terminal-hero", "name": "Terminal Hero", "file": "TerminalHero", "category": "Sections", "isNew": true, "tagline": "A hero section: your headline and buttons beside a terminal that replays the install, command by command." },
+    { "slug": "departure-board-hero", "name": "Departure Board Hero", "file": "DepartureBoardHero", "category": "Sections", "isNew": true, "tagline": "A hero with a giant split-flap headline that flips through your words, under a live departures clock." },
+    { "slug": "glyph-hero", "name": "Glyph Hero", "file": "GlyphHero", "category": "Sections", "isNew": true, "tagline": "A centred hero with an email signup over a living ASCII field that clears behind the headline." },
+    { "slug": "product-reveal-hero", "name": "Product Reveal Hero", "file": "ProductRevealHero", "category": "Sections", "isNew": true, "tagline": "A launch hero: scroll and your product screenshot grows from under the headline until it fills the screen." },
+    { "slug": "contour-cta", "name": "Contour CTA Banner", "file": "ContourCTA", "category": "Sections", "isNew": true, "tagline": "A bold call-to-action banner over a slowly shifting topographic map. The cursor raises a hill." },
+    { "slug": "keycap-cta", "name": "Keycap CTA", "file": "KeycapCTA", "category": "Sections", "isNew": true, "tagline": "A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up." },
     { "slug": "liquid-gradient", "name": "Liquid Gradient", "file": "LiquidGradient", "category": "Backgrounds", "isNew": true, "tagline": "A flowing, film-grain gradient painted on the GPU. Follows the cursor like liquid." },
     { "slug": "particle-field", "name": "Particle Field", "file": "ParticleField", "category": "Backgrounds", "isNew": true, "tagline": "A living constellation: particles drift, link up and scatter away from the cursor." },
     { "slug": "grid-beams", "name": "Grid Beams", "file": "GridBeams", "category": "Backgrounds", "isNew": true, "tagline": "A blueprint grid with beams of light racing along its lines. Pure CSS." },

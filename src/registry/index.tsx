@@ -4,18 +4,23 @@ import Aurora from './components/Aurora.jsx';
 import BorderBeam from './components/BorderBeam.jsx';
 import CardStack from './components/CardStack.jsx';
 import ClickSpark from './components/ClickSpark.jsx';
+import ContourCTA from './components/ContourCTA.jsx';
 import ContourMap from './components/ContourMap.jsx';
+import DepartureBoardHero from './components/DepartureBoardHero.jsx';
 import Dock from './components/Dock.jsx';
 import DotMatrix from './components/DotMatrix.jsx';
 import ElasticLetters from './components/ElasticLetters.jsx';
 import ExpandingPanels from './components/ExpandingPanels.jsx';
 import FollowCursor from './components/FollowCursor.jsx';
 import GlyphField from './components/GlyphField.jsx';
+import GlyphHero from './components/GlyphHero.jsx';
 import GridBeams from './components/GridBeams.jsx';
 import LiquidGradient from './components/LiquidGradient.jsx';
+import KeycapCTA from './components/KeycapCTA.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
+import ProductRevealHero from './components/ProductRevealHero.jsx';
 import RotatingText from './components/RotatingText.jsx';
 import ScrambleText from './components/ScrambleText.jsx';
 import ScrollHighlight from './components/ScrollHighlight.jsx';
@@ -26,6 +31,7 @@ import SpotlightCard from './components/SpotlightCard.jsx';
 import StackScroll from './components/StackScroll.jsx';
 import TactileKeys from './components/TactileKeys.jsx';
 import Terminal from './components/Terminal.jsx';
+import TerminalHero from './components/TerminalHero.jsx';
 import TileTrail from './components/TileTrail.jsx';
 import TiltCard from './components/TiltCard.jsx';
 import Typewriter from './components/Typewriter.jsx';
@@ -53,6 +59,8 @@ export interface RegistryItem {
   tagline: string;
   isNew?: boolean;
   fullBleed?: boolean;
+  /** A whole page section: previewed full width, with a phone view. */
+  section?: boolean;
   defaults: Values;
   controls: Control[];
   props: PropRow[];
@@ -173,9 +181,245 @@ function ZoomRevealDemo(props: Values) {
   );
 }
 
+/* Sections preview as a small scrolling page, in the section's own page colour. */
+const pageBg = (v: Values) => (v.theme === 'light' ? '#F4F1EA' : INK);
+function SectionDemo({ v, center = false, children }: { v: Values; center?: boolean; children: ReactNode }) {
+  return (
+    <div className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(v) }}>
+      <div className={center ? 'flex min-h-full flex-col justify-center' : 'h-full'}>{children}</div>
+    </div>
+  );
+}
+
+function ProductRevealDemo(props: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+      <ProductRevealHero {...props} scrollContainer={ref} />
+      <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
+        The page carries on
+      </div>
+    </div>
+  );
+}
+
+const sectionCommon: Control[] = [
+  { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
+  { prop: 'accent', type: 'color', label: 'Accent' },
+];
+const themeRows: PropRow[] = [
+  ['theme', "'dark' | 'light'", "'dark'", 'Colour theme. Both use flat colours.'],
+  ['accent', 'string', "'#B3C7A6'", 'Accent colour for dots, highlights and buttons.'],
+];
+const buttonRows: PropRow[] = [
+  ['primaryLabel', 'string', '—', 'Main button text. Empty hides it.'],
+  ['primaryHref', 'string', "'#'", 'Main button link.'],
+  ['secondaryLabel', 'string', '—', 'Second button text. Empty hides it.'],
+  ['secondaryHref', 'string', "'#'", 'Second button link.'],
+];
+const heroHeight: PropRow = ['height', 'string', "'100svh'", 'Minimum height of the section.'];
+
 type Def = Omit<RegistryItem, 'slug' | 'name' | 'file' | 'category' | 'tagline' | 'isNew' | 'files'>;
 
 const defs: Record<string, Def> = {
+  'terminal-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      { prop: 'typeSpeed', type: 'range', label: 'Typing (ms per letter)', min: 15, max: 120, step: 1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Version 2.0 is out'", 'Small pill above the headline.'],
+      ['title', 'string', "'Ship your next idea tonight.'", 'The headline.'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ...buttonRows,
+      ['note', 'string', '—', 'Small print under the buttons.'],
+      ['lines', 'string[]', '—', 'Terminal lines. "$ " types a command, "✓ " is a success, "# " a quiet note.'],
+      ['terminalTitle', 'string', "'zsh'", 'Text in the terminal title bar.'],
+      ['typeSpeed', 'number', '42', 'Ms per typed letter.'],
+      ...themeRows,
+      heroHeight,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <TerminalHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import TerminalHero from './TerminalHero';
+
+<TerminalHero${changed(v, d)}
+  lines={[
+    '$ npm create tiny-app@latest',
+    '$ cd tiny-app && npm install',
+    '✓ ready in 212 ms',
+  ]}
+/>`,
+  },
+  'departure-board-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'lead', type: 'text', label: 'Line above the board' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      { prop: 'interval', type: 'range', label: 'Hold (ms)', min: 800, max: 6000, step: 100 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['lead', 'string', "'Your team is cleared to'", 'The line above the board.'],
+      ['words', 'string[]', "['SHIP', 'LAUNCH', 'GROW', 'SCALE']", 'Words the board flips through.'],
+      ['board', 'string', "'Departures'", 'Label at the top left.'],
+      ['status', 'string', "'On time'", 'Status next to the live clock.'],
+      ['text', 'string', '—', 'The paragraph under the board.'],
+      ...buttonRows,
+      ['interval', 'number', '2600', 'Ms a word stays after it lands.'],
+      ['stepMs', 'number', '55', 'Ms per flip.'],
+      ...themeRows,
+      heroHeight,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <DepartureBoardHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import DepartureBoardHero from './DepartureBoardHero';
+
+<DepartureBoardHero${changed(v, d)}
+  words={['SHIP', 'LAUNCH', 'GROW', 'SCALE']}
+/>`,
+  },
+  'glyph-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      { prop: 'cellSize', type: 'range', label: 'Glyph size (px)', min: 8, max: 28, step: 1 },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 3, step: 0.1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Private beta'", 'Small pill above the headline.'],
+      ['title', 'string', "'Software that feels alive.'", 'The headline.'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ['placeholder', 'string', "'you@company.com'", 'Email field placeholder.'],
+      ['buttonLabel', 'string', "'Join the list'", 'Signup button text.'],
+      ['successText', 'string', '—', 'Shown after someone signs up.'],
+      ['note', 'string', '—', 'Small print under the form.'],
+      ['onSubmit', '(email) => void', 'null', 'Called with the email. May return a Promise.'],
+      ['chars', 'string', "' .:-=+*#%@'", 'Glyphs from light to dense.'],
+      ['cellSize', 'number', '14', 'Px per glyph.'],
+      ['speed', 'number', '1', 'Animation speed. 0 stops it.'],
+      ...themeRows,
+      heroHeight,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <GlyphHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import GlyphHero from './GlyphHero';
+
+<GlyphHero${changed(v, d)}
+  onSubmit={(email) => fetch('/api/waitlist', { method: 'POST', body: email })}
+/>`,
+  },
+  'product-reveal-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Every number, finally in one place.', primaryLabel: 'Try it free', length: 2, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      { prop: 'length', type: 'range', label: 'Scroll length (screens)', min: 1, max: 4, step: 0.5 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['children', 'ReactNode', 'sample dashboard', 'Your screenshot or product UI. An <img> fills the frame.'],
+      ['eyebrow', 'string', "'New: Reports 2.0'", 'Small pill above the headline.'],
+      ['title', 'string', '—', 'The headline.'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ...buttonRows,
+      ['length', 'number', '2', 'Screens of scrolling the reveal takes.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => <ProductRevealDemo {...v} />,
+    usage: (v, d) => `import ProductRevealHero from './ProductRevealHero';
+
+<ProductRevealHero${changed(v, d)}>
+  <img src="/screenshot.png" alt="The app's dashboard" />
+</ProductRevealHero>`,
+  },
+  'contour-cta': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Ready when you are.', primaryLabel: 'Start building', levels: 14, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      { prop: 'levels', type: 'range', label: 'Contour lines', min: 4, max: 30, step: 1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Get started'", 'Small label above the heading.'],
+      ['title', 'string', "'Ready when you are.'", 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ...buttonRows,
+      ['levels', 'number', '14', 'Number of contour lines.'],
+      ['speed', 'number', '1', 'How fast the map shifts. 0 stops it.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Dark: an accent card with ink lines. Light: an ink card with accent lines.'],
+      ['accent', 'string', "'#B3C7A6'", 'Card colour (dark) or line colour (light).'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <ContourCTA {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import ContourCTA from './ContourCTA';
+
+<ContourCTA${changed(v, d)} />`,
+  },
+  'keycap-cta': {
+    section: true,
+    fullBleed: true,
+    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'word', type: 'text', label: 'Keys' },
+      { prop: 'primaryLabel', type: 'text', label: 'Enter key text' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Ready when you are'", 'Small label above the keys.'],
+      ['word', 'string', "'SHIP IT'", 'Letters on the keys. Keys after a space use the accent colour.'],
+      ['text', 'string', '—', 'The paragraph under the keys.'],
+      ['primaryLabel', 'string', "'Start building'", 'Text on the Enter key button.'],
+      ['primaryHref', 'string', "'#'", 'Where the Enter key goes.'],
+      ['keyboard', 'boolean', 'true', 'Press keys along with the real keyboard while the section is on screen.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <KeycapCTA {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import KeycapCTA from './KeycapCTA';
+
+<KeycapCTA${changed(v, d)}
+  primaryHref="/signup"
+/>`,
+  },
   'liquid-gradient': {
     fullBleed: true,
     defaults: { color1: '#FF8A3D', color2: '#FF3D8B', color3: '#7C5CFF', background: '#0C1014', speed: 1, grain: 0.08, interactive: true },
