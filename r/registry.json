@@ -2164,6 +2164,842 @@
       ]
     },
     {
+      "name": "how-it-works-steps",
+      "type": "registry:component",
+      "title": "How It Works Steps",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-steps-ts",
+      "type": "registry:component",
+      "title": "How It Works Steps (TypeScript + CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-steps-tw",
+      "type": "registry:component",
+      "title": "How It Works Steps (JavaScript + Tailwind CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-steps-ts-tw",
+      "type": "registry:component",
+      "title": "How It Works Steps (TypeScript + Tailwind CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget",
+      "type": "registry:component",
+      "title": "Booking Widget",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-ts",
+      "type": "registry:component",
+      "title": "Booking Widget (TypeScript + CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-tw",
+      "type": "registry:component",
+      "title": "Booking Widget (JavaScript + Tailwind CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-ts-tw",
+      "type": "registry:component",
+      "title": "Booking Widget (TypeScript + Tailwind CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "restaurant-menu",
+      "type": "registry:component",
+      "title": "Restaurant Menu",
+      "description": "A menu with sliding category tabs, vegetarian, vegan and gluten free filters, and dotted lines to each price.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/restaurant-menu",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RestaurantMenu/RestaurantMenu.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/RestaurantMenu/RestaurantMenu.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "restaurant-menu-ts",
+      "type": "registry:component",
+      "title": "Restaurant Menu (TypeScript + CSS)",
+      "description": "A menu with sliding category tabs, vegetarian, vegan and gluten free filters, and dotted lines to each price.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/restaurant-menu",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RestaurantMenu/RestaurantMenu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/RestaurantMenu/RestaurantMenu.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "restaurant-menu-tw",
+      "type": "registry:component",
+      "title": "Restaurant Menu (JavaScript + Tailwind CSS)",
+      "description": "A menu with sliding category tabs, vegetarian, vegan and gluten free filters, and dotted lines to each price.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/restaurant-menu",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RestaurantMenu/RestaurantMenu.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "restaurant-menu-ts-tw",
+      "type": "registry:component",
+      "title": "Restaurant Menu (TypeScript + Tailwind CSS)",
+      "description": "A menu with sliding category tabs, vegetarian, vegan and gluten free filters, and dotted lines to each price.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/restaurant-menu",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RestaurantMenu/RestaurantMenu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gallery-masonry",
+      "type": "registry:component",
+      "title": "Gallery Masonry",
+      "description": "Pictures of any shape in a masonry grid with category pills, and a full-size view you can arrow through.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/gallery-masonry",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GalleryMasonry/GalleryMasonry.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GalleryMasonry/GalleryMasonry.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gallery-masonry-ts",
+      "type": "registry:component",
+      "title": "Gallery Masonry (TypeScript + CSS)",
+      "description": "Pictures of any shape in a masonry grid with category pills, and a full-size view you can arrow through.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/gallery-masonry",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GalleryMasonry/GalleryMasonry.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GalleryMasonry/GalleryMasonry.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gallery-masonry-tw",
+      "type": "registry:component",
+      "title": "Gallery Masonry (JavaScript + Tailwind CSS)",
+      "description": "Pictures of any shape in a masonry grid with category pills, and a full-size view you can arrow through.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/gallery-masonry",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GalleryMasonry/GalleryMasonry.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gallery-masonry-ts-tw",
+      "type": "registry:component",
+      "title": "Gallery Masonry (TypeScript + Tailwind CSS)",
+      "description": "Pictures of any shape in a masonry grid with category pills, and a full-size view you can arrow through.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/gallery-masonry",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GalleryMasonry/GalleryMasonry.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "type": "registry:component",
+      "title": "404 Page",
+      "description": "A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon going round it, plus search and links.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/not-found-page",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NotFoundPage/NotFoundPage.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/NotFoundPage/NotFoundPage.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page-ts",
+      "type": "registry:component",
+      "title": "404 Page (TypeScript + CSS)",
+      "description": "A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon going round it, plus search and links.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/not-found-page",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NotFoundPage/NotFoundPage.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/NotFoundPage/NotFoundPage.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page-tw",
+      "type": "registry:component",
+      "title": "404 Page (JavaScript + Tailwind CSS)",
+      "description": "A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon going round it, plus search and links.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/not-found-page",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NotFoundPage/NotFoundPage.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page-ts-tw",
+      "type": "registry:component",
+      "title": "404 Page (TypeScript + Tailwind CSS)",
+      "description": "A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon going round it, plus search and links.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/not-found-page",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NotFoundPage/NotFoundPage.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner",
+      "type": "registry:component",
+      "title": "Cookie Banner",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-ts",
+      "type": "registry:component",
+      "title": "Cookie Banner (TypeScript + CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-tw",
+      "type": "registry:component",
+      "title": "Cookie Banner (JavaScript + Tailwind CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-ts-tw",
+      "type": "registry:component",
+      "title": "Cookie Banner (TypeScript + Tailwind CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "saas-template",
+      "type": "registry:component",
+      "title": "SaaS Landing Page",
+      "description": "A whole landing page for a software product, built from ten sections: navbar, scroll-reveal hero, logos, features, pricing, reviews, FAQ, call to action and footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/saas-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/product-reveal-hero.json",
+        "https://codergallery.com/r/logo-marquee.json",
+        "https://codergallery.com/r/bento-features.json",
+        "https://codergallery.com/r/feature-tabs.json",
+        "https://codergallery.com/r/odometer-pricing.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/faq-stack.json",
+        "https://codergallery.com/r/keycap-cta.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/SaasTemplate/SaasTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "saas-template-ts",
+      "type": "registry:component",
+      "title": "SaaS Landing Page (TypeScript + CSS)",
+      "description": "A whole landing page for a software product, built from ten sections: navbar, scroll-reveal hero, logos, features, pricing, reviews, FAQ, call to action and footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/saas-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/product-reveal-hero-ts.json",
+        "https://codergallery.com/r/logo-marquee-ts.json",
+        "https://codergallery.com/r/bento-features-ts.json",
+        "https://codergallery.com/r/feature-tabs-ts.json",
+        "https://codergallery.com/r/odometer-pricing-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/faq-stack-ts.json",
+        "https://codergallery.com/r/keycap-cta-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/SaasTemplate/SaasTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "saas-template-tw",
+      "type": "registry:component",
+      "title": "SaaS Landing Page (JavaScript + Tailwind CSS)",
+      "description": "A whole landing page for a software product, built from ten sections: navbar, scroll-reveal hero, logos, features, pricing, reviews, FAQ, call to action and footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/saas-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/product-reveal-hero-tw.json",
+        "https://codergallery.com/r/logo-marquee-tw.json",
+        "https://codergallery.com/r/bento-features-tw.json",
+        "https://codergallery.com/r/feature-tabs-tw.json",
+        "https://codergallery.com/r/odometer-pricing-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/faq-stack-tw.json",
+        "https://codergallery.com/r/keycap-cta-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/SaasTemplate/SaasTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "saas-template-ts-tw",
+      "type": "registry:component",
+      "title": "SaaS Landing Page (TypeScript + Tailwind CSS)",
+      "description": "A whole landing page for a software product, built from ten sections: navbar, scroll-reveal hero, logos, features, pricing, reviews, FAQ, call to action and footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/saas-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/product-reveal-hero-ts-tw.json",
+        "https://codergallery.com/r/logo-marquee-ts-tw.json",
+        "https://codergallery.com/r/bento-features-ts-tw.json",
+        "https://codergallery.com/r/feature-tabs-ts-tw.json",
+        "https://codergallery.com/r/odometer-pricing-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/faq-stack-ts-tw.json",
+        "https://codergallery.com/r/keycap-cta-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/SaasTemplate/SaasTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agency-template",
+      "type": "registry:component",
+      "title": "Agency Website",
+      "description": "A whole site for a design studio or agency, built from ten sections: hero, numbers, case studies, before and after, process, team, client quotes and contact.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/contour-cta.json",
+        "https://codergallery.com/r/stats-band.json",
+        "https://codergallery.com/r/case-study-showcase.json",
+        "https://codergallery.com/r/before-after-slider.json",
+        "https://codergallery.com/r/how-it-works-steps.json",
+        "https://codergallery.com/r/team-grid.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/contact-section.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/AgencyTemplate/AgencyTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agency-template-ts",
+      "type": "registry:component",
+      "title": "Agency Website (TypeScript + CSS)",
+      "description": "A whole site for a design studio or agency, built from ten sections: hero, numbers, case studies, before and after, process, team, client quotes and contact.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/contour-cta-ts.json",
+        "https://codergallery.com/r/stats-band-ts.json",
+        "https://codergallery.com/r/case-study-showcase-ts.json",
+        "https://codergallery.com/r/before-after-slider-ts.json",
+        "https://codergallery.com/r/how-it-works-steps-ts.json",
+        "https://codergallery.com/r/team-grid-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/contact-section-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/AgencyTemplate/AgencyTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agency-template-tw",
+      "type": "registry:component",
+      "title": "Agency Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a design studio or agency, built from ten sections: hero, numbers, case studies, before and after, process, team, client quotes and contact.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/contour-cta-tw.json",
+        "https://codergallery.com/r/stats-band-tw.json",
+        "https://codergallery.com/r/case-study-showcase-tw.json",
+        "https://codergallery.com/r/before-after-slider-tw.json",
+        "https://codergallery.com/r/how-it-works-steps-tw.json",
+        "https://codergallery.com/r/team-grid-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/contact-section-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/AgencyTemplate/AgencyTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agency-template-ts-tw",
+      "type": "registry:component",
+      "title": "Agency Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a design studio or agency, built from ten sections: hero, numbers, case studies, before and after, process, team, client quotes and contact.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/contour-cta-ts-tw.json",
+        "https://codergallery.com/r/stats-band-ts-tw.json",
+        "https://codergallery.com/r/case-study-showcase-ts-tw.json",
+        "https://codergallery.com/r/before-after-slider-ts-tw.json",
+        "https://codergallery.com/r/how-it-works-steps-ts-tw.json",
+        "https://codergallery.com/r/team-grid-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/contact-section-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/AgencyTemplate/AgencyTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "local-business-template",
+      "type": "registry:component",
+      "title": "Local Business Website",
+      "description": "A whole site for a local business, shown as a restaurant: hero, menu, photo gallery, reviews, table booking, FAQ and visit details.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/local-business-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/departure-board-hero.json",
+        "https://codergallery.com/r/restaurant-menu.json",
+        "https://codergallery.com/r/gallery-masonry.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/booking-widget.json",
+        "https://codergallery.com/r/faq-stack.json",
+        "https://codergallery.com/r/contact-section.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "local-business-template-ts",
+      "type": "registry:component",
+      "title": "Local Business Website (TypeScript + CSS)",
+      "description": "A whole site for a local business, shown as a restaurant: hero, menu, photo gallery, reviews, table booking, FAQ and visit details.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/local-business-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/departure-board-hero-ts.json",
+        "https://codergallery.com/r/restaurant-menu-ts.json",
+        "https://codergallery.com/r/gallery-masonry-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/booking-widget-ts.json",
+        "https://codergallery.com/r/faq-stack-ts.json",
+        "https://codergallery.com/r/contact-section-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "local-business-template-tw",
+      "type": "registry:component",
+      "title": "Local Business Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a local business, shown as a restaurant: hero, menu, photo gallery, reviews, table booking, FAQ and visit details.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/local-business-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/departure-board-hero-tw.json",
+        "https://codergallery.com/r/restaurant-menu-tw.json",
+        "https://codergallery.com/r/gallery-masonry-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/booking-widget-tw.json",
+        "https://codergallery.com/r/faq-stack-tw.json",
+        "https://codergallery.com/r/contact-section-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "local-business-template-ts-tw",
+      "type": "registry:component",
+      "title": "Local Business Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a local business, shown as a restaurant: hero, menu, photo gallery, reviews, table booking, FAQ and visit details.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/local-business-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/departure-board-hero-ts-tw.json",
+        "https://codergallery.com/r/restaurant-menu-ts-tw.json",
+        "https://codergallery.com/r/gallery-masonry-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/booking-widget-ts-tw.json",
+        "https://codergallery.com/r/faq-stack-ts-tw.json",
+        "https://codergallery.com/r/contact-section-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",

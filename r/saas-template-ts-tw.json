@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "saas-template-ts-tw",
+  "type": "registry:component",
+  "title": "SaaS Landing Page (TypeScript + Tailwind CSS)",
+  "description": "A whole landing page for a software product, built from ten sections: navbar, scroll-reveal hero, logos, features, pricing, reviews, FAQ, call to action and footer.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/saas-template",
+  "categories": [
+    "templates"
+  ],
+  "dependencies": [],
+  "registryDependencies": [
+    "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+    "https://codergallery.com/r/product-reveal-hero-ts-tw.json",
+    "https://codergallery.com/r/logo-marquee-ts-tw.json",
+    "https://codergallery.com/r/bento-features-ts-tw.json",
+    "https://codergallery.com/r/feature-tabs-ts-tw.json",
+    "https://codergallery.com/r/odometer-pricing-ts-tw.json",
+    "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+    "https://codergallery.com/r/faq-stack-ts-tw.json",
+    "https://codergallery.com/r/keycap-cta-ts-tw.json",
+    "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+  ],
+  "files": [
+    {
+      "path": "registry/components/SaasTemplate/SaasTemplate.tsx",
+      "type": "registry:component",
+      "content": "import type { CSSProperties, RefObject } from 'react';\nimport MorphingNavbar from '../MorphingNavbar/MorphingNavbar';\nimport ProductRevealHero from '../ProductRevealHero/ProductRevealHero';\nimport LogoMarquee from '../LogoMarquee/LogoMarquee';\nimport BentoFeatures from '../BentoFeatures/BentoFeatures';\nimport FeatureTabs from '../FeatureTabs/FeatureTabs';\nimport OdometerPricing from '../OdometerPricing/OdometerPricing';\nimport TestimonialColumns from '../TestimonialColumns/TestimonialColumns';\nimport FAQStack from '../FAQStack/FAQStack';\nimport KeycapCTA from '../KeycapCTA/KeycapCTA';\nimport WordmarkFooter from '../WordmarkFooter/WordmarkFooter';\n\n/**\n * SaasTemplate — a whole landing page for a software product, put together\n * from ten CoderGallery sections: navbar, scroll-reveal hero, logo wall,\n * features, pricing, reviews, FAQ, call to action and footer. Change the\n * words right here, or swap a section for another one. Dark or light theme,\n * one accent colour for the whole page.\n */\nexport interface SaasTemplateProps {\n  /** Product name, used in the navbar and the footer. */\n  brand?: string;\n  /** Colour theme for every section. */\n  theme?: 'dark' | 'light';\n  /** Accent colour for every section. */\n  accent?: string;\n  /** Optional scrolling element; the window by default. */\n  scrollContainer?: RefObject<HTMLElement | null>;\n  className?: string;\n}\n\nconst anchor: CSSProperties = { scrollMarginTop: 80 };\n\nexport default function SaasTemplate({\n  brand = 'Northwind',\n  theme = 'dark', // 'dark' | 'light'\n  accent = '#B3C7A6',\n  scrollContainer,\n  className = '',\n}: SaasTemplateProps) {\n  const look = { theme, accent };\n  return (\n    <div className={className} style={{ background: theme === 'light' ? '#f4f1ea' : '#121210' }}>\n      <MorphingNavbar\n        brand={brand}\n        links={[\n          { label: 'Features', href: '#features' },\n          { label: 'Pricing', href: '#pricing' },\n          { label: 'Reviews', href: '#reviews' },\n          { label: 'FAQ', href: '#faq' },\n        ]}\n        ctaLabel=\"Start free\"\n        ctaHref=\"#start\"\n        signInLabel=\"Sign in\"\n        scrollContainer={scrollContainer}\n        {...look}\n      />\n      <main>\n        <ProductRevealHero\n          eyebrow=\"New: Reports 2.0\"\n          title=\"Every number, finally in one place.\"\n          text=\"Connect your tools once and watch your business update itself, live.\"\n          primaryLabel=\"Try it free\"\n          primaryHref=\"#start\"\n          secondaryLabel=\"See pricing\"\n          secondaryHref=\"#pricing\"\n          scrollContainer={scrollContainer}\n          {...look}\n        />\n        <LogoMarquee\n          eyebrow=\"Trusted by\"\n          title=\"Over 4,000 teams run their numbers here.\"\n          logos={['Lumen', 'Halcyon', 'Kestrel', 'Orbital', 'Fieldnote', 'Quarry', 'Mosaic', 'Tidewater', 'Brightpath', 'Loomwork']}\n          rows={1}\n          {...look}\n        />\n        <div id=\"features\" style={anchor}>\n          <BentoFeatures {...look} />\n        </div>\n        <FeatureTabs {...look} />\n        <div id=\"pricing\" style={anchor}>\n          <OdometerPricing {...look} />\n        </div>\n        <div id=\"reviews\" style={anchor}>\n          <TestimonialColumns {...look} />\n        </div>\n        <div id=\"faq\" style={anchor}>\n          <FAQStack contactHref=\"#start\" {...look} />\n        </div>\n        <div id=\"start\" style={anchor}>\n          <KeycapCTA\n            eyebrow=\"Ready when you are\"\n            word=\"START FREE\"\n            text=\"Set up in an afternoon. Free while you build, fair when you grow.\"\n            primaryLabel=\"Create your account\"\n            {...look}\n          />\n        </div>\n      </main>\n      <WordmarkFooter\n        word={brand}\n        tagline=\"Reporting for small teams who would rather be building.\"\n        note={`© ${new Date().getFullYear()} ${brand}. All rights reserved.`}\n        {...look}\n      />\n    </div>\n  );\n}\n"
+    }
+  ]
+}
