@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "type": "registry:component",
+  "title": "Number Ticker",
+  "description": "An odometer: every digit rolls into place on its own reel when it comes into view.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/number-ticker",
+  "categories": [
+    "text-animations"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/NumberTicker/NumberTicker.jsx",
+      "type": "registry:component",
+      "content": "import { useEffect, useRef, useState } from 'react';\nimport './NumberTicker.css';\n\nconst DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];\n\n/** 12480.5 -> \"12,480.50\" with your separator and number of decimals. */\nconst format = (value, decimals, separator) => {\n  const [int, frac] = Math.abs(value).toFixed(decimals).split('.');\n  const grouped = int.replace(/\\B(?=(\\d{3})+$)/g, separator);\n  return frac ? `${grouped}.${frac}` : grouped;\n};\n\n/**\n * NumberTicker — an odometer. Each digit rolls into place on its own\n * reel when the number scrolls into view, and rolls again whenever the\n * value changes. Inherits your font and colour. Zero dependencies.\n */\nexport default function NumberTicker({\n  value = 12480,\n  decimals = 0,\n  prefix = '',\n  suffix = '',\n  separator = ',',\n  duration = 1600, // ms per reel\n  stagger = 70, // ms between reels, starting from the right\n  className = '',\n}) {\n  const ref = useRef(null);\n  const [shown, setShown] = useState(false);\n\n  useEffect(() => {\n    const io = new IntersectionObserver(\n      ([e]) => {\n        if (e.isIntersecting) {\n          setShown(true);\n          io.disconnect();\n        }\n      },\n      { threshold: 0.4 },\n    );\n    io.observe(ref.current);\n    return () => io.disconnect();\n  }, []);\n\n  const text = format(value, decimals, separator);\n  const sign = value < 0 ? '-' : '';\n  const chars = Array.from(text);\n  let digitFromEnd = chars.filter((c) => c >= '0' && c <= '9').length;\n\n  return (\n    <span ref={ref} className={`number-ticker ${className}`} role=\"img\" aria-label={`${sign}${prefix}${text}${suffix}`}>\n      <span aria-hidden=\"true\">{sign + prefix}</span>\n      {chars.map((ch, i) => {\n        const key = chars.length - i; // keyed from the right, so reels survive a change in length\n        if (ch < '0' || ch > '9') {\n          return (\n            <span key={`s${key}`} aria-hidden=\"true\">\n              {ch}\n            </span>\n          );\n        }\n        digitFromEnd--;\n        return (\n          <span key={`d${key}`} className=\"number-ticker__window\" aria-hidden=\"true\">\n            <span\n              className=\"number-ticker__reel\"\n              style={{\n                transform: `translateY(${shown ? -Number(ch) * 10 : 0}%)`,\n                transitionDuration: `${duration}ms`,\n                transitionDelay: `${digitFromEnd * stagger}ms`,\n              }}\n            >\n              {DIGITS.map((d) => (\n                <span key={d}>{d}</span>\n              ))}\n            </span>\n          </span>\n        );\n      })}\n      <span aria-hidden=\"true\">{suffix}</span>\n    </span>\n  );\n}\n"
+    },
+    {
+      "path": "registry/components/NumberTicker/NumberTicker.css",
+      "type": "registry:component",
+      "content": ".number-ticker {\n  display: inline-flex;\n  align-items: baseline;\n  white-space: nowrap;\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n}\n\n.number-ticker__window {\n  display: inline-block;\n  height: 1em;\n  overflow: hidden;\n}\n\n.number-ticker__reel {\n  display: flex;\n  flex-direction: column;\n  transition-property: transform;\n  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);\n  will-change: transform;\n}\n\n.number-ticker__reel > span {\n  display: block;\n  height: 1em;\n  line-height: 1;\n  text-align: center;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .number-ticker__reel {\n    transition: none !important;\n  }\n}\n"
+    }
+  ]
+}

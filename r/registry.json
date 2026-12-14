@@ -324,6 +324,166 @@
       ]
     },
     {
+      "name": "dot-matrix",
+      "type": "registry:component",
+      "title": "Dot Matrix",
+      "description": "A halftone dot grid that breathes in slow waves and swells around the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dot-matrix",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DotMatrix/DotMatrix.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/DotMatrix/DotMatrix.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-ts",
+      "type": "registry:component",
+      "title": "Dot Matrix (TypeScript + CSS)",
+      "description": "A halftone dot grid that breathes in slow waves and swells around the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dot-matrix",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DotMatrix/DotMatrix.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/DotMatrix/DotMatrix.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-tw",
+      "type": "registry:component",
+      "title": "Dot Matrix (JavaScript + Tailwind CSS)",
+      "description": "A halftone dot grid that breathes in slow waves and swells around the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dot-matrix",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DotMatrix/DotMatrix.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-ts-tw",
+      "type": "registry:component",
+      "title": "Dot Matrix (TypeScript + Tailwind CSS)",
+      "description": "A halftone dot grid that breathes in slow waves and swells around the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dot-matrix",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DotMatrix/DotMatrix.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-lines",
+      "type": "registry:component",
+      "title": "Wave Lines",
+      "description": "Layered contour lines that roll like a calm sea and bend away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wave-lines",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaveLines/WaveLines.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/WaveLines/WaveLines.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-lines-ts",
+      "type": "registry:component",
+      "title": "Wave Lines (TypeScript + CSS)",
+      "description": "Layered contour lines that roll like a calm sea and bend away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wave-lines",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaveLines/WaveLines.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/WaveLines/WaveLines.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-lines-tw",
+      "type": "registry:component",
+      "title": "Wave Lines (JavaScript + Tailwind CSS)",
+      "description": "Layered contour lines that roll like a calm sea and bend away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wave-lines",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaveLines/WaveLines.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wave-lines-ts-tw",
+      "type": "registry:component",
+      "title": "Wave Lines (TypeScript + Tailwind CSS)",
+      "description": "Layered contour lines that roll like a calm sea and bend away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wave-lines",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaveLines/WaveLines.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "split-text",
       "type": "registry:component",
       "title": "Split Text",
@@ -639,6 +799,166 @@
       "files": [
         {
           "path": "registry/components/RotatingText/RotatingText.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "description": "An odometer: every digit rolls into place on its own reel when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/number-ticker",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NumberTicker/NumberTicker.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/NumberTicker/NumberTicker.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker-ts",
+      "type": "registry:component",
+      "title": "Number Ticker (TypeScript + CSS)",
+      "description": "An odometer: every digit rolls into place on its own reel when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/number-ticker",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NumberTicker/NumberTicker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/NumberTicker/NumberTicker.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker-tw",
+      "type": "registry:component",
+      "title": "Number Ticker (JavaScript + Tailwind CSS)",
+      "description": "An odometer: every digit rolls into place on its own reel when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/number-ticker",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NumberTicker/NumberTicker.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker-ts-tw",
+      "type": "registry:component",
+      "title": "Number Ticker (TypeScript + Tailwind CSS)",
+      "description": "An odometer: every digit rolls into place on its own reel when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/number-ticker",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NumberTicker/NumberTicker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:component",
+      "title": "Typewriter",
+      "description": "Types a phrase, holds it, deletes it and types the next, with a blinking caret.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typewriter",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Typewriter/Typewriter.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Typewriter/Typewriter.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "typewriter-ts",
+      "type": "registry:component",
+      "title": "Typewriter (TypeScript + CSS)",
+      "description": "Types a phrase, holds it, deletes it and types the next, with a blinking caret.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typewriter",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Typewriter/Typewriter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Typewriter/Typewriter.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "typewriter-tw",
+      "type": "registry:component",
+      "title": "Typewriter (JavaScript + Tailwind CSS)",
+      "description": "Types a phrase, holds it, deletes it and types the next, with a blinking caret.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typewriter",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Typewriter/Typewriter.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "typewriter-ts-tw",
+      "type": "registry:component",
+      "title": "Typewriter (TypeScript + Tailwind CSS)",
+      "description": "Types a phrase, holds it, deletes it and types the next, with a blinking caret.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typewriter",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Typewriter/Typewriter.tsx",
           "type": "registry:component"
         }
       ]
@@ -964,6 +1284,166 @@
       ]
     },
     {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Card Stack",
+      "description": "A deck of cards. Throw the top one away and it tucks in at the back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CardStack/CardStack.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/CardStack/CardStack.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-stack-ts",
+      "type": "registry:component",
+      "title": "Card Stack (TypeScript + CSS)",
+      "description": "A deck of cards. Throw the top one away and it tucks in at the back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CardStack/CardStack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/CardStack/CardStack.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-stack-tw",
+      "type": "registry:component",
+      "title": "Card Stack (JavaScript + Tailwind CSS)",
+      "description": "A deck of cards. Throw the top one away and it tucks in at the back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CardStack/CardStack.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-stack-ts-tw",
+      "type": "registry:component",
+      "title": "Card Stack (TypeScript + Tailwind CSS)",
+      "description": "A deck of cards. Throw the top one away and it tucks in at the back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CardStack/CardStack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expanding-panels",
+      "type": "registry:component",
+      "title": "Expanding Panels",
+      "description": "A row of panels: the active one opens wide, the rest fold into slim spines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/expanding-panels",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ExpandingPanels/ExpandingPanels.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ExpandingPanels/ExpandingPanels.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expanding-panels-ts",
+      "type": "registry:component",
+      "title": "Expanding Panels (TypeScript + CSS)",
+      "description": "A row of panels: the active one opens wide, the rest fold into slim spines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/expanding-panels",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ExpandingPanels/ExpandingPanels.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ExpandingPanels/ExpandingPanels.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expanding-panels-tw",
+      "type": "registry:component",
+      "title": "Expanding Panels (JavaScript + Tailwind CSS)",
+      "description": "A row of panels: the active one opens wide, the rest fold into slim spines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/expanding-panels",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ExpandingPanels/ExpandingPanels.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "expanding-panels-ts-tw",
+      "type": "registry:component",
+      "title": "Expanding Panels (TypeScript + Tailwind CSS)",
+      "description": "A row of panels: the active one opens wide, the rest fold into slim spines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/expanding-panels",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ExpandingPanels/ExpandingPanels.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "magnet",
       "type": "registry:component",
       "title": "Magnet",
@@ -1279,6 +1759,166 @@
       "files": [
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "follow-cursor",
+      "type": "registry:component",
+      "title": "Follow Cursor",
+      "description": "A custom cursor: a dot, a trailing ring that grows over links, and hover labels.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/follow-cursor",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FollowCursor/FollowCursor.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/FollowCursor/FollowCursor.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "follow-cursor-ts",
+      "type": "registry:component",
+      "title": "Follow Cursor (TypeScript + CSS)",
+      "description": "A custom cursor: a dot, a trailing ring that grows over links, and hover labels.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/follow-cursor",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FollowCursor/FollowCursor.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/FollowCursor/FollowCursor.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "follow-cursor-tw",
+      "type": "registry:component",
+      "title": "Follow Cursor (JavaScript + Tailwind CSS)",
+      "description": "A custom cursor: a dot, a trailing ring that grows over links, and hover labels.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/follow-cursor",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FollowCursor/FollowCursor.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "follow-cursor-ts-tw",
+      "type": "registry:component",
+      "title": "Follow Cursor (TypeScript + Tailwind CSS)",
+      "description": "A custom cursor: a dot, a trailing ring that grows over links, and hover labels.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/follow-cursor",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FollowCursor/FollowCursor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stack-scroll",
+      "type": "registry:component",
+      "title": "Stack Scroll",
+      "description": "Cards pin as you scroll and pile up like a deck, each one sliding over the last.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stack-scroll",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StackScroll/StackScroll.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/StackScroll/StackScroll.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stack-scroll-ts",
+      "type": "registry:component",
+      "title": "Stack Scroll (TypeScript + CSS)",
+      "description": "Cards pin as you scroll and pile up like a deck, each one sliding over the last.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stack-scroll",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StackScroll/StackScroll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/StackScroll/StackScroll.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stack-scroll-tw",
+      "type": "registry:component",
+      "title": "Stack Scroll (JavaScript + Tailwind CSS)",
+      "description": "Cards pin as you scroll and pile up like a deck, each one sliding over the last.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stack-scroll",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StackScroll/StackScroll.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stack-scroll-ts-tw",
+      "type": "registry:component",
+      "title": "Stack Scroll (TypeScript + Tailwind CSS)",
+      "description": "Cards pin as you scroll and pile up like a deck, each one sliding over the last.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stack-scroll",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StackScroll/StackScroll.tsx",
           "type": "registry:component"
         }
       ]

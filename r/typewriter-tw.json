@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typewriter-tw",
+  "type": "registry:component",
+  "title": "Typewriter (JavaScript + Tailwind CSS)",
+  "description": "Types a phrase, holds it, deletes it and types the next, with a blinking caret.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/typewriter",
+  "categories": [
+    "text-animations"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/Typewriter/Typewriter.jsx",
+      "type": "registry:component",
+      "content": "import { useEffect, useState } from 'react';\n\n/**\n * Typewriter — types a phrase, holds it, deletes it and types the next,\n * with a blinking caret. Screen readers get the full phrases. Inherits\n * your font and colour. Tailwind CSS (v3 or v4). Zero dependencies.\n */\n\nconst KEYFRAMES = `@keyframes typewriter-blink{50%{opacity:0}}\n@media (prefers-reduced-motion:reduce){[data-typewriter-caret]{animation:none!important}}`;\n\nconst CARETS = {\n  bar: 'h-[0.9em] w-[0.08em] translate-y-[0.1em]',\n  block: 'h-[0.9em] w-[0.55em] translate-y-[0.1em] opacity-[0.85]',\n  underscore: 'h-[0.08em] w-[0.55em]',\n};\n\nexport default function Typewriter({\n  phrases = ['Hello, world.', 'Ship something today.'],\n  typeSpeed = 70,\n  deleteSpeed = 35,\n  pause = 1600,\n  loop = true,\n  caret = 'bar',\n  as: Tag = 'span',\n  className = '',\n}) {\n  const [index, setIndex] = useState(0);\n  const [length, setLength] = useState(0);\n  const [deleting, setDeleting] = useState(false);\n  const phrase = phrases[index % phrases.length] || '';\n  const chars = Array.from(phrase);\n\n  useEffect(() => {\n    if (!phrases.length) return;\n    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    const last = index % phrases.length === phrases.length - 1;\n    let id;\n    if (still) {\n      // no typing: show whole phrases and swap them\n      if (length !== chars.length) id = setTimeout(() => setLength(chars.length), 0);\n      else if (loop || !last)\n        id = setTimeout(() => {\n          setLength(0);\n          setIndex((i) => (i + 1) % phrases.length);\n        }, pause * 1.5);\n    } else if (!deleting && length < chars.length) {\n      id = setTimeout(() => setLength((n) => n + 1), typeSpeed * (0.6 + Math.random() * 0.8));\n    } else if (!deleting) {\n      if (loop || !last) id = setTimeout(() => setDeleting(true), pause);\n    } else if (length > 0) {\n      id = setTimeout(() => setLength((n) => n - 1), deleteSpeed);\n    } else {\n      id = setTimeout(() => {\n        setDeleting(false);\n        setIndex((i) => (i + 1) % phrases.length);\n      }, typeSpeed * 3);\n    }\n    return () => clearTimeout(id);\n  }, [length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);\n\n  return (\n    <Tag className={`whitespace-pre-wrap ${className}`}>\n      <style>{KEYFRAMES}</style>\n      <span className=\"sr-only\">{phrases.join('. ')}</span>\n      <span aria-hidden=\"true\">\n        {chars.slice(0, length).join('')}\n        <span\n          data-typewriter-caret=\"\"\n          className={`ml-[0.06em] inline-block bg-current align-baseline ${CARETS[caret]}`}\n          // solid while letters are moving, blinking while it waits\n          style={{ animation: length < chars.length || deleting ? 'none' : 'typewriter-blink 1.05s steps(1) infinite' }}\n        />\n      </span>\n    </Tag>\n  );\n}\n"
+    }
+  ]
+}
