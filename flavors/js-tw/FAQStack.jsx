@@ -2,7 +2,8 @@ import { useId, useState } from 'react';
 
 const STYLES = `[data-faq-stack]{--fs-bg:#121210;--fs-fg:#ece8df;--fs-muted:rgba(236,232,223,.62);--fs-line:rgba(236,232,223,.14)}
 [data-faq-stack][data-theme=light]{--fs-bg:#f4f1ea;--fs-fg:#121210;--fs-muted:rgba(18,18,16,.62);--fs-line:rgba(18,18,16,.12)}
-@container (min-width:720px){[data-fs-inner]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}[data-fs-head]{position:sticky;top:40px}}
+[data-fs-title]{font-size:clamp(1.75rem,9cqi,2.6rem);text-wrap:balance}
+@container (min-width:720px){[data-fs-inner]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}[data-fs-head]{position:sticky;top:40px}[data-fs-title]{font-size:clamp(2.2rem,5.2cqi,3.75rem)}}
 [data-fs-item][data-open] [data-fs-num]{color:var(--fs-accent)}
 [data-fs-icon]{transition:background-color .3s,border-color .3s,transform .4s cubic-bezier(.3,.7,.2,1)}
 [data-fs-icon] i{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
@@ -80,7 +81,7 @@ export default function FAQStack({
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-[18px] text-[clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+          <h2 data-fs-title className="mt-[18px] font-semibold leading-none tracking-[-0.04em]">
             {title}
           </h2>
           {text && (

@@ -207,7 +207,7 @@ export default function ContourCTA({
   return (
     <section
       data-contour-cta=""
-      className={`bg-[var(--cc-bg)] p-[clamp(16px,4cqi,48px)] [container-type:inline-size] ${className}`}
+      className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{ '--cc-accent': accent }}
     >

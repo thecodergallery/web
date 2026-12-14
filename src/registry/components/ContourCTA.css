@@ -5,7 +5,8 @@
   --cc-ink: #121210;
   --cc-lines: #121210;
   container-type: inline-size;
-  padding: clamp(16px, 4cqi, 48px);
+  /* % resolves against the parent width; cqi here would read an outer container */
+  padding: clamp(16px, 4%, 48px);
   background: var(--cc-bg);
 }
 

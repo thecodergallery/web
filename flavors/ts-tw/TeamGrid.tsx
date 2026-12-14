@@ -203,7 +203,7 @@ export default function TeamGrid({
             <li data-tg-card="" className="min-w-[0]" style={{ viewTransitionName: `${uid}-hiring` } as CSSProperties}>
               <a
                 data-tg-hiring=""
-                className="justify-end aspect-[4/5] p-[9%] [border:1.5px_dashed_var(--tg-line)] rounded-[18px] [transition:border-color_0.3s,background-color_0.3s]"
+                className="box-border w-full justify-end aspect-[4/5] p-[9%] [border:1.5px_dashed_var(--tg-line)] rounded-[18px] [transition:border-color_0.3s,background-color_0.3s]"
                 href={hiringHref}
               >
                 <span

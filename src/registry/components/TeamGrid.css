@@ -200,6 +200,9 @@ a.team-grid__link:hover .team-grid__badge {
 }
 
 .team-grid__hiring {
+  box-sizing: border-box;
+  /* width set so the 4:5 ratio can't widen the card past its column */
+  width: 100%;
   justify-content: flex-end;
   aspect-ratio: 4 / 5;
   padding: 9%;

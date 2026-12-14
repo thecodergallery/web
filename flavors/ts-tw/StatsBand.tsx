@@ -82,7 +82,7 @@ export default function StatsBand({
         io.disconnect();
         const t0 = performance.now();
         const step = (now: number) => {
-          const t = Math.min(1, (now - t0) / duration);
+          const t = Math.min(1, Math.max(0, (now - t0) / duration));
           setP(ease(t));
           if (t < 1) raf = requestAnimationFrame(step);
         };

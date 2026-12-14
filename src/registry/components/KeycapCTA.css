@@ -153,6 +153,12 @@
   }
 }
 
+@container (max-width: 520px) {
+  .keycap-cta__hint {
+    display: none;
+  }
+}
+
 .keycap-cta__sr {
   position: absolute;
   width: 1px;

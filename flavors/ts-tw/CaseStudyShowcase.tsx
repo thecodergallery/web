@@ -98,7 +98,7 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
         io.disconnect();
         const t0 = performance.now();
         const step = (now: number) => {
-          const t = Math.min(1, (now - t0) / 1600);
+          const t = Math.min(1, Math.max(0, (now - t0) / 1600));
           setP(ease(t));
           if (t < 1) raf = requestAnimationFrame(step);
         };

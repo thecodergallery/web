@@ -15,6 +15,7 @@ const STYLES = `[data-keycap-cta]{--kc-bg:#121210;--kc-fg:#ece8df;--kc-muted:rgb
 [data-kc-enter]:focus-visible{outline:2px solid var(--kc-fg);outline-offset:6px}
 @keyframes keycap-cta-ready{50%{outline-offset:10px}}
 @media (hover:none){[data-kc-hint]{display:none}}
+@container (max-width:520px){[data-kc-hint]{display:none}}
 @media (prefers-reduced-motion:reduce){[data-kc-key],[data-kc-enter]{transition:none}[data-kc-enter][data-armed]{animation:none}}`;
 
 /**

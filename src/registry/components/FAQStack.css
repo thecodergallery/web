@@ -32,6 +32,9 @@
     position: sticky;
     top: 40px;
   }
+  .faq-stack__title {
+    font-size: clamp(2.2rem, 5.2cqi, 3.75rem);
+  }
 }
 
 .faq-stack__eyebrow {
@@ -44,10 +47,11 @@
 
 .faq-stack__title {
   margin: 18px 0 0;
-  font-size: clamp(2.2rem, 5.2cqi, 3.75rem);
+  font-size: clamp(1.75rem, 9cqi, 2.6rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .faq-stack__text {

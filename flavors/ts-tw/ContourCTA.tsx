@@ -203,7 +203,7 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4cqi,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ '--cc-accent': accent } as CSSProperties}>
+    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ '--cc-accent': accent } as CSSProperties}>
       <style>{STYLES}</style>
       <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(20px,3cqi,32px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />

@@ -102,7 +102,7 @@ export default function BeforeAfterSlider({
         const dur = 2600;
         const step = (now) => {
           if (touched.current) return;
-          const t = Math.min(1, (now - t0) / dur);
+          const t = Math.min(1, Math.max(0, (now - t0) / dur));
           const seg = Math.min(keys.length - 2, Math.floor(t * (keys.length - 1)));
           const local = t * (keys.length - 1) - seg;
           const k = local < 0.5 ? 4 * local ** 3 : 1 - (-2 * local + 2) ** 3 / 2;
