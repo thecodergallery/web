@@ -17,6 +17,14 @@ import GlyphHero from './components/GlyphHero.jsx';
 import GridBeams from './components/GridBeams.jsx';
 import LiquidGradient from './components/LiquidGradient.jsx';
 import KeycapCTA from './components/KeycapCTA.jsx';
+import OrbitHero from './components/OrbitHero.jsx';
+import BentoFeatures from './components/BentoFeatures.jsx';
+import OdometerPricing from './components/OdometerPricing.jsx';
+import TestimonialColumns from './components/TestimonialColumns.jsx';
+import ScrollTimeline from './components/ScrollTimeline.jsx';
+import FAQStack from './components/FAQStack.jsx';
+import MorphingNavbar from './components/MorphingNavbar.jsx';
+import WordmarkFooter from './components/WordmarkFooter.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
@@ -198,6 +206,36 @@ function ProductRevealDemo(props: Values) {
       <ProductRevealHero {...props} scrollContainer={ref} />
       <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
         The page carries on
+      </div>
+    </div>
+  );
+}
+
+function TimelineDemo(props: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+      <ScrollTimeline {...props} scrollContainer={ref} />
+      <div className="flex h-[50%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
+        The page carries on
+      </div>
+    </div>
+  );
+}
+
+function NavbarDemo(props: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  const light = props.theme === 'light';
+  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props), color: light ? INK : '#ECE8DF' }}>
+      <MorphingNavbar {...props} scrollContainer={ref} />
+      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-6 pb-24 pt-20">
+        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Scroll inside this box</span>
+        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Watch the bar turn into a pill.</h2>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="h-40 rounded-2xl" style={{ background: muted }} />
+        ))}
       </div>
     </div>
   );
@@ -418,6 +456,273 @@ const defs: Record<string, Def> = {
 
 <KeycapCTA${changed(v, d)}
   primaryHref="/signup"
+/>`,
+  },
+  'orbit-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      { prop: 'duration', type: 'range', label: 'Seconds per turn', min: 16, max: 120, step: 4 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'120+ integrations'", 'Small label above the headline.'],
+      ['title', 'string', '—', 'The headline.'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ...buttonRows,
+      ['items', "(string | { label, icon? })[]", '12 apps', "What orbits. icon is one of doc, mail, chat, calendar, card, chart, database, rocket, lock, globe, code, bell. Without one, the first letter shows."],
+      ['duration', 'number', '48', 'Seconds for one turn of the inner ring. The outer rings turn slower.'],
+      heroHeight,
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <OrbitHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import OrbitHero from './OrbitHero';
+
+<OrbitHero${changed(v, d)}
+  items={[{ label: 'Stripe', icon: 'card' }, { label: 'Slack', icon: 'chat' }, 'Notion', 'Figma']}
+/>`,
+  },
+  'bento-features': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: SAGE },
+    controls: [{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
+    props: [
+      ['eyebrow', 'string', "'Features'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['features', '{ title, text?, demo? }[]', '5 cards', "The cards, first one largest. demo is 'search', 'chart', 'keys', 'sync' or 'status'."],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <BentoFeatures {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import BentoFeatures from './BentoFeatures';
+
+<BentoFeatures${changed(v, d)}
+  features={[
+    { title: 'Find anything', text: 'Search every doc at once.', demo: 'search' },
+    { title: 'Live numbers', demo: 'chart' },
+    { title: 'Keyboard first', demo: 'keys' },
+    { title: 'Edit together', demo: 'sync' },
+    { title: 'Always on', demo: 'status' },
+  ]}
+/>`,
+  },
+  'odometer-pricing': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'currency', type: 'text', label: 'Currency' },
+      { prop: 'yearlyNote', type: 'text', label: 'Yearly note' },
+      { prop: 'defaultPeriod', type: 'select', label: 'Starts on', options: ['monthly', 'yearly'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['plans', 'PricingPlan[]', '3 plans', '{ name, monthly, yearly, description?, features?, cta?, href?, featured? }. yearly is the monthly price when paid yearly.'],
+      ['currency', 'string', "'$'", 'Shown before every price.'],
+      ['yearlyNote', 'string', "'Save 20%'", 'Pill beside the Yearly option. Empty hides it.'],
+      ['defaultPeriod', "'monthly' | 'yearly'", "'monthly'", 'Which prices show first.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <OdometerPricing key={String(v.defaultPeriod)} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import OdometerPricing from './OdometerPricing';
+
+<OdometerPricing${changed(v, d)}
+  plans={[
+    { name: 'Starter', monthly: 0, yearly: 0, features: ['3 projects'], cta: 'Start free' },
+    { name: 'Pro', monthly: 24, yearly: 19, features: ['Unlimited projects'], cta: 'Try Pro', featured: true },
+    { name: 'Business', monthly: 119, yearly: 95, features: ['Single sign-on'], cta: 'Talk to us' },
+  ]}
+/>`,
+  },
+  'testimonial-columns': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'People ship more with it. Here is what they say.', duration: 40, wallHeight: 620, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'duration', type: 'range', label: 'Seconds per loop', min: 12, max: 90, step: 2 },
+      { prop: 'wallHeight', type: 'range', label: 'Wall height', min: 360, max: 900, step: 20 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Loved by builders'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', "''", 'Optional paragraph under the heading.'],
+      ['testimonials', '{ quote, name, role? }[]', '9 quotes', 'Dealt out over the columns. Six or more look best.'],
+      ['duration', 'number', '40', 'Seconds for one loop of the first column. The others move at their own pace.'],
+      ['wallHeight', 'number', '620', 'Height of the moving wall in pixels.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <TestimonialColumns {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import TestimonialColumns from './TestimonialColumns';
+
+<TestimonialColumns${changed(v, d)}
+  testimonials={[
+    { quote: 'We moved our site over in an afternoon.', name: 'Priya Raman', role: 'Founder, Loomwork' },
+    // …
+  ]}
+/>`,
+  },
+  'scroll-timeline': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'From first idea to a product people love.', eyebrow: 'Roadmap', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'eyebrow', type: 'text', label: 'Label' },
+      { prop: 'title', type: 'text', label: 'Heading' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Roadmap'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['entries', '{ date, title, text? }[]', '5 steps', 'The steps, top to bottom.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => <TimelineDemo {...v} />,
+    usage: (v, d) => `import ScrollTimeline from './ScrollTimeline';
+
+<ScrollTimeline${changed(v, d)}
+  entries={[
+    { date: 'Jan 2026', title: 'The first sketch', text: 'One spare room and a whiteboard.' },
+    { date: 'Jul 2026', title: 'Public launch' },
+    { date: 'Next', title: 'Offline mode' },
+  ]}
+/>`,
+  },
+  'faq-stack': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Questions, answered.', contactLabel: 'Ask us anything', multiple: false, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'contactLabel', type: 'text', label: 'Contact link' },
+      { prop: 'multiple', type: 'toggle', label: 'Open several at once' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'FAQ'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['contactLabel', 'string', "'Ask us anything'", 'Link under the heading. Empty hides it.'],
+      ['contactHref', 'string', "'#'", 'Where the contact link goes.'],
+      ['items', '{ question, answer }[]', '5 questions', 'The questions and answers.'],
+      ['multiple', 'boolean', 'false', 'Let more than one answer stay open.'],
+      ['defaultOpen', 'number', '0', 'Which answer starts open. -1 closes all.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <FAQStack {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import FAQStack from './FAQStack';
+
+<FAQStack${changed(v, d)}
+  items={[
+    { question: 'Is there a free plan?', answer: 'Yes, free forever for three projects.' },
+    { question: 'Can I cancel any time?', answer: 'Any time, in two clicks.' },
+  ]}
+/>`,
+  },
+  'morphing-navbar': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Northwind', ctaLabel: 'Get started', signInLabel: 'Sign in', threshold: 40, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'brand', type: 'text', label: 'Brand' },
+      { prop: 'ctaLabel', type: 'text', label: 'Button' },
+      { prop: 'signInLabel', type: 'text', label: 'Sign-in link' },
+      { prop: 'threshold', type: 'range', label: 'Morph after (px)', min: 0, max: 200, step: 10 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['brand', 'string', "'Northwind'", 'Your name, at the left.'],
+      ['brandHref', 'string', "'#'", 'Where the brand links.'],
+      ['links', 'NavLink[]', '4 links', '{ label, href?, items?, featured? }. A link with items opens a big menu; featured adds an accent card to it.'],
+      ['ctaLabel', 'string', "'Get started'", 'Button text. Empty hides it.'],
+      ['ctaHref', 'string', "'#'", 'Where the button goes.'],
+      ['signInLabel', 'string', "'Sign in'", 'Quiet link before the button. Empty hides it.'],
+      ['signInHref', 'string', "'#'", 'Where the sign-in link goes.'],
+      ['threshold', 'number', '40', 'Pixels scrolled before the bar turns into a floating pill.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => <NavbarDemo {...v} />,
+    usage: (v, d) => `import MorphingNavbar from './MorphingNavbar';
+
+<MorphingNavbar${changed(v, d)}
+  links={[
+    { label: 'Product', items: [{ title: 'Editor', text: 'Write and design in one place.', href: '/editor' }] },
+    { label: 'Pricing', href: '/pricing' },
+  ]}
+/>`,
+  },
+  'wordmark-footer': {
+    section: true,
+    fullBleed: true,
+    defaults: { word: 'Northwind', lift: 0.22, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'word', type: 'text', label: 'Wordmark' },
+      { prop: 'lift', type: 'range', label: 'Letter lift', min: 0, max: 0.5, step: 0.02 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['word', 'string', "'Northwind'", 'The giant wordmark. It always fills the width.'],
+      ['tagline', 'string', '—', 'Line under the small wordmark at the top.'],
+      ['columns', '{ title, links: { label, href? }[] }[]', '3 columns', 'Link columns.'],
+      ['note', 'string', '© year Northwind', 'Small print at the bottom.'],
+      ['legal', '{ label, href? }[]', 'Privacy, Terms', 'Links beside the small print.'],
+      ['lift', 'number', '0.22', 'How far letters rise near the cursor, in letter heights. 0 keeps them still.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <div className="flex min-h-full flex-col justify-end">
+          <WordmarkFooter {...v} />
+        </div>
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import WordmarkFooter from './WordmarkFooter';
+
+<WordmarkFooter${changed(v, d)}
+  columns={[
+    { title: 'Product', links: [{ label: 'Pricing', href: '/pricing' }] },
+    { title: 'Company', links: [{ label: 'About', href: '/about' }] },
+  ]}
 />`,
   },
   'liquid-gradient': {
