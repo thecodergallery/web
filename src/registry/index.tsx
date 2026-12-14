@@ -314,7 +314,7 @@ const defs: Record<string, Def> = {
       ['successText', 'string', '—', 'Shown after someone signs up.'],
       ['note', 'string', '—', 'Small print under the form.'],
       ['onSubmit', '(email) => void', 'null', 'Called with the email. May return a Promise.'],
-      ['chars', 'string', "' .:-=+*#%@'", 'Glyphs from light to dense.'],
+      ['chars', 'string', "' .:-+*#%@'", 'Glyphs from light to dense.'],
       ['cellSize', 'number', '14', 'Px per glyph.'],
       ['speed', 'number', '1', 'Animation speed. 0 stops it.'],
       ...themeRows,
