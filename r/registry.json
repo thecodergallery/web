@@ -484,6 +484,166 @@
       ]
     },
     {
+      "name": "glyph-field",
+      "type": "registry:component",
+      "title": "Glyph Field",
+      "description": "A living field of ASCII characters. Waves drift through it and a click sends a ripple.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphField/GlyphField.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GlyphField/GlyphField.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-field-ts",
+      "type": "registry:component",
+      "title": "Glyph Field (TypeScript + CSS)",
+      "description": "A living field of ASCII characters. Waves drift through it and a click sends a ripple.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphField/GlyphField.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GlyphField/GlyphField.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-field-tw",
+      "type": "registry:component",
+      "title": "Glyph Field (JavaScript + Tailwind CSS)",
+      "description": "A living field of ASCII characters. Waves drift through it and a click sends a ripple.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphField/GlyphField.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-field-ts-tw",
+      "type": "registry:component",
+      "title": "Glyph Field (TypeScript + Tailwind CSS)",
+      "description": "A living field of ASCII characters. Waves drift through it and a click sends a ripple.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphField/GlyphField.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-map",
+      "type": "registry:component",
+      "title": "Contour Map",
+      "description": "A slowly shifting topographic map in contour lines. The cursor raises a hill under it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-map",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourMap/ContourMap.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ContourMap/ContourMap.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-map-ts",
+      "type": "registry:component",
+      "title": "Contour Map (TypeScript + CSS)",
+      "description": "A slowly shifting topographic map in contour lines. The cursor raises a hill under it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-map",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourMap/ContourMap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ContourMap/ContourMap.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-map-tw",
+      "type": "registry:component",
+      "title": "Contour Map (JavaScript + Tailwind CSS)",
+      "description": "A slowly shifting topographic map in contour lines. The cursor raises a hill under it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-map",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourMap/ContourMap.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-map-ts-tw",
+      "type": "registry:component",
+      "title": "Contour Map (TypeScript + Tailwind CSS)",
+      "description": "A slowly shifting topographic map in contour lines. The cursor raises a hill under it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-map",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourMap/ContourMap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "split-text",
       "type": "registry:component",
       "title": "Split Text",
@@ -959,6 +1119,166 @@
       "files": [
         {
           "path": "registry/components/Typewriter/Typewriter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split Flap",
+      "description": "An airport departure board. Each tile flips through the alphabet to land on its letter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-flap",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitFlap/SplitFlap.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SplitFlap/SplitFlap.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-ts",
+      "type": "registry:component",
+      "title": "Split Flap (TypeScript + CSS)",
+      "description": "An airport departure board. Each tile flips through the alphabet to land on its letter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-flap",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitFlap/SplitFlap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SplitFlap/SplitFlap.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-tw",
+      "type": "registry:component",
+      "title": "Split Flap (JavaScript + Tailwind CSS)",
+      "description": "An airport departure board. Each tile flips through the alphabet to land on its letter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-flap",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitFlap/SplitFlap.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-ts-tw",
+      "type": "registry:component",
+      "title": "Split Flap (TypeScript + Tailwind CSS)",
+      "description": "An airport departure board. Each tile flips through the alphabet to land on its letter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/split-flap",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SplitFlap/SplitFlap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elastic-letters",
+      "type": "registry:component",
+      "title": "Elastic Letters",
+      "description": "Every letter hangs on a spring. Push them with the cursor and they wobble back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/elastic-letters",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ElasticLetters/ElasticLetters.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ElasticLetters/ElasticLetters.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elastic-letters-ts",
+      "type": "registry:component",
+      "title": "Elastic Letters (TypeScript + CSS)",
+      "description": "Every letter hangs on a spring. Push them with the cursor and they wobble back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/elastic-letters",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ElasticLetters/ElasticLetters.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ElasticLetters/ElasticLetters.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elastic-letters-tw",
+      "type": "registry:component",
+      "title": "Elastic Letters (JavaScript + Tailwind CSS)",
+      "description": "Every letter hangs on a spring. Push them with the cursor and they wobble back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/elastic-letters",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ElasticLetters/ElasticLetters.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "elastic-letters-ts-tw",
+      "type": "registry:component",
+      "title": "Elastic Letters (TypeScript + Tailwind CSS)",
+      "description": "Every letter hangs on a spring. Push them with the cursor and they wobble back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/elastic-letters",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ElasticLetters/ElasticLetters.tsx",
           "type": "registry:component"
         }
       ]
@@ -1444,6 +1764,166 @@
       ]
     },
     {
+      "name": "tactile-keys",
+      "type": "registry:component",
+      "title": "Tactile Keys",
+      "description": "Chunky 3D keycaps that press down when you click them or type on your keyboard.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tactile-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TactileKeys/TactileKeys.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TactileKeys/TactileKeys.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tactile-keys-ts",
+      "type": "registry:component",
+      "title": "Tactile Keys (TypeScript + CSS)",
+      "description": "Chunky 3D keycaps that press down when you click them or type on your keyboard.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tactile-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TactileKeys/TactileKeys.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TactileKeys/TactileKeys.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tactile-keys-tw",
+      "type": "registry:component",
+      "title": "Tactile Keys (JavaScript + Tailwind CSS)",
+      "description": "Chunky 3D keycaps that press down when you click them or type on your keyboard.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tactile-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TactileKeys/TactileKeys.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tactile-keys-ts-tw",
+      "type": "registry:component",
+      "title": "Tactile Keys (TypeScript + Tailwind CSS)",
+      "description": "Chunky 3D keycaps that press down when you click them or type on your keyboard.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tactile-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TactileKeys/TactileKeys.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:component",
+      "title": "Terminal",
+      "description": "A terminal window that replays a session: commands type themselves, output lands line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Terminal/Terminal.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Terminal/Terminal.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-ts",
+      "type": "registry:component",
+      "title": "Terminal (TypeScript + CSS)",
+      "description": "A terminal window that replays a session: commands type themselves, output lands line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Terminal/Terminal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Terminal/Terminal.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-tw",
+      "type": "registry:component",
+      "title": "Terminal (JavaScript + Tailwind CSS)",
+      "description": "A terminal window that replays a session: commands type themselves, output lands line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Terminal/Terminal.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-ts-tw",
+      "type": "registry:component",
+      "title": "Terminal (TypeScript + Tailwind CSS)",
+      "description": "A terminal window that replays a session: commands type themselves, output lands line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Terminal/Terminal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "magnet",
       "type": "registry:component",
       "title": "Magnet",
@@ -1919,6 +2399,166 @@
       "files": [
         {
           "path": "registry/components/StackScroll/StackScroll.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tile-trail",
+      "type": "registry:component",
+      "title": "Tile Trail",
+      "description": "A quiet grid that lights up tile by tile under the cursor and fades back behind it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tile-trail",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TileTrail/TileTrail.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TileTrail/TileTrail.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tile-trail-ts",
+      "type": "registry:component",
+      "title": "Tile Trail (TypeScript + CSS)",
+      "description": "A quiet grid that lights up tile by tile under the cursor and fades back behind it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tile-trail",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TileTrail/TileTrail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TileTrail/TileTrail.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tile-trail-tw",
+      "type": "registry:component",
+      "title": "Tile Trail (JavaScript + Tailwind CSS)",
+      "description": "A quiet grid that lights up tile by tile under the cursor and fades back behind it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tile-trail",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TileTrail/TileTrail.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tile-trail-ts-tw",
+      "type": "registry:component",
+      "title": "Tile Trail (TypeScript + Tailwind CSS)",
+      "description": "A quiet grid that lights up tile by tile under the cursor and fades back behind it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tile-trail",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TileTrail/TileTrail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zoom-reveal",
+      "type": "registry:component",
+      "title": "Zoom Reveal",
+      "description": "Two words part as you scroll and a small window opens up until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/zoom-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ZoomReveal/ZoomReveal.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ZoomReveal/ZoomReveal.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zoom-reveal-ts",
+      "type": "registry:component",
+      "title": "Zoom Reveal (TypeScript + CSS)",
+      "description": "Two words part as you scroll and a small window opens up until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/zoom-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ZoomReveal/ZoomReveal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ZoomReveal/ZoomReveal.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zoom-reveal-tw",
+      "type": "registry:component",
+      "title": "Zoom Reveal (JavaScript + Tailwind CSS)",
+      "description": "Two words part as you scroll and a small window opens up until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/zoom-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ZoomReveal/ZoomReveal.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zoom-reveal-ts-tw",
+      "type": "registry:component",
+      "title": "Zoom Reveal (TypeScript + Tailwind CSS)",
+      "description": "Two words part as you scroll and a small window opens up until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/zoom-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ZoomReveal/ZoomReveal.tsx",
           "type": "registry:component"
         }
       ]
