@@ -32,7 +32,7 @@ export function SiteNav() {
   }, [pathname]);
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `rounded-full px-3.5 py-2 text-[14.5px] transition ${isActive ? 'bg-[color:var(--h-sunk)] text-foreground' : 'text-fg-2 hover:text-foreground'}`;
+    `whitespace-nowrap rounded-full px-2.5 py-2 text-[14.5px] transition lg:px-3.5 ${isActive ? 'bg-[color:var(--h-sunk)] text-foreground' : 'text-fg-2 hover:text-foreground'}`;
 
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4">
