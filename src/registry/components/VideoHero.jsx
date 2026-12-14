@@ -1,0 +1,223 @@
+import { useEffect, useRef, useState } from 'react';
+import './VideoHero.css';
+
+/**
+ * VideoHero — a full-height hero over a muted, looping background video.
+ * The headline rises in word by word, a row of facts sits along the bottom,
+ * and a round button pauses the film while a ring around it shows how far
+ * it has played. "Watch the film" opens the video with sound in a player
+ * over the hero. With no video yet, it plays a soft moving light so the
+ * hero never looks empty. Respects reduced motion. Dark or light theme.
+ * Zero dependencies.
+ */
+
+export default function VideoHero({
+  eyebrow = 'Builders since 1998',
+  title = 'We build the places you live in.',
+  text = 'Homes, extensions and full renovations, built by our own crews and finished on the day we promised.',
+  primaryLabel = 'Get a free quote',
+  primaryHref = '#',
+  secondaryLabel = 'See our projects',
+  secondaryHref = '#',
+  src = '',
+  poster = '',
+  filmSrc = '',
+  filmLabel = 'Watch the film',
+  stats = [
+    { value: '640+', label: 'Homes finished' },
+    { value: '27 yrs', label: 'On site' },
+    { value: '4.9/5', label: 'From 380 reviews' },
+  ],
+  height = '100svh',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#E8A13A',
+  className = '',
+}) {
+  const videoRef = useRef(null);
+  const ringRef = useRef(null);
+  const filmRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [film, setFilm] = useState(false);
+  const words = title.split(' ');
+  const full = filmSrc || src;
+
+  // start paused for people who prefer less motion
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPaused(true);
+      videoRef.current?.pause();
+    }
+  }, []);
+
+  // the ring around the pause button follows the video
+  useEffect(() => {
+    const v = videoRef.current;
+    const ring = ringRef.current;
+    if (!v || !ring) return;
+    const tick = () => {
+      const p = v.duration ? v.currentTime / v.duration : 0;
+      ring.style.strokeDashoffset = String(1 - p);
+    };
+    v.addEventListener('timeupdate', tick);
+    return () => v.removeEventListener('timeupdate', tick);
+  }, [src]);
+
+  // the player closes with Escape and stops the background while it is open
+  useEffect(() => {
+    if (!film) return;
+    const v = videoRef.current;
+    v?.pause();
+    filmRef.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && setFilm(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (v && !paused) v.play().catch(() => {});
+    };
+  }, [film, paused]);
+
+  const toggle = () => {
+    const v = videoRef.current;
+    if (v) {
+      if (paused) v.play().catch(() => {});
+      else v.pause();
+    }
+    setPaused(!paused);
+  };
+
+  return (
+    <section
+      className={`video-hero ${className}`}
+      data-theme={theme}
+      data-paused={paused || undefined}
+      style={{ '--vh-accent': accent, minHeight: height }}
+    >
+      <div className="video-hero__media" aria-hidden="true">
+        {src ? (
+          <video
+            ref={videoRef}
+            className="video-hero__video"
+            src={src}
+            poster={poster || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <div className="video-hero__scene">
+            <span className="video-hero__blob" />
+            <span className="video-hero__blob" />
+            <span className="video-hero__blob" />
+            <span className="video-hero__sweep" />
+          </div>
+        )}
+        <span className="video-hero__grain" />
+        <span className="video-hero__shade" />
+      </div>
+
+      <div className="video-hero__inner">
+        <div className="video-hero__copy">
+          {eyebrow && <span className="video-hero__eyebrow">{eyebrow}</span>}
+          <h1 className="video-hero__title" aria-label={title}>
+            {words.map((w, i) => (
+              <span key={i} className="video-hero__word" aria-hidden="true" style={{ '--vh-i': i }}>
+                {w}
+              </span>
+            ))}
+          </h1>
+          {text && <p className="video-hero__text">{text}</p>}
+          <div className="video-hero__actions">
+            {primaryLabel && (
+              <a className="video-hero__primary" href={primaryHref}>
+                {primaryLabel}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+            {secondaryLabel && (
+              <a className="video-hero__secondary" href={secondaryHref}>
+                {secondaryLabel}
+              </a>
+            )}
+            {full && filmLabel && (
+              <button type="button" className="video-hero__film" onClick={() => setFilm(true)}>
+                <span className="video-hero__film-icon" aria-hidden="true">
+                  <svg className="video-hero__play" viewBox="0 0 24 24">
+                    <path d="M8 5.5v13l11-6.5z" />
+                  </svg>
+                </span>
+                {filmLabel}
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="video-hero__bar">
+          {stats.length > 0 && (
+            <dl className="video-hero__stats">
+              {stats.map((s, i) => (
+                <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i }}>
+                  <dt className="video-hero__stat-label">{s.label}</dt>
+                  <dd className="video-hero__stat-value">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <button
+            type="button"
+            className="video-hero__toggle"
+            onClick={toggle}
+            aria-label={paused ? 'Play background' : 'Pause background'}
+          >
+            <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
+              <circle
+                ref={ringRef}
+                className="video-hero__ring-fill"
+                data-scene={!src || undefined}
+                cx="24"
+                cy="24"
+                r="22"
+                pathLength={1}
+              />
+            </svg>
+            <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {film && full && (
+        <div
+          className="video-hero__player"
+          role="dialog"
+          aria-modal="true"
+          aria-label={filmLabel}
+          onClick={() => setFilm(false)}
+        >
+          <video
+            ref={filmRef}
+            className="video-hero__player-video"
+            src={full}
+            poster={poster || undefined}
+            controls
+            autoPlay
+            playsInline
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            type="button"
+            className="video-hero__close"
+            onClick={() => setFilm(false)}
+            aria-label="Close the film"
+          >
+            <svg className="video-hero__close-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12 M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}

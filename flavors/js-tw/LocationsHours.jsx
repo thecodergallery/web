@@ -1,0 +1,356 @@
+import { useEffect, useState } from 'react';
+
+const STYLES = `[data-locations-hours]{--lh-bg:#121210;--lh-fg:#ece8df;--lh-muted:rgba(236,232,223,0.62);--lh-line:rgba(236,232,223,0.14);--lh-card:#1b1b18;--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:#121210}
+[data-locations-hours][data-theme='light']{--lh-bg:#f4f1ea;--lh-fg:#121210;--lh-muted:rgba(18,18,16,0.62);--lh-line:rgba(18,18,16,0.12);--lh-card:#ffffff;--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
+[data-lh-pin][data-on] [data-lh-marker]{fill:var(--lh-accent);stroke:var(--lh-ink)}
+[data-lh-pin][data-on] [data-lh-dot]{fill:var(--lh-ink)}
+[data-lh-pin]:hover [data-lh-marker]{stroke:var(--lh-fg)}
+@keyframes lh-pulse{from{opacity:0.45;transform:scale(0.6)}to{opacity:0;transform:scale(2.6)}}
+[data-lh-tab]:hover{border-color:var(--lh-fg)}
+[data-lh-tab][aria-selected='true']{border-color:var(--lh-fg);background:var(--lh-fg);color:var(--lh-bg)}
+@keyframes lh-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[data-lh-status][data-open]{background:color-mix(in srgb,var(--lh-accent) 18%,transparent);color:var(--lh-fg)}
+[data-lh-status][data-open] [data-lh-led]{background:var(--lh-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--lh-accent) 25%,transparent);animation:lh-blink 2s ease-in-out infinite}
+@keyframes lh-blink{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lh-accent) 0%,transparent)}}
+[data-lh-link]:hover{text-decoration-color:var(--lh-accent)}
+[data-lh-day][data-closed]{color:var(--lh-muted)}
+[data-lh-day][data-today]{font-weight:600}
+[data-lh-day][data-today]::before{content:'';position:absolute;top:8px;bottom:8px;left:-14px;width:3px;border-radius:3px;background:var(--lh-accent)}
+[data-lh-button]:hover{transform:translateY(-2px)}
+@container (min-width:860px){[data-lh-layout]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}[data-lh-map]{aspect-ratio:auto;min-height:520px}}
+@media (prefers-reduced-motion:reduce){[data-lh-pan]{transition:none}[data-lh-pulse],[data-lh-status][data-open] [data-lh-led]{animation:none}}`;
+
+/**
+ * LocationsHours — a "visit us" section for a business with one or more
+ * places. Pick a location from the list or tap its pin and the drawn map
+ * glides over to it. Each location shows its address, phone, a live "Open
+ * now, closes at 17:30" line worked out from the visitor's clock, the week's
+ * hours with today marked, and a directions button. No map service or key
+ * needed. Sizes itself to its own width. Dark or light theme, flat colours.
+ * Tailwind CSS (v3 or v4). Zero dependencies.
+ */
+
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+const toMin = (t) => {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + (m || 0);
+};
+
+const fmt = (t, twelve) => {
+  if (!twelve) return t;
+  const [h, m] = t.split(':').map(Number);
+  const hh = h % 12 || 12;
+  return `${hh}${m ? `:${String(m).padStart(2, '0')}` : ''}${h < 12 || h === 24 ? 'am' : 'pm'}`;
+};
+
+// what to say about a place right now: open until, or when it opens next
+function status(hours, now, days, twelve, openLabel, closedLabel) {
+  const today = (now.getDay() + 6) % 7; // Monday = 0
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const span = hours[today];
+  if (span) {
+    const [a, b] = span.split('-');
+    if (mins >= toMin(a) && mins < toMin(b)) return { open: true, text: `${openLabel}, closes at ${fmt(b, twelve)}` };
+    if (mins < toMin(a)) return { open: false, text: `${closedLabel}, opens today at ${fmt(a, twelve)}` };
+  }
+  for (let i = 1; i <= 7; i++) {
+    const d = (today + i) % 7;
+    const next = hours[d];
+    if (next) {
+      const when = i === 1 ? 'tomorrow' : days[d];
+      return { open: false, text: `${closedLabel}, opens ${when} at ${fmt(next.split('-')[0], twelve)}` };
+    }
+  }
+  return { open: false, text: closedLabel };
+}
+
+export default function LocationsHours({
+  eyebrow = 'Visit us',
+  title = 'Three studios, one team.',
+  text = 'Walk in for a chat or book ahead. Every studio has free parking and step-free access.',
+  locations = [
+    {
+      name: 'Harbour Street',
+      area: 'Old Town',
+      address: '14 Harbour Street, Portview',
+      phone: '+1 (555) 014 7731',
+      email: 'harbour@yourdomain.com',
+      hours: ['08:30-18:00', '08:30-18:00', '08:30-20:00', '08:30-18:00', '08:30-17:00', '09:00-14:00', null],
+      x: 34,
+      y: 58,
+      note: 'Parking at the back, two hours free.',
+    },
+    {
+      name: 'Riverside',
+      area: 'Mill Quarter',
+      address: '2 Weaver Lane, Portview',
+      phone: '+1 (555) 014 2290',
+      hours: ['09:00-17:30', '09:00-17:30', '09:00-17:30', '09:00-19:00', '09:00-17:30', null, null],
+      x: 68,
+      y: 34,
+      note: 'Across the bridge from the station.',
+    },
+    {
+      name: 'Northgate',
+      area: 'Hillside',
+      address: '81 Northgate Road, Portview',
+      phone: '+1 (555) 014 8812',
+      hours: [null, '10:00-18:00', '10:00-18:00', '10:00-18:00', '10:00-18:00', '09:00-16:00', '10:00-14:00'],
+      x: 22,
+      y: 22,
+      note: 'Open on Sundays.',
+    },
+  ],
+  days = DAYS,
+  directionsLabel = 'Get directions',
+  openLabel = 'Open now',
+  closedLabel = 'Closed',
+  twelveHour = false,
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#8CC7B5',
+  className = '',
+}) {
+  const [sel, setSel] = useState(0);
+  const [now, setNow] = useState(null); // set after mount so the server and browser agree
+
+  useEffect(() => {
+    setNow(new Date());
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const loc = locations[Math.min(sel, locations.length - 1)];
+  if (!loc) return null;
+  const today = now ? (now.getDay() + 6) % 7 : -1;
+  const st = now ? status(loc.hours, now, days, twelveHour, openLabel, closedLabel) : null;
+  const px = ((loc.x ?? 50) / 100) * 400;
+  const py = ((loc.y ?? 50) / 100) * 300;
+  // pan so the chosen pin sits near the middle, zoomed in a little
+  const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
+
+  return (
+    <section
+      data-locations-hours=""
+      className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
+      data-theme={theme}
+      style={{ '--lh-accent': accent }}
+    >
+      <style>{STYLES}</style>
+      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+        <header className="flex flex-col items-start gap-[16px] max-w-[720px] mb-[clamp(32px,5cqi,56px)]">
+          {eyebrow && (
+            <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lh-muted)]">
+              {eyebrow}
+            </span>
+          )}
+          <h2 className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">
+            {title}
+          </h2>
+          {text && (
+            <p className="max-w-[32em] m-0 text-[color:var(--lh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">
+              {text}
+            </p>
+          )}
+        </header>
+
+        <div data-lh-layout="" className="grid gap-[18px]">
+          <div
+            data-lh-map=""
+            className="relative aspect-[4/3] [border:1px_solid_var(--lh-line)] rounded-[24px] bg-[var(--lh-land)] overflow-hidden"
+          >
+            <svg
+              className="absolute inset-0 block w-full h-full"
+              viewBox="0 0 400 300"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label={`Map showing ${loc.name}`}
+            >
+              <g
+                data-lh-pan=""
+                className="[transition:transform_0.9s_cubic-bezier(0.65,0,0.25,1)]"
+                style={{ transform: pan }}
+              >
+                <rect className="[fill:var(--lh-land)]" x="-400" y="-300" width="1200" height="900" />
+                <path className="[fill:var(--lh-park)]" d="M40 200c30-24 80-20 96 6s-6 60-44 64-82-44-52-70z" />
+                <path className="[fill:var(--lh-park)]" d="M300 190c24-10 58 0 62 28s-26 44-52 38-34-56-10-66z" />
+                <path
+                  className="fill-none [stroke:var(--lh-water)] [stroke-width:22] [stroke-linecap:round]"
+                  d="M-400 120C-200 110 0 150 120 128S300 60 420 90 640 140 800 120"
+                />
+                {[-60, 30, 90, 150, 210, 270, 340, 400].map((x) => (
+                  <path
+                    key={`v${x}`}
+                    className="fill-none [stroke:var(--lh-street)] [stroke-width:5]"
+                    d={`M${x} -300 L${x + 30} 600`}
+                  />
+                ))}
+                {[-40, 40, 100, 170, 240, 320].map((y) => (
+                  <path
+                    key={`h${y}`}
+                    className="fill-none [stroke:var(--lh-street)] [stroke-width:5]"
+                    d={`M-400 ${y} L800 ${y + 14}`}
+                  />
+                ))}
+                <path
+                  className="fill-none [stroke:var(--lh-road)] [stroke-width:7] [stroke-linecap:round] [stroke-linejoin:round]"
+                  d="M-400 250 L120 200 L260 230 L800 150"
+                />
+                <path
+                  className="fill-none [stroke:var(--lh-road)] [stroke-width:7] [stroke-linecap:round] [stroke-linejoin:round]"
+                  d="M180 -300 L200 80 L170 600"
+                />
+                {locations.map((l, i) => {
+                  const x = ((l.x ?? 50) / 100) * 400;
+                  const y = ((l.y ?? 50) / 100) * 300;
+                  const on = i === sel;
+                  return (
+                    <g
+                      key={l.name}
+                      data-lh-pin=""
+                      className="cursor-pointer"
+                      data-on={on || undefined}
+                      transform={`translate(${x} ${y})`}
+                      onClick={() => setSel(i)}
+                      role="button"
+                      tabIndex={-1}
+                      aria-label={l.name}
+                    >
+                      {on && (
+                        <circle
+                          data-lh-pulse=""
+                          className="[fill:var(--lh-accent)] opacity-[0.4] [transform-box:fill-box] [transform-origin:center] [animation:lh-pulse_2s_ease-out_infinite]"
+                          r="10"
+                        />
+                      )}
+                      <path
+                        data-lh-marker=""
+                        className="[fill:var(--lh-card)] [stroke:var(--lh-muted)] [stroke-width:1.4] [transition:fill_0.3s,stroke_0.3s]"
+                        d="M0 0c-6-7-10-11.5-10-17a10 10 0 0 1 20 0c0 5.5-4 10-10 17z"
+                      />
+                      <circle data-lh-dot="" className="[fill:var(--lh-muted)]" cy="-17" r="3.6" />
+                      {on && (
+                        <text
+                          className="[fill:var(--lh-fg)] [font-size:11px] font-semibold [paint-order:stroke] [stroke:var(--lh-land)] [stroke-width:4px] [stroke-linejoin:round] [animation:lh-in_0.5s_0.5s_both]"
+                          y="-34"
+                          textAnchor="middle"
+                        >
+                          {l.name}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+            </svg>
+          </div>
+
+          <div className="flex flex-col gap-[14px] min-w-[0]">
+            {locations.length > 1 && (
+              <div
+                className="flex gap-[8px] overflow-x-auto [scrollbar-width:none]"
+                role="tablist"
+                aria-label="Locations"
+              >
+                {locations.map((l, i) => (
+                  <button
+                    key={l.name}
+                    type="button"
+                    role="tab"
+                    data-lh-tab=""
+                    className="flex flex-col items-start gap-[2px] flex-none p-[10px_16px] [border:1px_solid_var(--lh-line)] rounded-[16px] bg-transparent text-inherit [font:inherit] text-left cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
+                    aria-selected={i === sel}
+                    onClick={() => setSel(i)}
+                  >
+                    <span className="[font-size:15px] font-semibold whitespace-nowrap">{l.name}</span>
+                    {l.area && <span className="[font-size:12px] opacity-[0.65] whitespace-nowrap">{l.area}</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              className="flex flex-col p-[clamp(22px,3cqi,32px)] [border:1px_solid_var(--lh-line)] rounded-[24px] bg-[var(--lh-card)] [animation:lh-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_both]"
+              key={sel}
+              role="tabpanel"
+            >
+              <div
+                data-lh-status=""
+                className="inline-flex items-center gap-[10px] self-start p-[7px_12px] rounded-full bg-[var(--lh-street)] text-[color:var(--lh-muted)] [font-size:13px]"
+                data-open={st?.open || undefined}
+              >
+                <span data-lh-led="" className="w-[8px] h-[8px] rounded-full bg-[var(--lh-muted)]" aria-hidden="true" />
+                {st ? st.text : 'Opening hours'}
+              </div>
+              <h3 className="m-[18px_0_0] [font-size:clamp(1.5rem,3cqi,2rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+                {loc.name}
+              </h3>
+              <p className="m-[8px_0_0] text-[color:var(--lh-muted)] [font-size:15px] leading-[1.5]">{loc.address}</p>
+              {(loc.phone || loc.email) && (
+                <div className="flex flex-wrap gap-[6px_18px] mt-[10px]">
+                  {loc.phone && (
+                    <a
+                      data-lh-link=""
+                      className="text-inherit [font-size:15px] [text-decoration:underline] [text-decoration-color:var(--lh-line)] [text-underline-offset:4px] [transition:text-decoration-color_0.2s]"
+                      href={`tel:${loc.phone.replace(/[^+\d]/g, '')}`}
+                    >
+                      {loc.phone}
+                    </a>
+                  )}
+                  {loc.email && (
+                    <a
+                      data-lh-link=""
+                      className="text-inherit [font-size:15px] [text-decoration:underline] [text-decoration-color:var(--lh-line)] [text-underline-offset:4px] [transition:text-decoration-color_0.2s]"
+                      href={`mailto:${loc.email}`}
+                    >
+                      {loc.email}
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <ul className="grid m-[22px_0_0] p-0 [border-top:1px_solid_var(--lh-line)] list-none">
+                {days.map((d, i) => {
+                  const span = loc.hours[i];
+                  return (
+                    <li
+                      key={d}
+                      data-lh-day=""
+                      className="relative flex justify-between gap-[12px] p-[10px_0] [border-bottom:1px_solid_var(--lh-line)] [font-size:14px] tabular-nums"
+                      data-today={i === today || undefined}
+                      data-closed={!span || undefined}
+                    >
+                      <span className="min-w-[0]">{d}</span>
+                      <span className="whitespace-nowrap">
+                        {span
+                          ? span
+                              .split('-')
+                              .map((t) => fmt(t, twelveHour))
+                              .join(' to ')
+                          : closedLabel}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-[12px_18px] mt-[22px]">
+                <a
+                  data-lh-button=""
+                  className="inline-flex items-center gap-[10px] h-[46px] p-[0_20px] rounded-full bg-[var(--lh-accent)] text-[color:var(--lh-ink)] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.6,0.5,1)]"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {directionsLabel}
+                  <span aria-hidden="true">↗</span>
+                </a>
+                {loc.note && <span className="text-[color:var(--lh-muted)] [font-size:13px]">{loc.note}</span>}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

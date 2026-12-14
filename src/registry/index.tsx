@@ -47,6 +47,10 @@ import CookieBanner from './components/CookieBanner.jsx';
 import SaasTemplate from './components/SaasTemplate.jsx';
 import AgencyTemplate from './components/AgencyTemplate.jsx';
 import LocalBusinessTemplate from './components/LocalBusinessTemplate.jsx';
+import LawFirmTemplate from './components/LawFirmTemplate.jsx';
+import DentalClinicTemplate from './components/DentalClinicTemplate.jsx';
+import ConstructionTemplate from './components/ConstructionTemplate.jsx';
+import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
@@ -68,6 +72,10 @@ import Typewriter from './components/Typewriter.jsx';
 import VelocityMarquee from './components/VelocityMarquee.jsx';
 import WaveLines from './components/WaveLines.jsx';
 import ZoomReveal from './components/ZoomReveal.jsx';
+import ServicesGrid from './components/ServicesGrid.jsx';
+import LocationsHours from './components/LocationsHours.jsx';
+import VideoHero from './components/VideoHero.jsx';
+import AnnouncementBar from './components/AnnouncementBar.jsx';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Values = Record<string, any>;
@@ -152,6 +160,10 @@ const BONE = '#ECE8DF';
 const SAGE = '#B3C7A6';
 const CLAY = '#D98E6E';
 const CHAR = '#1B1B18';
+const AMBER = '#E8A13A';
+const MINT = '#8CC7B5';
+const BRASS = '#C9A76B';
+const PERI = '#9DB4F0';
 
 const deck = [
   { bg: BONE, fg: INK, tag: 'No. 01', title: 'Make it move.', text: 'Motion that explains, never decorates.' },
@@ -304,6 +316,26 @@ function CookieDemo(props: Values) {
         </div>
       </div>
       <CookieBanner onConsent={undefined} {...props} fixed={false} storageKey="" key={props.layout} />
+    </div>
+  );
+}
+
+const DEMO_END = new Date(Date.now() + (3 * 24 + 5) * 3600 * 1000).toISOString();
+function AnnouncementDemo({ countdown, ...props }: Values) {
+  const light = props.theme === 'light';
+  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
+  return (
+    <div className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props), color: light ? INK : BONE }}>
+      <AnnouncementBar {...props} endsAt={countdown ? DEMO_END : ''} storageKey="" />
+      <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
+        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
+        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Point at the bar to pause it.</h2>
+        <div className="grid grid-cols-3 gap-4">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-32 rounded-2xl" style={{ background: muted }} />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -1393,6 +1425,154 @@ const defs: Record<string, Def> = {
   }}
 />`,
   },
+  'services-grid': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Everything your home needs, under one roof.', linkLabel: 'Get a free quote', priceLabel: 'From', theme: 'dark', accent: AMBER },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'linkLabel', type: 'text', label: 'Link' },
+      { prop: 'priceLabel', type: 'text', label: 'Word before prices' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Services'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['services', 'Service[]', '6 services', '{ title, text?, icon?, price?, duration?, includes?, tag?, category?, featured?, href? }. Categories add filter pills.'],
+      ['priceLabel', 'string', "'From'", 'Word before each price.'],
+      ['allLabel', 'string', "'All'", 'Label of the first filter pill.'],
+      ['linkLabel', 'string', "'Get a free quote'", 'Link beside the heading. Empty hides it.'],
+      ['linkHref', 'string', "'#'", 'Where the link goes.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <ServicesGrid {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import ServicesGrid from './ServicesGrid';
+
+<ServicesGrid${changed(v, d)}
+  services={[
+    { title: 'Check-up and clean', icon: 'tooth', price: '$89', duration: '45 min', includes: ['X-rays included'], featured: true },
+    { title: 'Teeth whitening', icon: 'sparkle', price: '$320', duration: '1 hour' },
+    { title: 'Invisible braces', icon: 'smile', price: '$2,900', duration: '6 to 12 months' },
+  ]}
+/>`,
+  },
+  'locations-hours': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Three studios, one team.', directionsLabel: 'Get directions', twelveHour: false, theme: 'dark', accent: MINT },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'directionsLabel', type: 'text', label: 'Button' },
+      { prop: 'twelveHour', type: 'toggle', label: '12-hour clock' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Visit us'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['locations', 'Location[]', '3 places', "{ name, area?, address, phone?, email?, hours, x?, y?, note? }. hours is 7 entries, Monday first: '09:00-17:30' or null. x and y place the pin, 0 to 100."],
+      ['days', 'string[]', 'Monday to Sunday', 'Day names, Monday first.'],
+      ['directionsLabel', 'string', "'Get directions'", 'Button that opens the address in Google Maps.'],
+      ['openLabel', 'string', "'Open now'", 'Start of the status line while open.'],
+      ['closedLabel', 'string', "'Closed'", 'Start of the status line while closed.'],
+      ['twelveHour', 'boolean', 'false', 'Show times as 9am and 5:30pm.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <LocationsHours {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import LocationsHours from './LocationsHours';
+
+<LocationsHours${changed(v, d)}
+  locations={[
+    {
+      name: 'Main Street',
+      address: '12 Main Street, Springfield',
+      phone: '+1 (555) 010 2030',
+      hours: ['09:00-17:00', '09:00-17:00', '09:00-17:00', '09:00-19:00', '09:00-17:00', '10:00-14:00', null],
+      x: 45,
+      y: 55,
+    },
+  ]}
+/>`,
+  },
+  'video-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: AMBER },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Builders since 1998'", 'Small label above the headline.'],
+      ['title', 'string', '—', 'The headline. It rises in word by word.'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ...buttonRows,
+      ['src', 'string', "''", 'Background video (mp4 or webm), muted and looping. Empty plays a soft moving light.'],
+      ['poster', 'string', '—', 'A still shown before the video loads.'],
+      ['filmSrc', 'string', "''", 'Video for the full player, with sound. Uses src when empty.'],
+      ['filmLabel', 'string', "'Watch the film'", 'Button that opens the full player. Shown only with a video.'],
+      ['stats', '{ value, label }[]', '3 facts', 'Facts along the bottom. Empty hides the row.'],
+      ...themeRows,
+      heroHeight,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <VideoHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import VideoHero from './VideoHero';
+
+<VideoHero${changed(v, d)}
+  src="/video/site-loop.mp4"
+  poster="/video/site-loop.jpg"
+  filmSrc="/video/our-story.mp4"
+/>`,
+  },
+  'announcement-bar': {
+    section: true,
+    fullBleed: true,
+    defaults: { countdown: true, dismissible: true, interval: 4500, theme: 'dark', accent: MINT },
+    controls: [
+      { prop: 'countdown', type: 'toggle', label: 'Countdown' },
+      { prop: 'dismissible', type: 'toggle', label: 'Close button' },
+      { prop: 'interval', type: 'range', label: 'Each message (ms)', min: 2000, max: 9000, step: 500 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['messages', 'Announcement[]', '3 messages', '{ tag?, text, linkLabel?, href? }. They take turns.'],
+      ['interval', 'number', '4500', 'Milliseconds each message stays.'],
+      ['endsAt', 'string', "''", 'End of an offer as a date string. Shows a live countdown.'],
+      ['endsLabel', 'string', "'Ends in'", 'Words before the countdown.'],
+      ['dismissible', 'boolean', 'true', 'Show a close button.'],
+      ['storageKey', 'string', "''", 'Remembers a closed bar under this localStorage key.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => <AnnouncementDemo {...v} />,
+    usage: (v, d) => `import AnnouncementBar from './AnnouncementBar';
+
+// Put it above your navbar
+<AnnouncementBar${changed(v, d, ['countdown'])}
+  endsAt="2026-12-31T23:59:59"
+  storageKey="offer-december"
+  messages={[
+    { tag: 'Offer', text: 'Free delivery on every order this week.', linkLabel: 'Shop now', href: '/shop' },
+  ]}
+/>`,
+  },
   'saas-template': {
     section: true,
     fullBleed: true,
@@ -1452,6 +1632,92 @@ export default function Home() {
 // The whole page. Change the words inside LocalBusinessTemplate.jsx to fit your business.
 export default function Home() {
   return <LocalBusinessTemplate${changed(v, d)} />;
+}`,
+  },
+  'law-firm-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Hale & Mercer', theme: 'dark', accent: BRASS },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Hale & Mercer'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#C9A76B'", 'One accent colour for every section.'],
+      heroHeight,
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={LawFirmTemplate} {...v} height="620px" />,
+    usage: (v, d) => `import LawFirmTemplate from './LawFirmTemplate';
+
+// The whole page. Change the words inside LawFirmTemplate.jsx to fit your firm.
+export default function Home() {
+  return <LawFirmTemplate${changed(v, d)} />;
+}`,
+  },
+  'dental-clinic-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Brightside Dental', theme: 'light', accent: MINT },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Brightside Dental'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#8CC7B5'", 'One accent colour for every section.'],
+      ['video', 'string', "''", 'Background video for the hero. Empty plays a soft moving light.'],
+      heroHeight,
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={DentalClinicTemplate} {...v} height="620px" />,
+    usage: (v, d) => `import DentalClinicTemplate from './DentalClinicTemplate';
+
+// The whole page. Change the words inside DentalClinicTemplate.jsx to fit your clinic.
+export default function Home() {
+  return <DentalClinicTemplate${changed(v, d)} video="/video/hero.mp4" />;
+}`,
+  },
+  'construction-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Northbeam Build', theme: 'dark', accent: AMBER },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Northbeam Build'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#E8A13A'", 'One accent colour for every section.'],
+      ['video', 'string', "''", 'Background video for the hero. Empty plays a soft moving light.'],
+      heroHeight,
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={ConstructionTemplate} {...v} height="620px" />,
+    usage: (v, d) => `import ConstructionTemplate from './ConstructionTemplate';
+
+// The whole page. Change the words inside ConstructionTemplate.jsx to fit your company.
+export default function Home() {
+  return <ConstructionTemplate${changed(v, d)} video="/video/hero.mp4" />;
+}`,
+  },
+  'portfolio-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Ada Reyes', theme: 'dark', accent: PERI },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Ada Reyes'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#9DB4F0'", 'One accent colour for every section.'],
+      heroHeight,
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={PortfolioTemplate} {...v} height="620px" />,
+    usage: (v, d) => `import PortfolioTemplate from './PortfolioTemplate';
+
+// The whole page. Change the words inside PortfolioTemplate.jsx to fit your work.
+export default function Home() {
+  return <PortfolioTemplate${changed(v, d)} />;
 }`,
   },
   'faq-stack': {
