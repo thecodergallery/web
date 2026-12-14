@@ -484,6 +484,646 @@
       ]
     },
     {
+      "name": "orbit-hero",
+      "type": "registry:component",
+      "title": "Orbit Hero",
+      "description": "A centred hero inside three slow rings of app icons. Point at one and the orbit stops to show its name.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitHero/OrbitHero.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/OrbitHero/OrbitHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "orbit-hero-ts",
+      "type": "registry:component",
+      "title": "Orbit Hero (TypeScript + CSS)",
+      "description": "A centred hero inside three slow rings of app icons. Point at one and the orbit stops to show its name.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitHero/OrbitHero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/OrbitHero/OrbitHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "orbit-hero-tw",
+      "type": "registry:component",
+      "title": "Orbit Hero (JavaScript + Tailwind CSS)",
+      "description": "A centred hero inside three slow rings of app icons. Point at one and the orbit stops to show its name.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitHero/OrbitHero.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "orbit-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Orbit Hero (TypeScript + Tailwind CSS)",
+      "description": "A centred hero inside three slow rings of app icons. Point at one and the orbit stops to show its name.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitHero/OrbitHero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-features",
+      "type": "registry:component",
+      "title": "Bento Features",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-features-ts",
+      "type": "registry:component",
+      "title": "Bento Features (TypeScript + CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-features-tw",
+      "type": "registry:component",
+      "title": "Bento Features (JavaScript + Tailwind CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bento-features-ts-tw",
+      "type": "registry:component",
+      "title": "Bento Features (TypeScript + Tailwind CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "odometer-pricing",
+      "type": "registry:component",
+      "title": "Odometer Pricing",
+      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/odometer-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OdometerPricing/OdometerPricing.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/OdometerPricing/OdometerPricing.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "odometer-pricing-ts",
+      "type": "registry:component",
+      "title": "Odometer Pricing (TypeScript + CSS)",
+      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/odometer-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OdometerPricing/OdometerPricing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/OdometerPricing/OdometerPricing.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "odometer-pricing-tw",
+      "type": "registry:component",
+      "title": "Odometer Pricing (JavaScript + Tailwind CSS)",
+      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/odometer-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OdometerPricing/OdometerPricing.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "odometer-pricing-ts-tw",
+      "type": "registry:component",
+      "title": "Odometer Pricing (TypeScript + Tailwind CSS)",
+      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/odometer-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OdometerPricing/OdometerPricing.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns",
+      "type": "registry:component",
+      "title": "Testimonial Columns",
+      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns-ts",
+      "type": "registry:component",
+      "title": "Testimonial Columns (TypeScript + CSS)",
+      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns-tw",
+      "type": "registry:component",
+      "title": "Testimonial Columns (JavaScript + Tailwind CSS)",
+      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns-ts-tw",
+      "type": "registry:component",
+      "title": "Testimonial Columns (TypeScript + Tailwind CSS)",
+      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-timeline",
+      "type": "registry:component",
+      "title": "Scroll Timeline",
+      "description": "A roadmap or changelog whose line draws itself as you scroll, lighting up each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-timeline",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollTimeline/ScrollTimeline.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ScrollTimeline/ScrollTimeline.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-timeline-ts",
+      "type": "registry:component",
+      "title": "Scroll Timeline (TypeScript + CSS)",
+      "description": "A roadmap or changelog whose line draws itself as you scroll, lighting up each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-timeline",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollTimeline/ScrollTimeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ScrollTimeline/ScrollTimeline.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-timeline-tw",
+      "type": "registry:component",
+      "title": "Scroll Timeline (JavaScript + Tailwind CSS)",
+      "description": "A roadmap or changelog whose line draws itself as you scroll, lighting up each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-timeline",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollTimeline/ScrollTimeline.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scroll-timeline-ts-tw",
+      "type": "registry:component",
+      "title": "Scroll Timeline (TypeScript + Tailwind CSS)",
+      "description": "A roadmap or changelog whose line draws itself as you scroll, lighting up each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/scroll-timeline",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ScrollTimeline/ScrollTimeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack",
+      "type": "registry:component",
+      "title": "FAQ Stack",
+      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/FAQStack/FAQStack.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack-ts",
+      "type": "registry:component",
+      "title": "FAQ Stack (TypeScript + CSS)",
+      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/FAQStack/FAQStack.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack-tw",
+      "type": "registry:component",
+      "title": "FAQ Stack (JavaScript + Tailwind CSS)",
+      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack-ts-tw",
+      "type": "registry:component",
+      "title": "FAQ Stack (TypeScript + Tailwind CSS)",
+      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar",
+      "type": "registry:component",
+      "title": "Morphing Navbar",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-ts",
+      "type": "registry:component",
+      "title": "Morphing Navbar (TypeScript + CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-tw",
+      "type": "registry:component",
+      "title": "Morphing Navbar (JavaScript + Tailwind CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-ts-tw",
+      "type": "registry:component",
+      "title": "Morphing Navbar (TypeScript + Tailwind CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wordmark-footer",
+      "type": "registry:component",
+      "title": "Wordmark Footer",
+      "description": "A footer that ends in your brand name, page-wide. The letters lift away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wordmark-footer",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WordmarkFooter/WordmarkFooter.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/WordmarkFooter/WordmarkFooter.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wordmark-footer-ts",
+      "type": "registry:component",
+      "title": "Wordmark Footer (TypeScript + CSS)",
+      "description": "A footer that ends in your brand name, page-wide. The letters lift away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wordmark-footer",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WordmarkFooter/WordmarkFooter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/WordmarkFooter/WordmarkFooter.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wordmark-footer-tw",
+      "type": "registry:component",
+      "title": "Wordmark Footer (JavaScript + Tailwind CSS)",
+      "description": "A footer that ends in your brand name, page-wide. The letters lift away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wordmark-footer",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WordmarkFooter/WordmarkFooter.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wordmark-footer-ts-tw",
+      "type": "registry:component",
+      "title": "Wordmark Footer (TypeScript + Tailwind CSS)",
+      "description": "A footer that ends in your brand name, page-wide. The letters lift away from the cursor.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/wordmark-footer",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WordmarkFooter/WordmarkFooter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
