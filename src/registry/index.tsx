@@ -25,6 +25,12 @@ import ScrollTimeline from './components/ScrollTimeline.jsx';
 import FAQStack from './components/FAQStack.jsx';
 import MorphingNavbar from './components/MorphingNavbar.jsx';
 import WordmarkFooter from './components/WordmarkFooter.jsx';
+import LogoMarquee from './components/LogoMarquee.jsx';
+import StatsBand from './components/StatsBand.jsx';
+import FeatureTabs from './components/FeatureTabs.jsx';
+import ComparisonTable from './components/ComparisonTable.jsx';
+import ContactSection from './components/ContactSection.jsx';
+import TeamGrid from './components/TeamGrid.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
@@ -617,6 +623,212 @@ const defs: Record<string, Def> = {
     { date: 'Jan 2026', title: 'The first sketch', text: 'One spare room and a whiteboard.' },
     { date: 'Jul 2026', title: 'Public launch' },
     { date: 'Next', title: 'Offline mode' },
+  ]}
+/>`,
+  },
+  'logo-marquee': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Over 4,000 teams build with us every day.', rows: 2, speed: 36, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'rows', type: 'range', label: 'Rows', min: 1, max: 2, step: 1 },
+      { prop: 'speed', type: 'range', label: 'Loop time (s)', min: 10, max: 80, step: 2 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Trusted by'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading. Empty hides it.'],
+      ['logos', 'string[]', '12 names', 'Company names, drawn as wordmarks with their own lettering and mark.'],
+      ['rows', '1 | 2', '2', 'Number of rows. The second runs the other way.'],
+      ['speed', 'number', '36', 'Seconds for one full loop. Higher is slower.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <LogoMarquee {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import LogoMarquee from './LogoMarquee';
+
+<LogoMarquee${changed(v, d)}
+  logos={['Northwind', 'Lumen', 'Halcyon', 'Kestrel', 'Orbital', 'Fieldnote']}
+/>`,
+  },
+  'stats-band': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Small team. Serious results.', duration: 1800, ticks: 24, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'duration', type: 'range', label: 'Count time (ms)', min: 600, max: 4000, step: 100 },
+      { prop: 'ticks', type: 'range', label: 'Ticks', min: 0, max: 40, step: 2 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'By the numbers'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph beside the heading.'],
+      ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up.'],
+      ['duration', 'number', '1800', 'Length of the count, in milliseconds.'],
+      ['ticks', 'number', '24', 'Ticks under each number. 0 hides them.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <StatsBand key={`${v.duration}-${v.ticks}`} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import StatsBand from './StatsBand';
+
+<StatsBand${changed(v, d)}
+  stats={[
+    { value: 4200, suffix: '+', label: 'Teams shipping every week', fill: 0.84 },
+    { value: 99.99, decimals: 2, suffix: '%', label: 'Uptime over the last year' },
+  ]}
+/>`,
+  },
+  'feature-tabs': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'One workspace. Every part of the launch.', interval: 6, autoPlay: true, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'interval', type: 'range', label: 'Seconds per tab', min: 2, max: 12, step: 1 },
+      { prop: 'autoPlay', type: 'toggle', label: 'Move on by itself' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Features'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['features', 'Feature[]', '4 tabs', "{ title, text, visual?, image? }. visual is 'tasks', 'chart', 'chat' or 'code'; image is your own screenshot."],
+      ['interval', 'number', '6', 'Seconds each tab stays before the next one.'],
+      ['autoPlay', 'boolean', 'true', 'Move to the next tab on its own. Pauses while you point at the section.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <FeatureTabs {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import FeatureTabs from './FeatureTabs';
+
+<FeatureTabs${changed(v, d)}
+  features={[
+    { title: 'Plan in one place', text: 'Projects, docs and tasks side by side.', visual: 'tasks' },
+    { title: 'See what is working', text: 'Live charts for every launch.', image: '/screens/charts.png' },
+  ]}
+/>`,
+  },
+  'comparison-table': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Everything they charge extra for, included.', ctaLabel: 'Start free', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'ctaLabel', type: 'text', label: 'Button' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Compare'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['columns', 'string[]', '3 columns', 'Column names. The first one is yours and stands out.'],
+      ['rows', '{ feature, values }[]', '7 rows', 'One value per column: true shows a tick, false a dash, text shows as is.'],
+      ['ctaLabel', 'string', "'Start free'", 'Button under your column. Empty hides it.'],
+      ['ctaHref', 'string', "'#'", 'Where the button goes.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <ComparisonTable {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import ComparisonTable from './ComparisonTable';
+
+<ComparisonTable${changed(v, d)}
+  columns={['Northwind', 'Other tools', 'Spreadsheets']}
+  rows={[
+    { feature: 'Real-time editing', values: [true, true, false] },
+    { feature: 'Price per seat', values: ['$12', '$29', 'Free'] },
+  ]}
+/>`,
+  },
+  'contact-section': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'submitLabel', type: 'text', label: 'Button' },
+      { prop: 'successTitle', type: 'text', label: 'Thank-you heading' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Contact'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['details', '{ label, value, href? }[]', 'Email, phone, studio', 'Rows under the heading. href makes the value a link.'],
+      ['topics', 'string[]', '4 topics', 'Pills to pick what the message is about. Empty hides them.'],
+      ['submitLabel', 'string', "'Send message'", 'Button text.'],
+      ['successTitle', 'string', "'Message sent.'", 'Heading shown after sending.'],
+      ['successText', 'string', '—', 'Text shown after sending.'],
+      ['onSubmit', '(values) => void | Promise', '—', 'Gets { name, email, topic, message }. Throw to show an error. Without it the form only pretends.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <ContactSection onSubmit={undefined} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import ContactSection from './ContactSection';
+
+<ContactSection${changed(v, d)}
+  details={[{ label: 'Email', value: 'hello@yourdomain.com', href: 'mailto:hello@yourdomain.com' }]}
+  onSubmit={async (values) => {
+    await fetch('/api/contact', { method: 'POST', body: JSON.stringify(values) });
+  }}
+/>`,
+  },
+  'team-grid': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'The people behind the work.', filters: true, hiringLabel: "We're hiring", theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'filters', type: 'toggle', label: 'Team filters' },
+      { prop: 'hiringLabel', type: 'text', label: 'Hiring card' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Team'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['people', 'Person[]', '7 people', '{ name, role, team?, photo?, href? }. Without a photo the card shows initials on a flat colour.'],
+      ['filters', 'boolean', 'true', 'Show filter pills for each team.'],
+      ['hiringLabel', 'string', "\"We're hiring\"", 'Title of the last card. Empty hides it.'],
+      ['hiringText', 'string', '—', 'Line under the hiring title.'],
+      ['hiringHref', 'string', "'#'", 'Where the hiring card goes.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <TeamGrid {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import TeamGrid from './TeamGrid';
+
+<TeamGrid${changed(v, d)}
+  people={[
+    { name: 'Maya Okafor', role: 'Founder, design', team: 'Design', photo: '/team/maya.jpg' },
+    { name: 'Theo Lindqvist', role: 'Head of engineering', team: 'Engineering' },
   ]}
 />`,
   },
