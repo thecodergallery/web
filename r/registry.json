@@ -4,6 +4,486 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "terminal-hero",
+      "type": "registry:component",
+      "title": "Terminal Hero",
+      "description": "A hero section: your headline and buttons beside a terminal that replays the install, command by command.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TerminalHero/TerminalHero.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TerminalHero/TerminalHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-hero-ts",
+      "type": "registry:component",
+      "title": "Terminal Hero (TypeScript + CSS)",
+      "description": "A hero section: your headline and buttons beside a terminal that replays the install, command by command.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TerminalHero/TerminalHero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TerminalHero/TerminalHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-hero-tw",
+      "type": "registry:component",
+      "title": "Terminal Hero (JavaScript + Tailwind CSS)",
+      "description": "A hero section: your headline and buttons beside a terminal that replays the install, command by command.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TerminalHero/TerminalHero.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "terminal-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Terminal Hero (TypeScript + Tailwind CSS)",
+      "description": "A hero section: your headline and buttons beside a terminal that replays the install, command by command.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/terminal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TerminalHero/TerminalHero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "departure-board-hero",
+      "type": "registry:component",
+      "title": "Departure Board Hero",
+      "description": "A hero with a giant split-flap headline that flips through your words, under a live departures clock.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/departure-board-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DepartureBoardHero/DepartureBoardHero.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/DepartureBoardHero/DepartureBoardHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "departure-board-hero-ts",
+      "type": "registry:component",
+      "title": "Departure Board Hero (TypeScript + CSS)",
+      "description": "A hero with a giant split-flap headline that flips through your words, under a live departures clock.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/departure-board-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DepartureBoardHero/DepartureBoardHero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/DepartureBoardHero/DepartureBoardHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "departure-board-hero-tw",
+      "type": "registry:component",
+      "title": "Departure Board Hero (JavaScript + Tailwind CSS)",
+      "description": "A hero with a giant split-flap headline that flips through your words, under a live departures clock.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/departure-board-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DepartureBoardHero/DepartureBoardHero.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "departure-board-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Departure Board Hero (TypeScript + Tailwind CSS)",
+      "description": "A hero with a giant split-flap headline that flips through your words, under a live departures clock.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/departure-board-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DepartureBoardHero/DepartureBoardHero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-hero",
+      "type": "registry:component",
+      "title": "Glyph Hero",
+      "description": "A centred hero with an email signup over a living ASCII field that clears behind the headline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphHero/GlyphHero.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GlyphHero/GlyphHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-hero-ts",
+      "type": "registry:component",
+      "title": "Glyph Hero (TypeScript + CSS)",
+      "description": "A centred hero with an email signup over a living ASCII field that clears behind the headline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphHero/GlyphHero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/GlyphHero/GlyphHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-hero-tw",
+      "type": "registry:component",
+      "title": "Glyph Hero (JavaScript + Tailwind CSS)",
+      "description": "A centred hero with an email signup over a living ASCII field that clears behind the headline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphHero/GlyphHero.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glyph-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Glyph Hero (TypeScript + Tailwind CSS)",
+      "description": "A centred hero with an email signup over a living ASCII field that clears behind the headline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/glyph-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlyphHero/GlyphHero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-reveal-hero",
+      "type": "registry:component",
+      "title": "Product Reveal Hero",
+      "description": "A launch hero: scroll and your product screenshot grows from under the headline until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-reveal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductRevealHero/ProductRevealHero.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ProductRevealHero/ProductRevealHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-reveal-hero-ts",
+      "type": "registry:component",
+      "title": "Product Reveal Hero (TypeScript + CSS)",
+      "description": "A launch hero: scroll and your product screenshot grows from under the headline until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-reveal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductRevealHero/ProductRevealHero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ProductRevealHero/ProductRevealHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-reveal-hero-tw",
+      "type": "registry:component",
+      "title": "Product Reveal Hero (JavaScript + Tailwind CSS)",
+      "description": "A launch hero: scroll and your product screenshot grows from under the headline until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-reveal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductRevealHero/ProductRevealHero.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-reveal-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Product Reveal Hero (TypeScript + Tailwind CSS)",
+      "description": "A launch hero: scroll and your product screenshot grows from under the headline until it fills the screen.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-reveal-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductRevealHero/ProductRevealHero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-cta",
+      "type": "registry:component",
+      "title": "Contour CTA Banner",
+      "description": "A bold call-to-action banner over a slowly shifting topographic map. The cursor raises a hill.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourCTA/ContourCTA.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ContourCTA/ContourCTA.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-cta-ts",
+      "type": "registry:component",
+      "title": "Contour CTA Banner (TypeScript + CSS)",
+      "description": "A bold call-to-action banner over a slowly shifting topographic map. The cursor raises a hill.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourCTA/ContourCTA.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ContourCTA/ContourCTA.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-cta-tw",
+      "type": "registry:component",
+      "title": "Contour CTA Banner (JavaScript + Tailwind CSS)",
+      "description": "A bold call-to-action banner over a slowly shifting topographic map. The cursor raises a hill.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourCTA/ContourCTA.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contour-cta-ts-tw",
+      "type": "registry:component",
+      "title": "Contour CTA Banner (TypeScript + Tailwind CSS)",
+      "description": "A bold call-to-action banner over a slowly shifting topographic map. The cursor raises a hill.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contour-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContourCTA/ContourCTA.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "keycap-cta",
+      "type": "registry:component",
+      "title": "Keycap CTA",
+      "description": "A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/keycap-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KeycapCTA/KeycapCTA.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/KeycapCTA/KeycapCTA.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "keycap-cta-ts",
+      "type": "registry:component",
+      "title": "Keycap CTA (TypeScript + CSS)",
+      "description": "A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/keycap-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KeycapCTA/KeycapCTA.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/KeycapCTA/KeycapCTA.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "keycap-cta-tw",
+      "type": "registry:component",
+      "title": "Keycap CTA (JavaScript + Tailwind CSS)",
+      "description": "A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/keycap-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KeycapCTA/KeycapCTA.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "keycap-cta-ts-tw",
+      "type": "registry:component",
+      "title": "Keycap CTA (TypeScript + Tailwind CSS)",
+      "description": "A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/keycap-cta",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KeycapCTA/KeycapCTA.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
