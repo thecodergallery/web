@@ -2,11 +2,16 @@ import { useRef, type ReactNode } from 'react';
 import meta from './meta.json';
 import Aurora from './components/Aurora.jsx';
 import BorderBeam from './components/BorderBeam.jsx';
+import CardStack from './components/CardStack.jsx';
 import ClickSpark from './components/ClickSpark.jsx';
 import Dock from './components/Dock.jsx';
+import DotMatrix from './components/DotMatrix.jsx';
+import ExpandingPanels from './components/ExpandingPanels.jsx';
+import FollowCursor from './components/FollowCursor.jsx';
 import GridBeams from './components/GridBeams.jsx';
 import LiquidGradient from './components/LiquidGradient.jsx';
 import Magnet from './components/Magnet.jsx';
+import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
 import RotatingText from './components/RotatingText.jsx';
 import ScrambleText from './components/ScrambleText.jsx';
@@ -14,8 +19,11 @@ import ScrollHighlight from './components/ScrollHighlight.jsx';
 import ShinyText from './components/ShinyText.jsx';
 import SplitText from './components/SplitText.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
+import StackScroll from './components/StackScroll.jsx';
 import TiltCard from './components/TiltCard.jsx';
+import Typewriter from './components/Typewriter.jsx';
 import VelocityMarquee from './components/VelocityMarquee.jsx';
+import WaveLines from './components/WaveLines.jsx';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Values = Record<string, any>;
@@ -86,6 +94,58 @@ function ScrollDemo(props: Values) {
       <div className="flex h-[60%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest text-white/40">Scroll inside this box ↓</div>
       <ScrollHighlight {...props} scrollContainer={ref} className="mx-auto max-w-2xl text-2xl font-medium leading-snug sm:text-4xl" />
       <div className="h-[80%]" />
+    </div>
+  );
+}
+
+/* Flat gallery tones for the demos (no gradients). */
+const INK = '#121210';
+const BONE = '#ECE8DF';
+const SAGE = '#B3C7A6';
+const CLAY = '#D98E6E';
+const CHAR = '#1B1B18';
+
+const deck = [
+  { bg: BONE, fg: INK, tag: 'No. 01', title: 'Make it move.', text: 'Motion that explains, never decorates.' },
+  { bg: SAGE, fg: INK, tag: 'No. 02', title: 'Sweat the edges.', text: 'Radius, rhythm and a hairline border.' },
+  { bg: CLAY, fg: INK, tag: 'No. 03', title: 'Keep it light.', text: 'Zero dependencies. Copy, paste, ship.' },
+  { bg: CHAR, fg: BONE, tag: 'No. 04', title: 'Ship on Friday.', text: 'Then go and show it on Instagram.' },
+];
+const DeckCard = ({ c, h = 'h-[300px]' }: { c: (typeof deck)[number]; h?: string }) => (
+  <div className={`flex ${h} w-[min(300px,72vw)] flex-col justify-between rounded-[20px] p-7`} style={{ background: c.bg, color: c.fg, border: `1px solid ${c.bg === CHAR ? 'rgba(236,232,223,.12)' : 'transparent'}` }}>
+    <span className="font-mono text-xs uppercase tracking-widest opacity-70">{c.tag}</span>
+    <div>
+      <h3 className="text-3xl font-semibold leading-none tracking-tight">{c.title}</h3>
+      <p className="mt-3 text-sm opacity-75">{c.text}</p>
+    </div>
+  </div>
+);
+
+const panels = [
+  { title: 'Backgrounds', subtitle: 'Canvas and pure CSS backdrops for hero sections.', color: BONE, textColor: INK },
+  { title: 'Text', subtitle: 'Headlines that type, roll, split and scramble.', color: SAGE, textColor: INK },
+  { title: 'Cards', subtitle: 'Decks, tilts, spotlights and panels like these.', color: CLAY, textColor: INK },
+  { title: 'Cursor', subtitle: 'Small pointer details people remember.', color: '#2A2A26', textColor: BONE },
+  { title: 'Scroll', subtitle: 'Pinning, stacking and highlighting as you scroll.', color: CHAR, textColor: BONE },
+];
+
+function StackScrollDemo(props: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto px-6">
+      <div className="flex h-[38%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest text-white/40">Scroll inside this box ↓</div>
+      <StackScroll {...props} scrollContainer={ref} className="mx-auto max-w-xl">
+        {deck.map((c) => (
+          <div key={c.tag} className="flex h-[260px] flex-col justify-between p-8" style={{ background: c.bg, color: c.fg }}>
+            <span className="font-mono text-xs uppercase tracking-widest opacity-70">{c.tag}</span>
+            <div>
+              <h3 className="text-4xl font-semibold leading-none tracking-tight">{c.title}</h3>
+              <p className="mt-3 text-sm opacity-75">{c.text}</p>
+            </div>
+          </div>
+        ))}
+      </StackScroll>
+      <div className="h-[70%]" />
     </div>
   );
 }
@@ -223,6 +283,72 @@ const defs: Record<string, Def> = {
   </Aurora>
 </section>`,
   },
+  'dot-matrix': {
+    fullBleed: true,
+    defaults: { color: BONE, gap: 22, dotSize: 1.4, radius: 150, speed: 1, wave: true },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Dot colour' },
+      { prop: 'gap', type: 'range', label: 'Gap (px)', min: 10, max: 48, step: 1 },
+      { prop: 'dotSize', type: 'range', label: 'Dot size (px)', min: 0.6, max: 4, step: 0.1 },
+      { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 0, max: 320, step: 10 },
+      { prop: 'speed', type: 'range', label: 'Wave speed', min: 0.1, max: 3, step: 0.1 },
+      { prop: 'wave', type: 'toggle', label: 'Wave' },
+    ],
+    props: [
+      ['color', 'string', "'currentColor'", 'Dot colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['gap', 'number', '22', 'Space between dots in px.'],
+      ['dotSize', 'number', '1.4', 'Resting dot radius in px.'],
+      ['radius', 'number', '150', 'Cursor reach in px. 0 turns it off.'],
+      ['wave', 'boolean', 'true', 'A slow ripple breathing out from the centre.'],
+      ['speed', 'number', '1', 'Wave speed multiplier.'],
+      kids(), common,
+    ],
+    preview: (v) => (
+      <DotMatrix {...v}>
+        <Big>Every dot counts.</Big>
+      </DotMatrix>
+    ),
+    usage: (v, d) => `import DotMatrix from './DotMatrix';
+
+<section style={{ height: 600 }}>
+  <DotMatrix${changed(v, d, [], '    ')}>
+    <h1>Your hero</h1>
+  </DotMatrix>
+</section>`,
+  },
+  'wave-lines': {
+    fullBleed: true,
+    defaults: { color: BONE, lines: 22, amplitude: 18, speed: 1, lineWidth: 1, radius: 160 },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Line colour' },
+      { prop: 'lines', type: 'range', label: 'Lines', min: 6, max: 60, step: 1 },
+      { prop: 'amplitude', type: 'range', label: 'Swell (px)', min: 0, max: 60, step: 1 },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 3, step: 0.1 },
+      { prop: 'lineWidth', type: 'range', label: 'Line width', min: 0.5, max: 3, step: 0.25 },
+      { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 0, max: 320, step: 10 },
+    ],
+    props: [
+      ['color', 'string', "'currentColor'", 'Line colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['lines', 'number', '22', 'Number of lines.'],
+      ['amplitude', 'number', '18', 'Height of the swell in px.'],
+      ['speed', 'number', '1', 'Speed multiplier.'],
+      ['lineWidth', 'number', '1', 'Stroke width in px.'],
+      ['radius', 'number', '160', 'Cursor reach in px. 0 turns it off.'],
+      kids(), common,
+    ],
+    preview: (v) => (
+      <WaveLines {...v}>
+        <Big>Ride the swell.</Big>
+      </WaveLines>
+    ),
+    usage: (v, d) => `import WaveLines from './WaveLines';
+
+<section style={{ height: 600 }}>
+  <WaveLines${changed(v, d, [], '    ')}>
+    <h1>Your hero</h1>
+  </WaveLines>
+</section>`,
+  },
   'split-text': {
     defaults: { text: 'Build things people remember.', splitBy: 'chars', delay: 35, duration: 700, from: 'bottom' },
     controls: [
@@ -252,7 +378,7 @@ const defs: Record<string, Def> = {
 />`,
   },
   'shiny-text': {
-    defaults: { text: 'New drop: 16 free components', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
+    defaults: { text: 'New drop: 24 free components', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'speed', type: 'range', label: 'Speed (s)', min: 1, max: 8, step: 0.5 },
@@ -341,6 +467,79 @@ const defs: Record<string, Def> = {
     words={${JSON.stringify(String(v.words).split(',').map((w: string) => w.trim()).filter(Boolean))}}
     interval={${v.interval}}
     stagger={${v.stagger}}
+  />
+</h1>`,
+  },
+  'number-ticker': {
+    defaults: { value: 138000, decimals: 0, prefix: '', suffix: '+', separator: ',', duration: 1600, stagger: 70 },
+    controls: [
+      { prop: 'value', type: 'range', label: 'Value', min: 0, max: 999999, step: 1111 },
+      { prop: 'decimals', type: 'range', label: 'Decimals', min: 0, max: 2, step: 1 },
+      { prop: 'prefix', type: 'text', label: 'Prefix' },
+      { prop: 'suffix', type: 'text', label: 'Suffix' },
+      { prop: 'duration', type: 'range', label: 'Roll (ms)', min: 300, max: 4000, step: 100 },
+      { prop: 'stagger', type: 'range', label: 'Stagger (ms)', min: 0, max: 300, step: 10 },
+    ],
+    props: [
+      ['value', 'number', '12480', 'The number to show. Change it and the reels roll again.'],
+      ['decimals', 'number', '0', 'Digits after the decimal point.'],
+      ['prefix', 'string', "''", "Shown before the number, e.g. '$'."],
+      ['suffix', 'string', "''", "Shown after the number, e.g. '+' or '%'."],
+      ['separator', 'string', "','", 'Thousands separator.'],
+      ['duration', 'number', '1600', 'Milliseconds each reel rolls.'],
+      ['stagger', 'number', '70', 'Milliseconds between reels, from the right.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="flex flex-col items-center gap-4 text-center">
+        <NumberTicker {...v} className="text-6xl font-semibold tracking-tight sm:text-8xl" />
+        <p className="font-mono text-xs uppercase tracking-widest text-white/40">Developers follow @codergallery</p>
+      </div>
+    ),
+    usage: (v, d) => `import NumberTicker from './NumberTicker';
+
+<NumberTicker
+  value={${v.value}}${changed(v, d, ['value'])}
+/>`,
+  },
+  typewriter: {
+    defaults: { phrases: 'feels alive., ships today., looks hand-made.', typeSpeed: 70, deleteSpeed: 35, pause: 1600, caret: 'bar' },
+    controls: [
+      { prop: 'phrases', type: 'text', label: 'Phrases (comma separated)' },
+      { prop: 'caret', type: 'select', label: 'Caret', options: ['bar', 'block', 'underscore'] },
+      { prop: 'typeSpeed', type: 'range', label: 'Type (ms/letter)', min: 20, max: 200, step: 5 },
+      { prop: 'deleteSpeed', type: 'range', label: 'Delete (ms/letter)', min: 10, max: 150, step: 5 },
+      { prop: 'pause', type: 'range', label: 'Hold (ms)', min: 300, max: 5000, step: 100 },
+    ],
+    props: [
+      ['phrases', 'string[]', "['Hello, world.', …]", 'Phrases to type, in order.'],
+      ['typeSpeed', 'number', '70', 'Milliseconds per letter while typing (with a little human jitter).'],
+      ['deleteSpeed', 'number', '35', 'Milliseconds per letter while deleting.'],
+      ['pause', 'number', '1600', 'Milliseconds a finished phrase stays.'],
+      ['loop', 'boolean', 'true', 'Start again after the last phrase.'],
+      ['caret', "'bar' | 'block' | 'underscore'", "'bar'", 'Caret style. It blinks only while waiting.'],
+      ['as', 'string', "'span'", 'HTML tag to render.'],
+      common,
+    ],
+    preview: (v) => (
+      <h2 className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
+        Code that{' '}
+        <Typewriter
+          phrases={String(v.phrases).split(',').map((w: string) => w.trim()).filter(Boolean)}
+          typeSpeed={v.typeSpeed}
+          deleteSpeed={v.deleteSpeed}
+          pause={v.pause}
+          caret={v.caret}
+          className="text-[#B3C7A6]"
+        />
+      </h2>
+    ),
+    usage: (v, d) => `import Typewriter from './Typewriter';
+
+<h1>
+  Code that{' '}
+  <Typewriter
+    phrases={${JSON.stringify(String(v.phrases).split(',').map((w: string) => w.trim()).filter(Boolean))}}${changed(v, d, ['phrases'], '    ')}
   />
 </h1>`,
   },
@@ -458,6 +657,74 @@ const items = [
 
 <Dock items={items}${changed(v, d, [], ' ').replace(/\n /g, ' ')} />`,
   },
+  'card-stack': {
+    defaults: { offset: 14, scaleStep: 0.06, rotate: 2, visible: 3, threshold: 90 },
+    controls: [
+      { prop: 'offset', type: 'range', label: 'Offset (px)', min: 0, max: 40, step: 1 },
+      { prop: 'scaleStep', type: 'range', label: 'Shrink per card', min: 0, max: 0.15, step: 0.01 },
+      { prop: 'rotate', type: 'range', label: 'Fan (deg)', min: 0, max: 10, step: 0.5 },
+      { prop: 'visible', type: 'range', label: 'Cards behind', min: 1, max: 4, step: 1 },
+      { prop: 'threshold', type: 'range', label: 'Throw at (px)', min: 30, max: 200, step: 10 },
+    ],
+    props: [
+      kids('The cards. Each child is one card.'),
+      ['offset', 'number', '14', 'Px each card sits below the one in front.'],
+      ['scaleStep', 'number', '0.06', 'How much smaller each card behind gets.'],
+      ['rotate', 'number', '2', 'Degrees the cards behind fan out.'],
+      ['visible', 'number', '3', 'How many cards show in the stack.'],
+      ['threshold', 'number', '90', 'Px of drag that throws the top card. A click or Enter throws it too.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="flex flex-col items-center gap-6">
+        <CardStack {...v}>
+          {deck.map((c) => (
+            <DeckCard key={c.tag} c={c} />
+          ))}
+        </CardStack>
+        <p className="font-mono text-xs uppercase tracking-widest text-white/40">Drag, click or press Enter</p>
+      </div>
+    ),
+    usage: (v, d) => `import CardStack from './CardStack';
+
+<CardStack${changed(v, d)}>
+  <div className="card">One</div>
+  <div className="card">Two</div>
+  <div className="card">Three</div>
+</CardStack>`,
+  },
+  'expanding-panels': {
+    defaults: { trigger: 'hover', height: 360, gap: 8, duration: 700 },
+    controls: [
+      { prop: 'trigger', type: 'select', label: 'Open on', options: ['hover', 'click'] },
+      { prop: 'height', type: 'range', label: 'Height (px)', min: 220, max: 440, step: 10 },
+      { prop: 'gap', type: 'range', label: 'Gap (px)', min: 0, max: 24, step: 1 },
+      { prop: 'duration', type: 'range', label: 'Duration (ms)', min: 200, max: 1400, step: 50 },
+    ],
+    props: [
+      ['items', '{ title, subtitle?, content?, color?, textColor?, image? }[]', '[]', 'The panels. Give each a flat colour or an image.'],
+      ['defaultIndex', 'number', '0', 'Panel open at first.'],
+      ['trigger', "'hover' | 'click'", "'hover'", 'What opens a panel. Focus always does.'],
+      ['height', 'number', '380', 'Height in px.'],
+      ['gap', 'number', '8', 'Space between panels in px.'],
+      ['duration', 'number', '700', 'Milliseconds to open.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="w-[min(880px,92%)]">
+        <ExpandingPanels items={panels as never[]} {...v} />
+      </div>
+    ),
+    usage: (v, d) => `import ExpandingPanels from './ExpandingPanels';
+
+const items = [
+  { title: 'Backgrounds', subtitle: 'Canvas and CSS backdrops.', color: '#ECE8DF', textColor: '#121210' },
+  { title: 'Text', subtitle: 'Headlines that move.', color: '#B3C7A6', textColor: '#121210' },
+  { title: 'Cards', subtitle: 'Decks, tilts and panels.', color: '#D98E6E', textColor: '#121210' },
+];
+
+<ExpandingPanels items={items}${changed(v, d, [], ' ').replace(/\n /g, ' ')} />`,
+  },
   magnet: {
     defaults: { strength: 0.35, padding: 80, disabled: false },
     controls: [
@@ -574,6 +841,77 @@ const items = [
 <ScrollHighlight
   text="${v.text}"${changed(v, d, ['text'])}
 />`,
+  },
+  'follow-cursor': {
+    fullBleed: true,
+    defaults: { color: BONE, size: 34, smoothing: 0.18, hoverScale: 1.8, blend: false },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Colour' },
+      { prop: 'size', type: 'range', label: 'Ring size (px)', min: 16, max: 80, step: 2 },
+      { prop: 'smoothing', type: 'range', label: 'Smoothing', min: 0.05, max: 1, step: 0.01 },
+      { prop: 'hoverScale', type: 'range', label: 'Hover scale', min: 1, max: 3, step: 0.1 },
+      { prop: 'blend', type: 'toggle', label: 'Invert (blend)' },
+    ],
+    props: [
+      kids('The area that gets the custom cursor. Add data-cursor="View" to any element to show a label.'),
+      ['color', 'string', "'#ECE8DF'", 'Ring and dot colour.'],
+      ['labelColor', 'string', "'#121210'", 'Text colour inside the ring when it shows a label.'],
+      ['size', 'number', '34', 'Ring diameter in px.'],
+      ['dotSize', 'number', '6', 'Dot diameter in px.'],
+      ['smoothing', 'number', '0.18', '0–1. Lower trails further behind.'],
+      ['hoverScale', 'number', '1.8', 'Ring scale over links and buttons.'],
+      ['blend', 'boolean', 'false', 'Invert what is under the cursor (mix-blend-mode: difference).'],
+      ['hideCursor', 'boolean', 'true', 'Hide the normal cursor inside the area. Touch screens are left alone.'],
+      common,
+    ],
+    preview: (v) => (
+      <FollowCursor {...v} className="h-full w-full">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-8 px-6 text-center">
+          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">Move your mouse.</h2>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button className="rounded-full border border-white/20 px-6 py-3 text-sm font-medium">Hover a button</button>
+            <div data-cursor="View" className="rounded-[14px] px-7 py-5 text-sm font-medium text-[#121210]" style={{ background: SAGE }}>
+              Hover this card
+            </div>
+          </div>
+        </div>
+      </FollowCursor>
+    ),
+    usage: (v, d) => `import FollowCursor from './FollowCursor';
+
+<FollowCursor${changed(v, d)}>
+  <YourPage />
+  <a href="/work" data-cursor="View">Our work</a>
+</FollowCursor>`,
+  },
+  'stack-scroll': {
+    fullBleed: true,
+    defaults: { top: 32, offset: 14, gap: 80, scaleStep: 0.05, dim: 0.12 },
+    controls: [
+      { prop: 'top', type: 'range', label: 'Pin at (px)', min: 0, max: 120, step: 4 },
+      { prop: 'offset', type: 'range', label: 'Peek (px)', min: 0, max: 40, step: 1 },
+      { prop: 'gap', type: 'range', label: 'Scroll gap (px)', min: 20, max: 300, step: 10 },
+      { prop: 'scaleStep', type: 'range', label: 'Shrink per card', min: 0, max: 0.12, step: 0.01 },
+      { prop: 'dim', type: 'range', label: 'Dim per card', min: 0, max: 0.4, step: 0.02 },
+    ],
+    props: [
+      kids('The cards. Each child is one card.'),
+      ['top', 'number', '80', 'Px from the top where the first card pins.'],
+      ['offset', 'number', '14', 'Px each next card pins lower, so the edges peek out.'],
+      ['gap', 'number', '120', 'Px of scrolling between cards.'],
+      ['scaleStep', 'number', '0.05', 'How much a card shrinks for each card on top of it.'],
+      ['dim', 'number', '0.12', 'How much a card darkens for each card on top of it.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <StackScrollDemo {...v} />,
+    usage: (v, d) => `import StackScroll from './StackScroll';
+
+<StackScroll${changed(v, d)}>
+  <article className="card">One</article>
+  <article className="card">Two</article>
+  <article className="card">Three</article>
+</StackScroll>`,
   },
 };
 
