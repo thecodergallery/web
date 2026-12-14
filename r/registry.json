@@ -1604,6 +1604,566 @@
       ]
     },
     {
+      "name": "case-study-showcase",
+      "type": "registry:component",
+      "title": "Case Study Showcase",
+      "description": "Project cards with a screenshot, services and results that count up. On wide screens they stack as you scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/case-study-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "case-study-showcase-ts",
+      "type": "registry:component",
+      "title": "Case Study Showcase (TypeScript + CSS)",
+      "description": "Project cards with a screenshot, services and results that count up. On wide screens they stack as you scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/case-study-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "case-study-showcase-tw",
+      "type": "registry:component",
+      "title": "Case Study Showcase (JavaScript + Tailwind CSS)",
+      "description": "Project cards with a screenshot, services and results that count up. On wide screens they stack as you scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/case-study-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "case-study-showcase-ts-tw",
+      "type": "registry:component",
+      "title": "Case Study Showcase (TypeScript + Tailwind CSS)",
+      "description": "Project cards with a screenshot, services and results that count up. On wide screens they stack as you scroll.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/case-study-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "before-after-slider",
+      "type": "registry:component",
+      "title": "Before and After Slider",
+      "description": "Drag a handle to wipe between an old site and its redesign. It sweeps once by itself when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/before-after-slider",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "before-after-slider-ts",
+      "type": "registry:component",
+      "title": "Before and After Slider (TypeScript + CSS)",
+      "description": "Drag a handle to wipe between an old site and its redesign. It sweeps once by itself when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/before-after-slider",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "before-after-slider-tw",
+      "type": "registry:component",
+      "title": "Before and After Slider (JavaScript + Tailwind CSS)",
+      "description": "Drag a handle to wipe between an old site and its redesign. It sweeps once by itself when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/before-after-slider",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "before-after-slider-ts-tw",
+      "type": "registry:component",
+      "title": "Before and After Slider (TypeScript + Tailwind CSS)",
+      "description": "Drag a handle to wipe between an old site and its redesign. It sweeps once by itself when it comes into view.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/before-after-slider",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-grid",
+      "type": "registry:component",
+      "title": "Integrations Grid",
+      "description": "App tiles wired to your logo, with pulses running along the wires. Each connection lights up in turn with its description.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/integrations-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/IntegrationsGrid/IntegrationsGrid.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/IntegrationsGrid/IntegrationsGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-grid-ts",
+      "type": "registry:component",
+      "title": "Integrations Grid (TypeScript + CSS)",
+      "description": "App tiles wired to your logo, with pulses running along the wires. Each connection lights up in turn with its description.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/integrations-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/IntegrationsGrid/IntegrationsGrid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/IntegrationsGrid/IntegrationsGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-grid-tw",
+      "type": "registry:component",
+      "title": "Integrations Grid (JavaScript + Tailwind CSS)",
+      "description": "App tiles wired to your logo, with pulses running along the wires. Each connection lights up in turn with its description.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/integrations-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/IntegrationsGrid/IntegrationsGrid.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "integrations-grid-ts-tw",
+      "type": "registry:component",
+      "title": "Integrations Grid (TypeScript + Tailwind CSS)",
+      "description": "App tiles wired to your logo, with pulses running along the wires. Each connection lights up in turn with its description.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/integrations-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/IntegrationsGrid/IntegrationsGrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup",
+      "type": "registry:component",
+      "title": "Newsletter Signup",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup-ts",
+      "type": "registry:component",
+      "title": "Newsletter Signup (TypeScript + CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup-tw",
+      "type": "registry:component",
+      "title": "Newsletter Signup (JavaScript + Tailwind CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup-ts-tw",
+      "type": "registry:component",
+      "title": "Newsletter Signup (TypeScript + Tailwind CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid",
+      "type": "registry:component",
+      "title": "Blog Grid",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid-ts",
+      "type": "registry:component",
+      "title": "Blog Grid (TypeScript + CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid-tw",
+      "type": "registry:component",
+      "title": "Blog Grid (JavaScript + Tailwind CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid-ts-tw",
+      "type": "registry:component",
+      "title": "Blog Grid (TypeScript + Tailwind CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:component",
+      "title": "Changelog",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Changelog/Changelog.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog-ts",
+      "type": "registry:component",
+      "title": "Changelog (TypeScript + CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/Changelog/Changelog.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog-tw",
+      "type": "registry:component",
+      "title": "Changelog (JavaScript + Tailwind CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "changelog-ts-tw",
+      "type": "registry:component",
+      "title": "Changelog (TypeScript + Tailwind CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel",
+      "type": "registry:component",
+      "title": "Sign-in Panel",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-ts",
+      "type": "registry:component",
+      "title": "Sign-in Panel (TypeScript + CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-tw",
+      "type": "registry:component",
+      "title": "Sign-in Panel (JavaScript + Tailwind CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-ts-tw",
+      "type": "registry:component",
+      "title": "Sign-in Panel (TypeScript + Tailwind CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
