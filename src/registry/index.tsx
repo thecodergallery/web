@@ -4,10 +4,13 @@ import Aurora from './components/Aurora.jsx';
 import BorderBeam from './components/BorderBeam.jsx';
 import CardStack from './components/CardStack.jsx';
 import ClickSpark from './components/ClickSpark.jsx';
+import ContourMap from './components/ContourMap.jsx';
 import Dock from './components/Dock.jsx';
 import DotMatrix from './components/DotMatrix.jsx';
+import ElasticLetters from './components/ElasticLetters.jsx';
 import ExpandingPanels from './components/ExpandingPanels.jsx';
 import FollowCursor from './components/FollowCursor.jsx';
+import GlyphField from './components/GlyphField.jsx';
 import GridBeams from './components/GridBeams.jsx';
 import LiquidGradient from './components/LiquidGradient.jsx';
 import Magnet from './components/Magnet.jsx';
@@ -17,13 +20,18 @@ import RotatingText from './components/RotatingText.jsx';
 import ScrambleText from './components/ScrambleText.jsx';
 import ScrollHighlight from './components/ScrollHighlight.jsx';
 import ShinyText from './components/ShinyText.jsx';
+import SplitFlap from './components/SplitFlap.jsx';
 import SplitText from './components/SplitText.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import StackScroll from './components/StackScroll.jsx';
+import TactileKeys from './components/TactileKeys.jsx';
+import Terminal from './components/Terminal.jsx';
+import TileTrail from './components/TileTrail.jsx';
 import TiltCard from './components/TiltCard.jsx';
 import Typewriter from './components/Typewriter.jsx';
 import VelocityMarquee from './components/VelocityMarquee.jsx';
 import WaveLines from './components/WaveLines.jsx';
+import ZoomReveal from './components/ZoomReveal.jsx';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Values = Record<string, any>;
@@ -146,6 +154,21 @@ function StackScrollDemo(props: Values) {
         ))}
       </StackScroll>
       <div className="h-[70%]" />
+    </div>
+  );
+}
+
+function ZoomRevealDemo(props: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto">
+      <ZoomReveal {...props} scrollContainer={ref}>
+        <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: SAGE, color: INK }}>
+          <span className="font-mono text-xs uppercase tracking-widest opacity-70">Scroll inside this box</span>
+          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">Your story, full screen.</h2>
+        </div>
+      </ZoomReveal>
+      <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest text-white/40">The page carries on</div>
     </div>
   );
 }
@@ -378,7 +401,7 @@ const defs: Record<string, Def> = {
 />`,
   },
   'shiny-text': {
-    defaults: { text: 'New drop: 24 free components', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
+    defaults: { text: 'New drop: 32 free components', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'speed', type: 'range', label: 'Speed (s)', min: 1, max: 8, step: 0.5 },
@@ -912,6 +935,261 @@ const items = [
   <article className="card">Two</article>
   <article className="card">Three</article>
 </StackScroll>`,
+  },
+  'glyph-field': {
+    fullBleed: true,
+    defaults: { color: BONE, chars: ' .:-=+*#%@', cellSize: 14, speed: 1, radius: 140, ripple: true },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Glyph colour' },
+      { prop: 'chars', type: 'text', label: 'Characters (light to dense)' },
+      { prop: 'cellSize', type: 'range', label: 'Cell size (px)', min: 8, max: 32, step: 1 },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 3, step: 0.1 },
+      { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 0, max: 320, step: 10 },
+      { prop: 'ripple', type: 'toggle', label: 'Ripple on click' },
+    ],
+    props: [
+      ['color', 'string', "'currentColor'", 'Glyph colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['chars', 'string', "' .:-=+*#%@'", 'The characters, from lightest to densest. A space leaves the cell empty.'],
+      ['cellSize', 'number', '14', 'Size of each character cell in px.'],
+      ['speed', 'number', '1', 'Wave speed multiplier. 0 holds still.'],
+      ['radius', 'number', '140', 'Cursor reach in px. 0 turns it off.'],
+      ['ripple', 'boolean', 'true', 'A click sends a ring rippling through the field.'],
+      kids(), common,
+    ],
+    preview: (v) => (
+      <GlyphField {...v}>
+        <Big>Click anywhere.</Big>
+      </GlyphField>
+    ),
+    usage: (v, d) => `import GlyphField from './GlyphField';
+
+<section style={{ height: 600 }}>
+  <GlyphField${changed(v, d, [], '    ')}>
+    <h1>Your hero</h1>
+  </GlyphField>
+</section>`,
+  },
+  'contour-map': {
+    fullBleed: true,
+    defaults: { color: BONE, levels: 14, detail: 12, speed: 1, lineWidth: 1, radius: 180, indexEvery: 5 },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Line colour' },
+      { prop: 'levels', type: 'range', label: 'Lines', min: 4, max: 30, step: 1 },
+      { prop: 'detail', type: 'range', label: 'Detail (px, lower is finer)', min: 6, max: 24, step: 1 },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 4, step: 0.1 },
+      { prop: 'lineWidth', type: 'range', label: 'Line width', min: 0.5, max: 3, step: 0.25 },
+      { prop: 'radius', type: 'range', label: 'Hill size (px)', min: 0, max: 400, step: 10 },
+      { prop: 'indexEvery', type: 'range', label: 'Bold every Nth line', min: 0, max: 8, step: 1 },
+    ],
+    props: [
+      ['color', 'string', "'currentColor'", 'Line colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['levels', 'number', '14', 'How many contour lines.'],
+      ['detail', 'number', '12', 'Px between samples. Lower is smoother but costs more.'],
+      ['speed', 'number', '1', 'How fast the land shifts. 0 holds still.'],
+      ['lineWidth', 'number', '1', 'Line width in px.'],
+      ['radius', 'number', '180', 'Size of the hill the cursor raises, in px. 0 turns it off.'],
+      ['indexEvery', 'number', '5', 'Every Nth line is drawn bolder, like the index lines on a map. 0 turns it off.'],
+      kids(), common,
+    ],
+    preview: (v) => (
+      <ContourMap {...v}>
+        <Big>Find your way.</Big>
+      </ContourMap>
+    ),
+    usage: (v, d) => `import ContourMap from './ContourMap';
+
+<section style={{ height: 600 }}>
+  <ContourMap${changed(v, d, [], '    ')}>
+    <h1>Your hero</h1>
+  </ContourMap>
+</section>`,
+  },
+  'split-flap': {
+    defaults: { words: ['DEPARTING', 'ON TIME', 'BOARDING'], interval: 3200, stepMs: 60, tileColor: CHAR, textColor: BONE },
+    controls: [
+      { prop: 'interval', type: 'range', label: 'Hold (ms)', min: 800, max: 8000, step: 100 },
+      { prop: 'stepMs', type: 'range', label: 'Ms per flip', min: 20, max: 160, step: 5 },
+      { prop: 'tileColor', type: 'color', label: 'Tile colour' },
+      { prop: 'textColor', type: 'color', label: 'Letter colour' },
+    ],
+    props: [
+      ['words', 'string[]', "['DEPARTING', 'ON TIME', 'BOARDING']", 'The words to show, in turn. Letters, digits and . , : ! ? - & / flip; anything else snaps.'],
+      ['interval', 'number', '3200', 'Ms a word stays after its tiles land.'],
+      ['stepMs', 'number', '60', 'Ms per flip of a tile.'],
+      ['length', 'number', '0', 'Number of tiles. 0 fits the longest word.'],
+      ['tileColor', 'string', "'#1B1B18'", 'Tile colour.'],
+      ['textColor', 'string', "'#ECE8DF'", 'Letter colour.'],
+      common,
+    ],
+    preview: (v) => <SplitFlap {...v} className="text-[34px] sm:text-[56px]" />,
+    usage: (v, d) => `import SplitFlap from './SplitFlap';
+
+<div style={{ fontSize: 56 }}>
+  <SplitFlap
+    words={${JSON.stringify(v.words)}}${changed(v, d, ['words'], '    ')}
+  />
+</div>`,
+  },
+  'elastic-letters': {
+    defaults: { text: 'Push the letters around', radius: 110, strength: 36, stiffness: 0.12, damping: 0.8 },
+    controls: [
+      { prop: 'text', type: 'text', label: 'Text' },
+      { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 40, max: 300, step: 10 },
+      { prop: 'strength', type: 'range', label: 'Push (px)', min: 4, max: 100, step: 2 },
+      { prop: 'stiffness', type: 'range', label: 'Spring stiffness', min: 0.02, max: 0.4, step: 0.01 },
+      { prop: 'damping', type: 'range', label: 'Damping', min: 0.5, max: 0.95, step: 0.01 },
+    ],
+    props: [
+      ['text', 'string', "'Push the letters around'", 'The text.'],
+      ['as', 'ElementType', "'h2'", 'The element to render.'],
+      ['radius', 'number', '110', 'Cursor reach in px.'],
+      ['strength', 'number', '36', 'How far letters get pushed, in px.'],
+      ['stiffness', 'number', '0.12', '0–1. How hard each spring pulls its letter home.'],
+      ['damping', 'number', '0.8', '0–1. Lower wobbles longer.'],
+      common,
+    ],
+    preview: (v) => <ElasticLetters {...v} className="max-w-3xl px-6 text-center text-5xl font-semibold tracking-tight sm:text-7xl" />,
+    usage: (v, d) => `import ElasticLetters from './ElasticLetters';
+
+<ElasticLetters
+  text="${v.text}"${changed(v, d, ['text'])}
+/>`,
+  },
+  'tactile-keys': {
+    defaults: { keys: ['C', 'O', 'D', 'E'], size: 72, depth: 8, gap: 12, color: BONE, textColor: INK, keyboard: true },
+    controls: [
+      { prop: 'size', type: 'range', label: 'Key size (px)', min: 36, max: 120, step: 2 },
+      { prop: 'depth', type: 'range', label: 'Depth (px)', min: 2, max: 16, step: 1 },
+      { prop: 'gap', type: 'range', label: 'Gap (px)', min: 2, max: 30, step: 1 },
+      { prop: 'color', type: 'color', label: 'Key colour' },
+      { prop: 'textColor', type: 'color', label: 'Label colour' },
+      { prop: 'keyboard', type: 'toggle', label: 'Press along with my keyboard' },
+    ],
+    props: [
+      ['keys', "(string | { label, code?, width?, aria? })[]", "['C', 'O', 'D', 'E']", 'The keys. A string is its own label; code matches KeyboardEvent.code or key; width is in key units.'],
+      ['size', 'number', '64', 'Size of a 1-unit key in px.'],
+      ['depth', 'number', '7', 'Height of the side wall in px.'],
+      ['gap', 'number', '10', 'Space between keys in px.'],
+      ['color', 'string', "'#ECE8DF'", 'Key colour.'],
+      ['textColor', 'string', "'#121210'", 'Label colour.'],
+      ['sideColor', 'string', 'darker color', 'Side wall colour.'],
+      ['keyboard', 'boolean', 'true', 'Press the matching key when it is typed on the keyboard.'],
+      ['onPress', '(key: string) => void', '—', 'Called with the label or code of each key pressed.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="flex flex-col items-center gap-8">
+        <TactileKeys {...v} />
+        <span className="font-mono text-xs uppercase tracking-widest text-white/40">Click them or type C, O, D, E</span>
+      </div>
+    ),
+    usage: (v, d) => `import TactileKeys from './TactileKeys';
+
+<TactileKeys
+  keys={${JSON.stringify(v.keys)}}${changed(v, d, ['keys'])}
+  onPress={(key) => console.log(key)}
+/>`,
+  },
+  terminal: {
+    defaults: {
+      lines: ['$ npm create vite@latest my-app', '# Scaffolding project in ./my-app', '$ cd my-app && npm install', 'added 214 packages in 6s', '$ npm run dev', '✓ ready in 312 ms', '# Local: http://localhost:5173/'],
+      title: 'zsh',
+      prompt: '$',
+      typeSpeed: 42,
+      lineDelay: 420,
+      loop: true,
+      accent: SAGE,
+    },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Window title' },
+      { prop: 'prompt', type: 'text', label: 'Prompt' },
+      { prop: 'typeSpeed', type: 'range', label: 'Ms per letter', min: 10, max: 150, step: 2 },
+      { prop: 'lineDelay', type: 'range', label: 'Ms between lines', min: 80, max: 1500, step: 20 },
+      { prop: 'accent', type: 'color', label: 'Accent' },
+      { prop: 'loop', type: 'toggle', label: 'Loop' },
+    ],
+    props: [
+      ['lines', 'string[]', 'a Vite setup', 'The session. "$ " starts a command, "✓ " a success line, "# " a quiet note; anything else is output.'],
+      ['title', 'string', "'zsh'", 'Window title.'],
+      ['prompt', 'string', "'$'", 'Prompt shown before commands.'],
+      ['typeSpeed', 'number', '42', 'Ms per letter while typing.'],
+      ['lineDelay', 'number', '420', 'Ms between lines.'],
+      ['loop', 'boolean', 'true', 'Start over after the last line.'],
+      ['accent', 'string', "'#B3C7A6'", 'Prompt and success colour.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="w-full px-6">
+        <Terminal {...v} className="mx-auto" />
+      </div>
+    ),
+    usage: (v, d) => `import Terminal from './Terminal';
+
+<Terminal
+  lines={[
+${v.lines.map((l: string) => `    ${JSON.stringify(l)},`).join('\n')}
+  ]}${changed(v, d, ['lines'])}
+/>`,
+  },
+  'tile-trail': {
+    fullBleed: true,
+    defaults: { color: SAGE, cellSize: 32, gap: 3, duration: 900, brush: 1, grid: true },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Tile colour' },
+      { prop: 'cellSize', type: 'range', label: 'Tile size (px)', min: 12, max: 80, step: 2 },
+      { prop: 'gap', type: 'range', label: 'Gap (px)', min: 0, max: 12, step: 1 },
+      { prop: 'duration', type: 'range', label: 'Fade (ms)', min: 200, max: 3000, step: 50 },
+      { prop: 'brush', type: 'range', label: 'Brush (tiles)', min: 1, max: 4, step: 1 },
+      { prop: 'grid', type: 'toggle', label: 'Grid lines' },
+    ],
+    props: [
+      ['color', 'string', "'currentColor'", 'Tile colour. The default follows your text colour.'],
+      ['cellSize', 'number', '32', 'Tile size in px.'],
+      ['gap', 'number', '3', 'Px between lit tiles.'],
+      ['duration', 'number', '900', 'Ms a tile takes to fade out.'],
+      ['brush', 'number', '1', 'Tiles lit around the cursor. 1 is just the tile under it.'],
+      ['grid', 'boolean', 'true', 'Draw faint grid lines.'],
+      kids(), common,
+    ],
+    preview: (v) => (
+      <TileTrail {...v}>
+        <Big>Draw with your cursor.</Big>
+      </TileTrail>
+    ),
+    usage: (v, d) => `import TileTrail from './TileTrail';
+
+<section style={{ height: 600 }}>
+  <TileTrail${changed(v, d, [], '    ')}>
+    <h1>Your hero</h1>
+  </TileTrail>
+</section>`,
+  },
+  'zoom-reveal': {
+    fullBleed: true,
+    defaults: { left: 'Look', right: 'closer.', length: 2.5, startScale: 0.28, radius: 24 },
+    controls: [
+      { prop: 'left', type: 'text', label: 'Left word' },
+      { prop: 'right', type: 'text', label: 'Right word' },
+      { prop: 'length', type: 'range', label: 'Scroll length (screens)', min: 1.5, max: 5, step: 0.25 },
+      { prop: 'startScale', type: 'range', label: 'Start size', min: 0.1, max: 0.7, step: 0.02 },
+      { prop: 'radius', type: 'range', label: 'Start radius (px)', min: 0, max: 60, step: 2 },
+    ],
+    props: [
+      kids('What the window reveals. It fills the screen at the end.'),
+      ['left', 'string', "'Look'", 'Word to the left of the window.'],
+      ['right', 'string', "'closer.'", 'Word to the right of the window.'],
+      ['length', 'number', '2.5', 'Screens of scrolling the scene takes.'],
+      ['startScale', 'number', '0.28', '0–1. Size of the window at the start.'],
+      ['radius', 'number', '24', 'Corner radius at the start, in px.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <ZoomRevealDemo {...v} />,
+    usage: (v, d) => `import ZoomReveal from './ZoomReveal';
+
+<ZoomReveal${changed(v, d)}>
+  <img src="/hero.jpg" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+</ZoomReveal>`,
   },
 };
 
