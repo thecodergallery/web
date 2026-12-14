@@ -179,7 +179,7 @@ export default function UseWithAI() {
               <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: 'var(--h-accent)' }} aria-hidden="true" />
               <code className="truncate text-[14px] text-[#ECE8DF]">{MCP_URL}</code>
             </span>
-            <CopyButton text={MCP_URL} label="Copy link" className="copy-h !w-auto gap-2 px-3 text-[12.5px]" />
+            <CopyButton text={MCP_URL} label="Copy link" className="copy-h !inline-flex !w-auto shrink-0 items-center gap-2 whitespace-nowrap px-3 text-[12.5px]" />
           </div>
         </Reveal>
         <Reveal i={4}>
