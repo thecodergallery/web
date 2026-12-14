@@ -170,7 +170,7 @@ export default function MorphingNavbar({
                   <button
                     type="button"
                     data-mn-link
-                    className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-3.5 font-[inherit] font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:bg-[var(--mn-hover)] hover:text-[color:var(--mn-fg)]"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border-0 bg-transparent px-3.5 font-[inherit] font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:bg-[var(--mn-hover)] hover:text-[color:var(--mn-fg)]"
                     aria-expanded={menu === i}
                     data-active={menu === i || undefined}
                     onPointerEnter={(e) => e.pointerType !== 'touch' && hold(i)}
@@ -193,7 +193,7 @@ export default function MorphingNavbar({
                 ) : (
                   <a
                     data-mn-link
-                    className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-full border-0 bg-transparent px-3.5 font-[inherit] font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:bg-[var(--mn-hover)] hover:text-[color:var(--mn-fg)]"
+                    className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border-0 bg-transparent px-3.5 font-[inherit] font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:bg-[var(--mn-hover)] hover:text-[color:var(--mn-fg)]"
                     href={l.href || '#'}
                     onPointerEnter={(e) => e.pointerType !== 'touch' && release()}
                   >
@@ -207,7 +207,7 @@ export default function MorphingNavbar({
             {signInLabel && (
               <a
                 data-mn-signin
-                className="hidden px-3 font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:text-[color:var(--mn-fg)]"
+                className="hidden whitespace-nowrap px-3 font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:text-[color:var(--mn-fg)]"
                 href={signInHref}
               >
                 {signInLabel}
