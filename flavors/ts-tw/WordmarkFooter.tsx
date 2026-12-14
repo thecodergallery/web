@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 
 const STYLES = `[data-wordmark-footer]{--wf-bg:#121210;--wf-fg:#ece8df;--wf-muted:rgba(236,232,223,.6);--wf-line:rgba(236,232,223,.12)}
 [data-wordmark-footer][data-theme=light]{--wf-bg:#f4f1ea;--wf-fg:#121210;--wf-muted:rgba(18,18,16,.6);--wf-line:rgba(18,18,16,.12)}
-@container (min-width:820px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+@container (min-width:720px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 [data-wordmark-footer] a{color:inherit;text-decoration:none;transition:color .2s}
 [data-wordmark-footer] a:hover{color:var(--wf-accent)}
 [data-wordmark-footer] a:focus-visible{outline:2px solid var(--wf-accent);outline-offset:3px;border-radius:3px}
@@ -146,7 +146,7 @@ export default function WordmarkFooter({
               {tagline}
             </p>
           )}
-          <nav className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-x-6 gap-y-8" aria-label="Footer">
+          <nav className="grid grid-cols-[repeat(auto-fit,minmax(110px,1fr))] gap-x-6 gap-y-8" aria-label="Footer">
             {columns.map((c) => (
               <div key={c.title}>
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-muted)]">{c.title}</span>

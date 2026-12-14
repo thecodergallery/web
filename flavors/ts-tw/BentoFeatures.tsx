@@ -6,7 +6,7 @@ export type BentoFeature = { title: string; text?: string; demo?: BentoDemo };
 const STYLES = `[data-bento-features]{--bf-bg:#121210;--bf-fg:#ece8df;--bf-muted:rgba(236,232,223,.62);--bf-line:rgba(236,232,223,.12);--bf-card:#1a1a17;--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
 [data-bento-features][data-theme=light]{--bf-bg:#f4f1ea;--bf-fg:#121210;--bf-muted:rgba(18,18,16,.62);--bf-line:rgba(18,18,16,.1);--bf-card:#fbfaf6;--bf-screen:#ece8df;--bf-soft:rgba(18,18,16,.14)}
 @container (min-width:620px){[data-bf-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-bf-card][data-wide]{grid-column:span 2}}
-@container (min-width:960px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
+@container (min-width:760px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
 [data-bf-card][data-play]{border-color:var(--bf-soft)}
 [data-bf-screen] *{animation-play-state:paused!important}
 [data-bf-card][data-play] [data-bf-screen] *{animation-play-state:running!important}

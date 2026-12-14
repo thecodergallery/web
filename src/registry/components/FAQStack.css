@@ -23,7 +23,7 @@
   padding: clamp(64px, 9cqi, 120px) clamp(20px, 5cqi, 56px);
 }
 
-@container (min-width: 860px) {
+@container (min-width: 720px) {
   .faq-stack__inner {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     align-items: start;

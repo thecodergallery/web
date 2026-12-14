@@ -27,7 +27,7 @@
   gap: 44px;
 }
 
-@container (min-width: 820px) {
+@container (min-width: 720px) {
   .wordmark-footer__top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   }
@@ -45,7 +45,7 @@
 
 .wordmark-footer__cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 32px 24px;
 }
 

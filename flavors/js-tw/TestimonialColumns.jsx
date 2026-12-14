@@ -3,7 +3,7 @@ const STYLES = `[data-testimonial-columns]{--tc-bg:#121210;--tc-fg:#ece8df;--tc-
 [data-tc-wall]{-webkit-mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 [data-tc-col="1"],[data-tc-col="2"]{display:none}
 @container (min-width:640px){[data-tc-wall]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-tc-col="1"]{display:block}}
-@container (min-width:960px){[data-tc-wall]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-tc-col="2"]{display:block}}
+@container (min-width:760px){[data-tc-wall]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-tc-col="2"]{display:block}}
 [data-tc-track]{animation:testimonial-columns-up var(--tc-turn) linear infinite}
 [data-tc-col="1"] [data-tc-track]{animation-duration:calc(var(--tc-turn) * 1.25);animation-direction:reverse}
 [data-tc-col="2"] [data-tc-track]{animation-duration:calc(var(--tc-turn) * .85)}

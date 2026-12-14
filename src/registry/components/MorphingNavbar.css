@@ -223,7 +223,7 @@
   transform: translateY(-3px) rotate(-45deg);
 }
 
-@container (min-width: 860px) {
+@container (min-width: 760px) {
   .morphing-navbar__links {
     display: flex;
   }
@@ -284,7 +284,7 @@
   animation: morphing-navbar-in 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
-@container (min-width: 860px) {
+@container (min-width: 760px) {
   .morphing-navbar__mega:has(.morphing-navbar__featured) {
     grid-template-columns: minmax(0, 1fr) 250px;
   }

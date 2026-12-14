@@ -127,7 +127,7 @@
   margin: clamp(40px, 5cqi, 60px) auto 0;
 }
 
-@container (min-width: 880px) {
+@container (min-width: 760px) {
   .odometer-pricing__plans {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;

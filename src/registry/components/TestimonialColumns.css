@@ -83,7 +83,7 @@
   }
 }
 
-@container (min-width: 960px) {
+@container (min-width: 760px) {
   .testimonial-columns__wall {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

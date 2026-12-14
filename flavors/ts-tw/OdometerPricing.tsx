@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react';
 
 const STYLES = `[data-odometer-pricing]{--op-bg:#121210;--op-fg:#ece8df;--op-muted:rgba(236,232,223,.62);--op-line:rgba(236,232,223,.12);--op-card:#1a1a17}
 [data-odometer-pricing][data-theme=light]{--op-bg:#f4f1ea;--op-fg:#121210;--op-muted:rgba(18,18,16,.62);--op-line:rgba(18,18,16,.1);--op-card:#fbfaf6}
-@container (min-width:880px){[data-op-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;max-width:none}}
+@container (min-width:760px){[data-op-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;max-width:none}}
 [data-op-plan]{--op-pfg:var(--op-fg);--op-pmuted:var(--op-muted);--op-pline:var(--op-line)}
 [data-op-plan][data-featured]{--op-pfg:#121210;--op-pmuted:rgba(18,18,16,.66);--op-pline:rgba(18,18,16,.14)}
 [data-op-switch][data-yearly] [data-op-thumb]{transform:translateX(100%)}

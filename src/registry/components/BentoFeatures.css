@@ -70,7 +70,7 @@
   }
 }
 
-@container (min-width: 960px) {
+@container (min-width: 760px) {
   .bento-features__grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
