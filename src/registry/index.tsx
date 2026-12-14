@@ -31,6 +31,13 @@ import FeatureTabs from './components/FeatureTabs.jsx';
 import ComparisonTable from './components/ComparisonTable.jsx';
 import ContactSection from './components/ContactSection.jsx';
 import TeamGrid from './components/TeamGrid.jsx';
+import CaseStudyShowcase from './components/CaseStudyShowcase.jsx';
+import BeforeAfterSlider from './components/BeforeAfterSlider.jsx';
+import IntegrationsGrid from './components/IntegrationsGrid.jsx';
+import NewsletterSignup from './components/NewsletterSignup.jsx';
+import BlogGrid from './components/BlogGrid.jsx';
+import Changelog from './components/Changelog.jsx';
+import SignInPanel from './components/SignInPanel.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
@@ -830,6 +837,280 @@ const defs: Record<string, Def> = {
     { name: 'Maya Okafor', role: 'Founder, design', team: 'Design', photo: '/team/maya.jpg' },
     { name: 'Theo Lindqvist', role: 'Head of engineering', team: 'Engineering' },
   ]}
+/>`,
+  },
+  'case-study-showcase': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Work that moved the numbers.', readLabel: 'Read the case study', stack: true, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'readLabel', type: 'text', label: 'Link text' },
+      { prop: 'stack', type: 'toggle', label: 'Stack as you scroll' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Selected work'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph beside the heading.'],
+      ['cases', 'CaseStudy[]', '3 projects', '{ client, title, summary?, tags?, results?, image?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up.'],
+      ['readLabel', 'string', "'Read the case study'", 'Link text on each card that has an href.'],
+      ['allLabel', 'string', "'All work'", 'Link beside the heading. Empty hides it.'],
+      ['allHref', 'string', "'#'", 'Where that link goes.'],
+      ['stack', 'boolean', 'true', 'Cards stack on top of each other as you scroll, on wide screens.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <CaseStudyShowcase {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import CaseStudyShowcase from './CaseStudyShowcase';
+
+<CaseStudyShowcase${changed(v, d)}
+  cases={[
+    {
+      client: 'Harbour Dental',
+      title: 'A calmer site that books itself.',
+      tags: ['Web design', 'Booking flow'],
+      results: [{ value: 212, suffix: '%', label: 'More online bookings' }],
+      image: '/work/harbour.png',
+      color: '#9BB8B0',
+      href: '/work/harbour-dental',
+    },
+  ]}
+/>`,
+  },
+  'before-after-slider': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Same business. A new first impression.', start: 50, intro: true, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'start', type: 'range', label: 'Handle starts at (%)', min: 0, max: 100, step: 5 },
+      { prop: 'intro', type: 'toggle', label: 'Sweep once on view' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Before and after'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['before', 'string', '—', 'Screenshot of the old site. Without it a dated page is drawn.'],
+      ['after', 'string', '—', 'Screenshot of the new site. Without it the redesign is drawn.'],
+      ['beforeLabel', 'string', "'Before'", 'Label on the old side.'],
+      ['afterLabel', 'string', "'After'", 'Label on the new side.'],
+      ['start', 'number', '50', 'Where the handle starts, 0 to 100.'],
+      ['intro', 'boolean', 'true', 'Sweep the handle once when the section comes into view.'],
+      ['changes', 'string[]', '3 lines', 'What changed, shown under the frame. Empty hides the list.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <BeforeAfterSlider key={`${v.start}-${v.intro}`} before={undefined} after={undefined} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import BeforeAfterSlider from './BeforeAfterSlider';
+
+<BeforeAfterSlider${changed(v, d)}
+  before="/work/harbour-old.png"
+  after="/work/harbour-new.png"
+  changes={['Online booking in two taps', 'Loads in 1.4s instead of 6.8s']}
+/>`,
+  },
+  'integrations-grid': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Plugs into the tools you already use.', name: 'Northwind', interval: 2.6, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'name', type: 'text', label: 'Your product' },
+      { prop: 'interval', type: 'range', label: 'Seconds per app', min: 0, max: 6, step: 0.2 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Integrations'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['name', 'string', "'Northwind'", 'Your product, in the middle tile.'],
+      ['logo', 'string', '—', 'Your logo for the middle tile. Without it the tile shows the first letter of name.'],
+      ['apps', 'Integration[]', '12 apps', '{ name, category?, text?, color?, icon? }. Up to twelve.'],
+      ['interval', 'number', '2.6', 'Seconds before the next connection lights up. 0 stops it.'],
+      ['linkLabel', 'string', "'See all integrations'", 'Link under the heading. Empty hides it.'],
+      ['linkHref', 'string', "'#'", 'Where that link goes.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <IntegrationsGrid logo={undefined} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import IntegrationsGrid from './IntegrationsGrid';
+
+<IntegrationsGrid${changed(v, d)}
+  logo="/logo.svg"
+  apps={[
+    { name: 'Mailbox', category: 'Email', text: 'Turn emails into tasks.', icon: '/icons/mailbox.svg' },
+    { name: 'Ledger', category: 'Accounting', text: 'Send approved hours to invoices.' },
+  ]}
+/>`,
+  },
+  'newsletter-signup': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Good ideas, once a week.', buttonLabel: 'Subscribe', readers: '12,400 readers', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      { prop: 'readers', type: 'text', label: 'Reader count' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Newsletter'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['placeholder', 'string', "'you@company.com'", 'Hint inside the email field.'],
+      ['buttonLabel', 'string', "'Subscribe'", 'Button text.'],
+      ['note', 'string', '—', 'Small line under the field. Empty hides it.'],
+      ['readers', 'string', "'12,400 readers'", 'Reader count beside the faces. Empty hides it.'],
+      ['issues', 'Issue[]', '3 issues', '{ number, title, date?, href? }. Empty hides the list.'],
+      ['issuesLabel', 'string', "'Latest issues'", 'Heading of the issues list.'],
+      ['successTitle', 'string', '"You\'re in."', 'Heading shown after subscribing.'],
+      ['successText', 'string', '—', 'Text shown after subscribing.'],
+      ['onSubscribe', '(email) => void | Promise', '—', 'Gets the address. Throw to show an error. Without it the form only pretends.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <NewsletterSignup onSubscribe={undefined} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import NewsletterSignup from './NewsletterSignup';
+
+<NewsletterSignup${changed(v, d)}
+  onSubscribe={async (email) => {
+    await fetch('/api/subscribe', { method: 'POST', body: JSON.stringify({ email }) });
+  }}
+/>`,
+  },
+  'blog-grid': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Notes from the studio.', filters: true, feature: true, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'filters', type: 'toggle', label: 'Category pills' },
+      { prop: 'feature', type: 'toggle', label: 'Large first article' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Journal'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['posts', 'Post[]', '7 articles', '{ title, excerpt?, category?, date?, readTime?, author?, image?, color?, href? }, newest first.'],
+      ['filters', 'boolean', 'true', 'Show a pill for each category.'],
+      ['feature', 'boolean', 'true', 'Show the first article as a large card.'],
+      ['allLabel', 'string', "'All articles'", 'Link beside the heading. Empty hides it.'],
+      ['allHref', 'string', "'#'", 'Where that link goes.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <BlogGrid {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import BlogGrid from './BlogGrid';
+
+<BlogGrid${changed(v, d)}
+  posts={[
+    { title: 'Why your hero is too long', category: 'Design', date: 'Dec 11, 2026', readTime: '7 min', image: '/blog/hero.jpg', href: '/blog/hero' },
+    { title: 'Five checkout fixes', category: 'Growth', date: 'Dec 4, 2026', href: '/blog/checkout' },
+  ]}
+/>`,
+  },
+  changelog: {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'What’s new.', filters: true, nav: true, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'filters', type: 'toggle', label: 'Filter pills' },
+      { prop: 'nav', type: 'toggle', label: 'Version list' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Changelog'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['releases', 'Release[]', '4 releases', "Newest first: { version, date, title?, summary?, changes }. Each change is { type: 'new' | 'improved' | 'fixed', text }."],
+      ['filters', 'boolean', 'true', 'Show the New, Improved and Fixed pills.'],
+      ['nav', 'boolean', 'true', 'Show the sticky list of versions on wide screens.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <Changelog {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import Changelog from './Changelog';
+
+<Changelog${changed(v, d)}
+  releases={[
+    {
+      version: '2.4.0',
+      date: 'Dec 10, 2026',
+      title: 'Shared views',
+      changes: [
+        { type: 'new', text: 'Share a view with a link.' },
+        { type: 'fixed', text: 'Due dates no longer shift across time zones.' },
+      ],
+    },
+  ]}
+/>`,
+  },
+  'sign-in-panel': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Northwind', mode: 'signin', interval: 5, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'brand', type: 'text', label: 'Brand' },
+      { prop: 'mode', type: 'select', label: 'Starts on', options: ['signin', 'signup'] },
+      { prop: 'interval', type: 'range', label: 'Seconds per quote', min: 0, max: 10, step: 1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['brand', 'string', "'Northwind'", 'Your product, on the colour panel.'],
+      ['quotes', 'Quote[]', '3 quotes', '{ text, name, role? }. They take turns. Empty hides them.'],
+      ['interval', 'number', '5', 'Seconds each quote stays.'],
+      ['mode', "'signin' | 'signup'", "'signin'", 'Which form shows first.'],
+      ['signInTitle', 'string', "'Welcome back.'", 'Heading of the sign-in form.'],
+      ['signUpTitle', 'string', "'Create your account.'", 'Heading of the sign-up form.'],
+      ['providers', 'string[]', "['Google', 'GitHub']", 'Social sign-in buttons. Empty hides them.'],
+      ['forgotHref', 'string', "'#'", 'Where the forgot-password link goes.'],
+      ['termsHref', 'string', "'#'", 'Where the terms link goes.'],
+      ['onSubmit', '(values) => void | Promise', '—', 'Gets { mode, name, email, password }. Throw an Error to show its message. Without it the form only pretends.'],
+      ['onProvider', '(provider) => void', '—', 'Called with the provider name when a social button is pressed.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <SignInPanel onSubmit={undefined} onProvider={undefined} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import SignInPanel from './SignInPanel';
+
+<SignInPanel${changed(v, d)}
+  onSubmit={async ({ mode, email, password }) => {
+    const res = await fetch(mode === 'signin' ? '/api/login' : '/api/signup', { method: 'POST', body: JSON.stringify({ email, password }) });
+    if (!res.ok) throw new Error('Wrong email or password.');
+  }}
+  onProvider={(p) => (window.location.href = \`/auth/\${p.toLowerCase()}\`)}
 />`,
   },
   'faq-stack': {
