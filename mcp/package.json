@@ -5,16 +5,34 @@
   "type": "module",
   "license": "MIT",
   "homepage": "https://codergallery.com/ai",
-  "repository": { "type": "git", "url": "https://github.com/thecodergallery/web.git", "directory": "mcp" },
-  "bin": { "codergallery-mcp": "src/stdio.js" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thecodergallery/web.git",
+    "directory": "mcp"
+  },
+  "bin": {
+    "codergallery-mcp": "src/stdio.js"
+  },
   "main": "src/http.js",
-  "files": ["src"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/http.js",
-    "stdio": "node src/stdio.js"
+    "stdio": "node src/stdio.js",
+    "build": "node -e \"console.log('No build step: the server runs from src')\""
   },
-  "keywords": ["mcp", "react", "components", "shadcn", "animation", "codergallery"],
+  "keywords": [
+    "mcp",
+    "react",
+    "components",
+    "shadcn",
+    "animation",
+    "codergallery"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
