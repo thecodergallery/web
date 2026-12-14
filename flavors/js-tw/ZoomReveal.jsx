@@ -83,12 +83,12 @@ export default function ZoomReveal({
 
   return (
     <div ref={outerRef} className={`relative w-full ${className}`}>
-      <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden" style={STAGE}>
+      <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden [container-type:inline-size]" style={STAGE}>
         <div className="pointer-events-none absolute inset-0 flex items-center" aria-hidden="true">
-          <span className="absolute whitespace-nowrap text-[clamp(2rem,7vw,6rem)] font-semibold leading-none tracking-[-0.03em] opacity-[calc(1_-_var(--zr-p)*1.4)] right-[calc(50%_+_var(--zr-gap)_+_0.3em)] translate-x-[calc(var(--zr-shift)*-1)]">
+          <span className="absolute whitespace-nowrap text-[clamp(1.5rem,9cqi,6rem)] font-semibold leading-none tracking-[-0.03em] opacity-[calc(1_-_var(--zr-p)*1.4)] right-[calc(50%_+_var(--zr-gap)_+_0.3em)] translate-x-[calc(var(--zr-shift)*-1)]">
             {left}
           </span>
-          <span className="absolute whitespace-nowrap text-[clamp(2rem,7vw,6rem)] font-semibold leading-none tracking-[-0.03em] opacity-[calc(1_-_var(--zr-p)*1.4)] left-[calc(50%_+_var(--zr-gap)_+_0.3em)] translate-x-[var(--zr-shift)]">
+          <span className="absolute whitespace-nowrap text-[clamp(1.5rem,9cqi,6rem)] font-semibold leading-none tracking-[-0.03em] opacity-[calc(1_-_var(--zr-p)*1.4)] left-[calc(50%_+_var(--zr-gap)_+_0.3em)] translate-x-[var(--zr-shift)]">
             {right}
           </span>
         </div>

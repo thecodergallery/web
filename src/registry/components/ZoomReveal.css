@@ -14,6 +14,8 @@
   top: 0;
   height: 100vh;
   overflow: hidden;
+  /* the words size to the scene, not the viewport, so they fit any box */
+  container-type: inline-size;
 }
 
 .zoom-reveal__words {
@@ -26,7 +28,7 @@
 
 .zoom-reveal__word {
   position: absolute;
-  font-size: clamp(2rem, 7vw, 6rem);
+  font-size: clamp(1.5rem, 9cqi, 6rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
