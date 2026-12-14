@@ -1,40 +1,128 @@
-import type { CSSProperties, RefObject } from 'react';
-import AnnouncementBar from './AnnouncementBar';
-import MorphingNavbar from './MorphingNavbar';
-import DepartureBoardHero from './DepartureBoardHero';
-import LogoMarquee from './LogoMarquee';
-import ServicesGrid from './ServicesGrid';
-import StatsBand from './StatsBand';
-import HowItWorksSteps from './HowItWorksSteps';
-import TeamGrid from './TeamGrid';
-import TestimonialColumns from './TestimonialColumns';
-import FAQStack from './FAQStack';
-import LocationsHours from './LocationsHours';
-import ContactSection from './ContactSection';
-import WordmarkFooter from './WordmarkFooter';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from 'react';
+import './LawFirmTemplate.css';
 
 /**
- * LawFirmTemplate — a whole site for a law firm, put together from thirteen
- * CoderGallery sections: announcement bar, navbar, hero, press logos,
- * practice areas, results, how a case works, the team, client words, FAQ,
- * offices with opening hours, a consultation form and footer. Change the
- * words right here to fit your firm. Dark or light theme, one accent colour.
+ * LawFirmTemplate — a whole site for a law firm, with sections made only for
+ * it: a phone and hours bar, a classic serif navbar, a hero with a quick case
+ * review card, practice areas that open one at a time, verdicts that count
+ * up, three principles, the lawyers with their admissions, client words that
+ * turn on their own, a consultation form and a footer with both offices.
+ * Change the words right here to fit your firm. Dark or light theme, one
+ * accent colour. Zero dependencies.
  */
 export interface LawFirmTemplateProps {
-  /** Firm name, used in the navbar and the footer. */
+  /** Firm name in the navbar and the footer. */
   brand?: string;
-  /** Colour theme for every section. */
+  /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
-  /** Accent colour for every section. */
+  /** One accent colour for rules, numbers and buttons. */
   accent?: string;
-  /** Minimum height of the hero. */
+  /** Height of the hero. */
   height?: string;
-  /** Optional scrolling element; the window by default. */
+  /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
   className?: string;
 }
 
-const anchor: CSSProperties = { scrollMarginTop: 80 };
+const PRACTICE = [
+  { name: 'Personal injury', text: 'Road accidents, injuries at work and medical negligence. We visit you at home or in hospital and arrange the medical experts.', fee: 'No win, no fee' },
+  { name: 'Family law', text: 'Divorce, separation, child arrangements and prenups. We try mediation first and keep every meeting calm and private.', fee: 'Fixed fee from $450' },
+  { name: 'Employment', text: 'Unfair dismissal, discrimination and settlement agreements, for staff and for employers. We reply within one working day.', fee: 'Fixed fee from $350' },
+  { name: 'Property', text: 'Buying, selling, leases and boundary disputes, with an online tracker so you always know where your case stands.', fee: 'Fixed fee from $900' },
+  { name: 'Wills and estates', text: 'Wills, power of attorney, probate and trusts. Free storage for your will and home visits when you need them.', fee: 'Fixed fee from $280' },
+];
+
+const VERDICTS = [
+  { value: 4.2, decimals: 1, prefix: '$', suffix: 'M', kind: 'Personal injury', text: 'Settlement for a cyclist hit by a delivery truck.', year: '2025' },
+  { value: 1.8, decimals: 1, prefix: '$', suffix: 'M', kind: 'Medical negligence', text: 'Award after a missed diagnosis at a county hospital.', year: '2024' },
+  { value: 640, decimals: 0, prefix: '$', suffix: 'K', kind: 'Employment', text: 'Settlement for a manager dismissed after raising safety concerns.', year: '2025' },
+  { value: 94, decimals: 0, prefix: '', suffix: '%', kind: 'All cases', text: 'Of our cases are settled without going to court.', year: 'Since 2015' },
+];
+
+const PRINCIPLES = [
+  { mark: 'I', title: 'Straight answers', text: 'In your first call we tell you honestly whether you have a case, and what it is likely to be worth.' },
+  { mark: 'II', title: 'One named lawyer', text: 'The partner you meet is the lawyer who runs your case and returns your calls, every time.' },
+  { mark: 'III', title: 'Fees in writing', text: 'A fixed fee, or no fee at all if we lose an injury claim. Never a bill you did not expect.' },
+];
+
+const LAWYERS = [
+  { initials: 'EH', name: 'Eleanor Hale', role: 'Founding partner', area: 'Personal injury', bar: 'State Bar, 1994', quote: 'I take every case as if it were my own family’s.' },
+  { initials: 'JM', name: 'James Mercer', role: 'Founding partner', area: 'Business disputes', bar: 'State Bar, 1996', quote: 'Court is the last resort. A good deal is usually the first.' },
+  { initials: 'AO', name: 'Amara Osei', role: 'Partner', area: 'Family law', bar: 'State Bar, 2008', quote: 'Children come first in every family case I handle.' },
+  { initials: 'LB', name: 'Lucas Brandt', role: 'Senior associate', area: 'Employment', bar: 'State Bar, 2014', quote: 'Most people only need one clear letter. I write it.' },
+];
+
+const WORDS = [
+  { quote: 'They returned every call within the hour and settled my claim without a day in court. I never once felt like a file number.', name: 'Daniel R.', case: 'Personal injury client' },
+  { quote: 'Amara made the hardest year of my life manageable. Clear fees, clear advice and real kindness when I needed it.', name: 'Priya S.', case: 'Family law client' },
+  { quote: 'Fixed fee, done in three weeks, and the settlement was double what my employer first offered.', name: 'Marcus T.', case: 'Employment client' },
+];
+
+const CASE_TYPES = ['Injury', 'Family', 'Employment', 'Property', 'Other'];
+
+function useReveal(root: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((i) => i.setAttribute('data-shown', ''));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.setAttribute('data-shown', '');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+    items.forEach((i) => io.observe(i));
+    return () => io.disconnect();
+  }, [root]);
+}
+
+function Count({ value, decimals, prefix, suffix }: { value: number; decimals: number; prefix: string; suffix: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const run = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(value);
+      const start = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - start) / 1600);
+        setN(value * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
+    if (!('IntersectionObserver' in window)) return run();
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        run();
+        io.disconnect();
+      }
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value]);
+  return (
+    <span ref={ref} className="law-template__count">
+      {prefix}
+      {n.toFixed(decimals)}
+      {suffix}
+    </span>
+  );
+}
 
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
@@ -44,279 +132,302 @@ export default function LawFirmTemplate({
   scrollContainer,
   className = '',
 }: LawFirmTemplateProps) {
-  const look = { theme, accent };
+  const root = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [open, setOpen] = useState(0);
+  const [kind, setKind] = useState(CASE_TYPES[0]);
+  const [asked, setAsked] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [word, setWord] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useReveal(root);
+
+  useEffect(() => {
+    const target: HTMLElement | Window = scrollContainer?.current ?? window;
+    const read = () => setScrolled((target instanceof Window ? target.scrollY : target.scrollTop) > 24);
+    read();
+    target.addEventListener('scroll', read, { passive: true });
+    return () => target.removeEventListener('scroll', read);
+  }, [scrollContainer]);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => setWord((w) => (w + 1) % WORDS.length), 6000);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  const ask = (e: FormEvent) => {
+    e.preventDefault();
+    setAsked(true);
+  };
+  const send = (e: FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+  const go = () => setMenu(false);
+  const year = new Date().getFullYear();
+  const links = [
+    { label: 'Practice areas', href: '#practice' },
+    { label: 'Results', href: '#results' },
+    { label: 'Our lawyers', href: '#lawyers' },
+    { label: 'Offices', href: '#offices' },
+  ];
+
   return (
-    <div className={className} style={{ background: theme === 'light' ? '#f4f1ea' : '#121210' }}>
-      <AnnouncementBar
-        messages={[
-          { tag: 'Free', text: 'Your first 30 minute consultation is free, by phone or in person.', linkLabel: 'Book it', href: '#contact' },
-          { text: 'Named a top employment firm in the 2026 City Legal Guide.', linkLabel: 'Our results', href: '#results' },
-        ]}
-        {...look}
-      />
-      <MorphingNavbar
-        brand={brand}
-        links={[
-          { label: 'Practice areas', href: '#practice' },
-          { label: 'Results', href: '#results' },
-          { label: 'Our team', href: '#team' },
-          { label: 'Offices', href: '#offices' },
-        ]}
-        ctaLabel="Free consultation"
-        ctaHref="#contact"
-        signInLabel=""
-        scrollContainer={scrollContainer}
-        {...look}
-      />
+    <div ref={root} className={`law-template ${className}`} data-theme={theme} style={{ '--lw-accent': accent } as CSSProperties}>
+      <div className="law-template__util">
+        <a className="law-template__util-link" href="tel:+15550142290">
+          Call us 24/7 <strong className="law-template__util-strong">(555) 014-2290</strong>
+        </a>
+        <span className="law-template__util-hours">Offices open Mon to Fri, 8 am to 6 pm</span>
+      </div>
+
+      <header className="law-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
+        <a className="law-template__brand" href="#top">
+          <span className="law-template__seal" aria-hidden="true">
+            <span className="law-template__seal-letter">{brand.charAt(0)}</span>
+          </span>
+          <span className="law-template__brand-name">{brand}</span>
+        </a>
+        <nav className="law-template__links" aria-label="Main">
+          {links.map((l) => (
+            <a key={l.href} className="law-template__link" href={l.href} onClick={go}>
+              {l.label}
+            </a>
+          ))}
+          <a className="law-template__nav-cta" href="#consult" onClick={go}>
+            Free case review
+          </a>
+        </nav>
+        <button className="law-template__burger" type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+          <span className="law-template__burger-line" />
+          <span className="law-template__burger-line" />
+        </button>
+      </header>
+
       <main>
-        <DepartureBoardHero
-          lead="We stand beside you in"
-          words={['INJURY', 'FAMILY', 'BUSINESS', 'PROPERTY']}
-          board="Practice areas"
-          status="Taking new cases"
-          text="Straight answers from lawyers who return your calls. Thirty years of winning cases for people and small businesses across the county."
-          primaryLabel="Free consultation"
-          primaryHref="#contact"
-          secondaryLabel="Practice areas"
-          secondaryHref="#practice"
-          height={height}
-          {...look}
-        />
-        <LogoMarquee
-          eyebrow="As featured in"
-          title="Trusted by the people who write about law."
-          logos={['City Legal Guide', 'The Ledger', 'Bar Review', 'Law Weekly', 'Courtside', 'The Brief', 'Counsel Today', 'Verdict']}
-          rows={1}
-          {...look}
-        />
-        <div id="practice" style={anchor}>
-          <ServicesGrid
-            eyebrow="Practice areas"
-            title="Six areas of law. One team that knows your case."
-            text="Every case gets a named partner and a clear plan in writing. Fixed fees where we can, and no fee at all if we lose an injury claim."
-            priceLabel="Fixed fee from"
-            linkLabel="Talk to a lawyer"
-            linkHref="#contact"
-            services={[
-              {
-                title: 'Personal injury',
-                text: 'Road accidents, injuries at work and medical negligence.',
-                icon: 'shield',
-                duration: 'You pay only if we win',
-                includes: ['Free case review', 'Home and hospital visits', 'Medical experts arranged'],
-                tag: 'No win, no fee',
-                featured: true,
-              },
-              {
-                title: 'Family law',
-                text: 'Divorce, separation, child arrangements and prenups.',
-                icon: 'family',
-                price: '$450',
-                duration: 'First meeting free',
-                includes: ['Mediation first', 'Calm, private meetings'],
-              },
-              {
-                title: 'Employment',
-                text: 'Unfair dismissal, discrimination and settlement agreements.',
-                icon: 'briefcase',
-                price: '$350',
-                duration: 'Reply within a day',
-                includes: ['For staff and employers'],
-              },
-              {
-                title: 'Property',
-                text: 'Buying, selling, leases and boundary disputes.',
-                icon: 'house',
-                price: '$900',
-                duration: 'Online case tracker',
-                includes: ['Fixed fee conveyancing'],
-              },
-              {
-                title: 'Wills and estates',
-                text: 'Wills, power of attorney, probate and trusts.',
-                icon: 'document',
-                price: '$280',
-                duration: 'Home visits available',
-                includes: ['Free will storage'],
-              },
-              {
-                title: 'Business disputes',
-                text: 'Contracts, debt recovery and partnership disputes.',
-                icon: 'scale',
-                price: '$600',
-                duration: 'Plain-English advice',
-                includes: ['Court only as a last resort'],
-              },
-            ]}
-            {...look}
-          />
-        </div>
-        <div id="results" style={anchor}>
-          <StatsBand
-            eyebrow="Results"
-            title="Thirty years of standing our ground."
-            text="What our clients have won with us. Figures from our case records, checked every year."
-            stats={[
-              { value: 2400, suffix: '+', label: 'Cases won for our clients', fill: 0.9 },
-              { value: 94, suffix: '%', label: 'Settled without going to court', fill: 0.94 },
-              { value: 48, prefix: '$', suffix: 'M', label: 'Recovered for clients since 2015', fill: 0.7 },
-              { value: 31, label: 'Years in practice', fill: 0.31 },
-            ]}
-            {...look}
-          />
-        </div>
-        <HowItWorksSteps
-          eyebrow="How it works"
-          title="What happens after you call us."
-          text="No jargon and no surprise bills. You always know what happens next and what it costs."
-          steps={[
-            { title: 'A free first call', text: 'Tell us what happened. We tell you honestly if you have a case.', detail: 'Day 1', icon: 'chat' },
-            { title: 'We look into it', text: 'We gather the facts, the papers and the people who saw it happen.', detail: 'Week 1 to 2', icon: 'search' },
-            { title: 'A plan in writing', text: 'Your options, the likely outcome and the fee, on one page.', detail: 'Week 2', icon: 'pen' },
-            { title: 'We see it through', text: 'We negotiate hard and go to court only if it is the best way to win.', detail: 'Until it is done', icon: 'check' },
-          ]}
-          buttonLabel="Start with a free call"
-          buttonHref="#contact"
-          scrollContainer={scrollContainer}
-          {...look}
-        />
-        <div id="team" style={anchor}>
-          <TeamGrid
-            eyebrow="Our team"
-            title="The lawyers who will take your call."
-            text="Eleven lawyers, two offices and one rule: you speak to a real lawyer, not a call centre."
-            people={[
-              { name: 'Eleanor Hale', role: 'Founding partner, injury', team: 'Partners' },
-              { name: 'James Mercer', role: 'Founding partner, business', team: 'Partners' },
-              { name: 'Amara Osei', role: 'Partner, family law', team: 'Partners' },
-              { name: 'Lucas Brandt', role: 'Employment lawyer', team: 'Associates' },
-              { name: 'Sofia Marin', role: 'Property lawyer', team: 'Associates' },
-              { name: 'Owen Carter', role: 'Wills and estates', team: 'Associates' },
-              { name: 'Grace Liu', role: 'Client care lead', team: 'Client care' },
-            ]}
-            hiringLabel="Join the firm"
-            hiringText="We are looking for a trainee lawyer to start in September."
-            hiringHref="#contact"
-            {...look}
-          />
-        </div>
-        <TestimonialColumns
-          eyebrow="Client words"
-          title="People we have stood beside."
-          testimonials={[
-            { quote: 'They took my injury claim when two other firms would not, and won it in eight months.', name: 'Daniel R.', role: 'Personal injury' },
-            { quote: 'Eleanor answered every call herself. I never once felt like a case number.', name: 'Priya S.', role: 'Personal injury' },
-            { quote: 'A hard divorce handled with real kindness, and a fair result for our kids.', name: 'Marcus T.', role: 'Family law' },
-            { quote: 'They settled my dismissal case in six weeks without going to a tribunal.', name: 'Hannah K.', role: 'Employment' },
-            { quote: 'Clear fees from day one. The final bill was exactly what they quoted.', name: 'Tom W.', role: 'Property' },
-            { quote: 'They recovered a debt we had given up on, and kept the client relationship intact.', name: 'Lena F.', role: 'Business owner' },
-          ]}
-          {...look}
-        />
-        <FAQStack
-          eyebrow="Questions"
-          title="Before you call."
-          text="The things people ask us most. If yours is not here, the first call is free."
-          contactLabel="Ask a lawyer"
-          contactHref="#contact"
-          items={[
-            {
-              question: 'How much will my case cost?',
-              answer: 'Injury claims are no win, no fee. Most other work has a fixed fee that we agree in writing before we start.',
-            },
-            {
-              question: 'Do I have a case?',
-              answer: 'Tell us what happened on a free 30 minute call. We will say honestly whether it is worth pursuing.',
-            },
-            {
-              question: 'How long will it take?',
-              answer: 'Simple matters take weeks, court cases can take a year or more. Your written plan gives a realistic timeline.',
-            },
-            {
-              question: 'Will I have to go to court?',
-              answer: 'Rarely. More than nine in ten of our cases settle without a hearing, and we prepare you fully if one is needed.',
-            },
-            {
-              question: 'Can you visit me at home or in hospital?',
-              answer: 'Yes. For injury and estate work we come to you, at no extra cost within the county.',
-            },
-          ]}
-          {...look}
-        />
-        <div id="offices" style={anchor}>
-          <LocationsHours
-            eyebrow="Offices"
-            title="Two offices, and home visits when you need them."
-            text="Walk in during opening hours or book a time that suits you, including early mornings."
-            twelveHour
-            locations={[
-              {
-                name: 'Market Square',
-                area: 'City centre',
-                address: '3 Market Square, Portview',
-                phone: '+1 (555) 014 3300',
-                email: 'city@yourdomain.com',
-                hours: ['08:00-18:00', '08:00-18:00', '08:00-18:00', '08:00-18:00', '08:00-17:00', '09:00-12:00', null],
-                x: 46,
-                y: 55,
-                note: 'Step-free access from Bank Street.',
-              },
-              {
-                name: 'Riverside',
-                area: 'Mill Quarter',
-                address: '18 Weaver Lane, Portview',
-                phone: '+1 (555) 014 3311',
-                hours: ['09:00-17:00', '09:00-17:00', '09:00-17:00', '09:00-17:00', '09:00-16:00', null, null],
-                x: 72,
-                y: 30,
-                note: 'Free parking for clients.',
-              },
-            ]}
-            {...look}
-          />
-        </div>
-        <div id="contact" style={anchor}>
-          <ContactSection
-            eyebrow="Free consultation"
-            title="Tell us what happened."
-            text="Everything you tell us is confidential. A lawyer will call you back within one working day."
-            details={[
-              { label: 'Phone', value: '+1 (555) 014 3300', href: 'tel:+15550143300' },
-              { label: 'Email', value: 'hello@yourdomain.com', href: 'mailto:hello@yourdomain.com' },
-              { label: 'Hours', value: 'Mon to Fri, 8am to 6pm' },
-            ]}
-            topics={['Personal injury', 'Family', 'Employment', 'Something else']}
-            submitLabel="Request a call back"
-            successTitle="Thank you."
-            {...look}
-          />
-        </div>
+        <section id="top" className="law-template__hero" style={{ minHeight: height }}>
+          <div className="law-template__hero-copy">
+            <span className="law-template__eyebrow">Trial lawyers since 1994</span>
+            <h1 className="law-template__hero-title">
+              When it matters most, we stand <em className="law-template__hero-em">beside you.</em>
+            </h1>
+            <p className="law-template__hero-text">
+              Straight answers from lawyers who return your calls. Thirty years of winning cases for people and small businesses across the county.
+            </p>
+            <div className="law-template__hero-actions">
+              <a className="law-template__btn" href="#consult">
+                Book a free consultation
+              </a>
+              <a className="law-template__ghost" href="#results">
+                See our results
+              </a>
+            </div>
+            <ul className="law-template__trust">
+              <li className="law-template__trust-item">
+                <strong className="law-template__trust-strong">4.9 / 5</strong> from 600+ client reviews
+              </li>
+              <li className="law-template__trust-item">
+                <strong className="law-template__trust-strong">No fee</strong> unless we win your injury claim
+              </li>
+            </ul>
+          </div>
+
+          <form className="law-template__review" onSubmit={ask}>
+            {asked ? (
+              <div className="law-template__done" role="status">
+                <span className="law-template__tick" aria-hidden="true">
+                  ✓
+                </span>
+                <strong className="law-template__review-title">Thank you.</strong>
+                <p className="law-template__review-note">A lawyer will call you back within the hour, in office hours.</p>
+              </div>
+            ) : (
+              <>
+                <span className="law-template__review-label">Free case review</span>
+                <strong className="law-template__review-title">What happened?</strong>
+                <div className="law-template__chips" role="radiogroup" aria-label="Type of case">
+                  {CASE_TYPES.map((c) => (
+                    <button key={c} className="law-template__chip" type="button" role="radio" aria-checked={kind === c} data-on={kind === c || undefined} onClick={() => setKind(c)}>
+                      {c}
+                    </button>
+                  ))}
+                </div>
+                <input className="law-template__input" name="name" placeholder="Your name" required autoComplete="name" />
+                <input className="law-template__input" name="phone" type="tel" placeholder="Phone number" required autoComplete="tel" />
+                <button className="law-template__btn" type="submit">
+                  Request a call back
+                </button>
+                <span className="law-template__review-note">Confidential. No obligation.</span>
+              </>
+            )}
+          </form>
+        </section>
+
+        <section id="practice" className="law-template__section">
+          <div className="law-template__head" data-reveal="">
+            <span className="law-template__eyebrow">Practice areas</span>
+            <h2 className="law-template__title">Five areas of law, one team that knows your case.</h2>
+          </div>
+          <ol className="law-template__practice">
+            {PRACTICE.map((p, i) => (
+              <li key={p.name} className="law-template__area" data-open={open === i || undefined} data-reveal="">
+                <button className="law-template__area-head" type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
+                  <span className="law-template__area-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="law-template__area-name">{p.name}</span>
+                  <span className="law-template__area-icon" aria-hidden="true" />
+                </button>
+                <div className="law-template__area-body">
+                  <div className="law-template__area-inner">
+                    <p className="law-template__area-text">{p.text}</p>
+                    <span className="law-template__area-fee">{p.fee}</span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="results" className="law-template__verdicts">
+          <div className="law-template__head" data-reveal="">
+            <span className="law-template__eyebrow">Results</span>
+            <h2 className="law-template__title">Thirty years of standing our ground.</h2>
+          </div>
+          <div className="law-template__verdict-grid">
+            {VERDICTS.map((v) => (
+              <article key={v.kind} className="law-template__verdict" data-reveal="">
+                <Count value={v.value} decimals={v.decimals} prefix={v.prefix} suffix={v.suffix} />
+                <span className="law-template__verdict-kind">{v.kind}</span>
+                <p className="law-template__verdict-text">{v.text}</p>
+                <span className="law-template__verdict-year">{v.year}</span>
+              </article>
+            ))}
+          </div>
+          <p className="law-template__fine">Past results do not guarantee a similar outcome in your case.</p>
+        </section>
+
+        <section className="law-template__section">
+          <div className="law-template__principles">
+            {PRINCIPLES.map((p) => (
+              <div key={p.mark} className="law-template__principle" data-reveal="">
+                <span className="law-template__roman">{p.mark}</span>
+                <h3 className="law-template__principle-title">{p.title}</h3>
+                <p className="law-template__principle-text">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="lawyers" className="law-template__section">
+          <div className="law-template__head" data-reveal="">
+            <span className="law-template__eyebrow">Our lawyers</span>
+            <h2 className="law-template__title">The people who will take your call.</h2>
+          </div>
+          <div className="law-template__lawyers">
+            {LAWYERS.map((l) => (
+              <article key={l.name} className="law-template__lawyer" data-reveal="" tabIndex={0}>
+                <div className="law-template__portrait">
+                  <span className="law-template__initials" aria-hidden="true">
+                    {l.initials}
+                  </span>
+                  <p className="law-template__lawyer-quote">“{l.quote}”</p>
+                </div>
+                <strong className="law-template__lawyer-name">{l.name}</strong>
+                <span className="law-template__lawyer-role">
+                  {l.role}, {l.area}
+                </span>
+                <span className="law-template__lawyer-bar">{l.bar}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="law-template__words" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+          <span className="law-template__quote-mark" aria-hidden="true">
+            “
+          </span>
+          <div className="law-template__word-stage" aria-live="polite">
+            {WORDS.map((w, i) => (
+              <figure key={w.name} className="law-template__word" data-on={word === i || undefined} aria-hidden={word !== i}>
+                <blockquote className="law-template__word-text">{w.quote}</blockquote>
+                <figcaption className="law-template__word-by">
+                  <strong className="law-template__word-name">{w.name}</strong> · {w.case}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="law-template__dots">
+            {WORDS.map((w, i) => (
+              <button key={w.name} className="law-template__dot" type="button" aria-label={`Show review ${i + 1}`} data-on={word === i || undefined} onClick={() => setWord(i)} />
+            ))}
+          </div>
+        </section>
+
+        <section id="consult" className="law-template__consult">
+          <div className="law-template__consult-copy" data-reveal="">
+            <span className="law-template__eyebrow">Free consultation</span>
+            <h2 className="law-template__title">Tell us what happened. We will tell you where you stand.</h2>
+            <p className="law-template__consult-text">Thirty minutes with a partner, by phone or in person, at no cost. Everything you say stays confidential.</p>
+          </div>
+          <form className="law-template__form" onSubmit={send} data-reveal="">
+            {sent ? (
+              <div className="law-template__done" role="status">
+                <span className="law-template__tick" aria-hidden="true">
+                  ✓
+                </span>
+                <strong className="law-template__review-title">Your message is with us.</strong>
+                <p className="law-template__review-note">We will reply within one working day.</p>
+              </div>
+            ) : (
+              <>
+                <div className="law-template__row">
+                  <input className="law-template__input" name="name" placeholder="Full name" required autoComplete="name" />
+                  <input className="law-template__input" name="email" type="email" placeholder="Email" required autoComplete="email" />
+                </div>
+                <textarea className="law-template__textarea" name="message" rows={4} placeholder="A few lines about your situation" required />
+                <button className="law-template__btn" type="submit">
+                  Send to a lawyer
+                </button>
+              </>
+            )}
+          </form>
+        </section>
       </main>
-      <WordmarkFooter
-        word={brand}
-        tagline="Lawyers for people and small businesses. Straight answers since 1995."
-        columns={[
-          {
-            title: 'Practice',
-            links: [
-              { label: 'Personal injury', href: '#practice' },
-              { label: 'Family law', href: '#practice' },
-              { label: 'Employment', href: '#practice' },
-            ],
-          },
-          {
-            title: 'Firm',
-            links: [
-              { label: 'Our team', href: '#team' },
-              { label: 'Results', href: '#results' },
-              { label: 'Offices', href: '#offices' },
-            ],
-          },
-          { title: 'Contact', links: [{ label: 'Free consultation', href: '#contact' }, { label: 'Careers' }, { label: 'Complaints' }] },
-        ]}
-        note={`© ${new Date().getFullYear()} ${brand}. All rights reserved. Attorney advertising.`}
-        {...look}
-      />
+
+      <footer id="offices" className="law-template__footer">
+        <div className="law-template__footer-top">
+          <div className="law-template__footer-brand">
+            <span className="law-template__seal" aria-hidden="true">
+              <span className="law-template__seal-letter">{brand.charAt(0)}</span>
+            </span>
+            <strong className="law-template__footer-name">{brand}</strong>
+            <p className="law-template__footer-text">Attorneys at law. Serving the county since 1994.</p>
+          </div>
+          <div className="law-template__office">
+            <span className="law-template__eyebrow">Downtown office</span>
+            <p className="law-template__office-text">
+              210 Court Street, Suite 400
+              <br />
+              Mon to Fri, 8 am to 6 pm
+            </p>
+          </div>
+          <div className="law-template__office">
+            <span className="law-template__eyebrow">Riverside office</span>
+            <p className="law-template__office-text">
+              48 Mill Lane
+              <br />
+              Mon to Thu, 9 am to 5 pm
+            </p>
+          </div>
+        </div>
+        <div className="law-template__footer-bottom">
+          <span className="law-template__legal">
+            © {year} {brand}. All rights reserved.
+          </span>
+          <span className="law-template__legal">This site is general information, not legal advice.</span>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -2860,7 +2860,7 @@ export const registry: RegistryItem[] = meta.items.map((m) => {
   return {
     ...m,
     ...defs[m.slug],
-    // Templates have no CSS file of their own; their sections bring theirs.
+    // Every component ships its .jsx, plus its .css when it has one.
     files: [`${m.file}.jsx`, `${m.file}.css`]
       .filter((name) => raw[`./components/${name}`] !== undefined)
       .map((name) => ({ name, code: linkSections(raw[`./components/${name}`]) })),

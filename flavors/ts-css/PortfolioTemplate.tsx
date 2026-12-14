@@ -1,37 +1,85 @@
-import type { CSSProperties, RefObject } from 'react';
-import MorphingNavbar from './MorphingNavbar';
-import TerminalHero from './TerminalHero';
-import LogoMarquee from './LogoMarquee';
-import CaseStudyShowcase from './CaseStudyShowcase';
-import ServicesGrid from './ServicesGrid';
-import ScrollTimeline from './ScrollTimeline';
-import TestimonialColumns from './TestimonialColumns';
-import BlogGrid from './BlogGrid';
-import ContactSection from './ContactSection';
-import WordmarkFooter from './WordmarkFooter';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import './PortfolioTemplate.css';
 
 /**
- * PortfolioTemplate — a whole personal site for a designer or developer,
- * put together from ten CoderGallery sections: navbar, terminal hero,
- * client logos, case studies, services, a career timeline, client words,
- * writing, a contact form and footer. Change the words right here to make
- * it yours. Dark or light theme, one accent colour.
+ * PortfolioTemplate — a whole personal site for a designer or developer, with
+ * sections made only for it: a navbar with an "available for work" light and
+ * your local time, a big name hero with a rotating role, stacked work cards
+ * that pile up as you scroll, two skill rows that slide past each other, an
+ * experience list that opens, a list of writing, a contact block that copies
+ * your email, and a small footer. Change the words right here to make it
+ * yours. Dark or light theme, one accent colour. Zero dependencies.
  */
 export interface PortfolioTemplateProps {
-  /** Your name, used in the navbar and the footer. */
+  /** Your name, used in the navbar, the hero and the footer. */
   brand?: string;
-  /** Colour theme for every section. */
+  /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
-  /** Accent colour for every section. */
+  /** One accent colour for links, the status light and highlights. */
   accent?: string;
   /** Minimum height of the hero. */
   height?: string;
-  /** Optional scrolling element; the window by default. */
+  /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
   className?: string;
 }
 
-const anchor: CSSProperties = { scrollMarginTop: 80 };
+const EMAIL = 'hello@adareyes.design';
+const TIME_ZONE = 'Europe/Lisbon';
+const CITY = 'Lisbon';
+
+const ROLES = ['product designer', 'front-end developer', 'design systems lead'];
+
+const WORK = [
+  { name: 'Fieldnote', kind: 'Mobile app', year: '2026', role: 'Design and build', text: 'A calm notes app for researchers. Took it from sketch to 40k users.', tags: ['iOS', 'React Native', 'Brand'], tone: '0' },
+  { name: 'Harbor Bank', kind: 'Web platform', year: '2025', role: 'Lead designer', text: 'A new online bank for small shops, with a design system of 120 parts.', tags: ['Design system', 'Figma', 'Research'], tone: '1' },
+  { name: 'Kiln Studio', kind: 'E-commerce', year: '2025', role: 'Design and build', text: 'A ceramics shop that sells out every drop in under an hour.', tags: ['Shopify', 'Motion', 'Art direction'], tone: '2' },
+  { name: 'Orbit Labs', kind: 'SaaS dashboard', year: '2024', role: 'Front-end lead', text: 'Real-time charts for a space start-up, fast on any laptop.', tags: ['React', 'Data viz', 'WebGL'], tone: '3' },
+];
+
+const SKILLS_A = ['Product design', 'Design systems', 'Prototyping', 'Brand identity', 'User research', 'Motion design', 'Art direction'];
+const SKILLS_B = ['React', 'TypeScript', 'Next.js', 'CSS', 'Figma', 'Framer', 'Node.js', 'Accessibility'];
+
+const JOBS = [
+  { years: '2024 to now', company: 'Independent', role: 'Designer and developer', text: 'Working with start-ups and studios on products, sites and design systems, from first sketch to launch.' },
+  { years: '2021 to 2024', company: 'Harbor', role: 'Lead product designer', text: 'Led a team of five, shipped the new app and built the design system used by 60 engineers.' },
+  { years: '2019 to 2021', company: 'Kite Studio', role: 'Designer and front-end developer', text: 'Designed and built sites for brands in fashion, food and music.' },
+  { years: '2017 to 2019', company: 'Freelance', role: 'Web designer', text: 'First clients, first mistakes and a lot of learning.' },
+];
+
+const WRITING = [
+  { title: 'A design system in one week', date: 'Nov 2026', read: '9 min' },
+  { title: 'Making a React site feel instant', date: 'Oct 2026', read: '6 min' },
+  { title: 'How I price a website project', date: 'Oct 2026', read: '5 min' },
+  { title: 'Notes on calm interfaces', date: 'Aug 2026', read: '7 min' },
+];
+
+const SOCIAL = ['Dribbble', 'GitHub', 'LinkedIn', 'Read.cv'];
+
+function useReveal(root: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((i) => i.setAttribute('data-shown', ''));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.setAttribute('data-shown', '');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+    items.forEach((i) => io.observe(i));
+    return () => io.disconnect();
+  }, [root]);
+}
 
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
@@ -41,197 +89,263 @@ export default function PortfolioTemplate({
   scrollContainer,
   className = '',
 }: PortfolioTemplateProps) {
-  const look = { theme, accent };
+  const root = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [role, setRole] = useState(0);
+  const [clock, setClock] = useState('');
+  const [job, setJob] = useState(0);
+  const [copied, setCopied] = useState(false);
+  useReveal(root);
+
+  useEffect(() => {
+    const read = () =>
+      setClock(new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: TIME_ZONE }));
+    read();
+    const id = window.setInterval(read, 30000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => setRole((r) => (r + 1) % ROLES.length), 2600);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const target: HTMLElement | Window = scrollContainer?.current ?? window;
+    const read = () => setScrolled((target instanceof Window ? target.scrollY : target.scrollTop) > 24);
+    read();
+    target.addEventListener('scroll', read, { passive: true });
+    return () => target.removeEventListener('scroll', read);
+  }, [scrollContainer]);
+
+  const copy = () => {
+    const done = () => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(done, done);
+    else done();
+  };
+
+  const go = () => setMenu(false);
+  const initials = brand
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2);
+  const [first, ...rest] = brand.split(' ');
+  const last = rest.join(' ');
+  const year = new Date().getFullYear();
+  const links = [
+    { label: 'Work', href: '#work' },
+    { label: 'About', href: '#about' },
+    { label: 'Writing', href: '#writing' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
   return (
-    <div className={className} style={{ background: theme === 'light' ? '#f4f1ea' : '#121210' }}>
-      <MorphingNavbar
-        brand={brand}
-        links={[
-          { label: 'Work', href: '#work' },
-          { label: 'Services', href: '#services' },
-          { label: 'About', href: '#about' },
-          { label: 'Writing', href: '#writing' },
-        ]}
-        ctaLabel="Let's talk"
-        ctaHref="#contact"
-        signInLabel=""
-        scrollContainer={scrollContainer}
-        {...look}
-      />
-      <main>
-        <TerminalHero
-          eyebrow="Booking projects for January"
-          title="I design and build fast, friendly websites."
-          text="Independent designer and frontend developer. I help small teams turn rough ideas into sites people enjoy using."
-          primaryLabel="See my work"
-          primaryHref="#work"
-          secondaryLabel="Get in touch"
-          secondaryHref="#contact"
-          note="Based in Lisbon, working with teams worldwide."
-          terminalTitle="ada@studio"
-          lines={[
-            '$ whoami',
-            '# Ada Reyes, designer and frontend developer',
-            '$ cat skills.txt',
-            'Figma, React, TypeScript, motion, design systems',
-            '$ ls projects | wc -l',
-            '47',
-            '$ ./availability --month january',
-            '✓ 2 slots open',
-          ]}
-          height={height}
-          {...look}
-        />
-        <LogoMarquee
-          eyebrow="Clients"
-          title="Trusted by founders, studios and a few big names."
-          logos={['Northwind', 'Lumen', 'Halcyon', 'Kestrel', 'Fathom', 'Orbital', 'Meridian', 'Juniper']}
-          rows={1}
-          {...look}
-        />
-        <div id="work" style={anchor}>
-          <CaseStudyShowcase
-            eyebrow="Selected work"
-            title="Recent projects, and what they changed."
-            text="Three sites from this year, designed and built by me from the first sketch to launch."
-            allLabel="All projects"
-            {...look}
-          />
+    <div ref={root} className={`folio-template ${className}`} data-theme={theme} style={{ '--fo-accent': accent } as CSSProperties}>
+      <header className="folio-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
+        <a className="folio-template__brand" href="#top" aria-label={brand}>
+          <span className="folio-template__initials">{initials}</span>
+        </a>
+        <span className="folio-template__status">
+          <span className="folio-template__status-dot" aria-hidden="true" />
+          Available for work
+        </span>
+        <span className="folio-template__clock">
+          {CITY} {clock || '--:--'}
+        </span>
+        <nav className="folio-template__links" aria-label="Main">
+          {links.map((l) => (
+            <a key={l.href} className="folio-template__link" href={l.href} onClick={go}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <button className="folio-template__burger" type="button" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
+          <span className="folio-template__burger-line" />
+          <span className="folio-template__burger-line" />
+        </button>
+      </header>
+
+      <section id="top" className="folio-template__hero" style={{ minHeight: height }}>
+        <p className="folio-template__hello">Hello, I am</p>
+        <h1 className="folio-template__name" aria-label={brand}>
+          <span className="folio-template__name-row" aria-hidden="true">
+            {first.split('').map((c, i) => (
+              <span key={i} className="folio-template__char" style={{ '--fo-i': i } as CSSProperties}>
+                {c}
+              </span>
+            ))}
+          </span>
+          {last && (
+            <span className="folio-template__name-row" aria-hidden="true">
+              {last.split('').map((c, i) => (
+                <span key={i} className="folio-template__char" data-outline="" style={{ '--fo-i': i + first.length } as CSSProperties}>
+                  {c === ' ' ? ' ' : c}
+                </span>
+              ))}
+            </span>
+          )}
+        </h1>
+        <div className="folio-template__hero-foot">
+          <p className="folio-template__intro">
+            A{' '}
+            <span className="folio-template__role" key={role}>
+              {ROLES[role]}
+            </span>{' '}
+            who makes calm, fast products for the web. Eight years, forty launches, one rule: make it simple.
+          </p>
+          <a className="folio-template__scroll" href="#work">
+            <span className="folio-template__scroll-line" aria-hidden="true" />
+            See my work
+          </a>
         </div>
-        <div id="services" style={anchor}>
-          <ServicesGrid
-            eyebrow="Services"
-            title="Ways we can work together."
-            text="Fixed prices for clear scopes, or a monthly retainer when you need someone on call."
-            linkLabel="Ask about a project"
-            linkHref="#contact"
-            services={[
-              {
-                title: 'Website design and build',
-                text: 'A complete site, from wireframes to a fast launch on your hosting.',
-                icon: 'sparkle',
-                price: '$6,500',
-                duration: '4 to 6 weeks',
-                includes: ['Design in Figma', 'Built in React', 'Editable by your team'],
-                tag: 'Most asked for',
-                featured: true,
-              },
-              {
-                title: 'Design systems',
-                text: 'Components, tokens and docs your team will actually use.',
-                icon: 'ruler',
-                price: '$4,800',
-                duration: '3 to 5 weeks',
-                includes: ['Figma and code in sync'],
-              },
-              {
-                title: 'Speed and polish',
-                text: 'An audit and fixes for slow, clunky or hard to use pages.',
-                icon: 'bolt',
-                price: '$1,600',
-                duration: '1 week',
-                includes: ['Before and after report'],
-              },
-              {
-                title: 'Monthly partner',
-                text: 'Two days a month of design and code, whenever you need them.',
-                icon: 'calendar',
-                price: '$2,200',
-                duration: 'Per month',
-                includes: ['Cancel any time'],
-              },
-            ]}
-            {...look}
-          />
+      </section>
+
+      <section id="work" className="folio-template__section">
+        <div className="folio-template__head" data-reveal="">
+          <span className="folio-template__eyebrow">01 / Selected work</span>
+          <h2 className="folio-template__title">Things I made with good people.</h2>
         </div>
-        <div id="about" style={anchor}>
-          <ScrollTimeline
-            eyebrow="About"
-            title="Ten years of making things for the web."
-            text="From agency junior to running my own studio, with a lot of shipped work in between."
-            entries={[
-              { date: '2016', title: 'First job', text: 'Junior designer at a small agency in Porto, learning to code at night.' },
-              { date: '2018', title: 'Frontend at Lumen', text: 'Built the design system used across four product teams.' },
-              { date: '2021', title: 'Lead designer at Halcyon', text: 'Led the redesign that doubled sign-ups in a year.' },
-              { date: '2023', title: 'Went independent', text: 'Started working directly with founders and small studios.' },
-              { date: 'Now', title: 'Booking for January', text: 'Two project slots open. Say hello if you have something in mind.' },
-            ]}
-            scrollContainer={scrollContainer}
-            {...look}
-          />
+        <div className="folio-template__stack">
+          {WORK.map((w, i) => (
+            <article key={w.name} className="folio-template__card" style={{ '--fo-i': i } as CSSProperties}>
+              <div className="folio-template__card-info">
+                <div className="folio-template__card-top">
+                  <span className="folio-template__card-num">0{i + 1}</span>
+                  <span className="folio-template__card-year">{w.year}</span>
+                </div>
+                <h3 className="folio-template__card-name">{w.name}</h3>
+                <p className="folio-template__card-kind">
+                  {w.kind} · {w.role}
+                </p>
+                <p className="folio-template__card-text">{w.text}</p>
+                <ul className="folio-template__tags">
+                  {w.tags.map((t) => (
+                    <li key={t} className="folio-template__tag">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <a className="folio-template__card-link" href="#contact">
+                  View case study
+                </a>
+              </div>
+              <div className="folio-template__screen" data-tone={w.tone} aria-hidden="true">
+                <span className="folio-template__screen-bar" />
+                <span className="folio-template__screen-block" />
+                <span className="folio-template__screen-block" />
+                <span className="folio-template__screen-block" />
+              </div>
+            </article>
+          ))}
         </div>
-        <TestimonialColumns
-          eyebrow="Kind words"
-          title="What it is like to work with me."
-          testimonials={[
-            { quote: 'Ada took a messy brief and came back with a site our customers keep complimenting.', name: 'Maya Okafor', role: 'Founder, Northwind' },
-            { quote: 'Design and code from one person meant nothing got lost along the way.', name: 'Theo Lindqvist', role: 'CTO, Lumen' },
-            { quote: 'Our pages load in under a second now. Sales noticed before we told them.', name: 'Priya Raman', role: 'Head of growth, Halcyon' },
-            { quote: 'Clear updates every Friday and no surprises on the invoice.', name: 'Daniel Ortiz', role: 'Studio owner' },
-            { quote: 'The design system she built is still the backbone of our product.', name: 'Hana Sato', role: 'Design lead, Kestrel' },
-            { quote: 'Fast, thoughtful and genuinely fun to work with.', name: 'Jon Park', role: 'Founder, Fathom' },
-          ]}
-          {...look}
-        />
-        <div id="writing" style={anchor}>
-          <BlogGrid
-            eyebrow="Writing"
-            title="Notes on design and code."
-            text="Short, practical pieces from client work. A new one most months."
-            allLabel="All posts"
-            posts={[
-              {
-                title: 'The hero section is too long. Here is how to cut it.',
-                excerpt: 'Most visitors decide in a few seconds. I tested twelve hero layouts and kept the three that worked.',
-                category: 'Design',
-                date: 'Dec 11, 2026',
-                readTime: '7 min',
-                author: brand,
-                href: '#',
-              },
-              { title: 'A design system in one week', category: 'Process', date: 'Nov 20, 2026', readTime: '9 min', author: brand, href: '#' },
-              { title: 'Making a React site feel instant', category: 'Code', date: 'Oct 30, 2026', readTime: '6 min', author: brand, href: '#' },
-              { title: 'How I price a website project', category: 'Process', date: 'Oct 2, 2026', readTime: '5 min', author: brand, href: '#' },
-            ]}
-            {...look}
-          />
+      </section>
+
+      <section className="folio-template__skills" aria-label="Skills">
+        <div className="folio-template__skill-row">
+          <div className="folio-template__skill-track">
+            {[...SKILLS_A, ...SKILLS_A].map((s, i) => (
+              <span key={i} className="folio-template__skill" aria-hidden={i >= SKILLS_A.length || undefined}>
+                {s}
+              </span>
+            ))}
+          </div>
         </div>
-        <div id="contact" style={anchor}>
-          <ContactSection
-            eyebrow="Contact"
-            title="Have a project in mind?"
-            text="Tell me a little about it. I reply to every message within two working days."
-            details={[
-              { label: 'Email', value: 'hello@yourdomain.com', href: 'mailto:hello@yourdomain.com' },
-              { label: 'Based in', value: 'Lisbon, Portugal' },
-              { label: 'Available', value: 'From January 2027' },
-            ]}
-            topics={['New website', 'Design system', 'Speed audit', 'Just saying hi']}
-            {...look}
-          />
+        <div className="folio-template__skill-row" data-reverse="">
+          <div className="folio-template__skill-track">
+            {[...SKILLS_B, ...SKILLS_B].map((s, i) => (
+              <span key={i} className="folio-template__skill" aria-hidden={i >= SKILLS_B.length || undefined}>
+                {s}
+              </span>
+            ))}
+          </div>
         </div>
-      </main>
-      <WordmarkFooter
-        word={brand}
-        tagline="Independent designer and frontend developer, based in Lisbon."
-        columns={[
-          {
-            title: 'Site',
-            links: [
-              { label: 'Work', href: '#work' },
-              { label: 'Services', href: '#services' },
-              { label: 'Writing', href: '#writing' },
-            ],
-          },
-          {
-            title: 'Elsewhere',
-            links: [{ label: 'GitHub' }, { label: 'Dribbble' }, { label: 'LinkedIn' }],
-          },
-          { title: 'Contact', links: [{ label: 'Email me', href: '#contact' }, { label: 'Book a call', href: '#contact' }] },
-        ]}
-        note={`© ${new Date().getFullYear()} ${brand}. Made by hand.`}
-        {...look}
-      />
+      </section>
+
+      <section id="about" className="folio-template__section">
+        <div className="folio-template__about">
+          <div className="folio-template__head" data-reveal="">
+            <span className="folio-template__eyebrow">02 / Experience</span>
+            <h2 className="folio-template__title">Where I have been.</h2>
+            <p className="folio-template__muted">I like small teams, clear goals and shipping every week. Open a row to read more.</p>
+          </div>
+          <ul className="folio-template__jobs" data-reveal="">
+            {JOBS.map((j, i) => (
+              <li key={j.years} className="folio-template__job" data-open={job === i || undefined}>
+                <button className="folio-template__job-head" type="button" aria-expanded={job === i} onClick={() => setJob(job === i ? -1 : i)}>
+                  <span className="folio-template__job-years">{j.years}</span>
+                  <span className="folio-template__job-company">{j.company}</span>
+                  <span className="folio-template__job-role">{j.role}</span>
+                  <span className="folio-template__job-icon" aria-hidden="true" />
+                </button>
+                <div className="folio-template__job-body">
+                  <p className="folio-template__job-text">{j.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="writing" className="folio-template__section">
+        <div className="folio-template__head" data-reveal="">
+          <span className="folio-template__eyebrow">03 / Writing</span>
+          <h2 className="folio-template__title">Notes from the work.</h2>
+        </div>
+        <ul className="folio-template__posts" data-reveal="">
+          {WRITING.map((p) => (
+            <li key={p.title}>
+              <a className="folio-template__post" href="#writing">
+                <span className="folio-template__post-title">{p.title}</span>
+                <span className="folio-template__post-meta">
+                  {p.date} · {p.read}
+                </span>
+                <span className="folio-template__post-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="contact" className="folio-template__contact">
+        <div className="folio-template__contact-inner" data-reveal="">
+          <span className="folio-template__eyebrow">04 / Contact</span>
+          <h2 className="folio-template__contact-title">
+            Have a project? <span className="folio-template__contact-accent">Let us talk.</span>
+          </h2>
+          <button className="folio-template__email" type="button" onClick={copy} data-on={copied || undefined}>
+            <span className="folio-template__email-text">{EMAIL}</span>
+            <span className="folio-template__email-hint">{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+          <p className="folio-template__muted">I reply within a day. Booking new projects from next month.</p>
+          <ul className="folio-template__social">
+            {SOCIAL.map((s) => (
+              <li key={s}>
+                <a className="folio-template__social-link" href="#contact">
+                  {s}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <footer className="folio-template__footer">
+        <span className="folio-template__footer-name">
+          © {year} {brand}
+        </span>
+        <span className="folio-template__footer-note">Designed and built by hand in {CITY}.</span>
+        <a className="folio-template__top" href="#top">
+          Back to top ↑
+        </a>
+      </footer>
     </div>
   );
 }
