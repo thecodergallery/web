@@ -410,7 +410,7 @@ export default function ConstructionTemplate({
           data-bt-projects=""
           className="p-[clamp(64px,9cqi,120px)_clamp(16px,4cqi,48px)] bg-[var(--bt-band)]"
         >
-          <div data-bt-projects-head="" className="flex flex-col gap-[8px] mb-[28px]" data-reveal="">
+          <div data-bt-projects-head="" className="flex flex-col gap-[20px] mb-[28px]" data-reveal="">
             <div data-bt-head="" className="flex flex-col gap-[14px] mb-[clamp(28px,4cqi,48px)]">
               <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">
                 02 / Projects

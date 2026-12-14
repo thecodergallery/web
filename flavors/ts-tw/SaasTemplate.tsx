@@ -37,7 +37,7 @@ const STYLES = `[data-saas-template]{--ss-bg:#0b0c0b;--ss-panel:#131513;--ss-pan
 [data-ss-faq-item][open] [data-ss-faq-q]::after{transform:translateY(-50%) rotate(45deg)}
 [data-ss-final]{--ss-x:50%;--ss-y:0%}
 [data-ss-footer-link]:hover{color:var(--ss-accent)}
-@container (min-width:600px){[data-ss-side]{display:flex}[data-ss-logo-grid]{grid-template-columns:repeat(6,1fr)}[data-ss-features]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-ss-metrics]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-metric] + [data-ss-metric]{border-left:1px solid var(--ss-line)}[data-ss-footer-bottom]{flex-direction:row;justify-content:space-between}}
+@container (min-width:600px){[data-ss-flow]{flex-wrap:nowrap;justify-content:flex-start}[data-ss-side]{display:flex}[data-ss-logo-grid]{grid-template-columns:repeat(6,1fr)}[data-ss-features]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-ss-metrics]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-metric] + [data-ss-metric]{border-left:1px solid var(--ss-line)}[data-ss-footer-bottom]{flex-direction:row;justify-content:space-between}}
 @container (min-width:900px){[data-ss-burger],[data-ss-link][data-mobile]{display:none}[data-ss-links]{position:static;flex-direction:row;gap:2px;padding:0;border:0;background:transparent;box-shadow:none;opacity:1;visibility:visible;transform:none}[data-ss-link]{padding:8px 14px;border-radius:999px;color:var(--ss-muted);font-size:14px}[data-ss-link]:hover{color:var(--ss-fg)}[data-ss-signin]{display:inline}[data-ss-pipeline]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-pipeline]::before{content:'';position:absolute;top:42px;left:10%;right:10%;z-index:0;height:0;border-top:2px dashed color-mix(in srgb,var(--ss-accent) 50%,transparent)}[data-ss-stage]{z-index:1}[data-ss-features]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}[data-ss-faq]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px}[data-ss-faq] [data-ss-head]{align-items:flex-start;text-align:left}[data-ss-footer-inner]{grid-template-columns:1.6fr repeat(3,1fr)}[data-ss-footer-about]{grid-column:auto}}
 @keyframes ss-wave{50%{transform:translateX(2px)}}
 @keyframes ss-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -163,9 +163,10 @@ function Count({ value, suffix, decimals = 0 }: { value: number; suffix: string;
     if (!el) return;
     let frame = 0;
     const run = () => {
-      const start = performance.now();
+      let start = -1;
       const tick = (t: number) => {
-        const p = Math.min(1, (t - start) / 1600);
+        if (start < 0) start = t;
+        const p = Math.min(1, Math.max(0, (t - start) / 1600));
         setShown(value * (1 - Math.pow(1 - p, 3)));
         if (p < 1) frame = requestAnimationFrame(tick);
       };
@@ -409,7 +410,7 @@ export default function SaasTemplate({
                   />
                 ))}
               </div>
-              <div className="flex items-center gap-[6px] overflow-hidden">
+              <div data-ss-flow="" className="flex flex-wrap justify-center items-center gap-[8px_6px] overflow-hidden">
                 <span
                   data-ss-node=""
                   className="[flex-shrink:0] p-[8px_12px] [border:1px_solid_var(--ss-line)] rounded-[10px] [font-size:12px] whitespace-nowrap"

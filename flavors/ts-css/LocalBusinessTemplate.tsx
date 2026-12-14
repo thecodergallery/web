@@ -63,7 +63,7 @@ const GALLERY = [
   { caption: 'Sunday lunch', tone: '1', size: '' },
   { caption: 'Fresh pasta', tone: '2', size: '' },
   { caption: 'The terrace', tone: '3', size: 'wide' },
-  { caption: 'Natural wine wall', tone: '4', size: '' },
+  { caption: 'Natural wine wall', tone: '4', size: 'full' },
 ];
 
 const HOURS = [

@@ -1709,7 +1709,7 @@ export default function Home() {
     defaults: { brand: 'Ada Reyes', theme: 'dark', accent: PERI },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
-      ['brand', 'string', "'Ada Reyes'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['brand', 'string', "'Ada Reyes'", 'Your name: initials in the navbar, the big hero name and the footer.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
       ['accent', 'string', "'#9DB4F0'", 'One accent colour for every section.'],
       heroHeight,

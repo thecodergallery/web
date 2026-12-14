@@ -4,7 +4,8 @@ const STYLES = `[data-folio-template]{--fo-bg:#0c0c0d;--fo-fg:#f2f1ee;--fo-muted
 [data-folio-template][data-theme='light']{--fo-bg:#f6f4ef;--fo-fg:#111110;--fo-muted:rgba(17,17,16,0.6);--fo-line:rgba(17,17,16,0.12);--fo-card:#ffffff}
 [data-folio-template] [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.2,0.8,0.2,1)}
 [data-folio-template] [data-reveal][data-shown]{opacity:1;transform:none}
-[data-fo-nav][data-scrolled],[data-fo-nav][data-open]{background:color-mix(in srgb,var(--fo-bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-fo-nav][data-scrolled]{background:color-mix(in srgb,var(--fo-bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-fo-nav][data-open]{background:var(--fo-bg)}
 [data-fo-brand]:hover [data-fo-initials]{background:var(--fo-fg);color:var(--fo-bg)}
 [data-fo-status-dot]::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--fo-accent);animation:fo-ping 1.8s ease-out infinite}
 [data-fo-nav][data-open] [data-fo-links]{opacity:1;visibility:visible;transform:none}
@@ -35,7 +36,7 @@ const STYLES = `[data-folio-template]{--fo-bg:#0c0c0d;--fo-fg:#f2f1ee;--fo-muted
 [data-fo-social-link]:hover{background-size:100% 1px}
 [data-fo-top]:hover{color:var(--fo-accent)}
 @container (min-width:600px){[data-fo-clock]{display:inline}[data-fo-hero-foot]{flex-direction:row;align-items:flex-end;justify-content:space-between}[data-fo-card]{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:center}[data-fo-job-head]{grid-template-columns:9em 1fr 1fr auto;align-items:center}[data-fo-job-years],[data-fo-job-company],[data-fo-job-role]{grid-column:auto}[data-fo-job-icon]{grid-column:auto;grid-row:auto}[data-fo-footer]{flex-direction:row;justify-content:space-between}}
-@container (min-width:900px){[data-fo-burger]{display:none}[data-fo-links]{position:static;flex-direction:row;gap:26px;margin-left:auto;padding:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;visibility:visible;transform:none}[data-fo-link]{padding:0;font-family:inherit;font-size:14px;background:linear-gradient(var(--fo-accent),var(--fo-accent)) 0 100% / 0 1px no-repeat;transition:background-size 0.3s ease}[data-fo-link]:hover{background-size:100% 1px}[data-fo-about]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px}}
+@container (min-width:900px){[data-fo-burger]{display:none}[data-fo-links]{position:static;flex-direction:row;gap:26px;margin-left:auto;padding:0;border-bottom:0;background:transparent;opacity:1;visibility:visible;transform:none}[data-fo-link]{padding:0;font-family:inherit;font-size:14px;background:linear-gradient(var(--fo-accent),var(--fo-accent)) 0 100% / 0 1px no-repeat;transition:background-size 0.3s ease}[data-fo-link]:hover{background-size:100% 1px}[data-fo-about]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px}}
 @keyframes fo-ping{to{transform:scale(2.8);opacity:0}}
 @keyframes fo-fade{from{opacity:0}}
 @keyframes fo-up{from{transform:translateY(105%)}to{transform:none}}
@@ -271,7 +272,7 @@ export default function PortfolioTemplate({
         </span>
         <nav
           data-fo-links=""
-          className="absolute top-[100%] left-[0] right-[0] flex flex-col gap-[4px] p-[8px_clamp(16px,4cqi,48px)_24px] [background:color-mix(in_srgb,var(--fo-bg)_92%,transparent)] [backdrop-filter:blur(14px)] [-webkit-backdrop-filter:blur(14px)] opacity-[0] [visibility:hidden] [transform:translateY(-8px)] [transition:opacity_0.3s_ease,transform_0.3s_ease,visibility_0.3s]"
+          className="absolute top-[100%] left-[0] right-[0] flex flex-col gap-[4px] p-[8px_clamp(16px,4cqi,48px)_24px] [border-bottom:1px_solid_var(--fo-line)] bg-[var(--fo-bg)] opacity-[0] [visibility:hidden] [transform:translateY(-8px)] [transition:opacity_0.3s_ease,transform_0.3s_ease,visibility_0.3s]"
           aria-label="Main"
         >
           {links.map((l) => (

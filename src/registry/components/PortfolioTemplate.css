@@ -48,11 +48,14 @@
     backdrop-filter 0.3s ease;
 }
 
-.folio-template__nav[data-scrolled],
-.folio-template__nav[data-open] {
+.folio-template__nav[data-scrolled] {
   background: color-mix(in srgb, var(--fo-bg) 82%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+.folio-template__nav[data-open] {
+  background: var(--fo-bg);
 }
 
 .folio-template__brand {
@@ -124,9 +127,8 @@
   flex-direction: column;
   gap: 4px;
   padding: 8px clamp(16px, 4cqi, 48px) 24px;
-  background: color-mix(in srgb, var(--fo-bg) 92%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--fo-line);
+  background: var(--fo-bg);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
@@ -843,9 +845,8 @@
     gap: 26px;
     margin-left: auto;
     padding: 0;
+    border-bottom: 0;
     background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     opacity: 1;
     visibility: visible;
     transform: none;

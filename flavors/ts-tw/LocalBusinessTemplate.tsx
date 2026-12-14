@@ -15,7 +15,7 @@ const STYLES = `[data-local-template]{--lb-bg:#16110d;--lb-band:#1e1712;--lb-fg:
 [data-lb-btn]{font:inherit;font-size:15px;font-weight:650}
 [data-lb-btn]:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px var(--lb-accent)}
 [data-lb-special]::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--lb-accent)}
-[data-lb-tab]::after{content:'';position:absolute;left:16px;right:16px;bottom:4px;height:1.5px;background:var(--lb-accent);transform:scaleX(0);transition:transform 0.35s cubic-bezier(0.2,0.8,0.2,1)}
+[data-lb-tab]::after{content:'';position:absolute;left:8px;right:8px;bottom:4px;height:1.5px;background:var(--lb-accent);transform:scaleX(0);transition:transform 0.35s cubic-bezier(0.2,0.8,0.2,1)}
 [data-lb-tab][data-on]{color:var(--lb-fg)}
 [data-lb-tab][data-on]::after{transform:scaleX(1)}
 [data-lb-story-lead]::first-letter{float:left;margin:0.08em 0.1em 0 0;color:var(--lb-accent);font-size:3.4em;line-height:0.8}
@@ -27,6 +27,7 @@ const STYLES = `[data-local-template]{--lb-bg:#16110d;--lb-band:#1e1712;--lb-fg:
 [data-lb-photo][data-tone='4']{background:repeating-linear-gradient(90deg,#3c1b22 0 18px,#5a2a2e 18px 22px,#2b1418 22px 40px),#3c1b22}
 [data-lb-photo][data-size='tall']{grid-row:span 2}
 [data-lb-photo][data-size='wide']{grid-column:span 2}
+[data-lb-photo][data-size='full']{grid-column:1 / -1}
 [data-lb-street][data-cross]{top:-10%;left:42%;width:18px;height:120%;transform:rotate(12deg)}
 [data-lb-pin]::after{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--lb-ink)}
 [data-lb-hours-row][data-today]{border-radius:10px;border-bottom-color:transparent;background:color-mix(in srgb,var(--lb-accent) 18%,transparent);font-weight:650}
@@ -37,7 +38,7 @@ const STYLES = `[data-local-template]{--lb-bg:#16110d;--lb-band:#1e1712;--lb-fg:
 [data-lb-input]:focus{border-color:var(--lb-accent);outline:none}
 [data-lb-footer-mid] [data-lb-sprig]{width:40px;height:40px}
 [data-lb-footer-link]:hover{color:var(--lb-accent)}
-@container (min-width:600px){[data-lb-book-btn]{display:inline-flex}[data-lb-gallery]{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px}[data-lb-inputs]{grid-template-columns:1fr 1fr}[data-lb-footer-inner]{grid-template-columns:1fr auto 1fr;align-items:center}[data-lb-footer-col]{align-items:flex-start;text-align:left}[data-lb-footer-col][data-end]{align-items:flex-end;text-align:right}}
+@container (min-width:600px){[data-lb-book-btn]{display:inline-flex}[data-lb-tab]{padding:10px 16px;font-size:19px}[data-lb-tab]::after{left:16px;right:16px}[data-lb-chips]{gap:8px}[data-lb-chip]{min-width:64px;padding:10px 14px}[data-lb-gallery]{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:200px}[data-lb-inputs]{grid-template-columns:1fr 1fr}[data-lb-footer-inner]{grid-template-columns:1fr auto 1fr;align-items:center}[data-lb-footer-col]{align-items:flex-start;text-align:left}[data-lb-footer-col][data-end]{align-items:flex-end;text-align:right}}
 @container (min-width:900px){[data-lb-nav]{display:grid;grid-template-columns:1fr auto 1fr}[data-lb-burger],[data-lb-link][data-mobile]{display:none}[data-lb-links]{position:static;flex-direction:row;gap:26px;padding:0;border:0;background:transparent;opacity:1;visibility:visible;transform:none}[data-lb-link]{padding:0;border:0;font-family:inherit;font-size:14px;background:linear-gradient(var(--lb-accent),var(--lb-accent)) 0 100% / 0 1px no-repeat;transition:background-size 0.3s ease}[data-lb-link]:hover{background-size:100% 1px}[data-lb-brand]{flex-direction:column;gap:2px}[data-lb-dishes]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-lb-story-inner]{grid-template-columns:minmax(0,1.4fr) minmax(0,0.6fr);gap:80px}[data-lb-visit]{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:64px;align-items:center}[data-lb-map]{min-height:460px}[data-lb-ticket]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:56px}}
 @keyframes lb-flicker{0%{opacity:0.7;transform:scale(1)}50%{opacity:1;transform:scale(1.06) translate(2%,-2%)}100%{opacity:0.8;transform:scale(0.97) translate(-2%,1%)}}
 @keyframes lb-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -108,7 +109,7 @@ const GALLERY = [
   { caption: 'Sunday lunch', tone: '1', size: '' },
   { caption: 'Fresh pasta', tone: '2', size: '' },
   { caption: 'The terrace', tone: '3', size: 'wide' },
-  { caption: 'Natural wine wall', tone: '4', size: '' },
+  { caption: 'Natural wine wall', tone: '4', size: 'full' },
 ];
 
 const HOURS = [
@@ -382,7 +383,7 @@ export default function LocalBusinessTemplate({
             <button
               key={t}
               data-lb-tab=""
-              className="relative p-[10px_16px] border-0 bg-transparent text-[color:var(--lb-muted)] [font-family:var(--lb-serif)] [font-size:19px] cursor-pointer [transition:color_0.25s_ease]"
+              className="relative p-[10px_8px] border-0 bg-transparent text-[color:var(--lb-muted)] [font-family:var(--lb-serif)] [font-size:17px] cursor-pointer [transition:color_0.25s_ease]"
               type="button"
               role="tab"
               aria-selected={tab === t}
@@ -583,12 +584,12 @@ export default function LocalBusinessTemplate({
               </div>
               <div className="flex flex-col gap-[10px]">
                 <span className="text-[color:var(--lb-muted)] [font-size:12px] font-semibold tracking-[0.12em] uppercase">Day</span>
-                <div className="flex flex-wrap gap-[8px]">
+                <div data-lb-chips="" className="flex flex-wrap gap-[6px]">
                   {days.map((d, i) => (
                     <button
                       key={d.date}
                       data-lb-chip=""
-                      className="inline-flex flex-col items-center gap-[2px] min-w-[64px] p-[10px_14px] [border:1px_solid_var(--lb-line)] rounded-[14px] bg-transparent text-inherit cursor-pointer [transition:background_0.2s_ease,color_0.2s_ease,border-color_0.2s_ease]"
+                      className="inline-flex flex-col items-center gap-[2px] min-w-[56px] p-[10px_10px] [border:1px_solid_var(--lb-line)] rounded-[14px] bg-transparent text-inherit cursor-pointer [transition:background_0.2s_ease,color_0.2s_ease,border-color_0.2s_ease]"
                       type="button"
                       data-on={day === i || undefined}
                       aria-pressed={day === i}
@@ -602,12 +603,12 @@ export default function LocalBusinessTemplate({
               </div>
               <div className="flex flex-col gap-[10px]">
                 <span className="text-[color:var(--lb-muted)] [font-size:12px] font-semibold tracking-[0.12em] uppercase">Time</span>
-                <div className="flex flex-wrap gap-[8px]">
+                <div data-lb-chips="" className="flex flex-wrap gap-[6px]">
                   {SLOTS.map((t) => (
                     <button
                       key={t}
                       data-lb-chip=""
-                      className="inline-flex flex-col items-center gap-[2px] min-w-[64px] p-[10px_14px] [border:1px_solid_var(--lb-line)] rounded-[14px] bg-transparent text-inherit cursor-pointer [transition:background_0.2s_ease,color_0.2s_ease,border-color_0.2s_ease]"
+                      className="inline-flex flex-col items-center gap-[2px] min-w-[56px] p-[10px_10px] [border:1px_solid_var(--lb-line)] rounded-[14px] bg-transparent text-inherit cursor-pointer [transition:background_0.2s_ease,color_0.2s_ease,border-color_0.2s_ease]"
                       type="button"
                       data-on={slot === t || undefined}
                       aria-pressed={slot === t}

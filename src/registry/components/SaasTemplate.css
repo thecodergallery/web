@@ -473,8 +473,10 @@
 
 .saas-template__flow {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 8px 6px;
   overflow: hidden;
 }
 
@@ -1184,6 +1186,11 @@
 
 /* ---------- wider layouts ---------- */
 @container (min-width: 600px) {
+  .saas-template__flow {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
   .saas-template__side {
     display: flex;
   }

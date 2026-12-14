@@ -193,9 +193,10 @@ function Count({ value, decimals, prefix, suffix }: { value: number; decimals: n
     let raf = 0;
     const run = () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(value);
-      const start = performance.now();
+      let start = -1;
       const tick = (t: number) => {
-        const p = Math.min(1, (t - start) / 1600);
+        if (start < 0) start = t;
+        const p = Math.min(1, Math.max(0, (t - start) / 1600));
         setN(value * (1 - Math.pow(1 - p, 3)));
         if (p < 1) raf = requestAnimationFrame(tick);
       };
