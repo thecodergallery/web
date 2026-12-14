@@ -71,6 +71,7 @@ export default function MorphingNavbar({
 }: MorphingNavbarProps) {
   const rootRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hovered = useRef(-1); // dropdown just opened by hover, so the click that follows keeps it open
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(-1); // open dropdown
   const [mobile, setMobile] = useState(false); // phone menu open
@@ -106,9 +107,11 @@ export default function MorphingNavbar({
 
   const hold = (i: number) => {
     clearTimeout(closeTimer.current);
+    hovered.current = i;
     setMenu(i);
   };
   const release = () => {
+    hovered.current = -1;
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setMenu(-1), 160);
   };
@@ -139,7 +142,12 @@ export default function MorphingNavbar({
                     aria-expanded={menu === i}
                     data-active={menu === i || undefined}
                     onPointerEnter={(e) => e.pointerType !== 'touch' && hold(i)}
-                    onClick={() => setMenu((m) => (m === i ? -1 : i))}
+                    onClick={() => {
+                      if (hovered.current === i) {
+                        hovered.current = -1;
+                        setMenu(i);
+                      } else setMenu((m) => (m === i ? -1 : i));
+                    }}
                   >
                     {l.label}
                     <svg viewBox="0 0 12 12" aria-hidden="true">

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 const STYLES = `[data-morphing-navbar]{--mn-bg:#121210;--mn-fg:#ece8df;--mn-muted:rgba(236,232,223,.66);--mn-line:rgba(236,232,223,.12);--mn-card:#1c1c19;--mn-hover:rgba(236,232,223,.07)}
 [data-morphing-navbar][data-theme=light]{--mn-bg:#f4f1ea;--mn-fg:#121210;--mn-muted:rgba(18,18,16,.66);--mn-line:rgba(18,18,16,.1);--mn-card:#fbfaf6;--mn-hover:rgba(18,18,16,.05)}
 [data-mn-frame]{transition:max-width .6s cubic-bezier(.3,.7,.2,1),transform .6s cubic-bezier(.3,.7,.2,1)}
-[data-morphing-navbar][data-scrolled] [data-mn-frame]{max-width:min(860px,calc(100% - 24px));transform:translateY(12px)}
+[data-morphing-navbar][data-scrolled] [data-mn-frame]{max-width:min(720px,calc(100% - 48px));transform:translateY(12px)}
 [data-mn-bar]{border-bottom-color:var(--mn-line);transition:height .6s cubic-bezier(.3,.7,.2,1),padding .6s cubic-bezier(.3,.7,.2,1),border-radius .6s cubic-bezier(.3,.7,.2,1),border-color .4s,background-color .4s}
 [data-morphing-navbar][data-scrolled] [data-mn-bar]{height:56px;padding:0 8px 0 18px;border-color:var(--mn-line);border-radius:999px;background:var(--mn-card)}
 [data-morphing-navbar] :is(a,button):focus-visible{outline:2px solid var(--mn-accent);outline-offset:2px}
@@ -90,6 +90,7 @@ export default function MorphingNavbar({
 }: MorphingNavbarProps) {
   const rootRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hovered = useRef(-1); // dropdown just opened by hover, so the click that follows keeps it open
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(-1); // open dropdown
   const [mobile, setMobile] = useState(false); // phone menu open
@@ -125,9 +126,11 @@ export default function MorphingNavbar({
 
   const hold = (i: number) => {
     clearTimeout(closeTimer.current);
+    hovered.current = i;
     setMenu(i);
   };
   const release = () => {
+    hovered.current = -1;
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setMenu(-1), 160);
   };
@@ -171,7 +174,12 @@ export default function MorphingNavbar({
                     aria-expanded={menu === i}
                     data-active={menu === i || undefined}
                     onPointerEnter={(e) => e.pointerType !== 'touch' && hold(i)}
-                    onClick={() => setMenu((m) => (m === i ? -1 : i))}
+                    onClick={() => {
+                      if (hovered.current === i) {
+                        hovered.current = -1;
+                        setMenu(i);
+                      } else setMenu((m) => (m === i ? -1 : i));
+                    }}
                   >
                     {l.label}
                     <svg

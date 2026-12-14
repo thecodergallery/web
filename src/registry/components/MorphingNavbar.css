@@ -33,7 +33,7 @@
 }
 
 .morphing-navbar[data-scrolled] .morphing-navbar__frame {
-  max-width: min(860px, calc(100% - 24px));
+  max-width: min(720px, calc(100% - 48px));
   transform: translateY(12px);
 }
 
