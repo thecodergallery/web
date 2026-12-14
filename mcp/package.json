@@ -1,0 +1,22 @@
+{
+  "name": "codergallery-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for CoderGallery: lets Cursor, Claude Code, Codex, VS Code and Lovable find, explain and install free animated React components and page sections.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://codergallery.com/ai",
+  "repository": { "type": "git", "url": "https://github.com/thecodergallery/web.git", "directory": "mcp" },
+  "bin": { "codergallery-mcp": "src/stdio.js" },
+  "main": "src/http.js",
+  "files": ["src"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/http.js",
+    "stdio": "node src/stdio.js"
+  },
+  "keywords": ["mcp", "react", "components", "shadcn", "animation", "codergallery"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

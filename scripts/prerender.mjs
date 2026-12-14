@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://codergallery.com';
-const { render, routes } = await import(pathToFileURL(path.join(ROOT, 'dist-ssr/entry-server.js')).href);
+const { render, routes, catalog } = await import(pathToFileURL(path.join(ROOT, 'dist-ssr/entry-server.js')).href);
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -50,6 +50,10 @@ for (const route of list) {
     console.error(`prerender failed: ${route}\n  ${e.stack || e}`);
   }
 }
+
+// Component catalog for the CoderGallery MCP server (mcp/): names, props and usage of every component.
+fs.mkdirSync(path.join(DIST, 'r'), { recursive: true });
+fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(catalog()));
 
 // 404 page: rendered app shell for a path that doesn't exist, not hydrated (no data-path).
 {

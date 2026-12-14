@@ -7,7 +7,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 import { ssrHead, type Head } from '@/lib/useSeo';
 import { courseIndex, preloadAllCourses } from '@/lib/learn';
-import { registry } from '@/registry';
+import { registry, SITE_URL } from '@/registry';
 
 export function routes(): string[] {
   return [
@@ -20,6 +20,32 @@ export function routes(): string[] {
     '/ai',
     '/links',
   ];
+}
+
+/** Machine-readable list of every component, with props and a usage example. Written to /r/catalog.json for the MCP server. */
+export function catalog() {
+  return {
+    name: 'CoderGallery',
+    homepage: SITE_URL,
+    generatedAt: new Date().toISOString(),
+    flavors: [
+      { id: 'js-css', label: 'JavaScript + CSS', suffix: '' },
+      { id: 'ts-css', label: 'TypeScript + CSS', suffix: '-ts' },
+      { id: 'js-tw', label: 'JavaScript + Tailwind CSS', suffix: '-tw' },
+      { id: 'ts-tw', label: 'TypeScript + Tailwind CSS', suffix: '-ts-tw' },
+    ],
+    components: registry.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      category: r.category,
+      description: r.tagline,
+      section: Boolean(r.section),
+      isNew: Boolean(r.isNew),
+      url: `${SITE_URL}/components/${r.slug}`,
+      props: r.props.map(([name, type, defaultValue, description]) => ({ name, type, default: defaultValue, description })),
+      usage: r.usage(r.defaults, r.defaults),
+    })),
+  };
 }
 
 let warm: Promise<void> | null = null;

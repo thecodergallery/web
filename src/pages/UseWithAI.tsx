@@ -7,6 +7,7 @@ import { Reveal } from '@/components/site/Reveal';
 import { registry } from '@/registry';
 import { useSeo } from '@/lib/useSeo';
 
+const MCP_URL = 'https://mcp.codergallery.com/mcp';
 const REGISTRY_URL = 'https://codergallery.com/r/{name}.json';
 
 const COMPONENTS_JSON = `{
@@ -15,39 +16,33 @@ const COMPONENTS_JSON = `{
   }
 }`;
 
-type Client = { id: string; name: string; command?: string; file: string; config: string; after: ReactNode };
-
-const MCP_JSON = `{
-  "mcpServers": {
-    "shadcn": {
-      "command": "npx",
-      "args": ["shadcn@latest", "mcp"]
-    }
-  }
-}`;
+type Client = { id: string; name: string; command?: string; file?: string; config?: string; steps?: ReactNode[]; after?: ReactNode };
 
 const CLIENTS: Client[] = [
   {
     id: 'claude',
     name: 'Claude Code',
-    command: 'npx shadcn@latest mcp init --client claude',
-    file: '.mcp.json',
-    config: MCP_JSON,
+    command: `claude mcp add --transport http codergallery ${MCP_URL}`,
     after: (
       <>
-        Restart Claude Code and run <code className="ic">/mcp</code>. You should see <b>shadcn</b> marked as connected.
+        Run <code className="ic">/mcp</code> in Claude Code. You should see <b>codergallery</b> marked as connected.
       </>
     ),
   },
   {
     id: 'cursor',
     name: 'Cursor',
-    command: 'npx shadcn@latest mcp init --client cursor',
     file: '.cursor/mcp.json',
-    config: MCP_JSON,
+    config: `{
+  "mcpServers": {
+    "codergallery": {
+      "url": "${MCP_URL}"
+    }
+  }
+}`,
     after: (
       <>
-        Open <b>Cursor Settings</b>, find <b>MCP</b> and switch on the <b>shadcn</b> server.
+        Put it in <code className="ic">~/.cursor/mcp.json</code> instead to use it in every project. Then open <b>Cursor Settings</b>, find <b>MCP</b> and switch on <b>codergallery</b>.
       </>
     ),
   },
@@ -55,44 +50,59 @@ const CLIENTS: Client[] = [
     id: 'codex',
     name: 'Codex',
     file: '~/.codex/config.toml',
-    config: `[mcp_servers.shadcn]
-command = "npx"
-args = ["shadcn@latest", "mcp"]`,
+    config: `[mcp_servers.codergallery]
+url = "${MCP_URL}"`,
     after: <>Codex reads this file when it starts, so restart Codex after you save it.</>,
   },
   {
     id: 'vscode',
     name: 'VS Code',
-    command: 'npx shadcn@latest mcp init --client vscode',
     file: '.vscode/mcp.json',
     config: `{
   "servers": {
-    "shadcn": {
-      "command": "npx",
-      "args": ["shadcn@latest", "mcp"]
+    "codergallery": {
+      "type": "http",
+      "url": "${MCP_URL}"
     }
   }
 }`,
     after: (
       <>
-        Open <code className="ic">.vscode/mcp.json</code> and press <b>Start</b> next to the shadcn server. Copilot can then use it in agent mode.
+        Open <code className="ic">.vscode/mcp.json</code> and press <b>Start</b> next to codergallery. Copilot can then use it in agent mode.
       </>
     ),
+  },
+  {
+    id: 'lovable',
+    name: 'Lovable',
+    steps: [
+      <>
+        Open <b>Connectors</b>, press <b>Add custom</b> and choose <b>MCP server</b>.
+      </>,
+      <>
+        Name it <b>CoderGallery</b> and keep <b>Direct connection</b>.
+      </>,
+      <>Paste the server link from above as the Server URL.</>,
+      <>
+        Choose <b>No authentication</b>, then press <b>Add server</b>.
+      </>,
+    ],
+    after: <>Lovable can now pull CoderGallery sections into any project you build.</>,
   },
 ];
 
 const PROMPTS = [
-  'Show me the hero sections in the @codergallery registry',
-  'Add @codergallery/orbit-hero to my landing page',
-  'Build a pricing page with the odometer pricing and FAQ stack from @codergallery',
-  'Find a CoderGallery text animation for my headline and install the TypeScript + Tailwind version',
+  'Find a hero section on CoderGallery for my SaaS landing page',
+  "Add CoderGallery's Orbit Hero to my home page with our own headline",
+  "Build a pricing page with CoderGallery's Odometer Pricing and FAQ Stack",
+  "What props does CoderGallery's Glyph Hero take?",
 ];
 
-const FLAVORS = [
-  { label: 'JavaScript + CSS', suffix: '' },
-  { label: 'TypeScript + CSS', suffix: '-ts' },
-  { label: 'JavaScript + Tailwind', suffix: '-tw' },
-  { label: 'TypeScript + Tailwind', suffix: '-ts-tw' },
+const TOOLS = [
+  ['search_components', 'Finds the right piece from a plain description'],
+  ['get_component', 'Props, defaults and a usage example'],
+  ['get_component_code', 'Full source in any of the four flavours'],
+  ['get_install_command', 'The one-line install for your package manager'],
 ];
 
 /** Flat token colours for the small snippets on this page (JSON, TOML, shell). */
@@ -144,8 +154,8 @@ function Step({ n, title, children, i = 0 }: { n: string; title: ReactNode; chil
 
 export default function UseWithAI() {
   useSeo(
-    'Use CoderGallery with AI: Cursor, Claude Code and Codex (free MCP) | CoderGallery',
-    `Let Cursor, Claude Code, Codex or VS Code search and install ${registry.length} free animated React components. Free setup with the shadcn MCP server, no account and no API key.`,
+    'CoderGallery MCP server: React components in Cursor, Claude Code, Codex and Lovable | CoderGallery',
+    `Connect Cursor, Claude Code, Codex, VS Code or Lovable to the free CoderGallery MCP server. Your AI can search ${registry.length} animated React components and page sections, read their props and install them. No account, no API key.`,
     '/ai',
   );
   const [client, setClient] = useState(CLIENTS[0].id);
@@ -155,17 +165,26 @@ export default function UseWithAI() {
     <div className="container pb-16 pt-32 sm:pt-40">
       <PageHeader
         eyebrow="Use with AI"
-        aside="Free · No account · No API key"
+        aside="MCP server · Free · No API key"
         title={
           <>
             Ask your AI for <em>a hero.</em>
           </>
         }
-        lede={`Connect Cursor, Claude Code, Codex or VS Code to CoderGallery in two small steps. Your AI can then search all ${registry.length} components and install the one you describe, straight into your project.`}
+        lede={`Connect your AI editor to the CoderGallery MCP server with one link. It can then search all ${registry.length} components, read their props and install the one you describe, straight into your project.`}
       >
         <Reveal i={3}>
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
-            {['Free and open, nothing to sign up for', 'Runs on your computer through npx', 'Works with any shadcn project'].map((t) => (
+          <div className="code-h mt-10 flex max-w-2xl items-center justify-between gap-3 py-2 pl-5 pr-2">
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: 'var(--h-accent)' }} aria-hidden="true" />
+              <code className="truncate text-[14px] text-[#ECE8DF]">{MCP_URL}</code>
+            </span>
+            <CopyButton text={MCP_URL} label="Copy link" className="copy-h !w-auto gap-2 px-3 text-[12.5px]" />
+          </div>
+        </Reveal>
+        <Reveal i={4}>
+          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
+            {['Free, with no account or key', 'One link for every editor', 'Always has the newest components'].map((t) => (
               <li key={t} className="flex items-center gap-2.5">
                 <Check size={16} style={{ color: 'var(--h-accent)' }} />
                 {t}
@@ -176,22 +195,8 @@ export default function UseWithAI() {
       </PageHeader>
 
       <div className="mt-20 space-y-16">
-        <Step n="01" title={<>Add CoderGallery to your project</>}>
-          <p className="muted max-w-xl leading-relaxed">
-            Open <code className="ic">components.json</code> in the root of your project and add a <code className="ic">registries</code> entry. This tells shadcn, and your AI, where CoderGallery lives.
-          </p>
-          <div className="mt-6 max-w-2xl">
-            <Snippet code={COMPONENTS_JSON} label="components.json" />
-          </div>
-          <p className="muted mt-4 max-w-xl text-[14.5px] leading-relaxed">
-            No <code className="ic">components.json</code> yet? Run <code className="ic">npx shadcn@latest init</code> first. It works with Vite, Next.js and most React setups.
-          </p>
-        </Step>
-
-        <Step n="02" title={<>Connect your AI editor</>} i={1}>
-          <p className="muted max-w-xl leading-relaxed">
-            Your editor talks to the free shadcn MCP server, which reads the CoderGallery registry. Pick your editor.
-          </p>
+        <Step n="01" title={<>Connect your AI editor</>}>
+          <p className="muted max-w-xl leading-relaxed">Pick your editor. It takes one command or one small file.</p>
           <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="AI editor">
             {CLIENTS.map((x) => (
               <button key={x.id} role="tab" aria-selected={client === x.id} onClick={() => setClient(x.id)} className="tab-h">
@@ -200,21 +205,28 @@ export default function UseWithAI() {
             ))}
           </div>
           <div className="mt-6 max-w-2xl space-y-4" role="tabpanel" aria-label={c.name}>
-            {c.command && (
-              <>
-                <Snippet code={c.command} label="Run in your project" prompt />
-                <p className="meta !normal-case !tracking-normal">Or add it yourself:</p>
-              </>
+            {c.command && <Snippet code={c.command} label="Run in your terminal" prompt />}
+            {c.config && <Snippet code={c.config} label={c.file ?? 'Config'} />}
+            {c.steps && (
+              <ol className="panel-h divide-y divide-[color:var(--h-line)]">
+                {c.steps.map((step, i) => (
+                  <li key={i} className="flex gap-4 px-5 py-4 text-[15px] leading-relaxed">
+                    <span className="serif-num w-5 shrink-0 text-xl leading-none">{i + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
             )}
-            <Snippet code={c.config} label={c.file} />
-            <p className="flex gap-3 pt-1 text-[15px] leading-relaxed">
-              <Plug size={17} className="mt-1 shrink-0" style={{ color: 'var(--h-accent)' }} />
-              <span>{c.after}</span>
-            </p>
+            {c.after && (
+              <p className="flex gap-3 pt-1 text-[15px] leading-relaxed">
+                <Plug size={17} className="mt-1 shrink-0" style={{ color: 'var(--h-accent)' }} />
+                <span>{c.after}</span>
+              </p>
+            )}
           </div>
         </Step>
 
-        <Step n="03" title={<>Ask for what you want</>} i={2}>
+        <Step n="02" title={<>Ask for what you want</>} i={1}>
           <p className="muted max-w-xl leading-relaxed">Describe the section in plain words, or name the component. Copy one of these to try it.</p>
           <ul className="mt-6 max-w-2xl">
             {PROMPTS.map((p) => (
@@ -228,16 +240,18 @@ export default function UseWithAI() {
             ))}
           </ul>
           <div className="panel-h mt-8 max-w-2xl p-6">
-            <span className="meta">Pick your flavour</span>
-            <p className="muted mt-3 text-[15px] leading-relaxed">Every component comes in four versions. Add the ending to the name, or just tell your AI which one you use.</p>
-            <dl className="mt-5 grid grid-cols-1 gap-x-8 gap-y-2.5 font-mono text-[13px] sm:grid-cols-2">
-              {FLAVORS.map((f) => (
-                <div key={f.label} className="flex items-baseline justify-between gap-3">
-                  <dt className="muted font-sans text-[14px]">{f.label}</dt>
-                  <dd>orbit-hero{f.suffix}</dd>
+            <span className="meta">What your AI can do</span>
+            <dl className="mt-5 space-y-3">
+              {TOOLS.map(([name, what]) => (
+                <div key={name} className="grid gap-1 sm:grid-cols-[13rem_1fr] sm:gap-4">
+                  <dt className="font-mono text-[13px]">{name}</dt>
+                  <dd className="muted text-[14.5px]">{what}</dd>
                 </div>
               ))}
             </dl>
+            <p className="muted mt-5 border-t border-[color:var(--h-line)] pt-4 text-[14.5px] leading-relaxed">
+              It picks JavaScript or TypeScript, plain CSS or Tailwind to match your project. Every component has zero dependencies besides React.
+            </p>
           </div>
         </Step>
       </div>
@@ -246,12 +260,15 @@ export default function UseWithAI() {
         <Reveal>
           <div className="panel-h flex h-full flex-col p-8">
             <span className="flex items-center justify-between">
-              <span className="meta">No AI editor?</span>
+              <span className="meta">Already use shadcn?</span>
               <Terminal size={18} className="muted" />
             </span>
-            <h3 className="mt-5 text-xl font-medium tracking-tight">Install from the terminal</h3>
-            <p className="muted mt-2 text-[15px] leading-relaxed">After step 01, any component is one short command away. The same command works without step 01 if you use the full link from a component page.</p>
-            <div className="mt-auto pt-6">
+            <h3 className="mt-5 text-xl font-medium tracking-tight">Add CoderGallery as a registry</h3>
+            <p className="muted mt-2 text-[15px] leading-relaxed">
+              Add this to <code className="ic">components.json</code> and any component is one short command away. It also works with the shadcn MCP server.
+            </p>
+            <div className="mt-auto space-y-3 pt-6">
+              <Snippet code={COMPONENTS_JSON} label="components.json" />
               <Snippet code="npx shadcn@latest add @codergallery/orbit-hero" label="Terminal" prompt />
             </div>
           </div>
@@ -259,12 +276,12 @@ export default function UseWithAI() {
         <Reveal i={1}>
           <div className="panel-h flex h-full flex-col p-8">
             <span className="flex items-center justify-between">
-              <span className="meta">Lovable, Bolt or v0?</span>
+              <span className="meta">Bolt, v0 or ChatGPT?</span>
               <Bot size={18} className="muted" />
             </span>
             <h3 className="mt-5 text-xl font-medium tracking-tight">Paste a ready-made prompt</h3>
             <p className="muted mt-2 text-[15px] leading-relaxed">
-              Browser builders can't start the MCP server on your computer. Every component page has a <b>Copy prompt for AI</b> button with the full source inside, so you can paste it straight into the chat.
+              No MCP in your tool? Every component page has a <b>Copy prompt for AI</b> button with the full source inside, so you can paste it straight into the chat.
             </p>
             <Link to="/components" className="h-link mt-auto self-start pt-6">
               Browse the components <ArrowRight size={15} className="h-arrow" />
@@ -276,9 +293,9 @@ export default function UseWithAI() {
       <Reveal>
         <div className="rule-2 mt-24 grid gap-10 pt-10 md:grid-cols-3">
           {[
-            ['Is it really free?', 'Yes. The shadcn MCP server is free and open source, and CoderGallery is free. There is no account, key or paid plan.'],
-            ['Where does the code go?', 'Into your project, like any shadcn component. The files are yours to change, with no package to keep updated.'],
-            ['Does it need the internet?', 'Only to fetch the components from codergallery.com. Everything else runs on your own computer.'],
+            ['Is it really free?', 'Yes. The CoderGallery MCP server and every component are free. There is no account, key or paid plan.'],
+            ['Where does the code go?', 'Into your project, as plain files you own. There is no package to install or keep updated.'],
+            ['How does it stay current?', 'The server reads the live catalog on codergallery.com, so new components show up in your editor the day they ship.'],
           ].map(([q, a]) => (
             <div key={q}>
               <h3 className="font-medium">{q}</h3>
