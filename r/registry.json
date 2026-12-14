@@ -1124,6 +1124,486 @@
       ]
     },
     {
+      "name": "logo-marquee",
+      "type": "registry:component",
+      "title": "Logo Marquee",
+      "description": "A \"trusted by\" wall of wordmarks gliding past in two rows. Point at a logo and it lights up while the rest step back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/logo-marquee",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LogoMarquee/LogoMarquee.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/LogoMarquee/LogoMarquee.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-marquee-ts",
+      "type": "registry:component",
+      "title": "Logo Marquee (TypeScript + CSS)",
+      "description": "A \"trusted by\" wall of wordmarks gliding past in two rows. Point at a logo and it lights up while the rest step back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/logo-marquee",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LogoMarquee/LogoMarquee.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/LogoMarquee/LogoMarquee.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-marquee-tw",
+      "type": "registry:component",
+      "title": "Logo Marquee (JavaScript + Tailwind CSS)",
+      "description": "A \"trusted by\" wall of wordmarks gliding past in two rows. Point at a logo and it lights up while the rest step back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/logo-marquee",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LogoMarquee/LogoMarquee.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-marquee-ts-tw",
+      "type": "registry:component",
+      "title": "Logo Marquee (TypeScript + Tailwind CSS)",
+      "description": "A \"trusted by\" wall of wordmarks gliding past in two rows. Point at a logo and it lights up while the rest step back.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/logo-marquee",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LogoMarquee/LogoMarquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-band",
+      "type": "registry:component",
+      "title": "Stats Band",
+      "description": "Four big figures that count up when the section scrolls into view, each over a row of ticks that light up as it climbs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stats-band",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatsBand/StatsBand.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/StatsBand/StatsBand.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-band-ts",
+      "type": "registry:component",
+      "title": "Stats Band (TypeScript + CSS)",
+      "description": "Four big figures that count up when the section scrolls into view, each over a row of ticks that light up as it climbs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stats-band",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatsBand/StatsBand.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/StatsBand/StatsBand.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-band-tw",
+      "type": "registry:component",
+      "title": "Stats Band (JavaScript + Tailwind CSS)",
+      "description": "Four big figures that count up when the section scrolls into view, each over a row of ticks that light up as it climbs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stats-band",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatsBand/StatsBand.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stats-band-ts-tw",
+      "type": "registry:component",
+      "title": "Stats Band (TypeScript + Tailwind CSS)",
+      "description": "Four big figures that count up when the section scrolls into view, each over a row of ticks that light up as it climbs.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/stats-band",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatsBand/StatsBand.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:component",
+      "title": "Feature Tabs",
+      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs-ts",
+      "type": "registry:component",
+      "title": "Feature Tabs (TypeScript + CSS)",
+      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs-tw",
+      "type": "registry:component",
+      "title": "Feature Tabs (JavaScript + Tailwind CSS)",
+      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs-ts-tw",
+      "type": "registry:component",
+      "title": "Feature Tabs (TypeScript + Tailwind CSS)",
+      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table",
+      "type": "registry:component",
+      "title": "Comparison Table",
+      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-ts",
+      "type": "registry:component",
+      "title": "Comparison Table (TypeScript + CSS)",
+      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-tw",
+      "type": "registry:component",
+      "title": "Comparison Table (JavaScript + Tailwind CSS)",
+      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-ts-tw",
+      "type": "registry:component",
+      "title": "Comparison Table (TypeScript + Tailwind CSS)",
+      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-section",
+      "type": "registry:component",
+      "title": "Contact Section",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ContactSection/ContactSection.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-section-ts",
+      "type": "registry:component",
+      "title": "Contact Section (TypeScript + CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ContactSection/ContactSection.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-section-tw",
+      "type": "registry:component",
+      "title": "Contact Section (JavaScript + Tailwind CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "contact-section-ts-tw",
+      "type": "registry:component",
+      "title": "Contact Section (TypeScript + Tailwind CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:component",
+      "title": "Team Grid",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-ts",
+      "type": "registry:component",
+      "title": "Team Grid (TypeScript + CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-tw",
+      "type": "registry:component",
+      "title": "Team Grid (JavaScript + Tailwind CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-ts-tw",
+      "type": "registry:component",
+      "title": "Team Grid (TypeScript + Tailwind CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
