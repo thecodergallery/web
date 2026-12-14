@@ -2644,6 +2644,326 @@
       ]
     },
     {
+      "name": "services-grid",
+      "type": "registry:component",
+      "title": "Services Grid",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-ts",
+      "type": "registry:component",
+      "title": "Services Grid (TypeScript + CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-tw",
+      "type": "registry:component",
+      "title": "Services Grid (JavaScript + Tailwind CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-ts-tw",
+      "type": "registry:component",
+      "title": "Services Grid (TypeScript + Tailwind CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "locations-hours",
+      "type": "registry:component",
+      "title": "Locations and Hours",
+      "description": "A drawn map that glides to each of your places, with a live open now line, the week's hours and directions.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/locations-hours",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LocationsHours/LocationsHours.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/LocationsHours/LocationsHours.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "locations-hours-ts",
+      "type": "registry:component",
+      "title": "Locations and Hours (TypeScript + CSS)",
+      "description": "A drawn map that glides to each of your places, with a live open now line, the week's hours and directions.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/locations-hours",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LocationsHours/LocationsHours.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/LocationsHours/LocationsHours.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "locations-hours-tw",
+      "type": "registry:component",
+      "title": "Locations and Hours (JavaScript + Tailwind CSS)",
+      "description": "A drawn map that glides to each of your places, with a live open now line, the week's hours and directions.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/locations-hours",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LocationsHours/LocationsHours.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "locations-hours-ts-tw",
+      "type": "registry:component",
+      "title": "Locations and Hours (TypeScript + Tailwind CSS)",
+      "description": "A drawn map that glides to each of your places, with a live open now line, the week's hours and directions.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/locations-hours",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LocationsHours/LocationsHours.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-hero",
+      "type": "registry:component",
+      "title": "Video Hero",
+      "description": "A full-height hero over a looping video. The headline rises word by word and a ring shows how far the film has played.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoHero/VideoHero.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/VideoHero/VideoHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-hero-ts",
+      "type": "registry:component",
+      "title": "Video Hero (TypeScript + CSS)",
+      "description": "A full-height hero over a looping video. The headline rises word by word and a ring shows how far the film has played.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoHero/VideoHero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/VideoHero/VideoHero.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-hero-tw",
+      "type": "registry:component",
+      "title": "Video Hero (JavaScript + Tailwind CSS)",
+      "description": "A full-height hero over a looping video. The headline rises word by word and a ring shows how far the film has played.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoHero/VideoHero.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Video Hero (TypeScript + Tailwind CSS)",
+      "description": "A full-height hero over a looping video. The headline rises word by word and a ring shows how far the film has played.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoHero/VideoHero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar",
+      "type": "registry:component",
+      "title": "Announcement Bar",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.jsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-ts",
+      "type": "registry:component",
+      "title": "Announcement Bar (TypeScript + CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-tw",
+      "type": "registry:component",
+      "title": "Announcement Bar (JavaScript + Tailwind CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-ts-tw",
+      "type": "registry:component",
+      "title": "Announcement Bar (TypeScript + Tailwind CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "saas-template",
       "type": "registry:component",
       "title": "SaaS Landing Page",
@@ -2995,6 +3315,498 @@
       "files": [
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "law-firm-template",
+      "type": "registry:component",
+      "title": "Law Firm Website",
+      "description": "A whole site for a law firm: announcement bar, practice areas, results, how a case works, the team, offices with hours and a consultation form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/law-firm-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar.json",
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/departure-board-hero.json",
+        "https://codergallery.com/r/logo-marquee.json",
+        "https://codergallery.com/r/services-grid.json",
+        "https://codergallery.com/r/stats-band.json",
+        "https://codergallery.com/r/how-it-works-steps.json",
+        "https://codergallery.com/r/team-grid.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/faq-stack.json",
+        "https://codergallery.com/r/locations-hours.json",
+        "https://codergallery.com/r/contact-section.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LawFirmTemplate/LawFirmTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "law-firm-template-ts",
+      "type": "registry:component",
+      "title": "Law Firm Website (TypeScript + CSS)",
+      "description": "A whole site for a law firm: announcement bar, practice areas, results, how a case works, the team, offices with hours and a consultation form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/law-firm-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar-ts.json",
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/departure-board-hero-ts.json",
+        "https://codergallery.com/r/logo-marquee-ts.json",
+        "https://codergallery.com/r/services-grid-ts.json",
+        "https://codergallery.com/r/stats-band-ts.json",
+        "https://codergallery.com/r/how-it-works-steps-ts.json",
+        "https://codergallery.com/r/team-grid-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/faq-stack-ts.json",
+        "https://codergallery.com/r/locations-hours-ts.json",
+        "https://codergallery.com/r/contact-section-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LawFirmTemplate/LawFirmTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "law-firm-template-tw",
+      "type": "registry:component",
+      "title": "Law Firm Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a law firm: announcement bar, practice areas, results, how a case works, the team, offices with hours and a consultation form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/law-firm-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar-tw.json",
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/departure-board-hero-tw.json",
+        "https://codergallery.com/r/logo-marquee-tw.json",
+        "https://codergallery.com/r/services-grid-tw.json",
+        "https://codergallery.com/r/stats-band-tw.json",
+        "https://codergallery.com/r/how-it-works-steps-tw.json",
+        "https://codergallery.com/r/team-grid-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/faq-stack-tw.json",
+        "https://codergallery.com/r/locations-hours-tw.json",
+        "https://codergallery.com/r/contact-section-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LawFirmTemplate/LawFirmTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "law-firm-template-ts-tw",
+      "type": "registry:component",
+      "title": "Law Firm Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a law firm: announcement bar, practice areas, results, how a case works, the team, offices with hours and a consultation form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/law-firm-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar-ts-tw.json",
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/departure-board-hero-ts-tw.json",
+        "https://codergallery.com/r/logo-marquee-ts-tw.json",
+        "https://codergallery.com/r/services-grid-ts-tw.json",
+        "https://codergallery.com/r/stats-band-ts-tw.json",
+        "https://codergallery.com/r/how-it-works-steps-ts-tw.json",
+        "https://codergallery.com/r/team-grid-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/faq-stack-ts-tw.json",
+        "https://codergallery.com/r/locations-hours-ts-tw.json",
+        "https://codergallery.com/r/contact-section-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/LawFirmTemplate/LawFirmTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dental-clinic-template",
+      "type": "registry:component",
+      "title": "Dental Clinic Website",
+      "description": "A whole site for a dental clinic: video hero, treatments with prices, online booking, the team, reviews and clinics with live opening hours.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dental-clinic-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar.json",
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/video-hero.json",
+        "https://codergallery.com/r/services-grid.json",
+        "https://codergallery.com/r/booking-widget.json",
+        "https://codergallery.com/r/team-grid.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/faq-stack.json",
+        "https://codergallery.com/r/locations-hours.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dental-clinic-template-ts",
+      "type": "registry:component",
+      "title": "Dental Clinic Website (TypeScript + CSS)",
+      "description": "A whole site for a dental clinic: video hero, treatments with prices, online booking, the team, reviews and clinics with live opening hours.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dental-clinic-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar-ts.json",
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/video-hero-ts.json",
+        "https://codergallery.com/r/services-grid-ts.json",
+        "https://codergallery.com/r/booking-widget-ts.json",
+        "https://codergallery.com/r/team-grid-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/faq-stack-ts.json",
+        "https://codergallery.com/r/locations-hours-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dental-clinic-template-tw",
+      "type": "registry:component",
+      "title": "Dental Clinic Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a dental clinic: video hero, treatments with prices, online booking, the team, reviews and clinics with live opening hours.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dental-clinic-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar-tw.json",
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/video-hero-tw.json",
+        "https://codergallery.com/r/services-grid-tw.json",
+        "https://codergallery.com/r/booking-widget-tw.json",
+        "https://codergallery.com/r/team-grid-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/faq-stack-tw.json",
+        "https://codergallery.com/r/locations-hours-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dental-clinic-template-ts-tw",
+      "type": "registry:component",
+      "title": "Dental Clinic Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a dental clinic: video hero, treatments with prices, online booking, the team, reviews and clinics with live opening hours.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dental-clinic-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/announcement-bar-ts-tw.json",
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/video-hero-ts-tw.json",
+        "https://codergallery.com/r/services-grid-ts-tw.json",
+        "https://codergallery.com/r/booking-widget-ts-tw.json",
+        "https://codergallery.com/r/team-grid-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/faq-stack-ts-tw.json",
+        "https://codergallery.com/r/locations-hours-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "construction-template",
+      "type": "registry:component",
+      "title": "Construction Website",
+      "description": "A whole site for a builder: video hero, numbers, services with prices, a project gallery, the build process and a quote form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/construction-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/video-hero.json",
+        "https://codergallery.com/r/stats-band.json",
+        "https://codergallery.com/r/services-grid.json",
+        "https://codergallery.com/r/gallery-masonry.json",
+        "https://codergallery.com/r/how-it-works-steps.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/contact-section.json",
+        "https://codergallery.com/r/locations-hours.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ConstructionTemplate/ConstructionTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "construction-template-ts",
+      "type": "registry:component",
+      "title": "Construction Website (TypeScript + CSS)",
+      "description": "A whole site for a builder: video hero, numbers, services with prices, a project gallery, the build process and a quote form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/construction-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/video-hero-ts.json",
+        "https://codergallery.com/r/stats-band-ts.json",
+        "https://codergallery.com/r/services-grid-ts.json",
+        "https://codergallery.com/r/gallery-masonry-ts.json",
+        "https://codergallery.com/r/how-it-works-steps-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/contact-section-ts.json",
+        "https://codergallery.com/r/locations-hours-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ConstructionTemplate/ConstructionTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "construction-template-tw",
+      "type": "registry:component",
+      "title": "Construction Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a builder: video hero, numbers, services with prices, a project gallery, the build process and a quote form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/construction-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/video-hero-tw.json",
+        "https://codergallery.com/r/stats-band-tw.json",
+        "https://codergallery.com/r/services-grid-tw.json",
+        "https://codergallery.com/r/gallery-masonry-tw.json",
+        "https://codergallery.com/r/how-it-works-steps-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/contact-section-tw.json",
+        "https://codergallery.com/r/locations-hours-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ConstructionTemplate/ConstructionTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "construction-template-ts-tw",
+      "type": "registry:component",
+      "title": "Construction Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a builder: video hero, numbers, services with prices, a project gallery, the build process and a quote form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/construction-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/video-hero-ts-tw.json",
+        "https://codergallery.com/r/stats-band-ts-tw.json",
+        "https://codergallery.com/r/services-grid-ts-tw.json",
+        "https://codergallery.com/r/gallery-masonry-ts-tw.json",
+        "https://codergallery.com/r/how-it-works-steps-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/contact-section-ts-tw.json",
+        "https://codergallery.com/r/locations-hours-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/ConstructionTemplate/ConstructionTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-template",
+      "type": "registry:component",
+      "title": "Portfolio Website",
+      "description": "A personal site for a designer or developer: terminal hero, case studies, services, a career timeline, writing and a contact form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/portfolio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar.json",
+        "https://codergallery.com/r/terminal-hero.json",
+        "https://codergallery.com/r/logo-marquee.json",
+        "https://codergallery.com/r/case-study-showcase.json",
+        "https://codergallery.com/r/services-grid.json",
+        "https://codergallery.com/r/scroll-timeline.json",
+        "https://codergallery.com/r/testimonial-columns.json",
+        "https://codergallery.com/r/blog-grid.json",
+        "https://codergallery.com/r/contact-section.json",
+        "https://codergallery.com/r/wordmark-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/PortfolioTemplate/PortfolioTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-template-ts",
+      "type": "registry:component",
+      "title": "Portfolio Website (TypeScript + CSS)",
+      "description": "A personal site for a designer or developer: terminal hero, case studies, services, a career timeline, writing and a contact form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/portfolio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts.json",
+        "https://codergallery.com/r/terminal-hero-ts.json",
+        "https://codergallery.com/r/logo-marquee-ts.json",
+        "https://codergallery.com/r/case-study-showcase-ts.json",
+        "https://codergallery.com/r/services-grid-ts.json",
+        "https://codergallery.com/r/scroll-timeline-ts.json",
+        "https://codergallery.com/r/testimonial-columns-ts.json",
+        "https://codergallery.com/r/blog-grid-ts.json",
+        "https://codergallery.com/r/contact-section-ts.json",
+        "https://codergallery.com/r/wordmark-footer-ts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/PortfolioTemplate/PortfolioTemplate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-template-tw",
+      "type": "registry:component",
+      "title": "Portfolio Website (JavaScript + Tailwind CSS)",
+      "description": "A personal site for a designer or developer: terminal hero, case studies, services, a career timeline, writing and a contact form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/portfolio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-tw.json",
+        "https://codergallery.com/r/terminal-hero-tw.json",
+        "https://codergallery.com/r/logo-marquee-tw.json",
+        "https://codergallery.com/r/case-study-showcase-tw.json",
+        "https://codergallery.com/r/services-grid-tw.json",
+        "https://codergallery.com/r/scroll-timeline-tw.json",
+        "https://codergallery.com/r/testimonial-columns-tw.json",
+        "https://codergallery.com/r/blog-grid-tw.json",
+        "https://codergallery.com/r/contact-section-tw.json",
+        "https://codergallery.com/r/wordmark-footer-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/PortfolioTemplate/PortfolioTemplate.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-template-ts-tw",
+      "type": "registry:component",
+      "title": "Portfolio Website (TypeScript + Tailwind CSS)",
+      "description": "A personal site for a designer or developer: terminal hero, case studies, services, a career timeline, writing and a contact form.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/portfolio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://codergallery.com/r/morphing-navbar-ts-tw.json",
+        "https://codergallery.com/r/terminal-hero-ts-tw.json",
+        "https://codergallery.com/r/logo-marquee-ts-tw.json",
+        "https://codergallery.com/r/case-study-showcase-ts-tw.json",
+        "https://codergallery.com/r/services-grid-ts-tw.json",
+        "https://codergallery.com/r/scroll-timeline-ts-tw.json",
+        "https://codergallery.com/r/testimonial-columns-ts-tw.json",
+        "https://codergallery.com/r/blog-grid-ts-tw.json",
+        "https://codergallery.com/r/contact-section-ts-tw.json",
+        "https://codergallery.com/r/wordmark-footer-ts-tw.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/PortfolioTemplate/PortfolioTemplate.tsx",
           "type": "registry:component"
         }
       ]
