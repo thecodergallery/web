@@ -139,6 +139,11 @@
   outline: none;
 }
 
+.newsletter-signup__input:focus,
+.newsletter-signup__input:focus-visible {
+  outline: none;
+}
+
 .newsletter-signup__input::placeholder {
   color: var(--nl-muted);
 }
@@ -409,7 +414,7 @@
   transform: none;
 }
 
-@container (min-width: 900px) {
+@container (min-width: 720px) {
   .newsletter-signup__card {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;

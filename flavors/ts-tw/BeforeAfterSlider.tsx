@@ -237,7 +237,7 @@ export default function BeforeAfterSlider({
           </div>
           <span
             data-ba-label=""
-            className="absolute top-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
+            className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
             data-side="before"
             data-hide={pos < 14 || undefined}
           >
@@ -245,7 +245,7 @@ export default function BeforeAfterSlider({
           </span>
           <span
             data-ba-label=""
-            className="absolute top-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
+            className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
             data-side="after"
             data-hide={pos > 86 || undefined}
           >

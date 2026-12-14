@@ -9,6 +9,7 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:#121210;--nl-fg:#ece8df;--nl-mu
 @keyframes newsletter-signup-shake-a{20%, 60%{transform:translateX(-6px)}40%, 80%{transform:translateX(6px)}}
 @keyframes newsletter-signup-shake-b{20%, 60%{transform:translateX(-6px)}40%, 80%{transform:translateX(6px)}}
 [data-nl-input]{font:inherit;font-size:16px}
+[data-nl-input]:focus,[data-nl-input]:focus-visible{outline:none}
 [data-nl-input]::placeholder{color:var(--nl-muted)}
 [data-nl-button]{font:inherit;font-size:15px;font-weight:600}
 [data-nl-button]:hover{transform:translateY(-1px)}
@@ -27,7 +28,7 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:#121210;--nl-fg:#ece8df;--nl-mu
 [data-nl-faces] i:first-child{margin-left:0}
 [data-nl-issue]:last-child{border-bottom:1px solid var(--nl-line)}
 [data-nl-issue-link]:hover [data-nl-issue-arrow],[data-nl-issue-link]:focus-visible [data-nl-issue-arrow]{opacity:1;transform:none}
-@container (min-width:900px){[data-nl-card]{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);align-items:center}}
+@container (min-width:720px){[data-nl-card]{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);align-items:center}}
 @media (prefers-reduced-motion:reduce){[data-nl-field][data-shake],[data-nl-done],[data-nl-button][data-sending] [data-nl-plane]{animation:none}[data-nl-done-icon] circle,[data-nl-done-icon] path{animation:none;stroke-dashoffset:0}}`;
 
 export interface Issue {
