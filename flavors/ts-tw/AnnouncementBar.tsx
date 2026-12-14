@@ -3,6 +3,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 const STYLES = `[data-announcement-bar]{--ab-bg:#1b1b18;--ab-fg:#ece8df;--ab-muted:rgba(236,232,223,0.6);--ab-line:rgba(236,232,223,0.12);--ab-ink:#121210}
 [data-announcement-bar][data-theme='light']{--ab-bg:#121210;--ab-fg:#f4f1ea;--ab-muted:rgba(244,241,234,0.62);--ab-line:rgba(244,241,234,0.14)}
 [data-announcement-bar][data-closed]{grid-template-rows:0fr}
+[data-announcement-bar][data-closed] [data-ab-clip]{border-bottom-color:transparent}
 [data-ab-message][data-state='in']{opacity:0;transform:translateY(100%);pointer-events:none}
 [data-ab-message][data-state='out']{opacity:0;transform:translateY(-100%);pointer-events:none}
 [data-ab-link]:hover [data-ab-arrow]{transform:translateX(4px)}
@@ -122,7 +123,7 @@ export default function AnnouncementBar({
       style={{ '--ab-accent': accent } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)]">
+      <div data-ab-clip="" className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)] [transition:border-color_0.45s]">
         <div
           className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
           onPointerEnter={() => setHold(true)}

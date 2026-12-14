@@ -12,6 +12,7 @@ const STYLES = `[data-morphing-navbar]{--mn-bg:#121210;--mn-fg:#ece8df;--mn-mute
 [data-mn-burger] i:first-child{top:16px}[data-mn-burger] i:last-child{top:22px}
 [data-mn-burger][data-on] i:first-child{transform:translateY(3px) rotate(45deg)}
 [data-mn-burger][data-on] i:last-child{transform:translateY(-3px) rotate(-45deg)}
+@container (max-width:400px){[data-mn-cta]{display:none}}
 @container (min-width:760px){[data-mn-links]{display:flex}[data-mn-end],[data-mn-brand]{flex:1 0 0}[data-mn-signin]{display:inline}[data-mn-burger],[data-mn-sheet]{display:none}[data-mn-mega]:has([data-mn-featured]){grid-template-columns:minmax(0,1fr) 250px}}
 [data-mn-panel],[data-mn-sheet]{visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .25s,transform .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}
 [data-morphing-navbar][data-scrolled] :is([data-mn-panel],[data-mn-sheet]){right:0;left:0}
@@ -215,6 +216,7 @@ export default function MorphingNavbar({
             )}
             {ctaLabel && (
               <a
+                data-mn-cta=""
                 className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[#121210]"
                 href={ctaHref}
               >

@@ -348,6 +348,10 @@ const themeRows: PropRow[] = [
   ['theme', "'dark' | 'light'", "'dark'", 'Colour theme. Both use flat colours.'],
   ['accent', 'string', "'#B3C7A6'", 'Accent colour for dots, highlights and buttons.'],
 ];
+const themeRowsWith = (accent: string): PropRow[] => [
+  themeRows[0],
+  ['accent', 'string', `'${accent}'`, 'Accent colour for dots, highlights and buttons.'],
+];
 const buttonRows: PropRow[] = [
   ['primaryLabel', 'string', '—', 'Main button text. Empty hides it.'],
   ['primaryHref', 'string', "'#'", 'Main button link.'],
@@ -1444,7 +1448,7 @@ const defs: Record<string, Def> = {
       ['allLabel', 'string', "'All'", 'Label of the first filter pill.'],
       ['linkLabel', 'string', "'Get a free quote'", 'Link beside the heading. Empty hides it.'],
       ['linkHref', 'string', "'#'", 'Where the link goes.'],
-      ...themeRows,
+      ...themeRowsWith(AMBER),
       common,
     ],
     preview: (v) => (
@@ -1482,7 +1486,7 @@ const defs: Record<string, Def> = {
       ['openLabel', 'string', "'Open now'", 'Start of the status line while open.'],
       ['closedLabel', 'string', "'Closed'", 'Start of the status line while closed.'],
       ['twelveHour', 'boolean', 'false', 'Show times as 9am and 5:30pm.'],
-      ...themeRows,
+      ...themeRowsWith(MINT),
       common,
     ],
     preview: (v) => (
@@ -1524,7 +1528,7 @@ const defs: Record<string, Def> = {
       ['filmSrc', 'string', "''", 'Video for the full player, with sound. Uses src when empty.'],
       ['filmLabel', 'string', "'Watch the film'", 'Button that opens the full player. Shown only with a video.'],
       ['stats', '{ value, label }[]', '3 facts', 'Facts along the bottom. Empty hides the row.'],
-      ...themeRows,
+      ...themeRowsWith(AMBER),
       heroHeight,
       common,
     ],
@@ -1558,7 +1562,7 @@ const defs: Record<string, Def> = {
       ['endsLabel', 'string', "'Ends in'", 'Words before the countdown.'],
       ['dismissible', 'boolean', 'true', 'Show a close button.'],
       ['storageKey', 'string', "''", 'Remembers a closed bar under this localStorage key.'],
-      ...themeRows,
+      ...themeRowsWith(MINT),
       common,
     ],
     preview: (v) => <AnnouncementDemo {...v} />,

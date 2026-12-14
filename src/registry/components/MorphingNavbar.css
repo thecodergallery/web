@@ -453,6 +453,14 @@
   font-size: 15px;
 }
 
+/* On a phone a long brand name, the button and the menu do not fit in one
+   row, so the button moves into the menu, which already has it. */
+@container (max-width: 400px) {
+  .morphing-navbar__end > .morphing-navbar__cta {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .morphing-navbar *,
   .morphing-navbar__frame {
