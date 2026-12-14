@@ -7,7 +7,7 @@ import './ParticleField.css';
  */
 export default function ParticleField({
   count = 90,
-  color = '#FF8A3D',
+  color = '#7DD3FC',
   linkDistance = 120, // px
   speed = 0.4,
   mouseRadius = 140, // px, 0 = no interaction

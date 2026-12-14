@@ -1,38 +1,50 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import type { RegistryItem } from '@/registry';
 import { LiveMount } from './LiveMount';
 
-/* Flat gallery tones used to re-light the demos in grids (the stage is always dark). */
-export const SAGE = '#B3C7A6';
-export const CLAY = '#D98E6E';
-const TONE: Record<string, string> = { color: SAGE, spotlightColor: SAGE, sparkColor: SAGE, color1: SAGE, color2: CLAY };
-export const toned = (item: RegistryItem) => {
-  const v = { ...item.defaults };
-  for (const k of Object.keys(TONE)) if (k in v) v[k] = TONE[k];
-  return v;
-};
+/** The values a demo starts with. Each component keeps its own colours (no shared tint). */
+export const toned = (item: RegistryItem) => ({ ...item.defaults });
 export const pad = (n: number) => String(n).padStart(2, '0');
 
-/** A framed work: live thumbnail on a mat, number, name, category, tagline. */
+/** A live demo, mounted only while on screen. Sections and templates render at 2x and scale down, like a page thumbnail. */
+export function LivePreview({ item, zoom = 0.5 }: { item: RegistryItem; zoom?: number }) {
+  const inv = `${100 / zoom}%`;
+  return (
+    <LiveMount className="pointer-events-none absolute inset-0" aria-hidden inert>
+      <div
+        className={`absolute left-0 top-0 origin-top-left ${item.fullBleed ? '' : 'flex items-center justify-center'}`}
+        style={{ width: inv, height: inv, transform: `scale(${zoom})` }}
+      >
+        {item.preview(toned(item))}
+      </div>
+    </LiveMount>
+  );
+}
+
+/** A card in the gallery: live thumbnail, name, category, tagline. One overlay link, so demo links never nest. */
 export function ComponentCard({ item, n }: { item: RegistryItem; n: number }) {
   return (
-    <Link to={`/components/${item.slug}`} className="work group block">
-      <div className="frame">
-        <LiveMount className="frame-stage pointer-events-none h-56 sm:h-60">
-          {/* Render the demo at 2x size, then scale it down: a true thumbnail of the full preview. */}
-          <div className={`absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 ${item.fullBleed ? '' : 'flex items-center justify-center'}`}>
-            {item.preview(toned(item))}
+    <div className="work group relative">
+      <div className="tile h-56 sm:h-60">
+        <LivePreview item={item} zoom={item.section || item.category === 'Templates' ? 0.5 : 0.7} />
+        <span className="tile-go" aria-hidden="true">
+          <ArrowUpRight size={16} />
+        </span>
+      </div>
+      <div aria-hidden="true">
+        <div className="mt-4 flex items-baseline justify-between gap-4">
+          <div className="flex items-baseline gap-3">
+            <h3 className="work-title text-[16px] font-medium tracking-tight">{item.name}</h3>
+            {item.isNew && <span className="rounded-full border border-[color:var(--h-line-2)] px-2 py-0.5 text-[11px] font-medium">New</span>}
           </div>
-        </LiveMount>
-      </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
-        <div className="flex items-baseline gap-3">
-          <span className="meta">No. {pad(n)}</span>
-          <h3 className="work-title text-[17px] font-medium tracking-tight">{item.name}</h3>
+          <span className="meta">
+            {item.category} · {pad(n)}
+          </span>
         </div>
-        <span className="meta">{item.category}</span>
+        <p className="muted mt-1.5 line-clamp-1 text-sm">{item.tagline}</p>
       </div>
-      <p className="muted mt-1.5 line-clamp-1 text-sm">{item.tagline}</p>
-    </Link>
+      <Link to={`/components/${item.slug}`} className="tile-link rounded-[18px]" aria-label={`${item.name}, ${item.category}: ${item.tagline}`} />
+    </div>
   );
 }

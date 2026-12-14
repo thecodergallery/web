@@ -54,7 +54,7 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#8B7CFF',
   height = '100svh', // min height of the section
   className = '',
 }) {

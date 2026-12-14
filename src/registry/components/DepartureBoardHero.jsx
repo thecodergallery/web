@@ -65,7 +65,7 @@ export default function DepartureBoardHero({
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FFB020',
   height = '100svh', // min height of the section
   className = '',
 }) {

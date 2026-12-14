@@ -117,7 +117,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#3DD6F5',
   className = '',
 }) {
   const rootRef = useRef(null);

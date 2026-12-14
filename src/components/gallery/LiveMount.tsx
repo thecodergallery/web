@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 
 /** Mounts its children only while on screen, so a grid of live demos stays light. */
-export function LiveMount({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function LiveMount({ children, className = '', ...rest }: { children: ReactNode; className?: string } & HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -12,7 +12,7 @@ export function LiveMount({ children, className = '' }: { children: ReactNode; c
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} {...rest}>
       {on ? children : null}
     </div>
   );

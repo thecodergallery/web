@@ -1,7 +1,11 @@
 import { useState, type ReactNode } from 'react';
 import { Check, Copy } from 'lucide-react';
 
-export function CopyButton({ text, label, icon, className = '' }: { text: string; label?: string; icon?: ReactNode; className?: string }) {
+/**
+ * Copies text. With `label` the text is visible; without it the button is icon-only
+ * and gets `srLabel` (default "Copy") as its accessible name. A polite live region announces "Copied".
+ */
+export function CopyButton({ text, label, srLabel = 'Copy', icon, className = '' }: { text: string; label?: string; srLabel?: string; icon?: ReactNode; className?: string }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
     try {
@@ -17,9 +21,14 @@ export function CopyButton({ text, label, icon, className = '' }: { text: string
     setTimeout(() => setDone(false), 1600);
   };
   return (
-    <button onClick={copy} className={className || 'btn-secondary !min-h-[38px] !px-3.5 !py-1.5 !text-[13.5px]'} aria-live="polite">
-      {done ? <Check size={15} /> : icon ?? <Copy size={15} />}
+    <button type="button" onClick={copy} className={className || 'btn-secondary !min-h-[38px] !px-3.5 !py-1.5 !text-[13.5px]'} aria-label={label ? undefined : srLabel}>
+      <span aria-hidden="true" className="contents">
+        {done ? <Check size={15} /> : icon ?? <Copy size={15} />}
+      </span>
       {label && <span>{done ? 'Copied' : label}</span>}
+      <span className="sr-only" role="status" aria-live="polite">
+        {done ? 'Copied to clipboard' : ''}
+      </span>
     </button>
   );
 }

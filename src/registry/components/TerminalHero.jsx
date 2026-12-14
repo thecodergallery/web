@@ -36,7 +36,7 @@ export default function TerminalHero({
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#34D399',
   height = '100svh', // min height of the section
   className = '',
 }) {

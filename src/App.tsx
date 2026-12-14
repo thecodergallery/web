@@ -38,9 +38,9 @@ export default function App() {
     <div className="cg-home min-h-screen">
       <ScrollToTop />
       <LegacyHash />
-      <div className="site-grain" aria-hidden="true" />
+      <a href="#main" className="skip-link">Skip to content</a>
       <SiteNav />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/components" element={<ComponentsIndex />} />

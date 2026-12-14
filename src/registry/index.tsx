@@ -366,7 +366,7 @@ const defs: Record<string, Def> = {
   'terminal-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: '#34D399' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -404,7 +404,7 @@ const defs: Record<string, Def> = {
   'departure-board-hero': {
     section: true,
     fullBleed: true,
-    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'dark', accent: SAGE },
+    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'dark', accent: '#FFB020' },
     controls: [
       { prop: 'lead', type: 'text', label: 'Line above the board' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -438,7 +438,7 @@ const defs: Record<string, Def> = {
   'glyph-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'dark', accent: '#FF5CAA' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -534,7 +534,7 @@ const defs: Record<string, Def> = {
   'keycap-cta': {
     section: true,
     fullBleed: true,
-    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'dark', accent: SAGE },
+    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'dark', accent: '#FF6B5B' },
     controls: [
       { prop: 'word', type: 'text', label: 'Keys' },
       { prop: 'primaryLabel', type: 'text', label: 'Enter key text' },
@@ -564,7 +564,7 @@ const defs: Record<string, Def> = {
   'orbit-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: '#8B7CFF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -596,7 +596,7 @@ const defs: Record<string, Def> = {
   'bento-features': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: SAGE },
+    defaults: { title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#3DD6F5' },
     controls: [{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
     props: [
       ['eyebrow', 'string', "'Features'", 'Small label above the heading.'],
@@ -1869,7 +1869,7 @@ export default function Home() {
   },
   'particle-field': {
     fullBleed: true,
-    defaults: { count: 90, color: '#FF8A3D', linkDistance: 120, speed: 0.4, mouseRadius: 140 },
+    defaults: { count: 90, color: '#7DD3FC', linkDistance: 120, speed: 0.4, mouseRadius: 140 },
     controls: [
       { prop: 'color', type: 'color', label: 'Colour' },
       { prop: 'count', type: 'range', label: 'Particles', min: 20, max: 220, step: 10 },
@@ -1900,7 +1900,7 @@ export default function Home() {
   },
   'grid-beams': {
     fullBleed: true,
-    defaults: { cellSize: 48, beamCount: 8, color: '#FF8A3D', speed: 1 },
+    defaults: { cellSize: 48, beamCount: 8, color: '#34D399', speed: 1 },
     controls: [
       { prop: 'color', type: 'color', label: 'Beam colour' },
       { prop: 'cellSize', type: 'range', label: 'Cell size', min: 24, max: 96, step: 4 },
@@ -2220,7 +2220,7 @@ export default function Home() {
 </h1>`,
   },
   'spotlight-card': {
-    defaults: { spotlightColor: '#FF8A3D', size: 380 },
+    defaults: { spotlightColor: '#8B7CFF', size: 380 },
     controls: [
       { prop: 'spotlightColor', type: 'color', label: 'Spotlight colour' },
       { prop: 'size', type: 'range', label: 'Glow size (px)', min: 150, max: 800, step: 10 },

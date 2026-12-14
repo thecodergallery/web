@@ -7,7 +7,7 @@ import './SpotlightCard.css';
  */
 export default function SpotlightCard({
   children,
-  spotlightColor = 'rgba(255, 138, 61, 0.22)',
+  spotlightColor = 'rgba(139, 124, 255, 0.25)',
   size = 380, // glow diameter in px
   className = '',
   style = {},

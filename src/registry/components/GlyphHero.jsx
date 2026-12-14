@@ -21,7 +21,7 @@ export default function GlyphHero({
   cellSize = 14, // px per glyph
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF5CAA',
   height = '100svh', // min height of the section
   className = '',
 }) {

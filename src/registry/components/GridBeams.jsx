@@ -9,7 +9,7 @@ import './GridBeams.css';
 export default function GridBeams({
   cellSize = 48, // px
   beamCount = 8,
-  color = '#FF8A3D',
+  color = '#34D399',
   lineColor = 'rgba(255, 255, 255, 0.06)',
   speed = 1,
   className = '',
