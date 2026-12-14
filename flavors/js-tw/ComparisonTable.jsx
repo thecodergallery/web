@@ -31,7 +31,7 @@ function Value({ v }) {
     return (
       <svg
         data-ct-tick=""
-        className="w-[22px] h-[22px] align-middle fill-none stroke-current [stroke-width:2.2] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:16] [stroke-dashoffset:16]"
+        className="inline-block w-[22px] h-[22px] align-middle fill-none stroke-current [stroke-width:2.2] [stroke-linecap:round] [stroke-linejoin:round] [stroke-dasharray:16] [stroke-dashoffset:16]"
         viewBox="0 0 20 20"
         role="img"
         aria-label="Yes"

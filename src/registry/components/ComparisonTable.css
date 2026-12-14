@@ -134,6 +134,7 @@
 }
 
 .comparison-table__tick {
+  display: inline-block;
   width: 22px;
   height: 22px;
   vertical-align: middle;
