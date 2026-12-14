@@ -20,10 +20,20 @@ const FLAVORS = [
   { suffix: '-ts-tw', label: 'TypeScript + Tailwind CSS', files: (m) => [[path.join(ROOT, 'flavors/ts-tw'), `${m.file}.tsx`]] },
 ];
 
+// A page template imports its sections as './Name'. Installed, each component has its own folder,
+// so the template points one folder up and lists the sections as registry dependencies.
+const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
+const slugOf = Object.fromEntries(meta.items.map((m) => [m.file, m.slug]));
+
 const items = meta.items.flatMap((m) =>
   FLAVORS.map((flavor) => {
-    const files = flavor.files(m).map(([dir, name]) => {
-      const content = fs.readFileSync(path.join(dir, name), 'utf8');
+    const sections = new Set();
+    const files = flavor.files(m).filter(([dir, name]) => !name.endsWith('.css') || fs.existsSync(path.join(dir, name))).map(([dir, name]) => {
+      const content = fs.readFileSync(path.join(dir, name), 'utf8').replace(SECTION_IMPORT, (_, file) => {
+        if (!slugOf[file]) throw new Error(`${name} imports ./${file}, which is not in meta.json`);
+        sections.add(slugOf[file]);
+        return `from '../${file}/${file}'`;
+      });
       const foreign = [...content.matchAll(/^\s*import\s[^'"]*?['"]([^'"]+)['"]/gm)].map((x) => x[1]).filter((d) => !d.startsWith('.') && d !== 'react');
       if (foreign.length) throw new Error(`${name} imports ${foreign.join(', ')}: add them to "dependencies"`);
       // The path ends in components/<Name>/<file>, so shadcn puts the files in <your components dir>/<Name>/ and a './Name.css' import keeps working.
@@ -39,6 +49,7 @@ const items = meta.items.flatMap((m) =>
       homepage: `${SITE}/components/${m.slug}`,
       categories: [m.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')],
       dependencies: [],
+      ...(sections.size ? { registryDependencies: [...sections].map((slug) => `${SITE}/r/${slug}${flavor.suffix}.json`) } : {}),
       files,
     };
   }),

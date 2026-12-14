@@ -1,0 +1,260 @@
+import { useEffect, useId, useState } from 'react';
+
+const STYLES = `[data-cookie-banner]{--ck-bg:#1b1b18;--ck-fg:#ece8df;--ck-muted:rgba(236,232,223,0.66);--ck-line:rgba(236,232,223,0.16);--ck-soft:rgba(236,232,223,0.07);--ck-off:rgba(236,232,223,0.22)}
+[data-cookie-banner][data-fixed]{position:fixed}
+[data-cookie-banner][data-theme='light']{--ck-bg:#ffffff;--ck-fg:#121210;--ck-muted:rgba(18,18,16,0.64);--ck-line:rgba(18,18,16,0.14);--ck-soft:rgba(18,18,16,0.05);--ck-off:rgba(18,18,16,0.2)}
+[data-cookie-banner][data-layout='card']{align-items:flex-start}
+[data-cookie-banner][data-layout='card'] [data-ck-panel]{max-width:420px;margin:0}
+[data-ck-panel][data-state='out']{animation:cookie-banner-out 0.38s cubic-bezier(0.5,0,0.75,0) forwards}
+@keyframes cookie-banner-in{from{opacity:0;transform:translateY(40px) scale(0.98)}to{opacity:1;transform:none}}
+@keyframes cookie-banner-out{to{opacity:0;transform:translateY(40px) scale(0.98)}}
+@keyframes cookie-banner-wobble{20%{transform:rotate(-14deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-5deg)}}
+[data-ck-ghost],[data-ck-accept]{flex:1 1 auto;padding:11px 18px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background 0.2s,transform 0.2s}
+[data-ck-ghost]:hover{background:var(--ck-soft)}
+[data-ck-ghost][aria-expanded='true']{border-color:var(--ck-accent)}
+[data-ck-accept]:hover{transform:translateY(-1px)}
+[data-ck-ghost]:focus-visible,[data-ck-accept]:focus-visible,[data-ck-link]:focus-visible{outline:2px solid var(--ck-accent);outline-offset:2px}
+[data-ck-prefs][data-open]{grid-template-rows:1fr}
+[data-ck-switch][data-on]{background:var(--ck-accent)}
+[data-ck-switch]:disabled{opacity:0.55;cursor:not-allowed}
+[data-ck-switch]:focus-visible{outline:2px solid var(--ck-accent);outline-offset:2px}
+[data-ck-switch][data-on] [data-ck-knob]{transform:translateX(18px)}
+[data-ck-save-row] [data-ck-accept]{flex:0 0 auto}
+[data-ck-reopen]:hover{transform:rotate(-12deg) scale(1.06)}
+[data-ck-reopen]:focus-visible{outline:2px solid var(--ck-accent);outline-offset:2px}
+[data-ck-reopen] svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes cookie-banner-pop{from{opacity:0;transform:scale(0.5)}}
+@container (min-width:760px){[data-ck-main]{grid-template-columns:28px minmax(0,1fr) auto;align-items:center;padding:20px 24px}[data-ck-buttons]{grid-column:auto;flex-wrap:nowrap}[data-ck-list]{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 24px}[data-ck-save-row]{padding:16px 24px 22px}[data-cookie-banner][data-layout='card'] [data-ck-main]{grid-template-columns:28px minmax(0,1fr)}[data-cookie-banner][data-layout='card'] [data-ck-buttons]{grid-column:1 / -1;flex-wrap:wrap}[data-cookie-banner][data-layout='card'] [data-ck-list]{grid-template-columns:minmax(0,1fr);margin:0 20px}}
+@media (prefers-reduced-motion:reduce){[data-ck-panel],[data-ck-panel][data-state='out'],[data-ck-icon],[data-ck-reopen]{animation:none}[data-ck-prefs],[data-ck-knob]{transition:none}}`;
+
+/**
+ * CookieBanner — a cookie consent bar. It slides up after a moment with
+ * Accept, Reject and Preferences; Preferences opens switches for each kind
+ * of cookie. The choice is remembered, and a small cookie button lets people
+ * change their mind later. Works as a wide bar or a corner card. Dark or
+ * light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ */
+
+const COOKIE =
+  'M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3.5-3A3 3 0 0 1 14 5.5 3 3 0 0 1 12 3z M8.5 10.5v.01 M11 15v.01 M15.5 14.5v.01 M7.5 15.5v.01';
+
+export default function CookieBanner({
+  title = 'We use cookies',
+  text = 'Some keep this site working. Others help us see what people use, so we can make it better. You choose which ones we use.',
+  policyLabel = 'Cookie policy',
+  policyHref = '/cookies',
+  acceptLabel = 'Accept all',
+  rejectLabel = 'Reject',
+  settingsLabel = 'Preferences',
+  saveLabel = 'Save choices',
+  categories = [
+    {
+      key: 'necessary',
+      label: 'Needed to run the site',
+      text: 'Signing in, security and remembering this choice.',
+      required: true,
+    },
+    { key: 'analytics', label: 'Analytics', text: 'Counting visits so we can see which pages help.' },
+    { key: 'marketing', label: 'Marketing', text: 'Showing you relevant ads on other sites.' },
+    { key: 'preferences', label: 'Preferences', text: 'Remembering things like your language.' },
+  ],
+  layout = 'bar', // 'bar' | 'card'
+  fixed = true,
+  delay = 600,
+  storageKey = 'cookie-consent',
+  reopenButton = true,
+  onConsent,
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#B3C7A6',
+  className = '',
+}) {
+  const id = useId();
+  const [state, setState] = useState('wait');
+  const [prefs, setPrefs] = useState(false);
+  const [choice, setChoice] = useState(() => Object.fromEntries(categories.map((c) => [c.key, !!c.required])));
+
+  useEffect(() => {
+    let saved = null;
+    try {
+      if (storageKey) saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    } catch {
+      saved = null;
+    }
+    if (saved) {
+      setChoice((c) => ({ ...c, ...saved }));
+      setState('done');
+      return;
+    }
+    const t = setTimeout(() => setState('in'), delay);
+    return () => clearTimeout(t);
+  }, [storageKey, delay]);
+
+  const decide = (consent) => {
+    setChoice(consent);
+    try {
+      if (storageKey) localStorage.setItem(storageKey, JSON.stringify(consent));
+    } catch {
+      /* storage may be blocked; the choice still counts for this visit */
+    }
+    onConsent?.(consent);
+    setState('out');
+    setTimeout(() => {
+      setState('done');
+      setPrefs(false);
+    }, 380);
+  };
+
+  const all = (on) => Object.fromEntries(categories.map((c) => [c.key, on || !!c.required]));
+
+  return (
+    <div
+      data-cookie-banner=""
+      className={`[container-type:inline-size] absolute left-[16px] right-[16px] bottom-[16px] z-[1000] flex flex-col items-stretch text-[color:var(--ck-fg)] pointer-events-none ${className}`}
+      data-theme={theme}
+      data-layout={layout}
+      data-fixed={fixed || undefined}
+      style={{ '--ck-accent': accent }}
+    >
+      <style>{STYLES}</style>
+      {(state === 'in' || state === 'out') && (
+        <div
+          data-ck-panel=""
+          className="w-full max-w-[1120px] mx-auto [border:1px_solid_var(--ck-line)] rounded-[24px] bg-[var(--ck-bg)] [box-shadow:0_24px_60px_-20px_rgba(0,0,0,0.45)] [pointer-events:auto] [animation:cookie-banner-in_0.5s_cubic-bezier(0.2,0.9,0.2,1.1)]"
+          role="dialog"
+          aria-labelledby={`${id}-t`}
+          aria-describedby={`${id}-d`}
+          data-state={state}
+        >
+          <div data-ck-main="" className="grid grid-cols-[28px_minmax(0,1fr)] gap-[14px_16px] p-[20px]">
+            <svg
+              data-ck-icon=""
+              className="w-[28px] h-[28px] fill-none [stroke:var(--ck-accent)] [stroke-width:1.7] [stroke-linecap:round] [stroke-linejoin:round] [animation:cookie-banner-wobble_1.2s_0.5s]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d={COOKIE} />
+            </svg>
+            <div className="min-w-[0]">
+              <p id={`${id}-t`} className="m-[2px_0_4px] [font-size:16px] font-semibold">
+                {title}
+              </p>
+              <p id={`${id}-d`} className="m-0 text-[color:var(--ck-muted)] [font-size:14px] leading-[1.5]">
+                {text}{' '}
+                {policyLabel && (
+                  <a
+                    data-ck-link=""
+                    className="text-[color:var(--ck-fg)] [text-decoration:underline] [text-underline-offset:3px]"
+                    href={policyHref}
+                  >
+                    {policyLabel}
+                  </a>
+                )}
+              </p>
+            </div>
+            <div data-ck-buttons="" className="flex flex-wrap gap-[8px] [grid-column:1/-1]">
+              <button
+                type="button"
+                data-ck-ghost=""
+                className="[border:1px_solid_var(--ck-line)] bg-transparent text-inherit"
+                aria-expanded={prefs}
+                aria-controls={`${id}-p`}
+                onClick={() => setPrefs((p) => !p)}
+              >
+                {settingsLabel}
+              </button>
+              <button
+                type="button"
+                data-ck-ghost=""
+                className="[border:1px_solid_var(--ck-line)] bg-transparent text-inherit"
+                onClick={() => decide(all(false))}
+              >
+                {rejectLabel}
+              </button>
+              <button
+                type="button"
+                data-ck-accept=""
+                className="border-0 bg-[var(--ck-accent)] text-[#121210]"
+                onClick={() => decide(all(true))}
+              >
+                {acceptLabel}
+              </button>
+            </div>
+          </div>
+
+          <div
+            id={`${id}-p`}
+            data-ck-prefs=""
+            className="grid grid-rows-[0fr] [transition:grid-template-rows_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
+            data-open={prefs || undefined}
+          >
+            <div className="min-h-[0] overflow-hidden">
+              <ul
+                data-ck-list=""
+                className="grid gap-[0_28px] m-[0_20px] p-0 [border-top:1px_solid_var(--ck-line)] list-none"
+              >
+                {categories.map((c) => (
+                  <li
+                    key={c.key}
+                    className="flex items-center justify-between gap-[16px] p-[14px_0] [border-bottom:1px_solid_var(--ck-line)]"
+                  >
+                    <div>
+                      <p className="m-0 [font-size:14px] font-semibold">{c.label}</p>
+                      {c.text && (
+                        <p className="m-[2px_0_0] text-[color:var(--ck-muted)] [font-size:13px] leading-[1.45]">
+                          {c.text}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      data-ck-switch=""
+                      className="relative flex-none w-[44px] h-[26px] p-0 border-0 rounded-full bg-[var(--ck-off)] cursor-pointer [transition:background_0.25s]"
+                      aria-checked={!!choice[c.key]}
+                      aria-label={c.label}
+                      disabled={c.required}
+                      tabIndex={prefs ? 0 : -1}
+                      data-on={choice[c.key] || undefined}
+                      onClick={() => setChoice((x) => ({ ...x, [c.key]: !x[c.key] }))}
+                    >
+                      <span
+                        data-ck-knob=""
+                        className="absolute top-[3px] left-[3px] w-[20px] h-[20px] rounded-full bg-[#ffffff] [transition:transform_0.3s_cubic-bezier(0.3,1.5,0.5,1)]"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <div data-ck-save-row="" className="flex justify-end p-[16px_20px_20px]">
+                <button
+                  type="button"
+                  data-ck-accept=""
+                  className="border-0 bg-[var(--ck-accent)] text-[#121210]"
+                  tabIndex={prefs ? 0 : -1}
+                  onClick={() => decide(choice)}
+                >
+                  {saveLabel}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {state === 'done' && reopenButton && (
+        <button
+          type="button"
+          data-ck-reopen=""
+          className="grid place-items-center self-start w-[46px] h-[46px] p-0 [border:1px_solid_var(--ck-line)] rounded-full bg-[var(--ck-bg)] text-[color:var(--ck-accent)] [box-shadow:0_10px_30px_-12px_rgba(0,0,0,0.5)] cursor-pointer [pointer-events:auto] [animation:cookie-banner-pop_0.4s_cubic-bezier(0.3,1.5,0.5,1)] [transition:transform_0.2s]"
+          aria-label="Cookie settings"
+          title="Cookie settings"
+          onClick={() => setState('in')}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={COOKIE} />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}

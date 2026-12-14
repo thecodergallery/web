@@ -1,5 +1,5 @@
 {
-  "categories": ["Sections", "Backgrounds", "Text Animations", "Cards & UI", "Scroll & Cursor"],
+  "categories": ["Sections", "Templates", "Backgrounds", "Text Animations", "Cards & UI", "Scroll & Cursor"],
   "items": [
     { "slug": "terminal-hero", "name": "Terminal Hero", "file": "TerminalHero", "category": "Sections", "isNew": true, "tagline": "A hero section: your headline and buttons beside a terminal that replays the install, command by command." },
     { "slug": "departure-board-hero", "name": "Departure Board Hero", "file": "DepartureBoardHero", "category": "Sections", "isNew": true, "tagline": "A hero with a giant split-flap headline that flips through your words, under a live departures clock." },
@@ -28,6 +28,15 @@
     { "slug": "blog-grid", "name": "Blog Grid", "file": "BlogGrid", "category": "Sections", "isNew": true, "tagline": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade." },
     { "slug": "changelog", "name": "Changelog", "file": "Changelog", "category": "Sections", "isNew": true, "tagline": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along." },
     { "slug": "sign-in-panel", "name": "Sign-in Panel", "file": "SignInPanel", "category": "Sections", "isNew": true, "tagline": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick." },
+    { "slug": "how-it-works-steps", "name": "How It Works Steps", "file": "HowItWorksSteps", "category": "Sections", "isNew": true, "tagline": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches." },
+    { "slug": "booking-widget", "name": "Booking Widget", "file": "BookingWidget", "category": "Sections", "isNew": true, "tagline": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it." },
+    { "slug": "restaurant-menu", "name": "Restaurant Menu", "file": "RestaurantMenu", "category": "Sections", "isNew": true, "tagline": "A menu with sliding category tabs, vegetarian, vegan and gluten free filters, and dotted lines to each price." },
+    { "slug": "gallery-masonry", "name": "Gallery Masonry", "file": "GalleryMasonry", "category": "Sections", "isNew": true, "tagline": "Pictures of any shape in a masonry grid with category pills, and a full-size view you can arrow through." },
+    { "slug": "not-found-page", "name": "404 Page", "file": "NotFoundPage", "category": "Sections", "isNew": true, "tagline": "A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon going round it, plus search and links." },
+    { "slug": "cookie-banner", "name": "Cookie Banner", "file": "CookieBanner", "category": "Sections", "isNew": true, "tagline": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice." },
+    { "slug": "saas-template", "name": "SaaS Landing Page", "file": "SaasTemplate", "category": "Templates", "isNew": true, "tagline": "A whole landing page for a software product, built from ten sections: navbar, scroll-reveal hero, logos, features, pricing, reviews, FAQ, call to action and footer." },
+    { "slug": "agency-template", "name": "Agency Website", "file": "AgencyTemplate", "category": "Templates", "isNew": true, "tagline": "A whole site for a design studio or agency, built from ten sections: hero, numbers, case studies, before and after, process, team, client quotes and contact." },
+    { "slug": "local-business-template", "name": "Local Business Website", "file": "LocalBusinessTemplate", "category": "Templates", "isNew": true, "tagline": "A whole site for a local business, shown as a restaurant: hero, menu, photo gallery, reviews, table booking, FAQ and visit details." },
     { "slug": "liquid-gradient", "name": "Liquid Gradient", "file": "LiquidGradient", "category": "Backgrounds", "isNew": true, "tagline": "A flowing, film-grain gradient painted on the GPU. Follows the cursor like liquid." },
     { "slug": "particle-field", "name": "Particle Field", "file": "ParticleField", "category": "Backgrounds", "isNew": true, "tagline": "A living constellation: particles drift, link up and scatter away from the cursor." },
     { "slug": "grid-beams", "name": "Grid Beams", "file": "GridBeams", "category": "Backgrounds", "isNew": true, "tagline": "A blueprint grid with beams of light racing along its lines. Pure CSS." },

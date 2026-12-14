@@ -305,7 +305,9 @@ export default function ComponentPage() {
               <CodeBlock code={installCommand(item.slug, flavor)} />
             </div>
             <p className="mt-3 text-sm text-fg-2">
-              Or copy {files.length > 1 ? `the ${files.length} files` : 'the file'} below into your project. No other dependencies.
+              {item.uses?.length
+                ? `This page is built from ${item.uses.length} sections, and the command adds them too. To copy it by hand, add each section first, each in its own folder, then the file below.`
+                : `Or copy ${files.length > 1 ? `the ${files.length} files` : 'the file'} below into your project. No other dependencies.`}
             </p>
           </section>
           <section>

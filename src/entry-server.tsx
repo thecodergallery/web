@@ -40,6 +40,7 @@ export function catalog() {
       category: r.category,
       description: r.tagline,
       section: Boolean(r.section),
+      ...(r.uses ? { uses: r.uses } : {}),
       isNew: Boolean(r.isNew),
       url: `${SITE_URL}/components/${r.slug}`,
       props: r.props.map(([name, type, defaultValue, description]) => ({ name, type, default: defaultValue, description })),

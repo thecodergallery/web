@@ -38,6 +38,15 @@ import NewsletterSignup from './components/NewsletterSignup.jsx';
 import BlogGrid from './components/BlogGrid.jsx';
 import Changelog from './components/Changelog.jsx';
 import SignInPanel from './components/SignInPanel.jsx';
+import HowItWorksSteps from './components/HowItWorksSteps.jsx';
+import BookingWidget from './components/BookingWidget.jsx';
+import RestaurantMenu from './components/RestaurantMenu.jsx';
+import GalleryMasonry from './components/GalleryMasonry.jsx';
+import NotFoundPage from './components/NotFoundPage.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
+import SaasTemplate from './components/SaasTemplate.jsx';
+import AgencyTemplate from './components/AgencyTemplate.jsx';
+import LocalBusinessTemplate from './components/LocalBusinessTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
@@ -88,6 +97,8 @@ export interface RegistryItem {
   preview: (v: Values) => ReactNode;
   usage: (v: Values, d: Values) => string;
   files: { name: string; code: string }[];
+  /** For a page template: the sections it is built from, by slug. */
+  uses?: string[];
 }
 
 // Raw source of every component file, shown in the Code tab and used for "copy prompt".
@@ -250,6 +261,49 @@ function NavbarDemo(props: Values) {
           <div key={i} className="h-40 rounded-2xl" style={{ background: muted }} />
         ))}
       </div>
+    </div>
+  );
+}
+
+function HowItWorksDemo(props: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  const light = props.theme === 'light';
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+      <div className="flex h-[55%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest" style={{ color: light ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
+        Scroll inside this box ↓
+      </div>
+      <HowItWorksSteps {...props} scrollContainer={ref} />
+      <div className="h-[50%]" />
+    </div>
+  );
+}
+
+/* A page template scrolls inside the preview box, so the box is its scroll container. */
+function TemplateDemo({ Page, ...props }: Values) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+      <Page {...props} scrollContainer={ref} />
+    </div>
+  );
+}
+
+function CookieDemo(props: Values) {
+  const light = props.theme === 'light';
+  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
+  return (
+    <div className="relative h-full w-full overflow-hidden" style={{ background: pageBg(props), color: light ? INK : BONE }}>
+      <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
+        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
+        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">The banner slides up from the bottom.</h2>
+        <div className="grid grid-cols-3 gap-4">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-32 rounded-2xl" style={{ background: muted }} />
+          ))}
+        </div>
+      </div>
+      <CookieBanner onConsent={undefined} {...props} fixed={false} storageKey="" key={props.layout} />
     </div>
   );
 }
@@ -1112,6 +1166,293 @@ const defs: Record<string, Def> = {
   }}
   onProvider={(p) => (window.location.href = \`/auth/\${p.toLowerCase()}\`)}
 />`,
+  },
+  'how-it-works-steps': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'From first call to launch in four steps.', buttonLabel: 'Book your first call', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'How it works'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['steps', 'Step[]', '4 steps', '{ title, text?, detail?, icon? }. Icons: chat, pen, code, rocket, check, calendar, search, heart.'],
+      ['buttonLabel', 'string', "'Book your first call'", 'Button under the steps. Empty hides it.'],
+      ['buttonHref', 'string', "'#'", 'Where the button goes.'],
+      ['scrollContainer', 'RefObject<HTMLElement>', 'window', 'Element that scrolls, if not the page.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => <HowItWorksDemo {...v} />,
+    usage: (v, d) => `import HowItWorksSteps from './HowItWorksSteps';
+
+<HowItWorksSteps${changed(v, d)}
+  steps={[
+    { title: 'Tell us your goals', text: 'A short call about your business.', detail: 'Day 1', icon: 'chat' },
+    { title: 'See the plan', text: 'A page plan and a fixed price.', detail: 'Day 3', icon: 'pen' },
+    { title: 'Go live', text: 'We launch and show you how to edit it.', detail: 'Week 4', icon: 'rocket' },
+  ]}
+/>`,
+  },
+  'booking-widget': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Pick a time that suits you.', buttonLabel: 'Book appointment', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Book online'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['services', 'Service[]', '4 services', '{ name, duration?, price? }.'],
+      ['times', 'string[]', '9 times', 'Times offered each open day, as shown.'],
+      ['closedDays', 'number[]', '[0]', 'Days of the week you are closed: 0 is Sunday, 6 is Saturday.'],
+      ['daysAhead', 'number', '60', 'How many days ahead people can book.'],
+      ['isTaken', '(date, time) => boolean', 'demo', 'Return true when a time is already taken.'],
+      ['note', 'string', '—', 'Small line under the services. Empty hides it.'],
+      ['buttonLabel', 'string', "'Book appointment'", 'Button text.'],
+      ['onBook', '(booking) => void | Promise', '—', 'Gets { service, date, time }. Throw to show an error. Without it the form only pretends.'],
+      ['locale', 'string', "'en-US'", 'Locale for month and day names.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v} center>
+        <BookingWidget onBook={undefined} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import BookingWidget from './BookingWidget';
+
+<BookingWidget${changed(v, d)}
+  services={[{ name: 'Check-up and clean', duration: '45 min', price: '$120' }]}
+  closedDays={[0, 6]}
+  isTaken={(date, time) => bookedTimes.has(\`\${date.toDateString()} \${time}\`)}
+  onBook={async ({ service, date, time }) => {
+    await fetch('/api/bookings', { method: 'POST', body: JSON.stringify({ service: service.name, date, time }) });
+  }}
+/>`,
+  },
+  'restaurant-menu': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Made in our kitchen, every day.', filters: true, buttonLabel: 'Book a table', theme: 'dark', accent: CLAY },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      { prop: 'filters', type: 'toggle', label: 'Dietary filters' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'The menu'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['categories', 'MenuCategory[]', '4 sections', '{ name, note?, items: [{ name, description?, price, tags?, featured? }] }. Tags: v, vg, gf, spicy.'],
+      ['filters', 'boolean', 'true', 'Shows the vegetarian, vegan and gluten free filters.'],
+      ['note', 'string', '—', 'Small line under the menu. Empty hides it.'],
+      ['buttonLabel', 'string', "'Book a table'", 'Button beside that line. Empty hides it.'],
+      ['buttonHref', 'string', "'#'", 'Where the button goes.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme. Both use flat colours.'],
+      ['accent', 'string', "'#D98E6E'", "Accent colour for the tab marker, chef's picks and button."],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <RestaurantMenu {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import RestaurantMenu from './RestaurantMenu';
+
+<RestaurantMenu${changed(v, d)}
+  categories={[
+    {
+      name: 'Starters',
+      items: [
+        { name: 'Grilled halloumi', description: 'Honey, thyme, lemon', price: '$14', tags: ['v', 'gf'] },
+        { name: 'Chili prawns', description: 'Garlic butter, sourdough', price: '$18', tags: ['spicy'], featured: true },
+      ],
+    },
+  ]}
+/>`,
+  },
+  'gallery-masonry': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Spaces we have built.', filters: true, theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'filters', type: 'toggle', label: 'Category pills' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Our work'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['images', 'GalleryImage[]', '10 artworks', '{ src?, alt?, title, category?, ratio?, color? }. Without src a flat artwork stands in.'],
+      ['filters', 'boolean', 'true', "Category pills made from the pictures' categories."],
+      ['allLabel', 'string', "'All'", 'Label of the pill that shows everything.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <GalleryMasonry {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import GalleryMasonry from './GalleryMasonry';
+
+<GalleryMasonry${changed(v, d)}
+  images={[
+    { src: '/work/kitchen.jpg', title: 'Oak kitchen', category: 'Kitchens', ratio: 1.3 },
+    { src: '/work/patio.jpg', title: 'Stone patio', category: 'Outdoor', ratio: 0.8 },
+  ]}
+/>`,
+  },
+  'not-found-page': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'This page took a wrong turn.', search: true, primaryLabel: 'Back to home', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'primaryLabel', type: 'text', label: 'Button' },
+      { prop: 'search', type: 'toggle', label: 'Search box' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['code', 'string', "'404'", 'The big number. Its middle digit becomes the ring.'],
+      ['title', 'string', '—', 'The heading.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['search', 'boolean', 'true', 'Shows a search box.'],
+      ['searchPlaceholder', 'string', "'Search the site'", 'Hint inside the search box.'],
+      ['searchAction', 'string', "'/search'", 'Where the search goes, as ?q=...'],
+      ['onSearch', '(query) => void', '—', 'Gets the search words instead of going to searchAction.'],
+      ...buttonRows,
+      ['links', 'PageLink[]', '4 links', '{ label, href }. Popular pages. Empty hides them.'],
+      ['linksLabel', 'string', "'Popular pages'", 'Label above those links.'],
+      heroHeight,
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <NotFoundPage onSearch={undefined} {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import NotFoundPage from './NotFoundPage';
+
+// In your router, show it for any unknown address
+<NotFoundPage${changed(v, d)}
+  links={[
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Blog', href: '/blog' },
+  ]}
+/>`,
+  },
+  'cookie-banner': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'We use cookies', layout: 'bar', acceptLabel: 'Accept all', theme: 'dark', accent: SAGE },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'acceptLabel', type: 'text', label: 'Accept button' },
+      { prop: 'layout', type: 'select', label: 'Layout', options: ['bar', 'card'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['title', 'string', "'We use cookies'", 'The heading.'],
+      ['text', 'string', '—', 'The paragraph, followed by the policy link.'],
+      ['policyLabel', 'string', "'Cookie policy'", 'Link text. Empty hides it.'],
+      ['policyHref', 'string', "'/cookies'", 'Where the policy link goes.'],
+      ['acceptLabel', 'string', "'Accept all'", 'Accept button text.'],
+      ['rejectLabel', 'string', "'Reject'", 'Reject button text.'],
+      ['settingsLabel', 'string', "'Preferences'", 'Button that opens the switches.'],
+      ['saveLabel', 'string', "'Save choices'", 'Button under the switches.'],
+      ['categories', 'CookieCategory[]', '4 kinds', '{ key, label, text?, required? }.'],
+      ['layout', "'bar' | 'card'", "'bar'", 'A wide bar, or a card in the bottom-left corner.'],
+      ['fixed', 'boolean', 'true', 'Pins it to the screen. Turn off to place it inside a positioned box.'],
+      ['delay', 'number', '600', 'Milliseconds before it slides up.'],
+      ['storageKey', 'string', "'cookie-consent'", 'localStorage key for the choice. Empty forgets it on reload.'],
+      ['reopenButton', 'boolean', 'true', 'A small cookie button to change the choice later.'],
+      ['onConsent', '(consent) => void', '—', 'Gets { necessary: true, analytics: false, ... }.'],
+      ...themeRows,
+      common,
+    ],
+    preview: (v) => <CookieDemo {...v} />,
+    usage: (v, d) => `import CookieBanner from './CookieBanner';
+
+// Put it once in your app layout
+<CookieBanner${changed(v, d)}
+  onConsent={(consent) => {
+    if (consent.analytics) loadAnalytics();
+  }}
+/>`,
+  },
+  'saas-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Northwind', theme: 'dark', accent: SAGE },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Northwind'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#B3C7A6'", 'One accent colour for every section.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={SaasTemplate} {...v} />,
+    usage: (v, d) => `import SaasTemplate from './SaasTemplate';
+
+// The whole page. Change the words inside SaasTemplate.jsx to fit your business.
+export default function Home() {
+  return <SaasTemplate${changed(v, d)} />;
+}`,
+  },
+  'agency-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Studio Atlas', theme: 'dark', accent: CLAY },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Studio Atlas'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#D98E6E'", 'One accent colour for every section.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={AgencyTemplate} {...v} />,
+    usage: (v, d) => `import AgencyTemplate from './AgencyTemplate';
+
+// The whole page. Change the words inside AgencyTemplate.jsx to fit your business.
+export default function Home() {
+  return <AgencyTemplate${changed(v, d)} />;
+}`,
+  },
+  'local-business-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Olive & Ash', theme: 'dark', accent: CLAY },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Olive & Ash'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#D98E6E'", 'One accent colour for every section.'],
+      heroHeight,
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={LocalBusinessTemplate} {...v} height="620px" />,
+    usage: (v, d) => `import LocalBusinessTemplate from './LocalBusinessTemplate';
+
+// The whole page. Change the words inside LocalBusinessTemplate.jsx to fit your business.
+export default function Home() {
+  return <LocalBusinessTemplate${changed(v, d)} />;
+}`,
   },
   'faq-stack': {
     section: true,
@@ -2237,11 +2578,25 @@ ${v.lines.map((l: string) => `    ${JSON.stringify(l)},`).join('\n')}
 
 export const categories: string[] = meta.categories;
 
-export const registry: RegistryItem[] = meta.items.map((m) => ({
-  ...m,
-  ...defs[m.slug],
-  files: [`${m.file}.jsx`, `${m.file}.css`].map((name) => ({ name, code: raw[`./components/${name}`] ?? '' })),
-}));
+/* A page template imports its sections as './Name'. Installed with shadcn, every component gets its own
+   folder (components/Name/Name.jsx), so the code people copy points one folder up: '../Name/Name'. */
+const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
+export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
+const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
+
+export const registry: RegistryItem[] = meta.items.map((m) => {
+  const js = raw[`./components/${m.file}.jsx`] ?? '';
+  const uses = sectionFiles(js).map((file) => meta.items.find((x) => x.file === file)?.slug).filter((x): x is string => Boolean(x));
+  return {
+    ...m,
+    ...defs[m.slug],
+    // Templates have no CSS file of their own; their sections bring theirs.
+    files: [`${m.file}.jsx`, `${m.file}.css`]
+      .filter((name) => raw[`./components/${name}`] !== undefined)
+      .map((name) => ({ name, code: linkSections(raw[`./components/${name}`]) })),
+    ...(uses.length ? { uses } : {}),
+  };
+});
 
 export const getItem = (slug: string) => registry.find((r) => r.slug === slug);
 
@@ -2265,8 +2620,8 @@ export function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR): { name
   if (f.lang === 'js' && f.styling === 'css') return item.files;
   const ext = f.lang === 'ts' ? 'tsx' : 'jsx';
   const dir = `${f.lang}-${f.styling}`;
-  const main = { name: `${item.file}.${ext}`, code: flavorRaw[`/flavors/${dir}/${item.file}.${ext}`] ?? '' };
-  return f.styling === 'css' ? [main, item.files[1]] : [main];
+  const main = { name: `${item.file}.${ext}`, code: linkSections(flavorRaw[`/flavors/${dir}/${item.file}.${ext}`] ?? '') };
+  return f.styling === 'css' ? [main, ...item.files.slice(1)] : [main];
 }
 
 export const installCommand = (slug: string, f: Flavor = DEFAULT_FLAVOR) => `npx shadcn@latest add ${SITE_URL}/r/${slug}${flavorSuffix(f)}.json`;
@@ -2275,6 +2630,30 @@ export function aiPrompt(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
   const list = filesFor(item, f);
   const files = list.map((x) => `--- ${x.name} ---\n${x.code.trim()}`).join('\n\n');
   const where = list.length > 1 ? `these ${list.length} files exactly as written, next to each other` : 'this file exactly as written';
+  if (item.uses?.length) {
+    const sections = item.uses.map((slug) => registry.find((r) => r.slug === slug)).filter((r): r is RegistryItem => Boolean(r));
+    return `Add the "${item.name}" page from CoderGallery (${SITE_URL}/components/${item.slug}) to my project.
+
+What it is: ${item.tagline}
+
+1. It is built from ${sections.length} CoderGallery sections. Add each one first, in its own folder (for example src/components/${sections[0].file}/), so the '../Name/Name' imports work:
+
+${sections.map((r) => `   npx shadcn@latest add ${SITE_URL}/r/${r.slug}${flavorSuffix(f)}.json`).join('\n')}
+
+   Or open each page (${sections.map((r) => `${SITE_URL}/components/${r.slug}`).join(', ')}) and copy its files.
+
+2. Then create src/components/${item.file}/${list[0].name} exactly as written:
+
+${files}
+
+3. Use it like this:
+
+${item.usage(item.defaults, item.defaults)}
+
+Notes:
+- Change the words in ${list[0].name} to fit my business; keep the section components as they are.
+- ${f.lang === 'ts' ? 'It is written in TypeScript; keep the types.' : 'If my project uses TypeScript, ask for the TypeScript version instead of converting it.'}`;
+  }
   const notes = [
     '- It has zero dependencies besides React, and it respects prefers-reduced-motion.',
     f.styling === 'tw'
