@@ -18,6 +18,7 @@ export function SiteFooter() {
     {
       title: 'CoderGallery',
       links: [
+        { label: 'Use with AI', to: '/ai' },
         { label: 'Blog', to: '/blog/', external: true },
         { label: 'Instagram', to: INSTAGRAM, external: true },
       ],

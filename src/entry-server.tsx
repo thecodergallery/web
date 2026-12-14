@@ -17,6 +17,7 @@ export function routes(): string[] {
     '/learn',
     ...courseIndex.flatMap((c) => [`/learn/${c.slug}`, ...c.modules.flatMap((m) => m.lessons.map((l) => `/learn/${c.slug}/${l.slug}`))]),
     '/playground',
+    '/ai',
     '/links',
   ];
 }

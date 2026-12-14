@@ -200,6 +200,7 @@
 @keyframes cg-fill { to { transform: scaleX(1); } }
 .cg-home .exh-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--h-line-2); color: var(--h-ink); transition: border-color 180ms, background-color 180ms; }
 .cg-home .exh-btn:hover { border-color: var(--h-ink); background: var(--h-sunk); }
+.cg-home .ic { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .86em; padding: .12em .42em; border-radius: 4px; background: var(--h-sunk); color: var(--h-ink); white-space: nowrap; }
 .cg-home .copy-h { display: inline-grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px; color: #CFCBC2; border: 1px solid rgb(236 232 223 / .14); transition: border-color 180ms, color 180ms; }
 .cg-home .copy-h:hover { color: #ECE8DF; border-color: rgb(236 232 223 / .4); }
 

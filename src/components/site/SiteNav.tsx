@@ -9,6 +9,7 @@ export const NAV = [
   { label: 'Components', to: '/components' },
   { label: 'Learn', to: '/learn' },
   { label: 'Playground', to: '/playground' },
+  { label: 'Use with AI', to: '/ai' },
   { label: 'Blog', to: '/blog/', external: true },
 ];
 
@@ -53,7 +54,7 @@ export function SiteNav() {
         <div className="flex items-center gap-1.5">
           <GitHubStars />
           <ThemeToggle />
-          <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn-primary hidden !min-h-[40px] !px-4 !py-2 !text-[14px] sm:inline-flex">
+          <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="btn-primary hidden !min-h-[40px] !px-4 !py-2 !text-[14px] lg:inline-flex">
             Follow @codergallery
           </a>
           <button className="grid h-10 w-10 place-items-center rounded-full md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Open menu" aria-expanded={open}>
