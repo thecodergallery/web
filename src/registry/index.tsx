@@ -1661,17 +1661,17 @@ export default function Home() {
   'local-business-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Olive & Ash', theme: 'dark', accent: CLAY },
+    defaults: { brand: 'Olive & Ash', theme: 'dark', accent: '#C3CE6C' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Olive & Ash'", 'Name shown in the navbar and the big footer wordmark.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#D98E6E'", 'One accent colour for every section.'],
-      heroHeight,
+      ['accent', 'string', "'#C3CE6C'", 'One accent colour for every section. Text on it turns dark or light by itself.'],
+      ['fonts', 'boolean', 'true', 'Load Fraunces, DM Sans and DM Mono from Google Fonts. Set false to use your own.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
-    preview: (v) => <TemplateDemo Page={LocalBusinessTemplate} {...v} height="620px" />,
+    preview: (v) => <TemplateDemo Page={LocalBusinessTemplate} {...v} />,
     usage: (v, d) => `import LocalBusinessTemplate from './LocalBusinessTemplate';
 
 // The whole page. Change the words inside LocalBusinessTemplate.jsx to fit your business.
