@@ -15,7 +15,6 @@ const ROOM_ICON: Record<string, LucideIcon> = {
   'Cards & UI': SquareStack,
   'Scroll & Cursor': MousePointer2,
 };
-const newCount = registry.filter((r) => r.isNew).length;
 
 /**
  * The library's side panel: a count, a row of room filters, search (press "/"),
@@ -130,7 +129,6 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
                 <Link to="/components" onClick={onNavigate} aria-current={allOn ? 'page' : undefined} className={`lib-link ${allOn ? 'is-on' : ''}`}>
                   <Boxes size={14} className="lib-link-icon" />
                   <span className="truncate">All components</span>
-                  {newCount > 0 && <span className="lib-badge">{newCount} new</span>}
                 </Link>
               </li>
               <li>
@@ -166,7 +164,6 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
                   <li key={`${g.title}-${slug}`}>
                     <Link to={`/components/${slug}`} onClick={onNavigate} aria-current={on ? 'page' : undefined} className={`lib-link ${on ? 'is-on' : ''}`}>
                       <span className="truncate">{r.name}</span>
-                      {r.isNew && <span className="lib-badge">New</span>}
                     </Link>
                   </li>
                 );

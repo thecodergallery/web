@@ -213,7 +213,7 @@ function ComponentDetail({ slug }: { slug: string }) {
       <Reveal i={1}>
         <div className="mt-7 flex items-center gap-3">
           <h1 className="lib-title">{item.name}</h1>
-          {item.isNew && <span className="lib-badge !text-[11px]">New</span>}
+          {item.isNew && <span className="lib-badge !ml-0 !text-[11px]">New</span>}
           <button
             type="button"
             onClick={() => toggle(item.slug)}

@@ -1254,7 +1254,7 @@ body:has(.quick-search[open]) {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  max-width: min(100%, 460px);
+  max-width: min(100%, 320px);
   height: 38px;
   padding: 0 4px 0 12px;
   border: 1px solid var(--h-line);
