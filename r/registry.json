@@ -3431,7 +3431,7 @@
       "name": "dental-clinic-template",
       "type": "registry:component",
       "title": "Dental Clinic Website",
-      "description": "A whole site for a dental clinic, with its own sections: a floating navbar, video hero with the next free slot, treatment tabs, the first visit, a day and time booking picker, reviews, insurers and live hours.",
+      "description": "A whole site for a calm modern dental studio, with its own sections: a photo hero that opens to full width, a treatment finder, a pinned studio tour, a live shade guide, honest fees, reviews, a day and time booking picker and live hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/dental-clinic-template",
       "categories": [
@@ -3453,7 +3453,7 @@
       "name": "dental-clinic-template-ts",
       "type": "registry:component",
       "title": "Dental Clinic Website (TypeScript + CSS)",
-      "description": "A whole site for a dental clinic, with its own sections: a floating navbar, video hero with the next free slot, treatment tabs, the first visit, a day and time booking picker, reviews, insurers and live hours.",
+      "description": "A whole site for a calm modern dental studio, with its own sections: a photo hero that opens to full width, a treatment finder, a pinned studio tour, a live shade guide, honest fees, reviews, a day and time booking picker and live hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/dental-clinic-template",
       "categories": [
@@ -3475,7 +3475,7 @@
       "name": "dental-clinic-template-tw",
       "type": "registry:component",
       "title": "Dental Clinic Website (JavaScript + Tailwind CSS)",
-      "description": "A whole site for a dental clinic, with its own sections: a floating navbar, video hero with the next free slot, treatment tabs, the first visit, a day and time booking picker, reviews, insurers and live hours.",
+      "description": "A whole site for a calm modern dental studio, with its own sections: a photo hero that opens to full width, a treatment finder, a pinned studio tour, a live shade guide, honest fees, reviews, a day and time booking picker and live hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/dental-clinic-template",
       "categories": [
@@ -3493,7 +3493,7 @@
       "name": "dental-clinic-template-ts-tw",
       "type": "registry:component",
       "title": "Dental Clinic Website (TypeScript + Tailwind CSS)",
-      "description": "A whole site for a dental clinic, with its own sections: a floating navbar, video hero with the next free slot, treatment tabs, the first visit, a day and time booking picker, reviews, insurers and live hours.",
+      "description": "A whole site for a calm modern dental studio, with its own sections: a photo hero that opens to full width, a treatment finder, a pinned studio tour, a live shade guide, honest fees, reviews, a day and time booking picker and live hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/dental-clinic-template",
       "categories": [
