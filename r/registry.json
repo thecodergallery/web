@@ -4,6 +4,150 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "kinetic-knot",
+      "type": "registry:component",
+      "title": "Kinetic Knot",
+      "description": "A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kinetic-knot",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KineticKnot/KineticKnot.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-knot-ts",
+      "type": "registry:component",
+      "title": "Kinetic Knot (TypeScript + CSS)",
+      "description": "A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kinetic-knot",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KineticKnot/KineticKnot.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-knot-tw",
+      "type": "registry:component",
+      "title": "Kinetic Knot (JavaScript + Tailwind CSS)",
+      "description": "A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kinetic-knot",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KineticKnot/KineticKnot.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-knot-ts-tw",
+      "type": "registry:component",
+      "title": "Kinetic Knot (TypeScript + Tailwind CSS)",
+      "description": "A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kinetic-knot",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KineticKnot/KineticKnot.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "silk-current",
+      "type": "registry:component",
+      "title": "Silk Current",
+      "description": "Two flowing ribbons of light that bend toward your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/silk-current",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SilkCurrent/SilkCurrent.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "silk-current-ts",
+      "type": "registry:component",
+      "title": "Silk Current (TypeScript + CSS)",
+      "description": "Two flowing ribbons of light that bend toward your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/silk-current",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SilkCurrent/SilkCurrent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "silk-current-tw",
+      "type": "registry:component",
+      "title": "Silk Current (JavaScript + Tailwind CSS)",
+      "description": "Two flowing ribbons of light that bend toward your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/silk-current",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SilkCurrent/SilkCurrent.jsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "silk-current-ts-tw",
+      "type": "registry:component",
+      "title": "Silk Current (TypeScript + Tailwind CSS)",
+      "description": "Two flowing ribbons of light that bend toward your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/silk-current",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SilkCurrent/SilkCurrent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "terminal-hero",
       "type": "registry:component",
       "title": "Terminal Hero",
