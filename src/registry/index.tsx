@@ -1682,17 +1682,17 @@ export default function Home() {
   'law-firm-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Hale & Mercer', theme: 'dark', accent: '#D6B477' },
+    defaults: { brand: 'Hale & Mercer', theme: 'dark', accent: '#B8432C' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
-      ['brand', 'string', "'Hale & Mercer'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['brand', 'string', "'Hale & Mercer'", 'Firm name, used in the navbar, the seal and the big footer wordmark.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#D6B477'", 'One accent colour for every section.'],
-      heroHeight,
+      ['accent', 'string', "'#B8432C'", 'One accent colour for the seal, stamps and buttons.'],
+      ['fonts', 'boolean', 'true', 'Load Libre Caslon and Hanken Grotesk from Google Fonts. Set false to use your own.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
-    preview: (v) => <TemplateDemo Page={LawFirmTemplate} {...v} height="620px" />,
+    preview: (v) => <TemplateDemo Page={LawFirmTemplate} {...v} />,
     usage: (v, d) => `import LawFirmTemplate from './LawFirmTemplate';
 
 // The whole page. Change the words inside LawFirmTemplate.jsx to fit your firm.
