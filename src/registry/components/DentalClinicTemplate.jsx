@@ -1,104 +1,416 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './DentalClinicTemplate.css';
 
 /**
- * DentalClinicTemplate — a whole site for a dental clinic, with sections made
- * only for it: a floating rounded navbar with an emergency line, a hero with a
- * video (or soft moving light) and the next free slot, treatments in tabs
- * with prices, a first visit timeline, a day and time booking picker, the
- * dentists, a rating summary with reviews, accepted insurance, opening hours
- * that show whether the clinic is open now, and a rounded footer. Change the
- * words right here to fit your clinic. Dark or light theme, one accent colour.
- * Zero dependencies.
+ * DentalClinicTemplate — a whole site for a dental clinic, set up like a calm
+ * modern studio in porcelain white and cobalt, with sections made only for
+ * it: a floating pill navbar that knows if the clinic is open, a big type
+ * hero whose photo widens to the full page as you scroll, a ticker of
+ * insurers, a "what brings you in?" treatment finder, a pinned story about
+ * the rooms, a whitening shade guide you can play with, numbers that count
+ * up, the team, fees with a membership toggle, reviews, a booking card with
+ * real days and free times, questions and answers, and a footer whose
+ * wordmark fills the full width. Change the words and photos right here.
+ * Dark or light theme, one accent colour. Zero dependencies.
+ *
+ * Photos: Unsplash (free under the Unsplash License, no credit needed),
+ * loaded from Unsplash's CDN at the size each slot needs. Replace the ids in
+ * PHOTO with your own, or swap photo() for your own image URLs.
+ * Fonts: Funnel Display and Funnel Sans from Google Fonts (set fonts={false}
+ * to load your own).
  */
 
-const TREATMENTS = {
-  General: [
-    {
-      name: 'Check-up and clean',
-      text: 'A full exam, X-rays when needed and a gentle hygienist clean.',
-      price: '$95',
-      time: '45 min',
-    },
-    { name: 'White fillings', text: 'Tooth-coloured fillings that match your smile.', price: '$140', time: '30 min' },
-    { name: 'Root canal', text: 'Calm, numbed treatment that saves the tooth.', price: '$690', time: '90 min' },
-  ],
-  Cosmetic: [
-    { name: 'Teeth whitening', text: 'Custom trays and a whiter smile in two weeks.', price: '$390', time: '2 visits' },
-    {
-      name: 'Clear aligners',
-      text: 'Straighter teeth with nearly invisible aligners.',
-      price: '$2,900',
-      time: '6 to 12 months',
-    },
-    { name: 'Veneers', text: 'Thin porcelain shells, shaped by hand for you.', price: '$850', time: 'per tooth' },
-  ],
-  Children: [
-    { name: 'First visit', text: 'A fun ride in the chair and a count of every tooth.', price: 'Free', time: '20 min' },
-    {
-      name: 'Fissure sealants',
-      text: 'A clear coat that keeps back teeth safe from decay.',
-      price: '$45',
-      time: 'per tooth',
-    },
-    { name: 'Kids check-up', text: 'Exam, clean and a sticker on the way out.', price: '$60', time: '30 min' },
+const PHOTO = {
+  hero: '1777331903190-341a3dd0441b',
+  chair: '1728342057953-94bfad8f0e7e',
+  room: '1629909613654-28e377c37b09',
+  plant: '1603472218083-7a8eb036e840',
+  lounge: '1637665759389-41818b867562',
+  mirror: '1698749778813-ad5f2814e50f',
+  tools: '1606811856475-5e6fcdc6e509',
+  implant: '1771442873035-474765b40ac6',
+  aligner: '1777793636393-a0fec488f3fb',
+  smile: '1654373535457-383a0a4d00f9',
+  checkup: '1663755489920-5e09f66d011a',
+  child: '1631051103633-24959376b92d',
+  mei: '1758600587683-d86675a2f6e9',
+  daniel: '1758691463582-11aea602cd4a',
+  arjun: '1612349317150-e413f6a5b16d',
+  clara: '1559839734-2b71ea197ec2',
+  hannah: '1489278353717-f64c6ee8a4d2',
+  amara: '1684607632599-748b1792a116',
+};
+
+const WIDTHS = [480, 800, 1200, 1800, 2400];
+
+/** One Unsplash photo at a given width (and an optional height for a fixed crop). */
+function photo(id, w, h) {
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=78&w=${w}${h ? `&h=${h}` : ''}`;
+}
+function srcSet(id, max = 2400) {
+  return WIDTHS.filter((w) => w <= max)
+    .map((w) => `${photo(id, w)} ${w}w`)
+    .join(', ');
+}
+
+const PHONE = '+1 (604) 555-0142';
+const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
+const ZONE = 'America/Vancouver';
+const STREET = '1180 Marine Drive, second floor';
+const CITY = 'North Vancouver, BC V7P 1S8';
+
+const NAV = [
+  { label: 'Treatments', href: '#dc-treatments' },
+  { label: 'The studio', href: '#dc-studio' },
+  { label: 'Team', href: '#dc-team' },
+  { label: 'Fees', href: '#dc-fees' },
+  { label: 'Visit', href: '#dc-visit' },
+];
+
+/** Opening hours in minutes from midnight, Sunday first. null is closed. */
+const HOURS = [null, [480, 1140], [480, 1140], [480, 1140], [480, 1140], [480, 1020], [540, 900]];
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const INSURERS = [
+  'Pacific Blue Cross',
+  'Sun Life',
+  'Manulife',
+  'Canada Life',
+  'Green Shield',
+  'Desjardins',
+  'Great-West',
+  'Equitable',
+];
+
+const REASONS = [
+  {
+    key: 'checkup',
+    label: 'A check-up',
+    title: 'Check-up and clean',
+    text: 'A full exam, a gentle clean with our hygienist and photos of every tooth, so you see exactly what we see.',
+    time: '50 min',
+    price: '$145',
+    plan: 'Included',
+    photo: PHOTO.checkup,
+    alt: 'A dentist in blue gloves checking a smiling man’s teeth in a bright room',
+  },
+  {
+    key: 'pain',
+    label: 'A toothache',
+    title: 'Same-day emergency visit',
+    text: 'Call before 11 and we will see you today. We find the cause, stop the pain and talk you through every option first.',
+    time: '30 min',
+    price: '$95',
+    plan: '$0',
+    photo: PHOTO.tools,
+    alt: 'A dental mirror and a probe resting on a white surface',
+  },
+  {
+    key: 'whiter',
+    label: 'Whiter teeth',
+    title: 'Whitening, made to measure',
+    text: 'Custom trays you wear at home and one visit to check the shade. Most people go six to eight shades lighter.',
+    time: '2 visits',
+    price: '$420',
+    plan: '$336',
+    photo: PHOTO.smile,
+    alt: 'A close-up of a smile with even, white teeth',
+  },
+  {
+    key: 'straighter',
+    label: 'Straighter teeth',
+    title: 'Clear aligners',
+    text: 'A 3D scan instead of moulds, a preview of your new smile before you start, and aligners almost nobody notices.',
+    time: '6 to 14 months',
+    price: 'from $3,200',
+    plan: 'from $2,880',
+    photo: PHOTO.aligner,
+    alt: 'A woman pressing a clear aligner onto her upper teeth',
+  },
+  {
+    key: 'missing',
+    label: 'A missing tooth',
+    title: 'Implants and crowns',
+    text: 'A titanium root and a porcelain crown, shaped in our own lab and matched to the teeth around it.',
+    time: '3 visits',
+    price: 'from $3,900',
+    plan: 'from $3,510',
+    photo: PHOTO.implant,
+    alt: 'A gloved hand holding a dental implant with its porcelain crown',
+  },
+  {
+    key: 'child',
+    label: 'My child’s visit',
+    title: 'Dentistry for children',
+    text: 'A ride up and down in the chair, a count of every tooth and a sticker on the way out. Under fives come free.',
+    time: '30 min',
+    price: '$70',
+    plan: 'Included',
+    photo: PHOTO.child,
+    alt: 'A smiling boy giving a thumbs up from the dental chair',
+  },
+  {
+    key: 'nervous',
+    label: 'I’m nervous',
+    title: 'Calm care, at your pace',
+    text: 'A longer first visit with no treatment at all, just a chat. Lift a hand and we stop. Gentle sedation if you would like it.',
+    time: '45 min',
+    price: 'Free',
+    plan: 'Free',
+    photo: PHOTO.plant,
+    alt: 'A quiet corner with a leather chair and a tall green plant',
+  },
+];
+
+const COMFORTS = [
+  {
+    title: 'Rooms with windows',
+    text: 'Every treatment room looks out over trees, not a wall. Daylight is calmer, and it helps us match the shade of a crown.',
+    photo: PHOTO.chair,
+    alt: 'A white dental chair in a bright room with a tall window',
+  },
+  {
+    title: 'A lounge, not a waiting room',
+    text: 'Fresh coffee, soft chairs and no television. Most people wait less than five minutes, but you will not mind if you do.',
+    photo: PHOTO.lounge,
+    alt: 'Two pale blue armchairs and a potted plant against a soft blue wall',
+  },
+  {
+    title: 'Lift a hand and we stop',
+    text: 'We agree a signal before we begin. Raise your hand and everything pauses, no questions asked, for as long as you need.',
+    photo: PHOTO.room,
+    alt: 'A tidy treatment room with a dental chair and white cabinets',
+  },
+  {
+    title: 'Numbing that does not sting',
+    text: 'A cool gel first, then a slow, warmed anaesthetic. Most patients tell us they never felt the needle at all.',
+    photo: PHOTO.mirror,
+    alt: 'A dental mirror held up in front of a softly blurred dental chair',
+  },
+];
+
+/** The classic shade guide, lightest first. */
+const SHADES = [
+  { name: 'B1', hex: '#f4efe2' },
+  { name: 'A1', hex: '#f0e7d3' },
+  { name: 'B2', hex: '#ece0c7' },
+  { name: 'D2', hex: '#e8ddca' },
+  { name: 'A2', hex: '#e9d9bb' },
+  { name: 'C1', hex: '#e5dac6' },
+  { name: 'C2', hex: '#dfd1b5' },
+  { name: 'D4', hex: '#ddcca9' },
+  { name: 'A3', hex: '#e1c99f' },
+  { name: 'D3', hex: '#dacaad' },
+  { name: 'B3', hex: '#dfc495' },
+  { name: 'A3.5', hex: '#d8bb8d' },
+  { name: 'B4', hex: '#d6b683' },
+  { name: 'C3', hex: '#cfbd9b' },
+  { name: 'A4', hex: '#ccae7f' },
+  { name: 'C4', hex: '#c2a984' },
+];
+
+/** Six front teeth along a gentle smile line: x, width, height, drop. */
+// Six upper front teeth: canine, lateral, central, central, lateral, canine.
+// x and w place each tooth, b is the biting edge, gum is the top of the gum arch over it.
+const TEETH = [
+  { x: 14, w: 54, b: 128, gum: 30, canine: true },
+  { x: 72, w: 56, b: 126, gum: 37, canine: false },
+  { x: 132, w: 68, b: 146, gum: 31, canine: false },
+  { x: 204, w: 68, b: 146, gum: 31, canine: false },
+  { x: 276, w: 56, b: 126, gum: 37, canine: false },
+  { x: 336, w: 54, b: 128, gum: 30, canine: true },
+];
+
+const FACTS = [
+  { value: 18, decimals: 0, suffix: '', label: 'Years on Marine Drive' },
+  { value: 12400, decimals: 0, suffix: '+', label: 'Patients who call us their dentist' },
+  { value: 4.9, decimals: 1, suffix: '', label: 'Average from 1,240 reviews' },
+  { value: 97, decimals: 0, suffix: '%', label: 'Seen the same day they called in pain' },
+];
+
+const TEAM = [
+  { name: 'Dr Mei Tan', role: 'Principal dentist', good: 'Nervous patients and second opinions', photo: PHOTO.mei },
+  { name: 'Dr Daniel Reyes', role: 'Implant dentist', good: 'Implants, crowns and bridges', photo: PHOTO.daniel },
+  { name: 'Dr Arjun Mehta', role: 'Orthodontist', good: 'Clear aligners for grown-ups', photo: PHOTO.arjun },
+  { name: 'Clara Novak', role: 'Hygienist', good: 'Deep cleans and fresh starts', photo: PHOTO.clara },
+];
+
+const FEES = [
+  { name: 'New patient exam and X-rays', price: 145, plan: 0 },
+  { name: 'Hygienist clean', price: 120, plan: 0 },
+  { name: 'Emergency visit', price: 95, plan: 0 },
+  { name: 'White filling', price: 180, plan: 162 },
+  { name: 'Whitening, home kit', price: 420, plan: 336 },
+  { name: 'Porcelain crown', price: 1350, plan: 1215 },
+];
+
+const PLAN = {
+  name: 'Studio Plan',
+  price: 24,
+  items: [
+    'Two check-ups and cleans a year',
+    'All X-rays and emergency visits',
+    '10% off treatment, 20% off whitening',
+    'Cancel any month, no forms',
   ],
 };
 
-const STEPS = [
-  { title: 'Book online', text: 'Pick a time that suits you. It takes one minute.' },
-  { title: 'A warm welcome', text: 'Coffee, Wi-Fi and a short chat about what worries you.' },
-  { title: 'Your check-up', text: 'A full exam with photos so you see what we see.' },
-  { title: 'A clear plan', text: 'Options and prices in writing before any treatment.' },
-];
-
-const TIMES = ['9:00', '10:20', '11:40', '1:30', '2:50', '4:10'];
-
-const DENTISTS = [
-  { initials: 'SL', name: 'Dr Sara Lind', role: 'Principal dentist', note: 'Nervous patients' },
-  { initials: 'RK', name: 'Dr Ravi Kumar', role: 'Implant dentist', note: 'Implants and crowns' },
-  { initials: 'MO', name: 'Dr Mia Okafor', role: 'Orthodontist', note: 'Clear aligners' },
-  { initials: 'TB', name: 'Tom Byrne', role: 'Hygienist', note: 'Deep cleans' },
-];
-
 const STARS = [
-  { stars: 5, share: 88 },
-  { stars: 4, share: 9 },
-  { stars: 3, share: 2 },
+  { stars: 5, share: 91 },
+  { stars: 4, share: 7 },
+  { stars: 3, share: 1 },
   { stars: 2, share: 1 },
   { stars: 1, share: 0 },
 ];
 
 const REVIEWS = [
   {
-    text: 'I have been scared of dentists for twenty years. Dr Lind was so patient that I actually booked my next visit on the way out.',
+    text: 'I had not been to a dentist in eleven years. Dr Tan spent the first visit just talking, and I booked my clean on the way out.',
     name: 'Hannah W.',
+    meta: 'Patient since 2023',
+    photo: PHOTO.hannah,
   },
   {
-    text: 'Clear prices before anything started, and my kids now ask when they can go back. That says it all.',
-    name: 'Carlos M.',
+    text: 'Clear prices before anything started and a room with a view of the trees. My kids now ask when they can go back.',
+    name: 'Amara O.',
+    meta: 'Family plan',
+    photo: PHOTO.amara,
   },
   {
-    text: 'Booked online at 8 am with toothache and was out of pain by lunch. Friendly, quick and spotless.',
-    name: 'Grace P.',
+    text: 'Called at 8 with a cracked molar, sat in the chair at 10:20 and was back at work by lunch. Calm, quick and kind.',
+    name: 'Ravi S.',
+    meta: 'Emergency visit',
+    photo: '',
   },
 ];
 
-const INSURERS = ['Delta Dental', 'Cigna', 'MetLife', 'Aetna', 'Guardian', 'Humana', 'United Concordia'];
-
-const HOURS = [
-  { day: 'Sunday', open: null, close: null },
-  { day: 'Monday', open: 8, close: 18 },
-  { day: 'Tuesday', open: 8, close: 18 },
-  { day: 'Wednesday', open: 8, close: 20 },
-  { day: 'Thursday', open: 8, close: 18 },
-  { day: 'Friday', open: 8, close: 16 },
-  { day: 'Saturday', open: 9, close: 13 },
+const FAQ = [
+  {
+    q: 'Do you take new patients?',
+    a: 'Yes, every week. Book online or call, and we will find you a first visit within seven days, usually sooner.',
+  },
+  {
+    q: 'Do you bill my insurance directly?',
+    a: 'We send the claim for you with most plans, so you only pay your share on the day. Bring your plan card to the first visit.',
+  },
+  {
+    q: 'I am very nervous. What happens first?',
+    a: 'A free 45 minute visit with no treatment. We talk, show you the room and agree a stop signal. You decide what happens next.',
+  },
+  {
+    q: 'How much does a check-up cost?',
+    a: 'A new patient exam with X-rays is $145, and a clean with our hygienist is $120. Both are included in the Studio Plan.',
+  },
+  {
+    q: 'Can I come in the evening?',
+    a: 'We are open until 7 pm Monday to Thursday and on Saturday mornings, so you rarely need to miss work or school.',
+  },
 ];
 
-const hour = (h) => `${h > 12 ? h - 12 : h} ${h >= 12 ? 'pm' : 'am'}`;
+const SLOTS = ['8:00', '9:10', '10:20', '11:40', '1:30', '2:50', '4:10', '5:30'];
 
-function useReveal(root) {
+const FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap';
+
+function useFonts(on) {
+  useEffect(() => {
+    if (!on || document.querySelector(`link[href="${FONTS_URL}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = FONTS_URL;
+    document.head.appendChild(link);
+  }, [on]);
+}
+
+/** Dark or light text for a background colour, whichever reads better. */
+function textOn(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return '#ffffff';
+  const n = parseInt(m[1], 16);
+  const lin = (c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const l = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return l > 0.4 ? '#0d1626' : '#ffffff';
+}
+
+/** A time of day in minutes, written like "7 pm" or "10:20 am". */
+function clock(m) {
+  const h = Math.floor(m / 60);
+  return `${((h + 11) % 12) + 1}${m % 60 ? `:${String(m % 60).padStart(2, '0')}` : ''} ${h >= 12 ? 'pm' : 'am'}`;
+}
+
+/** Minutes from midnight for a slot like "1:30" (times before 8 are afternoon). */
+function slotMinutes(slot) {
+  const [h, m] = slot.split(':').map(Number);
+  return (h < 8 ? h + 12 : h) * 60 + m;
+}
+function slotLabel(slot) {
+  return clock(slotMinutes(slot));
+}
+
+/** The next open days, starting today. */
+function openDays(now, count) {
+  const days = [];
+  for (let i = 0; days.length < count && i < 30; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    if (!HOURS[d.getDay()]) continue;
+    days.push({
+      key: d.toDateString(),
+      offset: i,
+      weekday: d.getDay(),
+      date: d.getDate(),
+      month: d.toLocaleString('en-US', { month: 'short' }),
+    });
+  }
+  return days;
+}
+
+/** The times on a day, and whether each one is already booked. */
+function daySlots(day, now) {
+  const hours = HOURS[day.weekday];
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  return SLOTS.filter((s) => hours && slotMinutes(s) >= hours[0] && slotMinutes(s) + 50 <= hours[1]).map((s) => {
+    const seed = (day.date * 37 + slotMinutes(s) * 11 + day.weekday * 5) % 7;
+    const past = day.offset === 0 && slotMinutes(s) < nowMin + 60;
+    return { slot: s, taken: past || seed === 0 || seed === 3 };
+  });
+}
+
+function dayName(day) {
+  if (day.offset === 0) return 'Today';
+  if (day.offset === 1) return 'Tomorrow';
+  return DAY_NAMES[day.weekday];
+}
+
+/** Whether the clinic is open right now, in its own time zone. */
+function useClinicClock() {
+  const [now, setNow] = useState(null);
+  useEffect(() => {
+    setNow(new Date());
+    const id = window.setInterval(() => setNow(new Date()), 30000);
+    return () => window.clearInterval(id);
+  }, []);
+  if (!now) return { now, known: false, open: false, weekday: -1, note: '' };
+  const parts = new Intl.DateTimeFormat('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    weekday: 'short',
+    hourCycle: 'h23',
+    timeZone: ZONE,
+  }).formatToParts(now);
+  const get = (t) => parts.find((p) => p.type === t)?.value ?? '';
+  const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const minutes = Number(get('hour')) * 60 + Number(get('minute'));
+  const hours = HOURS[weekday];
+  const open = !!hours && minutes >= hours[0] && minutes < hours[1];
+  const note = open && hours ? `Open until ${clock(hours[1])}` : 'Closed now';
+  return { now, known: true, open, weekday, note };
+}
+
+/** Adds data-shown to [data-reveal] elements the first time they scroll into view. */
+function useReveal(root, scrollContainer) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -116,441 +428,978 @@ function useReveal(root) {
           }
         });
       },
-      { threshold: 0.15 },
+      { root: scrollContainer?.current ?? null, threshold: 0.12 },
     );
     items.forEach((i) => io.observe(i));
     return () => io.disconnect();
-  }, [root]);
+  }, [root, scrollContainer]);
+}
+
+/**
+ * Writes --dc-p on every [data-scroll] element once per frame: 0 when the
+ * element's top meets the bottom of the view, 1 when its bottom leaves the top.
+ * Also reports whether the page has scrolled, for the navbar.
+ */
+function useScrollProgress(root, scrollContainer, onScrolled) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const target = scrollContainer?.current ?? window;
+    const items = Array.from(el.querySelectorAll('[data-scroll]'));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const view = target instanceof Window ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
+      onScrolled((target instanceof Window ? window.scrollY : target.scrollTop) > 24);
+      items.forEach((item) => {
+        if (still.matches) {
+          item.style.setProperty('--dc-p', '1');
+          return;
+        }
+        const r = item.getBoundingClientRect();
+        const p = (view.top + view.height - r.top) / (view.height + r.height);
+        item.style.setProperty('--dc-p', Math.min(1, Math.max(0, p)).toFixed(4));
+      });
+    };
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    target.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      target.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
+  }, [root, scrollContainer, onScrolled]);
+}
+
+/** A number that counts up once it scrolls into view. */
+function Count({ value, decimals, suffix, scrollContainer }) {
+  const ref = useRef(null);
+  const [n, setN] = useState(value);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    setN(0);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        let begin = -1;
+        const tick = (t) => {
+          if (begin < 0) begin = t;
+          const p = Math.min(1, Math.max(0, (t - begin) / 1700));
+          setN(value * (1 - Math.pow(1 - p, 4)));
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { root: scrollContainer?.current ?? null, threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value, scrollContainer]);
+  return (
+    <span ref={ref}>
+      {Math.max(0, n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+      {suffix}
+    </span>
+  );
+}
+
+/** A small porcelain tooth for the logo. */
+function Mark() {
+  return (
+    <svg className="dental-template__mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M9.5 4.5c2.6 0 4 1.4 6.5 1.4s3.9-1.4 6.5-1.4c4 0 6 3.2 6 7.2 0 4.6-2.2 7.4-3.2 11.6-.7 2.9-1.3 5.2-3.1 5.2-2.4 0-2.2-6.9-6.2-6.9s-3.8 6.9-6.2 6.9c-1.8 0-2.4-2.3-3.1-5.2-1-4.2-3.2-7-3.2-11.6 0-4 2-7.2 6-7.2Z" />
+    </svg>
+  );
+}
+
+/** A wordmark that fills its row exactly, whatever the name. */
+function Wordmark({ text }) {
+  const ref = useRef(null);
+  const [box, setBox] = useState('0 -80 1000 100');
+  useLayoutEffect(() => {
+    const fit = () => {
+      const b = ref.current?.getBBox();
+      if (b && b.width) setBox(`${b.x} ${b.y} ${b.width} ${b.height}`);
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+  }, [text]);
+  return (
+    <svg className="dental-template__wordmark" viewBox={box} aria-hidden="true">
+      <text ref={ref} x="0" y="0">
+        {text}
+      </text>
+    </svg>
+  );
+}
+
+/** Six front teeth in one shade. */
+function toothPath({ x, w, b, canine }) {
+  const top = 10;
+  const inset = w * 0.06;
+  const left = x + inset;
+  const right = x + w - inset;
+  if (canine) {
+    const mid = x + w / 2;
+    return `M${x} ${top} H${x + w} C${right + 2} ${b - 46} ${right} ${b - 14} ${mid + 9} ${b + 1} Q${mid} ${b + 8} ${mid - 9} ${b + 1} C${left} ${b - 14} ${left - 2} ${b - 46} ${x} ${top} Z`;
+  }
+  const r = w * 0.3;
+  return `M${x} ${top} H${x + w} C${right + 2} ${b - r * 2} ${right} ${b} ${right - r} ${b} Q${x + w / 2} ${b + 3} ${left + r} ${b} C${left} ${b} ${left - 2} ${b - r * 2} ${x} ${top} Z`;
+}
+
+const GUM_TOP = 'M0 46 C2 14 70 0 202 0 C334 0 402 14 404 46';
+const TEETH_CLIP = `${GUM_TOP} V160 H0 Z`;
+
+function gumPath() {
+  const edge = 46;
+  const papilla = 56;
+  let d = GUM_TOP;
+  for (let i = TEETH.length - 1; i >= 0; i--) {
+    const t = TEETH[i];
+    const startX = i === TEETH.length - 1 ? 404 : t.x + t.w + 2;
+    const endX = i === 0 ? 0 : t.x - 2;
+    const startY = i === TEETH.length - 1 ? edge : papilla;
+    const endY = i === 0 ? edge : papilla;
+    if (i === TEETH.length - 1) d += ` L${startX} ${startY}`;
+    d += ` Q${t.x + t.w / 2} ${2 * t.gum - papilla} ${endX} ${endY}`;
+  }
+  return `${d} Z`;
+}
+
+const GUM = gumPath();
+
+function Teeth({ hex, name }) {
+  return (
+    <svg
+      className="dental-template__teeth"
+      viewBox="0 0 404 160"
+      role="img"
+      aria-label={`Six front teeth in shade ${name}`}
+    >
+      <defs>
+        <clipPath id="dental-template-teeth-clip">
+          <path d={TEETH_CLIP} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#dental-template-teeth-clip)">
+        {TEETH.map((t, i) => (
+          <g key={i}>
+            <path className="dental-template__tooth" style={{ fill: hex }} d={toothPath(t)} />
+            <path
+              className="dental-template__edge"
+              d={`M${t.x + t.w * 0.2} ${t.b - 16} Q${t.x + t.w / 2} ${t.b - 8} ${t.x + t.w * 0.8} ${t.b - 16}`}
+            />
+            <path
+              className="dental-template__shine"
+              d={`M${t.x + t.w * 0.26} ${t.gum + 26} Q${t.x + t.w * 0.2} ${(t.gum + t.b) / 2} ${t.x + t.w * 0.3} ${t.b - 26}`}
+            />
+          </g>
+        ))}
+      </g>
+      <path className="dental-template__gum" d={GUM} />
+    </svg>
+  );
 }
 
 export default function DentalClinicTemplate({
-  brand = 'Brightside Dental',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#8CC7B5',
-  video = '',
-  height = '100svh',
+  brand = 'Porcelain',
+  theme = 'light',
+  accent = '#2B4BD8',
+  fonts = true,
   scrollContainer,
   className = '',
 }) {
   const root = useRef(null);
+  const booking = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [tab, setTab] = useState('General');
-  const [day, setDay] = useState(0);
-  const [time, setTime] = useState('');
-  const [booked, setBooked] = useState(false);
-  const [now, setNow] = useState(null);
-  useReveal(root);
+  const [reason, setReason] = useState(0);
+  const [comfort, setComfort] = useState(0);
+  const [start, setStart] = useState(8);
+  const [days, setDays] = useState(10);
+  const [plan, setPlan] = useState(false);
+  const [dayKey, setDayKey] = useState('');
+  const [slot, setSlot] = useState('');
+  const [visitReason, setVisitReason] = useState(REASONS[0].key);
+  const [sent, setSent] = useState('');
+  const clinic = useClinicClock();
+  useFonts(fonts);
+  useReveal(root, scrollContainer);
+  useScrollProgress(root, scrollContainer, setScrolled);
 
+  // Close the phone menu with Escape.
   useEffect(() => {
-    setNow(new Date());
-    const id = window.setInterval(() => setNow(new Date()), 60000);
-    return () => window.clearInterval(id);
-  }, []);
+    if (!menu) return;
+    const key = (e) => e.key === 'Escape' && setMenu(false);
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [menu]);
 
+  // The comfort in the middle of the view is the one shown in the pinned photo.
   useEffect(() => {
-    const target = scrollContainer?.current ?? window;
-    const read = () => setScrolled((target instanceof Window ? target.scrollY : target.scrollTop) > 24);
-    read();
-    target.addEventListener('scroll', read, { passive: true });
-    return () => target.removeEventListener('scroll', read);
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const items = Array.from(el.querySelectorAll('[data-comfort]'));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setComfort(Number(e.target.dataset.comfort));
+        });
+      },
+      { root: scrollContainer?.current ?? null, rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((i) => io.observe(i));
+    return () => io.disconnect();
   }, [scrollContainer]);
 
-  // the next five days the clinic is open, starting today
-  const days = useMemo(() => {
-    const out = [];
-    const d = new Date(now ?? Date.UTC(2026, 0, 5));
-    while (out.length < 5) {
-      if (HOURS[d.getDay()].open !== null) {
-        out.push({
-          label:
-            out.length === 0 && now && d.toDateString() === now.toDateString()
-              ? 'Today'
-              : d.toLocaleDateString('en-US', { weekday: 'short' }),
-          date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        });
-      }
-      d.setDate(d.getDate() + 1);
-    }
-    return out;
-  }, [now]);
+  const calendar = clinic.now ? openDays(clinic.now, 10) : [];
+  const freeDay = calendar.find((d) => clinic.now && daySlots(d, clinic.now).some((s) => !s.taken));
+  const activeDay = calendar.find((d) => d.key === dayKey) ?? freeDay;
+  const times = activeDay && clinic.now ? daySlots(activeDay, clinic.now) : [];
+  const firstSlot = freeDay && clinic.now ? daySlots(freeDay, clinic.now).find((s) => !s.taken) : undefined;
+  const firstFree = freeDay && firstSlot ? `${dayName(freeDay)}, ${slotLabel(firstSlot.slot)}` : '';
 
-  const today = now ? now.getDay() : -1;
-  const h = now ? now.getHours() + now.getMinutes() / 60 : -1;
-  const slot = HOURS[today];
-  const isOpen = !!slot && slot.open !== null && slot.close !== null && h >= slot.open && h < slot.close;
+  const shade = Math.max(0, start - Math.round((days / 14) * 8));
+  const lighter = start - shade;
+  const picked = REASONS[reason];
 
-  const book = (e) => {
-    e.preventDefault();
-    if (time) setBooked(true);
+  const bookThis = () => {
+    setVisitReason(picked.key);
+    setSent('');
+    booking.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  const go = () => setMenu(false);
-  const year = new Date().getFullYear();
-  const links = [
-    { label: 'Treatments', href: '#treatments' },
-    { label: 'Your first visit', href: '#visit' },
-    { label: 'Our team', href: '#team' },
-    { label: 'Hours', href: '#hours' },
-  ];
+
+  const send = (e) => {
+    e.preventDefault();
+    if (!activeDay || !slot) return;
+    const code =
+      brand
+        .replace(/[^a-z]/gi, '')
+        .slice(0, 2)
+        .toUpperCase() || 'DC';
+    setSent(
+      `${dayName(activeDay)} ${activeDay.date} ${activeDay.month}, ${slotLabel(slot)}. Reference ${code}-${Math.floor(1000 + Math.random() * 9000)}.`,
+    );
+  };
+
+  const style = {
+    '--dc-accent': accent,
+    '--dc-on-accent': textOn(accent),
+  };
 
   return (
-    <div ref={root} className={`dental-template ${className}`} data-theme={theme} style={{ '--dt-accent': accent }}>
-      <header className="dental-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
-        <div className="dental-template__bar">
-          <a className="dental-template__brand" href="#top">
-            <span className="dental-template__logo" aria-hidden="true">
-              <svg className="dental-template__logo-svg" viewBox="0 0 24 24">
-                <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.5 1 6 2.5 6s1.5-4 2.5-6c.5-1 1.5-1 2 0 1 2 1 6 2.5 6s2.1-3.5 2.5-6c.5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
-              </svg>
-            </span>
-            <span className="dental-template__brand-name">{brand}</span>
+    <div ref={root} className={`dental-template ${className}`} data-theme={theme} style={style}>
+      {/* ── Navbar ─────────────────────────────────────────── */}
+      <nav
+        className="dental-template__nav"
+        data-scrolled={scrolled ? '' : undefined}
+        data-open={menu ? '' : undefined}
+        aria-label="Main"
+      >
+        <div className="dental-template__nav-pill">
+          <a href="#dc-top" className="dental-template__brand" onClick={() => setMenu(false)}>
+            <Mark />
+            <span>{brand}</span>
           </a>
-          <nav className="dental-template__links" aria-label="Main">
-            {links.map((l) => (
-              <a key={l.href} className="dental-template__link" href={l.href} onClick={go}>
-                {l.label}
-              </a>
+          <ul className="dental-template__nav-links">
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <a href={n.href}>{n.label}</a>
+              </li>
             ))}
-          </nav>
-          <div className="dental-template__end">
-            <a className="dental-template__sos" href="tel:+15550104477">
-              <span className="dental-template__pulse" aria-hidden="true" />
-              Toothache? Call now
+          </ul>
+          <span className="dental-template__status" data-open={clinic.open ? '' : undefined}>
+            <i aria-hidden="true" />
+            {clinic.known ? clinic.note : 'Mon to Sat'}
+          </span>
+          <a href="#dc-visit" className="dental-template__nav-cta">
+            Book a visit
+          </a>
+          <button
+            type="button"
+            className="dental-template__burger"
+            aria-expanded={menu}
+            aria-controls="dc-sheet"
+            onClick={() => setMenu((m) => !m)}
+          >
+            <span className="dental-template__burger-lines" aria-hidden="true" />
+            <span className="dental-template__sr">{menu ? 'Close menu' : 'Open menu'}</span>
+          </button>
+        </div>
+        <div id="dc-sheet" className="dental-template__sheet">
+          <ul>
+            {NAV.map((n, i) => (
+              <li key={n.href} style={{ '--dc-i': i }}>
+                <a href={n.href} tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}>
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="dental-template__sheet-foot">
+            <a href={TEL} tabIndex={menu ? 0 : -1}>
+              {PHONE}
             </a>
-            <a className="dental-template__book" href="#book" onClick={go}>
-              Book
-            </a>
-            <button
-              className="dental-template__burger"
-              type="button"
-              aria-label={menu ? 'Close menu' : 'Open menu'}
-              aria-expanded={menu}
-              onClick={() => setMenu((m) => !m)}
-            >
-              <span className="dental-template__burger-line" />
-              <span className="dental-template__burger-line" />
-            </button>
+            <span>{clinic.known ? clinic.note : 'Mon to Sat'}</span>
           </div>
         </div>
+      </nav>
+
+      {/* ── Hero ───────────────────────────────────────────── */}
+      <header id="dc-top" className="dental-template__hero">
+        <p className="dental-template__eyebrow dental-template__rise" style={{ '--dc-i': 0 }}>
+          <span aria-hidden="true" />
+          Dental studio in North Vancouver
+        </p>
+        <h1 className="dental-template__title">
+          <span className="dental-template__line">
+            <span style={{ '--dc-i': 1 }}>Dentistry that feels</span>
+          </span>
+          <span className="dental-template__line">
+            <span style={{ '--dc-i': 2 }}>
+              like a{' '}
+              <em>
+                deep breath.
+                <svg
+                  className="dental-template__arc"
+                  viewBox="0 0 400 40"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8 Q200 44 394 8" />
+                </svg>
+              </em>
+            </span>
+          </span>
+        </h1>
+        <div className="dental-template__hero-foot">
+          <p className="dental-template__lede dental-template__rise" style={{ '--dc-i': 3 }}>
+            Gentle, unhurried care for the whole family, in bright rooms with a view of the trees. Clear prices before
+            we start, and same-day help when it hurts.
+          </p>
+          <div className="dental-template__actions dental-template__rise" style={{ '--dc-i': 4 }}>
+            <a href="#dc-visit" className="dental-template__button">
+              Book a visit <span aria-hidden="true">→</span>
+            </a>
+            <a href={TEL} className="dental-template__ghost">
+              Call {PHONE}
+            </a>
+          </div>
+          <div className="dental-template__proof dental-template__rise" style={{ '--dc-i': 5 }}>
+            <div className="dental-template__faces" aria-hidden="true">
+              {[PHOTO.hannah, PHOTO.amara, PHOTO.mei].map((p) => (
+                <img key={p} src={photo(p, 96, 96)} alt="" loading="lazy" />
+              ))}
+            </div>
+            <p>
+              <strong>4.9</strong> from 1,240 reviews
+              <br />
+              <span>New patients welcome this week</span>
+            </p>
+          </div>
+        </div>
+        <figure className="dental-template__hero-media" data-scroll>
+          <div className="dental-template__hero-frame">
+            <img
+              src={photo(PHOTO.hero, 1800)}
+              srcSet={srcSet(PHOTO.hero)}
+              sizes="100vw"
+              alt="A dentist in a light shirt chatting with a smiling patient in a bright treatment room"
+              fetchPriority="high"
+            />
+          </div>
+          <figcaption className="dental-template__slot">
+            <span>Next free visit</span>
+            <strong>{firstFree || 'Tomorrow morning'}</strong>
+            <a href="#dc-visit">
+              Take it <span aria-hidden="true">→</span>
+            </a>
+          </figcaption>
+        </figure>
       </header>
 
-      <main>
-        <section id="top" className="dental-template__hero" style={{ minHeight: height }}>
-          <div className="dental-template__hero-copy">
-            <span className="dental-template__badge">
-              <span className="dental-template__badge-dot" aria-hidden="true" />
-              New patients welcome
-            </span>
-            <h1 className="dental-template__hero-title">
-              Healthy smiles, <span className="dental-template__hero-soft">gentle hands.</span>
-            </h1>
-            <p className="dental-template__hero-text">
-              Family dentistry with clear prices, evening hours and a team that is known for being kind to nervous
-              patients.
-            </p>
-            <div className="dental-template__hero-actions">
-              <a className="dental-template__btn" href="#book">
-                Book a check-up
-              </a>
-              <a className="dental-template__soft-btn" href="#treatments">
-                See prices
-              </a>
-            </div>
-            <div className="dental-template__rating">
-              <span className="dental-template__stars" aria-hidden="true">
-                ★★★★★
-              </span>
-              <span className="dental-template__rating-text">
-                <strong className="dental-template__rating-strong">4.9</strong> from 1,240 reviews
-              </span>
-            </div>
-          </div>
-          <div className="dental-template__media">
-            {video ? (
-              <video
-                className="dental-template__video"
-                src={video}
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-hidden="true"
-              />
-            ) : (
-              <div className="dental-template__glow" aria-hidden="true">
-                <span className="dental-template__blob" />
-                <span className="dental-template__blob" />
-                <span className="dental-template__blob" />
-              </div>
-            )}
-            <div className="dental-template__slot">
-              <span className="dental-template__slot-label">Next free slot</span>
-              <strong className="dental-template__slot-time">{days[0]?.label ?? 'Today'}, 3:40 pm</strong>
-              <a className="dental-template__slot-link" href="#book">
-                Take it →
-              </a>
-            </div>
-          </div>
-        </section>
+      {/* ── Insurers ticker ────────────────────────────────── */}
+      <section className="dental-template__ticker" aria-label="Insurance plans we bill directly">
+        <p>We bill your plan directly</p>
+        <div className="dental-template__ticker-track">
+          <ul>
+            {[...INSURERS, ...INSURERS].map((name, i) => (
+              <li key={i} aria-hidden={i >= INSURERS.length ? true : undefined}>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <section id="treatments" className="dental-template__section">
-          <div className="dental-template__head" data-reveal="">
-            <span className="dental-template__eyebrow">Treatments and prices</span>
-            <h2 className="dental-template__title">Every price, before you sit down.</h2>
-          </div>
-          <div className="dental-template__tabs" role="tablist" aria-label="Treatment groups">
-            {Object.keys(TREATMENTS).map((t) => (
+      {/* ── Treatment finder ───────────────────────────────── */}
+      <section id="dc-treatments" className="dental-template__section dental-template__finder">
+        <div className="dental-template__head" data-reveal>
+          <p className="dental-template__kicker">01 · Treatments</p>
+          <h2 className="dental-template__h2">
+            What brings you <em>in?</em>
+          </h2>
+        </div>
+        <div className="dental-template__finder-grid">
+          <div
+            className="dental-template__reasons"
+            role="tablist"
+            aria-label="Reasons for a visit"
+            aria-orientation="vertical"
+            data-reveal
+          >
+            {REASONS.map((r, i) => (
               <button
-                key={t}
-                className="dental-template__tab"
+                key={r.key}
                 type="button"
                 role="tab"
-                aria-selected={tab === t}
-                data-on={tab === t || undefined}
-                onClick={() => setTab(t)}
+                id={`dc-reason-${r.key}`}
+                aria-selected={reason === i}
+                aria-controls="dc-reason-panel"
+                tabIndex={reason === i ? 0 : -1}
+                onClick={() => setReason(i)}
+                onKeyDown={(e) => {
+                  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+                  e.preventDefault();
+                  const next = (reason + (e.key === 'ArrowDown' ? 1 : -1) + REASONS.length) % REASONS.length;
+                  setReason(next);
+                  e.currentTarget.parentElement?.children[next]?.focus();
+                }}
               >
-                {t}
+                <span className="dental-template__reason-no">{String(i + 1).padStart(2, '0')}</span>
+                <span className="dental-template__reason-label">{r.label}</span>
+                <span className="dental-template__reason-arrow" aria-hidden="true">
+                  →
+                </span>
               </button>
             ))}
           </div>
-          <div className="dental-template__cards" key={tab} role="tabpanel">
-            {TREATMENTS[tab].map((t, i) => (
-              <article key={t.name} className="dental-template__card" style={{ '--dt-i': i }}>
-                <div className="dental-template__card-top">
-                  <h3 className="dental-template__card-title">{t.name}</h3>
-                  <span className="dental-template__price">{t.price}</span>
+          <article
+            id="dc-reason-panel"
+            className="dental-template__answer"
+            role="tabpanel"
+            aria-labelledby={`dc-reason-${picked.key}`}
+            data-reveal
+          >
+            <div className="dental-template__answer-photos">
+              {REASONS.map((r, i) => (
+                <img
+                  key={r.key}
+                  src={photo(r.photo, 1200, 900)}
+                  srcSet={`${photo(r.photo, 800, 600)} 800w, ${photo(r.photo, 1200, 900)} 1200w, ${photo(r.photo, 1600, 1200)} 1600w`}
+                  sizes="(min-width: 900px) 50vw, 100vw"
+                  alt={i === reason ? r.alt : ''}
+                  data-on={i === reason ? '' : undefined}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <div className="dental-template__answer-body" key={picked.key}>
+              <h3>{picked.title}</h3>
+              <p>{picked.text}</p>
+              <dl>
+                <div>
+                  <dt>Time in the chair</dt>
+                  <dd>{picked.time}</dd>
                 </div>
-                <p className="dental-template__card-text">{t.text}</p>
-                <span className="dental-template__time">{t.time}</span>
-              </article>
-            ))}
-          </div>
-        </section>
+                <div>
+                  <dt>Price</dt>
+                  <dd>{picked.price}</dd>
+                </div>
+                <div>
+                  <dt>With the plan</dt>
+                  <dd>{picked.plan}</dd>
+                </div>
+              </dl>
+              <button type="button" className="dental-template__button" onClick={bookThis}>
+                Book this visit <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
 
-        <section id="visit" className="dental-template__visit">
-          <div className="dental-template__head" data-reveal="">
-            <span className="dental-template__eyebrow">Your first visit</span>
-            <h2 className="dental-template__title">Four calm steps, no surprises.</h2>
+      {/* ── The studio (pinned photo) ─────────────────────── */}
+      <section id="dc-studio" className="dental-template__section dental-template__studio">
+        <div className="dental-template__head" data-reveal>
+          <p className="dental-template__kicker">02 · The studio</p>
+          <h2 className="dental-template__h2">
+            Built for calm, <em>down to the chairs.</em>
+          </h2>
+        </div>
+        <div className="dental-template__studio-grid">
+          <div className="dental-template__studio-pin" aria-hidden="true">
+            {COMFORTS.map((c, i) => (
+              <img
+                key={c.title}
+                src={photo(c.photo, 1200, 1500)}
+                srcSet={`${photo(c.photo, 800, 1000)} 800w, ${photo(c.photo, 1200, 1500)} 1200w`}
+                sizes="45vw"
+                alt=""
+                data-on={i === comfort ? '' : undefined}
+                loading="lazy"
+              />
+            ))}
+            <span className="dental-template__studio-count">
+              {String(comfort + 1).padStart(2, '0')} / {String(COMFORTS.length).padStart(2, '0')}
+            </span>
           </div>
-          <ol className="dental-template__steps" data-reveal="">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="dental-template__step" style={{ '--dt-i': i }}>
-                <span className="dental-template__step-num">{i + 1}</span>
-                <strong className="dental-template__step-title">{s.title}</strong>
-                <p className="dental-template__step-text">{s.text}</p>
+          <ol className="dental-template__comforts">
+            {COMFORTS.map((c, i) => (
+              <li key={c.title} data-comfort={i} data-on={i === comfort ? '' : undefined}>
+                <img
+                  className="dental-template__comfort-photo"
+                  src={photo(c.photo, 900, 700)}
+                  alt={c.alt}
+                  loading="lazy"
+                />
+                <span className="dental-template__comfort-no">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
               </li>
             ))}
           </ol>
-        </section>
+        </div>
+      </section>
 
-        <section id="book" className="dental-template__section">
-          <div className="dental-template__booking" data-reveal="">
-            <div className="dental-template__booking-copy">
-              <span className="dental-template__eyebrow">Book online</span>
-              <h2 className="dental-template__title">Pick a day and a time.</h2>
-              <p className="dental-template__muted">
-                We confirm by text within ten minutes. Free to cancel up to 24 hours before.
-              </p>
-            </div>
-            <form className="dental-template__picker" onSubmit={book}>
-              {booked ? (
-                <div className="dental-template__done" role="status">
-                  <span className="dental-template__tick" aria-hidden="true">
-                    ✓
-                  </span>
-                  <strong className="dental-template__done-title">You are booked in.</strong>
-                  <p className="dental-template__muted">
-                    {days[day]?.label} {days[day]?.date} at {time}. We will text you a reminder the day before.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <div className="dental-template__days" role="radiogroup" aria-label="Day">
-                    {days.map((d, i) => (
-                      <button
-                        key={d.date}
-                        className="dental-template__day"
-                        type="button"
-                        role="radio"
-                        aria-checked={day === i}
-                        data-on={day === i || undefined}
-                        onClick={() => setDay(i)}
-                      >
-                        <span className="dental-template__day-name">{d.label}</span>
-                        <span className="dental-template__day-date">{d.date}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <div className="dental-template__times" role="radiogroup" aria-label="Time">
-                    {TIMES.map((t, i) => (
-                      <button
-                        key={t}
-                        className="dental-template__time-btn"
-                        type="button"
-                        role="radio"
-                        aria-checked={time === t}
-                        disabled={(day + i) % 4 === 1}
-                        data-on={time === t || undefined}
-                        onClick={() => setTime(t)}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="dental-template__fields">
-                    <input
-                      className="dental-template__input"
-                      name="name"
-                      placeholder="Your name"
-                      required
-                      autoComplete="name"
-                    />
-                    <input
-                      className="dental-template__input"
-                      name="phone"
-                      type="tel"
-                      placeholder="Mobile number"
-                      required
-                      autoComplete="tel"
-                    />
-                  </div>
-                  <button className="dental-template__btn" type="submit" disabled={!time}>
-                    {time ? `Book ${days[day]?.label} at ${time}` : 'Choose a time'}
+      {/* ── Shade guide ───────────────────────────────────── */}
+      <section className="dental-template__section dental-template__shade-wrap">
+        <div className="dental-template__shade" data-reveal>
+          <div className="dental-template__shade-copy">
+            <p className="dental-template__kicker">03 · Whitening</p>
+            <h2 className="dental-template__h2">
+              See your shade <em>before you start.</em>
+            </h2>
+            <p className="dental-template__shade-text">
+              Pick the shade closest to your teeth today, then slide to see where our two-week home whitening usually
+              takes it.
+            </p>
+            <fieldset className="dental-template__swatches">
+              <legend>Your shade today</legend>
+              <div>
+                {SHADES.map((s, i) => (
+                  <button
+                    key={s.name}
+                    type="button"
+                    aria-pressed={start === i}
+                    style={{ '--dc-swatch': s.hex }}
+                    onClick={() => setStart(i)}
+                  >
+                    <span className="dental-template__sr">Shade </span>
+                    {s.name}
                   </button>
-                </>
-              )}
-            </form>
-          </div>
-        </section>
-
-        <section id="team" className="dental-template__section">
-          <div className="dental-template__head" data-reveal="">
-            <span className="dental-template__eyebrow">Our team</span>
-            <h2 className="dental-template__title">Friendly faces, fifty years of care between them.</h2>
-          </div>
-          <div className="dental-template__team">
-            {DENTISTS.map((d) => (
-              <article key={d.name} className="dental-template__person" data-reveal="">
-                <span className="dental-template__avatar" aria-hidden="true">
-                  {d.initials}
-                </span>
-                <strong className="dental-template__person-name">{d.name}</strong>
-                <span className="dental-template__person-role">{d.role}</span>
-                <span className="dental-template__person-note">{d.note}</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="dental-template__reviews">
-          <div className="dental-template__summary" data-reveal="">
-            <strong className="dental-template__score">4.9</strong>
-            <span className="dental-template__stars" aria-hidden="true">
-              ★★★★★
-            </span>
-            <span className="dental-template__muted">1,240 reviews on Google</span>
-            <ul className="dental-template__bars">
-              {STARS.map((s) => (
-                <li key={s.stars} className="dental-template__bar-row">
-                  <span className="dental-template__bar-label">{s.stars} ★</span>
-                  <span className="dental-template__bar-track">
-                    <span className="dental-template__bar-fill" style={{ '--dt-share': `${s.share}%` }} />
-                  </span>
-                  <span className="dental-template__bar-label">{s.share}%</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="dental-template__quotes">
-            {REVIEWS.map((r) => (
-              <figure key={r.name} className="dental-template__quote" data-reveal="">
-                <span className="dental-template__stars" aria-hidden="true">
-                  ★★★★★
-                </span>
-                <blockquote className="dental-template__quote-text">{r.text}</blockquote>
-                <figcaption className="dental-template__quote-by">{r.name}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section className="dental-template__insurance">
-          <span className="dental-template__eyebrow">We work with most insurers</span>
-          <div className="dental-template__plans">
-            {INSURERS.map((i) => (
-              <span key={i} className="dental-template__plan">
-                {i}
+                ))}
+              </div>
+            </fieldset>
+            <label className="dental-template__range">
+              <span>
+                Days of whitening <output>{days}</output>
               </span>
-            ))}
+              <input
+                type="range"
+                min={0}
+                max={14}
+                step={1}
+                value={days}
+                style={{ '--dc-fill': `${(days / 14) * 100}%` }}
+                onChange={(e) => setDays(Number(e.target.value))}
+              />
+            </label>
           </div>
-        </section>
-
-        <section id="hours" className="dental-template__section">
-          <div className="dental-template__hours" data-reveal="">
-            <div className="dental-template__hours-copy">
-              <span className="dental-template__eyebrow">Opening hours</span>
-              <h2 className="dental-template__title">Early mornings, late Wednesdays.</h2>
-              {now && (
-                <span className="dental-template__status" data-open={isOpen || undefined}>
-                  <span className="dental-template__status-dot" aria-hidden="true" />
-                  {isOpen ? `Open now, until ${hour(slot.close)}` : 'Closed right now'}
-                </span>
-              )}
-              <p className="dental-template__muted">
-                14 Harbour Road, second floor
-                <br />
-                Free parking behind the building
+          <div className="dental-template__shade-view">
+            <Teeth hex={SHADES[shade].hex} name={SHADES[shade].name} />
+            <div className="dental-template__shade-result" aria-live="polite">
+              <p className="dental-template__shade-names">
+                <span>{SHADES[start].name}</span>
+                <span aria-hidden="true">→</span>
+                <strong>{SHADES[shade].name}</strong>
+              </p>
+              <p>
+                {lighter > 0
+                  ? `${lighter} ${lighter === 1 ? 'shade' : 'shades'} lighter after ${days} ${days === 1 ? 'day' : 'days'}.`
+                  : start === 0
+                    ? 'Already the lightest shade on the guide.'
+                    : 'Slide to start whitening.'}
               </p>
             </div>
-            <ul className="dental-template__week">
-              {[...HOURS.slice(1), HOURS[0]].map((d) => (
-                <li
-                  key={d.day}
-                  className="dental-template__week-row"
-                  data-today={HOURS[today]?.day === d.day || undefined}
-                >
-                  <span className="dental-template__week-day">{d.day}</span>
-                  <span className="dental-template__week-time">
-                    {d.open === null || d.close === null ? 'Closed' : `${hour(d.open)} to ${hour(d.close)}`}
-                  </span>
-                </li>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Numbers ────────────────────────────────────────── */}
+      <section className="dental-template__facts" aria-label="The clinic in numbers">
+        {FACTS.map((f, i) => (
+          <div key={f.label} data-reveal style={{ '--dc-i': i }}>
+            <p className="dental-template__fact">
+              <Count value={f.value} decimals={f.decimals} suffix={f.suffix} scrollContainer={scrollContainer} />
+            </p>
+            <p className="dental-template__fact-label">{f.label}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* ── Team ───────────────────────────────────────────── */}
+      <section id="dc-team" className="dental-template__section">
+        <div className="dental-template__head dental-template__head--split" data-reveal>
+          <div>
+            <p className="dental-template__kicker">04 · The team</p>
+            <h2 className="dental-template__h2">
+              Four people, <em>one standard.</em>
+            </h2>
+          </div>
+          <p className="dental-template__head-note">
+            The same dentist at every visit, unless you would like to switch. No rotating locums, and no rushing.
+          </p>
+        </div>
+        <ul className="dental-template__team">
+          {TEAM.map((t, i) => (
+            <li key={t.name} data-reveal style={{ '--dc-i': i }}>
+              <figure>
+                <div className="dental-template__portrait">
+                  <img
+                    src={photo(t.photo, 800, 1000)}
+                    srcSet={`${photo(t.photo, 500, 625)} 500w, ${photo(t.photo, 800, 1000)} 800w`}
+                    sizes="(min-width: 900px) 25vw, 70vw"
+                    alt={`Portrait of ${t.name}`}
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <strong>{t.name}</strong>
+                  <span>{t.role}</span>
+                  <em>Good with {t.good.toLowerCase()}</em>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── Fees ───────────────────────────────────────────── */}
+      <section id="dc-fees" className="dental-template__section dental-template__fees">
+        <div className="dental-template__head" data-reveal>
+          <p className="dental-template__kicker">05 · Fees</p>
+          <h2 className="dental-template__h2">
+            Prices, <em>in writing.</em>
+          </h2>
+        </div>
+        <div className="dental-template__fees-grid">
+          <div className="dental-template__fee-table" data-reveal>
+            <div className="dental-template__toggle" role="group" aria-label="Show prices">
+              <button type="button" aria-pressed={!plan} onClick={() => setPlan(false)}>
+                Pay per visit
+              </button>
+              <button type="button" aria-pressed={plan} onClick={() => setPlan(true)}>
+                With the {PLAN.name}
+              </button>
+            </div>
+            <ul>
+              {FEES.map((f) => {
+                const value = plan ? f.plan : f.price;
+                return (
+                  <li key={f.name}>
+                    <span>{f.name}</span>
+                    <span className="dental-template__fee-dots" aria-hidden="true" />
+                    {plan && f.plan < f.price && <s>${f.price.toLocaleString('en-US')}</s>}
+                    <strong data-free={value === 0 ? '' : undefined}>
+                      {value === 0 ? 'Included' : `$${value.toLocaleString('en-US')}`}
+                    </strong>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="dental-template__fine">
+              Prices in CAD. You get a written plan with every price before any treatment starts.
+            </p>
+          </div>
+          <aside className="dental-template__plan" data-reveal>
+            <p className="dental-template__plan-name">{PLAN.name}</p>
+            <p className="dental-template__plan-price">
+              <strong>${PLAN.price}</strong>
+              <span>a month</span>
+            </p>
+            <ul>
+              {PLAN.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-        </section>
-      </main>
+            <a href="#dc-visit" className="dental-template__plan-cta">
+              Join at your first visit <span aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+      </section>
 
+      {/* ── Reviews ────────────────────────────────────────── */}
+      <section className="dental-template__section dental-template__reviews" aria-labelledby="dc-reviews-title">
+        <div className="dental-template__score" data-reveal>
+          <p className="dental-template__kicker">06 · Reviews</p>
+          <h2 id="dc-reviews-title" className="dental-template__score-big">
+            4.9
+          </h2>
+          <p className="dental-template__score-note">Average from 1,240 reviews on Google</p>
+          <ul className="dental-template__bars">
+            {STARS.map((s) => (
+              <li key={s.stars}>
+                <span>{s.stars} star</span>
+                <span className="dental-template__bar">
+                  <i style={{ '--dc-w': `${s.share}%` }} />
+                </span>
+                <span>{s.share}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="dental-template__quotes">
+          {REVIEWS.map((r, i) => (
+            <li key={r.name} data-reveal style={{ '--dc-i': i }}>
+              <blockquote>
+                <p>“{r.text}”</p>
+              </blockquote>
+              <div className="dental-template__who">
+                {r.photo ? (
+                  <img src={photo(r.photo, 120, 120)} alt="" loading="lazy" />
+                ) : (
+                  <span aria-hidden="true">{r.name.slice(0, 1)}</span>
+                )}
+                <p>
+                  <strong>{r.name}</strong>
+                  <br />
+                  {r.meta}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── Booking and visit ──────────────────────────────── */}
+      <section id="dc-visit" ref={booking} className="dental-template__section dental-template__visit">
+        <div className="dental-template__head" data-reveal>
+          <p className="dental-template__kicker">07 · Book</p>
+          <h2 className="dental-template__h2">
+            Pick a time. <em>We will do the rest.</em>
+          </h2>
+        </div>
+        <div className="dental-template__visit-grid">
+          <div className="dental-template__book" data-reveal>
+            {sent ? (
+              <div className="dental-template__done" role="status">
+                <Mark />
+                <h3>You are booked in.</h3>
+                <p>{sent}</p>
+                <p className="dental-template__fine">
+                  We sent the details by text. Reply to it any time to move or cancel.
+                </p>
+                <button
+                  type="button"
+                  className="dental-template__ghost"
+                  onClick={() => {
+                    setSent('');
+                    setSlot('');
+                  }}
+                >
+                  Book another visit
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={send}>
+                <label className="dental-template__field">
+                  <span>What is it for?</span>
+                  <select value={visitReason} onChange={(e) => setVisitReason(e.target.value)}>
+                    {REASONS.map((r) => (
+                      <option key={r.key} value={r.key}>
+                        {r.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <fieldset className="dental-template__days">
+                  <legend>Day</legend>
+                  <div>
+                    {calendar.length === 0
+                      ? Array.from({ length: 7 }, (_, i) => <span key={i} className="dental-template__day-ghost" />)
+                      : calendar.map((d) => (
+                          <button
+                            key={d.key}
+                            type="button"
+                            aria-pressed={activeDay?.key === d.key}
+                            onClick={() => {
+                              setDayKey(d.key);
+                              setSlot('');
+                            }}
+                          >
+                            <span>{d.offset < 2 ? dayName(d) : DAY_NAMES[d.weekday].slice(0, 3)}</span>
+                            <strong>{d.date}</strong>
+                            <span>{d.month}</span>
+                          </button>
+                        ))}
+                  </div>
+                </fieldset>
+                <fieldset className="dental-template__times">
+                  <legend>Time</legend>
+                  <div>
+                    {times.map((t) => (
+                      <button
+                        key={t.slot}
+                        type="button"
+                        disabled={t.taken}
+                        aria-pressed={slot === t.slot}
+                        onClick={() => setSlot(t.slot)}
+                      >
+                        {slotLabel(t.slot)}
+                        {t.taken && <span className="dental-template__sr"> (taken)</span>}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="dental-template__pair">
+                  <label className="dental-template__field">
+                    <span>Name</span>
+                    <input name="name" autoComplete="name" required placeholder="Your full name" />
+                  </label>
+                  <label className="dental-template__field">
+                    <span>Mobile</span>
+                    <input name="phone" type="tel" autoComplete="tel" required placeholder="For a reminder text" />
+                  </label>
+                </div>
+                <button type="submit" className="dental-template__button dental-template__submit" disabled={!slot}>
+                  {slot && activeDay ? `Book ${dayName(activeDay)} at ${slotLabel(slot)}` : 'Choose a time'}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </form>
+            )}
+          </div>
+          <aside className="dental-template__info" data-reveal>
+            <div className="dental-template__info-block">
+              <p className="dental-template__info-label">Find us</p>
+              <p>
+                {STREET}
+                <br />
+                {CITY}
+              </p>
+              <p className="dental-template__fine">Free parking behind the building. The 239 bus stops at the door.</p>
+            </div>
+            <div className="dental-template__info-block">
+              <p className="dental-template__info-label">
+                Hours
+                {clinic.known && (
+                  <span className="dental-template__status" data-open={clinic.open ? '' : undefined}>
+                    <i aria-hidden="true" />
+                    {clinic.open ? 'Open now' : 'Closed now'}
+                  </span>
+                )}
+              </p>
+              <ul className="dental-template__hours">
+                {[1, 2, 3, 4, 5, 6, 0].map((d) => {
+                  const h = HOURS[d];
+                  return (
+                    <li key={d} data-today={clinic.weekday === d ? '' : undefined}>
+                      <span>{DAY_NAMES[d]}</span>
+                      <span>{h ? `${clock(h[0])} to ${clock(h[1])}` : 'Closed'}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <a href={TEL} className="dental-template__emergency">
+              <span>Toothache or a broken tooth?</span>
+              <strong>{PHONE}</strong>
+              <span>Call before 11 for a same-day visit</span>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      {/* ── Questions ──────────────────────────────────────── */}
+      <section className="dental-template__section dental-template__faq">
+        <div className="dental-template__head" data-reveal>
+          <p className="dental-template__kicker">08 · Questions</p>
+          <h2 className="dental-template__h2">
+            Good to <em>know.</em>
+          </h2>
+        </div>
+        <div className="dental-template__faq-list" data-reveal>
+          {FAQ.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>
+                {f.q}
+                <span aria-hidden="true" />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Footer ─────────────────────────────────────────── */}
       <footer className="dental-template__footer">
-        <div className="dental-template__footer-cta">
-          <strong className="dental-template__footer-title">Your smile, looked after.</strong>
-          <a className="dental-template__btn" href="#book">
-            Book a visit
+        <div className="dental-template__cta" data-reveal>
+          <h2>
+            Your smile, <em>looked after.</em>
+          </h2>
+          <a href="#dc-visit" className="dental-template__button dental-template__button--big">
+            Book a visit <span aria-hidden="true">→</span>
           </a>
         </div>
-        <div className="dental-template__footer-grid">
-          <div className="dental-template__footer-col">
-            <span className="dental-template__brand-name">{brand}</span>
-            <p className="dental-template__muted">14 Harbour Road, second floor</p>
+        <div className="dental-template__footer-cols">
+          <div>
+            <p className="dental-template__info-label">Visit</p>
+            <p>
+              {STREET}
+              <br />
+              {CITY}
+            </p>
           </div>
-          <div className="dental-template__footer-col">
-            <span className="dental-template__footer-head">Visit</span>
-            {links.map((l) => (
-              <a key={l.href} className="dental-template__footer-link" href={l.href}>
-                {l.label}
-              </a>
-            ))}
+          <div>
+            <p className="dental-template__info-label">Talk to us</p>
+            <p>
+              <a href={TEL}>{PHONE}</a>
+              <br />
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </p>
           </div>
-          <div className="dental-template__footer-col">
-            <span className="dental-template__footer-head">Emergencies</span>
-            <a className="dental-template__footer-link" href="tel:+15550104477">
-              (555) 010-4477
-            </a>
-            <span className="dental-template__muted">Same day help for pain and broken teeth.</span>
+          <div>
+            <p className="dental-template__info-label">Explore</p>
+            <ul>
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <a href={n.href}>{n.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="dental-template__info-label">Follow</p>
+            <ul>
+              <li>
+                <a href="#dc-top">Instagram</a>
+              </li>
+              <li>
+                <a href="#dc-top">Google reviews</a>
+              </li>
+            </ul>
           </div>
         </div>
-        <span className="dental-template__copy">
-          © {year} {brand}
-        </span>
+        <Wordmark text={brand} />
+        <div className="dental-template__legal">
+          <span>© {brand} Dental Studio. Prices in CAD.</span>
+          <a href="#dc-top">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </footer>
     </div>
   );

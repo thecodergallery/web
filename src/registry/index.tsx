@@ -1703,23 +1703,22 @@ export default function Home() {
   'dental-clinic-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Brightside Dental', theme: 'light', accent: MINT },
+    defaults: { brand: 'Porcelain', theme: 'light', accent: '#2B4BD8' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
-      ['brand', 'string', "'Brightside Dental'", 'Name shown in the navbar and the big footer wordmark.'],
-      ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#8CC7B5'", 'One accent colour for every section.'],
-      ['video', 'string', "''", 'Background video for the hero. Empty plays a soft moving light.'],
-      heroHeight,
+      ['brand', 'string', "'Porcelain'", 'Clinic name in the navbar, the booking note and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Porcelain white, or deep navy.'],
+      ['accent', 'string', "'#2B4BD8'", 'One accent colour for buttons, the smile line and the plan card.'],
+      ['fonts', 'boolean', 'true', 'Load Funnel Display and Funnel Sans from Google Fonts. Set false to use your own.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
-    preview: (v) => <TemplateDemo Page={DentalClinicTemplate} {...v} height="620px" />,
+    preview: (v) => <TemplateDemo Page={DentalClinicTemplate} {...v} />,
     usage: (v, d) => `import DentalClinicTemplate from './DentalClinicTemplate';
 
 // The whole page. Change the words inside DentalClinicTemplate.jsx to fit your clinic.
 export default function Home() {
-  return <DentalClinicTemplate${changed(v, d)} video="/video/hero.mp4" />;
+  return <DentalClinicTemplate${changed(v, d)} />;
 }`,
   },
   'construction-template': {
