@@ -1645,6 +1645,7 @@ export default function Home() {
       ['brand', 'string', "'Studio Atlas'", 'Name shown in the navbar and the big footer wordmark.'],
       ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
       ['accent', 'string', "'#DC6B46'", 'One accent colour for every section.'],
+      ['fonts', 'boolean', 'true', 'Load Instrument Serif and Inter Tight from Google Fonts. Set false to use your own.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
