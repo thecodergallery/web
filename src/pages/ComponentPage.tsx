@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Bot, Code2, Eye, Heart, LayoutList, Monitor, RotateCcw, Smartphone, Terminal, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
 import { aiPrompt, filesFor, getItem, installCommand, registry, type Control } from '@/registry';
-import { ComponentSidebar } from '@/components/gallery/ComponentSidebar';
+import { useLibrary } from '@/components/gallery/LibraryLayout';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
 import { useFlavor } from '@/lib/flavor';
@@ -13,6 +13,13 @@ import { useSeo } from '@/lib/useSeo';
 import { Reveal } from '@/components/site/Reveal';
 import { pad, toned } from '@/components/gallery/ComponentCard';
 import NotFound from './NotFound';
+
+type Device = 'desktop' | 'tablet' | 'phone';
+const DEVICES = [
+  ['desktop', 'Desktop', Monitor],
+  ['tablet', 'Tablet', Tablet],
+  ['phone', 'Phone', Smartphone],
+] as const;
 
 function ControlField({ c, value, onChange }: { c: Control; value: unknown; onChange: (v: unknown) => void }) {
   const label = <span className="text-[13px] text-fg-2">{c.label}</span>;
@@ -74,7 +81,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
 function CodeBlock({ code }: { code: string }) {
   return (
     <div className="relative">
-      <pre className="code-block hl max-h-[520px] overflow-auto rounded p-5">
+      <pre className="code-block hl max-h-[640px] overflow-auto rounded p-5">
         <code>{code}</code>
       </pre>
       <div className="absolute right-3 top-3">
@@ -96,8 +103,10 @@ function ComponentDetail({ slug }: { slug: string }) {
   const [file, setFile] = useState(0);
   const [flavor, setFlavor] = useFlavor();
   const { isFav, toggle } = useFavorites();
-  const [browse, setBrowse] = useState(false);
-  const [device, setDevice] = useState<'desktop' | 'phone'>('desktop');
+  const [device, setDevice] = useState<Device>('desktop');
+  const [full, setFull] = useState(false);
+  const [run, setRun] = useState(0);
+  const { openBrowse } = useLibrary();
   const navigate = useNavigate();
 
   useEffect(() => setFile(0), [flavor.lang, flavor.styling]);
@@ -127,172 +136,154 @@ function ComponentDetail({ slug }: { slug: string }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [navigate, next.slug, prev.slug]);
 
+  // Fullscreen preview: Esc closes it, and the page under it stays put.
   useEffect(() => {
-    if (!browse) return;
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setBrowse(false);
+    if (!full) return;
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false);
     window.addEventListener('keydown', esc);
-    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', esc);
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
-  }, [browse]);
+  }, [full]);
 
   if (!item) return <NotFound />;
   const fav = isFav(item.slug);
 
+  const devices = (
+    <div className="lib-seg" role="group" aria-label="Preview size">
+      {DEVICES.map(([key, label, Icon]) => (
+        <button key={key} type="button" aria-pressed={device === key} onClick={() => setDevice(key)} title={label} aria-label={label} className="lib-seg-btn">
+          <Icon size={15} />
+        </button>
+      ))}
+    </div>
+  );
+  const stageTools = (
+    <>
+      <button type="button" onClick={() => setRun((n) => n + 1)} className="lib-icon-btn" title="Replay" aria-label="Replay the preview">
+        <RefreshCw size={15} />
+      </button>
+      <button type="button" onClick={() => setFull((f) => !f)} className="lib-icon-btn" title={full ? 'Exit fullscreen (Esc)' : 'Fullscreen'} aria-label={full ? 'Exit fullscreen' : 'Fullscreen'} aria-pressed={full}>
+        {full ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+      </button>
+    </>
+  );
+  const controls = (
+    <>
+      <div className="flex items-center justify-between">
+        <span className="meta">Customise</span>
+        <button onClick={() => setValues(toned(item))} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
+          <RotateCcw size={13} /> Reset
+        </button>
+      </div>
+      <div className={`mt-5 grid gap-x-8 gap-y-5 ${item.section ? 'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4' : 'sm:grid-cols-2 xl:grid-cols-1'}`}>
+        {item.controls.map((c) => (
+          <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
+        ))}
+      </div>
+    </>
+  );
+
   return (
-    <div className="container pb-16 pt-32 sm:pt-36">
-      <div className="grid gap-12 lg:grid-cols-[208px_minmax(0,1fr)]">
-      <aside className="hidden lg:block">
-        <div className="side-scroll sticky top-28 max-h-[calc(100vh-8.5rem)] overflow-y-auto pb-8 pr-2">
-          <ComponentSidebar current={item.slug} />
-        </div>
-      </aside>
-
-      {browse && (
-        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="All components">
-          <button type="button" className="absolute inset-0 bg-black/50" aria-label="Close" onClick={() => setBrowse(false)} />
-          <div className="sheet-h absolute inset-y-0 left-0 w-[86%] max-w-[340px] overflow-y-auto p-5 pt-6">
-            <div className="mb-5 flex items-center justify-between">
-              <span className="meta">The collection</span>
-              <button type="button" onClick={() => setBrowse(false)} className="exh-btn" aria-label="Close">
-                <X size={15} />
-              </button>
-            </div>
-            <ComponentSidebar current={item.slug} onNavigate={() => setBrowse(false)} />
-          </div>
-        </div>
-      )}
-
-      <div className="min-w-0">
+    <div className="lib-detail">
       <Reveal>
-        <div className="rule flex items-center justify-between gap-4 pt-4">
-          <Link to="/components" className="h-link meta !text-[11.5px]">
-            <ArrowLeft size={13} className="h-arrow" /> The collection
-          </Link>
-          <span className="flex items-center gap-4">
-            <button type="button" onClick={() => setBrowse(true)} className="h-link meta !text-[11.5px] lg:!hidden">
-              <LayoutList size={13} /> All {registry.length}
+        <div className="lib-crumbs">
+          <Link to="/components" className="hover:text-[color:var(--h-ink)]">Components</Link>
+          <span aria-hidden="true">/</span>
+          <Link to={`/components?category=${encodeURIComponent(item.category)}`} className="hover:text-[color:var(--h-ink)]">{item.category}</Link>
+          <span aria-hidden="true">/</span>
+          <span className="truncate text-[color:var(--h-ink)]">{item.name}</span>
+          <span className="ml-auto flex shrink-0 items-center gap-1.5">
+            <button type="button" onClick={openBrowse} className="lib-browse lg:!hidden">
+              <LayoutList size={14} /> All {registry.length}
             </button>
-            <span className="meta hidden sm:inline">
-              No. {pad(index + 1)} · {item.category}
-            </span>
+            <span className="meta mr-1 hidden sm:inline">No. {pad(index + 1)}</span>
+            <Link to={`/components/${prev.slug}`} className="lib-icon-btn" title={`Previous: ${prev.name}`} aria-label={`Previous: ${prev.name}`}>
+              <ChevronLeft size={16} />
+            </Link>
+            <Link to={`/components/${next.slug}`} className="lib-icon-btn" title={`Next: ${next.name}`} aria-label={`Next: ${next.name}`}>
+              <ChevronRight size={16} />
+            </Link>
           </span>
         </div>
       </Reveal>
 
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-6">
-        <Reveal i={1}>
-          <div className="flex items-center gap-4">
-            <h1 className="h-page">{item.name}</h1>
-            <button
-              type="button"
-              onClick={() => toggle(item.slug)}
-              aria-pressed={fav}
-              aria-label={fav ? 'Remove from favourites' : 'Add to favourites'}
-              title={fav ? 'Remove from favourites' : 'Add to favourites'}
-              className={`fav-h ${fav ? 'is-on' : ''}`}
-            >
-              <Heart size={18} className={fav ? 'fill-current' : ''} />
-            </button>
-          </div>
-          <p className="muted mt-4 max-w-2xl text-[1.0625rem] leading-relaxed">{item.tagline}</p>
-        </Reveal>
-        <div className="flex flex-wrap items-center gap-2">
-          <FlavorSwitch value={flavor} onChange={setFlavor} className="mr-1" />
-          <CopyButton text={aiPrompt(item, flavor)} label="Copy prompt for AI" icon={<Bot size={15} />} />
-          <CopyButton text={installCommand(item.slug, flavor)} label="Copy install command" icon={<Terminal size={15} />} />
+      <Reveal i={1}>
+        <div className="mt-7 flex items-center gap-3">
+          <h1 className="lib-title">{item.name}</h1>
+          {item.isNew && <span className="lib-badge !text-[11px]">New</span>}
+          <button
+            type="button"
+            onClick={() => toggle(item.slug)}
+            aria-pressed={fav}
+            aria-label={fav ? 'Remove from favourites' : 'Add to favourites'}
+            title={fav ? 'Remove from favourites' : 'Add to favourites'}
+            className={`fav-h ${fav ? 'is-on' : ''}`}
+          >
+            <Heart size={18} className={fav ? 'fill-current' : ''} />
+          </button>
         </div>
-      </div>
+        <p className="muted mt-3 max-w-3xl text-[1.0625rem] leading-relaxed">{item.tagline}</p>
+      </Reveal>
 
-      {/* Tabs */}
-      <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-4">
-        <div className="flex w-full gap-2 sm:w-auto" role="tablist">
-          {(
-            [
-              ['preview', 'Preview', Eye],
-              ['code', 'Code', Code2],
-            ] as const
-          ).map(([key, label, Icon]) => (
-            <button
-              key={key}
-              role="tab"
-              aria-selected={tab === key}
-              onClick={() => setTab(key)}
-              className="tab-h inline-flex flex-1 items-center justify-center gap-2 !px-5"
-            >
-              <Icon size={15} /> {label}
-            </button>
-          ))}
-        </div>
-        {item.section && tab === 'preview' && (
-          <div className="flex w-full gap-2 sm:w-auto" role="group" aria-label="Preview size">
+      {/* Toolbar */}
+      <div className="lib-toolbar">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="lib-seg" role="tablist" aria-label="View">
             {(
               [
-                ['desktop', 'Desktop', Monitor],
-                ['phone', 'Phone', Smartphone],
+                ['preview', 'Preview', Eye],
+                ['code', 'Code', Code2],
               ] as const
             ).map(([key, label, Icon]) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={device === key}
-                onClick={() => setDevice(key)}
-                className={`tab-h inline-flex flex-1 items-center justify-center gap-2 !px-4 ${device === key ? 'is-on' : ''}`}
-              >
+              <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className="lib-seg-btn !px-3.5">
                 <Icon size={15} /> {label}
               </button>
             ))}
           </div>
-        )}
-
-        {tab === 'preview' && (
-          <TemplatePreviewLink item={item} values={values} className="tab-h w-full sm:w-auto" />
-        )}
+          <div className="lib-cmd">
+            <Terminal size={14} className="shrink-0 opacity-60" />
+            <code className="truncate">{installCommand(item.slug, flavor)}</code>
+            <CopyButton text={installCommand(item.slug, flavor)} srLabel="Copy install command" className="lib-cmd-copy" />
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <CopyButton text={aiPrompt(item, flavor)} label="Copy for AI" icon={<Bot size={15} />} className="lib-pill" />
+          {tab === 'preview' && <TemplatePreviewLink item={item} values={values} className="lib-pill" />}
+          {tab === 'preview' && item.section && devices}
+          {tab === 'preview' && stageTools}
+        </div>
       </div>
 
-      {tab === 'preview' && item.section ? (
-        <div className="mt-4 space-y-4">
-          <div className="frame">
-            <div className="frame-stage relative h-[560px] sm:h-[680px]">
-              <div className={`absolute inset-y-0 left-1/2 -translate-x-1/2 transition-[width] duration-300 ${device === 'phone' ? 'w-[390px] max-w-full border-x border-white/10' : 'w-full'}`}>
-                {item.preview(values)}
+      {tab === 'preview' ? (
+        <div className={`lib-work ${item.section ? 'is-section' : ''}`}>
+          <div className={`lib-frame ${full ? 'is-full' : ''}`}>
+            {full && (
+              <div className="lib-full-bar">
+                <span className="truncate font-medium">{item.name}</span>
+                <span className="flex items-center gap-2">
+                  {item.section && devices}
+                  {stageTools}
+                </span>
               </div>
+            )}
+            <div className={`lib-stage ${item.section ? 'is-section' : ''}`}>
+              {item.section ? (
+                <div className="lib-device-row">
+                  <div key={run} className={`lib-device is-${device}`}>
+                    {item.preview(values)}
+                  </div>
+                </div>
+              ) : (
+                <div key={run} className={`lib-device-fill ${item.fullBleed ? '' : 'flex items-center justify-center p-6'}`}>
+                  {item.preview(values)}
+                </div>
+              )}
             </div>
           </div>
-          <aside className="panel p-5">
-            <div className="flex items-center justify-between">
-              <span className="meta">Customise</span>
-              <button onClick={() => setValues(toned(item))} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
-                <RotateCcw size={13} /> Reset
-              </button>
-            </div>
-            <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-              {item.controls.map((c) => (
-                <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
-              ))}
-            </div>
-          </aside>
-        </div>
-      ) : tab === 'preview' ? (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_300px]">
-          <div className="frame">
-          <div className="frame-stage relative h-[460px] sm:h-[540px]">
-            <div className={`absolute inset-0 ${item.fullBleed ? '' : 'flex items-center justify-center p-6'}`}>{item.preview(values)}</div>
-          </div>
-          </div>
-          <aside className="panel space-y-5 p-5">
-            <div className="flex items-center justify-between">
-              <span className="meta">Customise</span>
-              <button onClick={() => setValues(toned(item))} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
-                <RotateCcw size={13} /> Reset
-              </button>
-            </div>
-            {item.controls.map((c) => (
-              <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
-            ))}
-          </aside>
+          <aside className="lib-controls panel-h p-5">{controls}</aside>
         </div>
       ) : (
         <div className="mt-4 space-y-8">
@@ -317,7 +308,7 @@ function ComponentDetail({ slug }: { slug: string }) {
           </section>
           <section>
             <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">II.</span>Source</h2>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {files.map((f, i) => (
                 <button key={f.name} onClick={() => setFile(i)} aria-pressed={file === i} className={`tab-h !py-1.5 font-mono !text-[13px] ${file === i ? 'is-on' : ''}`}>
                   {f.name}
@@ -385,8 +376,6 @@ function ComponentDetail({ slug }: { slug: string }) {
       <p className="meta mt-6 hidden text-center lg:block">
         Tip: <kbd className="kbd-h inline-grid">←</kbd> <kbd className="kbd-h inline-grid">→</kbd> to move between works · <kbd className="kbd-h inline-grid">/</kbd> to search
       </p>
-      </div>
-      </div>
     </div>
   );
 }

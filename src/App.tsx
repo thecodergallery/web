@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/site/SiteFooter';
 import Home from '@/pages/Home';
 import ComponentsIndex from '@/pages/ComponentsIndex';
 import ComponentPage from '@/pages/ComponentPage';
+import { LibraryLayout } from '@/components/gallery/LibraryLayout';
 import LearnIndex from '@/pages/learn/LearnIndex';
 import LearnCourse from '@/pages/learn/LearnCourse';
 const LearnLesson = lazy(() => import('@/pages/learn/LearnLesson'));
@@ -28,7 +29,9 @@ function LegacyHash() {
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Jump, don't glide: html has scroll-behavior: smooth for in-page anchors, and a
+    // smooth scroll from the bottom of a long page to the top reads as a glitch.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
   return null;
 }
@@ -43,8 +46,10 @@ export default function App() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/components" element={<ComponentsIndex />} />
-          <Route path="/components/:slug" element={<ComponentPage />} />
+          <Route path="/components" element={<LibraryLayout />}>
+            <Route index element={<ComponentsIndex />} />
+            <Route path=":slug" element={<ComponentPage />} />
+          </Route>
           <Route path="/learn" element={<LearnIndex />} />
           <Route path="/learn/:course" element={<LearnCourse />} />
           <Route path="/learn/:course/:lesson" element={<Suspense fallback={<div className="min-h-screen" />}><LearnLesson /></Suspense>} />

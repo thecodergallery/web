@@ -4,7 +4,7 @@ export default {
   darkMode: ['class'],
   content: ['./index.html', './src/**/*.{ts,tsx,js,jsx}'],
   theme: {
-    container: { center: true, padding: '1.5rem', screens: { '2xl': '1200px' } },
+    container: { center: true, padding: { DEFAULT: '1.25rem', sm: '2rem', lg: '3rem' }, screens: { '2xl': '1600px' } },
     extend: {
       fontFamily: {
         sans: ['Geist', 'system-ui', 'sans-serif'],
