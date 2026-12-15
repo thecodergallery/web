@@ -1608,23 +1608,22 @@ export default function Home() {
   'construction-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Northbeam Build', theme: 'dark', accent: AMBER },
+    defaults: { brand: 'Halvard Build', theme: 'light', accent: '#FF5B1F' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
-      ['brand', 'string', "'Northbeam Build'", 'Name shown in the navbar and the big footer wordmark.'],
-      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#E8A13A'", 'One accent colour for every section.'],
-      ['video', 'string', "''", 'Background video for the hero. Empty plays a soft moving light.'],
-      heroHeight,
+      ['brand', 'string', "'Halvard Build'", 'Company name, used in the navbar, the copy and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Light is concrete and paper, dark is graphite.'],
+      ['accent', 'string', "'#FF5B1F'", 'One accent colour for the crane, dimension lines and buttons. Text on it turns dark or light by itself.'],
+      ['fonts', 'boolean', 'true', 'Load Archivo and JetBrains Mono from Google Fonts. Set false to use your own.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
-    preview: (v) => <TemplateDemo Page={ConstructionTemplate} {...v} height="620px" />,
+    preview: (v) => <TemplateDemo Page={ConstructionTemplate} {...v} />,
     usage: (v, d) => `import ConstructionTemplate from './ConstructionTemplate';
 
 // The whole page. Change the words inside ConstructionTemplate.jsx to fit your company.
 export default function Home() {
-  return <ConstructionTemplate${changed(v, d)} video="/video/hero.mp4" />;
+  return <ConstructionTemplate${changed(v, d)} />;
 }`,
   },
   'portfolio-template': {
