@@ -1,125 +1,98 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from 'react';
-
-const STYLES = `[data-saas-template]{--ss-bg:#0a141f;--ss-panel:#131513;--ss-panel-2:#1a1d1a;--ss-fg:#f0faff;--ss-muted:rgba(238,240,236,0.6);--ss-line:rgba(238,240,236,0.1);--ss-ink:#0b0c0b;--ss-ok:#6fd08c;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-[data-saas-template][data-theme='light']{--ss-bg:#f6f7f4;--ss-panel:#ffffff;--ss-panel-2:#eef0ea;--ss-fg:#111311;--ss-muted:rgba(17,19,17,0.6);--ss-line:rgba(17,19,17,0.1);--ss-ok:#1f9d4c}
-[data-saas-template] [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s cubic-bezier(0.2,0.8,0.2,1)}
-[data-saas-template] [data-reveal][data-shown]{opacity:1;transform:none}
-[data-ss-nav][data-scrolled] [data-ss-pill],[data-ss-nav][data-open] [data-ss-pill]{max-width:860px;border-color:var(--ss-line);background:color-mix(in srgb,var(--ss-panel) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 30px -16px rgba(0,0,0,0.5)}
-[data-ss-logo-wave]:nth-child(2){width:70%;animation-delay:0.2s}
-[data-ss-logo-wave]:nth-child(3){width:45%;animation-delay:0.4s}
-[data-ss-nav][data-open] [data-ss-links]{opacity:1;visibility:visible;transform:none}
-[data-ss-link]:hover{background:var(--ss-panel-2)}
-[data-ss-nav][data-open] [data-ss-burger-line]:first-child{transform:translateY(3.25px) rotate(45deg)}
-[data-ss-nav][data-open] [data-ss-burger-line]:last-child{transform:translateY(-3.25px) rotate(-45deg)}
-[data-ss-hero]::before{content:'';position:absolute;top:-120px;left:50%;z-index:-1;width:min(900px,140%);aspect-ratio:2 / 1;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--ss-accent) 30%,transparent),transparent 70%);transform:translateX(-50%);filter:blur(20px)}
-[data-ss-hero-accent]{background:linear-gradient(100deg,var(--ss-accent),color-mix(in srgb,var(--ss-accent) 40%,var(--ss-fg)),var(--ss-accent));background-size:200% 100%;background-clip:text}
-[data-ss-signup]:focus-within{border-color:var(--ss-accent)}
-[data-ss-signup-input]{font:inherit;font-size:15px}
-[data-ss-signup-btn]{font:inherit;font-size:15px;font-weight:650}
-[data-ss-signup-btn]:hover{transform:translateY(-1px)}
-[data-ss-window]{border:1px solid var(--ss-line);border-bottom:0}
-[data-ss-side-item][data-on]{background:color-mix(in srgb,var(--ss-accent) 30%,transparent)}
-[data-ss-node][data-on]{border-color:var(--ss-accent);background:color-mix(in srgb,var(--ss-accent) 16%,transparent);animation:ss-pulse 2s ease-in-out infinite}
-[data-ss-wire]::after{content:'';position:absolute;inset:0;width:40%;background:var(--ss-accent);animation:ss-run 1.6s linear infinite}
-[data-ss-logo-cell]:hover{background:var(--ss-panel);color:var(--ss-fg)}
-[data-ss-stage]:hover{border-color:var(--ss-accent);transform:translateY(-3px)}
-[data-ss-feature-icon]::after{content:'';position:absolute;inset:6px;border-radius:3px;background:var(--ss-accent);opacity:0.5}
-[data-ss-switch-btn]{font:inherit;font-size:14px}
-[data-ss-switch-btn][data-on]{background:var(--ss-fg);color:var(--ss-bg)}
-[data-ss-plan][data-featured]{border-color:var(--ss-accent);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ss-accent) 60%,transparent)}
-[data-ss-plan-item]::before{content:'';position:absolute;top:3px;left:0;width:14px;height:7px;border-left:2px solid var(--ss-accent);border-bottom:2px solid var(--ss-accent);transform:rotate(-45deg)}
-[data-ss-plan-btn]:hover{background:var(--ss-panel-2)}
-[data-ss-plan][data-featured] [data-ss-plan-btn]{border-color:transparent;background:var(--ss-accent);color:var(--ss-ink)}
-[data-ss-arrow]:hover{background:var(--ss-fg);color:var(--ss-bg)}
-[data-ss-faq-item][open]{border-color:color-mix(in srgb,var(--ss-accent) 60%,transparent)}
-[data-ss-faq-q]::-webkit-details-marker{display:none}
-[data-ss-faq-q]::after{content:'+';position:absolute;top:50%;right:20px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ss-panel-2);font-size:18px;font-weight:400;transform:translateY(-50%);transition:transform 0.3s ease}
-[data-ss-faq-item][open] [data-ss-faq-q]::after{transform:translateY(-50%) rotate(45deg)}
-[data-ss-final]{--ss-x:50%;--ss-y:0%}
-[data-ss-footer-link]:hover{color:var(--ss-accent)}
-@container (min-width:600px){[data-ss-flow]{flex-wrap:nowrap;justify-content:flex-start}[data-ss-side]{display:flex}[data-ss-logo-grid]{grid-template-columns:repeat(6,1fr)}[data-ss-features]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-ss-metrics]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-metric] + [data-ss-metric]{border-left:1px solid var(--ss-line)}[data-ss-footer-bottom]{flex-direction:row;justify-content:space-between}}
-@container (min-width:900px){[data-ss-burger],[data-ss-link][data-mobile]{display:none}[data-ss-links]{position:static;flex-direction:row;gap:2px;padding:0;border:0;background:transparent;box-shadow:none;opacity:1;visibility:visible;transform:none}[data-ss-link]{padding:8px 14px;border-radius:999px;color:var(--ss-muted);font-size:14px}[data-ss-link]:hover{color:var(--ss-fg)}[data-ss-signin]{display:inline}[data-ss-pipeline]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-pipeline]::before{content:'';position:absolute;top:42px;left:10%;right:10%;z-index:0;height:0;border-top:2px dashed color-mix(in srgb,var(--ss-accent) 50%,transparent)}[data-ss-stage]{z-index:1}[data-ss-features]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-ss-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}[data-ss-faq]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px}[data-ss-faq] [data-ss-head]{align-items:flex-start;text-align:left}[data-ss-footer-inner]{grid-template-columns:1.6fr repeat(3,1fr)}[data-ss-footer-about]{grid-column:auto}}
-@keyframes ss-wave{50%{transform:translateX(2px)}}
-@keyframes ss-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes ss-shine{to{background-position:-200% 0}}
-@keyframes ss-tilt{from{opacity:0;transform:perspective(1200px) rotateX(18deg) translateY(40px)}to{opacity:1;transform:none}}
-@keyframes ss-grow{from{transform:scaleY(0)}to{transform:none}}
-@keyframes ss-pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ss-accent) 20%,transparent)}}
-@keyframes ss-run{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
-@keyframes ss-flip{from{opacity:0;transform:translateY(-40%)}to{opacity:1;transform:none}}
-@keyframes ss-beat{to{box-shadow:0 0 0 8px transparent}}
-@media (prefers-reduced-motion:reduce){[data-saas-template] *,[data-saas-template] *::before,[data-saas-template] *::after,[data-saas-template] [data-reveal]{animation:none !important;transition:none !important}[data-saas-template] [data-reveal]{opacity:1;transform:none}}`;
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from 'react';
+import './SaasTemplate.css';
 
 /**
  * SaasTemplate — a whole landing page for a software product, with sections
- * made only for it: a floating pill navbar that tightens as you scroll, a hero
- * with a sign-up field and a live product window, a logo wall, a three-step
- * pipeline with a feature grid, numbers that count up, pricing with a
- * monthly or yearly switch, a large quote slider, questions that open, a call
- * to action that glows under the pointer, and a footer with a status light.
+ * made only for it. Editorial serif headlines on a hairline grid:
+ * a navbar with a scroll progress line, a hero with a live flow canvas where
+ * runs travel between steps and land in a run log, typeset customer marks,
+ * a manifesto that lights up word by word as you scroll, a pinned
+ * three-step story, a spec-sheet feature grid with small working demos,
+ * a live run counter, usage-based pricing with a runs slider, editorial
+ * quotes that advance on their own, an FAQ, a call to action with a
+ * crosshair cursor readout, and a footer with a giant wordmark.
  * Change the words right here to fit your product. Dark or light theme, one
- * accent colour. Tailwind CSS (v3 or v4). Zero dependencies.
+ * accent colour. Zero dependencies. Loads Instrument Serif, Geist and Geist
+ * Mono from Google Fonts unless you pass loadFonts={false}.
  */
 export interface SaasTemplateProps {
-  /** Product name, used in the navbar and the footer. */
+  /** Product name, used in the navbar, the canvas and the footer wordmark. */
   brand?: string;
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
-  /** One accent colour for buttons, charts and highlights. */
+  /** One accent colour for buttons, live runs and highlights. */
   accent?: string;
+  /** Add the Google Fonts link for Instrument Serif, Geist and Geist Mono. */
+  loadFonts?: boolean;
   /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
   className?: string;
 }
 
-const LOGOS = ['Lumen', 'Parcel', 'Quartz', 'Ember', 'Kestrel', 'Tandem'];
+/* ------------------------------------------------------------------ words */
 
-const PIPELINE = [
-  { step: 'Connect', text: 'Plug in your tools in two clicks. Over 200 apps work out of the box.' },
-  { step: 'Automate', text: 'Build flows that run on every new order, ticket or sign-up.' },
-  { step: 'Measure', text: 'See what each flow saves you, in hours and in money.' },
+const LINKS = [
+  { label: 'Product', href: '#how' },
+  { label: 'Features', href: '#features' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Customers', href: '#customers' },
 ];
 
-const FEATURES = [
-  { name: 'Visual builder', text: 'Drag steps into place. No code needed.' },
-  { name: 'Smart retries', text: 'Failed steps try again, then tell you why.' },
-  { name: 'Team spaces', text: 'Share flows with roles and approvals.' },
-  { name: 'Audit log', text: 'Every run kept for a year, easy to search.' },
-  { name: 'Single sign-on', text: 'Works with Google, Okta and Microsoft.' },
-  { name: 'EU and US hosting', text: 'Keep your data where it has to live.' },
+const HERO_FACTS = [
+  { k: 'Average setup', v: '11 min' },
+  { k: 'Apps that plug in', v: '200+' },
+  { k: 'Security', v: 'SOC 2 Type II' },
 ];
 
-const METRICS = [
-  { value: 12, suffix: 'M', label: 'flows run every day' },
-  { value: 4800, suffix: '+', label: 'teams on board' },
-  { value: 99.99, suffix: '%', label: 'uptime last year', decimals: 2 },
+const MARKS = [
+  { name: 'Lumen', style: 'serif' },
+  { name: 'PARCEL', style: 'mono' },
+  { name: 'quartz', style: 'heavy' },
+  { name: 'Ember°', style: 'light' },
+  { name: 'Kestrel/', style: 'slash' },
+  { name: 'Tandem', style: 'box' },
 ];
+
+const MANIFESTO =
+  'Every team has a list of tasks nobody chose. Copy this, paste that, check the stock, tell the customer, tell the team. {brand} takes the whole list, runs it every single time, and only taps you on the shoulder when something needs a person.';
+
+const STEPS = [
+  { n: '01', title: 'Connect what you use', text: 'Sign in to your apps once. Shops, inboxes, chat, sheets and CRMs plug in with two clicks, and stay connected.' },
+  { n: '02', title: 'Describe the work', text: 'Drag steps into place or write them in plain English. When this happens, check that, then do the rest.' },
+  { n: '03', title: 'Watch it pay off', text: 'Every run is logged. See the hours each flow gives back, which steps fail, and what to fix first.' },
+];
+
+const APPS = ['Sh', 'St', 'Gm', 'Sl', 'No', 'Hu', 'Zd', 'Ai', 'Xe', 'Li', 'Gh', 'Fi'];
+
+const AUDIT = [
+  ['09:41:07', 'flow.published', 'maya'],
+  ['09:41:22', 'run.ok', '#4821'],
+  ['09:42:03', 'run.retry', '#4822'],
+  ['09:42:11', 'run.ok', '#4822'],
+  ['09:44:50', 'key.rotated', 'jonas'],
+  ['09:45:02', 'run.ok', '#4823'],
+];
+
+const PROMPT = 'When a VIP order ships, text them the tracking link';
 
 const PLANS = [
-  { name: 'Starter', month: 0, text: 'For trying it out on your own.', items: ['5 flows', '1,000 runs a month', 'Email support'] },
-  {
-    name: 'Team',
-    month: 39,
-    text: 'For teams that run on it every day.',
-    items: ['Unlimited flows', '50,000 runs a month', 'Team spaces', 'Chat support'],
-    featured: true,
-  },
-  { name: 'Scale', month: 129, text: 'For companies with many teams.', items: ['Everything in Team', '1M runs a month', 'Single sign-on', 'A named contact'] },
+  { name: 'Starter', month: 0, runs: 1000, text: 'For trying it on your own.', items: ['5 flows', '1,000 runs a month', 'Community help'] },
+  { name: 'Team', month: 39, runs: 50000, text: 'For teams that run on it daily.', items: ['Unlimited flows', '50,000 runs a month', 'Approvals and roles', 'Chat support'] },
+  { name: 'Scale', month: 129, runs: 1000000, text: 'For companies with many teams.', items: ['Everything in Team', '1M runs a month', 'Single sign-on', 'A named engineer'] },
 ];
 
+const STOPS = [1000, 10000, 50000, 250000, 1000000];
+
 const QUOTES = [
-  {
-    text: 'We replaced four tools and two spreadsheets with one flow. Our support team got back a full day every week.',
-    name: 'Priya Nair',
-    role: 'Head of Ops, Parcel',
-  },
-  { text: 'It is the first automation tool our whole team actually likes using. Setup took one afternoon.', name: 'Jonas Berg', role: 'CTO, Kestrel' },
-  { text: 'The audit log alone sold our finance team. The time we save is the bonus.', name: 'Maya Chen', role: 'COO, Quartz' },
+  { text: 'We replaced four tools and two spreadsheets with one flow. Support got a full day back every week.', name: 'Priya Nair', role: 'Head of Ops', org: 'Parcel', metric: '1 day a week back' },
+  { text: 'It is the first automation tool the whole team actually likes. Setup took one afternoon, not one quarter.', name: 'Jonas Berg', role: 'CTO', org: 'Kestrel', metric: 'Live in 4 hours' },
+  { text: 'The audit log sold our finance team. The hours we save are the bonus nobody expected.', name: 'Maya Chen', role: 'COO', org: 'Quartz', metric: '1,900 hours a year' },
 ];
 
 const FAQ = [
-  { q: 'Is there a free plan?', a: 'Yes. Starter is free forever, with five flows and a thousand runs a month.' },
-  { q: 'Do I need to know how to code?', a: 'No. Every flow is built by dragging steps into place. Developers can add code steps if they want.' },
+  { q: 'Is there a free plan?', a: 'Yes. Starter is free for good, with five flows and a thousand runs a month. No card needed.' },
+  { q: 'Do I need to know how to code?', a: 'No. Flows are built by dragging steps or writing a sentence. Developers can add code steps when they want to.' },
+  { q: 'What counts as a run?', a: 'One trip through a flow, start to finish, however many steps it has. Retries are free.' },
   { q: 'Can I cancel at any time?', a: 'Yes. Plans run month to month, and yearly plans are refunded for the months you do not use.' },
   { q: 'Where is my data stored?', a: 'You choose the EU or the US when you sign up, and your data stays there.' },
 ];
@@ -129,6 +102,102 @@ const FOOTER = [
   { title: 'Company', links: ['About', 'Careers', 'Blog', 'Press'] },
   { title: 'Help', links: ['Docs', 'Guides', 'Status', 'Contact'] },
 ];
+
+/* ---------------------------------------------------------- flow canvas data */
+
+type Pt = [number, number];
+interface FlowNode {
+  id: string;
+  label: string;
+  app: string;
+  wide: Pt;
+  tall: Pt;
+}
+
+const NODES: FlowNode[] = [
+  { id: 'in', label: 'New order', app: 'Shopify', wide: [110, 220], tall: [200, 60] },
+  { id: 'stock', label: 'Check stock', app: 'Inventory', wide: [345, 220], tall: [200, 190] },
+  { id: 'ai', label: 'Draft a reply', app: 'AI step', wide: [600, 88], tall: [72, 340] },
+  { id: 'mail', label: 'Email customer', app: 'Gmail', wide: [600, 220], tall: [200, 340] },
+  { id: 'ops', label: 'Post to #ops', app: 'Slack', wide: [600, 352], tall: [328, 340] },
+  { id: 'done', label: 'Logged', app: 'Audit', wide: [850, 220], tall: [200, 490] },
+];
+
+const EDGES: [string, string][] = [
+  ['in', 'stock'],
+  ['stock', 'ai'],
+  ['stock', 'mail'],
+  ['stock', 'ops'],
+  ['ai', 'done'],
+  ['mail', 'done'],
+  ['ops', 'done'],
+];
+
+const BRANCHES = [
+  { via: 'ai', outcome: 'Reply drafted' },
+  { via: 'mail', outcome: 'Customer emailed' },
+  { via: 'ops', outcome: 'Ops told' },
+];
+
+const VIEW = { wide: [960, 440] as Pt, tall: [400, 550] as Pt };
+
+/* ------------------------------------------------------------------ helpers */
+
+type Target = HTMLElement | Window;
+const getTarget = (sc?: RefObject<HTMLElement | null>): Target => sc?.current ?? window;
+const viewH = (t: Target) => (t instanceof Window ? t.innerHeight : t.clientHeight);
+const viewTop = (t: Target) => (t instanceof Window ? 0 : t.getBoundingClientRect().top);
+const scrollY = (t: Target) => (t instanceof Window ? t.scrollY : t.scrollTop);
+const scrollMax = (t: Target) =>
+  t instanceof Window ? document.documentElement.scrollHeight - t.innerHeight : t.scrollHeight - t.clientHeight;
+
+function onAccent(hex: string) {
+  const m = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(hex.trim());
+  if (!m) return '#0b0b0a';
+  const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.32 ? '#0b0b0a' : '#ffffff';
+}
+
+function curve(a: Pt, b: Pt, tall: boolean) {
+  if (tall) {
+    const my = (a[1] + b[1]) / 2;
+    return `M${a[0]} ${a[1]} C${a[0]} ${my} ${b[0]} ${my} ${b[0]} ${b[1]}`;
+  }
+  const mx = (a[0] + b[0]) / 2;
+  return `M${a[0]} ${a[1]} C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`;
+}
+
+function useReducedMotion() {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const read = () => setReduce(mq.matches);
+    read();
+    mq.addEventListener('change', read);
+    return () => mq.removeEventListener('change', read);
+  }, []);
+  return reduce;
+}
+
+function useInView<T extends Element>(ref: RefObject<T | null>, threshold = 0.3) {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, threshold]);
+  return seen;
+}
 
 function useReveal(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -140,456 +209,828 @@ function useReveal(root: RefObject<HTMLElement | null>) {
       return;
     }
     const io = new IntersectionObserver(
-      (entries) => {
+      (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.setAttribute('data-shown', '');
             io.unobserve(e.target);
           }
-        });
-      },
-      { threshold: 0.15 },
+        }),
+      { threshold: 0.12 },
     );
     items.forEach((i) => io.observe(i));
     return () => io.disconnect();
   }, [root]);
 }
 
-function Count({ value, suffix, decimals = 0 }: { value: number; suffix: string; decimals?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(0);
+function Mark() {
+  return (
+    <svg className="saas-template__mark" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="5" cy="6" r="3" />
+      <rect x="15" y="15" width="6" height="6" rx="1" />
+      <path d="M8 6h4a3 3 0 0 1 3 3v6" fill="none" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg className="saas-template__arrow-icon" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" fill="none" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+/* --------------------------------------------------------------- flow canvas */
+
+interface LogRow {
+  id: string;
+  order: number;
+  outcome: string;
+  ms: number;
+}
+
+function FlowCanvas({ brand, reduce }: { brand: string; reduce: boolean }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const packet = useRef<SVGCircleElement>(null);
+  const paths = useRef<(SVGPathElement | null)[]>([]);
+  const [tall, setTall] = useState(false);
+  const [lit, setLit] = useState<string[]>([]);
+  const [route, setRoute] = useState(1);
+  const [runs, setRuns] = useState(48210);
+  const [log, setLog] = useState<LogRow[]>(() =>
+    [4820, 4819, 4818].map((o, i) => ({ id: (0x8f2a - i * 37).toString(16), order: o, outcome: BRANCHES[i].outcome, ms: [212, 188, 264][i] })),
+  );
+  const visible = useInView(wrap, 0.2);
+
   useEffect(() => {
-    const el = ref.current;
+    const el = stage.current;
     if (!el) return;
+    // The wide layout needs about 640px for its four columns of nodes.
+    const ro = new ResizeObserver(([e]) => setTall(e.contentRect.width < 640));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const pos = (id: string) => {
+    const n = NODES.find((x) => x.id === id) as FlowNode;
+    return tall ? n.tall : n.wide;
+  };
+  const [vw, vh] = tall ? VIEW.tall : VIEW.wide;
+
+  useEffect(() => {
+    if (!visible) return;
     let frame = 0;
-    const run = () => {
+    let timer = 0;
+    let order = 4821;
+    let alive = true;
+    const runOnce = (branch: number) => {
+      const b = BRANCHES[branch];
+      setRoute(branch);
+      const hops: [string, string][] = [
+        ['in', 'stock'],
+        ['stock', b.via],
+        [b.via, 'done'],
+      ];
+      const els = hops.map(([a, z]) => paths.current[EDGES.findIndex(([p, q]) => p === a && q === z)]);
+      const lens = els.map((p) => (p ? p.getTotalLength() : 0));
+      const total = lens.reduce((s, l) => s + l, 0) || 1;
+      const dur = reduce ? 0 : 2200;
+      setLit(['in']);
+      const finish = () => {
+        setLit(['in', 'stock', b.via, 'done']);
+        const ms = 140 + Math.floor(Math.random() * 240);
+        const id = Math.floor(Math.random() * 0xffff).toString(16).padStart(4, '0');
+        setLog((l) => [{ id, order, outcome: b.outcome, ms }, ...l].slice(0, 6));
+        setRuns((r) => r + 1 + Math.floor(Math.random() * 6));
+        order += 1;
+        timer = window.setTimeout(() => alive && runOnce((branch + 1 + Math.floor(Math.random() * 2)) % 3), reduce ? 2600 : 900);
+      };
+      if (!dur) {
+        finish();
+        return;
+      }
       let start = -1;
       const tick = (t: number) => {
+        if (!alive) return;
         if (start < 0) start = t;
-        const p = Math.min(1, Math.max(0, (t - start) / 1600));
-        setShown(value * (1 - Math.pow(1 - p, 3)));
+        const p = Math.min(1, (t - start) / dur);
+        const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        let d = eased * total;
+        let i = 0;
+        while (i < lens.length - 1 && d > lens[i]) {
+          d -= lens[i];
+          i++;
+        }
+        const el = els[i];
+        if (el && packet.current) {
+          const pt = el.getPointAtLength(Math.min(d, lens[i]));
+          packet.current.setAttribute('cx', String(pt.x));
+          packet.current.setAttribute('cy', String(pt.y));
+        }
+        const reached = ['in', ...hops.slice(0, i).map((h) => h[1])];
+        if (d >= lens[i] - 1) reached.push(hops[i][1]);
+        setLit((prev) => (prev.length === reached.length ? prev : reached));
         if (p < 1) frame = requestAnimationFrame(tick);
+        else finish();
       };
       frame = requestAnimationFrame(tick);
     };
-    if (!('IntersectionObserver' in window)) {
-      setShown(value);
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        io.disconnect();
-        run();
-      }
-    });
-    io.observe(el);
+    timer = window.setTimeout(() => runOnce(1), 400);
     return () => {
-      io.disconnect();
+      alive = false;
       cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
     };
-  }, [value]);
+  }, [visible, reduce, tall]);
+
+  const via = BRANCHES[route].via;
+  const onRoute = (a: string, z: string) => (a === 'in' && z === 'stock') || (a === 'stock' && z === via) || (a === via && z === 'done');
+
   return (
-    <span ref={ref}>
-      {shown.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
-      {suffix}
-    </span>
+    <div
+      ref={wrap}
+      className="saas-template__canvas"
+      data-tall={tall || undefined}
+      role="img"
+      aria-label="A live flow: a new order is checked for stock, then a reply is drafted, the customer is emailed or the ops team is told, and every run is logged."
+    >
+      <span className="saas-template__corner" data-c="tl" aria-hidden="true" />
+      <span className="saas-template__corner" data-c="tr" aria-hidden="true" />
+      <span className="saas-template__corner" data-c="bl" aria-hidden="true" />
+      <span className="saas-template__corner" data-c="br" aria-hidden="true" />
+      <div className="saas-template__canvas-bar" aria-hidden="true">
+        <span className="saas-template__canvas-path">
+          {brand.toLowerCase()} / flows / <b>order-follow-up</b>
+        </span>
+        <span className="saas-template__canvas-tabs">
+          <span data-on="">Canvas</span>
+          <span>Runs</span>
+          <span>Settings</span>
+        </span>
+        <span className="saas-template__live">
+          <span className="saas-template__live-dot" />
+          Live · {runs.toLocaleString('en-US')} runs today
+        </span>
+      </div>
+      <div className="saas-template__canvas-body" aria-hidden="true">
+        <div ref={stage} className="saas-template__stage" style={{ aspectRatio: `${vw} / ${vh}` }}>
+          <svg className="saas-template__wires" viewBox={`0 0 ${vw} ${vh}`} preserveAspectRatio="none">
+            {EDGES.map(([a, z], i) => (
+              <path
+                key={`${a}-${z}-${tall}`}
+                ref={(el) => {
+                  paths.current[i] = el;
+                }}
+                d={curve(pos(a), pos(z), tall)}
+                className="saas-template__wire"
+                data-on={onRoute(a, z) || undefined}
+              />
+            ))}
+            {!reduce && <circle ref={packet} className="saas-template__packet" r={tall ? 6 : 5} cx={pos('in')[0]} cy={pos('in')[1]} />}
+          </svg>
+          {NODES.map((n) => {
+            const [x, y] = tall ? n.tall : n.wide;
+            return (
+              <div
+                key={n.id}
+                className="saas-template__node"
+                data-lit={lit.includes(n.id) || undefined}
+                data-kind={n.id}
+                style={{ left: `${(x / vw) * 100}%`, top: `${(y / vh) * 100}%` }}
+              >
+                <span className="saas-template__node-app">{n.app}</span>
+                <span className="saas-template__node-label">{n.label}</span>
+              </div>
+            );
+          })}
+        </div>
+        <ol className="saas-template__log">
+          <li className="saas-template__log-head">
+            <span>Run</span>
+            <span>Result</span>
+            <span>Time</span>
+          </li>
+          {log.map((r) => (
+            <li key={r.id + r.order} className="saas-template__log-row">
+              <span>#{r.order}</span>
+              <span>{r.outcome}</span>
+              <span>{r.ms}ms</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
+
+/* ----------------------------------------------------------- step visuals */
+
+function StepVisual({ step, brand }: { step: number; brand: string }) {
+  if (step === 0)
+    return (
+      <div className="saas-template__vis saas-template__vis-apps">
+        <span className="saas-template__hub">
+          <Mark />
+          {brand}
+        </span>
+        <ul className="saas-template__apps">
+          {APPS.map((a, i) => (
+            <li key={a} className="saas-template__app" style={{ '--ss-i': i } as CSSProperties}>
+              {a}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  if (step === 1)
+    return (
+      <div className="saas-template__vis saas-template__vis-build">
+        {[
+          ['When', 'An order is paid', 'Shopify'],
+          ['If', 'Total is over $500', 'Rule'],
+          ['Then', 'Ask Maya to approve', 'Approval'],
+          ['Then', 'Email the customer', 'Gmail'],
+        ].map(([k, t, a], i) => (
+          <div key={t} className="saas-template__block" style={{ '--ss-i': i } as CSSProperties}>
+            <span className="saas-template__block-k">{k}</span>
+            <span className="saas-template__block-t">{t}</span>
+            <span className="saas-template__block-a">{a}</span>
+          </div>
+        ))}
+        <span className="saas-template__cursor" />
+      </div>
+    );
+  return (
+    <div className="saas-template__vis saas-template__vis-chart">
+      <div className="saas-template__chart-head">
+        <span className="saas-template__chart-num">1,284</span>
+        <span className="saas-template__chart-cap">hours given back this quarter</span>
+      </div>
+      <svg className="saas-template__chart" viewBox="0 0 300 120" preserveAspectRatio="none">
+        <path className="saas-template__chart-grid" d="M0 30H300M0 60H300M0 90H300" />
+        <path className="saas-template__chart-line" pathLength={1} d="M0 108 C30 104 46 96 70 92 S112 70 140 72 S186 50 210 40 S262 22 300 10" />
+      </svg>
+      <ul className="saas-template__chart-rows">
+        {[
+          ['Order follow-up', 62],
+          ['Refund approvals', 41],
+          ['Lead routing', 28],
+        ].map(([n, v], i) => (
+          <li key={n} style={{ '--ss-v': `${v}%`, '--ss-i': i } as CSSProperties}>
+            <span>{n}</span>
+            <span className="saas-template__chart-bar" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------- feature demos */
+
+function Typer({ reduce }: { reduce: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, 0.4);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (reduce) {
+      setN(PROMPT.length);
+      return;
+    }
+    if (!seen) return;
+    let i = 0;
+    let id = 0;
+    const step = () => {
+      i = i > PROMPT.length + 40 ? 0 : i + 1;
+      setN(Math.min(i, PROMPT.length));
+      id = window.setTimeout(step, i <= PROMPT.length ? 42 : 60);
+    };
+    id = window.setTimeout(step, 300);
+    return () => window.clearTimeout(id);
+  }, [seen, reduce]);
+  const done = n >= PROMPT.length;
+  return (
+    <div ref={ref} className="saas-template__typer">
+      <p className="saas-template__typer-line">
+        <span className="saas-template__typer-caret-wrap">
+          {PROMPT.slice(0, n)}
+          <span className="saas-template__caret" aria-hidden="true" />
+        </span>
+      </p>
+      <ol className="saas-template__chips" data-on={done || undefined}>
+        {['Shopify · order shipped', 'If tag is VIP', 'Twilio · send text'].map((c, i) => (
+          <li key={c} className="saas-template__chip" style={{ '--ss-i': i } as CSSProperties}>
+            {c}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Approval() {
+  const [state, setState] = useState<'wait' | 'yes' | 'no'>('wait');
+  return (
+    <div className="saas-template__approval" data-state={state}>
+      <div className="saas-template__approval-top">
+        <span className="saas-template__approval-title">Refund $640 to order #4790</span>
+        <span className="saas-template__approval-state" role="status">
+          {state === 'wait' ? 'Waiting on Maya' : state === 'yes' ? 'Approved · refund sent' : 'Declined · customer told'}
+        </span>
+      </div>
+      {state === 'wait' ? (
+        <div className="saas-template__approval-actions">
+          <button type="button" className="saas-template__mini" data-primary="" onClick={() => setState('yes')}>
+            Approve
+          </button>
+          <button type="button" className="saas-template__mini" onClick={() => setState('no')}>
+            Decline
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="saas-template__mini" onClick={() => setState('wait')}>
+          Reset demo
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Regions() {
+  const [r, setR] = useState<'eu' | 'us'>('eu');
+  const where = r === 'eu' ? { city: 'Frankfurt', at: '50.11° N, 8.68° E' } : { city: 'Virginia', at: '38.03° N, 78.48° W' };
+  return (
+    <div className="saas-template__regions">
+      <div className="saas-template__seg" role="group" aria-label="Data region">
+        {(['eu', 'us'] as const).map((k) => (
+          <button key={k} type="button" aria-pressed={r === k} data-on={r === k || undefined} onClick={() => setR(k)}>
+            {k.toUpperCase()}
+          </button>
+        ))}
+      </div>
+      <p className="saas-template__region-read" key={r}>
+        <span>{where.city}</span>
+        <span>{where.at}</span>
+      </p>
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------------- count */
+
+function Ticker({ start }: { start: number }) {
+  const [v, setV] = useState(start);
+  useEffect(() => {
+    const id = window.setInterval(() => setV((x) => x + 3 + Math.floor(Math.random() * 14)), 700);
+    return () => window.clearInterval(id);
+  }, []);
+  return <>{v.toLocaleString('en-US')}</>;
+}
+
+/* =================================================================== page */
 
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#6EDFC3',
+  accent = '#C8F25A',
+  loadFonts = true,
   scrollContainer,
   className = '',
 }: SaasTemplateProps) {
   const root = useRef<HTMLDivElement>(null);
-  const glow = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const manifesto = useRef<HTMLParagraphElement>(null);
+  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const finale = useRef<HTMLDivElement>(null);
+  const readout = useRef<HTMLSpanElement>(null);
+  const quotesBox = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [yearly, setYearly] = useState(true);
-  const [quote, setQuote] = useState(0);
-  const [runs, setRuns] = useState(48210);
   const [signed, setSigned] = useState(false);
+  const [step, setStep] = useState(0);
+  const [yearly, setYearly] = useState(true);
+  const [stop, setStop] = useState(2);
+  const [quote, setQuote] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [open, setOpen] = useState(0);
   useReveal(root);
 
-  useEffect(() => {
-    const target: HTMLElement | Window = scrollContainer?.current ?? window;
-    const read = () => setScrolled((target instanceof Window ? target.scrollY : target.scrollTop) > 24);
-    read();
-    target.addEventListener('scroll', read, { passive: true });
-    return () => target.removeEventListener('scroll', read);
-  }, [scrollContainer]);
+  const words = useMemo(() => MANIFESTO.replace('{brand}', brand).split(' '), [brand]);
 
   useEffect(() => {
-    const id = window.setInterval(() => setRuns((r) => r + Math.floor(Math.random() * 9) + 3), 900);
-    return () => window.clearInterval(id);
+    if (!loadFonts || document.getElementById('saas-template-fonts')) return;
+    const link = document.createElement('link');
+    link.id = 'saas-template-fonts';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap';
+    document.head.appendChild(link);
+  }, [loadFonts]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
   }, []);
 
-  const move = (e: PointerEvent<HTMLDivElement>) => {
-    const el = glow.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--ss-x', `${e.clientX - r.left}px`);
-    el.style.setProperty('--ss-y', `${e.clientY - r.top}px`);
-  };
+  // Navbar state, the progress line and the manifesto, all from one scroll listener.
+  useEffect(() => {
+    const target = getTarget(scrollContainer);
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const y = scrollY(target);
+      setScrolled(y > 24);
+      const max = scrollMax(target);
+      if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      const m = manifesto.current;
+      if (m) {
+        const h = viewH(target);
+        const r = m.getBoundingClientRect();
+        const top = r.top - viewTop(target);
+        const p = Math.min(1, Math.max(0, (h * 0.85 - top) / (r.height + h * 0.35)));
+        const on = reduce ? words.length : Math.round(p * words.length);
+        Array.from(m.children).forEach((w, i) => w.toggleAttribute('data-lit', i < on));
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
+    target.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      target.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [scrollContainer, reduce, words]);
+
+  // Which step of the pinned story is in the middle of the view.
+  useEffect(() => {
+    const els = stepRefs.current.filter(Boolean) as HTMLLIElement[];
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.step));
+        }),
+      { root: scrollContainer?.current ?? null, rootMargin: '-45% 0px -45% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [scrollContainer]);
+
+  // Quotes move on by themselves unless you point at them or ask for less motion.
+  useEffect(() => {
+    if (paused || reduce) return;
+    const id = window.setTimeout(() => setQuote((q) => (q + 1) % QUOTES.length), 7000);
+    return () => window.clearTimeout(id);
+  }, [quote, paused, reduce]);
 
   const sign = (e: FormEvent) => {
     e.preventDefault();
     setSigned(true);
   };
 
-  const go = () => setMenu(false);
+  const aim = (e: PointerEvent<HTMLDivElement>) => {
+    const el = finale.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = Math.round(e.clientX - r.left);
+    const y = Math.round(e.clientY - r.top);
+    el.style.setProperty('--ss-x', `${x}px`);
+    el.style.setProperty('--ss-y', `${y}px`);
+    if (readout.current) readout.current.textContent = `x ${String(x).padStart(4, '0')}  y ${String(y).padStart(3, '0')}`;
+  };
+
+  const runs = STOPS[stop];
+  const fit = runs <= 1000 ? 0 : runs <= 50000 ? 1 : 2;
+  const fmt = (n: number) => (n >= 1000000 ? `${n / 1000000}M` : n >= 1000 ? `${n / 1000}k` : String(n));
   const year = new Date().getFullYear();
   const q = QUOTES[quote];
-  const links = [
-    { label: 'Product', href: '#product' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Customers', href: '#customers' },
-    { label: 'FAQ', href: '#faq' },
-  ];
+  const go = () => setMenu(false);
 
   return (
     <div
       ref={root}
-      data-saas-template=""
-      className={`[container-type:inline-size] relative [overflow-x:clip] bg-[var(--ss-bg)] text-[color:var(--ss-fg)] ${className}`}
+      className={`saas-template ${className}`}
       data-theme={theme}
-      style={{ '--ss-accent': accent } as CSSProperties}
+      data-ready={ready || undefined}
+      data-reduce={reduce || undefined}
+      style={{ '--ss-accent': accent, '--ss-on-accent': onAccent(accent) } as CSSProperties}
     >
-      <style>{STYLES}</style>
-      <header
-        data-ss-nav=""
-        className="sticky top-[0] z-[20] flex justify-center p-[14px_12px]"
-        data-scrolled={scrolled || undefined}
-        data-open={menu || undefined}
-      >
-        <div
-          data-ss-pill=""
-          className="relative flex items-center gap-[8px] w-full max-w-[1120px] p-[8px_8px_8px_18px] [border:1px_solid_transparent] rounded-full [box-sizing:border-box] [transition:max-width_0.5s_cubic-bezier(0.2,0.8,0.2,1),background_0.4s_ease,border-color_0.4s_ease,box-shadow_0.4s_ease]"
-        >
-          <a className="inline-flex items-center gap-[10px] mr-[auto] text-inherit [font-size:16px] font-bold tracking-[-0.02em] no-underline" href="#top">
-            <span
-              className="flex flex-col justify-center gap-[3px] w-[26px] h-[26px] p-[0_5px] rounded-[8px] bg-[var(--ss-accent)] [box-sizing:border-box]"
-              aria-hidden="true"
-            >
-              <span data-ss-logo-wave="" className="h-[2.5px] rounded-[2px] bg-[var(--ss-ink)] [animation:ss-wave_2.4s_ease-in-out_infinite]" />
-              <span data-ss-logo-wave="" className="h-[2.5px] rounded-[2px] bg-[var(--ss-ink)] [animation:ss-wave_2.4s_ease-in-out_infinite]" />
-              <span data-ss-logo-wave="" className="h-[2.5px] rounded-[2px] bg-[var(--ss-ink)] [animation:ss-wave_2.4s_ease-in-out_infinite]" />
-            </span>
+      {/* ------------------------------------------------------------ navbar */}
+      <header className="saas-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
+        <div className="saas-template__nav-inner">
+          <a className="saas-template__brand" href="#top" onClick={go}>
+            <Mark />
             {brand}
           </a>
-          <nav
-            data-ss-links=""
-            className="absolute top-[calc(100%_+_8px)] left-[0] right-[0] flex flex-col p-[10px] [border:1px_solid_var(--ss-line)] rounded-[22px] bg-[var(--ss-panel)] [box-shadow:0_20px_40px_-20px_rgba(0,0,0,0.5)] opacity-[0] [visibility:hidden] [transform:translateY(-6px)_scale(0.98)] [transform-origin:top] [transition:opacity_0.25s_ease,transform_0.25s_ease,visibility_0.25s]"
-            aria-label="Main"
-          >
-            {links.map((l) => (
-              <a key={l.href} data-ss-link="" className="p-[12px_14px] rounded-[12px] text-inherit [font-size:16px] no-underline" href={l.href} onClick={go}>
+          <nav className="saas-template__links" aria-label="Main">
+            {LINKS.map((l, i) => (
+              <a key={l.href} className="saas-template__link" href={l.href} onClick={go} style={{ '--ss-i': i } as CSSProperties}>
+                <span className="saas-template__link-n">0{i + 1}</span>
                 {l.label}
               </a>
             ))}
-            <a data-ss-link="" className="p-[12px_14px] rounded-[12px] text-inherit [font-size:16px] no-underline" data-mobile="" href="#top" onClick={go}>
-              Sign in
-            </a>
           </nav>
-          <a data-ss-signin="" className="hidden p-[0_12px] text-[color:var(--ss-muted)] [font-size:14px] no-underline" href="#top">
+          <a className="saas-template__signin" href="#top">
             Sign in
           </a>
-          <a
-            className="inline-flex items-center h-[38px] p-[0_16px] rounded-full bg-[var(--ss-fg)] text-[color:var(--ss-bg)] [font-size:14px] font-semibold no-underline whitespace-nowrap"
-            href="#pricing"
-          >
+          <a className="saas-template__btn" data-size="sm" href="#pricing" onClick={go}>
             Start free
+            <Arrow />
           </a>
-          <button
-            data-ss-burger=""
-            className="flex flex-col justify-center gap-[5px] w-[38px] h-[38px] p-[0_11px] border-0 rounded-full bg-[var(--ss-panel-2)] cursor-pointer [box-sizing:border-box]"
-            type="button"
-            aria-expanded={menu}
-            aria-label="Menu"
-            onClick={() => setMenu((m) => !m)}
-          >
-            <span data-ss-burger-line="" className="h-[1.5px] bg-[var(--ss-fg)] [transition:transform_0.3s_ease]" />
-            <span data-ss-burger-line="" className="h-[1.5px] bg-[var(--ss-fg)] [transition:transform_0.3s_ease]" />
+          <button className="saas-template__burger" type="button" aria-expanded={menu} aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu((m) => !m)}>
+            <span />
+            <span />
           </button>
         </div>
+        <span ref={progress} className="saas-template__progress" aria-hidden="true" />
       </header>
 
-      <section
-        id="top"
-        data-ss-hero=""
-        className="relative flex flex-col items-center gap-[20px] p-[clamp(48px,9cqi,110px)_clamp(16px,4cqi,48px)_0] text-center [isolation:isolate]"
-      >
-        <a
-          className="inline-flex items-center gap-[10px] p-[5px_14px_5px_5px] [border:1px_solid_var(--ss-line)] rounded-full bg-[var(--ss-panel)] text-inherit [font-size:13px] no-underline [animation:ss-in_0.7s_ease_both]"
-          href="#product"
-        >
-          <span className="p-[3px_9px] rounded-full bg-[var(--ss-accent)] text-[color:var(--ss-ink)] [font-size:12px] font-bold">New</span>
-          Flows 2.0 with AI steps
-          <span aria-hidden="true">→</span>
-        </a>
-        <h1 className="max-w-[11em] m-0 [font-size:clamp(2.8rem,10cqi,6.4rem)] font-bold leading-[0.98] tracking-[-0.055em] [animation:ss-in_0.8s_0.1s_ease_both]">
-          Busywork,{' '}
-          <span data-ss-hero-accent="" className="[-webkit-background-clip:text] [color:transparent] [animation:ss-shine_5s_linear_infinite]">
-            handled.
-          </span>
-        </h1>
-        <p className="max-w-[34em] m-0 text-[color:var(--ss-muted)] [font-size:clamp(1rem,2cqi,1.2rem)] leading-[1.6] [animation:ss-in_0.8s_0.2s_ease_both]">
-          {brand} runs the repeat tasks between your apps, so your team can do the work that needs a person.
-        </p>
-        {signed ? (
-          <p
-            className="m-0 p-[14px_20px] rounded-full [background:color-mix(in_srgb,var(--ss-accent)_18%,transparent)] [font-size:15px] [animation:ss-in_0.5s_ease_both]"
-            role="status"
-          >
-            Check your inbox. Your free workspace is ready.
-          </p>
-        ) : (
-          <form
-            data-ss-signup=""
-            className="flex w-full max-w-[440px] p-[5px] [border:1px_solid_var(--ss-line)] rounded-full bg-[var(--ss-panel)] [box-sizing:border-box] [animation:ss-in_0.8s_0.3s_ease_both]"
-            onSubmit={sign}
-          >
-            <input
-              data-ss-signup-input=""
-              className="flex-1 min-w-[0] p-[0_16px] border-0 bg-transparent text-inherit outline-none"
-              type="email"
-              required
-              placeholder="you@company.com"
-              aria-label="Work email"
-            />
-            <button
-              data-ss-signup-btn=""
-              className="inline-flex items-center justify-center h-[44px] p-[0_20px] border-0 rounded-full bg-[var(--ss-accent)] text-[color:var(--ss-ink)] no-underline whitespace-nowrap cursor-pointer [transition:transform_0.2s_ease]"
-              type="submit"
-            >
-              Start free
-            </button>
-          </form>
-        )}
-        <p className="m-[-6px_0_0] text-[color:var(--ss-muted)] [font-size:13px]">Free forever plan. No card needed.</p>
-
-        <div
-          data-ss-window=""
-          className="w-full max-w-[1040px] mt-[clamp(28px,5cqi,56px)] overflow-hidden rounded-[18px_18px_0_0] bg-[var(--ss-panel)] text-left [box-shadow:0_-30px_80px_-40px_color-mix(in_srgb,var(--ss-accent)_60%,transparent)] [animation:ss-tilt_1.2s_0.35s_cubic-bezier(0.2,0.8,0.2,1)_both]"
-          aria-hidden="true"
-        >
-          <div className="flex items-center gap-[6px] p-[12px_14px] [border-bottom:1px_solid_var(--ss-line)]">
-            <span className="w-[10px] h-[10px] rounded-full bg-[var(--ss-line)]" />
-            <span className="w-[10px] h-[10px] rounded-full bg-[var(--ss-line)]" />
-            <span className="w-[10px] h-[10px] rounded-full bg-[var(--ss-line)]" />
-            <span className="ml-[12px] p-[4px_12px] rounded-[8px] bg-[var(--ss-panel-2)] text-[color:var(--ss-muted)] [font-size:12px] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">
-              app.{brand.toLowerCase()}.com/flows
-            </span>
-          </div>
-          <div className="flex">
-            <div data-ss-side="" className="hidden flex-col gap-[10px] w-[150px] p-[18px_14px] [border-right:1px_solid_var(--ss-line)]">
-              <span data-ss-side-item="" className="h-[26px] rounded-[8px] bg-[var(--ss-panel-2)]" data-on="" />
-              <span data-ss-side-item="" className="h-[26px] rounded-[8px] bg-[var(--ss-panel-2)]" />
-              <span data-ss-side-item="" className="h-[26px] rounded-[8px] bg-[var(--ss-panel-2)]" />
-              <span data-ss-side-item="" className="h-[26px] rounded-[8px] bg-[var(--ss-panel-2)]" />
-            </div>
-            <div className="flex flex-1 flex-col gap-[16px] min-w-[0] p-[18px]">
-              <div className="grid grid-cols-[1fr_1fr] gap-[10px]">
-                <div className="flex flex-col gap-[4px] p-[14px] [border:1px_solid_var(--ss-line)] rounded-[12px]">
-                  <span className="text-[color:var(--ss-muted)] [font-size:12px]">Runs today</span>
-                  <span className="[font-size:clamp(1.2rem,3cqi,1.7rem)] font-bold tracking-[-0.03em] tabular-nums">{runs.toLocaleString('en-US')}</span>
-                </div>
-                <div className="flex flex-col gap-[4px] p-[14px] [border:1px_solid_var(--ss-line)] rounded-[12px]">
-                  <span className="text-[color:var(--ss-muted)] [font-size:12px]">Hours saved</span>
-                  <span className="[font-size:clamp(1.2rem,3cqi,1.7rem)] font-bold tracking-[-0.03em] tabular-nums">1,284</span>
-                </div>
-              </div>
-              <div className="flex items-end gap-[8px] h-[120px] p-[12px] [border:1px_solid_var(--ss-line)] rounded-[12px]">
-                {[38, 52, 44, 68, 60, 82, 74, 96].map((v, i) => (
-                  <span
-                    key={i}
-                    className="flex-1 h-[var(--ss-h)] rounded-[6px_6px_2px_2px] [background:linear-gradient(to_top,color-mix(in_srgb,var(--ss-accent)_40%,transparent),var(--ss-accent))] origin-bottom [animation:ss-grow_0.9s_calc(0.8s_+_var(--ss-i)_*_80ms)_cubic-bezier(0.2,0.8,0.2,1)_both]"
-                    style={{ '--ss-h': `${v}%`, '--ss-i': i } as CSSProperties}
-                  />
-                ))}
-              </div>
-              <div data-ss-flow="" className="flex flex-wrap justify-center items-center gap-[8px_6px] overflow-hidden">
-                <span
-                  data-ss-node=""
-                  className="[flex-shrink:0] p-[8px_12px] [border:1px_solid_var(--ss-line)] rounded-[10px] [font-size:12px] whitespace-nowrap"
-                >
-                  New order
-                </span>
-                <span data-ss-wire="" className="relative flex-1 min-w-[14px] h-[2px] overflow-hidden bg-[var(--ss-line)]" />
-                <span
-                  data-ss-node=""
-                  className="[flex-shrink:0] p-[8px_12px] [border:1px_solid_var(--ss-line)] rounded-[10px] [font-size:12px] whitespace-nowrap"
-                >
-                  Check stock
-                </span>
-                <span data-ss-wire="" className="relative flex-1 min-w-[14px] h-[2px] overflow-hidden bg-[var(--ss-line)]" />
-                <span
-                  data-ss-node=""
-                  className="[flex-shrink:0] p-[8px_12px] [border:1px_solid_var(--ss-line)] rounded-[10px] [font-size:12px] whitespace-nowrap"
-                  data-on=""
-                >
-                  Email customer
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="p-[clamp(40px,6cqi,64px)_clamp(16px,4cqi,48px)] [border-top:1px_solid_var(--ss-line)] [border-bottom:1px_solid_var(--ss-line)] text-center"
-        aria-label="Teams using it"
-      >
-        <p className="m-[0_0_22px] text-[color:var(--ss-muted)] [font-size:13px]">Trusted by fast-moving teams</p>
-        <ul
-          data-ss-logo-grid=""
-          className="grid grid-cols-[repeat(3,1fr)] gap-[1px] max-w-[1040px] mx-auto p-0 list-none [border:1px_solid_var(--ss-line)] rounded-[16px] overflow-hidden bg-[var(--ss-line)]"
-        >
-          {LOGOS.map((l) => (
-            <li
-              key={l}
-              data-ss-logo-cell=""
-              className="p-[22px_8px] bg-[var(--ss-bg)] text-[color:var(--ss-muted)] [font-size:18px] font-bold tracking-[-0.03em] [transition:color_0.3s_ease,background_0.3s_ease]"
-            >
-              {l}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="product" className="max-w-[1120px] mx-auto p-[clamp(64px,10cqi,120px)_clamp(16px,4cqi,48px)]">
-        <div data-ss-head="" className="flex flex-col items-center gap-[14px] mb-[clamp(32px,5cqi,56px)] text-center" data-reveal="">
-          <span className="p-[4px_12px] [border:1px_solid_var(--ss-line)] rounded-full text-[color:var(--ss-accent)] [font-size:12px] font-semibold">
-            How it works
-          </span>
-          <h2 className="max-w-[16em] m-0 [font-size:clamp(2rem,6cqi,3.4rem)] font-bold leading-[1.05] tracking-[-0.045em]">
-            Three steps. Then it runs itself.
-          </h2>
-        </div>
-        <ol data-ss-pipeline="" className="relative grid gap-[14px] m-[0_0_18px] p-0 list-none [counter-reset:none]" data-reveal="">
-          {PIPELINE.map((p, i) => (
-            <li
-              key={p.step}
-              data-ss-stage=""
-              className="relative flex flex-col gap-[10px] p-[24px] [border:1px_solid_var(--ss-line)] rounded-[20px] bg-[var(--ss-panel)] [transition:border-color_0.3s_ease,transform_0.3s_ease]"
-              style={{ '--ss-i': i } as CSSProperties}
-            >
-              <span className="grid place-items-center w-[36px] h-[36px] rounded-[12px] bg-[var(--ss-accent)] text-[color:var(--ss-ink)] font-bold">
-                {i + 1}
+      {/* -------------------------------------------------------------- hero */}
+      <section id="top" className="saas-template__hero">
+        <div className="saas-template__hero-grid">
+          <a className="saas-template__news" href="#features">
+            <span className="saas-template__live-dot" aria-hidden="true" />
+            <span className="saas-template__news-tag">New</span>
+            Flows 2.0: steps you write in plain English
+            <Arrow />
+          </a>
+          <h1 className="saas-template__h1">
+            {['The', 'quiet', 'engine'].map((w, i) => (
+              <span key={w} className="saas-template__word" style={{ '--ss-i': i } as CSSProperties}>
+                <span>{w}</span>
               </span>
-              <h3 className="m-0 [font-size:20px] [font-weight:650] tracking-[-0.02em]">{p.step}</h3>
-              <p className="m-0 text-[color:var(--ss-muted)] [font-size:15px] leading-[1.55]">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-        <ul
-          data-ss-features=""
-          className="grid gap-[1px] m-0 p-0 list-none [border:1px_solid_var(--ss-line)] rounded-[20px] overflow-hidden bg-[var(--ss-line)]"
-        >
-          {FEATURES.map((f) => (
-            <li key={f.name} className="flex flex-col gap-[8px] p-[22px] bg-[var(--ss-bg)]" data-reveal="">
-              <span
-                data-ss-feature-icon=""
-                className="relative w-[28px] h-[28px] [border:1.5px_solid_var(--ss-accent)] rounded-[8px] [box-sizing:border-box]"
-                aria-hidden="true"
-              />
-              <h3 className="m-[4px_0_0] [font-size:16px] [font-weight:650]">{f.name}</h3>
-              <p className="m-0 text-[color:var(--ss-muted)] [font-size:14px] leading-[1.55]">{f.text}</p>
+            ))}
+            <br />
+            {['behind', 'busy', 'teams.'].map((w, i) => (
+              <span key={w} className="saas-template__word" style={{ '--ss-i': i + 3 } as CSSProperties}>
+                <span>{w === 'busy' ? <em>{w}</em> : w}</span>
+              </span>
+            ))}
+          </h1>
+          <div className="saas-template__hero-side">
+            <p className="saas-template__lede">
+              {brand} connects the apps you already use and runs the repeat work between them, every order, ticket and sign-up, so your people can do the work that needs a person.
+            </p>
+            {signed ? (
+              <p className="saas-template__signed" role="status">
+                <span className="saas-template__live-dot" aria-hidden="true" />
+                Check your inbox. Your workspace is ready.
+              </p>
+            ) : (
+              <form className="saas-template__signup" onSubmit={sign}>
+                <label className="saas-template__sr" htmlFor="saas-template-email">
+                  Work email
+                </label>
+                <input id="saas-template-email" className="saas-template__input" type="email" required placeholder="you@company.com" autoComplete="email" />
+                <button className="saas-template__btn" type="submit">
+                  Start free
+                  <Arrow />
+                </button>
+              </form>
+            )}
+            <p className="saas-template__fine">Free for 5 flows · No card · Cancel any time</p>
+          </div>
+          <dl className="saas-template__facts">
+            {HERO_FACTS.map((f) => (
+              <div key={f.k} className="saas-template__fact">
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="saas-template__canvas-wrap">
+          <FlowCanvas brand={brand} reduce={reduce} />
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------- marks */}
+      <section className="saas-template__marks" aria-label="Teams using it">
+        <p className="saas-template__label">Running 12 million flows a day for</p>
+        <ul className="saas-template__marks-row">
+          {MARKS.map((m) => (
+            <li key={m.name} className="saas-template__brandmark" data-style={m.style}>
+              {m.name}
             </li>
           ))}
         </ul>
       </section>
 
-      <section data-ss-metrics="" className="grid max-w-[1120px] mx-auto p-[0_clamp(16px,4cqi,48px)]" aria-label="In numbers">
-        {METRICS.map((m) => (
-          <div key={m.label} data-ss-metric="" className="flex flex-col gap-[6px] p-[28px_0] [border-top:1px_solid_var(--ss-line)] text-center">
-            <span className="[font-size:clamp(2.6rem,9cqi,4.6rem)] font-bold tracking-[-0.05em] tabular-nums">
-              <Count value={m.value} suffix={m.suffix} decimals={m.decimals} />
-            </span>
-            <span className="text-[color:var(--ss-muted)] [font-size:14px]">{m.label}</span>
-          </div>
-        ))}
+      {/* --------------------------------------------------------- manifesto */}
+      <section className="saas-template__manifesto" aria-label="Why it exists">
+        <span className="saas-template__label">Why {brand}</span>
+        <p ref={manifesto} className="saas-template__manifesto-text">
+          {words.map((w, i) => (
+            <span key={i}>{w} </span>
+          ))}
+        </p>
       </section>
 
-      <section id="pricing" className="max-w-[1120px] mx-auto p-[clamp(64px,10cqi,120px)_clamp(16px,4cqi,48px)]">
-        <div data-ss-head="" className="flex flex-col items-center gap-[14px] mb-[clamp(32px,5cqi,56px)] text-center" data-reveal="">
-          <span className="p-[4px_12px] [border:1px_solid_var(--ss-line)] rounded-full text-[color:var(--ss-accent)] [font-size:12px] font-semibold">
-            Pricing
-          </span>
-          <h2 className="max-w-[16em] m-0 [font-size:clamp(2rem,6cqi,3.4rem)] font-bold leading-[1.05] tracking-[-0.045em]">
-            Start free. Grow when you are ready.
+      {/* -------------------------------------------------------- how it works */}
+      <section id="how" className="saas-template__how">
+        <div className="saas-template__section-head" data-reveal="">
+          <span className="saas-template__label">How it works</span>
+          <h2 className="saas-template__h2">
+            Three steps. <em>Then it runs itself.</em>
           </h2>
-          <div
-            className="inline-flex gap-[4px] mt-[8px] p-[4px] [border:1px_solid_var(--ss-line)] rounded-full bg-[var(--ss-panel)]"
-            role="group"
-            aria-label="Billing period"
-          >
-            <button
-              data-ss-switch-btn=""
-              className="inline-flex items-center gap-[8px] h-[38px] p-[0_16px] border-0 rounded-full bg-transparent text-[color:var(--ss-muted)] cursor-pointer [transition:background_0.25s_ease,color_0.25s_ease]"
-              type="button"
-              data-on={!yearly || undefined}
-              aria-pressed={!yearly}
-              onClick={() => setYearly(false)}
-            >
+        </div>
+        <div className="saas-template__how-grid">
+          <div className="saas-template__pin" aria-hidden="true">
+            <div className="saas-template__pin-frame">
+              <span className="saas-template__pin-index">
+                {STEPS[step].n} <span>/ 03</span>
+              </span>
+              {STEPS.map((s, i) => (
+                <div key={s.n} className="saas-template__pin-layer" data-on={i === step || undefined}>
+                  <StepVisual step={i} brand={brand} />
+                </div>
+              ))}
+            </div>
+          </div>
+          <ol className="saas-template__steps">
+            {STEPS.map((s, i) => (
+              <li
+                key={s.n}
+                ref={(el) => {
+                  stepRefs.current[i] = el;
+                }}
+                data-step={i}
+                data-on={i === step || undefined}
+                className="saas-template__step"
+              >
+                <div className="saas-template__step-vis" aria-hidden="true">
+                  <StepVisual step={i} brand={brand} />
+                </div>
+                <span className="saas-template__step-n">{s.n}</span>
+                <h3 className="saas-template__h3">{s.title}</h3>
+                <p className="saas-template__body">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- features */}
+      <section id="features" className="saas-template__features">
+        <div className="saas-template__section-head" data-reveal="">
+          <span className="saas-template__label">Features</span>
+          <h2 className="saas-template__h2">
+            Built for the <em>boring</em> parts.
+          </h2>
+          <p className="saas-template__body">The things that break at 2 a.m. are the things we spent the most time on.</p>
+        </div>
+        <div className="saas-template__spec">
+          <article className="saas-template__cell" data-span="2" data-reveal="">
+            <span className="saas-template__cell-n">01</span>
+            <h3 className="saas-template__h4">Write a step in plain English</h3>
+            <p className="saas-template__cell-text">Type what should happen. {brand} turns it into steps you can check before they run.</p>
+            <Typer reduce={reduce} />
+          </article>
+          <article className="saas-template__cell" data-reveal="">
+            <span className="saas-template__cell-n">02</span>
+            <h3 className="saas-template__h4">Retries that explain themselves</h3>
+            <ol className="saas-template__retries">
+              <li data-r="fail">
+                <span>Try 1</span>
+                <span>Stripe timed out</span>
+                <span>0.4s</span>
+              </li>
+              <li data-r="fail">
+                <span>Try 2</span>
+                <span>Waited, tried again</span>
+                <span>2.0s</span>
+              </li>
+              <li data-r="ok">
+                <span>Try 3</span>
+                <span>Refund sent</span>
+                <span>8.1s</span>
+              </li>
+            </ol>
+          </article>
+          <article className="saas-template__cell" data-reveal="">
+            <span className="saas-template__cell-n">03</span>
+            <h3 className="saas-template__h4">Approvals for the big ones</h3>
+            <Approval />
+          </article>
+          <article className="saas-template__cell" data-reveal="">
+            <span className="saas-template__cell-n">04</span>
+            <h3 className="saas-template__h4">An audit log kept for a year</h3>
+            <ol className="saas-template__audit">
+              {AUDIT.map(([t, e, w]) => (
+                <li key={t}>
+                  <span>{t}</span>
+                  <span>{e}</span>
+                  <span>{w}</span>
+                </li>
+              ))}
+            </ol>
+          </article>
+          <article className="saas-template__cell" data-reveal="">
+            <span className="saas-template__cell-n">05</span>
+            <h3 className="saas-template__h4">Your region, your rules</h3>
+            <p className="saas-template__cell-text">Pick where your data lives. It never leaves.</p>
+            <Regions />
+          </article>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------- proof */}
+      <section className="saas-template__proof" aria-label="In numbers">
+        <div className="saas-template__proof-big" data-reveal="">
+          <span className="saas-template__label">
+            <span className="saas-template__live-dot" aria-hidden="true" /> Runs today, across every team
+          </span>
+          <p className="saas-template__counter">
+            <Ticker start={12481302} />
+          </p>
+        </div>
+        <dl className="saas-template__proof-row">
+          {[
+            ['99.99%', 'uptime over the last 12 months'],
+            ['4,800', 'teams run their busywork here'],
+            ['212ms', 'median time from trigger to done'],
+          ].map(([v, k]) => (
+            <div key={k} className="saas-template__proof-cell" data-reveal="">
+              <dd>{v}</dd>
+              <dt>{k}</dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ----------------------------------------------------------- pricing */}
+      <section id="pricing" className="saas-template__pricing">
+        <div className="saas-template__section-head" data-reveal="">
+          <span className="saas-template__label">Pricing</span>
+          <h2 className="saas-template__h2">
+            Pay for runs, <em>not seats.</em>
+          </h2>
+        </div>
+        <div className="saas-template__price-controls" data-reveal="">
+          <div className="saas-template__usage">
+            <label className="saas-template__usage-label" htmlFor="saas-template-runs">
+              Runs a month <output htmlFor="saas-template-runs">{fmt(runs)}</output>
+            </label>
+            <input
+              id="saas-template-runs"
+              className="saas-template__range"
+              type="range"
+              min={0}
+              max={STOPS.length - 1}
+              step={1}
+              value={stop}
+              aria-valuetext={`${runs.toLocaleString('en-US')} runs a month`}
+              style={{ '--ss-p': `${(stop / (STOPS.length - 1)) * 100}%` } as CSSProperties}
+              onChange={(e) => setStop(Number(e.target.value))}
+            />
+            <span className="saas-template__ticks" aria-hidden="true">
+              {STOPS.map((s) => (
+                <span key={s}>{fmt(s)}</span>
+              ))}
+            </span>
+          </div>
+          <div className="saas-template__seg" data-wide="" role="group" aria-label="Billing period">
+            <button type="button" aria-pressed={!yearly} data-on={!yearly || undefined} onClick={() => setYearly(false)}>
               Monthly
             </button>
-            <button
-              data-ss-switch-btn=""
-              className="inline-flex items-center gap-[8px] h-[38px] p-[0_16px] border-0 rounded-full bg-transparent text-[color:var(--ss-muted)] cursor-pointer [transition:background_0.25s_ease,color_0.25s_ease]"
-              type="button"
-              data-on={yearly || undefined}
-              aria-pressed={yearly}
-              onClick={() => setYearly(true)}
-            >
-              Yearly <span className="p-[2px_7px] rounded-full bg-[var(--ss-accent)] text-[color:var(--ss-ink)] [font-size:11px] font-bold">Save 20%</span>
+            <button type="button" aria-pressed={yearly} data-on={yearly || undefined} onClick={() => setYearly(true)}>
+              Yearly <span className="saas-template__save">−20%</span>
             </button>
           </div>
         </div>
-        <div data-ss-plans="" className="grid gap-[14px]">
-          {PLANS.map((p) => {
+        <div className="saas-template__plans">
+          {PLANS.map((p, i) => {
             const price = yearly ? Math.round(p.month * 0.8) : p.month;
             return (
-              <article
-                key={p.name}
-                data-ss-plan=""
-                className="relative flex flex-col gap-[12px] p-[26px] [border:1px_solid_var(--ss-line)] rounded-[22px] bg-[var(--ss-panel)]"
-                data-featured={p.featured || undefined}
-                data-reveal=""
-              >
-                {p.featured && (
-                  <span className="absolute top-[-12px] right-[22px] p-[4px_12px] rounded-full bg-[var(--ss-accent)] text-[color:var(--ss-ink)] [font-size:12px] font-bold">
-                    Most popular
+              <article key={p.name} className="saas-template__plan" data-fit={i === fit || undefined} data-reveal="">
+                <div className="saas-template__plan-top">
+                  <h3 className="saas-template__plan-name">{p.name}</h3>
+                  {i === fit && <span className="saas-template__fit">Fits {fmt(runs)} runs</span>}
+                </div>
+                <p className="saas-template__plan-text">{p.text}</p>
+                <p className="saas-template__price">
+                  <span className="saas-template__price-clip">
+                    <span className="saas-template__price-num" key={`${p.name}-${price}`}>
+                      ${price}
+                    </span>
                   </span>
-                )}
-                <h3 className="m-0 [font-size:18px] [font-weight:650]">{p.name}</h3>
-                <p className="m-0 text-[color:var(--ss-muted)] [font-size:14px]">{p.text}</p>
-                <p className="flex items-baseline gap-[8px] m-[6px_0]">
-                  <span
-                    className="inline-block [font-size:46px] font-bold tracking-[-0.05em] [animation:ss-flip_0.45s_cubic-bezier(0.2,0.8,0.2,1)_both]"
-                    key={`${p.name}${yearly}`}
-                  >
-                    ${price}
-                  </span>
-                  <span className="text-[color:var(--ss-muted)] [font-size:13px]">
-                    {price === 0 ? 'forever' : yearly ? 'a month, billed yearly' : 'a month'}
-                  </span>
+                  <span className="saas-template__price-per">{price === 0 ? 'for good' : yearly ? 'a month, billed yearly' : 'a month'}</span>
                 </p>
-                <ul className="flex flex-col gap-[10px] m-[0_0_8px] p-[16px_0_0] [border-top:1px_solid_var(--ss-line)] list-none">
+                <ul className="saas-template__plan-list">
                   {p.items.map((it) => (
-                    <li key={it} data-ss-plan-item="" className="relative pl-[26px] [font-size:14px]">
-                      {it}
-                    </li>
+                    <li key={it}>{it}</li>
                   ))}
                 </ul>
-                <a
-                  data-ss-plan-btn=""
-                  className="flex items-center justify-center h-[46px] mt-[auto] [border:1px_solid_var(--ss-line)] rounded-full text-inherit [font-size:15px] font-semibold no-underline [transition:background_0.25s_ease]"
-                  href="#top"
-                >
+                <a className="saas-template__btn" data-ghost={i !== fit || undefined} href="#top">
                   {p.month === 0 ? 'Start free' : `Choose ${p.name}`}
+                  <Arrow />
                 </a>
               </article>
             );
@@ -597,158 +1038,155 @@ export default function SaasTemplate({
         </div>
       </section>
 
-      <section
-        id="customers"
-        className="p-[clamp(64px,10cqi,120px)_clamp(16px,4cqi,48px)] bg-[var(--ss-panel)] [border-top:1px_solid_var(--ss-line)] [border-bottom:1px_solid_var(--ss-line)]"
-      >
-        <div className="flex flex-col gap-[30px] max-w-[960px] mx-auto" data-reveal="">
-          <blockquote className="flex flex-col gap-[26px] m-0 [animation:ss-in_0.6s_ease_both]" key={quote}>
-            <p className="m-0 [font-size:clamp(1.5rem,4.4cqi,2.6rem)] font-medium leading-[1.22] tracking-[-0.03em] [text-wrap:balance]">“{q.text}”</p>
-            <footer className="flex items-center gap-[14px]">
-              <span
-                className="grid place-items-center w-[46px] h-[46px] rounded-full bg-[var(--ss-accent)] text-[color:var(--ss-ink)] font-bold"
-                aria-hidden="true"
+      {/* ------------------------------------------------------------ quotes */}
+      <section id="customers" className="saas-template__quotes">
+        <div
+          ref={quotesBox}
+          className="saas-template__quotes-grid"
+          onPointerEnter={() => setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={(e) => {
+            if (!quotesBox.current?.contains(e.relatedTarget as Node)) setPaused(false);
+          }}
+        >
+          <div className="saas-template__who" role="tablist" aria-label="Customers">
+            <span className="saas-template__label">Customers</span>
+            {QUOTES.map((x, i) => (
+              <button
+                key={x.name}
+                type="button"
+                role="tab"
+                id={`saas-template-tab-${i}`}
+                aria-selected={i === quote}
+                aria-controls="saas-template-quote"
+                className="saas-template__who-btn"
+                data-on={i === quote || undefined}
+                onClick={() => setQuote(i)}
               >
+                <span className="saas-template__who-name">{x.name}</span>
+                <span className="saas-template__who-role">
+                  {x.role}, {x.org}
+                </span>
+                <span className="saas-template__who-bar" data-run={(i === quote && !paused && !reduce) || undefined} key={`${quote}-${paused}`} />
+              </button>
+            ))}
+          </div>
+          <figure className="saas-template__quote" id="saas-template-quote" role="tabpanel" aria-labelledby={`saas-template-tab-${quote}`} key={quote}>
+            <span className="saas-template__quote-metric">{q.metric}</span>
+            <blockquote className="saas-template__quote-text">“{q.text}”</blockquote>
+            <figcaption className="saas-template__quote-by">
+              <span className="saas-template__avatar" aria-hidden="true">
                 {q.name
                   .split(' ')
                   .map((w) => w[0])
                   .join('')}
               </span>
-              <span>
-                <strong className="block [font-size:15px]">{q.name}</strong>
-                <span className="text-[color:var(--ss-muted)] [font-size:14px]">{q.role}</span>
-              </span>
-            </footer>
-          </blockquote>
-          <div className="flex items-center gap-[16px]">
-            <button
-              data-ss-arrow=""
-              className="w-[46px] h-[46px] [border:1px_solid_var(--ss-line)] rounded-full bg-transparent text-inherit [font-size:18px] cursor-pointer [transition:background_0.25s_ease,color_0.25s_ease]"
-              type="button"
-              aria-label="Previous quote"
-              onClick={() => setQuote((quote + QUOTES.length - 1) % QUOTES.length)}
-            >
-              ←
-            </button>
-            <span className="text-[color:var(--ss-muted)] [font-size:14px] tabular-nums">
-              0{quote + 1} / 0{QUOTES.length}
-            </span>
-            <button
-              data-ss-arrow=""
-              className="w-[46px] h-[46px] [border:1px_solid_var(--ss-line)] rounded-full bg-transparent text-inherit [font-size:18px] cursor-pointer [transition:background_0.25s_ease,color_0.25s_ease]"
-              type="button"
-              aria-label="Next quote"
-              onClick={() => setQuote((quote + 1) % QUOTES.length)}
-            >
-              →
-            </button>
-          </div>
+              {q.name} · {q.org}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <section id="faq" className="max-w-[1120px] mx-auto p-[clamp(64px,10cqi,120px)_clamp(16px,4cqi,48px)]">
-        <div data-ss-faq="" className="grid gap-[8px]">
-          <div data-ss-head="" className="flex flex-col items-center gap-[14px] mb-[clamp(32px,5cqi,56px)] text-center" data-reveal="">
-            <span className="p-[4px_12px] [border:1px_solid_var(--ss-line)] rounded-full text-[color:var(--ss-accent)] [font-size:12px] font-semibold">
-              FAQ
-            </span>
-            <h2 className="max-w-[16em] m-0 [font-size:clamp(2rem,6cqi,3.4rem)] font-bold leading-[1.05] tracking-[-0.045em]">Questions, answered.</h2>
-          </div>
-          <div className="flex flex-col gap-[10px]" data-reveal="">
-            {FAQ.map((f, i) => (
-              <details
-                key={f.q}
-                data-ss-faq-item=""
-                className="[border:1px_solid_var(--ss-line)] rounded-[18px] bg-[var(--ss-panel)] [transition:border-color_0.3s_ease]"
-                open={i === 0}
-              >
-                <summary data-ss-faq-q="" className="relative p-[20px_56px_20px_22px] [font-size:16px] font-semibold list-none cursor-pointer">
+      {/* --------------------------------------------------------------- faq */}
+      <section id="faq" className="saas-template__faq">
+        <div className="saas-template__faq-head" data-reveal="">
+          <span className="saas-template__label">FAQ</span>
+          <h2 className="saas-template__h2">
+            Questions, <em>answered.</em>
+          </h2>
+          <a className="saas-template__text-link" href="#top">
+            Still curious? Talk to a person <Arrow />
+          </a>
+        </div>
+        <ul className="saas-template__faq-list">
+          {FAQ.map((f, i) => (
+            <li key={f.q} className="saas-template__faq-item" data-open={open === i || undefined}>
+              <h3 className="saas-template__faq-h">
+                <button type="button" id={`saas-template-q-${i}`} aria-expanded={open === i} aria-controls={`saas-template-a-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
+                  <span className="saas-template__faq-n">{String(i + 1).padStart(2, '0')}</span>
                   {f.q}
-                </summary>
-                <p className="m-0 p-[0_22px_20px] text-[color:var(--ss-muted)] [font-size:15px] leading-[1.6] [animation:ss-in_0.4s_ease_both]">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
+                  <span className="saas-template__plus" aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="saas-template__faq-a" id={`saas-template-a-${i}`} role="region" aria-labelledby={`saas-template-q-${i}`}>
+                <div>
+                  <p>{f.a}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="max-w-[1120px] mx-auto p-[clamp(64px,10cqi,120px)_clamp(16px,4cqi,48px)]">
-        <div
-          ref={glow}
-          data-ss-final=""
-          className="relative flex flex-col items-center gap-[16px] p-[clamp(48px,8cqi,96px)_clamp(20px,4cqi,48px)] overflow-hidden [border:1px_solid_var(--ss-line)] rounded-[28px] [background:radial-gradient(420px_circle_at_var(--ss-x)_var(--ss-y),color-mix(in_srgb,var(--ss-accent)_32%,transparent),transparent_70%),var(--ss-panel)] text-center"
-          onPointerMove={move}
-          data-reveal=""
-        >
-          <h2 className="max-w-[13em] m-0 [font-size:clamp(2rem,7cqi,4rem)] font-bold leading-none tracking-[-0.05em]">Give your team its Fridays back.</h2>
-          <p className="m-0 text-[color:var(--ss-muted)] [font-size:16px]">Set up your first flow in ten minutes. Free forever for small teams.</p>
-          <div className="flex flex-wrap justify-center gap-[10px] mt-[8px]">
-            <a
-              data-ss-signup-btn=""
-              className="inline-flex items-center justify-center h-[44px] p-[0_20px] border-0 rounded-full bg-[var(--ss-accent)] text-[color:var(--ss-ink)] no-underline whitespace-nowrap cursor-pointer [transition:transform_0.2s_ease]"
-              href="#top"
-            >
+      {/* ------------------------------------------------------------ finale */}
+      <section className="saas-template__finale-wrap">
+        <div ref={finale} className="saas-template__finale" onPointerMove={aim} data-reveal="">
+          <span className="saas-template__corner" data-c="tl" aria-hidden="true" />
+          <span className="saas-template__corner" data-c="tr" aria-hidden="true" />
+          <span className="saas-template__corner" data-c="bl" aria-hidden="true" />
+          <span className="saas-template__corner" data-c="br" aria-hidden="true" />
+          <span className="saas-template__crosshair" aria-hidden="true" />
+          <span ref={readout} className="saas-template__readout" aria-hidden="true">
+            x 0000 y 000
+          </span>
+          <svg className="saas-template__finale-line" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength={1} d="M0 160 C180 160 220 60 380 60 S600 150 760 120 S920 40 1000 40" />
+          </svg>
+          <span className="saas-template__label">Ready when you are</span>
+          <h2 className="saas-template__finale-title">
+            Hand {brand} <em>the busywork.</em>
+          </h2>
+          <p className="saas-template__body">Your first flow takes about ten minutes. Free for small teams, for good.</p>
+          <div className="saas-template__finale-actions">
+            <a className="saas-template__btn" data-size="lg" href="#top">
               Start free
+              <Arrow />
             </a>
-            <a
-              className="inline-flex items-center h-[44px] p-[0_20px] [border:1px_solid_var(--ss-line)] rounded-full text-inherit [font-size:15px] no-underline"
-              href="#faq"
-            >
+            <a className="saas-template__btn" data-ghost="" data-size="lg" href="#faq">
               Talk to sales
             </a>
           </div>
         </div>
       </section>
 
-      <footer className="[border-top:1px_solid_var(--ss-line)]">
-        <div
-          data-ss-footer-inner=""
-          className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-[32px] max-w-[1120px] mx-auto p-[clamp(48px,7cqi,80px)_clamp(16px,4cqi,48px)_32px]"
-        >
-          <div data-ss-footer-about="" className="flex flex-col items-start [grid-column:1/-1] gap-[14px]">
-            <span className="inline-flex items-center gap-[10px] mr-[auto] text-inherit [font-size:16px] font-bold tracking-[-0.02em] no-underline">
-              <span
-                className="flex flex-col justify-center gap-[3px] w-[26px] h-[26px] p-[0_5px] rounded-[8px] bg-[var(--ss-accent)] [box-sizing:border-box]"
-                aria-hidden="true"
-              >
-                <span data-ss-logo-wave="" className="h-[2.5px] rounded-[2px] bg-[var(--ss-ink)] [animation:ss-wave_2.4s_ease-in-out_infinite]" />
-                <span data-ss-logo-wave="" className="h-[2.5px] rounded-[2px] bg-[var(--ss-ink)] [animation:ss-wave_2.4s_ease-in-out_infinite]" />
-                <span data-ss-logo-wave="" className="h-[2.5px] rounded-[2px] bg-[var(--ss-ink)] [animation:ss-wave_2.4s_ease-in-out_infinite]" />
-              </span>
+      {/* ------------------------------------------------------------ footer */}
+      <footer className="saas-template__footer">
+        <div className="saas-template__footer-grid">
+          <div className="saas-template__footer-about">
+            <span className="saas-template__brand">
+              <Mark />
               {brand}
             </span>
-            <p className="m-0 text-[color:var(--ss-muted)] [font-size:14px] leading-[1.6]">Automation for teams who would rather be doing something else.</p>
-            <a
-              className="inline-flex items-center gap-[8px] p-[6px_12px] [border:1px_solid_var(--ss-line)] rounded-full text-inherit [font-size:13px] no-underline"
-              href="#top"
-            >
-              <span
-                className="w-[8px] h-[8px] rounded-full bg-[var(--ss-ok)] [box-shadow:0_0_0_0_var(--ss-ok)] [animation:ss-beat_2s_ease-out_infinite]"
-                aria-hidden="true"
-              />
+            <p className="saas-template__fine">Automation for teams who would rather be doing something else.</p>
+            <a className="saas-template__status" href="#top">
+              <span className="saas-template__live-dot" aria-hidden="true" />
               All systems normal
             </a>
           </div>
           {FOOTER.map((c) => (
-            <div key={c.title} className="flex flex-col gap-[10px]">
-              <h3 className="m-[0_0_4px] text-[color:var(--ss-muted)] [font-size:13px] font-medium">{c.title}</h3>
+            <div key={c.title} className="saas-template__footer-col">
+              <h3 className="saas-template__label">{c.title}</h3>
               {c.links.map((l) => (
-                <a key={l} data-ss-footer-link="" className="text-inherit [font-size:14px] no-underline" href="#top">
+                <a key={l} className="saas-template__footer-link" href="#top">
                   {l}
                 </a>
               ))}
             </div>
           ))}
         </div>
-        <div
-          data-ss-footer-bottom=""
-          className="flex flex-col gap-[6px] max-w-[1120px] mx-auto p-[20px_clamp(16px,4cqi,48px)_32px] [border-top:1px_solid_var(--ss-line)] text-[color:var(--ss-muted)] [font-size:13px]"
-        >
+        <div className="saas-template__footer-bottom">
           <span>
             © {year} {brand}, Inc.
           </span>
           <span>Privacy · Terms · Security</span>
+          <a className="saas-template__footer-link" href="#top">
+            Back to top ↑
+          </a>
         </div>
+        <p className="saas-template__wordmark" aria-hidden="true">
+          {brand}
+        </p>
       </footer>
     </div>
   );

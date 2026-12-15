@@ -18,6 +18,14 @@
   src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Instrument Serif';
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+  src: url('@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');
+}
+
 :root {
   --nav-h: 68px;
   --gutter: clamp(20px, 3.2vw, 56px);

@@ -1619,16 +1619,17 @@ const defs: Record<string, Def> = {
   'saas-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Northwind', theme: 'dark', accent: '#6EDFC3' },
+    defaults: { brand: 'Northwind', theme: 'dark', accent: '#C8F25A' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
-      ['brand', 'string', "'Northwind'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['brand', 'string', "'Northwind'", 'Name shown in the navbar, the copy and the big footer wordmark.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#6EDFC3'", 'One accent colour for every section.'],
+      ['accent', 'string', "'#C8F25A'", 'One accent colour for buttons, live dots and highlights. Text on it turns dark or light by itself.'],
+      ['loadFonts', 'boolean', 'true', 'Loads Instrument Serif, Geist and Geist Mono from Google Fonts. Set false if your site already loads them.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
-    preview: (v) => <TemplateDemo Page={SaasTemplate} {...v} />,
+    preview: (v) => <TemplateDemo Page={SaasTemplate} loadFonts={false} {...v} />,
     usage: (v, d) => `import SaasTemplate from './SaasTemplate';
 
 // The whole page. Change the words inside SaasTemplate.jsx to fit your business.
