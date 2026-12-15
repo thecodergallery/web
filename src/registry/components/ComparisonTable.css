@@ -10,8 +10,8 @@
 }
 
 .comparison-table[data-theme='light'] {
-  --ct-bg: #f4f1ea;
-  --ct-fg: #121210;
+  --ct-bg: #f9faf7;
+  --ct-fg: #233326;
   --ct-muted: rgba(18, 18, 16, 0.62);
   --ct-line: rgba(18, 18, 16, 0.12);
   --ct-hover: rgba(18, 18, 16, 0.035);

@@ -1,6 +1,6 @@
 .bento-features {
-  --bf-bg: #121210;
-  --bf-fg: #ece8df;
+  --bf-bg: #071821;
+  --bf-fg: #f1faff;
   --bf-muted: rgba(236, 232, 223, 0.62);
   --bf-line: rgba(236, 232, 223, 0.12);
   --bf-card: #1a1a17;
@@ -530,3 +530,5 @@
     animation: none !important;
   }
 }
+
+.bento-features[data-theme='dark'] {--bf-card: #102632; background-image: radial-gradient(ellipse at top right,#144656,transparent 65%);}

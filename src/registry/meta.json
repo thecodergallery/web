@@ -1,6 +1,8 @@
 {
   "categories": ["Sections", "Templates", "Backgrounds", "Text Animations", "Cards & UI", "Scroll & Cursor"],
   "items": [
+    { "slug": "kinetic-knot", "name": "Kinetic Knot", "file": "KineticKnot", "category": "Cards & UI", "isNew": true, "tagline": "A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys." },
+    { "slug": "silk-current", "name": "Silk Current", "file": "SilkCurrent", "category": "Backgrounds", "isNew": true, "tagline": "Two flowing ribbons of light that bend toward your pointer." },
     { "slug": "terminal-hero", "name": "Terminal Hero", "file": "TerminalHero", "category": "Sections", "isNew": true, "tagline": "A hero section: your headline and buttons beside a terminal that replays the install, command by command." },
     { "slug": "departure-board-hero", "name": "Departure Board Hero", "file": "DepartureBoardHero", "category": "Sections", "isNew": true, "tagline": "A hero with a giant split-flap headline that flips through your words, under a live departures clock." },
     { "slug": "glyph-hero", "name": "Glyph Hero", "file": "GlyphHero", "category": "Sections", "isNew": true, "tagline": "A centred hero with an email signup over a living ASCII field that clears behind the headline." },

@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-glyph-hero]{--gh-bg:#121210;--gh-fg:#ece8df;--gh-muted:rgba(236,232,223,.64);--gh-line:rgba(236,232,223,.16);--gh-field:#1b1b18;--gh-glyph:var(--gh-accent)}
-[data-glyph-hero][data-theme=light]{--gh-bg:#f4f1ea;--gh-fg:#121210;--gh-muted:rgba(18,18,16,.64);--gh-line:rgba(18,18,16,.16);--gh-field:#fff;--gh-glyph:#121210}
+[data-glyph-hero][data-theme=light]{--gh-bg:#ffe5f2;--gh-fg:#430d37;--gh-muted:rgba(18,18,16,.64);--gh-line:rgba(18,18,16,.16);--gh-field:#fff;--gh-glyph:#121210}
 @container (max-width:479px){[data-gh-form]{flex-direction:column;border-radius:22px}[data-gh-form] input{height:46px}}
 [data-gh-done]{animation:glyph-hero-in .4s ease both}
 @keyframes glyph-hero-in{from{opacity:0;transform:translateY(6px)}}
-@media (prefers-reduced-motion:reduce){[data-gh-done]{animation:none}}`;
+@media (prefers-reduced-motion:reduce){[data-gh-done]{animation:none}}
+[data-glyph-hero][data-theme='light'] {--gh-glyph: #B40065; background-image: radial-gradient(ellipse at center,#fff9f8,transparent 70%);}
+[data-glyph-hero] h1 {font-family: Georgia,serif; font-style: italic; font-weight: 500; letter-spacing: -.065em;}`;
 
 /**
  * GlyphHero — a full hero section over a living field of ASCII glyphs.
  * The field drifts in slow waves, fades out behind the headline so the
  * text stays clear, brightens under the cursor and ripples on click.
  * Comes with an email signup. Canvas based, pauses off screen. Dark or
- * light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
 export default function GlyphHero({
@@ -27,8 +29,8 @@ export default function GlyphHero({
   chars = ' .:-+*#%@', // light to dense
   cellSize = 14, // px per glyph
   speed = 1,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FF78B3',
   height = '100svh', // min height of the section
   className = '',
 }) {

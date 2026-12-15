@@ -82,10 +82,10 @@ export default function ElasticLetters({
         p.x += p.vx;
         p.y += p.vy;
         if (Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(tx - p.x) + Math.abs(ty - p.y) > 0.02) moving = true;
-        const rot = Math.max(-18, Math.min(18, p.vx * 1.6));
-        el.style.transform = `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
+        const rot = Math.max(-18, Math.min(18, p.vx * 1.6 + p.x * 0.23));
+        el.style.transform = `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scaleY(${1 + Math.min(0.36, Math.abs(p.vy) / 24)})`;
       });
-      if (moving || mouse.on) raf = requestAnimationFrame(tick);
+      if (moving) raf = requestAnimationFrame(tick);
     };
     const start = () => {
       if (!raf) raf = requestAnimationFrame(tick);
@@ -96,8 +96,8 @@ export default function ElasticLetters({
       const reach = opts.current.radius;
       const inside = e.clientX > r.left - reach && e.clientX < r.right + reach && e.clientY > r.top - reach && e.clientY < r.bottom + reach;
       if (!inside && !mouse.on) return;
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
+      mouse.x = (e.clientX - r.left) * wrap.offsetWidth / (r.width || 1);
+      mouse.y = (e.clientY - r.top) * wrap.offsetHeight / (r.height || 1);
       mouse.on = inside;
       start();
     };
@@ -110,12 +110,16 @@ export default function ElasticLetters({
     ro.observe(wrap);
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
+    window.addEventListener('pointercancel', onLeave);
+    window.addEventListener('touchend', onLeave);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('pointercancel', onLeave);
+      window.removeEventListener('touchend', onLeave);
       els.forEach((el) => {
         el.style.transform = '';
       });

@@ -11,7 +11,7 @@ const parse = (line) => {
   return { kind: 'out', text: line };
 };
 
-const STYLES = `[data-terminal-hero]{--th-bg:#121210;--th-fg:#ece8df;--th-muted:rgba(236,232,223,.64);--th-line:rgba(236,232,223,.14);--th-term:#1b1b18}
+const STYLES = `[data-terminal-hero]{--th-bg:#071611;--th-fg:#eefff7;--th-muted:rgba(236,232,223,.64);--th-line:rgba(236,232,223,.14);--th-term:#1b1b18}
 [data-terminal-hero][data-theme=light]{--th-bg:#f4f1ea;--th-fg:#121210;--th-muted:rgba(18,18,16,.64);--th-line:rgba(18,18,16,.14);--th-term:#161614}
 @container (min-width:760px){[data-th-inner]{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 [data-th-line]{animation:terminal-hero-in .35s ease both}
@@ -19,13 +19,17 @@ const STYLES = `[data-terminal-hero]{--th-bg:#121210;--th-fg:#ece8df;--th-muted:
 [data-th-caret]{animation:terminal-hero-blink 1s steps(1) infinite}
 @keyframes terminal-hero-in{from{opacity:0;transform:translateY(4px)}}
 @keyframes terminal-hero-blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){[data-th-line],[data-th-caret]{animation:none}}`;
+@media (prefers-reduced-motion:reduce){[data-th-line],[data-th-caret]{animation:none}}
+[data-terminal-hero] {background-image: linear-gradient(var(--th-line) 1px, transparent 1px),linear-gradient(90deg,var(--th-line) 1px,transparent 1px); background-size: 56px 56px;}
+[data-terminal-hero] > div {background: radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%);}
+[data-terminal-hero] h1 {font-family: ui-monospace,monospace; letter-spacing: -.075em; font-weight: 700;}
+[data-terminal-hero] a {border-radius: 8px;}`;
 
 /**
  * TerminalHero — a full hero section. Headline, text and two buttons on
  * one side; a terminal on the other that replays your install, command by
  * command. Stacks on phones (it sizes itself to its own width, not the
- * window's). Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * window's). Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
 export default function TerminalHero({
@@ -49,7 +53,7 @@ export default function TerminalHero({
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#50F3AE',
   height = '100svh', // min height of the section
   className = '',
 }) {

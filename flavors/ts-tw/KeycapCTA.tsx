@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
 const STYLES = `[data-keycap-cta]{--kc-bg:#121210;--kc-fg:#ece8df;--kc-muted:rgba(236,232,223,.62);--kc-key:#ece8df;--kc-key-text:#121210}
-[data-keycap-cta][data-theme=light]{--kc-bg:#f4f1ea;--kc-fg:#121210;--kc-muted:rgba(18,18,16,.62);--kc-key:#1b1b18;--kc-key-text:#ece8df}
+[data-keycap-cta][data-theme=light]{--kc-bg:#d7e1eb;--kc-fg:#1b2736;--kc-muted:rgba(18,18,16,.62);--kc-key:#1b1b18;--kc-key-text:#ece8df}
 [data-kc-inner]{--kc-size:min(96px,calc((100cqi - 40px) / (var(--kc-units) * 1.18)));--kc-depth:calc(var(--kc-size) * 0.11)}
 [data-kc-key]{--kc-c:var(--kc-key);box-shadow:0 var(--kc-depth) 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4)}
 [data-kc-key][data-tone=accent]{--kc-c:var(--kc-accent);color:#121210}
@@ -51,8 +51,8 @@ export default function KeycapCTA({
   primaryLabel = 'Start building',
   primaryHref = '#',
   keyboard = true, // press along with the real keyboard while in view
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FF7149',
   className = '',
 }: KeycapCTAProps) {
   const chars = Array.from(String(word).toUpperCase());

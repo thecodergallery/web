@@ -6,7 +6,7 @@ import './BookingWidget.css';
  * clinics and restaurants. Pick a service, a day on the calendar and a free
  * time; the times slide in, and booking draws a tick and shows a summary.
  * Closed days and past days are greyed out. Sizes itself to its own width.
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 
 const iso = (d) =>
@@ -35,8 +35,8 @@ export default function BookingWidget({
   buttonLabel = 'Book appointment',
   onBook,
   locale = 'en-US',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#7ADAC9',
   className = '',
 }) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.

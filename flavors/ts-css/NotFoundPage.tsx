@@ -10,7 +10,7 @@ export interface PageLink {
  * NotFoundPage — an animated "page not found" screen. A giant 404 whose zero
  * is a drawn ring with a small moon going round it, leaning gently toward
  * the cursor, then a search box, a way home and a few popular pages. Sizes
- * itself to its own width. Dark or light theme, flat colours. Zero
+ * itself to its own width. Dark or light theme. Zero
  * dependencies.
  */
 export interface NotFoundPageProps {
@@ -35,7 +35,7 @@ export interface NotFoundPageProps {
   linksLabel?: string;
   /** Minimum height of the section. */
   height?: string;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the ring, moon and button. */
   accent?: string;
@@ -63,7 +63,7 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF9BC0',
   className = '',
 }: NotFoundPageProps) {
   const rootRef = useRef<HTMLElement>(null);

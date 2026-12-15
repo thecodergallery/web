@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
 const STYLES = `[data-feature-tabs]{--ft-bg:#121210;--ft-fg:#ece8df;--ft-muted:rgba(236,232,223,0.62);--ft-line:rgba(236,232,223,0.14);--ft-panel:#1c1c19;--ft-soft:rgba(236,232,223,0.08)}
-[data-feature-tabs][data-theme='light']{--ft-bg:#f4f1ea;--ft-fg:#121210;--ft-muted:rgba(18,18,16,0.62);--ft-line:rgba(18,18,16,0.12);--ft-panel:#ffffff;--ft-soft:rgba(18,18,16,0.06)}
+[data-feature-tabs][data-theme='light']{--ft-bg:#f0f7ff;--ft-fg:#182347;--ft-muted:rgba(18,18,16,0.62);--ft-line:rgba(18,18,16,0.12);--ft-panel:#ffffff;--ft-soft:rgba(18,18,16,0.06)}
 [data-ft-tab]{border:0;border-top:1px solid var(--ft-line)}
 [data-ft-tab]:hover,[data-ft-tab][data-active]{color:var(--ft-fg)}
 [data-ft-tab]:focus-visible{outline:2px solid var(--ft-accent);outline-offset:4px;border-radius:4px}
@@ -158,8 +158,8 @@ export default function FeatureTabs({
   ],
   interval = 6,
   autoPlay = true,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#82B1FF',
   className = '',
 }: FeatureTabsProps) {
   const id = useId();

@@ -1,6 +1,6 @@
 .stats-band {
-  --sb-bg: #121210;
-  --sb-fg: #ece8df;
+  --sb-bg: #163bcd;
+  --sb-fg: #ffffff;
   --sb-muted: rgba(236, 232, 223, 0.62);
   --sb-line: rgba(236, 232, 223, 0.14);
   container-type: inline-size;
@@ -131,3 +131,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.stats-band h2 {font-weight: 750; letter-spacing: -.065em;}
+.stats-band[data-theme='dark'] {--sb-muted: #c6d8ff; --sb-line: #ffffff40;}

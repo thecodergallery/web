@@ -94,7 +94,7 @@ function Demo({ kind }) {
  * carries a small live demo (search that types, a chart that grows, a
  * command palette, two cursors editing, an uptime bar) that plays while
  * you point at the card, or while it is on screen on touch devices. Sizes
- * itself to its own width. Dark or light theme, flat colours. Zero dependencies.
+ * itself to its own width. Dark or light theme. Zero dependencies.
  */
 
 export default function BentoFeatures({
@@ -117,7 +117,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
-  accent = '#3DD6F5',
+  accent = '#45DEF5',
   className = '',
 }) {
   const rootRef = useRef(null);

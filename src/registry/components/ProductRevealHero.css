@@ -12,8 +12,8 @@
 }
 
 .reveal-hero[data-theme='light'] {
-  --rh-bg: #f4f1ea;
-  --rh-fg: #121210;
+  --rh-bg: #eef1ff;
+  --rh-fg: #232343;
   --rh-muted: rgba(18, 18, 16, 0.62);
   --rh-line: rgba(18, 18, 16, 0.12);
   --rh-surface: #ffffff;
@@ -295,3 +295,5 @@
 .reveal-hero__chart i[data-on] {
   background: var(--rh-accent);
 }
+
+.reveal-hero {background-image: radial-gradient(ellipse 70% 410px at 50% 490px,var(--rh-accent),transparent);}

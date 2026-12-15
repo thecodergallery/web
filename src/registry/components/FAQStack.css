@@ -9,8 +9,8 @@
 }
 
 .faq-stack[data-theme='light'] {
-  --fs-bg: #f4f1ea;
-  --fs-fg: #121210;
+  --fs-bg: #f1f6ef;
+  --fs-fg: #172b1a;
   --fs-muted: rgba(18, 18, 16, 0.62);
   --fs-line: rgba(18, 18, 16, 0.12);
 }

@@ -17,8 +17,8 @@ export default function KeycapCTA({
   primaryLabel = 'Start building',
   primaryHref = '#',
   keyboard = true, // press along with the real keyboard while in view
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#FF6B5B',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FF7149',
   className = '',
 }) {
   const chars = Array.from(String(word).toUpperCase());

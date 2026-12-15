@@ -1,6 +1,6 @@
 .not-found-page {
-  --nf-bg: #121210;
-  --nf-fg: #ece8df;
+  --nf-bg: #23104c;
+  --nf-fg: #fff7fb;
   --nf-muted: rgba(236, 232, 223, 0.62);
   --nf-line: rgba(236, 232, 223, 0.14);
   --nf-soft: rgba(236, 232, 223, 0.06);
@@ -321,3 +321,5 @@
     animation: none;
   }
 }
+
+.not-found-page[data-theme='dark'] {background-image: radial-gradient(ellipse at bottom,#763599,transparent 75%),radial-gradient(#ffa1dd66 1px,transparent 1.5px); background-size: auto,26px 26px;}

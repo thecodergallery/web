@@ -20,7 +20,7 @@ export interface Booking {
  * clinics and restaurants. Pick a service, a day on the calendar and a free
  * time; the times slide in, and booking draws a tick and shows a summary.
  * Closed days and past days are greyed out. Sizes itself to its own width.
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 export interface BookingWidgetProps {
   /** Small label above the heading. */
@@ -44,7 +44,7 @@ export interface BookingWidgetProps {
   onBook?: (booking: Booking) => void | Promise<void>;
   /** Locale for month and day names. */
   locale?: string;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the selected day, times and button. */
   accent?: string;
@@ -76,8 +76,8 @@ export default function BookingWidget({
   buttonLabel = 'Book appointment',
   onBook,
   locale = 'en-US',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#7ADAC9',
   className = '',
 }: BookingWidgetProps) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.

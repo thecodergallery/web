@@ -18,7 +18,7 @@ const ICONS: Record<string, ReactNode> = {
 
 export type OrbitItem = string | { label: string; icon?: string };
 
-const STYLES = `[data-orbit-hero]{--oh-bg:#121210;--oh-fg:#ece8df;--oh-muted:rgba(236,232,223,.64);--oh-line:rgba(236,232,223,.12);--oh-tile:#1c1c19}
+const STYLES = `[data-orbit-hero]{--oh-bg:#0c0924;--oh-fg:#ffffff;--oh-muted:rgba(236,232,223,.64);--oh-line:rgba(236,232,223,.12);--oh-tile:#1c1c19}
 [data-orbit-hero][data-theme=light]{--oh-bg:#f4f1ea;--oh-fg:#121210;--oh-muted:rgba(18,18,16,.64);--oh-line:rgba(18,18,16,.12);--oh-tile:#fbfaf6}
 [data-oh-stage]{--oh-r0:max(250px,28cqi);--oh-gap:max(86px,11cqi);--oh-tile-size:clamp(42px,4.4cqi,56px)}
 [data-oh-ring]{--oh-r:var(--oh-r0);--oh-spin:var(--oh-turn);width:calc(var(--oh-r) * 2);height:calc(var(--oh-r) * 2);margin:calc(var(--oh-r) * -1) 0 0 calc(var(--oh-r) * -1);animation:orbit-hero-spin var(--oh-spin) linear infinite}
@@ -32,14 +32,16 @@ const STYLES = `[data-orbit-hero]{--oh-bg:#121210;--oh-fg:#ece8df;--oh-muted:rgb
 [data-oh-item]:hover [data-oh-label]{opacity:1;transform:translate(-50%,0)}
 [data-oh-stage]:has([data-oh-item]:hover) :is([data-oh-ring],[data-oh-item]){animation-play-state:paused}
 @keyframes orbit-hero-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){[data-oh-ring],[data-oh-item]{animation:none}}`;
+@media (prefers-reduced-motion:reduce){[data-oh-ring],[data-oh-item]{animation:none}}
+[data-orbit-hero][data-theme='dark'] {--oh-tile: #272046; --oh-line: #ab92ff4a; background-image: radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%),radial-gradient(#bbafff55 1px,transparent 1.4px); background-size: 100% 100%,39px 39px;}
+[data-orbit-hero] [data-oh-item] {box-shadow: 0 0 28px #8869ff33;}`;
 
 /**
  * OrbitHero — a centred hero whose headline sits inside three slow rings of
  * app icons, like moons around a planet. Each ring turns at its own pace;
  * point at an icon and every ring stops while its name shows. Great for
  * "works with everything you use" pages. Pure CSS motion, sizes itself to
- * its own width. Dark or light theme, flat colours. Tailwind CSS (v3 or v4).
+ * its own width. Dark or light theme. Tailwind CSS (v3 or v4).
  * Zero dependencies.
  */
 export interface OrbitHeroProps {
@@ -57,7 +59,7 @@ export interface OrbitHeroProps {
   items?: OrbitItem[];
   /** Seconds for the inner ring to go round once. The outer rings are slower. */
   duration?: number;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -92,7 +94,7 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#B398FF',
   height = '100svh', // min height of the section
   className = '',
 }: OrbitHeroProps) {

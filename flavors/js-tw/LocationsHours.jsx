@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const STYLES = `[data-locations-hours]{--lh-bg:#121210;--lh-fg:#ece8df;--lh-muted:rgba(236,232,223,0.62);--lh-line:rgba(236,232,223,0.14);--lh-card:#1b1b18;--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:#121210}
-[data-locations-hours][data-theme='light']{--lh-bg:#f4f1ea;--lh-fg:#121210;--lh-muted:rgba(18,18,16,0.62);--lh-line:rgba(18,18,16,0.12);--lh-card:#ffffff;--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
+[data-locations-hours][data-theme='light']{--lh-bg:#ebf7ed;--lh-fg:#184028;--lh-muted:rgba(18,18,16,0.62);--lh-line:rgba(18,18,16,0.12);--lh-card:#ffffff;--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
 [data-lh-pin][data-on] [data-lh-marker]{fill:var(--lh-accent);stroke:var(--lh-ink)}
 [data-lh-pin][data-on] [data-lh-dot]{fill:var(--lh-ink)}
 [data-lh-pin]:hover [data-lh-marker]{stroke:var(--lh-fg)}
@@ -107,8 +107,8 @@ export default function LocationsHours({
   openLabel = 'Open now',
   closedLabel = 'Closed',
   twelveHour = false,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#8CC7B5',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#92D4B0',
   className = '',
 }) {
   const [sel, setSel] = useState(0);

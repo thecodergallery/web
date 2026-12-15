@@ -221,7 +221,7 @@ function Count({ value, decimals, prefix, suffix }) {
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#C9A76B',
+  accent = '#D6B477',
   height = '100svh',
   scrollContainer,
   className = '',

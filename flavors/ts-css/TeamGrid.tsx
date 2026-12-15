@@ -67,8 +67,8 @@ export default function TeamGrid({
   hiringLabel = "We're hiring",
   hiringText = 'Four open roles across design and engineering.',
   hiringHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FF9C78',
   className = '',
 }: TeamGridProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');

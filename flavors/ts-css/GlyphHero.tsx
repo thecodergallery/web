@@ -6,7 +6,7 @@ import './GlyphHero.css';
  * The field drifts in slow waves, fades out behind the headline so the
  * text stays clear, brightens under the cursor and ripples on click.
  * Comes with an email signup. Canvas based, pauses off screen. Dark or
- * light theme, flat colours. Zero dependencies.
+ * light theme. Zero dependencies.
  */
 export interface GlyphHeroProps {
   /** Small pill above the headline. */
@@ -27,7 +27,7 @@ export interface GlyphHeroProps {
   /** Px per glyph. */
   cellSize?: number;
   speed?: number;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -48,8 +48,8 @@ export default function GlyphHero({
   chars = ' .:-+*#%@', // light to dense
   cellSize = 14, // px per glyph
   speed = 1,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FF78B3',
   height = '100svh', // min height of the section
   className = '',
 }: GlyphHeroProps) {

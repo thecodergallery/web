@@ -50,7 +50,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
 const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 
 const STYLES = `[data-departure-hero]{--dh-bg:#121210;--dh-fg:#ece8df;--dh-muted:rgba(236,232,223,.62);--dh-line:rgba(236,232,223,.14);--dh-tile:#262622;--dh-tile-text:#ece8df}
-[data-departure-hero][data-theme=light]{--dh-bg:#f4f1ea;--dh-fg:#121210;--dh-muted:rgba(18,18,16,.62);--dh-line:rgba(18,18,16,.14);--dh-tile:#1b1b18;--dh-tile-text:#f4f1ea}
+[data-departure-hero][data-theme=light]{--dh-bg:#ffbe37;--dh-fg:#191716;--dh-muted:rgba(18,18,16,.62);--dh-line:rgba(18,18,16,.14);--dh-tile:#1b1b18;--dh-tile-text:#f4f1ea}
 [data-dh-board]{font-size:min(10.5rem,calc((100cqi - clamp(40px,12cqi,144px)) / (var(--dh-size) * 0.9)))}
 [data-dh-tile]::after{content:'';position:absolute;left:0;right:0;top:50%;z-index:3;height:2px;margin-top:-1px;background:var(--dh-bg)}
 [data-dh-leaf=top]{animation:departure-hero-fall calc(var(--dh-step) / 2) ease-in both}
@@ -60,7 +60,9 @@ const STYLES = `[data-departure-hero]{--dh-bg:#121210;--dh-fg:#ece8df;--dh-muted
 @keyframes departure-hero-fall{from{transform:rotateX(0deg)}to{transform:rotateX(-90deg)}}
 @keyframes departure-hero-land{from{transform:rotateX(90deg)}to{transform:rotateX(0deg)}}
 @keyframes departure-hero-pulse{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){[data-dh-leaf]{display:none}[data-dh-dot]{animation:none}}`;
+@media (prefers-reduced-motion:reduce){[data-dh-leaf]{display:none}[data-dh-dot]{animation:none}}
+[data-departure-hero][data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px) 12;}
+[data-departure-hero] a {border-radius: 3px; font-family: ui-monospace,monospace;}`;
 
 /**
  * DepartureBoardHero — a full hero section built around an airport
@@ -89,7 +91,7 @@ export interface DepartureBoardHeroProps {
   interval?: number;
   /** Ms per flip. */
   stepMs?: number;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -110,8 +112,8 @@ export default function DepartureBoardHero({
   secondaryHref = '#',
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFD553',
   height = '100svh', // min height of the section
   className = '',
 }: DepartureBoardHeroProps) {

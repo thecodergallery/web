@@ -10,8 +10,8 @@
 }
 
 .restaurant-menu[data-theme='light'] {
-  --rm-bg: #f4f1ea;
-  --rm-fg: #121210;
+  --rm-bg: #fff3da;
+  --rm-fg: #4e1f19;
   --rm-muted: rgba(18, 18, 16, 0.62);
   --rm-line: rgba(18, 18, 16, 0.14);
   --rm-soft: rgba(18, 18, 16, 0.05);
@@ -361,3 +361,7 @@
     transition: none;
   }
 }
+
+.restaurant-menu[data-theme='light'] {background-image: repeating-linear-gradient(90deg,transparent 0 26px,#bc80400b 26px 52px); border-block: 6px double var(--rm-fg);}
+.restaurant-menu h2, .restaurant-menu h3 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
+.restaurant-menu h2 {letter-spacing: -.05em;}

@@ -36,7 +36,7 @@ export interface BlogGridProps {
   /** Link beside the heading. Empty hides it. */
   allLabel?: string;
   allHref?: string;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the pills and links. */
   accent?: string;
@@ -90,8 +90,8 @@ export default function BlogGrid({
   feature = true,
   allLabel = 'All articles',
   allHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#ADCEAF',
   className = '',
 }: BlogGridProps) {
   const cats = Array.from(new Set(posts.map((p) => p.category).filter((c): c is string => Boolean(c))));

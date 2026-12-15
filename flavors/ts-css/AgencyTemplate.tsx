@@ -85,8 +85,8 @@ function useReveal(root: RefObject<HTMLElement | null>) {
 
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#D98E6E',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#DC6B46',
   scrollContainer,
   className = '',
 }: AgencyTemplateProps) {

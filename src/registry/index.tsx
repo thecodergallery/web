@@ -1,3 +1,5 @@
+import KineticKnot from './components/KineticKnot.jsx';
+import SilkCurrent from './components/SilkCurrent.jsx';
 import { useRef, type ReactNode } from 'react';
 import meta from './meta.json';
 import Aurora from './components/Aurora.jsx';
@@ -154,7 +156,7 @@ function ScrollDemo(props: Values) {
   );
 }
 
-/* Flat gallery tones for the demos (no gradients). */
+/* Reusable swatches for the example decks and panels. */
 const INK = '#121210';
 const BONE = '#ECE8DF';
 const SAGE = '#B3C7A6';
@@ -162,8 +164,6 @@ const CLAY = '#D98E6E';
 const CHAR = '#1B1B18';
 const AMBER = '#E8A13A';
 const MINT = '#8CC7B5';
-const BRASS = '#C9A76B';
-const PERI = '#9DB4F0';
 
 const deck = [
   { bg: BONE, fg: INK, tag: 'No. 01', title: 'Make it move.', text: 'Motion that explains, never decorates.' },
@@ -171,16 +171,6 @@ const deck = [
   { bg: CLAY, fg: INK, tag: 'No. 03', title: 'Keep it light.', text: 'Zero dependencies. Copy, paste, ship.' },
   { bg: CHAR, fg: BONE, tag: 'No. 04', title: 'Ship on Friday.', text: 'Then go and show it on Instagram.' },
 ];
-const DeckCard = ({ c, h = 'h-[300px]' }: { c: (typeof deck)[number]; h?: string }) => (
-  <div className={`flex ${h} w-[min(300px,72vw)] flex-col justify-between rounded-[20px] p-7`} style={{ background: c.bg, color: c.fg, border: `1px solid ${c.bg === CHAR ? 'rgba(236,232,223,.12)' : 'transparent'}` }}>
-    <span className="font-mono text-xs uppercase tracking-widest opacity-70">{c.tag}</span>
-    <div>
-      <h3 className="text-3xl font-semibold leading-none tracking-tight">{c.title}</h3>
-      <p className="mt-3 text-sm opacity-75">{c.text}</p>
-    </div>
-  </div>
-);
-
 const panels = [
   { title: 'Backgrounds', subtitle: 'Canvas and pure CSS backdrops for hero sections.', color: BONE, textColor: INK },
   { title: 'Text', subtitle: 'Headlines that type, roll, split and scramble.', color: SAGE, textColor: INK },
@@ -230,7 +220,7 @@ const pageBg = (v: Values) => (v.theme === 'light' ? '#F4F1EA' : INK);
 function SectionDemo({ v, center = false, children }: { v: Values; center?: boolean; children: ReactNode }) {
   return (
     <div className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(v) }}>
-      <div className={center ? 'flex min-h-full flex-col justify-center' : 'h-full'}>{children}</div>
+      <div className={center ? 'section-center flex min-h-full flex-col justify-center' : 'h-full'}>{children}</div>
     </div>
   );
 }
@@ -345,11 +335,11 @@ const sectionCommon: Control[] = [
   { prop: 'accent', type: 'color', label: 'Accent' },
 ];
 const themeRows: PropRow[] = [
-  ['theme', "'dark' | 'light'", "'dark'", 'Colour theme. Both use flat colours.'],
+  ['theme', "'dark' | 'light'", "'dark'", 'Colour theme.'],
   ['accent', 'string', "'#B3C7A6'", 'Accent colour for dots, highlights and buttons.'],
 ];
-const themeRowsWith = (accent: string): PropRow[] => [
-  themeRows[0],
+const themeRowsWith = (accent: string, theme: 'dark' | 'light' = 'dark'): PropRow[] => [
+  ['theme', "'dark' | 'light'", `'${theme}'`, 'Colour theme.'],
   ['accent', 'string', `'${accent}'`, 'Accent colour for dots, highlights and buttons.'],
 ];
 const buttonRows: PropRow[] = [
@@ -363,10 +353,58 @@ const heroHeight: PropRow = ['height', 'string', "'100svh'", 'Minimum height of 
 type Def = Omit<RegistryItem, 'slug' | 'name' | 'file' | 'category' | 'tagline' | 'isNew' | 'files'>;
 
 const defs: Record<string, Def> = {
+  'kinetic-knot': {
+    fullBleed: true,
+    defaults: { color: '#103CFF', folds: 216, speed: 1, interactive: true },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Material' },
+      { prop: 'folds', type: 'range', label: 'Folds', min: 48, max: 320, step: 8 },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 4, step: .1 },
+      { prop: 'interactive', type: 'toggle', label: 'Drag to rotate' },
+    ],
+    props: [
+      ['color', 'string', "'#103CFF'", 'Surface colour in hex.'],
+      ['folds', 'number', '216', 'Number of fins around the curve.'],
+      ['speed', 'number', '1', 'Motion speed. Set to zero to hold the pose.'],
+      ['interactive', 'boolean', 'true', 'Enable dragging and arrow keys.'],
+      common,
+    ],
+    preview: (v) => <div className="h-full bg-[#f4f5f9] p-[4%]"><KineticKnot {...v} /></div>,
+    usage: (v, d) => `import KineticKnot from './KineticKnot';
+
+<div style={{ height: 480 }}>
+  <KineticKnot${changed(v, d, [], '    ')} />
+</div>`,
+  },
+  'silk-current': {
+    fullBleed: true,
+    defaults: { color: '#733AFF', highlight: '#FF76DC', background: '#0C0621', speed: 1, spread: 1 },
+    controls: [
+      { prop: 'color', type: 'color', label: 'Ribbon' },
+      { prop: 'highlight', type: 'color', label: 'Highlight' },
+      { prop: 'background', type: 'color', label: 'Backdrop' },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 4, step: .1 },
+      { prop: 'spread', type: 'range', label: 'Spread', min: .1, max: 2, step: .05 },
+    ],
+    props: [
+      ['color', 'string', "'#733AFF'", 'Main ribbon colour.'],
+      ['highlight', 'string', "'#FF76DC'", 'Colour of the crossing strands.'],
+      ['background', 'string', "'#0C0621'", 'Base colour beneath the ribbons.'],
+      ['speed', 'number', '1', 'Animation speed. Zero freezes the ribbons.'],
+      ['spread', 'number', '1', 'Distance between light strands.'],
+      kids(), common,
+    ],
+    preview: (v) => <SilkCurrent {...v} children={null} />,
+    usage: (v, d) => `import SilkCurrent from './SilkCurrent';
+
+<div style={{ height: 420 }}>
+  <SilkCurrent${changed(v, d, [], '    ')} />
+</div>`,
+  },
   'terminal-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: '#34D399' },
+    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: '#50F3AE' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -382,7 +420,7 @@ const defs: Record<string, Def> = {
       ['lines', 'string[]', '—', 'Terminal lines. "$ " types a command, "✓ " is a success, "# " a quiet note.'],
       ['terminalTitle', 'string', "'zsh'", 'Text in the terminal title bar.'],
       ['typeSpeed', 'number', '42', 'Ms per typed letter.'],
-      ...themeRows,
+      ...themeRowsWith('#50F3AE', 'dark'),
       heroHeight,
       common,
     ],
@@ -404,7 +442,7 @@ const defs: Record<string, Def> = {
   'departure-board-hero': {
     section: true,
     fullBleed: true,
-    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'dark', accent: '#FFB020' },
+    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'light', accent: '#FFD553' },
     controls: [
       { prop: 'lead', type: 'text', label: 'Line above the board' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -420,7 +458,7 @@ const defs: Record<string, Def> = {
       ...buttonRows,
       ['interval', 'number', '2600', 'Ms a word stays after it lands.'],
       ['stepMs', 'number', '55', 'Ms per flip.'],
-      ...themeRows,
+      ...themeRowsWith('#FFD553', 'light'),
       heroHeight,
       common,
     ],
@@ -438,7 +476,7 @@ const defs: Record<string, Def> = {
   'glyph-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'dark', accent: '#FF5CAA' },
+    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'light', accent: '#FF78B3' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -458,7 +496,7 @@ const defs: Record<string, Def> = {
       ['chars', 'string', "' .:-+*#%@'", 'Glyphs from light to dense.'],
       ['cellSize', 'number', '14', 'Px per glyph.'],
       ['speed', 'number', '1', 'Animation speed. 0 stops it.'],
-      ...themeRows,
+      ...themeRowsWith('#FF78B3', 'light'),
       heroHeight,
       common,
     ],
@@ -476,7 +514,7 @@ const defs: Record<string, Def> = {
   'product-reveal-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Every number, finally in one place.', primaryLabel: 'Try it free', length: 2, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Every number, finally in one place.', primaryLabel: 'Try it free', length: 2, theme: 'light', accent: '#B6BCFF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -491,7 +529,7 @@ const defs: Record<string, Def> = {
       ...buttonRows,
       ['length', 'number', '2', 'Screens of scrolling the reveal takes.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
-      ...themeRows,
+      ...themeRowsWith('#B6BCFF', 'light'),
       common,
     ],
     preview: (v) => <ProductRevealDemo {...v} />,
@@ -504,7 +542,7 @@ const defs: Record<string, Def> = {
   'contour-cta': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ready when you are.', primaryLabel: 'Start building', levels: 14, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Ready when you are.', primaryLabel: 'Start building', levels: 14, theme: 'dark', accent: '#CAFA69' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -519,7 +557,7 @@ const defs: Record<string, Def> = {
       ['levels', 'number', '14', 'Number of contour lines.'],
       ['speed', 'number', '1', 'How fast the map shifts. 0 stops it.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Dark: an accent card with ink lines. Light: an ink card with accent lines.'],
-      ['accent', 'string', "'#B3C7A6'", 'Card colour (dark) or line colour (light).'],
+      ['accent', 'string', "'#CAFA69'", 'Card colour (dark) or line colour (light).'],
       common,
     ],
     preview: (v) => (
@@ -534,7 +572,7 @@ const defs: Record<string, Def> = {
   'keycap-cta': {
     section: true,
     fullBleed: true,
-    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'dark', accent: '#FF6B5B' },
+    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'light', accent: '#FF7149' },
     controls: [
       { prop: 'word', type: 'text', label: 'Keys' },
       { prop: 'primaryLabel', type: 'text', label: 'Enter key text' },
@@ -547,7 +585,7 @@ const defs: Record<string, Def> = {
       ['primaryLabel', 'string', "'Start building'", 'Text on the Enter key button.'],
       ['primaryHref', 'string', "'#'", 'Where the Enter key goes.'],
       ['keyboard', 'boolean', 'true', 'Press keys along with the real keyboard while the section is on screen.'],
-      ...themeRows,
+      ...themeRowsWith('#FF7149', 'light'),
       common,
     ],
     preview: (v) => (
@@ -564,7 +602,7 @@ const defs: Record<string, Def> = {
   'orbit-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: '#8B7CFF' },
+    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: '#B398FF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -579,7 +617,7 @@ const defs: Record<string, Def> = {
       ['items', "(string | { label, icon? })[]", '12 apps', "What orbits. icon is one of doc, mail, chat, calendar, card, chart, database, rocket, lock, globe, code, bell. Without one, the first letter shows."],
       ['duration', 'number', '48', 'Seconds for one turn of the inner ring. The outer rings turn slower.'],
       heroHeight,
-      ...themeRows,
+      ...themeRowsWith('#B398FF', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -596,14 +634,14 @@ const defs: Record<string, Def> = {
   'bento-features': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#3DD6F5' },
+    defaults: { title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#45DEF5' },
     controls: [{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
     props: [
       ['eyebrow', 'string', "'Features'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['features', '{ title, text?, demo? }[]', '5 cards', "The cards, first one largest. demo is 'search', 'chart', 'keys', 'sync' or 'status'."],
-      ...themeRows,
+      ...themeRowsWith('#45DEF5', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -626,7 +664,7 @@ const defs: Record<string, Def> = {
   'odometer-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'dark', accent: SAGE },
+    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'light', accent: '#BFA0FF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'currency', type: 'text', label: 'Currency' },
@@ -642,7 +680,7 @@ const defs: Record<string, Def> = {
       ['currency', 'string', "'$'", 'Shown before every price.'],
       ['yearlyNote', 'string', "'Save 20%'", 'Pill beside the Yearly option. Empty hides it.'],
       ['defaultPeriod', "'monthly' | 'yearly'", "'monthly'", 'Which prices show first.'],
-      ...themeRows,
+      ...themeRowsWith('#BFA0FF', 'light'),
       common,
     ],
     preview: (v) => (
@@ -663,7 +701,7 @@ const defs: Record<string, Def> = {
   'testimonial-columns': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'People ship more with it. Here is what they say.', duration: 40, wallHeight: 620, theme: 'dark', accent: SAGE },
+    defaults: { title: 'People ship more with it. Here is what they say.', duration: 40, wallHeight: 620, theme: 'light', accent: '#F3A35E' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'duration', type: 'range', label: 'Seconds per loop', min: 12, max: 90, step: 2 },
@@ -677,7 +715,7 @@ const defs: Record<string, Def> = {
       ['testimonials', '{ quote, name, role? }[]', '9 quotes', 'Dealt out over the columns. Six or more look best.'],
       ['duration', 'number', '40', 'Seconds for one loop of the first column. The others move at their own pace.'],
       ['wallHeight', 'number', '620', 'Height of the moving wall in pixels.'],
-      ...themeRows,
+      ...themeRowsWith('#F3A35E', 'light'),
       common,
     ],
     preview: (v) => (
@@ -697,7 +735,7 @@ const defs: Record<string, Def> = {
   'scroll-timeline': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'From first idea to a product people love.', eyebrow: 'Roadmap', theme: 'dark', accent: SAGE },
+    defaults: { title: 'From first idea to a product people love.', eyebrow: 'Roadmap', theme: 'dark', accent: '#BFACFF' },
     controls: [
       { prop: 'eyebrow', type: 'text', label: 'Label' },
       { prop: 'title', type: 'text', label: 'Heading' },
@@ -709,7 +747,7 @@ const defs: Record<string, Def> = {
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['entries', '{ date, title, text? }[]', '5 steps', 'The steps, top to bottom.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
-      ...themeRows,
+      ...themeRowsWith('#BFACFF', 'dark'),
       common,
     ],
     preview: (v) => <TimelineDemo {...v} />,
@@ -756,7 +794,7 @@ const defs: Record<string, Def> = {
   'stats-band': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Small team. Serious results.', duration: 1800, ticks: 24, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Small team. Serious results.', duration: 1800, ticks: 24, theme: 'dark', accent: '#F8F966' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'duration', type: 'range', label: 'Count time (ms)', min: 600, max: 4000, step: 100 },
@@ -770,7 +808,7 @@ const defs: Record<string, Def> = {
       ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up.'],
       ['duration', 'number', '1800', 'Length of the count, in milliseconds.'],
       ['ticks', 'number', '24', 'Ticks under each number. 0 hides them.'],
-      ...themeRows,
+      ...themeRowsWith('#F8F966', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -790,7 +828,7 @@ const defs: Record<string, Def> = {
   'feature-tabs': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'One workspace. Every part of the launch.', interval: 6, autoPlay: true, theme: 'dark', accent: SAGE },
+    defaults: { title: 'One workspace. Every part of the launch.', interval: 6, autoPlay: true, theme: 'light', accent: '#82B1FF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'interval', type: 'range', label: 'Seconds per tab', min: 2, max: 12, step: 1 },
@@ -804,7 +842,7 @@ const defs: Record<string, Def> = {
       ['features', 'Feature[]', '4 tabs', "{ title, text, visual?, image? }. visual is 'tasks', 'chart', 'chat' or 'code'; image is your own screenshot."],
       ['interval', 'number', '6', 'Seconds each tab stays before the next one.'],
       ['autoPlay', 'boolean', 'true', 'Move to the next tab on its own. Pauses while you point at the section.'],
-      ...themeRows,
+      ...themeRowsWith('#82B1FF', 'light'),
       common,
     ],
     preview: (v) => (
@@ -824,7 +862,7 @@ const defs: Record<string, Def> = {
   'comparison-table': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything they charge extra for, included.', ctaLabel: 'Start free', theme: 'dark', accent: SAGE },
+    defaults: { title: 'Everything they charge extra for, included.', ctaLabel: 'Start free', theme: 'light', accent: '#BBED97' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'ctaLabel', type: 'text', label: 'Button' },
@@ -838,7 +876,7 @@ const defs: Record<string, Def> = {
       ['rows', '{ feature, values }[]', '7 rows', 'One value per column: true shows a tick, false a dash, text shows as is.'],
       ['ctaLabel', 'string', "'Start free'", 'Button under your column. Empty hides it.'],
       ['ctaHref', 'string', "'#'", 'Where the button goes.'],
-      ...themeRows,
+      ...themeRowsWith('#BBED97', 'light'),
       common,
     ],
     preview: (v) => (
@@ -859,7 +897,7 @@ const defs: Record<string, Def> = {
   'contact-section': {
     section: true,
     fullBleed: true,
-    defaults: { title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: SAGE },
+    defaults: { title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: '#FFA9CA' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'submitLabel', type: 'text', label: 'Button' },
@@ -876,7 +914,7 @@ const defs: Record<string, Def> = {
       ['successTitle', 'string', "'Message sent.'", 'Heading shown after sending.'],
       ['successText', 'string', '—', 'Text shown after sending.'],
       ['onSubmit', '(values) => void | Promise', '—', 'Gets { name, email, topic, message }. Throw to show an error. Without it the form only pretends.'],
-      ...themeRows,
+      ...themeRowsWith('#FFA9CA', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -896,7 +934,7 @@ const defs: Record<string, Def> = {
   'team-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'The people behind the work.', filters: true, hiringLabel: "We're hiring", theme: 'dark', accent: SAGE },
+    defaults: { title: 'The people behind the work.', filters: true, hiringLabel: "We're hiring", theme: 'light', accent: '#FF9C78' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Team filters' },
@@ -912,7 +950,7 @@ const defs: Record<string, Def> = {
       ['hiringLabel', 'string', "\"We're hiring\"", 'Title of the last card. Empty hides it.'],
       ['hiringText', 'string', '—', 'Line under the hiring title.'],
       ['hiringHref', 'string', "'#'", 'Where the hiring card goes.'],
-      ...themeRows,
+      ...themeRowsWith('#FF9C78', 'light'),
       common,
     ],
     preview: (v) => (
@@ -932,7 +970,7 @@ const defs: Record<string, Def> = {
   'case-study-showcase': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Work that moved the numbers.', readLabel: 'Read the case study', stack: true, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Work that moved the numbers.', readLabel: 'Read the case study', stack: true, theme: 'dark', accent: '#D7FF7A' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'readLabel', type: 'text', label: 'Link text' },
@@ -948,7 +986,7 @@ const defs: Record<string, Def> = {
       ['allLabel', 'string', "'All work'", 'Link beside the heading. Empty hides it.'],
       ['allHref', 'string', "'#'", 'Where that link goes.'],
       ['stack', 'boolean', 'true', 'Cards stack on top of each other as you scroll, on wide screens.'],
-      ...themeRows,
+      ...themeRowsWith('#D7FF7A', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -1012,7 +1050,7 @@ const defs: Record<string, Def> = {
   'integrations-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Plugs into the tools you already use.', name: 'Northwind', interval: 2.6, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Plugs into the tools you already use.', name: 'Northwind', interval: 2.6, theme: 'dark', accent: '#68CFFF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'name', type: 'text', label: 'Your product' },
@@ -1029,7 +1067,7 @@ const defs: Record<string, Def> = {
       ['interval', 'number', '2.6', 'Seconds before the next connection lights up. 0 stops it.'],
       ['linkLabel', 'string', "'See all integrations'", 'Link under the heading. Empty hides it.'],
       ['linkHref', 'string', "'#'", 'Where that link goes.'],
-      ...themeRows,
+      ...themeRowsWith('#68CFFF', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -1050,7 +1088,7 @@ const defs: Record<string, Def> = {
   'newsletter-signup': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Good ideas, once a week.', buttonLabel: 'Subscribe', readers: '12,400 readers', theme: 'dark', accent: SAGE },
+    defaults: { title: 'Good ideas, once a week.', buttonLabel: 'Subscribe', readers: '12,400 readers', theme: 'light', accent: '#FFAC57' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -1070,7 +1108,7 @@ const defs: Record<string, Def> = {
       ['successTitle', 'string', '"You\'re in."', 'Heading shown after subscribing.'],
       ['successText', 'string', '—', 'Text shown after subscribing.'],
       ['onSubscribe', '(email) => void | Promise', '—', 'Gets the address. Throw to show an error. Without it the form only pretends.'],
-      ...themeRows,
+      ...themeRowsWith('#FFAC57', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1089,7 +1127,7 @@ const defs: Record<string, Def> = {
   'blog-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Notes from the studio.', filters: true, feature: true, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Notes from the studio.', filters: true, feature: true, theme: 'light', accent: '#ADCEAF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Category pills' },
@@ -1105,7 +1143,7 @@ const defs: Record<string, Def> = {
       ['feature', 'boolean', 'true', 'Show the first article as a large card.'],
       ['allLabel', 'string', "'All articles'", 'Link beside the heading. Empty hides it.'],
       ['allHref', 'string', "'#'", 'Where that link goes.'],
-      ...themeRows,
+      ...themeRowsWith('#ADCEAF', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1166,7 +1204,7 @@ const defs: Record<string, Def> = {
   'sign-in-panel': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Northwind', mode: 'signin', interval: 5, theme: 'dark', accent: SAGE },
+    defaults: { brand: 'Northwind', mode: 'signin', interval: 5, theme: 'light', accent: '#B69AFF' },
     controls: [
       { prop: 'brand', type: 'text', label: 'Brand' },
       { prop: 'mode', type: 'select', label: 'Starts on', options: ['signin', 'signup'] },
@@ -1185,7 +1223,7 @@ const defs: Record<string, Def> = {
       ['termsHref', 'string', "'#'", 'Where the terms link goes.'],
       ['onSubmit', '(values) => void | Promise', '—', 'Gets { mode, name, email, password }. Throw an Error to show its message. Without it the form only pretends.'],
       ['onProvider', '(provider) => void', '—', 'Called with the provider name when a social button is pressed.'],
-      ...themeRows,
+      ...themeRowsWith('#B69AFF', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1237,7 +1275,7 @@ const defs: Record<string, Def> = {
   'booking-widget': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pick a time that suits you.', buttonLabel: 'Book appointment', theme: 'dark', accent: SAGE },
+    defaults: { title: 'Pick a time that suits you.', buttonLabel: 'Book appointment', theme: 'light', accent: '#7ADAC9' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -1256,7 +1294,7 @@ const defs: Record<string, Def> = {
       ['buttonLabel', 'string', "'Book appointment'", 'Button text.'],
       ['onBook', '(booking) => void | Promise', '—', 'Gets { service, date, time }. Throw to show an error. Without it the form only pretends.'],
       ['locale', 'string', "'en-US'", 'Locale for month and day names.'],
-      ...themeRows,
+      ...themeRowsWith('#7ADAC9', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1278,7 +1316,7 @@ const defs: Record<string, Def> = {
   'restaurant-menu': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Made in our kitchen, every day.', filters: true, buttonLabel: 'Book a table', theme: 'dark', accent: CLAY },
+    defaults: { title: 'Made in our kitchen, every day.', filters: true, buttonLabel: 'Book a table', theme: 'light', accent: '#F2AA6C' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -1294,8 +1332,8 @@ const defs: Record<string, Def> = {
       ['note', 'string', '—', 'Small line under the menu. Empty hides it.'],
       ['buttonLabel', 'string', "'Book a table'", 'Button beside that line. Empty hides it.'],
       ['buttonHref', 'string', "'#'", 'Where the button goes.'],
-      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme. Both use flat colours.'],
-      ['accent', 'string', "'#D98E6E'", "Accent colour for the tab marker, chef's picks and button."],
+      ['theme', "'dark' | 'light'", "'light'", 'Colour theme.'],
+      ['accent', 'string', "'#F2AA6C'", "Accent colour for the tab marker, chef's picks and button."],
       common,
     ],
     preview: (v) => (
@@ -1320,7 +1358,7 @@ const defs: Record<string, Def> = {
   'gallery-masonry': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Spaces we have built.', filters: true, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Spaces we have built.', filters: true, theme: 'light', accent: '#DDB7AF' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Category pills' },
@@ -1333,7 +1371,7 @@ const defs: Record<string, Def> = {
       ['images', 'GalleryImage[]', '10 artworks', '{ src?, alt?, title, category?, ratio?, color? }. Without src a flat artwork stands in.'],
       ['filters', 'boolean', 'true', "Category pills made from the pictures' categories."],
       ['allLabel', 'string', "'All'", 'Label of the pill that shows everything.'],
-      ...themeRows,
+      ...themeRowsWith('#DDB7AF', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1353,7 +1391,7 @@ const defs: Record<string, Def> = {
   'not-found-page': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'This page took a wrong turn.', search: true, primaryLabel: 'Back to home', theme: 'dark', accent: SAGE },
+    defaults: { title: 'This page took a wrong turn.', search: true, primaryLabel: 'Back to home', theme: 'dark', accent: '#FF9BC0' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -1372,7 +1410,7 @@ const defs: Record<string, Def> = {
       ['links', 'PageLink[]', '4 links', '{ label, href }. Popular pages. Empty hides them.'],
       ['linksLabel', 'string', "'Popular pages'", 'Label above those links.'],
       heroHeight,
-      ...themeRows,
+      ...themeRowsWith('#FF9BC0', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -1432,7 +1470,7 @@ const defs: Record<string, Def> = {
   'services-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything your home needs, under one roof.', linkLabel: 'Get a free quote', priceLabel: 'From', theme: 'dark', accent: AMBER },
+    defaults: { title: 'Everything your home needs, under one roof.', linkLabel: 'Get a free quote', priceLabel: 'From', theme: 'light', accent: '#FFBB58' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'linkLabel', type: 'text', label: 'Link' },
@@ -1448,7 +1486,7 @@ const defs: Record<string, Def> = {
       ['allLabel', 'string', "'All'", 'Label of the first filter pill.'],
       ['linkLabel', 'string', "'Get a free quote'", 'Link beside the heading. Empty hides it.'],
       ['linkHref', 'string', "'#'", 'Where the link goes.'],
-      ...themeRowsWith(AMBER),
+      ...themeRowsWith('#FFBB58', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1469,7 +1507,7 @@ const defs: Record<string, Def> = {
   'locations-hours': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Three studios, one team.', directionsLabel: 'Get directions', twelveHour: false, theme: 'dark', accent: MINT },
+    defaults: { title: 'Three studios, one team.', directionsLabel: 'Get directions', twelveHour: false, theme: 'light', accent: '#92D4B0' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'directionsLabel', type: 'text', label: 'Button' },
@@ -1486,7 +1524,7 @@ const defs: Record<string, Def> = {
       ['openLabel', 'string', "'Open now'", 'Start of the status line while open.'],
       ['closedLabel', 'string', "'Closed'", 'Start of the status line while closed.'],
       ['twelveHour', 'boolean', 'false', 'Show times as 9am and 5:30pm.'],
-      ...themeRowsWith(MINT),
+      ...themeRowsWith('#92D4B0', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1580,12 +1618,12 @@ const defs: Record<string, Def> = {
   'saas-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Northwind', theme: 'dark', accent: SAGE },
+    defaults: { brand: 'Northwind', theme: 'dark', accent: '#6EDFC3' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Northwind'", 'Name shown in the navbar and the big footer wordmark.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#B3C7A6'", 'One accent colour for every section.'],
+      ['accent', 'string', "'#6EDFC3'", 'One accent colour for every section.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
@@ -1600,12 +1638,12 @@ export default function Home() {
   'agency-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Studio Atlas', theme: 'dark', accent: CLAY },
+    defaults: { brand: 'Studio Atlas', theme: 'light', accent: '#DC6B46' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Studio Atlas'", 'Name shown in the navbar and the big footer wordmark.'],
-      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#D98E6E'", 'One accent colour for every section.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#DC6B46'", 'One accent colour for every section.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
@@ -1641,12 +1679,12 @@ export default function Home() {
   'law-firm-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Hale & Mercer', theme: 'dark', accent: BRASS },
+    defaults: { brand: 'Hale & Mercer', theme: 'dark', accent: '#D6B477' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Hale & Mercer'", 'Name shown in the navbar and the big footer wordmark.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#C9A76B'", 'One accent colour for every section.'],
+      ['accent', 'string', "'#D6B477'", 'One accent colour for every section.'],
       heroHeight,
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
@@ -1706,12 +1744,12 @@ export default function Home() {
   'portfolio-template': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Ada Reyes', theme: 'dark', accent: PERI },
+    defaults: { brand: 'Ada Reyes', theme: 'light', accent: '#AA97F6' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Ada Reyes'", 'Your name: initials in the navbar, the big hero name and the footer.'],
-      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#9DB4F0'", 'One accent colour for every section.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
+      ['accent', 'string', "'#AA97F6'", 'One accent colour for every section.'],
       heroHeight,
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
@@ -1727,7 +1765,7 @@ export default function Home() {
   'faq-stack': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Questions, answered.', contactLabel: 'Ask us anything', multiple: false, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Questions, answered.', contactLabel: 'Ask us anything', multiple: false, theme: 'light', accent: '#91DAAC' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'contactLabel', type: 'text', label: 'Contact link' },
@@ -1743,7 +1781,7 @@ export default function Home() {
       ['items', '{ question, answer }[]', '5 questions', 'The questions and answers.'],
       ['multiple', 'boolean', 'false', 'Let more than one answer stay open.'],
       ['defaultOpen', 'number', '0', 'Which answer starts open. -1 closes all.'],
-      ...themeRows,
+      ...themeRowsWith('#91DAAC', 'light'),
       common,
     ],
     preview: (v) => (
@@ -1797,7 +1835,7 @@ export default function Home() {
   'wordmark-footer': {
     section: true,
     fullBleed: true,
-    defaults: { word: 'Northwind', lift: 0.22, theme: 'dark', accent: SAGE },
+    defaults: { word: 'Northwind', lift: 0.22, theme: 'dark', accent: '#FF9B45' },
     controls: [
       { prop: 'word', type: 'text', label: 'Wordmark' },
       { prop: 'lift', type: 'range', label: 'Letter lift', min: 0, max: 0.5, step: 0.02 },
@@ -1810,7 +1848,7 @@ export default function Home() {
       ['note', 'string', '© year Northwind', 'Small print at the bottom.'],
       ['legal', '{ label, href? }[]', 'Privacy, Terms', 'Links beside the small print.'],
       ['lift', 'number', '0.22', 'How far letters rise near the cursor, in letter heights. 0 keeps them still.'],
-      ...themeRows,
+      ...themeRowsWith('#FF9B45', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -1850,9 +1888,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <LiquidGradient colors={[v.color1, v.color2, v.color3]} background={v.background} speed={v.speed} grain={v.grain} interactive={v.interactive}>
-        <Big>Liquid light.</Big>
-      </LiquidGradient>
+      <LiquidGradient colors={[v.color1, v.color2, v.color3]} background={v.background} speed={v.speed} grain={v.grain} interactive={v.interactive} children={null} />
     ),
     usage: (v) => `import LiquidGradient from './LiquidGradient';
 
@@ -1886,9 +1922,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <ParticleField key={v.count} {...v}>
-        <Big>Move through it.</Big>
-      </ParticleField>
+      <ParticleField key={v.count} {...v} children={null} />
     ),
     usage: (v, d) => `import ParticleField from './ParticleField';
 
@@ -1916,9 +1950,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <GridBeams {...v}>
-        <Big>Built on a grid.</Big>
-      </GridBeams>
+      <GridBeams {...v} children={null} />
     ),
     usage: (v, d) => `import GridBeams from './GridBeams';
 
@@ -1930,7 +1962,7 @@ export default function Home() {
   },
   aurora: {
     fullBleed: true,
-    defaults: { color1: '#FF8A3D', color2: '#FF3D8B', color3: '#7C5CFF', speed: 1, blur: 80, opacity: 0.65 },
+    defaults: { color1: '#17FFBA', color2: '#06A0FF', color3: '#7749FF', speed: 1, blur: 66, opacity: 0.9 },
     controls: [
       { prop: 'color1', type: 'color', label: 'Colour 1' },
       { prop: 'color2', type: 'color', label: 'Colour 2' },
@@ -1947,9 +1979,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <Aurora colors={[v.color1, v.color2, v.color3]} speed={v.speed} blur={v.blur} opacity={v.opacity}>
-        <Big>Northern lights.</Big>
-      </Aurora>
+      <Aurora colors={[v.color1, v.color2, v.color3]} speed={v.speed} blur={v.blur} opacity={v.opacity} children={null} />
     ),
     usage: (v) => `import Aurora from './Aurora';
 
@@ -1961,7 +1991,7 @@ export default function Home() {
   },
   'dot-matrix': {
     fullBleed: true,
-    defaults: { color: BONE, gap: 22, dotSize: 1.4, radius: 150, speed: 1, wave: true },
+    defaults: { color: '#5873ff', gap: 15, dotSize: 2.5, radius: 150, speed: 1, wave: true },
     controls: [
       { prop: 'color', type: 'color', label: 'Dot colour' },
       { prop: 'gap', type: 'range', label: 'Gap (px)', min: 10, max: 48, step: 1 },
@@ -1980,21 +2010,19 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <DotMatrix {...v}>
-        <Big>Every dot counts.</Big>
-      </DotMatrix>
+      <DotMatrix {...v} children={null} className="bg-[#edeeff]" />
     ),
-    usage: (v, d) => `import DotMatrix from './DotMatrix';
+    usage: (v) => `import DotMatrix from './DotMatrix';
 
-<section style={{ height: 600 }}>
-  <DotMatrix${changed(v, d, [], '    ')}>
+<section style={{ height: 600, background: '#edeeff' }}>
+  <DotMatrix${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </DotMatrix>
 </section>`,
   },
   'wave-lines': {
     fullBleed: true,
-    defaults: { color: BONE, lines: 22, amplitude: 18, speed: 1, lineWidth: 1, radius: 160 },
+    defaults: { color: '#FC6747', lines: 56, amplitude: 34, speed: 1, lineWidth: 1.8, radius: 160 },
     controls: [
       { prop: 'color', type: 'color', label: 'Line colour' },
       { prop: 'lines', type: 'range', label: 'Lines', min: 6, max: 60, step: 1 },
@@ -2012,21 +2040,17 @@ export default function Home() {
       ['radius', 'number', '160', 'Cursor reach in px. 0 turns it off.'],
       kids(), common,
     ],
-    preview: (v) => (
-      <WaveLines {...v}>
-        <Big>Ride the swell.</Big>
-      </WaveLines>
-    ),
-    usage: (v, d) => `import WaveLines from './WaveLines';
+    preview: (v) => <WaveLines {...v} children={null} className="bg-[#fff2dc]" />,
+    usage: (v) => `import WaveLines from './WaveLines';
 
-<section style={{ height: 600 }}>
-  <WaveLines${changed(v, d, [], '    ')}>
+<section style={{ height: 600, background: '#fff2dc' }}>
+  <WaveLines${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </WaveLines>
 </section>`,
   },
   'split-text': {
-    defaults: { text: 'Build things people remember.', splitBy: 'chars', delay: 35, duration: 700, from: 'bottom' },
+    defaults: { text: 'Piece by piece.', splitBy: 'chars', delay: 35, duration: 700, from: 'bottom' },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'splitBy', type: 'select', label: 'Split by', options: ['chars', 'words'] },
@@ -2044,7 +2068,12 @@ export default function Home() {
       ['as', 'string', "'p'", "HTML tag to render, e.g. 'h1'."],
       common,
     ],
-    preview: (v) => <SplitText key={JSON.stringify(v)} {...v} as="h2" className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl" />,
+    fullBleed: true,
+    preview: (v) => (
+      <div className="demo-space demo-split">
+        <SplitText key={JSON.stringify(v)} {...v} as="h2" className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl" />
+      </div>
+    ),
     usage: (v, d) => `import SplitText from './SplitText';
 
 <SplitText
@@ -2054,7 +2083,7 @@ export default function Home() {
 />`,
   },
   'shiny-text': {
-    defaults: { text: 'New drop: 32 free components', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
+    defaults: { text: 'Silver lining', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'speed', type: 'range', label: 'Speed (s)', min: 1, max: 8, step: 0.5 },
@@ -2070,9 +2099,12 @@ export default function Home() {
       ['disabled', 'boolean', 'false', 'Pause the animation.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <div className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium">
-        <ShinyText {...v} />
+      <div className="demo-space demo-shine">
+        <div className="text-center">
+          <ShinyText {...v} />
+        </div>
       </div>
     ),
     usage: (v, d) => `import ShinyText from './ShinyText';
@@ -2082,7 +2114,7 @@ export default function Home() {
 />`,
   },
   'scramble-text': {
-    defaults: { text: 'ACCESS GRANTED', trigger: 'both', speed: 30, scramble: 6 },
+    defaults: { text: 'DECODE', trigger: 'both', speed: 30, scramble: 6 },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'trigger', type: 'select', label: 'Trigger', options: ['view', 'hover', 'both'] },
@@ -2098,12 +2130,8 @@ export default function Home() {
       ['as', 'string', "'span'", 'HTML tag to render.'],
       common,
     ],
-    preview: (v) => (
-      <div className="flex flex-col items-center gap-4">
-        <ScrambleText key={v.text} {...v} as="h2" className="font-mono text-3xl font-medium tracking-wider sm:text-5xl" />
-        <p className="font-mono text-xs uppercase tracking-widest text-white/40">Hover the text to play it again</p>
-      </div>
-    ),
+    fullBleed: true,
+    preview: (v) => <div className="demo-space demo-scramble"><ScrambleText key={v.text} {...v} as="h2" /></div>,
     usage: (v, d) => `import ScrambleText from './ScrambleText';
 
 <ScrambleText
@@ -2124,16 +2152,19 @@ export default function Home() {
       ['stagger', 'number', '30', 'Milliseconds between letters.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <h2 className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
-        We build{' '}
-        <RotatingText
-          words={String(v.words).split(',').map((w: string) => w.trim()).filter(Boolean)}
-          interval={v.interval}
-          stagger={v.stagger}
-          className="text-[#FF8A3D]"
-        />
-      </h2>
+      <div className="demo-space demo-rotate">
+        <h2 className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
+          We build{' '}
+          <RotatingText
+            words={String(v.words).split(',').map((w: string) => w.trim()).filter(Boolean)}
+            interval={v.interval}
+            stagger={v.stagger}
+            className="text-[#5c34ce]"
+          />
+        </h2>
+      </div>
     ),
     usage: (v) => `import RotatingText from './RotatingText';
 
@@ -2166,16 +2197,19 @@ export default function Home() {
       ['stagger', 'number', '70', 'Milliseconds between reels, from the right.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <div className="flex flex-col items-center gap-4 text-center">
-        <NumberTicker {...v} className="text-6xl font-semibold tracking-tight sm:text-8xl" />
-        <p className="font-mono text-xs uppercase tracking-widest text-white/40">Developers follow @codergallery</p>
+      <div className="demo-space demo-count">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <NumberTicker {...v} className="text-6xl font-semibold tracking-tight sm:text-8xl" />
+          <p className="font-mono text-xs uppercase tracking-widest text-white/75">Developers follow @codergallery</p>
+        </div>
       </div>
     ),
-    usage: (v, d) => `import NumberTicker from './NumberTicker';
+    usage: (v) => `import NumberTicker from './NumberTicker';
 
 <NumberTicker
-  value={${v.value}}${changed(v, d, ['value'])}
+  value={${v.value}}${changed(v, {}, ['value'])}
 />`,
   },
   typewriter: {
@@ -2197,18 +2231,21 @@ export default function Home() {
       ['as', 'string', "'span'", 'HTML tag to render.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <h2 className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
-        Code that{' '}
-        <Typewriter
-          phrases={String(v.phrases).split(',').map((w: string) => w.trim()).filter(Boolean)}
-          typeSpeed={v.typeSpeed}
-          deleteSpeed={v.deleteSpeed}
-          pause={v.pause}
-          caret={v.caret}
-          className="text-[#B3C7A6]"
-        />
-      </h2>
+      <div className="demo-space demo-type">
+        <h2 className="px-6 text-center text-4xl font-semibold tracking-tight sm:text-6xl">
+          Code that{' '}
+          <Typewriter
+            phrases={String(v.phrases).split(',').map((w: string) => w.trim()).filter(Boolean)}
+            typeSpeed={v.typeSpeed}
+            deleteSpeed={v.deleteSpeed}
+            pause={v.pause}
+            caret={v.caret}
+            className="text-[#a53828]"
+          />
+        </h2>
+      </div>
     ),
     usage: (v, d) => `import Typewriter from './Typewriter';
 
@@ -2260,20 +2297,29 @@ export default function Home() {
       ['glareOpacity', 'number', '0.35', 'Glare strength.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <TiltCard {...v}>
-        <div className="w-[min(320px,80vw)] rounded-[20px] border border-white/10 bg-gradient-to-br from-[#1a2129] to-[#0f1318] p-7">
-          <div className="tilt-pop font-mono text-xs uppercase tracking-widest text-[#FF8A3D]">Pro tip</div>
-          <h3 className="tilt-pop mt-3 text-2xl font-semibold">Depth sells.</h3>
-          <p className="mt-2 text-sm text-white/60">Elements with the tilt-pop class float above the card.</p>
-        </div>
-      </TiltCard>
+      <div className="demo-space demo-tilt">
+        <TiltCard {...v}>
+          <div className="demo-pass">
+            <span className="tilt-pop">Studio Pass</span>
+            <div className="tilt-pop">Forma®</div>
+            <span>Member 042</span>
+          </div>
+        </TiltCard>
+      </div>
     ),
     usage: (v, d) => `import TiltCard from './TiltCard';
 
 <TiltCard${changed(v, d)}>
-  <div className="card">
-    <h3 className="tilt-pop">Depth sells.</h3>
+  <div style={{
+    width: 320, aspectRatio: '1.57', borderRadius: 18, padding: 24,
+    color: '#242339', display: 'grid', alignContent: 'space-between',
+    background: 'repeating-radial-gradient(ellipse at 90% -20%,transparent 0 9px,#ffffff66 10px 11px),linear-gradient(127deg,#eedfff,#ffa7cb 36%,#ccf3ff 65%,#c69bf4)',
+  }}>
+    <span className="tilt-pop">Studio Pass</span>
+    <strong className="tilt-pop" style={{ fontSize: 44 }}>Forma®</strong>
+    <span style={{ textAlign: 'right' }}>Member 042</span>
   </div>
 </TiltCard>`,
   },
@@ -2323,7 +2369,8 @@ export default function Home() {
       ['distance', 'number', '140', 'How far the swell reaches in px.'],
       common,
     ],
-    preview: (v) => <Dock items={dockItems as never[]} {...v} />,
+    fullBleed: true,
+    preview: (v) => <div className="demo-space demo-dock"><Dock items={dockItems as never[]} {...v} /></div>,
     usage: (v, d) => `import Dock from './Dock';
 
 const items = [
@@ -2334,7 +2381,7 @@ const items = [
 <Dock items={items}${changed(v, d, [], ' ').replace(/\n /g, ' ')} />`,
   },
   'card-stack': {
-    defaults: { offset: 14, scaleStep: 0.06, rotate: 2, visible: 3, threshold: 90 },
+    defaults: { offset: 5, scaleStep: 0.025, rotate: 9, visible: 3, threshold: 90 },
     controls: [
       { prop: 'offset', type: 'range', label: 'Offset (px)', min: 0, max: 40, step: 1 },
       { prop: 'scaleStep', type: 'range', label: 'Shrink per card', min: 0, max: 0.15, step: 0.01 },
@@ -2351,22 +2398,24 @@ const items = [
       ['threshold', 'number', '90', 'Px of drag that throws the top card. A click or Enter throws it too.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <div className="flex flex-col items-center gap-6">
+      <div className="demo-space demo-prints">
         <CardStack {...v}>
-          {deck.map((c) => (
-            <DeckCard key={c.tag} c={c} />
+          {['fuji', 'dunes', 'coast'].map((print) => (
+            <img key={print} alt={print} draggable={false} src={`/prints/${print}.svg`} />
           ))}
         </CardStack>
-        <p className="font-mono text-xs uppercase tracking-widest text-white/40">Drag, click or press Enter</p>
       </div>
     ),
-    usage: (v, d) => `import CardStack from './CardStack';
+    usage: (v) => `import CardStack from './CardStack';
 
-<CardStack${changed(v, d)}>
-  <div className="card">One</div>
-  <div className="card">Two</div>
-  <div className="card">Three</div>
+<CardStack${changed(v, {})}>
+  {['fuji', 'dunes', 'coast'].map((print) => (
+    <img key={print} alt={print} draggable={false}
+      src={'https://codergallery.com/prints/' + print + '.svg'}
+      style={{ width: 220, border: '9px solid white', borderRadius: 14 }} />
+  ))}
 </CardStack>`,
   },
   'expanding-panels': {
@@ -2415,10 +2464,13 @@ const items = [
       ['disabled', 'boolean', 'false', 'Turn the effect off.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <Magnet {...v}>
-        <button className="rounded-full bg-gradient-to-r from-[#FF8A3D] to-[#FF3D8B] px-7 py-3.5 font-semibold text-[#0C1014]">Hover near me</button>
-      </Magnet>
+      <div className="demo-space demo-magnet">
+        <Magnet {...v}>
+          <button className="rounded-full bg-[#ff4823] px-8 py-5 font-semibold text-white shadow-xl">Move closer ↗</button>
+        </Magnet>
+      </div>
     ),
     usage: (v, d) => `import Magnet from './Magnet';
 
@@ -2474,17 +2526,20 @@ const items = [
       ['gap', 'number', '40', 'Space between items in px.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <div className="w-full">
-        <VelocityMarquee {...v}>
-          {techWords.map((w) => (
-            <span key={w} className="inline-flex items-center gap-2.5 text-3xl font-semibold tracking-tight sm:text-5xl">
-              <i className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#FF8A3D] to-[#FF3D8B]" />
-              {w}
-            </span>
-          ))}
-        </VelocityMarquee>
-        <p className="mt-6 text-center font-mono text-xs uppercase tracking-widest text-white/40">Scroll the page to speed it up</p>
+      <div className="demo-space demo-speed">
+        <div className="w-full">
+          <VelocityMarquee {...v}>
+            {techWords.map((w) => (
+              <span key={w} className="inline-flex items-center gap-2.5 text-3xl font-semibold tracking-tight sm:text-5xl">
+                <i className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#FF8A3D] to-[#FF3D8B]" />
+                {w}
+              </span>
+            ))}
+          </VelocityMarquee>
+          <p className="sr-only">Scroll the page to speed it up</p>
+        </div>
       </div>
     ),
     usage: (v, d) => `import VelocityMarquee from './VelocityMarquee';
@@ -2591,7 +2646,7 @@ const items = [
   },
   'glyph-field': {
     fullBleed: true,
-    defaults: { color: BONE, chars: ' .:-=+*#%@', cellSize: 14, speed: 1, radius: 140, ripple: true },
+    defaults: { color: '#89ff96', chars: ' .:-=+*#%@', cellSize: 14, speed: 1, radius: 140, ripple: true },
     controls: [
       { prop: 'color', type: 'color', label: 'Glyph colour' },
       { prop: 'chars', type: 'text', label: 'Characters (light to dense)' },
@@ -2610,21 +2665,19 @@ const items = [
       kids(), common,
     ],
     preview: (v) => (
-      <GlyphField {...v}>
-        <Big>Click anywhere.</Big>
-      </GlyphField>
+      <GlyphField {...v} children={null} className="bg-[#091b1a]" />
     ),
-    usage: (v, d) => `import GlyphField from './GlyphField';
+    usage: (v) => `import GlyphField from './GlyphField';
 
-<section style={{ height: 600 }}>
-  <GlyphField${changed(v, d, [], '    ')}>
+<section style={{ height: 600, background: '#091b1a' }}>
+  <GlyphField${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </GlyphField>
 </section>`,
   },
   'contour-map': {
     fullBleed: true,
-    defaults: { color: BONE, levels: 14, detail: 12, speed: 1, lineWidth: 1, radius: 180, indexEvery: 5 },
+    defaults: { color: '#254638', levels: 14, detail: 12, speed: 1, lineWidth: 1, radius: 180, indexEvery: 5 },
     controls: [
       { prop: 'color', type: 'color', label: 'Line colour' },
       { prop: 'levels', type: 'range', label: 'Lines', min: 4, max: 30, step: 1 },
@@ -2645,20 +2698,18 @@ const items = [
       kids(), common,
     ],
     preview: (v) => (
-      <ContourMap {...v}>
-        <Big>Find your way.</Big>
-      </ContourMap>
+      <ContourMap {...v} children={null} className="bg-[#bcdbac]" />
     ),
-    usage: (v, d) => `import ContourMap from './ContourMap';
+    usage: (v) => `import ContourMap from './ContourMap';
 
-<section style={{ height: 600 }}>
-  <ContourMap${changed(v, d, [], '    ')}>
+<section style={{ height: 600, background: '#bcdbac' }}>
+  <ContourMap${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </ContourMap>
 </section>`,
   },
   'split-flap': {
-    defaults: { words: ['DEPARTING', 'ON TIME', 'BOARDING'], interval: 3200, stepMs: 60, tileColor: CHAR, textColor: BONE },
+    defaults: { words: ['TOKYO', 'PARIS', 'SEOUL'], interval: 3200, stepMs: 60, tileColor: '#222323', textColor: '#FFBB38' },
     controls: [
       { prop: 'interval', type: 'range', label: 'Hold (ms)', min: 800, max: 8000, step: 100 },
       { prop: 'stepMs', type: 'range', label: 'Ms per flip', min: 20, max: 160, step: 5 },
@@ -2674,17 +2725,18 @@ const items = [
       ['textColor', 'string', "'#ECE8DF'", 'Letter colour.'],
       common,
     ],
-    preview: (v) => <SplitFlap {...v} className="text-[34px] sm:text-[56px]" />,
-    usage: (v, d) => `import SplitFlap from './SplitFlap';
+    fullBleed: true,
+    preview: (v) => <div className="demo-space demo-flap"><SplitFlap {...v} /></div>,
+    usage: (v) => `import SplitFlap from './SplitFlap';
 
 <div style={{ fontSize: 56 }}>
   <SplitFlap
-    words={${JSON.stringify(v.words)}}${changed(v, d, ['words'], '    ')}
+    words={${JSON.stringify(v.words)}}${changed(v, {}, ['words'], '    ')}
   />
 </div>`,
   },
   'elastic-letters': {
-    defaults: { text: 'Push the letters around', radius: 110, strength: 36, stiffness: 0.12, damping: 0.8 },
+    defaults: { text: 'Elastic', radius: 125, strength: 54, stiffness: 0.12, damping: 0.8 },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 40, max: 300, step: 10 },
@@ -2701,15 +2753,26 @@ const items = [
       ['damping', 'number', '0.8', '0–1. Lower wobbles longer.'],
       common,
     ],
-    preview: (v) => <ElasticLetters {...v} className="max-w-3xl px-6 text-center text-5xl font-semibold tracking-tight sm:text-7xl" />,
-    usage: (v, d) => `import ElasticLetters from './ElasticLetters';
+    fullBleed: true,
+    preview: (v) => (
+      <div className="demo-space demo-elastic">
+        <ElasticLetters {...v} />
+      </div>
+    ),
+    usage: (v) => `import ElasticLetters from './ElasticLetters';
 
-<ElasticLetters
-  text="${v.text}"${changed(v, d, ['text'])}
-/>`,
+<div style={{ background: '#d5fa57', color: '#191e06', padding: '4rem 1rem', textAlign: 'center' }}>
+  <div style={{
+    fontSize: 'clamp(2rem, 16vw, 6.5rem)', letterSpacing: '-.08em',
+    fontWeight: 700, transform: 'skew(-9deg) rotate(-7deg)',
+    textShadow: '0 .015em #d5fa57, 0 .032em #151b05, 0 .05em #d5fa57, 0 .068em #151b05',
+  }}>
+    <ElasticLetters as="div" text={${JSON.stringify(v.text)}}${changed(v, {}, ['text'], '      ')} />
+  </div>
+</div>`,
   },
   'tactile-keys': {
-    defaults: { keys: ['C', 'O', 'D', 'E'], size: 72, depth: 8, gap: 12, color: BONE, textColor: INK, keyboard: true },
+    defaults: { keys: [{ label: '⌘', code: 'Meta', aria: 'Command' }, 'K', { label: '↵', code: 'Enter', aria: 'Enter', color: '#ff5925', textColor: '#fff' }], size: 84, depth: 13, gap: 8, color: '#f9f8f6', textColor: '#222224', keyboard: true },
     controls: [
       { prop: 'size', type: 'range', label: 'Key size (px)', min: 36, max: 120, step: 2 },
       { prop: 'depth', type: 'range', label: 'Depth (px)', min: 2, max: 16, step: 1 },
@@ -2719,7 +2782,7 @@ const items = [
       { prop: 'keyboard', type: 'toggle', label: 'Press along with my keyboard' },
     ],
     props: [
-      ['keys', "(string | { label, code?, width?, aria? })[]", "['C', 'O', 'D', 'E']", 'The keys. A string is its own label; code matches KeyboardEvent.code or key; width is in key units.'],
+      ['keys', "(string | { label, code?, width?, aria?, color?, textColor? })[]", "['C', 'O', 'D', 'E']", 'The keys. A string is its own label; code matches KeyboardEvent.code or key; width is in key units.'],
       ['size', 'number', '64', 'Size of a 1-unit key in px.'],
       ['depth', 'number', '7', 'Height of the side wall in px.'],
       ['gap', 'number', '10', 'Space between keys in px.'],
@@ -2730,16 +2793,12 @@ const items = [
       ['onPress', '(key: string) => void', '—', 'Called with the label or code of each key pressed.'],
       common,
     ],
-    preview: (v) => (
-      <div className="flex flex-col items-center gap-8">
-        <TactileKeys {...v} />
-        <span className="font-mono text-xs uppercase tracking-widest text-white/40">Click them or type C, O, D, E</span>
-      </div>
-    ),
-    usage: (v, d) => `import TactileKeys from './TactileKeys';
+    fullBleed: true,
+    preview: (v) => <div className="demo-space demo-keys"><TactileKeys {...v} /></div>,
+    usage: (v) => `import TactileKeys from './TactileKeys';
 
 <TactileKeys
-  keys={${JSON.stringify(v.keys)}}${changed(v, d, ['keys'])}
+  keys={${JSON.stringify(v.keys)}}${changed(v, {}, ['keys'])}
   onPress={(key) => console.log(key)}
 />`,
   },
@@ -2771,9 +2830,12 @@ const items = [
       ['accent', 'string', "'#B3C7A6'", 'Prompt and success colour.'],
       common,
     ],
+    fullBleed: true,
     preview: (v) => (
-      <div className="w-full px-6">
-        <Terminal {...v} className="mx-auto" />
+      <div className="demo-space demo-terminal">
+        <div className="w-full px-6">
+          <Terminal {...v} className="mx-auto" />
+        </div>
       </div>
     ),
     usage: (v, d) => `import Terminal from './Terminal';

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-gallery-masonry]{--gm-bg:#121210;--gm-fg:#ece8df;--gm-muted:rgba(236,232,223,0.62);--gm-line:rgba(236,232,223,0.14);--gm-card:#1b1b18;--gm-soft:rgba(236,232,223,0.06)}
-[data-gallery-masonry][data-theme='light']{--gm-bg:#f4f1ea;--gm-fg:#121210;--gm-muted:rgba(18,18,16,0.62);--gm-line:rgba(18,18,16,0.12);--gm-card:#ffffff;--gm-soft:rgba(18,18,16,0.05)}
+[data-gallery-masonry][data-theme='light']{--gm-bg:#f4f2ef;--gm-fg:#151515;--gm-muted:rgba(18,18,16,0.62);--gm-line:rgba(18,18,16,0.12);--gm-card:#ffffff;--gm-soft:rgba(18,18,16,0.05)}
 [data-gm-filter]{font:inherit;font-size:14px}
 [data-gm-filter]:hover{color:var(--gm-fg)}
 [data-gm-filter][data-on]{border-color:var(--gm-accent);background:var(--gm-accent);color:#121210}
@@ -111,8 +111,8 @@ export default function GalleryMasonry({
   ],
   filters = true,
   allLabel = 'All',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#DDB7AF',
   className = '',
 }) {
   const [filter, setFilter] = useState(null);

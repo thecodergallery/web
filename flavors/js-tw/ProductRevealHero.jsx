@@ -57,13 +57,14 @@ function MockApp() {
 }
 
 const STYLES = `[data-reveal-hero]{--rh-bg:#121210;--rh-fg:#ece8df;--rh-muted:rgba(236,232,223,.62);--rh-line:rgba(236,232,223,.14);--rh-surface:#1b1b18;--rh-panel:#23231f}
-[data-reveal-hero][data-theme=light]{--rh-bg:#f4f1ea;--rh-fg:#121210;--rh-muted:rgba(18,18,16,.62);--rh-line:rgba(18,18,16,.12);--rh-surface:#fff;--rh-panel:#f0ece3}
+[data-reveal-hero][data-theme=light]{--rh-bg:#eef1ff;--rh-fg:#232343;--rh-muted:rgba(18,18,16,.62);--rh-line:rgba(18,18,16,.12);--rh-surface:#fff;--rh-panel:#f0ece3}
 [data-rh-stage]{--rh-x:7%;--rh-y:62%;--rh-s:.86;--rh-r:20px;--rh-fade:1;--rh-lift:0px}
 [data-rh-frame]{transform:translate(var(--rh-x),var(--rh-y)) scale(var(--rh-s))}
 [data-rh-frame]>img,[data-rh-frame]>video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 @container (min-width:720px){[data-rh-side]{display:flex}}
 [data-rh-nav][data-on]{background:var(--rh-panel);color:var(--rh-fg)}
-[data-rh-chart]>i[data-on]{background:var(--rh-accent)}`;
+[data-rh-chart]>i[data-on]{background:var(--rh-accent)}
+[data-reveal-hero] {background-image: radial-gradient(ellipse 70% 410px at 50% 490px,var(--rh-accent),transparent);}`;
 
 /**
  * ProductRevealHero — a scroll scene for a product launch. The headline
@@ -83,8 +84,8 @@ export default function ProductRevealHero({
   secondaryLabel = 'Book a demo',
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#B6BCFF',
   scrollContainer, // optional ref to a scrolling element
   className = '',
 }) {

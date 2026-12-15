@@ -20,7 +20,7 @@ export interface SignInValues {
  * between signing in and creating an account (the name field slides in).
  * Social buttons, a show-password toggle, inline errors, a spinner while it
  * works and a drawn tick when it's done. Sizes itself to its own width.
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 export interface SignInPanelProps {
   /** Your product's name, on the colour panel. */
@@ -41,7 +41,7 @@ export interface SignInPanelProps {
   onSubmit?: (values: SignInValues) => void | Promise<void>;
   /** Called with the provider's name when a social button is pressed. */
   onProvider?: (provider: string) => void;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the panel and the button. */
   accent?: string;
@@ -83,8 +83,8 @@ export default function SignInPanel({
   termsHref = '#',
   onSubmit,
   onProvider,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#B69AFF',
   className = '',
 }: SignInPanelProps) {
   const id = useId();

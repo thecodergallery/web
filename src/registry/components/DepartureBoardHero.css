@@ -16,8 +16,8 @@
 }
 
 .departure-hero[data-theme='light'] {
-  --dh-bg: #f4f1ea;
-  --dh-fg: #121210;
+  --dh-bg: #ffbe37;
+  --dh-fg: #191716;
   --dh-muted: rgba(18, 18, 16, 0.62);
   --dh-line: rgba(18, 18, 16, 0.14);
   --dh-tile: #1b1b18;
@@ -281,3 +281,6 @@
     animation: none;
   }
 }
+
+.departure-hero[data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px) 12;}
+.departure-hero a {border-radius: 3px; font-family: ui-monospace,monospace;}

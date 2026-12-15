@@ -1,7 +1,7 @@
 import { type CSSProperties } from 'react';
 
 const STYLES = `[data-testimonial-columns]{--tc-bg:#121210;--tc-fg:#ece8df;--tc-muted:rgba(236,232,223,.62);--tc-line:rgba(236,232,223,.12);--tc-card:#1a1a17;--tc-tone:#2c2c27}
-[data-testimonial-columns][data-theme=light]{--tc-bg:#f4f1ea;--tc-fg:#121210;--tc-muted:rgba(18,18,16,.62);--tc-line:rgba(18,18,16,.1);--tc-card:#fbfaf6;--tc-tone:#e4dfd4}
+[data-testimonial-columns][data-theme=light]{--tc-bg:#fff1d9;--tc-fg:#402516;--tc-muted:rgba(18,18,16,.62);--tc-line:rgba(18,18,16,.1);--tc-card:#fbfaf6;--tc-tone:#e4dfd4}
 [data-tc-wall]{-webkit-mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 [data-tc-col="1"],[data-tc-col="2"]{display:none}
 @container (min-width:640px){[data-tc-wall]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-tc-col="1"]{display:block}}
@@ -66,8 +66,8 @@ export default function TestimonialColumns({
   ],
   duration = 40, // seconds for one loop of the first column
   wallHeight = 620, // px
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#F3A35E',
   className = '',
 }: TestimonialColumnsProps) {
   // deal the quotes out, one per column in turn

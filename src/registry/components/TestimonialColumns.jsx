@@ -60,8 +60,8 @@ export default function TestimonialColumns({
   ],
   duration = 40, // seconds for one loop of the first column
   wallHeight = 620, // px
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#F3A35E',
   className = '',
 }) {
   // deal the quotes out, one per column in turn

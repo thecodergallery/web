@@ -85,6 +85,10 @@ function CodeBlock({ code }: { code: string }) {
 
 export default function ComponentPage() {
   const { slug = '' } = useParams();
+  return <ComponentDetail key={slug} slug={slug} />;
+}
+
+function ComponentDetail({ slug }: { slug: string }) {
   const item = getItem(slug);
   const [values, setValues] = useState(item ? toned(item) : {});
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
@@ -95,13 +99,6 @@ export default function ComponentPage() {
   const [device, setDevice] = useState<'desktop' | 'phone'>('desktop');
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setValues(item ? toned(item) : {});
-    setTab('preview');
-    setFile(0);
-    setBrowse(false);
-    setDevice('desktop');
-  }, [item]);
   useEffect(() => setFile(0), [flavor.lang, flavor.styling]);
 
   useSeo(
@@ -120,6 +117,7 @@ export default function ComponentPage() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
+      if (e.defaultPrevented || t.closest('dialog')) return;
       if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable || t.getAttribute('role') === 'slider') return;
       if (e.key === 'ArrowRight') navigate(`/components/${next.slug}`);
       if (e.key === 'ArrowLeft') navigate(`/components/${prev.slug}`);

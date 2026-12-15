@@ -39,7 +39,7 @@ export default function ScrollTimeline({
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#BFACFF',
   className = '',
 }: ScrollTimelineProps) {
   const listRef = useRef<HTMLOListElement>(null);

@@ -11,8 +11,8 @@
 }
 
 .gallery-masonry[data-theme='light'] {
-  --gm-bg: #f4f1ea;
-  --gm-fg: #121210;
+  --gm-bg: #f4f2ef;
+  --gm-fg: #151515;
   --gm-muted: rgba(18, 18, 16, 0.62);
   --gm-line: rgba(18, 18, 16, 0.12);
   --gm-card: #ffffff;

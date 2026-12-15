@@ -7,7 +7,7 @@ import './ContactSection.css';
  * pills, and a button that spins while sending and turns into a drawn tick
  * when it lands. Pass onSubmit to send the message your way; without it the
  * form only pretends, so you can try it. Sizes itself to its own width.
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 
 const EMPTY = { name: '', email: '', message: '' };
@@ -27,7 +27,7 @@ export default function ContactSection({
   successText = "Thanks for writing. We'll get back to you within one working day.",
   onSubmit,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FFA9CA',
   className = '',
 }) {
   const id = useId();

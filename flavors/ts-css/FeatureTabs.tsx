@@ -116,8 +116,8 @@ export default function FeatureTabs({
   ],
   interval = 6,
   autoPlay = true,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#82B1FF',
   className = '',
 }: FeatureTabsProps) {
   const id = useId();

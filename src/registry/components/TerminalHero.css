@@ -1,6 +1,6 @@
 .terminal-hero {
-  --th-bg: #121210;
-  --th-fg: #ece8df;
+  --th-bg: #071611;
+  --th-fg: #eefff7;
   --th-muted: rgba(236, 232, 223, 0.64);
   --th-line: rgba(236, 232, 223, 0.14);
   --th-term: #1b1b18;
@@ -259,3 +259,8 @@
     animation: none;
   }
 }
+
+.terminal-hero {background-image: linear-gradient(var(--th-line) 1px, transparent 1px),linear-gradient(90deg,var(--th-line) 1px,transparent 1px); background-size: 56px 56px;}
+.terminal-hero > div {background: radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%);}
+.terminal-hero h1 {font-family: ui-monospace,monospace; letter-spacing: -.075em; font-weight: 700;}
+.terminal-hero a {border-radius: 8px;}

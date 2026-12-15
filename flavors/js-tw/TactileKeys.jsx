@@ -9,8 +9,8 @@ const toggle = (s, i, on) => {
   return next;
 };
 // the side wall, dished cap and pressed state live on data attributes
-const STYLES = `[data-tk-key]{box-shadow:0 var(--tk-depth) 0 var(--tk-side),0 calc(var(--tk-depth) + 4px) 14px rgba(0,0,0,.28);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4);-webkit-tap-highlight-color:transparent}
-[data-tk-key]::before{content:'';position:absolute;inset:8%;border-radius:calc(var(--tk-size)*.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08);pointer-events:none}
+const STYLES = `[data-tk-key]{background:linear-gradient(150deg,#ffffff44,#00000017 64%,#ffffff44),var(--tk-color);box-shadow:inset 0 2px 2px #ffffffaf,inset 0 -2px 3px #0000001e,0 var(--tk-depth) 0 var(--tk-side),0 calc(var(--tk-depth) + 4px) 14px rgba(0,0,0,.28);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4);-webkit-tap-highlight-color:transparent}
+[data-tk-key]::before{content:'';position:absolute;inset:6% 9% 12%;background:linear-gradient(155deg,#0000000b,#ffffff38),var(--tk-color);border-radius:calc(var(--tk-size)*.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08);pointer-events:none}
 [data-tk-key][data-down]{transform:translateY(calc(var(--tk-depth) - 1px));box-shadow:0 1px 0 var(--tk-side),0 2px 5px rgba(0,0,0,.25);transition-duration:40ms}
 @media (prefers-reduced-motion:reduce){[data-tk-key]{transition:none}}`;
 
@@ -19,7 +19,7 @@ const matches = (k, e) =>
 
 /**
  * TactileKeys — chunky 3D keycaps that press down when you click them
- * or type the matching key on your keyboard. Flat colours, a solid side
+ * or type the matching key on your keyboard. Individual colours, a beveled side
  * wall and a soft drop shadow. Pass strings, or objects with a label,
  * a key code and a width in key units. Tailwind CSS (v3 or v4). Zero dependencies.
  */
@@ -39,7 +39,9 @@ export default function TactileKeys({
   const list = keys.map(norm);
   const [down, setDown] = useState(() => new Set());
   const live = useRef({ list, onPress });
-  live.current = { list, onPress };
+  useEffect(() => {
+    live.current = { list, onPress };
+  });
 
   const press = (i, on) => setDown((s) => toggle(s, i, on));
 
@@ -47,7 +49,7 @@ export default function TactileKeys({
     if (!keyboard) return undefined;
     const set = (i, on) => setDown((s) => toggle(s, i, on));
     const onDown = (e) => {
-      if (e.repeat) return;
+      if (e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const { list, onPress } = live.current;
       list.forEach((k, i) => {
         if (matches(k, e)) {
@@ -88,7 +90,12 @@ export default function TactileKeys({
           data-tk-key=""
           className="relative h-[var(--tk-size)] cursor-pointer touch-manipulation rounded-[calc(var(--tk-size)*0.2)] border-0 bg-[var(--tk-color)] p-0 text-[length:calc(var(--tk-size)*0.34)] font-semibold text-[var(--tk-text)] [font-family:inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--tk-color)] focus-visible:outline-offset-[calc(var(--tk-depth)_+_3px)]"
           data-down={down.has(i) || undefined}
-          style={{ width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})` }}
+          style={{
+            width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,
+            '--tk-color': k.color,
+            '--tk-text': k.textColor,
+            '--tk-side': k.color ? `color-mix(in srgb, ${k.color} 65%, #000)` : undefined,
+          }}
           aria-label={k.aria ?? k.label}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -105,7 +112,7 @@ export default function TactileKeys({
           }}
           onKeyUp={(e) => (e.key === 'Enter' || e.key === ' ') && press(i, false)}
         >
-          <span className="relative grid h-full select-none place-items-center">{k.label}</span>
+          <span className="relative grid h-full -translate-y-[3%] select-none place-items-center">{k.label}</span>
         </button>
       ))}
     </div>

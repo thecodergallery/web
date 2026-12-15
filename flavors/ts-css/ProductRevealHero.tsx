@@ -66,7 +66,7 @@ export interface ProductRevealHeroProps {
   secondaryHref?: string;
   /** Screens of scrolling the reveal takes. */
   length?: number;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -85,8 +85,8 @@ export default function ProductRevealHero({
   secondaryLabel = 'Book a demo',
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#B6BCFF',
   scrollContainer, // optional ref to a scrolling element
   className = '',
 }: ProductRevealHeroProps) {

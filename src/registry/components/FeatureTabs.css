@@ -11,8 +11,8 @@
 }
 
 .feature-tabs[data-theme='light'] {
-  --ft-bg: #f4f1ea;
-  --ft-fg: #121210;
+  --ft-bg: #f0f7ff;
+  --ft-fg: #182347;
   --ft-muted: rgba(18, 18, 16, 0.62);
   --ft-line: rgba(18, 18, 16, 0.12);
   --ft-panel: #ffffff;

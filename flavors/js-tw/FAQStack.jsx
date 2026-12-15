@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 
 const STYLES = `[data-faq-stack]{--fs-bg:#121210;--fs-fg:#ece8df;--fs-muted:rgba(236,232,223,.62);--fs-line:rgba(236,232,223,.14)}
-[data-faq-stack][data-theme=light]{--fs-bg:#f4f1ea;--fs-fg:#121210;--fs-muted:rgba(18,18,16,.62);--fs-line:rgba(18,18,16,.12)}
+[data-faq-stack][data-theme=light]{--fs-bg:#f1f6ef;--fs-fg:#172b1a;--fs-muted:rgba(18,18,16,.62);--fs-line:rgba(18,18,16,.12)}
 [data-fs-title]{font-size:clamp(1.75rem,9cqi,2.6rem);text-wrap:balance}
 @container (min-width:720px){[data-fs-inner]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}[data-fs-head]{position:sticky;top:40px}[data-fs-title]{font-size:clamp(2.2rem,5.2cqi,3.75rem)}}
 [data-fs-item][data-open] [data-fs-num]{color:var(--fs-accent)}
@@ -55,8 +55,8 @@ export default function FAQStack({
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#91DAAC',
   className = '',
 }) {
   const id = useId();

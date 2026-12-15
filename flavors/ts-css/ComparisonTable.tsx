@@ -67,8 +67,8 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#BBED97',
   className = '',
 }: ComparisonTableProps) {
   const ref = useRef<HTMLDivElement>(null);

@@ -10,8 +10,8 @@
 }
 
 .blog-grid[data-theme='light'] {
-  --bl-bg: #f4f1ea;
-  --bl-fg: #121210;
+  --bl-bg: #f9f6ef;
+  --bl-fg: #1d261f;
   --bl-muted: rgba(18, 18, 16, 0.62);
   --bl-line: rgba(18, 18, 16, 0.12);
   --bl-card: #ffffff;
@@ -443,3 +443,6 @@
     transition: none;
   }
 }
+
+.blog-grid h2, .blog-grid h3 {font-family: Georgia,serif; font-weight: 500; line-height: 1.05;}
+.blog-grid h2 {letter-spacing: -.055em;}

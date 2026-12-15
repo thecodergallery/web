@@ -9,8 +9,8 @@
 }
 
 .team-grid[data-theme='light'] {
-  --tg-bg: #f4f1ea;
-  --tg-fg: #121210;
+  --tg-bg: #fff5eb;
+  --tg-fg: #3a251e;
   --tg-muted: rgba(18, 18, 16, 0.62);
   --tg-line: rgba(18, 18, 16, 0.14);
 }

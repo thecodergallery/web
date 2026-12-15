@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-folio-template]{--fo-bg:#0c0c0d;--fo-fg:#f2f1ee;--fo-muted:rgba(242,241,238,0.6);--fo-line:rgba(242,241,238,0.12);--fo-card:#151517;--fo-ink:#0c0c0d;--fo-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-[data-folio-template][data-theme='light']{--fo-bg:#f6f4ef;--fo-fg:#111110;--fo-muted:rgba(17,17,16,0.6);--fo-line:rgba(17,17,16,0.12);--fo-card:#ffffff}
+[data-folio-template][data-theme='light']{--fo-bg:#efefff;--fo-fg:#211b33;--fo-muted:rgba(17,17,16,0.6);--fo-line:rgba(17,17,16,0.12);--fo-card:#ffffff}
 [data-folio-template] [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.2,0.8,0.2,1)}
 [data-folio-template] [data-reveal][data-shown]{opacity:1;transform:none}
 [data-fo-nav][data-scrolled]{background:color-mix(in srgb,var(--fo-bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -174,8 +174,8 @@ function useReveal(root) {
 
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#9DB4F0',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#AA97F6',
   height = '100svh',
   scrollContainer,
   className = '',

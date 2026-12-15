@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const STYLES = `[data-integrations-grid]{--ig-bg:#121210;--ig-fg:#ece8df;--ig-muted:rgba(236,232,223,0.62);--ig-line:rgba(236,232,223,0.14);--ig-tile:#1b1b18}
+const STYLES = `[data-integrations-grid]{--ig-bg:#081829;--ig-fg:#f1f9ff;--ig-muted:rgba(236,232,223,0.62);--ig-line:rgba(236,232,223,0.14);--ig-tile:#1b1b18}
 [data-integrations-grid][data-theme='light']{--ig-bg:#f4f1ea;--ig-fg:#121210;--ig-muted:rgba(18,18,16,0.62);--ig-line:rgba(18,18,16,0.14);--ig-tile:#ffffff}
 [data-ig-link] span{transition:transform 0.25s}
 [data-ig-link]:hover span{transform:translateX(5px)}
@@ -73,7 +73,7 @@ export default function IntegrationsGrid({
   linkLabel = 'See all integrations',
   linkHref = '#',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#68CFFF',
   className = '',
 }) {
   const list = apps.slice(0, SPOTS.length);

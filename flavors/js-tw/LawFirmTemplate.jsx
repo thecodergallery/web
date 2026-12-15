@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-law-template]{--lw-bg:#12110e;--lw-band:#191712;--lw-fg:#efe9dc;--lw-muted:rgba(239,233,220,0.62);--lw-line:rgba(239,233,220,0.14);--lw-card:#1d1b16;--lw-ink:#12110e;--lw-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+const STYLES = `[data-law-template]{--lw-bg:#0d1c2f;--lw-band:#191712;--lw-fg:#f9efd9;--lw-muted:rgba(239,233,220,0.62);--lw-line:rgba(239,233,220,0.14);--lw-card:#1d1b16;--lw-ink:#12110e;--lw-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
 [data-law-template][data-theme='light']{--lw-bg:#f6f2ea;--lw-band:#eee8dc;--lw-fg:#1a1814;--lw-muted:rgba(26,24,20,0.64);--lw-line:rgba(26,24,20,0.14);--lw-card:#ffffff;--lw-ink:#1a1814}
 [data-law-template] [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.2,0.7,0.2,1)}
 [data-law-template] [data-reveal][data-shown]{opacity:1;transform:none}
@@ -34,7 +34,8 @@ const STYLES = `[data-law-template]{--lw-bg:#12110e;--lw-band:#191712;--lw-fg:#e
 @container (min-width:900px){[data-lw-burger]{display:none}[data-lw-links]{position:static;flex-direction:row;align-items:center;gap:30px;padding:0;border:0;background:transparent;opacity:1;pointer-events:auto;transform:none}[data-lw-nav-cta]{margin-top:0}[data-lw-hero]{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(40px,6cqi,96px)}[data-lw-verdict-grid]{grid-template-columns:repeat(4,minmax(0,1fr))}[data-lw-principles]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-lw-lawyers]{grid-template-columns:repeat(4,minmax(0,1fr))}[data-lw-consult]{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:clamp(40px,6cqi,96px)}[data-lw-footer-top]{grid-template-columns:1.4fr 1fr 1fr}}
 @keyframes lw-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes lw-underline{to{background-size:100% 2px}}
-@media (prefers-reduced-motion:reduce){[data-law-template] [data-reveal],[data-lw-hero-copy],[data-lw-review],[data-lw-word]{animation:none;transition:none;transform:none}[data-law-template] [data-reveal]{opacity:1}[data-lw-hero-em]{animation:none;background-size:100% 2px}}`;
+@media (prefers-reduced-motion:reduce){[data-law-template] [data-reveal],[data-lw-hero-copy],[data-lw-review],[data-lw-word]{animation:none;transition:none;transform:none}[data-law-template] [data-reveal]{opacity:1}[data-lw-hero-em]{animation:none;background-size:100% 2px}}
+[data-law-template][data-theme='dark'] {--lw-band: #152943; --lw-card: #182b40;}`;
 
 /**
  * LawFirmTemplate — a whole site for a law firm, with sections made only for
@@ -259,7 +260,7 @@ function Count({ value, decimals, prefix, suffix }) {
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#C9A76B',
+  accent = '#D6B477',
   height = '100svh',
   scrollContainer,
   className = '',

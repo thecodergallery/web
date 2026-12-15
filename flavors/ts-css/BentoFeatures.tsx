@@ -97,7 +97,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
  * carries a small live demo (search that types, a chart that grows, a
  * command palette, two cursors editing, an uptime bar) that plays while
  * you point at the card, or while it is on screen on touch devices. Sizes
- * itself to its own width. Dark or light theme, flat colours. Zero dependencies.
+ * itself to its own width. Dark or light theme. Zero dependencies.
  */
 export interface BentoFeaturesProps {
   /** Small label above the heading. */
@@ -106,7 +106,7 @@ export interface BentoFeaturesProps {
   text?: string;
   /** The cards, in order. The first is wide. demo: 'search' | 'chart' | 'keys' | 'sync' | 'status'. */
   features?: BentoFeature[];
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -125,7 +125,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#45DEF5',
   className = '',
 }: BentoFeaturesProps) {
   const rootRef = useRef<HTMLElement>(null);

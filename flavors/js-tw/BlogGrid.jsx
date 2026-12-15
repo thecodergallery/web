@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const STYLES = `[data-blog-grid]{--bl-bg:#121210;--bl-fg:#ece8df;--bl-muted:rgba(236,232,223,0.62);--bl-line:rgba(236,232,223,0.14);--bl-card:#1b1b18}
-[data-blog-grid][data-theme='light']{--bl-bg:#f4f1ea;--bl-fg:#121210;--bl-muted:rgba(18,18,16,0.62);--bl-line:rgba(18,18,16,0.12);--bl-card:#ffffff}
+[data-blog-grid][data-theme='light']{--bl-bg:#f9f6ef;--bl-fg:#1d261f;--bl-muted:rgba(18,18,16,0.62);--bl-line:rgba(18,18,16,0.12);--bl-card:#ffffff}
 [data-bl-all] span{transition:transform 0.25s}
 [data-bl-all]:hover span{transform:translateX(5px)}
 [data-bl-pill]{font:inherit;font-size:14px}
@@ -35,7 +35,9 @@ const STYLES = `[data-blog-grid]{--bl-bg:#121210;--bl-fg:#ece8df;--bl-muted:rgba
 [data-bl-feature]:focus-visible,[data-bl-card]:focus-visible{outline:2px solid var(--bl-accent);outline-offset:4px;border-radius:18px}
 @container (min-width:640px){[data-bl-list]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (min-width:900px){[data-bl-feature]{grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr)}[data-bl-list]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){[data-bl-feature],[data-bl-item]{animation:none}[data-bl-art],[data-bl-image],[data-bl-card-title]{transition:none}}`;
+@media (prefers-reduced-motion:reduce){[data-bl-feature],[data-bl-item]{animation:none}[data-bl-art],[data-bl-image],[data-bl-card-title]{transition:none}}
+[data-blog-grid] h2, [data-blog-grid] h3 {font-family: Georgia,serif; font-weight: 500; line-height: 1.05;}
+[data-blog-grid] h2 {letter-spacing: -.055em;}`;
 
 /**
  * BlogGrid — a blog section. Your newest article as a large feature card,
@@ -148,8 +150,8 @@ export default function BlogGrid({
   feature = true,
   allLabel = 'All articles',
   allHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#ADCEAF',
   className = '',
 }) {
   const cats = Array.from(new Set(posts.map((p) => p.category).filter((c) => Boolean(c))));

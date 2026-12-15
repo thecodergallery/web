@@ -44,7 +44,7 @@ export default function ContourCTA({
   levels = 14, // number of contour lines
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#CAFA69',
   className = '',
 }: ContourCTAProps) {
   const cardRef = useRef<HTMLDivElement>(null);

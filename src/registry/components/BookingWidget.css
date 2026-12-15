@@ -13,8 +13,8 @@
 }
 
 .booking-widget[data-theme='light'] {
-  --bk-bg: #f4f1ea;
-  --bk-fg: #121210;
+  --bk-bg: #def6f1;
+  --bk-fg: #123733;
   --bk-muted: rgba(18, 18, 16, 0.62);
   --bk-faint: rgba(18, 18, 16, 0.26);
   --bk-line: rgba(18, 18, 16, 0.12);
@@ -548,3 +548,6 @@
     stroke-dashoffset: 0;
   }
 }
+
+.booking-widget[data-theme='light'] {background-image: radial-gradient(ellipse at 30% 0%,#f6fffc,transparent 75%);}
+.booking-widget h2 {letter-spacing: -.06em; font-weight: 550;}

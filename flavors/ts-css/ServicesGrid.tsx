@@ -140,8 +140,8 @@ export default function ServicesGrid({
   allLabel = 'All',
   linkLabel = 'Get a free quote',
   linkHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#E8A13A',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFBB58',
   className = '',
 }: ServicesGridProps) {
   const ref = useRef<HTMLElement>(null);

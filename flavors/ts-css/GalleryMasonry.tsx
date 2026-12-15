@@ -100,8 +100,8 @@ export default function GalleryMasonry({
   ],
   filters = true,
   allLabel = 'All',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#DDB7AF',
   className = '',
 }: GalleryMasonryProps) {
   const [filter, setFilter] = useState<string | null>(null);

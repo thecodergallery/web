@@ -11,8 +11,8 @@
 }
 
 .services-grid[data-theme='light'] {
-  --sg-bg: #f4f1ea;
-  --sg-fg: #121210;
+  --sg-bg: #e9f0fb;
+  --sg-fg: #172a45;
   --sg-muted: rgba(18, 18, 16, 0.62);
   --sg-line: rgba(18, 18, 16, 0.12);
   --sg-card: #ffffff;

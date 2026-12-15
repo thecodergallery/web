@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from 'react';
 
-const STYLES = `[data-saas-template]{--ss-bg:#0b0c0b;--ss-panel:#131513;--ss-panel-2:#1a1d1a;--ss-fg:#eef0ec;--ss-muted:rgba(238,240,236,0.6);--ss-line:rgba(238,240,236,0.1);--ss-ink:#0b0c0b;--ss-ok:#6fd08c;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+const STYLES = `[data-saas-template]{--ss-bg:#0a141f;--ss-panel:#131513;--ss-panel-2:#1a1d1a;--ss-fg:#f0faff;--ss-muted:rgba(238,240,236,0.6);--ss-line:rgba(238,240,236,0.1);--ss-ink:#0b0c0b;--ss-ok:#6fd08c;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
 [data-saas-template][data-theme='light']{--ss-bg:#f6f7f4;--ss-panel:#ffffff;--ss-panel-2:#eef0ea;--ss-fg:#111311;--ss-muted:rgba(17,19,17,0.6);--ss-line:rgba(17,19,17,0.1);--ss-ok:#1f9d4c}
 [data-saas-template] [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s cubic-bezier(0.2,0.8,0.2,1)}
 [data-saas-template] [data-reveal][data-shown]{opacity:1;transform:none}
@@ -199,7 +199,7 @@ function Count({ value, suffix, decimals = 0 }: { value: number; suffix: string;
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#6EDFC3',
   scrollContainer,
   className = '',
 }: SaasTemplateProps) {

@@ -5,7 +5,7 @@ import './NotFoundPage.css';
  * NotFoundPage — an animated "page not found" screen. A giant 404 whose zero
  * is a drawn ring with a small moon going round it, leaning gently toward
  * the cursor, then a search box, a way home and a few popular pages. Sizes
- * itself to its own width. Dark or light theme, flat colours. Zero
+ * itself to its own width. Dark or light theme. Zero
  * dependencies.
  */
 
@@ -30,7 +30,7 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF9BC0',
   className = '',
 }) {
   const rootRef = useRef(null);

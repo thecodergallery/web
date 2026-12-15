@@ -11,8 +11,8 @@
 }
 
 .testimonial-columns[data-theme='light'] {
-  --tc-bg: #f4f1ea;
-  --tc-fg: #121210;
+  --tc-bg: #fff1d9;
+  --tc-fg: #402516;
   --tc-muted: rgba(18, 18, 16, 0.62);
   --tc-line: rgba(18, 18, 16, 0.1);
   --tc-card: #fbfaf6;

@@ -26,7 +26,7 @@ function Odometer({ value, width }) {
  * Yearly switch. Flip it and every price rolls to the new number like a
  * car's mileage counter, digit by digit. The featured plan stands out in
  * solid colour. Sizes itself to its own width (cards stack on phones).
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 
 export default function OdometerPricing({
@@ -66,8 +66,8 @@ export default function OdometerPricing({
   currency = '$',
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly', // 'monthly' | 'yearly'
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#BFA0FF',
   className = '',
 }) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');

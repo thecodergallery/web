@@ -16,8 +16,8 @@
 }
 
 .locations-hours[data-theme='light'] {
-  --lh-bg: #f4f1ea;
-  --lh-fg: #121210;
+  --lh-bg: #ebf7ed;
+  --lh-fg: #184028;
   --lh-muted: rgba(18, 18, 16, 0.62);
   --lh-line: rgba(18, 18, 16, 0.12);
   --lh-card: #ffffff;

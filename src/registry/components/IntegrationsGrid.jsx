@@ -56,7 +56,7 @@ export default function IntegrationsGrid({
   linkLabel = 'See all integrations',
   linkHref = '#',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#68CFFF',
   className = '',
 }) {
   const list = apps.slice(0, SPOTS.length);

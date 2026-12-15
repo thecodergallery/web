@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-scroll-timeline]{--st-bg:#121210;--st-fg:#ece8df;--st-muted:rgba(236,232,223,.62);--st-line:rgba(236,232,223,.14);--st-card:#1a1a17}
+const STYLES = `[data-scroll-timeline]{--st-bg:#14151f;--st-fg:#f9f8ff;--st-muted:rgba(236,232,223,.62);--st-line:rgba(236,232,223,.14);--st-card:#1a1a17}
 [data-scroll-timeline][data-theme=light]{--st-bg:#f4f1ea;--st-fg:#121210;--st-muted:rgba(18,18,16,.62);--st-line:rgba(18,18,16,.12);--st-card:#fbfaf6}
 [data-st-list]{--st-x:11px;--st-p:0}
 [data-st-fill]{transform:scaleY(var(--st-p));transform-origin:top}
@@ -47,7 +47,7 @@ export default function ScrollTimeline({
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#BFACFF',
   className = '',
 }) {
   const listRef = useRef(null);

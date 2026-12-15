@@ -26,7 +26,7 @@ const CASES = [
   [],
 ];
 
-const STYLES = `[data-contour-cta]{--cc-bg:#121210;--cc-card:var(--cc-accent);--cc-ink:#121210;--cc-lines:#121210}
+const STYLES = `[data-contour-cta]{--cc-bg:#151b12;--cc-card:var(--cc-accent);--cc-ink:#121210;--cc-lines:#121210}
 [data-contour-cta][data-theme=light]{--cc-bg:#f4f1ea;--cc-card:#121210;--cc-ink:#ece8df;--cc-lines:var(--cc-accent)}
 @container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}`;
 
@@ -49,7 +49,7 @@ export default function ContourCTA({
   levels = 14, // number of contour lines
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#CAFA69',
   className = '',
 }) {
   const cardRef = useRef(null);

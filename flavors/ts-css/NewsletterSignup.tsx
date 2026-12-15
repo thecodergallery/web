@@ -35,7 +35,7 @@ export interface NewsletterSignupProps {
   successText?: string;
   /** Gets the email address. Throw to show an error. Without it the form only pretends. */
   onSubscribe?: (email: string) => void | Promise<void>;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the button and highlights. */
   accent?: string;
@@ -67,8 +67,8 @@ export default function NewsletterSignup({
   successTitle = "You're in.",
   successText = 'Check your inbox and confirm your address to get Thursday’s issue.',
   onSubscribe,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFAC57',
   className = '',
 }: NewsletterSignupProps) {
   const id = useId();

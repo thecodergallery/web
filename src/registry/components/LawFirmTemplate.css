@@ -1,7 +1,7 @@
 .law-template {
-  --lw-bg: #12110e;
+  --lw-bg: #0d1c2f;
   --lw-band: #191712;
-  --lw-fg: #efe9dc;
+  --lw-fg: #f9efd9;
   --lw-muted: rgba(239, 233, 220, 0.62);
   --lw-line: rgba(239, 233, 220, 0.14);
   --lw-card: #1d1b16;
@@ -1014,3 +1014,5 @@
     background-size: 100% 2px;
   }
 }
+
+.law-template[data-theme='dark'] {--lw-band: #152943; --lw-card: #182b40;}

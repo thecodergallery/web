@@ -72,7 +72,7 @@ export interface DepartureBoardHeroProps {
   interval?: number;
   /** Ms per flip. */
   stepMs?: number;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -93,8 +93,8 @@ export default function DepartureBoardHero({
   secondaryHref = '#',
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFD553',
   height = '100svh', // min height of the section
   className = '',
 }: DepartureBoardHeroProps) {

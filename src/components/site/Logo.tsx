@@ -1,20 +1,22 @@
 import { Link } from 'react-router-dom';
 
-/** Flat mark: ink hexagon with a terminal prompt in the page colour (inverts in dark mode). */
-export function LogoMark({ className = 'h-7 w-7' }: { className?: string }) {
+export function LogoMark({ className = 'h-8 w-8' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25Z" fill="hsl(var(--foreground))" />
-      <path d="m11 12 4 4-4 4M17 20.5h5" fill="none" stroke="hsl(var(--background))" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 36 36" className={className} aria-hidden="true" fill="var(--h-accent)">
+      <path d="M1 10 18 1l17 9-17 9zM1 18l5.5-3L18 21l11.5-6 5.5 3-17 9zM1 26l5.5-3L18 29l11.5-6 5.5 3-17 9z" />
     </svg>
   );
 }
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="CoderGallery home">
+    <Link
+      to="/"
+      className="inline-flex items-center gap-2 text-[21px] font-bold tracking-[-.055em]"
+      aria-label="CoderGallery home"
+    >
       <LogoMark />
-      <span className="text-[17px]">CoderGallery</span>
+      CoderGallery
     </Link>
   );
 }

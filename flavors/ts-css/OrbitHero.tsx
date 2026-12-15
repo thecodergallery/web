@@ -24,7 +24,7 @@ export type OrbitItem = string | { label: string, icon?: string };
  * app icons, like moons around a planet. Each ring turns at its own pace;
  * point at an icon and every ring stops while its name shows. Great for
  * "works with everything you use" pages. Pure CSS motion, sizes itself to
- * its own width. Dark or light theme, flat colours. Zero dependencies.
+ * its own width. Dark or light theme. Zero dependencies.
  */
 export interface OrbitHeroProps {
   /** Small pill above the headline. */
@@ -41,7 +41,7 @@ export interface OrbitHeroProps {
   items?: OrbitItem[];
   /** Seconds for the inner ring to go round once. The outer rings are slower. */
   duration?: number;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -76,7 +76,7 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#B398FF',
   height = '100svh', // min height of the section
   className = '',
 }: OrbitHeroProps) {

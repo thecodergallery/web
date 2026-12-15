@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-agency-template]{--ag-bg:#0f0e0d;--ag-fg:#f3efe8;--ag-muted:rgba(243,239,232,0.58);--ag-line:rgba(243,239,232,0.14);--ag-panel:#1a1816;--ag-ink:#0f0e0d;--ag-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-[data-agency-template][data-theme='light']{--ag-bg:#f2ede4;--ag-fg:#141210;--ag-muted:rgba(20,18,16,0.6);--ag-line:rgba(20,18,16,0.14);--ag-panel:#e8e1d4}
+[data-agency-template][data-theme='light']{--ag-bg:#fff1e3;--ag-fg:#251511;--ag-muted:rgba(20,18,16,0.6);--ag-line:rgba(20,18,16,0.14);--ag-panel:#e8e1d4}
 [data-agency-template] [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity 0.9s ease,transform 0.9s cubic-bezier(0.16,1,0.3,1)}
 [data-agency-template] [data-reveal][data-shown]{opacity:1;transform:none}
 [data-ag-nav][data-scrolled]{background:color-mix(in srgb,var(--ag-bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -146,8 +146,8 @@ function useReveal(root) {
 
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#D98E6E',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#DC6B46',
   scrollContainer,
   className = '',
 }) {

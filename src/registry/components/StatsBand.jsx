@@ -6,7 +6,7 @@ import './StatsBand.css';
  * count up when the section scrolls into view, each over a row of ticks that
  * light up as it climbs. Screen readers hear the final numbers straight away.
  * Sizes itself to its own width (two columns on phones, four on desktop).
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 
 const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -26,7 +26,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#F8F966',
   className = '',
 }) {
   const ref = useRef(null);

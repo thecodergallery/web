@@ -1,14 +1,16 @@
 import { useState, type CSSProperties } from 'react';
 
 const STYLES = `[data-odometer-pricing]{--op-bg:#121210;--op-fg:#ece8df;--op-muted:rgba(236,232,223,.62);--op-line:rgba(236,232,223,.12);--op-card:#1a1a17}
-[data-odometer-pricing][data-theme=light]{--op-bg:#f4f1ea;--op-fg:#121210;--op-muted:rgba(18,18,16,.62);--op-line:rgba(18,18,16,.1);--op-card:#fbfaf6}
+[data-odometer-pricing][data-theme=light]{--op-bg:#f1ebff;--op-fg:#301c42;--op-muted:rgba(18,18,16,.62);--op-line:rgba(18,18,16,.1);--op-card:#fbfaf6}
 @container (min-width:760px){[data-op-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;max-width:none}}
 [data-op-plan]{--op-pfg:var(--op-fg);--op-pmuted:var(--op-muted);--op-pline:var(--op-line)}
 [data-op-plan][data-featured]{--op-pfg:#121210;--op-pmuted:rgba(18,18,16,.66);--op-pline:rgba(18,18,16,.14)}
 [data-op-switch][data-yearly] [data-op-thumb]{transform:translateX(100%)}
 [data-op-col]{transition:width .5s cubic-bezier(.3,.7,.2,1),opacity .3s}
 [data-op-wheel]{transform:translateY(calc(var(--op-d) * -1em));transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--op-i) * 70ms)}
-@media (prefers-reduced-motion:reduce){[data-op-wheel],[data-op-col],[data-op-thumb]{transition:none}}`;
+@media (prefers-reduced-motion:reduce){[data-op-wheel],[data-op-col],[data-op-thumb]{transition:none}}
+[data-odometer-pricing][data-theme='light'] {background-image: radial-gradient(ellipse at 25% 0%,#fff,transparent 65%);}
+[data-odometer-pricing] h2 {font-weight: 700; letter-spacing: -.06em;}`;
 
 export interface PricingPlan {
   name: string;
@@ -61,7 +63,7 @@ function Odometer({ value, width }: { value: number; width: number }) {
  * Yearly switch. Flip it and every price rolls to the new number like a
  * car's mileage counter, digit by digit. The featured plan stands out in
  * solid colour. Sizes itself to its own width (cards stack on phones).
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface OdometerPricingProps {
   /** Small label above the heading. */
@@ -76,7 +78,7 @@ export interface OdometerPricingProps {
   yearlyNote?: string;
   /** Which price shows first. */
   defaultPeriod?: 'monthly' | 'yearly';
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -120,8 +122,8 @@ export default function OdometerPricing({
   currency = '$',
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly', // 'monthly' | 'yearly'
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#BFA0FF',
   className = '',
 }: OdometerPricingProps) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');

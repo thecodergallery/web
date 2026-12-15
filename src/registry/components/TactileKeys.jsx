@@ -13,7 +13,7 @@ const matches = (k, e) => (k.code ? k.code === e.code || k.code === e.key : k.la
 
 /**
  * TactileKeys — chunky 3D keycaps that press down when you click them
- * or type the matching key on your keyboard. Flat colours, a solid side
+ * or type the matching key on your keyboard. Individual colours, a beveled side
  * wall and a soft drop shadow. Pass strings, or objects with a label,
  * a key code and a width in key units. Zero dependencies.
  */
@@ -32,7 +32,7 @@ export default function TactileKeys({
   const list = keys.map(norm);
   const [down, setDown] = useState(() => new Set());
   const live = useRef({});
-  live.current = { list, onPress };
+  useEffect(() => { live.current = { list, onPress }; });
 
   const press = (i, on) => setDown((s) => toggle(s, i, on));
 
@@ -40,7 +40,7 @@ export default function TactileKeys({
     if (!keyboard) return undefined;
     const set = (i, on) => setDown((s) => toggle(s, i, on));
     const onDown = (e) => {
-      if (e.repeat) return;
+      if (e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const { list, onPress } = live.current;
       list.forEach((k, i) => {
         if (matches(k, e)) {
@@ -79,7 +79,12 @@ export default function TactileKeys({
           type="button"
           className="tactile-keys__key"
           data-down={down.has(i) || undefined}
-          style={{ width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})` }}
+          style={{
+            width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,
+            '--tk-color': k.color,
+            '--tk-text': k.textColor,
+            '--tk-side': k.color ? `color-mix(in srgb, ${k.color} 65%, #000)` : undefined,
+          }}
           aria-label={k.aria ?? k.label}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture?.(e.pointerId);

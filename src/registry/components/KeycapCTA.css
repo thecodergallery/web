@@ -10,8 +10,8 @@
 }
 
 .keycap-cta[data-theme='light'] {
-  --kc-bg: #f4f1ea;
-  --kc-fg: #121210;
+  --kc-bg: #d7e1eb;
+  --kc-fg: #1b2736;
   --kc-muted: rgba(18, 18, 16, 0.62);
   --kc-key: #1b1b18;
   --kc-key-text: #ece8df;

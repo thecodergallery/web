@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 
 const STYLES = `[data-services-grid]{--sg-bg:#121210;--sg-fg:#ece8df;--sg-muted:rgba(236,232,223,0.62);--sg-line:rgba(236,232,223,0.14);--sg-card:#1b1b18;--sg-ink:#121210}
-[data-services-grid][data-theme='light']{--sg-bg:#f4f1ea;--sg-fg:#121210;--sg-muted:rgba(18,18,16,0.62);--sg-line:rgba(18,18,16,0.12);--sg-card:#ffffff}
+[data-services-grid][data-theme='light']{--sg-bg:#e9f0fb;--sg-fg:#172a45;--sg-muted:rgba(18,18,16,0.62);--sg-line:rgba(18,18,16,0.12);--sg-card:#ffffff}
 [data-sg-cta]:hover{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
 [data-sg-filter]{font:inherit;font-size:14px}
 [data-sg-filter]:hover{border-color:var(--sg-fg)}
@@ -169,8 +169,8 @@ export default function ServicesGrid({
   allLabel = 'All',
   linkLabel = 'Get a free quote',
   linkHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#E8A13A',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFBB58',
   className = '',
 }: ServicesGridProps) {
   const ref = useRef<HTMLElement>(null);

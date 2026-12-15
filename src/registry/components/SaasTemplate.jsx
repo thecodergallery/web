@@ -163,7 +163,7 @@ function Count({ value, suffix, decimals = 0 }) {
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#6EDFC3',
   scrollContainer,
   className = '',
 }) {

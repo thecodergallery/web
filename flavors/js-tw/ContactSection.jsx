@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 
-const STYLES = `[data-contact-section]{--cs-bg:#121210;--cs-fg:#ece8df;--cs-muted:rgba(236,232,223,0.62);--cs-line:rgba(236,232,223,0.16);--cs-panel:#1c1c19}
+const STYLES = `[data-contact-section]{--cs-bg:#24142c;--cs-fg:#fff2fb;--cs-muted:rgba(236,232,223,0.62);--cs-line:rgba(236,232,223,0.16);--cs-panel:#1c1c19}
 [data-contact-section][data-theme='light']{--cs-bg:#f4f1ea;--cs-fg:#121210;--cs-muted:rgba(18,18,16,0.62);--cs-line:rgba(18,18,16,0.14);--cs-panel:#ffffff}
 [data-cs-link] span{transition:transform 0.25s}
 [data-cs-link]:hover{color:var(--cs-accent)}
@@ -28,7 +28,9 @@ const STYLES = `[data-contact-section]{--cs-bg:#121210;--cs-fg:#ece8df;--cs-mute
 @keyframes cs-spin{to{transform:rotate(360deg)}}
 @keyframes cs-draw{to{stroke-dashoffset:0}}
 @keyframes cs-in{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){[data-cs-done],[data-cs-done-icon] circle,[data-cs-done-icon] path{animation:none;stroke-dashoffset:0}[data-cs-label]{transition:none}}`;
+@media (prefers-reduced-motion:reduce){[data-cs-done],[data-cs-done-icon] circle,[data-cs-done-icon] path{animation:none;stroke-dashoffset:0}[data-cs-label]{transition:none}}
+[data-contact-section][data-theme='dark'] {background-image: radial-gradient(circle at 6% 21%,#702646,transparent 46%);}
+[data-contact-section] h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}`;
 
 /**
  * ContactSection — a contact page section. Heading and your details on one
@@ -36,7 +38,7 @@ const STYLES = `[data-contact-section]{--cs-bg:#121210;--cs-fg:#ece8df;--cs-mute
  * pills, and a button that spins while sending and turns into a drawn tick
  * when it lands. Pass onSubmit to send the message your way; without it the
  * form only pretends, so you can try it. Sizes itself to its own width.
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
 const EMPTY = { name: '', email: '', message: '' };
@@ -56,7 +58,7 @@ export default function ContactSection({
   successText = "Thanks for writing. We'll get back to you within one working day.",
   onSubmit,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FFA9CA',
   className = '',
 }) {
   const id = useId();

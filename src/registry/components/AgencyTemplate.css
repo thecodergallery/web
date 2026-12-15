@@ -15,8 +15,8 @@
 }
 
 .agency-template[data-theme='light'] {
-  --ag-bg: #f2ede4;
-  --ag-fg: #141210;
+  --ag-bg: #fff1e3;
+  --ag-fg: #251511;
   --ag-muted: rgba(20, 18, 16, 0.6);
   --ag-line: rgba(20, 18, 16, 0.14);
   --ag-panel: #e8e1d4;

@@ -87,8 +87,8 @@ export default function RestaurantMenu({
   note = 'Please tell us about any allergies. Most dishes can be adapted.',
   buttonLabel = 'Book a table',
   buttonHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#D98E6E',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#F2AA6C',
   className = '',
 }) {
   const [tab, setTab] = useState(0);

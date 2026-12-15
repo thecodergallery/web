@@ -7,7 +7,7 @@ import './SignInPanel.css';
  * between signing in and creating an account (the name field slides in).
  * Social buttons, a show-password toggle, inline errors, a spinner while it
  * works and a drawn tick when it's done. Sizes itself to its own width.
- * Dark or light theme, flat colours. Zero dependencies.
+ * Dark or light theme. Zero dependencies.
  */
 
 const emailOk = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
@@ -57,8 +57,8 @@ export default function SignInPanel({
   termsHref = '#',
   onSubmit,
   onProvider,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#B69AFF',
   className = '',
 }) {
   const id = useId();

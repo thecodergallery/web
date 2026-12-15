@@ -1,6 +1,6 @@
 /* dark theme: an accent card with ink lines; light theme: an ink card with accent lines */
 .contour-cta {
-  --cc-bg: #121210;
+  --cc-bg: #151b12;
   --cc-card: var(--cc-accent);
   --cc-ink: #121210;
   --cc-lines: #121210;

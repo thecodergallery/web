@@ -27,7 +27,7 @@ export default function WordmarkFooter({
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF9B45',
   className = '',
 }) {
   const rootRef = useRef(null);

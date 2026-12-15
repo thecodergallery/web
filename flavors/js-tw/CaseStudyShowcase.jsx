@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-case-showcase]{--csh-bg:#121210;--csh-fg:#ece8df;--csh-muted:rgba(236,232,223,0.62);--csh-line:rgba(236,232,223,0.14);--csh-card:#1b1b18}
+const STYLES = `[data-case-showcase]{--csh-bg:#131514;--csh-fg:#f4f8f6;--csh-muted:rgba(236,232,223,0.62);--csh-line:rgba(236,232,223,0.14);--csh-card:#1b1b18}
 [data-case-showcase][data-theme='light']{--csh-bg:#f4f1ea;--csh-fg:#121210;--csh-muted:rgba(18,18,16,0.62);--csh-line:rgba(18,18,16,0.12);--csh-card:#ffffff}
 [data-csh-all]:hover{border-color:var(--csh-accent);background:var(--csh-accent);color:#121210}
 [data-csh-client]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -223,7 +223,7 @@ export default function CaseStudyShowcase({
   allHref = '#',
   stack = true,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#D7FF7A',
   className = '',
 }) {
   return (

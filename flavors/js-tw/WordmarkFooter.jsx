@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const STYLES = `[data-wordmark-footer]{--wf-bg:#121210;--wf-fg:#ece8df;--wf-muted:rgba(236,232,223,.6);--wf-line:rgba(236,232,223,.12)}
+const STYLES = `[data-wordmark-footer]{--wf-bg:#14284a;--wf-fg:#fffaee;--wf-muted:rgba(236,232,223,.6);--wf-line:rgba(236,232,223,.12)}
 [data-wordmark-footer][data-theme=light]{--wf-bg:#f4f1ea;--wf-fg:#121210;--wf-muted:rgba(18,18,16,.6);--wf-line:rgba(18,18,16,.12)}
 @container (min-width:720px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 [data-wordmark-footer] a{color:inherit;text-decoration:none;transition:color .2s}
@@ -35,7 +35,7 @@ export default function WordmarkFooter({
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF9B45',
   className = '',
 }) {
   const rootRef = useRef(null);

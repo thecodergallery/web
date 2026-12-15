@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-comparison-table]{--ct-bg:#121210;--ct-fg:#ece8df;--ct-muted:rgba(236,232,223,0.62);--ct-line:rgba(236,232,223,0.14);--ct-hover:rgba(236,232,223,0.04)}
-[data-comparison-table][data-theme='light']{--ct-bg:#f4f1ea;--ct-fg:#121210;--ct-muted:rgba(18,18,16,0.62);--ct-line:rgba(18,18,16,0.12);--ct-hover:rgba(18,18,16,0.035)}
+[data-comparison-table][data-theme='light']{--ct-bg:#f9faf7;--ct-fg:#233326;--ct-muted:rgba(18,18,16,0.62);--ct-line:rgba(18,18,16,0.12);--ct-hover:rgba(18,18,16,0.035)}
 [data-ct-corner],[data-ct-feature],[data-ct-blank]{position:sticky;left:0;z-index:1;background:var(--ct-bg)}
 [data-ct-corner] span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--ct-muted)}
 [data-ct-col][data-yours]{border-radius:18px 18px 0 0;background:var(--ct-accent);color:#121210;font-weight:600}
@@ -73,8 +73,8 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#BBED97',
   className = '',
 }) {
   const ref = useRef(null);

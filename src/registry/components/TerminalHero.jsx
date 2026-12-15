@@ -13,7 +13,7 @@ const parse = (line) => {
  * TerminalHero — a full hero section. Headline, text and two buttons on
  * one side; a terminal on the other that replays your install, command by
  * command. Stacks on phones (it sizes itself to its own width, not the
- * window's). Dark or light theme, flat colours. Zero dependencies.
+ * window's). Dark or light theme. Zero dependencies.
  */
 export default function TerminalHero({
   eyebrow = 'Version 2.0 is out',
@@ -36,7 +36,7 @@ export default function TerminalHero({
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
   theme = 'dark', // 'dark' | 'light'
-  accent = '#34D399',
+  accent = '#50F3AE',
   height = '100svh', // min height of the section
   className = '',
 }) {

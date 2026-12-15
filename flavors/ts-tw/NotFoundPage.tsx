@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type FormEvent, type PointerEvent } from 'react';
 
-const STYLES = `[data-not-found-page]{--nf-bg:#121210;--nf-fg:#ece8df;--nf-muted:rgba(236,232,223,0.62);--nf-line:rgba(236,232,223,0.14);--nf-soft:rgba(236,232,223,0.06);--nf-x:0;--nf-y:0}
+const STYLES = `[data-not-found-page]{--nf-bg:#23104c;--nf-fg:#fff7fb;--nf-muted:rgba(236,232,223,0.62);--nf-line:rgba(236,232,223,0.14);--nf-soft:rgba(236,232,223,0.06);--nf-x:0;--nf-y:0}
 [data-not-found-page][data-theme='light']{--nf-bg:#f4f1ea;--nf-fg:#121210;--nf-muted:rgba(18,18,16,0.62);--nf-line:rgba(18,18,16,0.14);--nf-soft:rgba(18,18,16,0.05)}
 [data-nf-digit][data-last]{animation-delay:0.12s}
 @keyframes not-found-page-rise{from{opacity:0;transform:translateY(0.3em)}}
@@ -21,7 +21,8 @@ const STYLES = `[data-not-found-page]{--nf-bg:#121210;--nf-fg:#ece8df;--nf-muted
 [data-nf-primary]:focus-visible,[data-nf-secondary]:focus-visible{outline:2px solid var(--nf-fg);outline-offset:3px}
 [data-nf-link]:hover{text-decoration-color:var(--nf-accent)}
 [data-nf-link]:focus-visible{outline:2px solid var(--nf-accent);outline-offset:3px;border-radius:4px}
-@media (prefers-reduced-motion:reduce){[data-nf-digit],[data-nf-zero]{transform:none;animation:none;transition:none}[data-nf-o]{animation:none;stroke-dashoffset:0}[data-nf-moon-path]{animation:none}}`;
+@media (prefers-reduced-motion:reduce){[data-nf-digit],[data-nf-zero]{transform:none;animation:none;transition:none}[data-nf-o]{animation:none;stroke-dashoffset:0}[data-nf-moon-path]{animation:none}}
+[data-not-found-page][data-theme='dark'] {background-image: radial-gradient(ellipse at bottom,#763599,transparent 75%),radial-gradient(#ffa1dd66 1px,transparent 1.5px); background-size: auto,26px 26px;}`;
 
 export interface PageLink {
   label: string;
@@ -32,7 +33,7 @@ export interface PageLink {
  * NotFoundPage — an animated "page not found" screen. A giant 404 whose zero
  * is a drawn ring with a small moon going round it, leaning gently toward
  * the cursor, then a search box, a way home and a few popular pages. Sizes
- * itself to its own width. Dark or light theme, flat colours. Zero
+ * itself to its own width. Dark or light theme. Zero
  * dependencies.
  */
 export interface NotFoundPageProps {
@@ -57,7 +58,7 @@ export interface NotFoundPageProps {
   linksLabel?: string;
   /** Minimum height of the section. */
   height?: string;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the ring, moon and button. */
   accent?: string;
@@ -85,7 +86,7 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF9BC0',
   className = '',
 }: NotFoundPageProps) {
   const rootRef = useRef<HTMLElement>(null);

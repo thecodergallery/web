@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#78b7d1"/><stop offset=".58" stop-color="#ffe5c5"/><stop offset="1" stop-color="#fca683"/>
+  </linearGradient>
+  <linearGradient id="lake" x2="0" y2="1">
+   <stop stop-color="#f8c9a3"/><stop offset=".5" stop-color="#86a8bf"/><stop offset="1" stop-color="#236689"/>
+  </linearGradient>
+  <path id="pine" d="m0 0-5 13 2-1-7 12 5-2-9 15 10-3-14 16 15-3v12H3V47l15 3L4 34l10 3-9-15 5 2-7-12 2 1Z"/>
+  <filter id="paper"><feTurbulence baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h360v440H0z"/>
+ <circle cx="236" cy="134" r="72" fill="#fa5034"/>
+ <g stroke="#fff0ce" stroke-linecap="round" fill="none">
+  <path d="M-20 115h100m43 0h45m-184 15h134m140 53h130m-76-14h52" stroke-width="4"/>
+  <path d="M-6 120h125m-139 17h99m175 32h116m-164 9h100" stroke-width="2"/>
+ </g>
+ <path fill="#385d84" d="m-10 271 99-57 47-40 16-20 21 2 32 30 24 18 85 43 56 23v103H0Z"/>
+ <path fill="#1d4165" d="m165 157 8-1 32 30 24 18 85 43 56 23v48H102l70-95-23 13 17-48-8 2Z"/>
+ <path fill="#fff4dd" d="m102 203 35-31 15-18 21 2 32 30 24 18-32-13 11 13-24-14 1 21-13-34-5 19-7-13-15 34 2-27-29 29 16-24-26 16 17-17Z"/>
+ <path fill="#487797" d="m0 239 58 7 11-3 32 11 34-3 41 15 38-11 28 7 29-16 42 1 47-20v93H0Z"/>
+ <path fill="#16344d" d="m0 227 17 2 33 16 65 20 54 16 66-7 40-1 44-14 41-15v100H0Z"/>
+ <path fill="url(#lake)" d="M0 283h360v157H0z"/>
+ <path stroke="#ffebca" stroke-width="3" d="M123 303h83m-52 5h-37m68 2h108m-82 8h35m-79 20h72m17 2h44m-165-21h-32m28 38h137m-71 13h25"/>
+ <g fill="#0c253a">
+  <path d="m0 275 108 44-53 1 64 16H0Zm360 6-92 26h92ZM0 336l56 13 14 19 67 18 36 35 165-86 22-9v125H0Z"/>
+  <use href="#pine" transform="translate(12 138) scale(4)"/><use href="#pine" transform="translate(65 238) scale(2)"/><use href="#pine" transform="translate(104 299)"/><use href="#pine" transform="translate(324 236) scale(2.7)"/><use href="#pine" transform="translate(292 302) scale(1.5)"/><use href="#pine" transform="translate(250 315) scale(1.7)"/>
+ </g>
+ <path d="M77 70q9-2 14 6 4-9 14-9m-47 18q6 0 9 4 2-5 9-5m35-35q5 0 10 5 4-5 9-6" fill="none" stroke="#102b42" stroke-width="3"/>
+ <path filter="url(#paper)" opacity=".32" d="M0 0h360v440H0z"/>
+</svg>

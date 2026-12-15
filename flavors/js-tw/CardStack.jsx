@@ -106,7 +106,14 @@ export default function CardStack({
             onPointerDown={isTop ? onPointerDown : undefined}
             onPointerMove={isTop ? onPointerMove : undefined}
             onPointerUp={isTop ? onPointerUp : undefined}
-            onPointerCancel={isTop ? onPointerUp : undefined}
+            onPointerCancel={
+              isTop
+                ? () => {
+                    start.current = null;
+                    setDrag(null);
+                  }
+                : undefined
+            }
             onKeyDown={isTop ? onKeyDown : undefined}
           >
             {card}

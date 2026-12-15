@@ -25,7 +25,7 @@ const ICONS = {
  * app icons, like moons around a planet. Each ring turns at its own pace;
  * point at an icon and every ring stops while its name shows. Great for
  * "works with everything you use" pages. Pure CSS motion, sizes itself to
- * its own width. Dark or light theme, flat colours. Zero dependencies.
+ * its own width. Dark or light theme. Zero dependencies.
  */
 
 const RINGS = [3, 4, Infinity]; // icons per ring, inner first
@@ -54,7 +54,7 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
-  accent = '#8B7CFF',
+  accent = '#B398FF',
   height = '100svh', // min height of the section
   className = '',
 }) {

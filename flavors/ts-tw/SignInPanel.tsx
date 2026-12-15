@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
 
 const STYLES = `[data-sign-in-panel]{--si-bg:#121210;--si-fg:#ece8df;--si-muted:rgba(236,232,223,0.62);--si-line:rgba(236,232,223,0.14);--si-card:#1b1b18;--si-field:#121210;--si-bad:#e0876a}
-[data-sign-in-panel][data-theme='light']{--si-bg:#f4f1ea;--si-fg:#121210;--si-muted:rgba(18,18,16,0.62);--si-line:rgba(18,18,16,0.12);--si-card:#ffffff;--si-field:#f4f1ea;--si-bad:#b5482a}
+[data-sign-in-panel][data-theme='light']{--si-bg:#ece9ff;--si-fg:#211d3a;--si-muted:rgba(18,18,16,0.62);--si-line:rgba(18,18,16,0.12);--si-card:#ffffff;--si-field:#f4f1ea;--si-bad:#b5482a}
 [data-si-brand] i{width:22px;height:22px;border-radius:7px;background:#121210}
 [data-si-shape][data-n='1']{width:70%;aspect-ratio:1;right:-24%;top:-18%}
 [data-si-shape][data-n='2']{width:36%;aspect-ratio:1;right:18%;top:34%;opacity:0.1;animation-duration:10s;animation-direction:alternate-reverse}
@@ -39,7 +39,9 @@ const STYLES = `[data-sign-in-panel]{--si-bg:#121210;--si-fg:#ece8df;--si-muted:
 @keyframes sign-in-panel-draw{to{stroke-dashoffset:0}}
 [data-si-text-button]{font:inherit;font-size:15px;font-weight:600}
 @container (min-width:780px){[data-si-card]{grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);min-height:600px}[data-si-art]{min-height:0}}
-@media (prefers-reduced-motion:reduce){[data-si-shape],[data-si-quote],[data-si-title],[data-si-error][data-on]{animation:none}[data-si-thumb],[data-si-collapse]{transition:none}[data-si-done-icon] circle,[data-si-done-icon] path{animation:none;stroke-dashoffset:0}}`;
+@media (prefers-reduced-motion:reduce){[data-si-shape],[data-si-quote],[data-si-title],[data-si-error][data-on]{animation:none}[data-si-thumb],[data-si-collapse]{transition:none}[data-si-done-icon] circle,[data-si-done-icon] path{animation:none;stroke-dashoffset:0}}
+[data-sign-in-panel][data-theme='light'] {--si-field: #f7f6fc; background-image: linear-gradient(120deg,#ffebfa,transparent);}
+[data-sign-in-panel][data-theme='light'] > div > div {box-shadow: 0 24px 75px -26px #3c279550;}`;
 
 export interface Quote {
   text: string;
@@ -60,7 +62,7 @@ export interface SignInValues {
  * between signing in and creating an account (the name field slides in).
  * Social buttons, a show-password toggle, inline errors, a spinner while it
  * works and a drawn tick when it's done. Sizes itself to its own width.
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface SignInPanelProps {
   /** Your product's name, on the colour panel. */
@@ -81,7 +83,7 @@ export interface SignInPanelProps {
   onSubmit?: (values: SignInValues) => void | Promise<void>;
   /** Called with the provider's name when a social button is pressed. */
   onProvider?: (provider: string) => void;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the panel and the button. */
   accent?: string;
@@ -127,8 +129,8 @@ export default function SignInPanel({
   termsHref = '#',
   onSubmit,
   onProvider,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#B69AFF',
   className = '',
 }: SignInPanelProps) {
   const id = useId();

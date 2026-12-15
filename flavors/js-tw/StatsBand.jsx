@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-stats-band]{--sb-bg:#121210;--sb-fg:#ece8df;--sb-muted:rgba(236,232,223,0.62);--sb-line:rgba(236,232,223,0.14)}
+const STYLES = `[data-stats-band]{--sb-bg:#163bcd;--sb-fg:#ffffff;--sb-muted:rgba(236,232,223,0.62);--sb-line:rgba(236,232,223,0.14)}
 [data-stats-band][data-theme='light']{--sb-bg:#f4f1ea;--sb-fg:#121210;--sb-muted:rgba(18,18,16,0.62);--sb-line:rgba(18,18,16,0.12)}
 [data-sb-ticks] i{flex:1;height:12px;border-radius:1px;background:var(--sb-line);transition:background-color 0.25s,transform 0.25s}
 [data-sb-ticks] i[data-on]{background:var(--sb-accent);transform:scaleY(1.35)}
 @container (min-width:760px){[data-sb-head]{grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);align-items:end}}
-@container (min-width:920px){[data-sb-grid]{grid-template-columns:repeat(4,minmax(0,1fr))}}`;
+@container (min-width:920px){[data-sb-grid]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+[data-stats-band] h2 {font-weight: 750; letter-spacing: -.065em;}
+[data-stats-band][data-theme='dark'] {--sb-muted: #c6d8ff; --sb-line: #ffffff40;}`;
 
 /**
  * StatsBand — a numbers section. Your headline beside four big figures that
  * count up when the section scrolls into view, each over a row of ticks that
  * light up as it climbs. Screen readers hear the final numbers straight away.
  * Sizes itself to its own width (two columns on phones, four on desktop).
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
 const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -32,7 +34,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#F8F966',
   className = '',
 }) {
   const ref = useRef(null);

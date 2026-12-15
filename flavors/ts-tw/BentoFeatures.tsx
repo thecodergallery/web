@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 export type BentoDemo = 'search' | 'chart' | 'keys' | 'sync' | 'status';
 export type BentoFeature = { title: string; text?: string; demo?: BentoDemo };
 
-const STYLES = `[data-bento-features]{--bf-bg:#121210;--bf-fg:#ece8df;--bf-muted:rgba(236,232,223,.62);--bf-line:rgba(236,232,223,.12);--bf-card:#1a1a17;--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
+const STYLES = `[data-bento-features]{--bf-bg:#071821;--bf-fg:#f1faff;--bf-muted:rgba(236,232,223,.62);--bf-line:rgba(236,232,223,.12);--bf-card:#1a1a17;--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
 [data-bento-features][data-theme=light]{--bf-bg:#f4f1ea;--bf-fg:#121210;--bf-muted:rgba(18,18,16,.62);--bf-line:rgba(18,18,16,.1);--bf-card:#fbfaf6;--bf-screen:#ece8df;--bf-soft:rgba(18,18,16,.14)}
 @container (min-width:620px){[data-bf-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-bf-card][data-wide]{grid-column:span 2}}
 @container (min-width:760px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
@@ -29,7 +29,8 @@ const STYLES = `[data-bento-features]{--bf-bg:#121210;--bf-fg:#ece8df;--bf-muted
 @keyframes bento-features-b{0%,100%{transform:none}40%{transform:translate(-90px,-30px)}70%{transform:translate(-40px,10px)}}
 @keyframes bento-features-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bf-accent) 70%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 @keyframes bento-features-scan{0%,60%,100%{transform:none}30%{transform:scaleY(.55)}}
-@media (prefers-reduced-motion:reduce){[data-bf-screen] *{animation:none!important}}`;
+@media (prefers-reduced-motion:reduce){[data-bf-screen] *{animation:none!important}}
+[data-bento-features][data-theme='dark'] {--bf-card: #102632; background-image: radial-gradient(ellipse at top right,#144656,transparent 65%);}`;
 
 const BARS = [38, 62, 46, 80, 56, 92, 70];
 const soft = 'border border-[color:var(--bf-soft)] bg-[var(--bf-card)]';
@@ -167,7 +168,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
  * carries a small live demo (search that types, a chart that grows, a
  * command palette, two cursors editing, an uptime bar) that plays while
  * you point at the card, or while it is on screen on touch devices. Sizes
- * itself to its own width. Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * itself to its own width. Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface BentoFeaturesProps {
   /** Small label above the heading. */
@@ -176,7 +177,7 @@ export interface BentoFeaturesProps {
   text?: string;
   /** The cards, in order. The first is wide. demo: 'search' | 'chart' | 'keys' | 'sync' | 'status'. */
   features?: BentoFeature[];
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
@@ -195,7 +196,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#45DEF5',
   className = '',
 }: BentoFeaturesProps) {
   const rootRef = useRef<HTMLElement>(null);

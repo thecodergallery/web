@@ -40,7 +40,7 @@ export interface RestaurantMenuProps {
   /** Button beside that line. Empty hides it. */
   buttonLabel?: string;
   buttonHref?: string;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the tab marker, chef's picks and button. */
   accent?: string;
@@ -107,8 +107,8 @@ export default function RestaurantMenu({
   note = 'Please tell us about any allergies. Most dishes can be adapted.',
   buttonLabel = 'Book a table',
   buttonHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#D98E6E',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#F2AA6C',
   className = '',
 }: RestaurantMenuProps) {
   const [tab, setTab] = useState(0);

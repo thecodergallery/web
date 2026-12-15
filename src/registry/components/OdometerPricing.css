@@ -10,8 +10,8 @@
 }
 
 .odometer-pricing[data-theme='light'] {
-  --op-bg: #f4f1ea;
-  --op-fg: #121210;
+  --op-bg: #f1ebff;
+  --op-fg: #301c42;
   --op-muted: rgba(18, 18, 16, 0.62);
   --op-line: rgba(18, 18, 16, 0.1);
   --op-card: #fbfaf6;
@@ -335,3 +335,6 @@
     transition: none;
   }
 }
+
+.odometer-pricing[data-theme='light'] {background-image: radial-gradient(ellipse at 25% 0%,#fff,transparent 65%);}
+.odometer-pricing h2 {font-weight: 700; letter-spacing: -.06em;}

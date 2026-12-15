@@ -1,7 +1,7 @@
 import { useId, useState, type CSSProperties, type FormEvent } from 'react';
 
 const STYLES = `[data-newsletter-signup]{--nl-bg:#121210;--nl-fg:#ece8df;--nl-muted:rgba(236,232,223,0.62);--nl-line:rgba(236,232,223,0.14);--nl-card:#1b1b18;--nl-field:#121210;--nl-bad:#e0876a}
-[data-newsletter-signup][data-theme='light']{--nl-bg:#f4f1ea;--nl-fg:#121210;--nl-muted:rgba(18,18,16,0.62);--nl-line:rgba(18,18,16,0.12);--nl-card:#ffffff;--nl-field:#f4f1ea;--nl-bad:#b5482a}
+[data-newsletter-signup][data-theme='light']{--nl-bg:#ffe3b7;--nl-fg:#4b301f;--nl-muted:rgba(18,18,16,0.62);--nl-line:rgba(18,18,16,0.12);--nl-card:#ffffff;--nl-field:#f4f1ea;--nl-bad:#b5482a}
 [data-nl-field]:focus-within{border-color:var(--nl-accent)}
 [data-nl-field][data-bad]{border-color:var(--nl-bad)}
 [data-nl-field][data-shake='a']{animation:newsletter-signup-shake-a 0.4s}
@@ -29,7 +29,10 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:#121210;--nl-fg:#ece8df;--nl-mu
 [data-nl-issue]:last-child{border-bottom:1px solid var(--nl-line)}
 [data-nl-issue-link]:hover [data-nl-issue-arrow],[data-nl-issue-link]:focus-visible [data-nl-issue-arrow]{opacity:1;transform:none}
 @container (min-width:720px){[data-nl-card]{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);align-items:center}}
-@media (prefers-reduced-motion:reduce){[data-nl-field][data-shake],[data-nl-done],[data-nl-button][data-sending] [data-nl-plane]{animation:none}[data-nl-done-icon] circle,[data-nl-done-icon] path{animation:none;stroke-dashoffset:0}}`;
+@media (prefers-reduced-motion:reduce){[data-nl-field][data-shake],[data-nl-done],[data-nl-button][data-sending] [data-nl-plane]{animation:none}[data-nl-done-icon] circle,[data-nl-done-icon] path{animation:none;stroke-dashoffset:0}}
+[data-newsletter-signup][data-theme='light'] {--nl-card: #fffaf1; --nl-field: #fff;}
+[data-newsletter-signup] h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
+[data-newsletter-signup][data-theme='light'] > div > div {border: 2px solid var(--nl-fg); border-radius: 8px; box-shadow: 7px 7px var(--nl-fg);}`;
 
 export interface Issue {
   /** Issue number or short label, such as No. 128. */
@@ -65,7 +68,7 @@ export interface NewsletterSignupProps {
   successText?: string;
   /** Gets the email address. Throw to show an error. Without it the form only pretends. */
   onSubscribe?: (email: string) => void | Promise<void>;
-  /** Colour theme. Both use flat colours. */
+  /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the button and highlights. */
   accent?: string;
@@ -97,8 +100,8 @@ export default function NewsletterSignup({
   successTitle = "You're in.",
   successText = 'Check your inbox and confirm your address to get Thursday’s issue.',
   onSubscribe,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFAC57',
   className = '',
 }: NewsletterSignupProps) {
   const id = useId();

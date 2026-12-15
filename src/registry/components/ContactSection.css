@@ -1,6 +1,6 @@
 .contact-section {
-  --cs-bg: #121210;
-  --cs-fg: #ece8df;
+  --cs-bg: #24142c;
+  --cs-fg: #fff2fb;
   --cs-muted: rgba(236, 232, 223, 0.62);
   --cs-line: rgba(236, 232, 223, 0.16);
   --cs-panel: #1c1c19;
@@ -393,3 +393,6 @@
     transition: none;
   }
 }
+
+.contact-section[data-theme='dark'] {background-image: radial-gradient(circle at 6% 21%,#702646,transparent 46%);}
+.contact-section h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}

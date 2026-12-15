@@ -34,8 +34,8 @@ export default function NewsletterSignup({
   successTitle = "You're in.",
   successText = 'Check your inbox and confirm your address to get Thursday’s issue.',
   onSubscribe,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FFAC57',
   className = '',
 }) {
   const id = useId();

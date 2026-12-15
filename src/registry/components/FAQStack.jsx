@@ -40,8 +40,8 @@ export default function FAQStack({
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#91DAAC',
   className = '',
 }) {
   const id = useId();

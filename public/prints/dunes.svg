@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
+ <defs>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#d4492f"/><stop offset=".66" stop-color="#ffba65"/></linearGradient>
+  <filter id="paper"><feTurbulence baseFrequency=".58" numOctaves="3"/></filter>
+ </defs>
+ <path fill="url(#dusk)" d="M0 0h360v440H0z"/>
+ <circle cx="176" cy="161" r="92" fill="#fceabc"/>
+ <path fill="#d6532b" d="M0 94q30 57 47 49l9-41 16 4 10 71 12 8 10 34 61 57 109-89 37-94 15-5 34-36v388H0Z"/>
+ <path fill="#8c2926" d="M0 76l28 74 21 1 11 47 79 77 92-23 47-48 15-74 13-6 6 82 48-70v350H0Z"/>
+ <path fill="#fa8b43" d="M0 313q218-24 226-61t-68 2l-32-9q55 14 108-13-40 22 8 30t-23 42q-34 44 141 25v111H0Z"/>
+ <path fill="#391c30" d="M0 225q34 76 183 72-112 25-55 53t232 12v78H0Zm360-38q-16 60-122 100l122 22Z"/>
+ <path filter="url(#paper)" opacity=".33" d="M0 0h360v440H0z"/>
+</svg>

@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-team-grid]{--tg-bg:#121210;--tg-fg:#ece8df;--tg-muted:rgba(236,232,223,0.62);--tg-line:rgba(236,232,223,0.16)}
-[data-team-grid][data-theme='light']{--tg-bg:#f4f1ea;--tg-fg:#121210;--tg-muted:rgba(18,18,16,0.62);--tg-line:rgba(18,18,16,0.14)}
+[data-team-grid][data-theme='light']{--tg-bg:#fff5eb;--tg-fg:#3a251e;--tg-muted:rgba(18,18,16,0.62);--tg-line:rgba(18,18,16,0.14)}
 [data-tg-filter]{font:inherit;font-size:14px}
 [data-tg-filter]:hover{border-color:var(--tg-fg)}
 [data-tg-filter][aria-pressed='true']{border-color:var(--tg-fg);background:var(--tg-fg);color:var(--tg-bg)}
@@ -56,8 +56,8 @@ export default function TeamGrid({
   hiringLabel = "We're hiring",
   hiringText = 'Four open roles across design and engineering.',
   hiringHref = '#',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#FF9C78',
   className = '',
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');

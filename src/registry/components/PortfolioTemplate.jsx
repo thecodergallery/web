@@ -130,8 +130,8 @@ function useReveal(root) {
 
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#9DB4F0',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#AA97F6',
   height = '100svh',
   scrollContainer,
   className = '',

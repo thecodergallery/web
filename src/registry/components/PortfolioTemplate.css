@@ -14,8 +14,8 @@
 }
 
 .folio-template[data-theme='light'] {
-  --fo-bg: #f6f4ef;
-  --fo-fg: #111110;
+  --fo-bg: #efefff;
+  --fo-fg: #211b33;
   --fo-muted: rgba(17, 17, 16, 0.6);
   --fo-line: rgba(17, 17, 16, 0.12);
   --fo-card: #ffffff;

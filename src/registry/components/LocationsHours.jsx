@@ -88,8 +88,8 @@ export default function LocationsHours({
   openLabel = 'Open now',
   closedLabel = 'Closed',
   twelveHour = false,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#8CC7B5',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#92D4B0',
   className = '',
 }) {
   const [sel, setSel] = useState(0);

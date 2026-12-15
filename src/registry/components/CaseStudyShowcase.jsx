@@ -181,7 +181,7 @@ export default function CaseStudyShowcase({
   allHref = '#',
   stack = true,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#D7FF7A',
   className = '',
 }) {
   return (
