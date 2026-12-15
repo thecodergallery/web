@@ -484,12 +484,12 @@
 .law-template__line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.07em;
-  margin-bottom: -0.07em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 .law-template__line > span {
   display: inline-block;
-  transform: translateY(108%);
+  transform: translateY(130%);
   animation: lw-rise 1.15s var(--lw-ease) forwards;
   animation-delay: calc(0.15s + var(--lw-i, 0) * 0.13s);
 }

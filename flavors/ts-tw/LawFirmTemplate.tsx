@@ -43,7 +43,7 @@ const STYLES = `[data-law-template]{--lw-bg: #0c100e;--lw-panel: #131916;--lw-fg
 [data-lw-contents-link]:hover [data-lw-contents-name]{transform: translateX(8px)}
 [data-lw-contents-foot] a{color: var(--lw-fg);font-weight: 600}
 [data-lw-hero-title] em{letter-spacing: -0.035em}
-[data-lw-line] > span{display: inline-block;transform: translateY(108%);animation: lw-rise 1.15s var(--lw-ease) forwards;animation-delay: calc(0.15s + var(--lw-i, 0) * 0.13s)}
+[data-lw-line] > span{display: inline-block;transform: translateY(130%);animation: lw-rise 1.15s var(--lw-ease) forwards;animation-delay: calc(0.15s + var(--lw-i, 0) * 0.13s)}
 [data-lw-promises] li{display: flex;align-items: baseline;gap: 12px;padding: 11px 0;border-bottom: 1px solid var(--lw-line)}
 [data-lw-promises] li::before{content: '§';color: var(--lw-accent);font-family: var(--lw-text)}
 [data-lw-caption] span:first-child{color: var(--lw-accent)}
@@ -1058,19 +1058,19 @@ export default function LawFirmTemplate({
             >
               <span
                 data-lw-line=""
-                className="[display:block] [overflow:hidden] [padding-bottom:0.07em] [margin-bottom:-0.07em]"
+                className="[display:block] [overflow:hidden] [padding-bottom:0.2em] [margin-bottom:-0.2em]"
               >
                 <span style={{ '--lw-i': 0 } as CSSProperties}>Counsel for</span>
               </span>
               <span
                 data-lw-line=""
-                className="[display:block] [overflow:hidden] [padding-bottom:0.07em] [margin-bottom:-0.07em]"
+                className="[display:block] [overflow:hidden] [padding-bottom:0.2em] [margin-bottom:-0.2em]"
               >
                 <span style={{ '--lw-i': 1 } as CSSProperties}>the moments that</span>
               </span>
               <span
                 data-lw-line=""
-                className="[display:block] [overflow:hidden] [padding-bottom:0.07em] [margin-bottom:-0.07em]"
+                className="[display:block] [overflow:hidden] [padding-bottom:0.2em] [margin-bottom:-0.2em]"
               >
                 <span style={{ '--lw-i': 2 } as CSSProperties}>
                   <em>decide</em> everything.
