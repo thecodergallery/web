@@ -3271,7 +3271,7 @@
       "name": "local-business-template",
       "type": "registry:component",
       "title": "Local Business Website",
-      "description": "A whole site for a local business, shown as a restaurant: split navbar, warm hero with tonight's specials, menu tabs, the story, a photo wall, a map with live hours and a table booking card.",
+      "description": "A whole site for a neighbourhood business, shown as a wood-fired restaurant with real photos: a live open-now bar, a headline with photos set inside the words, a spinning Book a table badge, dish marquees, a menu that shows each dish as you hover, a sideways night timeline, reviews, a photo wall, a booking card tied to the opening hours and a drawn map.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/local-business-template",
       "categories": [
@@ -3293,7 +3293,7 @@
       "name": "local-business-template-ts",
       "type": "registry:component",
       "title": "Local Business Website (TypeScript + CSS)",
-      "description": "A whole site for a local business, shown as a restaurant: split navbar, warm hero with tonight's specials, menu tabs, the story, a photo wall, a map with live hours and a table booking card.",
+      "description": "A whole site for a neighbourhood business, shown as a wood-fired restaurant with real photos: a live open-now bar, a headline with photos set inside the words, a spinning Book a table badge, dish marquees, a menu that shows each dish as you hover, a sideways night timeline, reviews, a photo wall, a booking card tied to the opening hours and a drawn map.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/local-business-template",
       "categories": [
@@ -3315,7 +3315,7 @@
       "name": "local-business-template-tw",
       "type": "registry:component",
       "title": "Local Business Website (JavaScript + Tailwind CSS)",
-      "description": "A whole site for a local business, shown as a restaurant: split navbar, warm hero with tonight's specials, menu tabs, the story, a photo wall, a map with live hours and a table booking card.",
+      "description": "A whole site for a neighbourhood business, shown as a wood-fired restaurant with real photos: a live open-now bar, a headline with photos set inside the words, a spinning Book a table badge, dish marquees, a menu that shows each dish as you hover, a sideways night timeline, reviews, a photo wall, a booking card tied to the opening hours and a drawn map.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/local-business-template",
       "categories": [
@@ -3333,7 +3333,7 @@
       "name": "local-business-template-ts-tw",
       "type": "registry:component",
       "title": "Local Business Website (TypeScript + Tailwind CSS)",
-      "description": "A whole site for a local business, shown as a restaurant: split navbar, warm hero with tonight's specials, menu tabs, the story, a photo wall, a map with live hours and a table booking card.",
+      "description": "A whole site for a neighbourhood business, shown as a wood-fired restaurant with real photos: a live open-now bar, a headline with photos set inside the words, a spinning Book a table badge, dish marquees, a menu that shows each dish as you hover, a sideways night timeline, reviews, a photo wall, a booking card tied to the opening hours and a drawn map.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/local-business-template",
       "categories": [
@@ -3351,7 +3351,7 @@
       "name": "law-firm-template",
       "type": "registry:component",
       "title": "Law Firm Website",
-      "description": "A whole site for a law firm, with its own sections: a seal navbar, case review hero, practice areas, verdicts that count up, principles, the lawyers, rotating client words and a consultation form.",
+      "description": "A whole site for a law firm, typeset like a fine legal document, with real photos: a table-of-contents menu, a full-width hero with a turning wax seal, a statement whose redactions lift as you scroll, practice areas that open like clauses, case files with outcome stamps, a pinned how-we-work story, the partners, a journal and a consultation form with live office hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/law-firm-template",
       "categories": [
@@ -3373,7 +3373,7 @@
       "name": "law-firm-template-ts",
       "type": "registry:component",
       "title": "Law Firm Website (TypeScript + CSS)",
-      "description": "A whole site for a law firm, with its own sections: a seal navbar, case review hero, practice areas, verdicts that count up, principles, the lawyers, rotating client words and a consultation form.",
+      "description": "A whole site for a law firm, typeset like a fine legal document, with real photos: a table-of-contents menu, a full-width hero with a turning wax seal, a statement whose redactions lift as you scroll, practice areas that open like clauses, case files with outcome stamps, a pinned how-we-work story, the partners, a journal and a consultation form with live office hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/law-firm-template",
       "categories": [
@@ -3395,7 +3395,7 @@
       "name": "law-firm-template-tw",
       "type": "registry:component",
       "title": "Law Firm Website (JavaScript + Tailwind CSS)",
-      "description": "A whole site for a law firm, with its own sections: a seal navbar, case review hero, practice areas, verdicts that count up, principles, the lawyers, rotating client words and a consultation form.",
+      "description": "A whole site for a law firm, typeset like a fine legal document, with real photos: a table-of-contents menu, a full-width hero with a turning wax seal, a statement whose redactions lift as you scroll, practice areas that open like clauses, case files with outcome stamps, a pinned how-we-work story, the partners, a journal and a consultation form with live office hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/law-firm-template",
       "categories": [
@@ -3413,7 +3413,7 @@
       "name": "law-firm-template-ts-tw",
       "type": "registry:component",
       "title": "Law Firm Website (TypeScript + Tailwind CSS)",
-      "description": "A whole site for a law firm, with its own sections: a seal navbar, case review hero, practice areas, verdicts that count up, principles, the lawyers, rotating client words and a consultation form.",
+      "description": "A whole site for a law firm, typeset like a fine legal document, with real photos: a table-of-contents menu, a full-width hero with a turning wax seal, a statement whose redactions lift as you scroll, practice areas that open like clauses, case files with outcome stamps, a pinned how-we-work story, the partners, a journal and a consultation form with live office hours.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/law-firm-template",
       "categories": [
