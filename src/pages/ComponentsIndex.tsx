@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
-import { Heart, Search, X } from 'lucide-react';
+import { ArrowDownAZ, Heart, LayoutList, Search, X } from 'lucide-react';
+import { useLibrary } from '@/components/gallery/LibraryLayout';
 import { categories, registry } from '@/registry';
 import { ComponentCard } from '@/components/gallery/ComponentCard';
 import { useSeo } from '@/lib/useSeo';
@@ -28,14 +29,17 @@ export default function ComponentsIndex() {
   const category = params.get('category') ?? 'All';
   const q = params.get('q') ?? '';
   const saved = params.get('saved') === '1';
+  const sort = params.get('sort') ?? 'featured';
   const { toggle, isFav } = useFavorites();
+  const { openBrowse } = useLibrary();
   useSeo(
     `${registry.length} free animated React components | CoderGallery`,
     'Browse and customize React components, sections and page templates. Copy the source or install with one command.',
     '/components',
   );
 
-  const list = (category === 'All' ? collection : registry).filter(
+  const base = sort === 'az' ? [...registry].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'new' ? [...registry.filter((r) => r.isNew), ...registry.filter((r) => !r.isNew)] : category === 'All' ? collection : registry;
+  const list = base.filter(
     (r) =>
       (category === 'All' || r.category === category) &&
       (!saved || isFav(r.slug)) &&
@@ -43,37 +47,58 @@ export default function ComponentsIndex() {
   );
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);
-    if (!value || value === 'All') next.delete(key);
+    if (!value || value === 'All' || (key === 'sort' && value === 'featured')) next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true });
   };
 
   return (
-    <div className="gallery-width library-page">
+    <div className="library-page">
+      <div className="lib-crumbs">
+        <span>Components</span>
+        <span aria-hidden="true">/</span>
+        <span className="text-[color:var(--h-ink)]">{category === 'All' ? 'All' : category}</span>
+        <button type="button" onClick={openBrowse} className="lib-browse ml-auto lg:!hidden">
+          <LayoutList size={14} /> Browse
+        </button>
+      </div>
       <div className="library-head">
-        <h1>
-          Component <em>library</em>
-        </h1>
+        <div>
+          <h1>
+            Component <em>library</em>
+          </h1>
+          <p className="muted mt-3 max-w-xl text-[15.5px] leading-relaxed">
+            {registry.length} animated React components, sections and full page templates. Customise them live, then copy the code or install with one command.
+          </p>
+        </div>
+      </div>
+      <div className="library-bar">
         <div className="library-tools">
           <label className="relative">
-            <Search size={17} className="muted pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" />
-            <input
-              value={q}
-              onChange={(e) => update('q', e.target.value)}
-              placeholder="Search components"
-              aria-label="Filter components"
-            />
+            <Search size={16} className="muted pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input value={q} onChange={(e) => update('q', e.target.value)} placeholder="Search components" aria-label="Search components" />
             {q && (
               <button onClick={() => update('q', '')} aria-label="Clear search">
                 <X size={15} />
               </button>
             )}
           </label>
+          <label className="library-sort">
+            <ArrowDownAZ size={15} className="muted pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" />
+            <select value={sort} onChange={(e) => update('sort', e.target.value)} aria-label="Sort components">
+              <option value="featured">Featured</option>
+              <option value="new">Newest</option>
+              <option value="az">A to Z</option>
+            </select>
+          </label>
           <button aria-pressed={saved} onClick={() => update('saved', saved ? '' : '1')}>
-            <Heart size={16} fill={saved ? 'currentColor' : 'none'} />
+            <Heart size={15} fill={saved ? 'currentColor' : 'none'} />
             Saved
           </button>
         </div>
+        <p className="meta hidden sm:block" aria-live="polite">
+          Showing {list.length} of {registry.length}
+        </p>
       </div>
       <div className="library-filters" role="group" aria-label="Categories">
         {['All', ...categories].map((c) => (

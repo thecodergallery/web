@@ -220,7 +220,7 @@ function ZoomRevealDemo(props: Values) {
 const pageBg = (v: Values) => (v.theme === 'light' ? '#F4F1EA' : INK);
 function SectionDemo({ v, center = false, children }: { v: Values; center?: boolean; children: ReactNode }) {
   return (
-    <div className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(v) }}>
+    <div className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(v) }}>
       <div className={center ? 'section-center flex min-h-full flex-col justify-center' : 'h-full'}>{children}</div>
     </div>
   );
@@ -229,7 +229,7 @@ function SectionDemo({ v, center = false, children }: { v: Values; center?: bool
 function ProductRevealDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
       <ProductRevealHero {...props} scrollContainer={ref} />
       <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
         The page carries on
@@ -241,7 +241,7 @@ function ProductRevealDemo(props: Values) {
 function TimelineDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
       <ScrollTimeline {...props} scrollContainer={ref} />
       <div className="flex h-[50%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
         The page carries on
@@ -255,7 +255,7 @@ function NavbarDemo(props: Values) {
   const light = props.theme === 'light';
   const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props), color: light ? INK : '#ECE8DF' }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : '#ECE8DF' }}>
       <MorphingNavbar {...props} scrollContainer={ref} />
       <div className="mx-auto flex max-w-3xl flex-col gap-6 px-6 pb-24 pt-20">
         <span className="font-mono text-xs uppercase tracking-widest opacity-60">Scroll inside this box</span>
@@ -272,7 +272,7 @@ function HowItWorksDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   const light = props.theme === 'light';
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
       <div className="flex h-[55%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest" style={{ color: light ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
         Scroll inside this box ↓
       </div>
@@ -286,7 +286,7 @@ function HowItWorksDemo(props: Values) {
 function TemplateDemo({ Page, ...props }: Values) {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props) }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
       <Page {...props} scrollContainer={ref} />
     </div>
   );
@@ -316,7 +316,7 @@ function AnnouncementDemo({ countdown, ...props }: Values) {
   const light = props.theme === 'light';
   const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
   return (
-    <div className="h-full w-full overflow-y-auto overscroll-contain" style={{ background: pageBg(props), color: light ? INK : BONE }}>
+    <div className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : BONE }}>
       <AnnouncementBar {...props} endsAt={countdown ? DEMO_END : ''} storageKey="" />
       <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
         <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
