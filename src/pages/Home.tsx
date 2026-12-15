@@ -25,6 +25,7 @@ import { aiPrompt, getItem, installCommand, registry } from '@/registry';
 import KineticKnot from '@/registry/components/KineticKnot.jsx';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
 import { LivePreview, pad } from '@/components/gallery/ComponentCard';
+import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { LatestPosts } from '@/components/site/LatestPosts';
 import { INSTAGRAM } from '@/components/site/SiteNav';
@@ -191,13 +192,19 @@ function Templates() {
         </Link>
       </div>
       <div className="template-grid">
-        {templates.map(([slug, description]) => (
-          <Link key={slug} to={'/components/' + slug} className="showpiece">
-            <img className="tile" src={'/templates/' + slug + '.webp'} alt="" width="1160" height="760" loading="lazy" />
-            <h3 className="flex items-center gap-2">{getItem(slug)!.name} <ArrowUpRight size={16} /></h3>
-            <p>{description}</p>
-          </Link>
-        ))}
+        {templates.map(([slug, description]) => {
+          const item = getItem(slug)!;
+          return (
+            <article key={slug} className="showpiece">
+              <Link to={'/components/' + slug} className="block">
+                <img className="tile" src={'/templates/' + slug + '.webp'} alt="" width="1160" height="760" loading="lazy" />
+                <h3>{item.name}</h3>
+                <p>{description}</p>
+              </Link>
+              <TemplatePreviewLink item={item} className="h-link mt-2 min-h-8 text-sm" />
+            </article>
+          );
+        })}
       </div>
     </section>
   );

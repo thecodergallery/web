@@ -97,6 +97,7 @@ export interface RegistryItem {
   file: string;
   category: string;
   tagline: string;
+  previewProject?: string;
   isNew?: boolean;
   fullBleed?: boolean;
   /** A whole page section: previewed full width, with a phone view. */

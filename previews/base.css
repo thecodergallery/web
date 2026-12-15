@@ -1,0 +1,15 @@
+/* Match the gallery's base styles without shipping the gallery itself. */
+*, ::before, ::after { box-sizing: border-box; border: 0 solid; }
+body { margin: 0; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; font-size: inherit; font-weight: 600; letter-spacing: -0.03em; }
+p, blockquote, figure, dl, dd, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: inherit; }
+button, input, select, textarea { font: inherit; letter-spacing: inherit; color: inherit; margin: 0; padding: 0; }
+button { cursor: pointer; background: transparent; }
+button:disabled { cursor: default; }
+img, svg, video { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

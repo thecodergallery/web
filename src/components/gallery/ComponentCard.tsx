@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Heart } from 'lucide-react';
 import type { RegistryItem } from '@/registry';
 import { LiveMount } from './LiveMount';
+import { TemplatePreviewLink } from './TemplatePreviewLink';
 
 export const toned = (item: RegistryItem) => ({ ...item.defaults });
 export const pad = (n: number) => String(n).padStart(2, '0');
@@ -52,12 +53,16 @@ export function ComponentCard({ item, saved, onSave }: { item: RegistryItem; sav
         </span>
       </div>
       <h3>{item.name}</h3>
-      <p>{item.category}</p>
       <Link
         to={`/components/${item.slug}`}
         className="tile-link"
         aria-label={`${item.name}, ${item.category}. ${item.tagline}`}
       />
+      {item.previewProject ? (
+        <TemplatePreviewLink item={item} className="h-link relative z-[4] min-h-7 text-[13px]" />
+      ) : (
+        <p>{item.category}</p>
+      )}
       <button className="nav-icon" onClick={onSave} aria-pressed={saved} aria-label={`Save ${item.name}`}>
         <Heart size={18} fill={saved ? 'currentColor' : 'none'} />
       </button>

@@ -20,3 +20,17 @@ if the theme changed. The sync tokens are only on the servers.
 
 Old blog (full-linen-ram-81.hostingersite.com): its `.htaccess` 301-redirects every URL to the same path
 under codergallery.com/blog/ (wp-admin still works). Delete the "CoderGallery move" block to undo.
+
+## Full-page template previews
+
+Each entry in the Templates category of `src/registry/meta.json` has a unique
+`previewProject`. The gallery opens `https://<previewProject>.vercel.app/`
+in a new tab. The detail page passes changed brand, theme and accent values
+in the URL. The template uses the window for scrolling.
+
+Run `npm run build:previews` to bundle the current JSX and CSS for each template.
+Publish the contents of the corresponding `dist-previews/<previewProject>/`
+folder as a static production deployment in the Codergallery Vercel team.
+The previews are deployed independently of the Hostinger gallery build.
+After changing a template, redeploy that preview. For a new template, verify
+the public project domain in a signed-out browser before releasing its link.

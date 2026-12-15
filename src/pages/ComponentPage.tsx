@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, Code2, Eye, Heart, LayoutList, Monitor, RotateCcw, Smartphone, Terminal, X } from 'lucide-react';
 import { aiPrompt, filesFor, getItem, installCommand, registry, type Control } from '@/registry';
 import { ComponentSidebar } from '@/components/gallery/ComponentSidebar';
+import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
 import { useFlavor } from '@/lib/flavor';
 import { useFavorites } from '@/lib/favorites';
@@ -206,44 +207,50 @@ function ComponentDetail({ slug }: { slug: string }) {
       </div>
 
       {/* Tabs */}
-      <div className="mt-10 flex gap-2 sm:inline-flex" role="tablist">
-        {(
-          [
-            ['preview', 'Preview', Eye],
-            ['code', 'Code', Code2],
-          ] as const
-        ).map(([key, label, Icon]) => (
-          <button
-            key={key}
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className="tab-h inline-flex flex-1 items-center justify-center gap-2 !px-5"
-          >
-            <Icon size={15} /> {label}
-          </button>
-        ))}
-      </div>
-      {item.section && tab === 'preview' && (
-        <div className="mt-4 flex gap-2 sm:ml-3 sm:mt-0 sm:inline-flex" role="group" aria-label="Preview size">
+      <div className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-4">
+        <div className="flex w-full gap-2 sm:w-auto" role="tablist">
           {(
             [
-              ['desktop', 'Desktop', Monitor],
-              ['phone', 'Phone', Smartphone],
+              ['preview', 'Preview', Eye],
+              ['code', 'Code', Code2],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
               key={key}
-              type="button"
-              aria-pressed={device === key}
-              onClick={() => setDevice(key)}
-              className={`tab-h inline-flex flex-1 items-center justify-center gap-2 !px-4 ${device === key ? 'is-on' : ''}`}
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className="tab-h inline-flex flex-1 items-center justify-center gap-2 !px-5"
             >
               <Icon size={15} /> {label}
             </button>
           ))}
         </div>
-      )}
+        {item.section && tab === 'preview' && (
+          <div className="flex w-full gap-2 sm:w-auto" role="group" aria-label="Preview size">
+            {(
+              [
+                ['desktop', 'Desktop', Monitor],
+                ['phone', 'Phone', Smartphone],
+              ] as const
+            ).map(([key, label, Icon]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={device === key}
+                onClick={() => setDevice(key)}
+                className={`tab-h inline-flex flex-1 items-center justify-center gap-2 !px-4 ${device === key ? 'is-on' : ''}`}
+              >
+                <Icon size={15} /> {label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {tab === 'preview' && (
+          <TemplatePreviewLink item={item} values={values} className="tab-h w-full sm:w-auto" />
+        )}
+      </div>
 
       {tab === 'preview' && item.section ? (
         <div className="mt-4 space-y-4">
