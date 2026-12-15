@@ -15,7 +15,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
       const i = CHARSET.indexOf(cur);
       const jump = i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const next = jump ? target : CHARSET[(i + 1) % CHARSET.length];
-      setPrev(cur);
+      setPrev(jump ? target : cur);
       setCur(next);
       setN((x) => x + 1);
     }, stepMs);
