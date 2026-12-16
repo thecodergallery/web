@@ -34,3 +34,12 @@ folder as a static production deployment in the Codergallery Vercel team.
 The previews are deployed independently of the Hostinger gallery build.
 After changing a template, redeploy that preview. For a new template, verify
 the public project domain in a signed-out browser before releasing its link.
+
+### Template thumbnails
+
+The homepage and component cards share `src/assets/templates/<slug>.webp`.
+After rebuilding previews, capture the top of the corresponding standalone preview
+at 1368 × 900 with default settings and reduced motion. Wait for fonts and visible
+photos to load. Save the WebP under the registry slug, then run `npm run build`
+and `node scripts/check-gallery.mjs` to verify the images. Vite gives changed
+thumbnails fresh URLs for browsers with cached images.

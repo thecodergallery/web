@@ -35,6 +35,16 @@ try {
   assert.equal(flap.textColor, '#66E7BB');
 
   const library = await readFile('dist/components.html', 'utf8');
+  const home = await readFile('dist/index.html', 'utf8');
+  const templates = registry.filter((item) => item.category === 'Templates');
+  for (const { slug } of templates) {
+    const src = library.match(new RegExp(`src="(/assets/${slug}-[\\w-]+\\.webp)"`))?.[1];
+    assert.ok(src, `Missing thumbnail for ${slug}`);
+    assert.deepEqual(await readFile(`dist${src}`), await readFile(`src/assets/templates/${slug}.webp`));
+    if (home.includes(`href="/components/${slug}"`)) {
+      assert.ok(home.includes(`src="${src}"`), `Homepage thumbnail differs for ${slug}`);
+    }
+  }
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
   for (const guide of ['introduction', 'installation']) {
     const path = `/components/${guide}`;
@@ -61,7 +71,7 @@ try {
       }
     }
   }
-  console.log(`Guides, search, demo settings and ${count} source variants passed.`);
+  console.log(`Guides, search, demo settings, ${templates.length} thumbnails and ${count} source variants passed.`);
 } finally {
   await server.close();
 }

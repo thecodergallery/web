@@ -634,9 +634,15 @@ body:has(.quick-search[open]) {
   flex: 1;
   width: 100%;
 }
-.template-grid .showpiece .tile {
+.template-grid .showpiece .tile,
+.room-sample .tile:has(.template-thumbnail) {
+  height: auto;
+  aspect-ratio: 1.52;
+}
+.template-thumbnail {
+  display: block;
   width: 100%;
-  aspect-ratio: 1160 / 760;
+  height: auto;
 }
 .template-grid p {
   font-size: 14px;

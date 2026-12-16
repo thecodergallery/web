@@ -27,7 +27,7 @@ import {
 import { aiPrompt, getItem, installCommand, registry } from '@/registry';
 import KineticKnot from '@/registry/components/KineticKnot.jsx';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
-import { LivePreview, pad } from '@/components/gallery/ComponentCard';
+import { CardPreview, pad } from '@/components/gallery/ComponentCard';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { AgentSetup } from '@/components/site/AgentSetup';
@@ -134,7 +134,7 @@ function Featured() {
           return (
             <article key={slug} className="showpiece group">
               <div className="tile">
-                <LivePreview item={item} zoom={slug === 'terminal' ? 0.52 : 0.76} />
+                <CardPreview item={item} zoom={slug === 'terminal' ? 0.52 : 0.76} />
                 <span className="tile-go" aria-hidden>
                   <ArrowUpRight size={16} />
                 </span>
@@ -194,7 +194,7 @@ function Collection() {
         </div>
         <div className="room-sample">
           <div className="tile" key={room.slug}>
-            <LivePreview item={sample} zoom={sample.section || sample.category === 'Templates' ? 0.48 : 0.95} />
+            <CardPreview item={sample} zoom={sample.section ? 0.48 : 0.95} />
             <Link className="tile-link" aria-label={'Open ' + sample.name} to={'/components/' + sample.slug} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
@@ -233,7 +233,9 @@ function Templates() {
           return (
             <article key={slug} className="showpiece">
               <Link to={'/components/' + slug} className="block">
-                <img className="tile" src={'/templates/' + slug + '.webp'} alt="" width="1160" height="760" loading="lazy" />
+                <div className="tile">
+                  <CardPreview item={item} />
+                </div>
                 <h3>{item.name}</h3>
                 <p>{description}</p>
               </Link>

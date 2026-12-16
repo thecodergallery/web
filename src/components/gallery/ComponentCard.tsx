@@ -35,7 +35,17 @@ function PreviewContent({ item, zoom }: { item: RegistryItem; zoom: number }) {
   );
 }
 
-export function LivePreview({ item, zoom = 0.7 }: { item: RegistryItem; zoom?: number }) {
+// Vite fingerprints the URLs so a refreshed screenshot bypasses the year-long image cache.
+const thumbnails = import.meta.glob<string>('/src/assets/templates/*.webp', { eager: true, import: 'default' });
+
+export function CardPreview({ item, zoom = 0.7 }: { item: RegistryItem; zoom?: number }) {
+  const thumbnail = thumbnails[`/src/assets/templates/${item.slug}.webp`];
+  if (thumbnail) {
+    return (
+      <img className="template-thumbnail" src={thumbnail} alt="" width="1368" height="900" loading="lazy" decoding="async" />
+    );
+  }
+
   return (
     <LiveMount className="pointer-events-none absolute inset-0" aria-hidden inert>
       <PreviewContent key={item.slug} item={item} zoom={zoom} />
@@ -47,7 +57,7 @@ export function ComponentCard({ item, saved, onSave }: { item: RegistryItem; sav
   return (
     <article className="showpiece library-card group">
       <div className="tile">
-        <LivePreview item={item} zoom={item.section ? 0.34 : 0.72} />
+        <CardPreview item={item} zoom={item.section ? 0.34 : 0.72} />
         <span className="tile-go" aria-hidden="true">
           <ArrowUpRight size={16} />
         </span>
