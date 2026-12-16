@@ -140,7 +140,7 @@ export default function TerminalHero({
           <div className="mt-[34px] flex flex-wrap gap-3">
             {primaryLabel && (
               <a
-                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--th-fg)] px-6 text-[15px] font-medium text-[color:var(--th-bg)] no-underline transition-colors duration-200 hover:bg-[var(--th-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--th-accent)]"
+                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--th-fg)] px-6 text-[15px] font-medium text-[color:var(--th-bg)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--th-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--th-fg))]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -154,7 +154,7 @@ export default function TerminalHero({
             )}
             {secondaryLabel && (
               <a
-                className="inline-flex h-[50px] items-center rounded-full border border-[color:var(--th-line)] px-6 text-[15px] font-medium text-[color:inherit] no-underline transition-colors duration-200 hover:border-[color:var(--th-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--th-accent)]"
+                className="inline-flex h-[50px] items-center rounded-full border border-[color:var(--th-line)] px-6 text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--th-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--th-fg))]"
                 href={secondaryHref}
               >
                 {secondaryLabel}

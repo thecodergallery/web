@@ -32,7 +32,7 @@ const STYLES = `[data-blog-grid]{--bl-bg:var(--cg-bg, #121210);--bl-fg:var(--cg-
 [data-bl-card]:hover [data-bl-card-title]{background-size:100% 1px}
 [data-bl-read] span{transition:transform 0.25s}
 [data-bl-card]:hover [data-bl-read] span{transform:translateX(5px)}
-[data-bl-feature]:focus-visible,[data-bl-card]:focus-visible{outline:2px solid var(--bl-accent);outline-offset:4px;border-radius:18px}
+[data-bl-feature]:focus-visible,[data-bl-card]:focus-visible{outline:2px solid var(--cg-focus,var(--bl-fg));outline-offset:4px;border-radius:18px}
 @container (min-width:640px){[data-bl-list]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (min-width:900px){[data-bl-feature]{grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr)}[data-bl-list]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){[data-bl-feature],[data-bl-item]{animation:none}[data-bl-art],[data-bl-image],[data-bl-card-title]{transition:none}}

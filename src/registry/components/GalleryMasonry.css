@@ -99,7 +99,7 @@
 }
 
 .gallery-masonry__filter:focus-visible {
-  outline: 2px solid var(--gm-accent);
+  outline: 2px solid var(--cg-focus,var(--gm-fg));
   outline-offset: 2px;
 }
 
@@ -151,7 +151,7 @@
 }
 
 .gallery-masonry__tile:focus-visible {
-  outline: 2px solid var(--gm-accent);
+  outline: 2px solid var(--cg-focus,var(--gm-fg));
   outline-offset: 3px;
 }
 
@@ -309,7 +309,7 @@
 }
 
 .gallery-masonry__nav:focus-visible {
-  outline: 2px solid var(--gm-accent);
+  outline: 2px solid var(--cg-focus,var(--gm-fg));
   outline-offset: 2px;
 }
 

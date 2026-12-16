@@ -410,7 +410,7 @@
 
 .blog-grid__feature:focus-visible,
 .blog-grid__card:focus-visible {
-  outline: 2px solid var(--bl-accent);
+  outline: 2px solid var(--cg-focus,var(--bl-fg));
   outline-offset: 4px;
   border-radius: 18px;
 }

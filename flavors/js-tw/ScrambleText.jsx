@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useCallback, useEffect, useRef, useState } from 'react';
 
 /**
  * ScrambleText — text that decrypts itself, left to right, out of random
@@ -14,12 +14,14 @@ export default function ScrambleText({
   as: Tag = 'span',
   className = '',
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const ref = useRef(null);
   const timer = useRef(undefined);
   const [out, setOut] = useState(text);
 
   const play = useCallback(() => {
     clearInterval(timer.current);
+    if (reduced) return;
     let frame = 0;
     const total = text.length + scramble;
     timer.current = setInterval(() => {
@@ -37,7 +39,7 @@ export default function ScrambleText({
         setOut(text);
       }
     }, speed);
-  }, [text, speed, scramble, characters]);
+  }, [reduced, text, speed, scramble, characters]);
 
   const [previous, remember] = useState(text);
   if (previous !== text) {
@@ -45,7 +47,7 @@ export default function ScrambleText({
     setOut(text);
   }
   useEffect(() => {
-    if (trigger === 'hover') return;
+    if (reduced || trigger === 'hover') return () => clearInterval(timer.current);
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => {
@@ -59,12 +61,11 @@ export default function ScrambleText({
       io.disconnect();
       clearInterval(timer.current);
     };
-  }, [text, trigger, play]);
+  }, [reduced, text, trigger, play]);
 
   return (
     <Tag
       ref={ref}
-      aria-label={text}
       style={{
         fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
         color: 'var(--cg-fg, revert-layer)',
@@ -72,7 +73,28 @@ export default function ScrambleText({
       className={`inline-block whitespace-pre-wrap tabular-nums ${className}`}
       onMouseEnter={trigger !== 'view' ? play : undefined}
     >
-      <span aria-hidden="true">{out}</span>
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          padding: 0,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
+      <span aria-hidden="true">{reduced ? text : out}</span>
     </Tag>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

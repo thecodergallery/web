@@ -173,7 +173,7 @@
 }
 
 .services-grid__card:focus-visible {
-  outline: 2px solid var(--sg-accent);
+  outline: 2px solid var(--cg-focus,var(--sg-fg));
   outline-offset: 3px;
 }
 

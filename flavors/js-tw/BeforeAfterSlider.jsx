@@ -7,7 +7,7 @@ const STYLES = `[data-before-after]{--ba-bg:var(--cg-bg, #121210);--ba-fg:var(--
 [data-ba-label][data-side='after']{right:16px}
 [data-ba-label][data-hide]{opacity:0}
 [data-ba-frame][data-dragging] [data-ba-handle]{transform:translate(-50%,-50%) scale(1.12)}
-[data-ba-handle]:focus-visible{outline:2px solid var(--ba-fg);outline-offset:3px}
+[data-ba-handle]:focus-visible{outline:2px solid var(--cg-focus,var(--cg-ink,#121210)); box-shadow:0 0 0 6px #fff;outline-offset:3px}
 [data-ba-handle] svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-ba-old]{font-family:'Times New Roman',Times,serif}
 [data-ba-old-copy] p{margin:0 0 2.4cqi;line-height:1.3}
@@ -138,7 +138,8 @@ export default function BeforeAfterSlider({
 
   useEffect(() => {
     const el = frame.current;
-    if (!el || !intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!el || !intro || motion.matches) return;
     let raf = 0;
     const from = clamp(start);
     const keys = [from, 78, 22, from];
@@ -149,7 +150,7 @@ export default function BeforeAfterSlider({
         const t0 = performance.now();
         const dur = 2600;
         const step = (now) => {
-          if (touched.current) return;
+          if (touched.current || motion.matches) return;
           const t = Math.min(1, Math.max(0, (now - t0) / dur));
           const seg = Math.min(keys.length - 2, Math.floor(t * (keys.length - 1)));
           const local = t * (keys.length - 1) - seg;
@@ -285,6 +286,9 @@ export default function BeforeAfterSlider({
               data-ba-handle=""
               className="absolute top-[50%] left-[50%] grid place-items-center w-[48px] h-[48px] p-0 border-0 rounded-full bg-[var(--ba-accent)] text-[var(--cg-ink,#121210)] [cursor:ew-resize] [transform:translate(-50%,-50%)] [transition:transform_0.2s]"
               role="slider"
+              onFocus={() => {
+                touched.current = true;
+              }}
               aria-label={`${beforeLabel} and ${afterLabel}`}
               aria-valuemin={0}
               aria-valuemax={100}

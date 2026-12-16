@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore, useEffect, useRef } from 'react';
 
 /**
  * TileTrail — a quiet grid that lights up tile by tile under the
@@ -17,6 +17,7 @@ export default function TileTrail({
   className = '',
   children,
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({ color, cellSize, gap, duration, brush, grid });
@@ -98,6 +99,7 @@ export default function TileTrail({
     };
 
     const onMove = (e) => {
+      if (reduced) return;
       const rect = wrap.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -138,7 +140,7 @@ export default function TileTrail({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw the grid when its look changes while idle
   useEffect(() => {
@@ -156,4 +158,12 @@ export default function TileTrail({
       {children && <div className="relative h-full">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

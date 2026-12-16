@@ -367,7 +367,7 @@
 }
 
 .video-hero__toggle:focus-visible {
-  outline: 2px solid var(--vh-accent);
+  outline: 2px solid var(--cg-focus,var(--vh-fg));
   outline-offset: 3px;
 }
 

@@ -84,7 +84,7 @@ export default function OrbitHero({
     rings[r].push(typeof it === 'string' ? { label: it } : it);
   }
   const btn =
-    'inline-flex h-[50px] items-center rounded-full border px-6 text-[15px] font-medium no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--oh-accent)]';
+    'inline-flex h-[50px] items-center rounded-full border px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--oh-fg))]';
 
   return (
     <section

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState, type CSSProperties } from 'react';
 import './DepartureBoardHero.css';
 
 const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:!?-&/';
@@ -100,6 +100,7 @@ export default function DepartureBoardHero({
   height = '100svh', // min height of the section
   className = '',
 }: DepartureBoardHeroProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
   const [index, setIndex] = useState(0);
@@ -123,11 +124,11 @@ export default function DepartureBoardHero({
   }, []);
 
   useEffect(() => {
-    if (!active || list.length < 2) return undefined;
+    if (reduced || !active || list.length < 2) return undefined;
     // the longest a tile can take to land, plus the hold
     const id = setTimeout(() => setIndex((i) => (i + 1) % list.length), CHARSET.length * stepMs + interval);
     return () => clearTimeout(id);
-  }, [active, index, list.length, stepMs, interval]);
+  }, [reduced, active, index, list.length, stepMs, interval]);
 
   return (
     <section
@@ -180,4 +181,12 @@ export default function DepartureBoardHero({
       </div>
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

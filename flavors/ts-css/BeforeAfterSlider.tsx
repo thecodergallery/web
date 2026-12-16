@@ -114,7 +114,8 @@ export default function BeforeAfterSlider({
 
   useEffect(() => {
     const el = frame.current;
-    if (!el || !intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!el || !intro || motion.matches) return;
     let raf = 0;
     const from = clamp(start);
     const keys = [from, 78, 22, from];
@@ -125,7 +126,7 @@ export default function BeforeAfterSlider({
         const t0 = performance.now();
         const dur = 2600;
         const step = (now: number) => {
-          if (touched.current) return;
+          if (touched.current || motion.matches) return;
           const t = Math.min(1, Math.max(0, (now - t0) / dur));
           const seg = Math.min(keys.length - 2, Math.floor(t * (keys.length - 1)));
           const local = t * (keys.length - 1) - seg;
@@ -204,6 +205,7 @@ export default function BeforeAfterSlider({
               type="button"
               className="before-after__handle"
               role="slider"
+              onFocus={() => { touched.current = true; }}
               aria-label={`${beforeLabel} and ${afterLabel}`}
               aria-valuemin={0}
               aria-valuemax={100}

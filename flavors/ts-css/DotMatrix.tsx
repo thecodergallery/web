@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useSyncExternalStore, useEffect, useRef, type ReactNode } from 'react';
 import './DotMatrix.css';
 
 /**
@@ -32,6 +32,7 @@ export default function DotMatrix({
   className = '',
   children,
 }: DotMatrixProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ color, gap, dotSize, radius, wave, speed });
@@ -44,7 +45,7 @@ export default function DotMatrix({
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!wrap || !canvas || !ctx) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -133,6 +134,7 @@ export default function DotMatrix({
     resize();
 
     const onMove = (e: PointerEvent) => {
+      if (reduced) return;
       const r = wrap.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -160,7 +162,7 @@ export default function DotMatrix({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`dot-matrix ${className}`}>
@@ -168,4 +170,12 @@ export default function DotMatrix({
       {children && <div className="dot-matrix__content">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

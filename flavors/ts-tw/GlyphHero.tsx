@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 
 const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #121210);--gh-fg:var(--cg-fg, #ece8df);--gh-muted:var(--cg-muted, rgba(236,232,223,.64));--gh-line:var(--cg-border, rgba(236,232,223,.16));--gh-field:#1b1b18;--gh-glyph:var(--gh-accent)}
 [data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #ffe5f2);--gh-fg:var(--cg-fg, #430d37);--gh-muted:var(--cg-muted, rgba(18,18,16,.64));--gh-line:var(--cg-border, rgba(18,18,16,.16));--gh-field:#fff;--gh-glyph:var(--cg-ink, #121210)}
@@ -63,6 +63,7 @@ export default function GlyphHero({
   height = '100svh', // min height of the section
   className = '',
 }: GlyphHeroProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ chars, cellSize, speed });
@@ -78,7 +79,7 @@ export default function GlyphHero({
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!wrap || !canvas || !ctx) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
 
     // smooth 3D value noise, so the field drifts like smoke instead of stripes
     const perm = new Uint8Array(256);
@@ -242,6 +243,7 @@ export default function GlyphHero({
       return [e.clientX - r.left, e.clientY - r.top] as [number, number];
     };
     const onMove = (e: PointerEvent) => {
+      if (reduced) return;
       if (e.pointerType === 'touch') return;
       [mouse.x, mouse.y] = local(e);
       if (!mouse.on && mouse.f < 0.05) {
@@ -281,7 +283,7 @@ export default function GlyphHero({
       wrap.removeEventListener('pointerleave', onLeave);
       wrap.removeEventListener('pointerdown', onDown);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw at once when the theme or accent changes the glyph colour
   useEffect(() => {
@@ -321,7 +323,7 @@ export default function GlyphHero({
             {successText}
           </p>
         ) : (
-          <form data-gh-form className="mt-9 flex w-full max-w-[460px] gap-1.5 rounded-full border border-[color:var(--gh-line)] bg-[var(--gh-field)] p-1.5 transition-colors duration-200 focus-within:border-[color:var(--gh-accent)]" onSubmit={submit}>
+          <form data-gh-form className="mt-9 flex w-full max-w-[460px] gap-1.5 rounded-full border border-[color:var(--gh-line)] bg-[var(--gh-field)] p-1.5 transition-colors duration-200 focus-within:outline-2 focus-within:outline-solid focus-within:outline-offset-2 focus-within:outline-[color:var(--cg-focus,var(--gh-fg))]" onSubmit={submit}>
             <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] text-[color:inherit] [outline:2px_solid_transparent] placeholder:text-[color:var(--gh-muted)]"
               type="email"
@@ -332,7 +334,7 @@ export default function GlyphHero({
               aria-label="Email address"
               autoComplete="email"
             />
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="h-[46px] flex-none cursor-pointer rounded-full border-0 bg-[var(--gh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--gh-bg)] transition-colors duration-200 hover:bg-[var(--gh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gh-accent)]" type="submit">
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="h-[46px] flex-none cursor-pointer rounded-full border-0 bg-[var(--gh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--gh-bg)] transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--gh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cg-focus,var(--gh-fg))]" type="submit">
               {buttonLabel}
             </button>
           </form>
@@ -341,4 +343,12 @@ export default function GlyphHero({
       </div>
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

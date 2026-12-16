@@ -59,13 +59,25 @@ export default function SplitText({
   return (
     <Tag
       ref={ref}
-      aria-label={text}
       style={{
         fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
         color: 'var(--cg-fg, revert-layer)',
       }}
       className={`m-0 ${className}`}
     >
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          padding: 0,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
       {words.map((word, w) => (
         <span key={w} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">

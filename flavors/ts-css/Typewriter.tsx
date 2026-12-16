@@ -1,4 +1,4 @@
-import { useEffect, useState, type ElementType } from 'react';
+import { useSyncExternalStore, useEffect, useState, type ElementType } from 'react';
 import './Typewriter.css';
 
 /**
@@ -30,6 +30,7 @@ export default function Typewriter({
   as: Tag = 'span',
   className = '',
 }: TypewriterProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -38,18 +39,10 @@ export default function Typewriter({
 
   useEffect(() => {
     if (!phrases.length) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
     const last = index % phrases.length === phrases.length - 1;
     let id: ReturnType<typeof setTimeout> | undefined;
-    if (still) {
-      // no typing: show whole phrases and swap them
-      if (length !== chars.length) id = setTimeout(() => setLength(chars.length), 0);
-      else if (loop || !last)
-        id = setTimeout(() => {
-          setLength(0);
-          setIndex((i) => (i + 1) % phrases.length);
-        }, pause * 1.5);
-    } else if (!deleting && length < chars.length) {
+    if (!deleting && length < chars.length) {
       id = setTimeout(() => setLength((n) => n + 1), typeSpeed * (0.6 + Math.random() * 0.8));
     } else if (!deleting) {
       if (loop || !last) id = setTimeout(() => setDeleting(true), pause);
@@ -62,15 +55,23 @@ export default function Typewriter({
       }, typeSpeed * 3);
     }
     return () => clearTimeout(id);
-  }, [length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
+  }, [reduced, length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
 
   return (
     <Tag style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
       <span className="typewriter__sr">{phrases.join('. ')}</span>
       <span aria-hidden="true">
-        {chars.slice(0, length).join('')}
+        {reduced ? phrase : chars.slice(0, length).join('')}
         <span className={`typewriter__caret typewriter__caret--${caret}`} data-typing={length < chars.length || deleting ? '' : undefined} />
       </span>
     </Tag>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

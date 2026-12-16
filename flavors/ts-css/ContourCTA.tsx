@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
 import './ContourCTA.css';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
@@ -47,6 +47,7 @@ export default function ContourCTA({
   accent = '#CAFA69',
   className = '',
 }: ContourCTAProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ levels, speed });
@@ -62,7 +63,7 @@ export default function ContourCTA({
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!card || !canvas || !ctx) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -169,6 +170,7 @@ export default function ContourCTA({
     redraw.current = draw;
 
     const onMove = (e: PointerEvent) => {
+      if (reduced) return;
       const r = card.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -196,7 +198,7 @@ export default function ContourCTA({
       card.removeEventListener('pointermove', onMove);
       card.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw at once when the theme changes the line colour
   useEffect(() => {
@@ -230,4 +232,12 @@ export default function ContourCTA({
       </div>
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

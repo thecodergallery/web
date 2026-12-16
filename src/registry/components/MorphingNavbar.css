@@ -184,7 +184,7 @@
 }
 
 .morphing-navbar :is(a, button):focus-visible {
-  outline: 2px solid var(--mn-accent);
+  outline: 2px solid var(--cg-focus,var(--mn-fg));
   outline-offset: 2px;
 }
 

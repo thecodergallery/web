@@ -6,7 +6,7 @@ const STYLES = `[data-morphing-navbar]{--mn-bg:var(--cg-bg, #121210);--mn-fg:var
 [data-morphing-navbar][data-scrolled] [data-mn-frame]{max-width:min(720px,calc(100% - 48px));transform:translateY(12px)}
 [data-mn-bar]{border-bottom-color:var(--mn-line);transition:height .6s cubic-bezier(.3,.7,.2,1),padding .6s cubic-bezier(.3,.7,.2,1),border-radius .6s cubic-bezier(.3,.7,.2,1),border-color .4s,background-color .4s}
 [data-morphing-navbar][data-scrolled] [data-mn-bar]{height:56px;padding:0 8px 0 18px;border-color:var(--mn-line);border-radius:999px;background:var(--mn-card)}
-[data-morphing-navbar] :is(a,button):focus-visible{outline:2px solid var(--mn-accent);outline-offset:2px}
+[data-morphing-navbar] :is(a,button):focus-visible{outline:2px solid var(--cg-focus,var(--mn-fg));outline-offset:2px}
 [data-mn-link][data-active]{background:var(--mn-hover);color:var(--mn-fg)}
 [data-mn-link][data-active] svg{transform:rotate(180deg)}
 [data-mn-burger] i:first-child{top:16px}[data-mn-burger] i:last-child{top:22px}
@@ -96,6 +96,11 @@ export default function MorphingNavbar({
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
+      const root = rootRef.current;
+      if (root?.contains(document.activeElement)) {
+        const trigger = root.querySelector('button[aria-expanded="true"]');
+        trigger?.focus();
+      }
       setMenu(-1);
       setMobile(false);
     };

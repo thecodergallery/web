@@ -97,7 +97,9 @@
 }
 
 .glyph-hero__form:focus-within {
-  border-color: var(--gh-accent);
+  outline: 2px solid var(--cg-focus,var(--gh-fg));
+  outline-offset: 2px;
+  border-color: var(--cg-focus,var(--gh-fg));
 }
 
 .glyph-hero__input {
@@ -139,7 +141,7 @@
 }
 
 .glyph-hero__btn:focus-visible {
-  outline: 2px solid var(--gh-accent);
+  outline: 2px solid var(--cg-focus,var(--gh-fg));
   outline-offset: 2px;
 }
 

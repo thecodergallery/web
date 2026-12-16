@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './RotatingText.css';
 
 /**
@@ -20,15 +20,16 @@ export default function RotatingText({
   stagger = 30,
   className = '',
 }: RotatingTextProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState('auto');
   const measureRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (words.length < 2) return;
+    if (reduced || words.length < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [words.length, interval]);
+  }, [reduced, words.length, interval]);
 
   useLayoutEffect(() => {
     if (measureRef.current) setWidth(`${measureRef.current.offsetWidth}px`);
@@ -37,11 +38,12 @@ export default function RotatingText({
   const word = words[index % words.length] || '';
 
   return (
-    <span className={`rotating-text ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)', width }} aria-live="polite">
+    <span className={`rotating-text ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)', width }}>
       <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
         {word}
       </span>
-      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} key={index} className="rotating-text__word" aria-label={word}>
+      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} key={index} className="rotating-text__word">
+        <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{word}</span>
         {Array.from(word).map((ch, i) => (
           <span key={i} aria-hidden="true" className="rotating-text__char" style={{ animationDelay: `${i * stagger}ms` }}>
             {ch === ' ' ? ' ' : ch}
@@ -50,4 +52,12 @@ export default function RotatingText({
       </span>
     </span>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

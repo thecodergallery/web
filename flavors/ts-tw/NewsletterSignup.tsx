@@ -2,7 +2,7 @@ import { useId, useState, type CSSProperties, type FormEvent } from 'react';
 
 const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:var(--cg-fg, #ece8df);--nl-muted:var(--cg-muted, rgba(236,232,223,0.62));--nl-line:var(--cg-border, rgba(236,232,223,0.14));--nl-card:var(--cg-card, #1b1b18);--nl-field:var(--cg-ink, #121210);--nl-bad:#e0876a}
 [data-newsletter-signup][data-theme='light']{--nl-bg:var(--cg-bg, #ffe3b7);--nl-fg:var(--cg-fg, #4b301f);--nl-muted:var(--cg-muted, rgba(18,18,16,0.62));--nl-line:var(--cg-border, rgba(18,18,16,0.12));--nl-card:var(--cg-card, #ffffff);--nl-field:#f4f1ea;--nl-bad:#b5482a}
-[data-nl-field]:focus-within{border-color:var(--nl-accent)}
+[data-nl-field]:focus-within{outline:2px solid var(--cg-focus,var(--nl-fg));outline-offset:2px;border-color:var(--cg-focus,var(--nl-fg))}
 [data-nl-field][data-bad]{border-color:var(--nl-bad)}
 [data-nl-field][data-shake='a']{animation:newsletter-signup-shake-a 0.4s}
 [data-nl-field][data-shake='b']{animation:newsletter-signup-shake-b 0.4s}

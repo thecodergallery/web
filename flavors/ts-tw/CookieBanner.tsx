@@ -13,15 +13,15 @@ const STYLES = `[data-cookie-banner]{--ck-bg:var(--cg-bg, #1b1b18);--ck-fg:var(-
 [data-ck-ghost]:hover{background:var(--ck-soft)}
 [data-ck-ghost][aria-expanded='true']{border-color:var(--ck-accent)}
 [data-ck-accept]:hover{transform:translateY(-1px)}
-[data-ck-ghost]:focus-visible,[data-ck-accept]:focus-visible,[data-ck-link]:focus-visible{outline:2px solid var(--ck-accent);outline-offset:2px}
+[data-ck-ghost]:focus-visible,[data-ck-accept]:focus-visible,[data-ck-link]:focus-visible{outline:2px solid var(--cg-focus,var(--ck-fg));outline-offset:2px}
 [data-ck-prefs][data-open]{grid-template-rows:1fr}
 [data-ck-switch][data-on]{background:var(--ck-accent)}
 [data-ck-switch]:disabled{opacity:0.55;cursor:not-allowed}
-[data-ck-switch]:focus-visible{outline:2px solid var(--ck-accent);outline-offset:2px}
+[data-ck-switch]:focus-visible{outline:2px solid var(--cg-focus,var(--ck-fg));outline-offset:2px}
 [data-ck-switch][data-on] [data-ck-knob]{transform:translateX(18px)}
 [data-ck-save-row] [data-ck-accept]{flex:0 0 auto}
 [data-ck-reopen]:hover{transform:rotate(-12deg) scale(1.06)}
-[data-ck-reopen]:focus-visible{outline:2px solid var(--ck-accent);outline-offset:2px}
+[data-ck-reopen]:focus-visible{outline:2px solid var(--cg-focus,var(--ck-fg));outline-offset:2px}
 [data-ck-reopen] svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes cookie-banner-pop{from{opacity:0;transform:scale(0.5)}}
 @container (min-width:760px){[data-ck-main]{grid-template-columns:28px minmax(0,1fr) auto;align-items:center;padding:20px 24px}[data-ck-buttons]{grid-column:auto;flex-wrap:nowrap}[data-ck-list]{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 24px}[data-ck-save-row]{padding:16px 24px 22px}[data-cookie-banner][data-layout='card'] [data-ck-main]{grid-template-columns:28px minmax(0,1fr)}[data-cookie-banner][data-layout='card'] [data-ck-buttons]{grid-column:1 / -1;flex-wrap:wrap}[data-cookie-banner][data-layout='card'] [data-ck-list]{grid-template-columns:minmax(0,1fr);margin:0 20px}}

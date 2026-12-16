@@ -74,6 +74,11 @@ export default function MorphingNavbar({
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
+      const root = rootRef.current;
+      if (root?.contains(document.activeElement)) {
+        const trigger = root.querySelector('button[aria-expanded="true"]');
+        trigger?.focus();
+      }
       setMenu(-1);
       setMobile(false);
     };

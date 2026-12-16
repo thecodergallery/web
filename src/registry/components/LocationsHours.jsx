@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useId, useEffect, useState } from 'react';
 import './LocationsHours.css';
 
 /**
@@ -92,7 +92,9 @@ export default function LocationsHours({
   accent = '#92D4B0',
   className = '',
 }) {
-  const [sel, setSel] = useState(0);
+  const id = useId();
+  const [selection, setSel] = useState(0);
+  const sel = Math.min(selection, locations.length - 1);
   const [now, setNow] = useState(null); // set after mount so the server and browser agree
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export default function LocationsHours({
     };
   }, []);
 
-  const loc = locations[Math.min(sel, locations.length - 1)];
+  const loc = locations[sel];
   if (!loc) return null;
   const today = now ? (now.getDay() + 6) % 7 : -1;
   const st = now ? status(loc.hours, now, days, twelveHour, openLabel, closedLabel) : null;
@@ -158,9 +160,7 @@ export default function LocationsHours({
                       data-on={on || undefined}
                       transform={`translate(${x} ${y})`}
                       onClick={() => setSel(i)}
-                      role="button"
-                      tabIndex={-1}
-                      aria-label={l.name}
+                      aria-hidden="true"
                     >
                       {on && <circle className="locations-hours__pulse" r="10" />}
                       <path
@@ -182,12 +182,26 @@ export default function LocationsHours({
 
           <div className="locations-hours__side">
             {locations.length > 1 && (
-              <div className="locations-hours__tabs" role="tablist" aria-label="Locations">
+              <div className="locations-hours__tabs" role="tablist" aria-label="Locations"
+                onKeyDown={(event) => {
+                  const count = locations.length;
+                  let next = sel;
+                  switch (event.key) {
+                    case 'Home': next = 0; break;
+                    case 'End': next = count - 1; break;
+                    case 'ArrowLeft': next = (sel + count - 1) % count; break;
+                    case 'ArrowRight': next = (sel + 1) % count; break;
+                    default: return;
+                  }
+                  event.preventDefault();
+                  setSel(next);
+                  event.currentTarget.querySelectorAll('button')[next]?.focus();
+                }}>
                 {locations.map((l, i) => (
                   <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     key={l.name}
                     type="button"
-                    role="tab"
+                    role="tab" id={id + '-tab-' + i} aria-controls={id + '-panel'} tabIndex={i === sel ? 0 : -1}
                     className="locations-hours__tab"
                     aria-selected={i === sel}
                     onClick={() => setSel(i)}
@@ -199,7 +213,7 @@ export default function LocationsHours({
               </div>
             )}
 
-            <div className="locations-hours__card" key={sel} role="tabpanel">
+            <div className="locations-hours__card" key={sel} role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + sel}>
               <div className="locations-hours__status" data-open={st?.open || undefined}>
                 <span className="locations-hours__led" aria-hidden="true" />
                 {st ? st.text : 'Opening hours'}

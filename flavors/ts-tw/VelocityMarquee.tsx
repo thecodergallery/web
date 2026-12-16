@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useSyncExternalStore, useEffect, useRef, type ReactNode } from 'react';
 
 
 /**
@@ -27,6 +27,7 @@ export default function VelocityMarquee({
   gap = 40,
   className = '',
 }: VelocityMarqueeProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const opts = useRef({ speed, velocityFactor, direction, pauseOnHover });
@@ -38,6 +39,10 @@ export default function VelocityMarquee({
     const track = trackRef.current;
     const wrap = wrapRef.current;
     if (!track || !wrap) return;
+    if (reduced) {
+      track.style.transform = 'none';
+      return;
+    }
     let x = 0;
     let boost = 0;
     let dir = 1;
@@ -51,7 +56,6 @@ export default function VelocityMarquee({
     wrap.addEventListener('pointerenter', onEnter);
     wrap.addEventListener('pointerleave', onLeave);
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const tick = (now: number) => {
       const o = opts.current;
@@ -64,7 +68,7 @@ export default function VelocityMarquee({
       boost += ((Math.abs(dy) * o.velocityFactor) / 20 - boost) * 0.08;
 
       const base = o.direction === 'left' ? 1 : -1;
-      const paused = (o.pauseOnHover && hovered) || still;
+      const paused = o.pauseOnHover && hovered;
       const v = paused ? 0 : o.speed * (1 + boost) * base * dir;
 
       const half = track.scrollWidth / 2; // the content is rendered twice
@@ -83,7 +87,7 @@ export default function VelocityMarquee({
       wrap.removeEventListener('pointerenter', onEnter);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   const copy = (key: 'a' | 'b') => (
     <div className="flex flex-none items-center" key={key} aria-hidden={key === 'b'} style={{ gap, paddingRight: gap }}>
@@ -99,4 +103,12 @@ export default function VelocityMarquee({
       </div>
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

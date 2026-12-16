@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore, useEffect, useRef } from 'react';
 import './GlyphField.css';
 
 /**
@@ -17,6 +17,7 @@ export default function GlyphField({
   className = '',
   children,
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({});
@@ -28,7 +29,7 @@ export default function GlyphField({
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -125,6 +126,7 @@ export default function GlyphField({
       return [e.clientX - r.left, e.clientY - r.top];
     };
     const onMove = (e) => {
+      if (reduced) return;
       [mouse.x, mouse.y] = local(e);
       mouse.on = true;
       start();
@@ -159,7 +161,7 @@ export default function GlyphField({
       wrap.removeEventListener('pointerleave', onLeave);
       wrap.removeEventListener('pointerdown', onDown);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`glyph-field ${className}`}>
@@ -167,4 +169,12 @@ export default function GlyphField({
       {children && <div className="glyph-field__content">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

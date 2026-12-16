@@ -6,13 +6,13 @@ const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #23104c);--nf-fg:var(
 @keyframes not-found-page-rise{from{opacity:0;transform:translateY(0.3em)}}
 @keyframes not-found-page-draw{to{stroke-dashoffset:0}}
 @keyframes not-found-page-orbit{to{transform:rotate(360deg)}}
-[data-nf-search]:focus-within{border-color:var(--nf-accent)}
+[data-nf-search]:focus-within{outline:2px solid var(--cg-focus,var(--nf-fg));outline-offset:2px;border-color:var(--cg-focus,var(--nf-fg))}
 [data-nf-input]{font:inherit;font-size:16px}
 [data-nf-input]:focus,[data-nf-input]:focus-visible{outline:none}
 [data-nf-input]::placeholder{color:var(--nf-muted)}
 [data-nf-go]{font:inherit;font-size:14px;font-weight:600}
 [data-nf-go]:hover{background:var(--nf-line)}
-[data-nf-go]:focus-visible{outline:2px solid var(--nf-accent);outline-offset:2px}
+[data-nf-go]:focus-visible{outline:2px solid var(--cg-focus,var(--nf-fg));outline-offset:2px}
 [data-nf-primary],[data-nf-secondary]{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:transform 0.2s,background 0.2s}
 [data-nf-primary] span{transition:transform 0.25s}
 [data-nf-primary]:hover span{transform:translateX(-3px)}
@@ -20,7 +20,7 @@ const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #23104c);--nf-fg:var(
 [data-nf-primary]:hover,[data-nf-secondary]:hover{transform:translateY(-2px)}
 [data-nf-primary]:focus-visible,[data-nf-secondary]:focus-visible{outline:2px solid var(--nf-fg);outline-offset:3px}
 [data-nf-link]:hover{text-decoration-color:var(--nf-accent)}
-[data-nf-link]:focus-visible{outline:2px solid var(--nf-accent);outline-offset:3px;border-radius:4px}
+[data-nf-link]:focus-visible{outline:2px solid var(--cg-focus,var(--nf-fg));outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){[data-nf-digit],[data-nf-zero]{transform:none;animation:none;transition:none}[data-nf-o]{animation:none;stroke-dashoffset:0}[data-nf-moon-path]{animation:none}}
 [data-not-found-page][data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(ellipse at bottom,#763599,transparent 75%)),var(--cg-decoration, radial-gradient(#ffa1dd66 1px,transparent 1.5px)); background-size: auto,26px 26px;}`;
 
@@ -96,10 +96,18 @@ export default function NotFoundPage({
     >
       <style>{STYLES}</style>
       <div className="flex flex-col items-center w-full max-w-[760px] mx-auto p-[clamp(56px,8cqi,96px)_clamp(20px,5cqi,56px)] text-center">
-        <p
-          className="flex items-center justify-center gap-[0.04em] m-[0_0_clamp(16px,3cqi,28px)] [font-size:clamp(7rem,30cqi,15rem)] font-bold leading-[0.8] tracking-[-0.06em]"
-          aria-label={`Error ${code}`}
-        >
+        <p className="flex items-center justify-center gap-[0.04em] m-[0_0_clamp(16px,3cqi,28px)] [font-size:clamp(7rem,30cqi,15rem)] font-bold leading-[0.8] tracking-[-0.06em]">
+          <span
+            style={{
+              position: 'absolute',
+              width: 1,
+              height: 1,
+              padding: 0,
+              overflow: 'hidden',
+              clipPath: 'inset(50%)',
+              whiteSpace: 'nowrap',
+            }}
+          >{`Error ${code}`}</span>
           <span
             data-nf-digit=""
             className="inline-block [transform:translate(calc(var(--nf-x)_*_-14px),calc(var(--nf-y)_*_-10px))] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)] [animation:not-found-page-rise_0.8s_cubic-bezier(0.2,0.8,0.2,1)_backwards]"

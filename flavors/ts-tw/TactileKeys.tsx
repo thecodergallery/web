@@ -114,7 +114,7 @@ export default function TactileKeys({
           key={i}
           type="button"
           data-tk-key=""
-          className="relative h-[var(--tk-size)] cursor-pointer touch-manipulation rounded-[calc(var(--tk-size)*0.2)] border-0 bg-[var(--tk-color)] p-0 text-[length:calc(var(--tk-size)*0.34)] font-semibold text-[var(--tk-text)] [font-family:inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--tk-color)] focus-visible:outline-offset-[calc(var(--tk-depth)_+_3px)]"
+          className="relative h-[var(--tk-size)] cursor-pointer touch-manipulation rounded-[calc(var(--tk-size)*0.2)] border-0 bg-[var(--tk-color)] p-0 text-[length:calc(var(--tk-size)*0.34)] font-semibold text-[var(--tk-text)] [font-family:inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--cg-focus,var(--cg-fg,CanvasText))] focus-visible:outline-offset-[calc(var(--tk-depth)_+_3px)]"
           data-down={down.has(i) || undefined}
           style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
             width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,

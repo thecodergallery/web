@@ -106,7 +106,7 @@
 
 .changelog__pill:focus-visible,
 .changelog__nav-item:focus-visible {
-  outline: 2px solid var(--cl-accent);
+  outline: 2px solid var(--cg-focus,var(--cl-fg));
   outline-offset: 2px;
 }
 

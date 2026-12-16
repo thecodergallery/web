@@ -106,7 +106,7 @@
 }
 
 .booking-widget__service:focus-visible {
-  outline: 2px solid var(--bk-accent);
+  outline: 2px solid var(--cg-focus,var(--bk-fg));
   outline-offset: 2px;
 }
 
@@ -206,7 +206,7 @@
 }
 
 .booking-widget__arrow:focus-visible {
-  outline: 2px solid var(--bk-accent);
+  outline: 2px solid var(--cg-focus,var(--bk-fg));
   outline-offset: 2px;
 }
 
@@ -288,7 +288,7 @@
 }
 
 .booking-widget__day:focus-visible {
-  outline: 2px solid var(--bk-accent);
+  outline: 2px solid var(--cg-focus,var(--bk-fg));
   outline-offset: 1px;
 }
 
@@ -360,7 +360,7 @@
 }
 
 .booking-widget__slot:focus-visible {
-  outline: 2px solid var(--bk-accent);
+  outline: 2px solid var(--cg-focus,var(--bk-fg));
   outline-offset: 2px;
 }
 
@@ -523,7 +523,7 @@
 }
 
 .booking-widget__ghost:focus-visible {
-  outline: 2px solid var(--bk-accent);
+  outline: 2px solid var(--cg-focus,var(--bk-fg));
   outline-offset: 2px;
 }
 

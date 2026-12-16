@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
 const CASES: [number, number][][] = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
@@ -51,6 +51,7 @@ export default function ContourCTA({
   accent = '#CAFA69',
   className = '',
 }: ContourCTAProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ levels, speed });
@@ -66,7 +67,7 @@ export default function ContourCTA({
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!card || !canvas || !ctx) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -173,6 +174,7 @@ export default function ContourCTA({
     redraw.current = draw;
 
     const onMove = (e: PointerEvent) => {
+      if (reduced) return;
       const r = card.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -200,7 +202,7 @@ export default function ContourCTA({
       card.removeEventListener('pointermove', onMove);
       card.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw at once when the theme changes the line colour
   useEffect(() => {
@@ -219,7 +221,7 @@ export default function ContourCTA({
         </div>
         <div className="flex flex-wrap gap-3">
           {primaryLabel && (
-            <a className="group inline-flex h-[54px] items-center gap-2.5 rounded-full border border-transparent bg-[var(--cc-ink)] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
+            <a className="group inline-flex h-[54px] items-center gap-2.5 rounded-full border border-transparent bg-[var(--cc-ink)] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
               {primaryLabel}
               <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                 →
@@ -227,7 +229,7 @@ export default function ContourCTA({
             </a>
           )}
           {secondaryLabel && (
-            <a className="inline-flex h-[54px] items-center rounded-full border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
+            <a className="inline-flex h-[54px] items-center rounded-full border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
               {secondaryLabel}
             </a>
           )}
@@ -235,4 +237,12 @@ export default function ContourCTA({
       </div>
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

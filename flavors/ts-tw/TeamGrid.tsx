@@ -5,9 +5,9 @@ const STYLES = `[data-team-grid]{--tg-bg:var(--cg-bg, #121210);--tg-fg:var(--cg-
 [data-tg-filter]{font:inherit;font-size:14px}
 [data-tg-filter]:hover{border-color:var(--tg-fg)}
 [data-tg-filter][aria-pressed='true']{border-color:var(--tg-fg);background:var(--tg-fg);color:var(--tg-bg)}
-[data-tg-filter]:focus-visible{outline:2px solid var(--tg-accent);outline-offset:3px}
+[data-tg-filter]:focus-visible{outline:2px solid var(--cg-focus,var(--tg-fg));outline-offset:3px}
 [data-tg-link],[data-tg-hiring]{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
-[data-tg-link]:focus-visible,[data-tg-hiring]:focus-visible{outline:2px solid var(--tg-accent);outline-offset:4px;border-radius:18px}
+[data-tg-link]:focus-visible,[data-tg-hiring]:focus-visible{outline:2px solid var(--cg-focus,var(--tg-fg));outline-offset:4px;border-radius:18px}
 [data-tg-card]:hover [data-tg-tile]{transform:translateY(-6px)}
 [data-tg-card]:hover [data-tg-initials]{transform:translateY(-6px) scale(1.06);transform-origin:left bottom}
 [data-tg-card]:hover [data-tg-photo]{filter:none}

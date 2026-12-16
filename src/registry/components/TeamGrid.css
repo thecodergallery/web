@@ -85,7 +85,7 @@
 }
 
 .team-grid__filter:focus-visible {
-  outline: 2px solid var(--tg-accent);
+  outline: 2px solid var(--cg-focus,var(--tg-fg));
   outline-offset: 3px;
 }
 
@@ -113,7 +113,7 @@
 
 .team-grid__link:focus-visible,
 .team-grid__hiring:focus-visible {
-  outline: 2px solid var(--tg-accent);
+  outline: 2px solid var(--cg-focus,var(--tg-fg));
   outline-offset: 4px;
   border-radius: 18px;
 }

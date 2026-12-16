@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useId, useEffect, useState, type CSSProperties } from 'react';
 
 const STYLES = `[data-locations-hours]{--lh-bg:var(--cg-bg, #121210);--lh-fg:var(--cg-fg, #ece8df);--lh-muted:var(--cg-muted, rgba(236,232,223,0.62));--lh-line:var(--cg-border, rgba(236,232,223,0.14));--lh-card:var(--cg-card, #1b1b18);--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:var(--cg-ink, #121210)}
 [data-locations-hours][data-theme='light']{--lh-bg:var(--cg-bg, #ebf7ed);--lh-fg:var(--cg-fg, #184028);--lh-muted:var(--cg-muted, rgba(18,18,16,0.62));--lh-line:var(--cg-border, rgba(18,18,16,0.12));--lh-card:var(--cg-card, #ffffff);--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
@@ -148,7 +148,9 @@ export default function LocationsHours({
   accent = '#92D4B0',
   className = '',
 }: LocationsHoursProps) {
-  const [sel, setSel] = useState(0);
+  const id = useId();
+  const [selection, setSel] = useState(0);
+  const sel = Math.min(selection, locations.length - 1);
   const [now, setNow] = useState<Date | null>(null); // set after mount so the server and browser agree
 
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function LocationsHours({
     };
   }, []);
 
-  const loc = locations[Math.min(sel, locations.length - 1)];
+  const loc = locations[sel];
   if (!loc) return null;
   const today = now ? (now.getDay() + 6) % 7 : -1;
   const st = now ? status(loc.hours, now, days, twelveHour, openLabel, closedLabel) : null;
@@ -227,9 +229,7 @@ export default function LocationsHours({
                       data-on={on || undefined}
                       transform={`translate(${x} ${y})`}
                       onClick={() => setSel(i)}
-                      role="button"
-                      tabIndex={-1}
-                      aria-label={l.name}
+                      aria-hidden="true"
                     >
                       {on && (
                         <circle
@@ -246,7 +246,7 @@ export default function LocationsHours({
                       <circle data-lh-dot="" className="[fill:var(--lh-muted)]" cy="-17" r="3.6" />
                       {on && (
                         <text
-                          className="[fill:var(--lh-fg)] [font-size:11px] font-semibold [paint-order:stroke] [stroke:var(--lh-land)] [stroke-width:4px] [stroke-linejoin:round] [animation:lh-in_0.5s_0.5s_both]"
+                          className="[fill:var(--lh-fg)] [font-size:11px] font-semibold [paint-order:stroke] [stroke:var(--lh-land)] [stroke-width:4px] [stroke-linejoin:round] motion-reduce:animate-none [animation:lh-in_0.5s_0.5s_both]"
                           y="-34"
                           textAnchor="middle"
                         >
@@ -262,12 +262,26 @@ export default function LocationsHours({
 
           <div className="flex flex-col gap-[14px] min-w-[0]">
             {locations.length > 1 && (
-              <div className="flex gap-[8px] overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Locations">
+              <div className="flex gap-[8px] overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Locations"
+                onKeyDown={(event) => {
+                  const count = locations.length;
+                  let next = sel;
+                  switch (event.key) {
+                    case 'Home': next = 0; break;
+                    case 'End': next = count - 1; break;
+                    case 'ArrowLeft': next = (sel + count - 1) % count; break;
+                    case 'ArrowRight': next = (sel + 1) % count; break;
+                    default: return;
+                  }
+                  event.preventDefault();
+                  setSel(next);
+                  event.currentTarget.querySelectorAll('button')[next]?.focus();
+                }}>
                 {locations.map((l, i) => (
                   <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     key={l.name}
                     type="button"
-                    role="tab"
+                    role="tab" id={id + '-tab-' + i} aria-controls={id + '-panel'} tabIndex={i === sel ? 0 : -1}
                     data-lh-tab=""
                     className="flex flex-col items-start gap-[2px] flex-none p-[10px_16px] [border:1px_solid_var(--lh-line)] rounded-[16px] bg-transparent text-inherit [font:inherit] text-left cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
                     aria-selected={i === sel}
@@ -281,9 +295,9 @@ export default function LocationsHours({
             )}
 
             <div
-              className="flex flex-col p-[clamp(22px,3cqi,32px)] [border:1px_solid_var(--lh-line)] rounded-[24px] bg-[var(--lh-card)] [animation:lh-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_both]"
+              className="flex flex-col p-[clamp(22px,3cqi,32px)] [border:1px_solid_var(--lh-line)] rounded-[24px] bg-[var(--lh-card)] motion-reduce:animate-none [animation:lh-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_both]"
               key={sel}
-              role="tabpanel"
+              role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + sel}
             >
               <div
                 data-lh-status=""

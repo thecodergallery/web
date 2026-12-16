@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState } from 'react';
 
 const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:!?-&/';
 
@@ -92,6 +92,7 @@ export default function DepartureBoardHero({
   height = '100svh', // min height of the section
   className = '',
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const ref = useRef(null);
   const [active, setActive] = useState(false);
   const [index, setIndex] = useState(0);
@@ -115,11 +116,11 @@ export default function DepartureBoardHero({
   }, []);
 
   useEffect(() => {
-    if (!active || list.length < 2) return undefined;
+    if (reduced || !active || list.length < 2) return undefined;
     // the longest a tile can take to land, plus the hold
     const id = setTimeout(() => setIndex((i) => (i + 1) % list.length), CHARSET.length * stepMs + interval);
     return () => clearTimeout(id);
-  }, [active, index, list.length, stepMs, interval]);
+  }, [reduced, active, index, list.length, stepMs, interval]);
 
   return (
     <section
@@ -182,7 +183,7 @@ export default function DepartureBoardHero({
           <div className="flex flex-wrap gap-3">
             {primaryLabel && (
               <a
-                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--dh-accent)] px-6 text-[15px] font-medium text-[var(--cg-ink,#121210)] no-underline transition-colors duration-200 hover:bg-[var(--dh-fg)] hover:text-[color:var(--dh-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--dh-accent)]"
+                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--dh-accent)] px-6 text-[15px] font-medium text-[var(--cg-ink,#121210)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--dh-fg)] hover:text-[color:var(--dh-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -196,7 +197,7 @@ export default function DepartureBoardHero({
             )}
             {secondaryLabel && (
               <a
-                className="inline-flex h-[50px] items-center rounded-full border border-[color:var(--dh-line)] px-6 text-[15px] font-medium text-[color:inherit] no-underline transition-colors duration-200 hover:border-[color:var(--dh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--dh-accent)]"
+                className="inline-flex h-[50px] items-center rounded-full border border-[color:var(--dh-line)] px-6 text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--dh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))]"
                 href={secondaryHref}
               >
                 {secondaryLabel}
@@ -207,4 +208,12 @@ export default function DepartureBoardHero({
       </div>
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

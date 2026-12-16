@@ -118,7 +118,7 @@
 }
 
 .terminal-hero__btn:focus-visible {
-  outline: 2px solid var(--th-accent);
+  outline: 2px solid var(--cg-focus,var(--th-fg));
   outline-offset: 3px;
 }
 

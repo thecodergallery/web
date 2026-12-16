@@ -94,7 +94,7 @@
 }
 
 .faq-stack__contact:focus-visible {
-  outline: 2px solid var(--fs-accent);
+  outline: 2px solid var(--cg-focus,var(--fs-fg));
   outline-offset: 3px;
 }
 
@@ -129,7 +129,7 @@
 }
 
 .faq-stack__q button:focus-visible {
-  outline: 2px solid var(--fs-accent);
+  outline: 2px solid var(--cg-focus,var(--fs-fg));
   outline-offset: 4px;
   border-radius: 6px;
 }

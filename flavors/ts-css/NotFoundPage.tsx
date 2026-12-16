@@ -100,7 +100,8 @@ export default function NotFoundPage({
       onPointerLeave={rest}
     >
       <div className="not-found-page__inner">
-        <p className="not-found-page__code" aria-label={`Error ${code}`}>
+        <p className="not-found-page__code">
+          <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{`Error ${code}`}</span>
           <span className="not-found-page__digit" aria-hidden="true">
             {a}
           </span>

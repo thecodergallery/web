@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore, useEffect, useRef } from 'react';
 import './VelocityMarquee.css';
 
 /**
@@ -14,6 +14,7 @@ export default function VelocityMarquee({
   gap = 40, // px between items
   className = '',
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const trackRef = useRef(null);
   const opts = useRef({});
@@ -24,6 +25,10 @@ export default function VelocityMarquee({
   useEffect(() => {
     const track = trackRef.current;
     const wrap = wrapRef.current;
+    if (reduced) {
+      track.style.transform = 'none';
+      return;
+    }
     let x = 0;
     let boost = 0;
     let dir = 1;
@@ -37,7 +42,6 @@ export default function VelocityMarquee({
     wrap.addEventListener('pointerenter', onEnter);
     wrap.addEventListener('pointerleave', onLeave);
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const tick = (now) => {
       const o = opts.current;
@@ -50,7 +54,7 @@ export default function VelocityMarquee({
       boost += ((Math.abs(dy) * o.velocityFactor) / 20 - boost) * 0.08;
 
       const base = o.direction === 'left' ? 1 : -1;
-      const paused = (o.pauseOnHover && hovered) || still;
+      const paused = o.pauseOnHover && hovered;
       const v = paused ? 0 : o.speed * (1 + boost) * base * dir;
 
       const half = track.scrollWidth / 2; // the content is rendered twice
@@ -69,7 +73,7 @@ export default function VelocityMarquee({
       wrap.removeEventListener('pointerenter', onEnter);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   const copy = (key) => (
     <div className="velocity-marquee__group" key={key} aria-hidden={key === 'b'} style={{ gap, paddingRight: gap }}>
@@ -85,4 +89,12 @@ export default function VelocityMarquee({
       </div>
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

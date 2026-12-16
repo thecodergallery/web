@@ -245,7 +245,7 @@
 }
 
 .orbit-hero__btn:focus-visible {
-  outline: 2px solid var(--oh-accent);
+  outline: 2px solid var(--cg-focus,var(--oh-fg));
   outline-offset: 3px;
 }
 

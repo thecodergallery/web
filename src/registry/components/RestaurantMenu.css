@@ -101,7 +101,7 @@
 }
 
 .restaurant-menu__tab:focus-visible {
-  outline: 2px solid var(--rm-accent);
+  outline: 2px solid var(--cg-focus,var(--rm-fg));
   outline-offset: 2px;
 }
 
@@ -153,7 +153,7 @@
 }
 
 .restaurant-menu__filter:focus-visible {
-  outline: 2px solid var(--rm-accent);
+  outline: 2px solid var(--cg-focus,var(--rm-fg));
   outline-offset: 2px;
 }
 

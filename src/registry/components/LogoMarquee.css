@@ -170,6 +170,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-marquee__logo,
+  .logo-marquee__mark {
+    transition: none;
+  }
+  .logo-marquee__logo:hover .logo-marquee__mark {
+    transform: none;
+  }
   .logo-marquee__track {
     flex-wrap: wrap;
     justify-content: center;

@@ -147,7 +147,9 @@
 }
 
 .not-found-page__search:focus-within {
-  border-color: var(--nf-accent);
+  outline: 2px solid var(--cg-focus,var(--nf-fg));
+  outline-offset: 2px;
+  border-color: var(--cg-focus,var(--nf-fg));
 }
 
 .not-found-page__search-icon {
@@ -199,7 +201,7 @@
 }
 
 .not-found-page__go:focus-visible {
-  outline: 2px solid var(--nf-accent);
+  outline: 2px solid var(--cg-focus,var(--nf-fg));
   outline-offset: 2px;
 }
 
@@ -299,7 +301,7 @@
 }
 
 .not-found-page__link:focus-visible {
-  outline: 2px solid var(--nf-accent);
+  outline: 2px solid var(--cg-focus,var(--nf-fg));
   outline-offset: 3px;
   border-radius: 4px;
 }

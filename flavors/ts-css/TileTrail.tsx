@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useSyncExternalStore, useEffect, useRef, type ReactNode } from 'react';
 import './TileTrail.css';
 
 /**
@@ -34,6 +34,7 @@ export default function TileTrail({
   className = '',
   children,
 }: TileTrailProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ color, cellSize, gap, duration, brush, grid });
@@ -115,6 +116,7 @@ export default function TileTrail({
     };
 
     const onMove = (e: PointerEvent) => {
+      if (reduced) return;
       const rect = wrap.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -154,7 +156,7 @@ export default function TileTrail({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw the grid when its look changes while idle
   useEffect(() => {
@@ -168,4 +170,12 @@ export default function TileTrail({
       {children && <div className="tile-trail__content">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

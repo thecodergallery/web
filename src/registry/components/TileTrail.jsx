@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore, useEffect, useRef } from 'react';
 import './TileTrail.css';
 
 /**
@@ -17,6 +17,7 @@ export default function TileTrail({
   className = '',
   children,
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({});
@@ -97,6 +98,7 @@ export default function TileTrail({
     };
 
     const onMove = (e) => {
+      if (reduced) return;
       const rect = wrap.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -136,7 +138,7 @@ export default function TileTrail({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw the grid when its look changes while idle
   useEffect(() => {
@@ -150,4 +152,12 @@ export default function TileTrail({
       {children && <div className="tile-trail__content">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

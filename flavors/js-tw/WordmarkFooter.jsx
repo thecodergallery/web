@@ -5,7 +5,7 @@ const STYLES = `[data-wordmark-footer]{--wf-bg:var(--cg-bg, #14284a);--wf-fg:var
 @container (min-width:720px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 [data-wordmark-footer] a{color:inherit;text-decoration:none;transition:color .2s}
 [data-wordmark-footer] a:hover{color:var(--wf-accent)}
-[data-wordmark-footer] a:focus-visible{outline:2px solid var(--wf-accent);outline-offset:3px;border-radius:3px}
+[data-wordmark-footer] a:focus-visible{outline:2px solid var(--cg-focus,var(--wf-fg));outline-offset:3px;border-radius:3px}
 [data-wf-word]{font-size:calc((100cqi - 5cqi) / (var(--wf-n) * .58))}
 [data-wf-letter]{color:color-mix(in srgb,var(--wf-accent) var(--wf-t,0%),var(--wf-fg));transform:translateY(calc(var(--wf-up,0) * -1em));will-change:transform}`;
 

@@ -5,10 +5,10 @@ const STYLES = `[data-gallery-masonry]{--gm-bg:var(--cg-bg, #121210);--gm-fg:var
 [data-gm-filter]{font:inherit;font-size:14px}
 [data-gm-filter]:hover{color:var(--gm-fg)}
 [data-gm-filter][data-on]{border-color:var(--gm-accent);background:var(--gm-accent);color:var(--cg-ink, #121210)}
-[data-gm-filter]:focus-visible{outline:2px solid var(--gm-accent);outline-offset:2px}
+[data-gm-filter]:focus-visible{outline:2px solid var(--cg-focus,var(--gm-fg));outline-offset:2px}
 [data-gm-item]{animation:gallery-masonry-in 0.55s cubic-bezier(0.2,0.8,0.2,1) backwards;animation-delay:calc(var(--gm-i) * 50ms)}
 @keyframes gallery-masonry-in{from{opacity:0;transform:translateY(16px) scale(0.98)}to{opacity:1;transform:none}}
-[data-gm-tile]:focus-visible{outline:2px solid var(--gm-accent);outline-offset:3px}
+[data-gm-tile]:focus-visible{outline:2px solid var(--cg-focus,var(--gm-fg));outline-offset:3px}
 [data-gm-art],[data-gm-img]{display:block;width:100%;height:100%;object-fit:cover;transition:transform 0.7s cubic-bezier(0.2,0.8,0.2,1)}
 [data-gm-tile]:hover [data-gm-art],[data-gm-tile]:hover [data-gm-img]{transform:scale(1.05)}
 [data-gm-tile]:hover [data-gm-caption],[data-gm-tile]:focus-visible [data-gm-caption]{opacity:1;transform:none}
@@ -18,7 +18,7 @@ const STYLES = `[data-gallery-masonry]{--gm-bg:var(--cg-bg, #121210);--gm-fg:var
 @keyframes gallery-masonry-fade{from{opacity:0}to{opacity:1}}
 [data-gm-nav]{font:inherit;font-size:15px}
 [data-gm-nav]:hover{background:var(--gm-soft)}
-[data-gm-nav]:focus-visible{outline:2px solid var(--gm-accent);outline-offset:2px}
+[data-gm-nav]:focus-visible{outline:2px solid var(--cg-focus,var(--gm-fg));outline-offset:2px}
 @container (min-width:760px){[data-gm-grid]{column-count:var(--gm-desktop);column-gap:18px}[data-gm-item]{margin-bottom:18px}[data-gm-head]{flex-direction:row;align-items:flex-end;justify-content:space-between}[data-gm-filters]{justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){[data-gm-item],[data-gm-dialog][open],[data-gm-view]{animation:none}[data-gm-art],[data-gm-img],[data-gm-caption]{transition:none}}`;
 

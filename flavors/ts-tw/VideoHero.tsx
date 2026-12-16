@@ -20,7 +20,7 @@ const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg
 [data-vh-film]{font:inherit;font-size:15px;font-weight:500}
 [data-vh-film]:hover [data-vh-film-icon]{border-color:var(--vh-accent);background:var(--vh-accent);color:var(--vh-ink)}
 [data-vh-stat]{animation:vh-fade 0.8s both;animation-delay:calc(0.9s + var(--vh-i) * 100ms)}
-[data-vh-toggle]:focus-visible{outline:2px solid var(--vh-accent);outline-offset:3px}
+[data-vh-toggle]:focus-visible{outline:2px solid var(--cg-focus,var(--vh-fg));outline-offset:3px}
 [data-vh-ring-fill][data-scene]{animation:vh-ring 11s linear infinite}
 @keyframes vh-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @container (max-width:520px){[data-vh-stat]:nth-child(n + 3){display:none}}

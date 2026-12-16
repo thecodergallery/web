@@ -10,7 +10,7 @@ const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(-
 [data-services-grid][data-in] [data-sg-card]{animation:sg-rise 0.8s cubic-bezier(0.2,0.8,0.2,1) both;animation-delay:calc(var(--sg-i) * 80ms)}
 @keyframes sg-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 [data-sg-card]:hover{border-color:color-mix(in srgb,var(--sg-accent) 55%,transparent)}
-[data-sg-card]:focus-visible{outline:2px solid var(--sg-accent);outline-offset:3px}
+[data-sg-card]:focus-visible{outline:2px solid var(--cg-focus,var(--sg-fg));outline-offset:3px}
 [data-sg-card][data-featured]{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
 [data-sg-card]:hover [data-sg-glow]{opacity:1}
 [data-sg-card][data-featured] [data-sg-glow]{background:var(--cg-decoration, radial-gradient(420px circle at var(--sg-x) var(--sg-y),rgba(255,255,255,0.35),transparent 60%))}

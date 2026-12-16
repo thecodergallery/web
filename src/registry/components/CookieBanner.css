@@ -176,7 +176,7 @@
 .cookie-banner__ghost:focus-visible,
 .cookie-banner__accept:focus-visible,
 .cookie-banner__link:focus-visible {
-  outline: 2px solid var(--ck-accent);
+  outline: 2px solid var(--cg-focus,var(--ck-fg));
   outline-offset: 2px;
 }
 
@@ -249,7 +249,7 @@
 }
 
 .cookie-banner__switch:focus-visible {
-  outline: 2px solid var(--ck-accent);
+  outline: 2px solid var(--cg-focus,var(--ck-fg));
   outline-offset: 2px;
 }
 
@@ -301,7 +301,7 @@
 }
 
 .cookie-banner__reopen:focus-visible {
-  outline: 2px solid var(--ck-accent);
+  outline: 2px solid var(--cg-focus,var(--ck-fg));
   outline-offset: 2px;
 }
 

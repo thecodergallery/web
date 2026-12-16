@@ -195,7 +195,7 @@ export default function ProductRevealHero({
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {primaryLabel && (
               <a
-                className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--rh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--rh-bg)] no-underline transition-colors duration-200 hover:bg-[var(--rh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--rh-accent)]"
+                className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--rh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--rh-bg)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--rh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -209,7 +209,7 @@ export default function ProductRevealHero({
             )}
             {secondaryLabel && (
               <a
-                className="inline-flex h-12 items-center rounded-full border border-[color:var(--rh-line)] px-[22px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors duration-200 hover:border-[color:var(--rh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--rh-accent)]"
+                className="inline-flex h-12 items-center rounded-full border border-[color:var(--rh-line)] px-[22px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--rh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))]"
                 href={secondaryHref}
               >
                 {secondaryLabel}

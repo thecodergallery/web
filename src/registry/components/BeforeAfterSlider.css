@@ -145,7 +145,7 @@
 }
 
 .before-after__handle:focus-visible {
-  outline: 2px solid var(--ba-fg);
+  outline: 2px solid var(--cg-focus,var(--cg-ink,#121210)); box-shadow:0 0 0 6px #fff;
   outline-offset: 3px;
 }
 

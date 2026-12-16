@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore, useEffect, useRef } from 'react';
 
 /**
  * DotMatrix — a halftone grid of dots. A slow wave breathes through it
@@ -17,6 +17,7 @@ export default function DotMatrix({
   className = '',
   children,
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({ color, gap, dotSize, radius, wave, speed });
@@ -29,7 +30,7 @@ export default function DotMatrix({
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!wrap || !canvas || !ctx) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -118,6 +119,7 @@ export default function DotMatrix({
     resize();
 
     const onMove = (e) => {
+      if (reduced) return;
       const r = wrap.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -145,7 +147,7 @@ export default function DotMatrix({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div
@@ -157,4 +159,12 @@ export default function DotMatrix({
       {children && <div className="relative h-full">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

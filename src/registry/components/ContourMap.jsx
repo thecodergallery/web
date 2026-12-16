@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore, useEffect, useRef } from 'react';
 import './ContourMap.css';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
@@ -21,6 +21,7 @@ export default function ContourMap({
   className = '',
   children,
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({});
@@ -32,7 +33,7 @@ export default function ContourMap({
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -141,6 +142,7 @@ export default function ContourMap({
     resize();
 
     const onMove = (e) => {
+      if (reduced) return;
       const r = wrap.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -168,7 +170,7 @@ export default function ContourMap({
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, []);
+  }, [reduced]);
 
   return (
     <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`contour-map ${className}`}>
@@ -176,4 +178,12 @@ export default function ContourMap({
       {children && <div className="contour-map__content">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

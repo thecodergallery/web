@@ -5,11 +5,11 @@ const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #121210);--rm-fg:var
 [data-rm-tab]{font:inherit;font-size:15px;font-weight:500}
 [data-rm-tab]:hover{color:var(--rm-fg)}
 [data-rm-tab][data-on]{color:var(--cg-ink, #121210)}
-[data-rm-tab]:focus-visible{outline:2px solid var(--rm-accent);outline-offset:2px}
+[data-rm-tab]:focus-visible{outline:2px solid var(--cg-focus,var(--rm-fg));outline-offset:2px}
 [data-rm-filter]{font:inherit;font-size:13px}
 [data-rm-filter]:hover{color:var(--rm-fg)}
 [data-rm-filter][data-on]{border-color:var(--rm-accent);background:var(--rm-soft);color:var(--rm-fg)}
-[data-rm-filter]:focus-visible{outline:2px solid var(--rm-accent);outline-offset:2px}
+[data-rm-filter]:focus-visible{outline:2px solid var(--cg-focus,var(--rm-fg));outline-offset:2px}
 [data-rm-filter][data-on] [data-rm-filter-dot]{border-color:var(--rm-accent);background:var(--rm-accent)}
 [data-rm-item]{animation:restaurant-menu-in 0.5s cubic-bezier(0.2,0.8,0.2,1) backwards;animation-delay:calc(var(--rm-i) * 45ms)}
 @keyframes restaurant-menu-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}

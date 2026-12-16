@@ -106,7 +106,7 @@
 }
 
 .odometer-pricing__switch button:focus-visible {
-  outline: 2px solid var(--op-accent);
+  outline: 2px solid var(--cg-focus,var(--op-fg));
   outline-offset: 2px;
 }
 

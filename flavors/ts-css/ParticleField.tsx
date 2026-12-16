@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useSyncExternalStore, useEffect, useRef, type ReactNode } from 'react';
 import './ParticleField.css';
 
 /**
@@ -34,6 +34,7 @@ export default function ParticleField({
   className = '',
   children,
 }: ParticleFieldProps) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ color, linkDistance, speed, mouseRadius });
@@ -70,7 +71,10 @@ export default function ParticleField({
       canvas.height = Math.round(h * dpr);
       if (!parts.length) seed();
     };
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (reduced) tick();
+    });
     ro.observe(wrap);
     resize();
 
@@ -91,8 +95,8 @@ export default function ParticleField({
 
     let raf = 0;
     const tick = () => {
-      raf = requestAnimationFrame(tick);
-      if (!visible) return;
+      if (!reduced) raf = requestAnimationFrame(tick);
+      if (!visible && !reduced) return;
       const { color: fallback, linkDistance, speed, mouseRadius } = opts.current;
       const color = getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || fallback;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -100,23 +104,25 @@ export default function ParticleField({
       ctx.fillStyle = color;
       ctx.strokeStyle = color;
 
-      for (const p of parts) {
-        if (mouseRadius > 0) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const d = Math.hypot(dx, dy);
-          if (d < mouseRadius && d > 0) {
-            const f = (1 - d / mouseRadius) * 1.6;
-            p.x += (dx / d) * f;
-            p.y += (dy / d) * f;
+      if (!reduced) {
+        for (const p of parts) {
+          if (mouseRadius > 0) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const d = Math.hypot(dx, dy);
+            if (d < mouseRadius && d > 0) {
+              const f = (1 - d / mouseRadius) * 1.6;
+              p.x += (dx / d) * f;
+              p.y += (dy / d) * f;
+            }
           }
+          p.x += p.vx * speed;
+          p.y += p.vy * speed;
+          if (p.x < 0) p.x += w;
+          if (p.x > w) p.x -= w;
+          if (p.y < 0) p.y += h;
+          if (p.y > h) p.y -= h;
         }
-        p.x += p.vx * speed;
-        p.y += p.vy * speed;
-        if (p.x < 0) p.x += w;
-        if (p.x > w) p.x -= w;
-        if (p.y < 0) p.y += h;
-        if (p.y > h) p.y -= h;
       }
 
       ctx.lineWidth = 1;
@@ -142,16 +148,23 @@ export default function ParticleField({
       }
       ctx.globalAlpha = 1;
     };
+    const observer = reduced ? new MutationObserver(() => tick()) : null;
+    if (observer) {
+      for (let el: HTMLElement | null = wrap; el; el = el.parentElement) {
+        observer.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+      }
+    }
     raf = requestAnimationFrame(tick);
 
     return () => {
+      observer?.disconnect();
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
     };
-  }, [count]);
+  }, [count, reduced]);
 
   return (
     <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`particle-field ${className}`}>
@@ -159,4 +172,12 @@ export default function ParticleField({
       {children && <div className="particle-field__content">{children}</div>}
     </div>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

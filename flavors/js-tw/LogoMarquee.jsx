@@ -18,7 +18,7 @@ const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #121210);--lm-fg:var(--
 [data-lm-logo][data-look='5'] [data-lm-name]{font-weight:500;letter-spacing:-0.03em;text-transform:lowercase}
 [data-lm-logo][data-look='5'] [data-lm-mark]{height:0.4em;border-radius:1em 1em 0 0}
 @keyframes lm-scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){[data-lm-track]{flex-wrap:wrap;justify-content:center;width:auto;animation:none}[data-lm-logo][aria-hidden]{display:none}}`;
+@media (prefers-reduced-motion:reduce){[data-lm-logo],[data-lm-mark]{transition:none}[data-lm-logo]:hover [data-lm-mark]{transform:none}[data-lm-track]{flex-wrap:wrap;justify-content:center;width:auto;animation:none}[data-lm-logo][aria-hidden]{display:none}}`;
 
 /**
  * LogoMarquee — a "trusted by" section. Company wordmarks glide past in one

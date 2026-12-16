@@ -98,7 +98,7 @@ export default function FAQStack({
           )}
           {contactLabel && (
             <a
-              className="group mt-7 inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[var(--fs-fg)] px-[22px] text-[15px] font-medium text-[color:var(--fs-bg)] no-underline transition-colors duration-200 hover:bg-[var(--fs-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--fs-accent)]"
+              className="group mt-7 inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[var(--fs-fg)] px-[22px] text-[15px] font-medium text-[color:var(--fs-bg)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--fs-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--fs-fg))]"
               href={contactHref}
             >
               {contactLabel}
@@ -120,7 +120,7 @@ export default function FAQStack({
                   <button
                     style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     type="button"
-                    className="group flex w-full cursor-pointer items-center gap-[18px] border-0 bg-transparent px-0 py-6 text-left font-[inherit] text-[clamp(1.0625rem,1.8cqi,1.3125rem)] font-medium tracking-[-0.01em] text-inherit focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fs-accent)]"
+                    className="group flex w-full cursor-pointer items-center gap-[18px] border-0 bg-transparent px-0 py-6 text-left font-[inherit] text-[clamp(1.0625rem,1.8cqi,1.3125rem)] font-medium tracking-[-0.01em] text-inherit focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--cg-focus,var(--fs-fg))]"
                     id={`${id}-q${i}`}
                     aria-expanded={on}
                     aria-controls={`${id}-a${i}`}

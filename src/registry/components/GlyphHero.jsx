@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState } from 'react';
 import './GlyphHero.css';
 
 /**
@@ -26,6 +26,7 @@ export default function GlyphHero({
   height = '100svh', // min height of the section
   className = '',
 }) {
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({});
@@ -40,7 +41,7 @@ export default function GlyphHero({
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = reduced;
 
     // smooth 3D value noise, so the field drifts like smoke instead of stripes
     const perm = new Uint8Array(256);
@@ -203,6 +204,7 @@ export default function GlyphHero({
       return [e.clientX - r.left, e.clientY - r.top];
     };
     const onMove = (e) => {
+      if (reduced) return;
       if (e.pointerType === 'touch') return;
       [mouse.x, mouse.y] = local(e);
       if (!mouse.on && mouse.f < 0.05) {
@@ -242,7 +244,7 @@ export default function GlyphHero({
       wrap.removeEventListener('pointerleave', onLeave);
       wrap.removeEventListener('pointerdown', onDown);
     };
-  }, []);
+  }, [reduced]);
 
   // redraw at once when the theme or accent changes the glyph colour
   useEffect(() => {
@@ -301,4 +303,12 @@ export default function GlyphHero({
       </div>
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

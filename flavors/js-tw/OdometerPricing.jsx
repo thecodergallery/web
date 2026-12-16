@@ -13,7 +13,7 @@ const STYLES = `[data-odometer-pricing]{--op-bg:var(--cg-bg, #121210);--op-fg:va
 [data-odometer-pricing] h2 {font-weight: 700; letter-spacing: -.06em;}`;
 
 const SWITCH =
-  'relative inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border-0 bg-transparent px-5 font-[inherit] text-sm font-medium text-[color:var(--op-muted)] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--op-accent)] aria-pressed:text-[color:var(--op-bg)]';
+  'relative inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border-0 bg-transparent px-5 font-[inherit] text-sm font-medium text-[color:var(--op-muted)] transition-colors focus-visible:transition-none duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cg-focus,var(--op-fg))] aria-pressed:text-[color:var(--op-bg)]';
 
 const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
@@ -217,7 +217,7 @@ export default function OdometerPricing({
                 </div>
                 {p.cta && (
                   <a
-                    className={`mt-[26px] grid h-12 place-items-center rounded-full border text-[15px] font-medium no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--op-pfg)] ${p.featured ? 'border-[var(--cg-ink,#121210)] bg-[var(--cg-ink,#121210)] text-[color:var(--op-accent)] hover:bg-[#2a2a26]' : 'border-[color:var(--op-pline)] text-inherit hover:border-[color:var(--op-pfg)]'}`}
+                    className={`mt-[26px] grid h-12 place-items-center rounded-full border text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--op-pfg)] ${p.featured ? 'border-[var(--cg-ink,#121210)] bg-[var(--cg-ink,#121210)] text-[color:var(--op-accent)] hover:bg-[#2a2a26]' : 'border-[color:var(--op-pline)] text-inherit hover:border-[color:var(--op-pfg)]'}`}
                     href={p.href || '#'}
                   >
                     {p.cta}

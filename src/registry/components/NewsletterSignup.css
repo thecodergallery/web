@@ -90,7 +90,9 @@
 }
 
 .newsletter-signup__field:focus-within {
-  border-color: var(--nl-accent);
+  outline: 2px solid var(--cg-focus,var(--nl-fg));
+  outline-offset: 2px;
+  border-color: var(--cg-focus,var(--nl-fg));
 }
 
 .newsletter-signup__field[data-bad] {
