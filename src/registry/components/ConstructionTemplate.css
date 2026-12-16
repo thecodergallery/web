@@ -12,8 +12,13 @@
   --ct-accent-ink: color-mix(in srgb, var(--ct-accent) 82%, #000);
   --ct-photo-ink: #f4f2ee;
   --ct-blueprint: #0f2f5c;
-  --ct-sans: 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
-  --ct-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Shared typography: --cg-font-display sets headings and large figures, --cg-font-body everything else. */
+  --ct-sans: var(--cg-font-body, 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif);
+  --ct-display: var(
+    --cg-font-display,
+    var(--cg-font-body, 'Archivo', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif)
+  );
+  --ct-mono: var(--cg-font-body, 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
   --ct-gutter: clamp(16px, 2.6cqi, 48px);
   --ct-max: 1840px;
   --ct-pad: max(var(--ct-gutter), calc((100cqi - var(--ct-max)) / 2));
@@ -172,7 +177,7 @@
 }
 
 .construction-template .ct-h2 {
-  font: 650 clamp(44px, 6.6cqi, 128px) / 0.88 var(--ct-sans);
+  font: 650 clamp(44px, 6.6cqi, 128px) / 0.88 var(--ct-display);
   font-stretch: 62.5%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
@@ -346,7 +351,7 @@
   align-items: center;
   gap: 12px;
   justify-self: start;
-  font: 700 18px/1 var(--ct-sans);
+  font: 700 18px/1 var(--ct-display);
   font-stretch: 112%;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -506,7 +511,7 @@
   gap: 18px;
   padding: 4px 0;
   border-bottom: 1px solid var(--ct-line);
-  font: 650 clamp(44px, 9cqi, 112px) / 1 var(--ct-sans);
+  font: 650 clamp(44px, 9cqi, 112px) / 1 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
   opacity: 0;
@@ -616,7 +621,7 @@
 .construction-template .ct-hero__title {
   display: flex;
   flex-direction: column;
-  font: 680 clamp(56px, 10.4cqi, 240px) / 0.84 var(--ct-sans);
+  font: 680 clamp(56px, 10.4cqi, 240px) / 0.84 var(--ct-display);
   font-stretch: 62.5%;
   letter-spacing: -0.012em;
   text-transform: uppercase;
@@ -792,7 +797,7 @@
   border-left: 1px solid var(--ct-line);
 }
 .construction-template .ct-hero__stats dd {
-  font: 650 clamp(40px, 4.8cqi, 92px) / 0.9 var(--ct-sans);
+  font: 650 clamp(40px, 4.8cqi, 92px) / 0.9 var(--ct-display);
   font-stretch: 62.5%;
   font-variant-numeric: tabular-nums;
 }
@@ -822,7 +827,7 @@
   border-left: 1px solid var(--ct-line);
 }
 .construction-template .ct-creds b {
-  font: 700 22px/1 var(--ct-sans);
+  font: 700 22px/1 var(--ct-display);
   font-stretch: 85%;
   letter-spacing: 0.01em;
 }
@@ -911,7 +916,7 @@
   border-left: 1px solid var(--ct-line);
 }
 .construction-template .ct-fact dd {
-  font: 650 clamp(56px, 6.8cqi, 140px) / 0.86 var(--ct-sans);
+  font: 650 clamp(56px, 6.8cqi, 140px) / 0.86 var(--ct-display);
   font-stretch: 62.5%;
   font-variant-numeric: tabular-nums;
 }
@@ -978,7 +983,7 @@
   writing-mode: vertical-rl;
   rotate: 180deg;
   translate: -50% 0;
-  font: 650 clamp(22px, 1.8cqi, 30px) / 1 var(--ct-sans);
+  font: 650 clamp(22px, 1.8cqi, 30px) / 1 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1008,7 +1013,7 @@
     translate 0.9s var(--ct-ease) 0.35s;
 }
 .construction-template .ct-col__body h3 {
-  font: 650 clamp(34px, 3.4cqi, 64px) / 0.9 var(--ct-sans);
+  font: 650 clamp(34px, 3.4cqi, 64px) / 0.9 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
 }
@@ -1066,7 +1071,7 @@
 }
 .construction-template .ct-block__title h3 {
   margin-top: 12px;
-  font: 650 clamp(32px, 3cqi, 56px) / 0.9 var(--ct-sans);
+  font: 650 clamp(32px, 3cqi, 56px) / 0.9 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
 }
@@ -1204,7 +1209,7 @@
 }
 .construction-template .ct-card h3 {
   margin-top: 18px;
-  font: 650 clamp(26px, 2.3cqi, 42px) / 0.95 var(--ct-sans);
+  font: 650 clamp(26px, 2.3cqi, 42px) / 0.95 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
 }
@@ -1420,7 +1425,7 @@
   color: var(--ct-accent-ink);
 }
 .construction-template .ct-steps h3 {
-  font: 650 clamp(22px, 2cqi, 36px) / 1 var(--ct-sans);
+  font: 650 clamp(22px, 2cqi, 36px) / 1 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
 }
@@ -1591,7 +1596,7 @@
 }
 .construction-template .ct-safety__count {
   margin-top: clamp(20px, 2.4cqi, 40px);
-  font: 680 clamp(120px, 15cqi, 300px) / 0.8 var(--ct-sans);
+  font: 680 clamp(120px, 15cqi, 300px) / 0.8 var(--ct-display);
   font-stretch: 62.5%;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.015em;
@@ -1599,7 +1604,7 @@
 }
 .construction-template .ct-safety__line {
   margin-top: 18px;
-  font: 650 clamp(24px, 2.4cqi, 42px) / 1 var(--ct-sans);
+  font: 650 clamp(24px, 2.4cqi, 42px) / 1 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
 }
@@ -1645,7 +1650,7 @@
 .construction-template .ct-words__mark {
   grid-column: 1 / 3;
   grid-row: 1 / 3;
-  font: 700 clamp(140px, 16cqi, 300px) / 0.7 var(--ct-sans);
+  font: 700 clamp(140px, 16cqi, 300px) / 0.7 var(--ct-display);
   font-stretch: 62.5%;
   color: var(--ct-accent);
 }
@@ -1942,7 +1947,7 @@
   margin-top: 6px;
 }
 .construction-template .ct-calc__total dd {
-  font: 680 clamp(34px, 3.2cqi, 60px) / 1 var(--ct-sans);
+  font: 680 clamp(34px, 3.2cqi, 60px) / 1 var(--ct-display);
   font-stretch: 62.5%;
   color: var(--ct-accent-ink);
 }
@@ -1987,7 +1992,7 @@
   gap: 18px;
 }
 .construction-template .ct-sheet--done h3 {
-  font: 650 clamp(36px, 3.6cqi, 64px) / 0.92 var(--ct-sans);
+  font: 650 clamp(36px, 3.6cqi, 64px) / 0.92 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
 }
@@ -2040,7 +2045,7 @@
 }
 .construction-template .ct-foot__cta h2 {
   max-width: 18ch;
-  font: 680 clamp(52px, 8cqi, 170px) / 0.86 var(--ct-sans);
+  font: 680 clamp(52px, 8cqi, 170px) / 0.86 var(--ct-display);
   font-stretch: 62.5%;
   text-transform: uppercase;
   padding-bottom: 0.06em;
@@ -2116,7 +2121,7 @@
 }
 .construction-template .ct-wordmark text {
   fill: var(--ct-fg);
-  font: 800 100px/1 var(--ct-sans);
+  font: 800 100px/1 var(--ct-display);
   font-stretch: 125%;
   letter-spacing: -0.02em;
   text-transform: uppercase;
