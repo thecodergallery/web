@@ -402,9 +402,12 @@ function useFonts(on) {
 function useNow() {
   const [now, setNow] = useState(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return now;
 }
@@ -684,6 +687,7 @@ const tabId = (s) => `lb-tab-${s.replace(/\W+/g, '-')}`;
 export default function LocalBusinessTemplate({
   brand = 'Olive & Ash',
   theme = 'dark',
+  decoration = 'default',
   accent = '#C3CE6C',
   fonts = true,
   scrollContainer,
@@ -776,7 +780,10 @@ export default function LocalBusinessTemplate({
   const active = dishes[Math.min(dish, dishes.length - 1)];
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const handle = slug(brand);
   const email = `tables@${handle}.com`;
   const links = [
@@ -792,7 +799,7 @@ export default function LocalBusinessTemplate({
       ref={root}
       className={`local-business-template ${className}`}
       data-theme={theme}
-      style={{ '--lb-accent': accent, '--lb-on-accent': inkOn(accent) }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': inkOn(accent) }}
     >
       <div className="lb-topbar">
         <span className="lb-status" data-open={status.open ? 'true' : 'false'}>

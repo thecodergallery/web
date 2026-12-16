@@ -69,8 +69,8 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setP(1);
-      return;
+      const frame = requestAnimationFrame(() => setP(1));
+      return () => cancelAnimationFrame(frame);
     }
     let raf = 0;
     const io = new IntersectionObserver(
@@ -224,7 +224,7 @@ export default function CaseStudyShowcase({
   className = '',
 }: CaseStudyShowcaseProps) {
   return (
-    <section className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ '--csh-accent': accent } as CSSProperties}>
+    <section className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="case-showcase__inner">
         <header className="case-showcase__head">
           <div>

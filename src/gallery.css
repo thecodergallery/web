@@ -1849,3 +1849,13 @@ body:has(.quick-search[open]) {
   scrollbar-width: thin;
   scrollbar-color: rgb(128 128 128 / 0.45) transparent;
 }
+
+/* Preview the same inherited tokens on every component without changing its props. */
+.lib-stage[data-cg-palette] {
+  --cg-bg: #101318;
+  --cg-fg: #f8fafc;
+  --cg-muted: #b1bccb;
+  --cg-card: #1a202b;
+  --cg-border: #354052;
+  --cg-accent: #72e6bd;
+}

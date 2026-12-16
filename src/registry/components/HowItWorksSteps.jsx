@@ -94,7 +94,7 @@ export default function HowItWorksSteps({
   }, [scrollContainer, steps.length]);
 
   return (
-    <section className={`how-it-works ${className}`} data-theme={theme} style={{ '--hw-accent': accent }}>
+    <section className={`how-it-works ${className}`} data-theme={theme} style={{ '--hw-accent': `var(--cg-accent, ${accent})` }}>
       <div className="how-it-works__inner">
         <header className="how-it-works__head">
           {eyebrow && <span className="how-it-works__eyebrow">{eyebrow}</span>}

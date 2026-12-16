@@ -1,18 +1,18 @@
 .stats-band {
-  --sb-bg: #163bcd;
-  --sb-fg: #ffffff;
-  --sb-muted: rgba(236, 232, 223, 0.62);
-  --sb-line: rgba(236, 232, 223, 0.14);
+  --sb-bg: var(--cg-bg, #163bcd);
+  --sb-fg: var(--cg-fg, #ffffff);
+  --sb-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --sb-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   container-type: inline-size;
   background: var(--sb-bg);
   color: var(--sb-fg);
 }
 
 .stats-band[data-theme='light'] {
-  --sb-bg: #f4f1ea;
-  --sb-fg: #121210;
-  --sb-muted: rgba(18, 18, 16, 0.62);
-  --sb-line: rgba(18, 18, 16, 0.12);
+  --sb-bg: var(--cg-bg, #f4f1ea);
+  --sb-fg: var(--cg-fg, #121210);
+  --sb-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --sb-line: var(--cg-border, rgba(18, 18, 16, 0.12));
 }
 
 .stats-band__inner {
@@ -133,4 +133,4 @@
 }
 
 .stats-band h2 {font-weight: 750; letter-spacing: -.065em;}
-.stats-band[data-theme='dark'] {--sb-muted: #c6d8ff; --sb-line: #ffffff40;}
+.stats-band[data-theme='dark'] {--sb-muted: var(--cg-muted, #c6d8ff); --sb-line: var(--cg-border, #ffffff40);}

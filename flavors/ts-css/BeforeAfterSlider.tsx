@@ -106,7 +106,11 @@ export default function BeforeAfterSlider({
   const [pos, setPos] = useState(clamp(start));
   const [dragging, setDragging] = useState(false);
 
-  useEffect(() => setPos(clamp(start)), [start]);
+  const [previous, remember] = useState(start);
+  if (previous !== start) {
+    remember(start);
+    setPos(clamp(start));
+  }
 
   useEffect(() => {
     const el = frame.current;
@@ -167,7 +171,7 @@ export default function BeforeAfterSlider({
   };
 
   return (
-    <section className={`before-after ${className}`} data-theme={theme} style={{ '--ba-accent': accent } as CSSProperties}>
+    <section className={`before-after ${className}`} data-theme={theme} style={{ '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="before-after__inner">
         <header className="before-after__head">
           {eyebrow && <span className="before-after__eyebrow">{eyebrow}</span>}

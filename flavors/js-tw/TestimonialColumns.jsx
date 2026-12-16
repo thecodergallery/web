@@ -1,9 +1,9 @@
-const STYLES = `[data-testimonial-columns]{--tc-bg:#121210;--tc-fg:#ece8df;--tc-muted:rgba(236,232,223,.62);--tc-line:rgba(236,232,223,.12);--tc-card:#1a1a17;--tc-tone:#2c2c27}
-[data-testimonial-columns][data-theme=light]{--tc-bg:#fff1d9;--tc-fg:#402516;--tc-muted:rgba(18,18,16,.62);--tc-line:rgba(18,18,16,.1);--tc-card:#fbfaf6;--tc-tone:#e4dfd4}
+import { useRef, useState, useEffect } from 'react';
+
+const STYLES = `[data-testimonial-columns]{--tc-bg:var(--cg-bg, #121210);--tc-fg:var(--cg-fg, #ece8df);--tc-muted:var(--cg-muted, rgba(236,232,223,.62));--tc-line:var(--cg-border, rgba(236,232,223,.12));--tc-card:var(--cg-card, #1a1a17);--tc-tone:#2c2c27}
+[data-testimonial-columns][data-theme=light]{--tc-bg:var(--cg-bg, #fff1d9);--tc-fg:var(--cg-fg, #402516);--tc-muted:var(--cg-muted, rgba(18,18,16,.62));--tc-line:var(--cg-border, rgba(18,18,16,.1));--tc-card:var(--cg-card, #fbfaf6);--tc-tone:#e4dfd4}
 [data-tc-wall]{-webkit-mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 56px,#000 calc(100% - 56px),transparent)}
-[data-tc-col="1"],[data-tc-col="2"]{display:none}
-@container (min-width:640px){[data-tc-wall]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-tc-col="1"]{display:block}}
-@container (min-width:760px){[data-tc-wall]{grid-template-columns:repeat(3,minmax(0,1fr))}[data-tc-col="2"]{display:block}}
+[data-tc-wall]{grid-template-columns:repeat(var(--tc-columns),minmax(0,1fr))}
 [data-tc-track]{animation:testimonial-columns-up var(--tc-turn) linear infinite}
 [data-tc-col="1"] [data-tc-track]{animation-duration:calc(var(--tc-turn) * 1.25);animation-direction:reverse}
 [data-tc-col="2"] [data-tc-track]{animation-duration:calc(var(--tc-turn) * .85)}
@@ -75,6 +75,7 @@ export default function TestimonialColumns({
     },
     { quote: 'The keyboard shortcuts alone saved me an hour a week.', name: 'Maya Patel', role: 'Developer, Orbitly' },
   ],
+  columns = 3,
   duration = 40, // seconds for one loop of the first column
   wallHeight = 620, // px
   theme = 'light', // 'dark' | 'light'
@@ -82,15 +83,33 @@ export default function TestimonialColumns({
   className = '',
 }) {
   // deal the quotes out, one per column in turn
-  const cols = [[], [], []];
-  testimonials.forEach((t, i) => cols[i % 3].push(t));
+  const root = useRef(null);
+  const [capacity, setCapacity] = useState(1);
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      setCapacity(width < 640 ? 1 : width < 760 ? 2 : Infinity);
+    });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+  const count = Math.max(1, Math.min(Math.floor(columns) || 1, capacity, testimonials.length));
+  const cols = Array.from({ length: count }, () => []);
+  testimonials.forEach((t, i) => cols[i % count].push(t));
 
   return (
     <section
+      ref={root}
       data-testimonial-columns=""
       className={`bg-[var(--tc-bg)] text-[color:var(--tc-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--tc-accent': accent, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` }}
+      style={{
+        '--tc-columns': count,
+        '--tc-accent': `var(--cg-accent, ${accent})`,
+        '--tc-turn': `${Math.max(6, duration)}s`,
+        '--tc-wall': `${wallHeight}px`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">

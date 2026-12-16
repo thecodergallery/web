@@ -16,11 +16,12 @@ function read(): string[] {
 export function useFavorites() {
   const [favs, setFavs] = useState<string[]>([]);
   useEffect(() => {
-    setFavs(read());
     const sync = () => setFavs(read());
+    const frame = requestAnimationFrame(sync);
     window.addEventListener(EVENT, sync);
     window.addEventListener('storage', sync);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener(EVENT, sync);
       window.removeEventListener('storage', sync);
     };

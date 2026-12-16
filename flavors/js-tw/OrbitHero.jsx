@@ -18,8 +18,8 @@ const ICONS = {
   bell: <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4" />,
 };
 
-const STYLES = `[data-orbit-hero]{--oh-bg:#0c0924;--oh-fg:#ffffff;--oh-muted:rgba(236,232,223,.64);--oh-line:rgba(236,232,223,.12);--oh-tile:#1c1c19}
-[data-orbit-hero][data-theme=light]{--oh-bg:#f4f1ea;--oh-fg:#121210;--oh-muted:rgba(18,18,16,.64);--oh-line:rgba(18,18,16,.12);--oh-tile:#fbfaf6}
+const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0c0924);--oh-fg:var(--cg-fg, #ffffff);--oh-muted:var(--cg-muted, rgba(236,232,223,.64));--oh-line:var(--cg-border, rgba(236,232,223,.12));--oh-tile:var(--cg-card, #1c1c19)}
+[data-orbit-hero][data-theme=light]{--oh-bg:var(--cg-bg, #f4f1ea);--oh-fg:var(--cg-fg, #121210);--oh-muted:var(--cg-muted, rgba(18,18,16,.64));--oh-line:var(--cg-border, rgba(18,18,16,.12));--oh-tile:var(--cg-card, #fbfaf6)}
 [data-oh-stage]{--oh-r0:max(250px,28cqi);--oh-gap:max(86px,11cqi);--oh-tile-size:clamp(42px,4.4cqi,56px)}
 [data-oh-ring]{--oh-r:var(--oh-r0);--oh-spin:var(--oh-turn);width:calc(var(--oh-r) * 2);height:calc(var(--oh-r) * 2);margin:calc(var(--oh-r) * -1) 0 0 calc(var(--oh-r) * -1);animation:orbit-hero-spin var(--oh-spin) linear infinite}
 [data-oh-ring="1"]{--oh-r:calc(var(--oh-r0) + var(--oh-gap));--oh-spin:calc(var(--oh-turn) * 1.5);animation-direction:reverse}
@@ -33,7 +33,7 @@ const STYLES = `[data-orbit-hero]{--oh-bg:#0c0924;--oh-fg:#ffffff;--oh-muted:rgb
 [data-oh-stage]:has([data-oh-item]:hover) :is([data-oh-ring],[data-oh-item]){animation-play-state:paused}
 @keyframes orbit-hero-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){[data-oh-ring],[data-oh-item]{animation:none}}
-[data-orbit-hero][data-theme='dark'] {--oh-tile: #272046; --oh-line: #ab92ff4a; background-image: radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%),radial-gradient(#bbafff55 1px,transparent 1.4px); background-size: 100% 100%,39px 39px;}
+[data-orbit-hero][data-theme='dark'] {--oh-tile: var(--cg-card, #272046); --oh-line: var(--cg-border, #ab92ff4a); background-image: var(--cg-decoration, radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%)),var(--cg-decoration, radial-gradient(#bbafff55 1px,transparent 1.4px)); background-size: 100% 100%,39px 39px;}
 [data-orbit-hero] [data-oh-item] {box-shadow: 0 0 28px #8869ff33;}`;
 
 /**
@@ -71,6 +71,7 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B398FF',
   height = '100svh', // min height of the section
   className = '',
@@ -90,7 +91,12 @@ export default function OrbitHero({
       data-orbit-hero=""
       className={`relative flex min-h-[var(--oh-h,100svh)] items-center overflow-hidden bg-[var(--oh-bg)] text-[color:var(--oh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--oh-accent': accent, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--oh-accent': `var(--cg-accent, ${accent})`,
+        '--oh-h': height,
+        '--oh-turn': `${Math.max(4, duration)}s`,
+      }}
     >
       <style>{STYLES}</style>
       <div data-oh-stage className="pointer-events-none absolute inset-0" aria-hidden="true">

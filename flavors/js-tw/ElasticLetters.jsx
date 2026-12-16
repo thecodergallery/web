@@ -19,7 +19,9 @@ export default function ElasticLetters({
   const wrapRef = useRef(null);
   const letters = useRef([]);
   const opts = useRef({ radius, strength, stiffness, damping });
-  opts.current = { radius, strength, stiffness, damping };
+  useEffect(() => {
+    opts.current = { radius, strength, stiffness, damping };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -117,11 +119,16 @@ export default function ElasticLetters({
   }, [text]);
 
   let k = 0;
-  letters.current = [];
+
   const words = text.split(' ');
 
   return (
-    <Tag ref={wrapRef} className={`relative m-0 ${className}`} aria-label={text}>
+    <Tag
+      ref={wrapRef}
+      style={{ color: 'var(--cg-fg, revert-layer)' }}
+      className={`relative m-0 ${className}`}
+      aria-label={text}
+    >
       {words.map((word, wi) => (
         <span key={wi} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">

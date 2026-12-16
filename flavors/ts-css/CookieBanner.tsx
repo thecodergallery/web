@@ -88,9 +88,11 @@ export default function CookieBanner({
       saved = null;
     }
     if (saved) {
-      setChoice((c) => ({ ...c, ...saved }));
-      setState('done');
-      return;
+      const frame = requestAnimationFrame(() => {
+        setChoice((c) => ({ ...c, ...saved }));
+        setState('done');
+      });
+      return () => cancelAnimationFrame(frame);
     }
     const t = setTimeout(() => setState('in'), delay);
     return () => clearTimeout(t);
@@ -119,7 +121,7 @@ export default function CookieBanner({
       data-theme={theme}
       data-layout={layout}
       data-fixed={fixed || undefined}
-      style={{ '--ck-accent': accent } as CSSProperties}
+      style={{ '--ck-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       {(state === 'in' || state === 'out') && (
         <div className="cookie-banner__panel" role="dialog" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} data-state={state}>

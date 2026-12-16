@@ -21,12 +21,14 @@ export default function ContactSection({
     { label: 'Phone', value: '+1 (604) 555 0142', href: 'tel:+16045550142' },
     { label: 'Studio', value: '210 Water Street, Vancouver' },
   ],
+  fields = /** @type {{name:string, type?:string, label:string, required?:boolean}[] | undefined} */ (undefined),
   topics = ['New project', 'Partnership', 'Press', 'Something else'],
   submitLabel = 'Send message',
   successTitle = 'Message sent.',
   successText = "Thanks for writing. We'll get back to you within one working day.",
   onSubmit,
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFA9CA',
   className = '',
 }) {
@@ -41,8 +43,13 @@ export default function ContactSection({
     if (status === 'sending') return;
     setStatus('sending');
     try {
-      if (onSubmit) await onSubmit({ ...values, topic });
-      else await new Promise((r) => setTimeout(r, 1100));
+      if (onSubmit) {
+        if (fields) {
+          const data = new FormData(e.currentTarget);
+          const custom = Object.fromEntries(fields.map(field => [field.name, String(data.get(field.name) ?? '')]));
+          await onSubmit({ ...EMPTY, topic, ...custom });
+        } else await onSubmit({ ...values, topic });
+      } else await new Promise((r) => setTimeout(r, 1100));
       setStatus('sent');
       setValues(EMPTY);
     } catch {
@@ -51,7 +58,7 @@ export default function ContactSection({
   };
 
   return (
-    <section className={`contact-section ${className}`} data-theme={theme} style={{ '--cs-accent': accent }}>
+    <section className={`contact-section ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` }}>
       <div className="contact-section__inner">
         <div className="contact-section__side">
           {eyebrow && <span className="contact-section__eyebrow">{eyebrow}</span>}
@@ -111,6 +118,18 @@ export default function ContactSection({
                   ))}
                 </fieldset>
               )}
+              {fields ? fields.map(field => (
+                <label key={field.name} style={{display:'grid',gap:8}}>
+                  <span>{field.label}</span>
+                  {field.type === 'textarea' ? (
+                    <textarea name={field.name} required={field.required} rows={4}
+                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                  ) : (
+                    <input name={field.name} type={field.type || 'text'} required={field.required}
+                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                  )}
+                </label>
+              )) : <>
               <div className="contact-section__row">
                 <label className="contact-section__field">
                   <input
@@ -150,6 +169,7 @@ export default function ContactSection({
                 />
                 <span className="contact-section__label">Your message</span>
               </label>
+              </>}
               <div className="contact-section__actions">
                 <button type="submit" className="contact-section__submit" data-state={status}>
                   <span className="contact-section__submit-label">

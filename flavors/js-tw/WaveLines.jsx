@@ -19,7 +19,9 @@ export default function WaveLines({
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({ color, lines, amplitude, speed, lineWidth, radius });
-  opts.current = { color, lines, amplitude, speed, lineWidth, radius };
+  useEffect(() => {
+    opts.current = { color, lines, amplitude, speed, lineWidth, radius };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -38,7 +40,8 @@ export default function WaveLines({
 
     const draw = () => {
       const { color, lines, amplitude, speed, lineWidth, radius } = opts.current;
-      const ink = color === 'currentColor' ? getComputedStyle(wrap).color : color;
+      const style = getComputedStyle(wrap);
+      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = ink;

@@ -88,6 +88,7 @@ export default function RestaurantMenu({
   buttonLabel = 'Book a table',
   buttonHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#F2AA6C',
   className = '',
 }) {
@@ -121,7 +122,7 @@ export default function RestaurantMenu({
   };
 
   return (
-    <section className={`restaurant-menu ${className}`} data-theme={theme} style={{ '--rm-accent': accent }}>
+    <section className={`restaurant-menu ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` }}>
       <div className="restaurant-menu__inner">
         <header className="restaurant-menu__head">
           {eyebrow && <span className="restaurant-menu__eyebrow">{eyebrow}</span>}

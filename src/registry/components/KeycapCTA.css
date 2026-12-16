@@ -1,7 +1,7 @@
 .keycap-cta {
-  --kc-bg: #121210;
-  --kc-fg: #ece8df;
-  --kc-muted: rgba(236, 232, 223, 0.62);
+  --kc-bg: var(--cg-bg, #121210);
+  --kc-fg: var(--cg-fg, #ece8df);
+  --kc-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
   --kc-key: #ece8df;
   --kc-key-text: #121210;
   container-type: inline-size;
@@ -10,9 +10,9 @@
 }
 
 .keycap-cta[data-theme='light'] {
-  --kc-bg: #d7e1eb;
-  --kc-fg: #1b2736;
-  --kc-muted: rgba(18, 18, 16, 0.62);
+  --kc-bg: var(--cg-bg, #d7e1eb);
+  --kc-fg: var(--cg-fg, #1b2736);
+  --kc-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
   --kc-key: #1b1b18;
   --kc-key-text: #ece8df;
 }

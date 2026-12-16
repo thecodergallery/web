@@ -58,6 +58,7 @@ export default function SignInPanel({
   onSubmit,
   onProvider,
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B69AFF',
   className = '',
 }) {
@@ -69,7 +70,11 @@ export default function SignInPanel({
   const [status, setStatus] = useState('idle');
   const [q, setQ] = useState(0);
 
-  useEffect(() => setMode(initialMode), [initialMode]);
+  const [previous, remember] = useState(initialMode);
+  if (previous !== initialMode) {
+    remember(initialMode);
+    setMode(initialMode);
+  }
 
   useEffect(() => {
     if (quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -107,7 +112,7 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section className={`sign-in-panel ${className}`} data-theme={theme} style={{ '--si-accent': accent }}>
+    <section className={`sign-in-panel ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` }}>
       <div className="sign-in-panel__inner">
         <div className="sign-in-panel__card">
           <aside className="sign-in-panel__art">

@@ -1,3 +1,4 @@
+import { useRef, useState, useEffect } from 'react';
 import './TestimonialColumns.css';
 
 /**
@@ -58,6 +59,7 @@ export default function TestimonialColumns({
     },
     { quote: 'The keyboard shortcuts alone saved me an hour a week.', name: 'Maya Patel', role: 'Developer, Orbitly' },
   ],
+  columns = 3,
   duration = 40, // seconds for one loop of the first column
   wallHeight = 620, // px
   theme = 'light', // 'dark' | 'light'
@@ -65,14 +67,26 @@ export default function TestimonialColumns({
   className = '',
 }) {
   // deal the quotes out, one per column in turn
-  const cols = [[], [], []];
-  testimonials.forEach((t, i) => cols[i % 3].push(t));
+  const root = useRef(null);
+  const [capacity, setCapacity] = useState(1);
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      setCapacity(width < 640 ? 1 : width < 760 ? 2 : Infinity);
+    });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+  const count = Math.max(1, Math.min(Math.floor(columns) || 1, capacity, testimonials.length));
+  const cols = Array.from({ length: count }, () => []);
+  testimonials.forEach((t, i) => cols[i % count].push(t));
 
   return (
-    <section
+    <section ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}
-      style={{ '--tc-accent': accent, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` }}
+      style={{ '--tc-columns': count, '--tc-accent': `var(--cg-accent, ${accent})`, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` }}
     >
       <div className="testimonial-columns__inner">
         <header className="testimonial-columns__head">

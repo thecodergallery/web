@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 
-const STYLES = `[data-newsletter-signup]{--nl-bg:#121210;--nl-fg:#ece8df;--nl-muted:rgba(236,232,223,0.62);--nl-line:rgba(236,232,223,0.14);--nl-card:#1b1b18;--nl-field:#121210;--nl-bad:#e0876a}
-[data-newsletter-signup][data-theme='light']{--nl-bg:#ffe3b7;--nl-fg:#4b301f;--nl-muted:rgba(18,18,16,0.62);--nl-line:rgba(18,18,16,0.12);--nl-card:#ffffff;--nl-field:#f4f1ea;--nl-bad:#b5482a}
+const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:var(--cg-fg, #ece8df);--nl-muted:var(--cg-muted, rgba(236,232,223,0.62));--nl-line:var(--cg-border, rgba(236,232,223,0.14));--nl-card:var(--cg-card, #1b1b18);--nl-field:#121210;--nl-bad:#e0876a}
+[data-newsletter-signup][data-theme='light']{--nl-bg:var(--cg-bg, #ffe3b7);--nl-fg:var(--cg-fg, #4b301f);--nl-muted:var(--cg-muted, rgba(18,18,16,0.62));--nl-line:var(--cg-border, rgba(18,18,16,0.12));--nl-card:var(--cg-card, #ffffff);--nl-field:#f4f1ea;--nl-bad:#b5482a}
 [data-nl-field]:focus-within{border-color:var(--nl-accent)}
 [data-nl-field][data-bad]{border-color:var(--nl-bad)}
 [data-nl-field][data-shake='a']{animation:newsletter-signup-shake-a 0.4s}
@@ -30,7 +30,7 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:#121210;--nl-fg:#ece8df;--nl-mu
 [data-nl-issue-link]:hover [data-nl-issue-arrow],[data-nl-issue-link]:focus-visible [data-nl-issue-arrow]{opacity:1;transform:none}
 @container (min-width:720px){[data-nl-card]{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);align-items:center}}
 @media (prefers-reduced-motion:reduce){[data-nl-field][data-shake],[data-nl-done],[data-nl-button][data-sending] [data-nl-plane]{animation:none}[data-nl-done-icon] circle,[data-nl-done-icon] path{animation:none;stroke-dashoffset:0}}
-[data-newsletter-signup][data-theme='light'] {--nl-card: #fffaf1; --nl-field: #fff;}
+[data-newsletter-signup][data-theme='light'] {--nl-card: var(--cg-card, #fffaf1); --nl-field: #fff;}
 [data-newsletter-signup] h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
 [data-newsletter-signup][data-theme='light'] > div > div {border: 2px solid var(--nl-fg); border-radius: 8px; box-shadow: 7px 7px var(--nl-fg);}`;
 
@@ -108,7 +108,7 @@ export default function NewsletterSignup({
       data-newsletter-signup=""
       className={`[container-type:inline-size] bg-[var(--nl-bg)] text-[color:var(--nl-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--nl-accent': accent }}
+      style={{ '--nl-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

@@ -36,7 +36,9 @@ export default function ZoomReveal({
   const stageRef = useRef<HTMLDivElement>(null);
   const opts = useRef({ length, startScale, radius });
   const refresh = useRef<(() => void) | null>(null);
-  opts.current = { length, startScale, radius };
+  useEffect(() => {
+    opts.current = { length, startScale, radius };
+  });
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -89,7 +91,7 @@ export default function ZoomReveal({
   }, [length, startScale, radius]);
 
   return (
-    <div ref={outerRef} className={`zoom-reveal ${className}`}>
+    <div ref={outerRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`zoom-reveal ${className}`}>
       <div ref={stageRef} className="zoom-reveal__stage">
         <div className="zoom-reveal__words" aria-hidden="true">
           <span className="zoom-reveal__word zoom-reveal__word--left">{left}</span>

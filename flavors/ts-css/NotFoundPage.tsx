@@ -38,6 +38,7 @@ export interface NotFoundPageProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the ring, moon and button. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -63,6 +64,7 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FF9BC0',
   className = '',
 }: NotFoundPageProps) {
@@ -93,7 +95,7 @@ export default function NotFoundPage({
       ref={rootRef}
       className={`not-found-page ${className}`}
       data-theme={theme}
-      style={{ '--nf-accent': accent, minHeight: height } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
       onPointerMove={lean}
       onPointerLeave={rest}
     >

@@ -65,8 +65,8 @@ export default function ExpandingPanels({
               }
             }}
             style={{
-              background: item.image ? `center / cover no-repeat url(${item.image})` : item.color || '#1B1B18',
-              color: item.textColor || '#ECE8DF',
+              background: item.image ? `center / cover no-repeat url(${item.image})` : `var(--cg-card, ${item.color || '#1B1B18'})`,
+              color: `var(--cg-fg, ${item.textColor || '#ECE8DF'})`,
             }}
           >
             {item.image && <span className="absolute inset-0 bg-[rgba(10,10,9,0.45)]" aria-hidden="true" />}

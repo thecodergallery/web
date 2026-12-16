@@ -10,8 +10,8 @@ import {
 } from 'react';
 
 const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset){margin:0;padding:0}:where([data-agency-template]) :where(ul, ol){list-style:none}:where([data-agency-template]) img{display:block;max-width:100%}:where([data-agency-template]) a{color:inherit}}
-[data-agency-template]{--ag-bg:#f2eee7;--ag-fg:#131211;--ag-panel:#e7e1d7;--ag-on-accent:#131211;--ag-muted:color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg));--ag-line:color-mix(in srgb, var(--ag-fg) 15%, transparent);--ag-sans:'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--ag-serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;--ag-gutter:clamp(16px, 2.4cqi, 40px);--ag-space:clamp(88px, 10cqi, 180px);--ag-ease:cubic-bezier(0.16, 1, 0.3, 1);position:relative;container-type:inline-size;overflow-x:clip;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--ag-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-[data-agency-template][data-theme='dark']{--ag-bg:#0e0d0c;--ag-fg:#ede8df;--ag-panel:#1a1816;color-scheme:dark}
+[data-agency-template]{--ag-bg:var(--cg-bg, #f2eee7);--ag-fg:var(--cg-fg, #131211);--ag-panel:var(--cg-card, #e7e1d7);--ag-on-accent:#131211;--ag-muted:var(--cg-muted, color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg)));--ag-line:var(--cg-border, color-mix(in srgb, var(--ag-fg) 15%, transparent));--ag-sans:'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--ag-serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;--ag-gutter:clamp(16px, 2.4cqi, 40px);--ag-space:clamp(88px, 10cqi, 180px);--ag-ease:cubic-bezier(0.16, 1, 0.3, 1);position:relative;container-type:inline-size;overflow-x:clip;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--ag-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+[data-agency-template][data-theme='dark']{--ag-bg:var(--cg-bg, #0e0d0c);--ag-fg:var(--cg-fg, #ede8df);--ag-panel:var(--cg-card, #1a1816);color-scheme:dark}
 [data-agency-template] *,[data-agency-template] *::before,[data-agency-template] *::after{box-sizing:border-box}
 [data-agency-template] :focus-visible{outline:2px solid var(--ag-accent);outline-offset:3px}
 [data-agency-template] ::selection{background:var(--ag-accent);color:var(--ag-on-accent)}
@@ -40,7 +40,7 @@ const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p,
 [data-agency-template] [data-ag-hero-title] [data-ag-serif]{padding-right:0.04em;color:var(--ag-accent);letter-spacing:-0.03em}
 [data-agency-template] [data-ag-hero-link] span{transition:translate 0.4s var(--ag-ease)}
 [data-agency-template] [data-ag-hero-link]:hover span{translate:0 4px}
-[data-agency-template] [data-ag-reel]::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.45));pointer-events:none}
+[data-agency-template] [data-ag-reel]::after{content:'';position:absolute;inset:55% 0 0;background:var(--cg-decoration, linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.45)));pointer-events:none}
 [data-agency-template] [data-ag-badge]:hover{scale:1.06}
 [data-agency-template] [data-ag-badge-ring] text{fill:currentColor;font-family:var(--ag-sans);font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
 [data-agency-template] [data-ag-badge]:hover [data-ag-badge-arrow]{rotate:45deg}
@@ -132,6 +132,7 @@ export interface AgencyTemplateProps {
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** One accent colour for highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Load Instrument Serif and Inter Tight from Google Fonts. */
   fonts?: boolean;
@@ -414,9 +415,12 @@ function useScrollProgress(
 function useClock() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 20000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return (zone: string) =>
     now
@@ -453,6 +457,7 @@ function Wordmark({ text }: { text: string }) {
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   theme = 'light',
+  decoration = 'default',
   accent = '#DC6B46',
   fonts = true,
   scrollContainer,
@@ -509,7 +514,10 @@ export default function AgencyTemplate({
   const go = () => setMenu(false);
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const words = STATEMENT.split(' ');
   const q = QUOTES[quote];
   const step = (d: number) => setQuote((i) => (i + d + QUOTES.length) % QUOTES.length);
@@ -527,7 +535,7 @@ export default function AgencyTemplate({
       data-agency-template=""
       className={className || undefined}
       data-theme={theme}
-      style={{ '--ag-accent': accent } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ag-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <header
@@ -1061,7 +1069,7 @@ export default function AgencyTemplate({
             </p>
             <a
               data-ag-text-link=""
-              className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:linear-gradient(currentColor,currentColor)_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+              className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
               href="#contact"
             >
               We are hiring a senior designer <span aria-hidden="true">→</span>
@@ -1244,14 +1252,14 @@ export default function AgencyTemplate({
             <div className="flex flex-col [gap:8px] [font-size:17px]">
               <a
                 data-ag-text-link=""
-                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:linear-gradient(currentColor,currentColor)_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
                 href="mailto:hello@studioatlas.co"
               >
                 hello@studioatlas.co
               </a>
               <a
                 data-ag-text-link=""
-                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:linear-gradient(currentColor,currentColor)_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
                 href="tel:+351210000000"
               >
                 +351 21 000 0000

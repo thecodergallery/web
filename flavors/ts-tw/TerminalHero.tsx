@@ -12,8 +12,8 @@ const parse = (line: string): Row => {
   return { kind: 'out', text: line };
 };
 
-const STYLES = `[data-terminal-hero]{--th-bg:#071611;--th-fg:#eefff7;--th-muted:rgba(236,232,223,.64);--th-line:rgba(236,232,223,.14);--th-term:#1b1b18}
-[data-terminal-hero][data-theme=light]{--th-bg:#f4f1ea;--th-fg:#121210;--th-muted:rgba(18,18,16,.64);--th-line:rgba(18,18,16,.14);--th-term:#161614}
+const STYLES = `[data-terminal-hero]{--th-bg:var(--cg-bg, #071611);--th-fg:var(--cg-fg, #eefff7);--th-muted:var(--cg-muted, rgba(236,232,223,.64));--th-line:var(--cg-border, rgba(236,232,223,.14));--th-term:#1b1b18}
+[data-terminal-hero][data-theme=light]{--th-bg:var(--cg-bg, #f4f1ea);--th-fg:var(--cg-fg, #121210);--th-muted:var(--cg-muted, rgba(18,18,16,.64));--th-line:var(--cg-border, rgba(18,18,16,.14));--th-term:#161614}
 @container (min-width:760px){[data-th-inner]{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 [data-th-line]{animation:terminal-hero-in .35s ease both}
 [data-th-line][data-hidden]{visibility:hidden;animation:none}
@@ -21,8 +21,8 @@ const STYLES = `[data-terminal-hero]{--th-bg:#071611;--th-fg:#eefff7;--th-muted:
 @keyframes terminal-hero-in{from{opacity:0;transform:translateY(4px)}}
 @keyframes terminal-hero-blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){[data-th-line],[data-th-caret]{animation:none}}
-[data-terminal-hero] {background-image: linear-gradient(var(--th-line) 1px, transparent 1px),linear-gradient(90deg,var(--th-line) 1px,transparent 1px); background-size: 56px 56px;}
-[data-terminal-hero] > div {background: radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%);}
+[data-terminal-hero] {background-image: var(--cg-decoration, linear-gradient(var(--th-line) 1px, transparent 1px)),var(--cg-decoration, linear-gradient(90deg,var(--th-line) 1px,transparent 1px)); background-size: 56px 56px;}
+[data-terminal-hero] > div {background: var(--cg-decoration, radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%));}
 [data-terminal-hero] h1 {font-family: ui-monospace,monospace; letter-spacing: -.075em; font-weight: 700;}
 [data-terminal-hero] a {border-radius: 8px;}`;
 
@@ -53,6 +53,7 @@ export interface TerminalHeroProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
@@ -80,6 +81,7 @@ export default function TerminalHero({
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#50F3AE',
   height = '100svh', // min height of the section
   className = '',
@@ -132,7 +134,7 @@ export default function TerminalHero({
     <section
       data-terminal-hero="" className={`relative flex min-h-[var(--th-h,100svh)] items-center overflow-hidden bg-[var(--th-bg)] text-[color:var(--th-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--th-accent': accent, '--th-h': height } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-th-inner className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,9cqi,120px)]">

@@ -29,6 +29,8 @@ export default function AnnouncementBar({
   dismissible = true,
   storageKey = '',
   theme = 'dark', // 'dark' | 'light'
+  background = undefined,
+  foreground = undefined,
   accent = '#8CC7B5',
   className = '',
 }) {
@@ -41,7 +43,10 @@ export default function AnnouncementBar({
   useEffect(() => {
     if (!storageKey) return;
     try {
-      if (localStorage.getItem(storageKey) === 'closed') setClosed(true);
+      if (localStorage.getItem(storageKey) === 'closed') {
+        const frame = requestAnimationFrame(() => setClosed(true));
+        return () => cancelAnimationFrame(frame);
+      }
     } catch {
       /* storage blocked */
     }
@@ -56,11 +61,17 @@ export default function AnnouncementBar({
 
   useEffect(() => {
     const end = endsAt ? new Date(endsAt).getTime() : NaN;
-    if (Number.isNaN(end)) return setLeft(null);
+    if (Number.isNaN(end)) {
+      const frame = requestAnimationFrame(() => setLeft(null));
+      return () => cancelAnimationFrame(frame);
+    }
     const tick = () => setLeft(Math.max(0, end - Date.now()));
-    tick();
+    const first = requestAnimationFrame(tick);
     const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
+    return () => {
+      cancelAnimationFrame(first);
+      clearInterval(t);
+    };
   }, [endsAt]);
 
   const close = () => {
@@ -86,7 +97,7 @@ export default function AnnouncementBar({
       className={`announcement-bar ${className}`}
       data-theme={theme}
       data-closed={closed || undefined}
-      style={{ '--ab-accent': accent }}
+      style={{ '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` }}
     >
       <div className="announcement-bar__clip">
         <div

@@ -37,7 +37,7 @@ export default function RotatingText({
   const word = words[index % words.length] || '';
 
   return (
-    <span className={`rotating-text ${className}`} style={{ width }} aria-live="polite">
+    <span className={`rotating-text ${className}`} style={{ color: 'var(--cg-fg, revert-layer)', width }} aria-live="polite">
       <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
         {word}
       </span>

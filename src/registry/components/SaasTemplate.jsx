@@ -226,8 +226,8 @@ function useInView(ref, threshold = 0.3) {
     const el = ref.current;
     if (!el) return;
     if (!('IntersectionObserver' in window)) {
-      setSeen(true);
-      return;
+      const frame = requestAnimationFrame(() => setSeen(true));
+      return () => cancelAnimationFrame(frame);
     }
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold });
     io.observe(el);
@@ -549,8 +549,8 @@ function Typer({ reduce }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (reduce) {
-      setN(PROMPT.length);
-      return;
+      const frame = requestAnimationFrame(() => setN(PROMPT.length));
+      return () => cancelAnimationFrame(frame);
     }
     if (!seen) return;
     let i = 0;
@@ -652,6 +652,7 @@ function Ticker({ start }) {
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#C8F25A',
   loadFonts = true,
   scrollContainer,
@@ -771,7 +772,10 @@ export default function SaasTemplate({
   const fmt = (n) => (n >= 1000000 ? `${n / 1000000}M` : n >= 1000 ? `${n / 1000}k` : String(n));
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const q = QUOTES[quote];
   const go = () => setMenu(false);
 
@@ -782,7 +786,7 @@ export default function SaasTemplate({
       data-theme={theme}
       data-ready={ready || undefined}
       data-reduce={reduce || undefined}
-      style={{ '--ss-accent': accent, '--ss-on-accent': onAccent(accent) }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ss-accent': `var(--cg-accent, ${accent})`, '--ss-on-accent': onAccent(accent) }}
     >
       {/* ------------------------------------------------------------ navbar */}
       <header className="saas-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>

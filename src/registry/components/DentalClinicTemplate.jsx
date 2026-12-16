@@ -388,9 +388,12 @@ function dayName(day) {
 function useClinicClock() {
   const [now, setNow] = useState(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   if (!now) return { now, known: false, open: false, weekday: -1, note: '' };
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -485,7 +488,7 @@ function Count({ value, decimals, suffix, scrollContainer }) {
     if (!el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
-    setN(0);
+    const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -503,6 +506,7 @@ function Count({ value, decimals, suffix, scrollContainer }) {
     );
     io.observe(el);
     return () => {
+      cancelAnimationFrame(resetFrame);
       io.disconnect();
       cancelAnimationFrame(raf);
     };
@@ -616,6 +620,7 @@ function Teeth({ hex, name }) {
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
   theme = 'light',
+  decoration = 'default',
   accent = '#2B4BD8',
   fonts = true,
   scrollContainer,
@@ -695,7 +700,7 @@ export default function DentalClinicTemplate({
   };
 
   const style = {
-    '--dc-accent': accent,
+    '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dc-accent': `var(--cg-accent, ${accent})`,
     '--dc-on-accent': textOn(accent),
   };
 

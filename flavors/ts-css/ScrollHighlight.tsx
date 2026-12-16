@@ -61,7 +61,7 @@ export default function ScrollHighlight({
   }, [scrollContainer, start, end]);
 
   return (
-    <Tag ref={ref} className={`scroll-highlight ${className}`} style={{ '--sh-n': words.length, '--sh-dim': dimOpacity } as CSSProperties}>
+    <Tag ref={ref} className={`scroll-highlight ${className}`} style={{ color: 'var(--cg-fg, revert-layer)', '--sh-n': words.length, '--sh-dim': dimOpacity } as CSSProperties}>
       {words.map((w, i) => (
         <span key={i} className="scroll-highlight__word" style={{ '--i': i } as CSSProperties}>
           {w}{' '}

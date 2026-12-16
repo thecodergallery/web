@@ -36,6 +36,7 @@ export default function BookingWidget({
   onBook,
   locale = 'en-US',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#7ADAC9',
   className = '',
 }) {
@@ -48,10 +49,13 @@ export default function BookingWidget({
   const [status, setStatus] = useState('idle');
 
   useEffect(() => {
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    setToday(now);
-    setView({ y: now.getFullYear(), m: now.getMonth() });
+    const frame = requestAnimationFrame(() => {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      setToday(now);
+      setView({ y: now.getFullYear(), m: now.getMonth() });
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const cells = useMemo(() => {
@@ -105,7 +109,7 @@ export default function BookingWidget({
   const s = services[service];
 
   return (
-    <section className={`booking-widget ${className}`} data-theme={theme} style={{ '--bk-accent': accent }}>
+    <section className={`booking-widget ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bk-accent': `var(--cg-accent, ${accent})` }}>
       <div className="booking-widget__inner">
         <div className="booking-widget__intro">
           {eyebrow && <span className="booking-widget__eyebrow">{eyebrow}</span>}

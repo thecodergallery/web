@@ -48,16 +48,17 @@ const items = meta.items.flatMap((m) =>
       const foreign = [...content.matchAll(/^\s*import\s[^'"]*?['"]([^'"]+)['"]/gm)].map((x) => x[1]).filter((d) => !d.startsWith('.') && d !== 'react');
       if (foreign.length) throw new Error(`${name} imports ${foreign.join(', ')}: add them to "dependencies"`);
       // The path ends in components/<Name>/<file>, so shadcn puts the files in <your components dir>/<Name>/ and a './Name.css' import keeps working.
+      const target = `@components/${m.file}/${name}`;
       const filePath = `registry/components/${m.file}/${name}`;
       // shadcn runs every registry:component file through its JS/TS transformer, which crashes on CSS in a
       // JavaScript project ("Unexpected token (1:0)"). registry:file is copied as-is; the @components/ target
       // puts it next to the component in whatever folder the project's components alias points at.
-      if (name.endsWith('.css')) return { path: filePath, type: 'registry:file', target: `@components/${m.file}/${name}`, content };
-      return { path: filePath, type: 'registry:component', content: withUseClient(content) };
+      if (name.endsWith('.css')) return { path: filePath, type: 'registry:file', target, content };
+      return { path: filePath, type: 'registry:component', target, content: withUseClient(content) };
     });
     for (const f of files) {
       for (const [, local] of f.content.matchAll(/^import '\.\/([^']+)';/gm)) {
-        if (!files.some((x) => x.path.endsWith(`/${local}`))) throw new Error(`${m.slug}${flavor.suffix}: ${f.path} imports ./${local}, which the item does not ship`);
+        if (!files.some((x) => x.target === path.posix.join(path.posix.dirname(f.target), local))) throw new Error(`${m.slug}${flavor.suffix}: ${f.path} imports ./${local}, which the item does not ship`);
       }
     }
     return {

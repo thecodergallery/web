@@ -16,10 +16,13 @@ function read(): Flavor {
 export function useFlavor(): [Flavor, (f: Flavor) => void] {
   const [flavor, setFlavor] = useState<Flavor>(DEFAULT_FLAVOR);
   useEffect(() => {
-    setFlavor(read());
     const sync = () => setFlavor(read());
+    const frame = requestAnimationFrame(sync);
     window.addEventListener(EVENT, sync);
-    return () => window.removeEventListener(EVENT, sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(EVENT, sync);
+    };
   }, []);
   const set = (f: Flavor) => {
     try {

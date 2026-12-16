@@ -56,7 +56,7 @@ export default function Magnet({
   }, [strength, padding, disabled]);
 
   return (
-    <div ref={wrapRef} className={`magnet ${className}`}>
+    <div ref={wrapRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`magnet ${className}`}>
       <div ref={innerRef} className="magnet__inner">
         {children}
       </div>

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-stats-band]{--sb-bg:#163bcd;--sb-fg:#ffffff;--sb-muted:rgba(236,232,223,0.62);--sb-line:rgba(236,232,223,0.14)}
-[data-stats-band][data-theme='light']{--sb-bg:#f4f1ea;--sb-fg:#121210;--sb-muted:rgba(18,18,16,0.62);--sb-line:rgba(18,18,16,0.12)}
+const STYLES = `[data-stats-band]{--sb-bg:var(--cg-bg, #163bcd);--sb-fg:var(--cg-fg, #ffffff);--sb-muted:var(--cg-muted, rgba(236,232,223,0.62));--sb-line:var(--cg-border, rgba(236,232,223,0.14))}
+[data-stats-band][data-theme='light']{--sb-bg:var(--cg-bg, #f4f1ea);--sb-fg:var(--cg-fg, #121210);--sb-muted:var(--cg-muted, rgba(18,18,16,0.62));--sb-line:var(--cg-border, rgba(18,18,16,0.12))}
 [data-sb-ticks] i{flex:1;height:12px;border-radius:1px;background:var(--sb-line);transition:background-color 0.25s,transform 0.25s}
 [data-sb-ticks] i[data-on]{background:var(--sb-accent);transform:scaleY(1.35)}
 @container (min-width:760px){[data-sb-head]{grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);align-items:end}}
 @container (min-width:920px){[data-sb-grid]{grid-template-columns:repeat(4,minmax(0,1fr))}}
 [data-stats-band] h2 {font-weight: 750; letter-spacing: -.065em;}
-[data-stats-band][data-theme='dark'] {--sb-muted: #c6d8ff; --sb-line: #ffffff40;}`;
+[data-stats-band][data-theme='dark'] {--sb-muted: var(--cg-muted, #c6d8ff); --sb-line: var(--cg-border, #ffffff40);}`;
 
 /**
  * StatsBand — a numbers section. Your headline beside four big figures that
@@ -44,8 +44,8 @@ export default function StatsBand({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setP(1);
-      return;
+      const frame = requestAnimationFrame(() => setP(1));
+      return () => cancelAnimationFrame(frame);
     }
     let raf = 0;
     const io = new IntersectionObserver(
@@ -75,7 +75,7 @@ export default function StatsBand({
       data-stats-band=""
       className={`[container-type:inline-size] bg-[var(--sb-bg)] text-[color:var(--sb-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--sb-accent': accent }}
+      style={{ '--sb-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

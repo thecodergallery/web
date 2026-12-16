@@ -88,8 +88,8 @@ export default function Terminal({
   return (
     <div
       ref={ref}
-      className={`w-full max-w-[640px] overflow-hidden rounded-[14px] border border-[#ECE8DF]/[0.12] bg-[#1B1B18] text-left text-[#ECE8DF] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] ${className}`}
-      style={{ '--term-accent': accent }}
+      className={`w-full max-w-[640px] overflow-hidden rounded-[14px] border border-[#ECE8DF]/[0.12] bg-[color:var(--cg-bg,#1B1B18)] text-left text-[color:var(--cg-fg,#ECE8DF)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] ${className}`}
+      style={{ '--term-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{KEYFRAMES}</style>
       <div className="relative flex h-[38px] items-center border-b border-[#ECE8DF]/[0.08] px-[14px]">

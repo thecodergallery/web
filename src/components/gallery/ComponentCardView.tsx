@@ -5,8 +5,7 @@ import type { RegistryItem } from '@/registry';
 import { LiveMount } from './LiveMount';
 import { TemplatePreviewLink } from './TemplatePreviewLink';
 
-export const toned = (item: RegistryItem) => ({ ...item.defaults });
-export const pad = (n: number) => String(n).padStart(2, '0');
+import { toned } from './cardUtils';
 
 function PreviewContent({ item, zoom }: { item: RegistryItem; zoom: number }) {
   const stage = useRef<HTMLDivElement>(null);

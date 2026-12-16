@@ -97,7 +97,7 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section className={`team-grid ${className}`} data-theme={theme} style={{ '--tg-accent': accent } as CSSProperties}>
+    <section className={`team-grid ${className}`} data-theme={theme} style={{ '--tg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="team-grid__inner">
         <header className="team-grid__head">
           <div>

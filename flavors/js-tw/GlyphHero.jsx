@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-glyph-hero]{--gh-bg:#121210;--gh-fg:#ece8df;--gh-muted:rgba(236,232,223,.64);--gh-line:rgba(236,232,223,.16);--gh-field:#1b1b18;--gh-glyph:var(--gh-accent)}
-[data-glyph-hero][data-theme=light]{--gh-bg:#ffe5f2;--gh-fg:#430d37;--gh-muted:rgba(18,18,16,.64);--gh-line:rgba(18,18,16,.16);--gh-field:#fff;--gh-glyph:#121210}
+const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #121210);--gh-fg:var(--cg-fg, #ece8df);--gh-muted:var(--cg-muted, rgba(236,232,223,.64));--gh-line:var(--cg-border, rgba(236,232,223,.16));--gh-field:#1b1b18;--gh-glyph:var(--gh-accent)}
+[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #ffe5f2);--gh-fg:var(--cg-fg, #430d37);--gh-muted:var(--cg-muted, rgba(18,18,16,.64));--gh-line:var(--cg-border, rgba(18,18,16,.16));--gh-field:#fff;--gh-glyph:#121210}
 @container (max-width:479px){[data-gh-form]{flex-direction:column;border-radius:22px}[data-gh-form] input{height:46px}}
 [data-gh-done]{animation:glyph-hero-in .4s ease both}
 @keyframes glyph-hero-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){[data-gh-done]{animation:none}}
-[data-glyph-hero][data-theme='light'] {--gh-glyph: #B40065; background-image: radial-gradient(ellipse at center,#fff9f8,transparent 70%);}
+[data-glyph-hero][data-theme='light'] {--gh-glyph: #B40065; background-image: var(--cg-decoration, radial-gradient(ellipse at center,#fff9f8,transparent 70%));}
 [data-glyph-hero] h1 {font-family: Georgia,serif; font-style: italic; font-weight: 500; letter-spacing: -.065em;}`;
 
 /**
@@ -30,6 +30,7 @@ export default function GlyphHero({
   cellSize = 14, // px per glyph
   speed = 1,
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FF78B3',
   height = '100svh', // min height of the section
   className = '',
@@ -38,7 +39,9 @@ export default function GlyphHero({
   const canvasRef = useRef(null);
   const opts = useRef({ chars, cellSize, speed });
   const redraw = useRef(null);
-  opts.current = { chars, cellSize, speed };
+  useEffect(() => {
+    opts.current = { chars, cellSize, speed };
+  });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -285,7 +288,11 @@ export default function GlyphHero({
       data-glyph-hero=""
       className={`relative isolate flex min-h-[var(--gh-h,100svh)] items-center overflow-hidden bg-[var(--gh-bg)] text-[color:var(--gh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--gh-accent': accent, '--gh-h': height }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--gh-accent': `var(--cg-accent, ${accent})`,
+        '--gh-h': height,
+      }}
     >
       <style>{STYLES}</style>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />

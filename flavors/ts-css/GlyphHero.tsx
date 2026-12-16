@@ -30,6 +30,7 @@ export interface GlyphHeroProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
@@ -49,6 +50,7 @@ export default function GlyphHero({
   cellSize = 14, // px per glyph
   speed = 1,
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FF78B3',
   height = '100svh', // min height of the section
   className = '',
@@ -57,7 +59,9 @@ export default function GlyphHero({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ chars, cellSize, speed });
   const redraw = useRef<(() => void) | null>(null);
-  opts.current = { chars, cellSize, speed };
+  useEffect(() => {
+    opts.current = { chars, cellSize, speed };
+  });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -288,7 +292,7 @@ export default function GlyphHero({
       ref={wrapRef}
       className={`glyph-hero ${className}`}
       data-theme={theme}
-      style={{ '--gh-accent': accent, '--gh-h': height } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
     >
       <canvas ref={canvasRef} className="glyph-hero__canvas" aria-hidden="true" />
       <div className="glyph-hero__inner">

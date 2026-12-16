@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { BookOpen, Terminal, ArrowDownAZ, Heart, LayoutList, Search, X } from 'lucide-react';
-import { useLibrary } from '@/components/gallery/LibraryLayout';
+import { useLibrary } from '@/components/gallery/useLibrary';
 import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
 import { ComponentCard } from '@/components/gallery/ComponentCard';

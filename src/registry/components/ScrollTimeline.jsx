@@ -76,7 +76,7 @@ export default function ScrollTimeline({
   }, [scrollContainer, entries.length]);
 
   return (
-    <section className={`scroll-timeline ${className}`} data-theme={theme} style={{ '--st-accent': accent }}>
+    <section className={`scroll-timeline ${className}`} data-theme={theme} style={{ '--st-accent': `var(--cg-accent, ${accent})` }}>
       <div className="scroll-timeline__inner">
         <header className="scroll-timeline__head">
           {eyebrow && <span className="scroll-timeline__eyebrow">{eyebrow}</span>}

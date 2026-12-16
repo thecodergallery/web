@@ -44,7 +44,7 @@ export default function Aurora({
             key={i}
             data-aurora-blob=""
             className={`absolute aspect-square w-[55%] rounded-full mix-blend-screen ${BLOB_POSITION[i]}`}
-            style={{ background: color, animation: `aurora-drift-${i + 1} ${(16 + i * 5) / speed}s ease-in-out infinite alternate` }}
+            style={{ background: `var(--cg-accent, ${color})`, animation: `aurora-drift-${i + 1} ${(16 + i * 5) / speed}s ease-in-out infinite alternate` }}
           />
         ))}
       </div>

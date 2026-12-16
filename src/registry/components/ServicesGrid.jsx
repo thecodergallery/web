@@ -104,6 +104,7 @@ export default function ServicesGrid({
   linkLabel = 'Get a free quote',
   linkHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFBB58',
   className = '',
 }) {
@@ -117,7 +118,10 @@ export default function ServicesGrid({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!('IntersectionObserver' in window)) return setShown(true);
+    if (!('IntersectionObserver' in window)) {
+      const frame = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(frame);
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -150,7 +154,7 @@ export default function ServicesGrid({
       className={`services-grid ${className}`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ '--sg-accent': accent }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` }}
     >
       <div className="services-grid__inner">
         <header className="services-grid__head">

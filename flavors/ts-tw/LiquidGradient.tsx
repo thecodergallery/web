@@ -61,7 +61,9 @@ export default function LiquidGradient({
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ colors, background, speed, grain, interactive });
-  opts.current = { colors, background, speed, grain, interactive };
+  useEffect(() => {
+    opts.current = { colors, background, speed, grain, interactive };
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -132,7 +134,9 @@ export default function LiquidGradient({
           mouse.x += (mouse.tx - mouse.x) * 0.04;
           mouse.y += (mouse.ty - mouse.y) * 0.04;
         }
-        const [c1, c2, c3] = o.colors.map(hexToRgb);
+        const tokens = getComputedStyle(canvas);
+      const accent = tokens.getPropertyValue('--cg-accent').trim();
+      const [c1, c2, c3] = (accent ? [accent, accent, accent] : o.colors).map(hexToRgb);
         gl.uniform2f(U.res, canvas.width, canvas.height);
         gl.uniform1f(U.time, t);
         gl.uniform2f(U.mouse, o.interactive ? mouse.x : 0.5, o.interactive ? mouse.y : 0.5);
@@ -140,7 +144,7 @@ export default function LiquidGradient({
         gl.uniform3fv(U.c1, c1);
         gl.uniform3fv(U.c2, c2 || c1);
         gl.uniform3fv(U.c3, c3 || c1);
-        gl.uniform3fv(U.bg, hexToRgb(o.background));
+        gl.uniform3fv(U.bg, hexToRgb(tokens.getPropertyValue('--cg-bg').trim() || o.background));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       if (!still) raf = requestAnimationFrame(frame);
@@ -160,7 +164,7 @@ export default function LiquidGradient({
     <div
       ref={wrapRef}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(135deg, ${colors.join(', ')})` }}
+      style={{ background: `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
     >
       <canvas ref={canvasRef} className="absolute inset-0 -z-10 block h-full w-full" aria-hidden="true" />
       {children && <div className="relative h-full">{children}</div>}

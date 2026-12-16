@@ -35,7 +35,9 @@ export default function DotMatrix({
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ color, gap, dotSize, radius, wave, speed });
-  opts.current = { color, gap, dotSize, radius, wave, speed };
+  useEffect(() => {
+    opts.current = { color, gap, dotSize, radius, wave, speed };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -54,7 +56,8 @@ export default function DotMatrix({
 
     const draw = () => {
       const { color, gap, dotSize, radius, wave, speed } = opts.current;
-      const ink = color === 'currentColor' ? getComputedStyle(wrap).color : color;
+      const style = getComputedStyle(wrap);
+      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = ink;

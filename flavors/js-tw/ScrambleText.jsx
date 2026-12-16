@@ -39,8 +39,12 @@ export default function ScrambleText({
     }, speed);
   }, [text, speed, scramble, characters]);
 
-  useEffect(() => {
+  const [previous, remember] = useState(text);
+  if (previous !== text) {
+    remember(text);
     setOut(text);
+  }
+  useEffect(() => {
     if (trigger === 'hover') return;
     const el = ref.current;
     if (!el) return;
@@ -61,6 +65,7 @@ export default function ScrambleText({
     <Tag
       ref={ref}
       aria-label={text}
+      style={{ color: 'var(--cg-fg, revert-layer)' }}
       className={`inline-block whitespace-pre-wrap tabular-nums ${className}`}
       onMouseEnter={trigger !== 'view' ? play : undefined}
     >

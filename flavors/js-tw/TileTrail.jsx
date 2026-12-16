@@ -21,7 +21,9 @@ export default function TileTrail({
   const canvasRef = useRef(null);
   const opts = useRef({ color, cellSize, gap, duration, brush, grid });
   const redraw = useRef(null);
-  opts.current = { color, cellSize, gap, duration, brush, grid };
+  useEffect(() => {
+    opts.current = { color, cellSize, gap, duration, brush, grid };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -37,7 +39,8 @@ export default function TileTrail({
 
     const draw = () => {
       const { color, cellSize, gap, duration, grid } = opts.current;
-      const ink = color === 'currentColor' ? getComputedStyle(wrap).color : color;
+      const style = getComputedStyle(wrap);
+      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
       const now = performance.now();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);

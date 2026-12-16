@@ -1,20 +1,20 @@
 .blog-grid {
-  --bl-bg: #121210;
-  --bl-fg: #ece8df;
-  --bl-muted: rgba(236, 232, 223, 0.62);
-  --bl-line: rgba(236, 232, 223, 0.14);
-  --bl-card: #1b1b18;
+  --bl-bg: var(--cg-bg, #121210);
+  --bl-fg: var(--cg-fg, #ece8df);
+  --bl-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --bl-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --bl-card: var(--cg-card, #1b1b18);
   container-type: inline-size;
   background: var(--bl-bg);
   color: var(--bl-fg);
 }
 
 .blog-grid[data-theme='light'] {
-  --bl-bg: #f9f6ef;
-  --bl-fg: #1d261f;
-  --bl-muted: rgba(18, 18, 16, 0.62);
-  --bl-line: rgba(18, 18, 16, 0.12);
-  --bl-card: #ffffff;
+  --bl-bg: var(--cg-bg, #f9f6ef);
+  --bl-fg: var(--cg-fg, #1d261f);
+  --bl-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --bl-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --bl-card: var(--cg-card, #ffffff);
 }
 
 .blog-grid__inner {
@@ -379,7 +379,7 @@
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: var(--cg-decoration, linear-gradient(currentColor, currentColor));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0 1px;

@@ -25,6 +25,8 @@ export default function WordmarkFooter({
   ],
   note = undefined, // undefined: a copyright line with the current year; "" hides it
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
+  wordSize = undefined,
+  clip = true,
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF9B45',
@@ -33,13 +35,18 @@ export default function WordmarkFooter({
   // The default note's year starts at the year this was written and updates after mount, so server rendering
   // (Next.js) never reads the clock. Pass note="" to hide it.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const footNote = note ?? `© ${year} Northwind. All rights reserved.`;
   const rootRef = useRef(null);
   const wordRef = useRef(null);
   const letters = Array.from(word);
   const liftRef = useRef(lift);
-  liftRef.current = lift;
+  useEffect(() => {
+    liftRef.current = lift;
+  });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -54,11 +61,15 @@ export default function WordmarkFooter({
     let raf = 0;
 
     const measure = () => {
-      // set the word exactly as wide as the footer
-      wrap.style.fontSize = '100px';
-      const room = wrap.clientWidth;
-      const ink = wrap.firstElementChild?.offsetWidth || 0;
-      if (ink > 0) wrap.style.fontSize = `${Math.floor((100 * room) / ink) - 0.5}px`;
+      if (wordSize !== undefined) {
+        wrap.style.fontSize = typeof wordSize === 'number' ? wordSize + 'px' : wordSize;
+      } else {
+        // set the word exactly as wide as the footer
+        wrap.style.fontSize = '100px';
+        const room = wrap.clientWidth;
+        const ink = wrap.firstElementChild?.offsetWidth || 0;
+        if (ink > 0) wrap.style.fontSize = `${Math.floor((100 * room) / ink) - 0.5}px`;
+      }
       const r = wrap.getBoundingClientRect();
       size = r.height || 1;
       centres = els.map((el) => {
@@ -100,24 +111,44 @@ export default function WordmarkFooter({
       kick();
     };
     measure();
-    const ro = new ResizeObserver(measure);
+    // Observe width only. Font-size writes change the footer height.
+    let lastWidth = -1;
+    let frame = 0;
+    let active = true;
+    const schedule = () => {
+      if (!active || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === lastWidth) return;
+      lastWidth = entry.contentRect.width;
+      schedule();
+    });
+    document.fonts?.ready.then(schedule);
+    document.fonts?.addEventListener('loadingdone', schedule);
     ro.observe(root);
     wrap.addEventListener('pointermove', onMove);
     wrap.addEventListener('pointerleave', onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      active = false;
+      cancelAnimationFrame(frame);
+      document.fonts?.removeEventListener('loadingdone', schedule);
       ro.disconnect();
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, [word]);
+  }, [word, wordSize, clip]);
 
   return (
     <footer
       ref={rootRef}
       className={`wordmark-footer ${className}`}
       data-theme={theme}
-      style={{ '--wf-accent': accent, '--wf-n': letters.length }}
+      style={{ '--wf-accent': `var(--cg-accent, ${accent})`, '--wf-n': letters.length }}
     >
       <div className="wordmark-footer__inner">
         <div className="wordmark-footer__top">
@@ -150,7 +181,7 @@ export default function WordmarkFooter({
           )}
         </div>
       </div>
-      <div ref={wordRef} className="wordmark-footer__word" aria-label={word} role="img">
+      <div ref={wordRef} style={clip ? undefined : {lineHeight:1.2,paddingBottom:'0.2em'}} className="wordmark-footer__word" aria-label={word} role="img">
         <span className="wordmark-footer__ink">
           {letters.map((c, i) => (
             <span key={i} data-wf-letter aria-hidden="true">

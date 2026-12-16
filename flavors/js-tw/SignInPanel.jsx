@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 
-const STYLES = `[data-sign-in-panel]{--si-bg:#121210;--si-fg:#ece8df;--si-muted:rgba(236,232,223,0.62);--si-line:rgba(236,232,223,0.14);--si-card:#1b1b18;--si-field:#121210;--si-bad:#e0876a}
-[data-sign-in-panel][data-theme='light']{--si-bg:#ece9ff;--si-fg:#211d3a;--si-muted:rgba(18,18,16,0.62);--si-line:rgba(18,18,16,0.12);--si-card:#ffffff;--si-field:#f4f1ea;--si-bad:#b5482a}
+const STYLES = `[data-sign-in-panel]{--si-bg:var(--cg-bg, #121210);--si-fg:var(--cg-fg, #ece8df);--si-muted:var(--cg-muted, rgba(236,232,223,0.62));--si-line:var(--cg-border, rgba(236,232,223,0.14));--si-card:var(--cg-card, #1b1b18);--si-field:#121210;--si-bad:#e0876a}
+[data-sign-in-panel][data-theme='light']{--si-bg:var(--cg-bg, #ece9ff);--si-fg:var(--cg-fg, #211d3a);--si-muted:var(--cg-muted, rgba(18,18,16,0.62));--si-line:var(--cg-border, rgba(18,18,16,0.12));--si-card:var(--cg-card, #ffffff);--si-field:#f4f1ea;--si-bad:#b5482a}
 [data-si-brand] i{width:22px;height:22px;border-radius:7px;background:#121210}
 [data-si-shape][data-n='1']{width:70%;aspect-ratio:1;right:-24%;top:-18%}
 [data-si-shape][data-n='2']{width:36%;aspect-ratio:1;right:18%;top:34%;opacity:0.1;animation-duration:10s;animation-direction:alternate-reverse}
@@ -40,7 +40,7 @@ const STYLES = `[data-sign-in-panel]{--si-bg:#121210;--si-fg:#ece8df;--si-muted:
 [data-si-text-button]{font:inherit;font-size:15px;font-weight:600}
 @container (min-width:780px){[data-si-card]{grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);min-height:600px}[data-si-art]{min-height:0}}
 @media (prefers-reduced-motion:reduce){[data-si-shape],[data-si-quote],[data-si-title],[data-si-error][data-on]{animation:none}[data-si-thumb],[data-si-collapse]{transition:none}[data-si-done-icon] circle,[data-si-done-icon] path{animation:none;stroke-dashoffset:0}}
-[data-sign-in-panel][data-theme='light'] {--si-field: #f7f6fc; background-image: linear-gradient(120deg,#ffebfa,transparent);}
+[data-sign-in-panel][data-theme='light'] {--si-field: #f7f6fc; background-image: var(--cg-decoration, linear-gradient(120deg,#ffebfa,transparent));}
 [data-sign-in-panel][data-theme='light'] > div > div {box-shadow: 0 24px 75px -26px #3c279550;}`;
 
 /**
@@ -104,6 +104,7 @@ export default function SignInPanel({
   onSubmit,
   onProvider,
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B69AFF',
   className = '',
 }) {
@@ -115,7 +116,11 @@ export default function SignInPanel({
   const [status, setStatus] = useState('idle');
   const [q, setQ] = useState(0);
 
-  useEffect(() => setMode(initialMode), [initialMode]);
+  const [previous, remember] = useState(initialMode);
+  if (previous !== initialMode) {
+    remember(initialMode);
+    setMode(initialMode);
+  }
 
   useEffect(() => {
     if (quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -157,7 +162,10 @@ export default function SignInPanel({
       data-sign-in-panel=""
       className={`[container-type:inline-size] bg-[var(--si-bg)] text-[color:var(--si-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--si-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--si-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1120px] mx-auto p-[clamp(40px,7cqi,96px)_clamp(16px,4cqi,48px)]">

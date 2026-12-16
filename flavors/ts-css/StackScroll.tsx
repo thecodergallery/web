@@ -83,7 +83,7 @@ export default function StackScroll({
   }, [scrollContainer, top, offset, scaleStep, dim, cards.length]);
 
   return (
-    <div ref={ref} className={`stack-scroll ${className}`} style={{ '--ss-gap': `${gap}px` } as CSSProperties}>
+    <div ref={ref} className={`stack-scroll ${className}`} style={{ color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` } as CSSProperties}>
       {cards.map((card, i) => (
         <div key={i} className="stack-scroll__item" style={{ top: `${top + i * offset}px` }}>
           <div className="stack-scroll__card">{card}</div>

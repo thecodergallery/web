@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-before-after]{--ba-bg:#121210;--ba-fg:#ece8df;--ba-muted:rgba(236,232,223,0.62);--ba-line:rgba(236,232,223,0.14)}
-[data-before-after][data-theme='light']{--ba-bg:#f4f1ea;--ba-fg:#121210;--ba-muted:rgba(18,18,16,0.62);--ba-line:rgba(18,18,16,0.12)}
+const STYLES = `[data-before-after]{--ba-bg:var(--cg-bg, #121210);--ba-fg:var(--cg-fg, #ece8df);--ba-muted:var(--cg-muted, rgba(236,232,223,0.62));--ba-line:var(--cg-border, rgba(236,232,223,0.14))}
+[data-before-after][data-theme='light']{--ba-bg:var(--cg-bg, #f4f1ea);--ba-fg:var(--cg-fg, #121210);--ba-muted:var(--cg-muted, rgba(18,18,16,0.62));--ba-line:var(--cg-border, rgba(18,18,16,0.12))}
 [data-ba-layer][data-before]{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 [data-ba-label][data-side='before']{left:16px}
 [data-ba-label][data-side='after']{right:16px}
@@ -127,7 +127,11 @@ export default function BeforeAfterSlider({
   const [pos, setPos] = useState(clamp(start));
   const [dragging, setDragging] = useState(false);
 
-  useEffect(() => setPos(clamp(start)), [start]);
+  const [previous, remember] = useState(start);
+  if (previous !== start) {
+    remember(start);
+    setPos(clamp(start));
+  }
 
   useEffect(() => {
     const el = frame.current;
@@ -192,7 +196,7 @@ export default function BeforeAfterSlider({
       data-before-after=""
       className={`[container-type:inline-size] bg-[var(--ba-bg)] text-[color:var(--ba-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--ba-accent': accent }}
+      style={{ '--ba-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

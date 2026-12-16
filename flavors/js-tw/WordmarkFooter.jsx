@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-wordmark-footer]{--wf-bg:#14284a;--wf-fg:#fffaee;--wf-muted:rgba(236,232,223,.6);--wf-line:rgba(236,232,223,.12)}
-[data-wordmark-footer][data-theme=light]{--wf-bg:#f4f1ea;--wf-fg:#121210;--wf-muted:rgba(18,18,16,.6);--wf-line:rgba(18,18,16,.12)}
+const STYLES = `[data-wordmark-footer]{--wf-bg:var(--cg-bg, #14284a);--wf-fg:var(--cg-fg, #fffaee);--wf-muted:var(--cg-muted, rgba(236,232,223,.6));--wf-line:var(--cg-border, rgba(236,232,223,.12))}
+[data-wordmark-footer][data-theme=light]{--wf-bg:var(--cg-bg, #f4f1ea);--wf-fg:var(--cg-fg, #121210);--wf-muted:var(--cg-muted, rgba(18,18,16,.6));--wf-line:var(--cg-border, rgba(18,18,16,.12))}
 @container (min-width:720px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 [data-wordmark-footer] a{color:inherit;text-decoration:none;transition:color .2s}
 [data-wordmark-footer] a:hover{color:var(--wf-accent)}
@@ -33,6 +33,8 @@ export default function WordmarkFooter({
   ],
   note,
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
+  wordSize = undefined,
+  clip = true,
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF9B45',
@@ -41,13 +43,18 @@ export default function WordmarkFooter({
   // The default note's year starts at the year this was written and updates after mount, so server rendering
   // (Next.js) never reads the clock. Pass note="" to hide it.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const footNote = note ?? `© ${year} Northwind. All rights reserved.`;
   const rootRef = useRef(null);
   const wordRef = useRef(null);
   const letters = Array.from(word);
   const liftRef = useRef(lift);
-  liftRef.current = lift;
+  useEffect(() => {
+    liftRef.current = lift;
+  });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -62,11 +69,15 @@ export default function WordmarkFooter({
     let raf = 0;
 
     const measure = () => {
-      // set the word exactly as wide as the footer
-      wrap.style.fontSize = '100px';
-      const room = wrap.clientWidth;
-      const ink = wrap.firstElementChild?.offsetWidth || 0;
-      if (ink > 0) wrap.style.fontSize = `${Math.floor((100 * room) / ink) - 0.5}px`;
+      if (wordSize !== undefined) {
+        wrap.style.fontSize = typeof wordSize === 'number' ? wordSize + 'px' : wordSize;
+      } else {
+        // set the word exactly as wide as the footer
+        wrap.style.fontSize = '100px';
+        const room = wrap.clientWidth;
+        const ink = wrap.firstElementChild?.offsetWidth || 0;
+        if (ink > 0) wrap.style.fontSize = `${Math.floor((100 * room) / ink) - 0.5}px`;
+      }
       const r = wrap.getBoundingClientRect();
       size = r.height || 1;
       centres = els.map((el) => {
@@ -108,17 +119,37 @@ export default function WordmarkFooter({
       kick();
     };
     measure();
-    const ro = new ResizeObserver(measure);
+    // Observe width only. Font-size writes change the footer height.
+    let lastWidth = -1;
+    let frame = 0;
+    let active = true;
+    const schedule = () => {
+      if (!active || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === lastWidth) return;
+      lastWidth = entry.contentRect.width;
+      schedule();
+    });
+    document.fonts?.ready.then(schedule);
+    document.fonts?.addEventListener('loadingdone', schedule);
     ro.observe(root);
     wrap.addEventListener('pointermove', onMove);
     wrap.addEventListener('pointerleave', onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      active = false;
+      cancelAnimationFrame(frame);
+      document.fonts?.removeEventListener('loadingdone', schedule);
       ro.disconnect();
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
     };
-  }, [word]);
+  }, [word, wordSize, clip]);
 
   return (
     <footer
@@ -126,7 +157,7 @@ export default function WordmarkFooter({
       data-wordmark-footer=""
       className={`overflow-hidden bg-[var(--wf-bg)] text-[color:var(--wf-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--wf-accent': accent, '--wf-n': letters.length }}
+      style={{ '--wf-accent': `var(--cg-accent, ${accent})`, '--wf-n': letters.length }}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] pt-[clamp(56px,8cqi,100px)]">
@@ -168,6 +199,7 @@ export default function WordmarkFooter({
       </div>
       <div
         ref={wordRef}
+        style={clip ? undefined : { lineHeight: 1.2, paddingBottom: '0.2em' }}
         data-wf-word
         className="mx-[clamp(12px,2.5cqi,36px)] mt-[clamp(12px,2cqi,28px)] touch-pan-y select-none whitespace-nowrap font-bold leading-[0.78] tracking-[-0.055em]"
         aria-label={word}

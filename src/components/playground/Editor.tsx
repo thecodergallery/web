@@ -18,7 +18,9 @@ export default function Editor({ value, language, onChange, onRun }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const cb = useRef({ onChange, onRun });
-  cb.current = { onChange, onRun };
+  useEffect(() => {
+    cb.current = { onChange, onRun };
+  }, [onChange, onRun]);
 
   useEffect(() => {
     const state = EditorState.create({

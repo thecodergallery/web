@@ -2,12 +2,12 @@
    .agency-template so nothing leaks into the rest of your page. */
 
 .agency-template {
-  --ag-bg: #f2eee7;
-  --ag-fg: #131211;
-  --ag-panel: #e7e1d7;
+  --ag-bg: var(--cg-bg, #f2eee7);
+  --ag-fg: var(--cg-fg, #131211);
+  --ag-panel: var(--cg-card, #e7e1d7);
   --ag-on-accent: #131211;
-  --ag-muted: color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg));
-  --ag-line: color-mix(in srgb, var(--ag-fg) 15%, transparent);
+  --ag-muted: var(--cg-muted, color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg)));
+  --ag-line: var(--cg-border, color-mix(in srgb, var(--ag-fg) 15%, transparent));
   --ag-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ag-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --ag-gutter: clamp(16px, 2.4cqi, 40px);
@@ -27,9 +27,9 @@
 }
 
 .agency-template[data-theme='dark'] {
-  --ag-bg: #0e0d0c;
-  --ag-fg: #ede8df;
-  --ag-panel: #1a1816;
+  --ag-bg: var(--cg-bg, #0e0d0c);
+  --ag-fg: var(--cg-fg, #ede8df);
+  --ag-panel: var(--cg-card, #1a1816);
   color-scheme: dark;
 }
 
@@ -108,7 +108,7 @@
   gap: 8px;
   width: fit-content;
   padding-bottom: 2px;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  background: var(--cg-decoration, linear-gradient(currentColor, currentColor)) 0 100% / 100% 1px no-repeat;
   font-weight: 500;
   text-decoration: none;
   transition:
@@ -493,7 +493,7 @@
   content: '';
   position: absolute;
   inset: 55% 0 0;
-  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.45));
+  background: var(--cg-decoration, linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.45)));
   pointer-events: none;
 }
 
@@ -839,8 +839,8 @@
 
 /* ---------- services (inverted band) ---------- */
 .agency-template__services {
-  --ag-muted: color-mix(in srgb, var(--ag-bg) 60%, var(--ag-fg));
-  --ag-line: color-mix(in srgb, var(--ag-bg) 18%, transparent);
+  --ag-muted: var(--cg-muted, color-mix(in srgb, var(--ag-bg) 60%, var(--ag-fg)));
+  --ag-line: var(--cg-border, color-mix(in srgb, var(--ag-bg) 18%, transparent));
   padding: var(--ag-space) var(--ag-gutter);
   background: var(--ag-fg);
   color: var(--ag-bg);
@@ -1585,8 +1585,8 @@
 
 /* ---------- footer (inverted) ---------- */
 .agency-template__footer {
-  --ag-muted: color-mix(in srgb, var(--ag-bg) 58%, var(--ag-fg));
-  --ag-line: color-mix(in srgb, var(--ag-bg) 18%, transparent);
+  --ag-muted: var(--cg-muted, color-mix(in srgb, var(--ag-bg) 58%, var(--ag-fg)));
+  --ag-line: var(--cg-border, color-mix(in srgb, var(--ag-bg) 18%, transparent));
   padding: clamp(64px, 8cqi, 128px) var(--ag-gutter) 24px;
   background: var(--ag-fg);
   color: var(--ag-bg);

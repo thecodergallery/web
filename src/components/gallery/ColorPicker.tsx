@@ -60,13 +60,16 @@ export function ColorPicker({ value, onChange, label }: { value: string; onChang
   const wrap = useRef<HTMLDivElement>(null);
 
   // follow outside changes (reset, switching component)
-  useEffect(() => {
+  const [previous, setPrevious] = useState(value);
+  if (previous !== value) {
+    setPrevious(value);
     const c = parseColor(value);
-    if (!c) return;
-    const hex = toHex(...c);
-    setText(hex);
-    setHsv((cur) => (toHex(...hsvToRgb(cur)) === hex ? cur : rgbToHsv(...c)));
-  }, [value]);
+    if (c) {
+      const hex = toHex(...c);
+      setText(hex);
+      setHsv((cur) => (toHex(...hsvToRgb(cur)) === hex ? cur : rgbToHsv(...c)));
+    }
+  }
 
   useEffect(() => {
     if (!open) return;

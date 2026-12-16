@@ -1,6 +1,6 @@
 .terminal {
-  --term-bg: #1b1b18;
-  --term-text: #ece8df;
+  --term-bg: var(--cg-bg, #1b1b18);
+  --term-text: var(--cg-fg, #ece8df);
   width: 100%;
   max-width: 640px;
   overflow: hidden;

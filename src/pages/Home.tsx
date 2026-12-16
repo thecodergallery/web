@@ -27,7 +27,8 @@ import {
 import { aiPrompt, getItem, installCommand, registry } from '@/registry';
 import KineticKnot from '@/registry/components/KineticKnot.jsx';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
-import { CardPreview, pad } from '@/components/gallery/ComponentCard';
+import { pad } from '@/components/gallery/cardUtils';
+import { CardPreview } from '@/components/gallery/ComponentCard';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { AgentSetup } from '@/components/site/AgentSetup';

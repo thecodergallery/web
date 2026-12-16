@@ -1,8 +1,8 @@
 .restaurant-menu {
-  --rm-bg: #121210;
-  --rm-fg: #ece8df;
-  --rm-muted: rgba(236, 232, 223, 0.62);
-  --rm-line: rgba(236, 232, 223, 0.14);
+  --rm-bg: var(--cg-bg, #121210);
+  --rm-fg: var(--cg-fg, #ece8df);
+  --rm-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --rm-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --rm-soft: rgba(236, 232, 223, 0.06);
   container-type: inline-size;
   background: var(--rm-bg);
@@ -10,10 +10,10 @@
 }
 
 .restaurant-menu[data-theme='light'] {
-  --rm-bg: #fff3da;
-  --rm-fg: #4e1f19;
-  --rm-muted: rgba(18, 18, 16, 0.62);
-  --rm-line: rgba(18, 18, 16, 0.14);
+  --rm-bg: var(--cg-bg, #fff3da);
+  --rm-fg: var(--cg-fg, #4e1f19);
+  --rm-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --rm-line: var(--cg-border, rgba(18, 18, 16, 0.14));
   --rm-soft: rgba(18, 18, 16, 0.05);
 }
 
@@ -362,6 +362,6 @@
   }
 }
 
-.restaurant-menu[data-theme='light'] {background-image: repeating-linear-gradient(90deg,transparent 0 26px,#bc80400b 26px 52px); border-block: 6px double var(--rm-fg);}
+.restaurant-menu[data-theme='light'] {background-image: var(--cg-decoration, repeating-linear-gradient(90deg,transparent 0 26px,#bc80400b 26px 52px)); border-block: 6px double var(--rm-fg);}
 .restaurant-menu h2, .restaurant-menu h3 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
 .restaurant-menu h2 {letter-spacing: -.05em;}

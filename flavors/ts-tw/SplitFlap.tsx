@@ -110,7 +110,7 @@ export default function SplitFlap({
     <span
       ref={ref}
       className={`inline-block font-mono font-semibold leading-none ${className}`}
-      style={{ '--sf-tile': tileColor, '--sf-text': textColor, '--sf-step': `${stepMs}ms` } as CSSProperties}
+      style={{ '--sf-tile': `var(--cg-card, ${tileColor})`, '--sf-text': `var(--cg-fg, ${textColor})`, '--sf-step': `${stepMs}ms` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <span className="sr-only" aria-live="polite">

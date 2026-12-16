@@ -111,6 +111,7 @@ function useReveal(root) {
 export default function ConstructionTemplate({
   brand = 'Northbeam Build',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#E8A13A',
   video = '',
   height = '100svh',
@@ -145,7 +146,10 @@ export default function ConstructionTemplate({
   const go = () => setMenu(false);
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const links = [
     { label: 'Services', href: '#services' },
     { label: 'Projects', href: '#projects' },
@@ -154,7 +158,7 @@ export default function ConstructionTemplate({
   ];
 
   return (
-    <div ref={root} className={`build-template ${className}`} data-theme={theme} style={{ '--bt-accent': accent }}>
+    <div ref={root} className={`build-template ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bt-accent': `var(--cg-accent, ${accent})` }}>
       <div className="build-template__licence">
         <span className="build-template__licence-text">Licensed and insured · Lic. CB-204417</span>
         <span className="build-template__licence-text">Mon to Sat, 7 am to 5 pm</span>

@@ -1,8 +1,8 @@
 .terminal-hero {
-  --th-bg: #071611;
-  --th-fg: #eefff7;
-  --th-muted: rgba(236, 232, 223, 0.64);
-  --th-line: rgba(236, 232, 223, 0.14);
+  --th-bg: var(--cg-bg, #071611);
+  --th-fg: var(--cg-fg, #eefff7);
+  --th-muted: var(--cg-muted, rgba(236, 232, 223, 0.64));
+  --th-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --th-term: #1b1b18;
   container-type: inline-size;
   position: relative;
@@ -15,10 +15,10 @@
 }
 
 .terminal-hero[data-theme='light'] {
-  --th-bg: #f4f1ea;
-  --th-fg: #121210;
-  --th-muted: rgba(18, 18, 16, 0.64);
-  --th-line: rgba(18, 18, 16, 0.14);
+  --th-bg: var(--cg-bg, #f4f1ea);
+  --th-fg: var(--cg-fg, #121210);
+  --th-muted: var(--cg-muted, rgba(18, 18, 16, 0.64));
+  --th-line: var(--cg-border, rgba(18, 18, 16, 0.14));
   --th-term: #161614;
 }
 
@@ -260,7 +260,7 @@
   }
 }
 
-.terminal-hero {background-image: linear-gradient(var(--th-line) 1px, transparent 1px),linear-gradient(90deg,var(--th-line) 1px,transparent 1px); background-size: 56px 56px;}
-.terminal-hero > div {background: radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%);}
+.terminal-hero {background-image: var(--cg-decoration, linear-gradient(var(--th-line) 1px, transparent 1px)),var(--cg-decoration, linear-gradient(90deg,var(--th-line) 1px,transparent 1px)); background-size: 56px 56px;}
+.terminal-hero > div {background: var(--cg-decoration, radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%));}
 .terminal-hero h1 {font-family: ui-monospace,monospace; letter-spacing: -.075em; font-weight: 700;}
 .terminal-hero a {border-radius: 8px;}

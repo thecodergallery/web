@@ -29,7 +29,9 @@ export default function ContourCTA({
   const canvasRef = useRef(null);
   const opts = useRef({});
   const redraw = useRef(null);
-  opts.current = { levels, speed };
+  useEffect(() => {
+    opts.current = { levels, speed };
+  });
 
   useEffect(() => {
     const card = cardRef.current;
@@ -177,7 +179,7 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section className={`contour-cta ${className}`} data-theme={theme} style={{ '--cc-accent': accent }}>
+    <section className={`contour-cta ${className}`} data-theme={theme} style={{ '--cc-accent': `var(--cg-accent, ${accent})` }}>
       <div ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
         <div className="contour-cta__copy">

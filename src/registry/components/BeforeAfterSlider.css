@@ -1,18 +1,18 @@
 .before-after {
-  --ba-bg: #121210;
-  --ba-fg: #ece8df;
-  --ba-muted: rgba(236, 232, 223, 0.62);
-  --ba-line: rgba(236, 232, 223, 0.14);
+  --ba-bg: var(--cg-bg, #121210);
+  --ba-fg: var(--cg-fg, #ece8df);
+  --ba-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --ba-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   container-type: inline-size;
   background: var(--ba-bg);
   color: var(--ba-fg);
 }
 
 .before-after[data-theme='light'] {
-  --ba-bg: #f4f1ea;
-  --ba-fg: #121210;
-  --ba-muted: rgba(18, 18, 16, 0.62);
-  --ba-line: rgba(18, 18, 16, 0.12);
+  --ba-bg: var(--cg-bg, #f4f1ea);
+  --ba-fg: var(--cg-fg, #121210);
+  --ba-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --ba-line: var(--cg-border, rgba(18, 18, 16, 0.12));
 }
 
 .before-after__inner {

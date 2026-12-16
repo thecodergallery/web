@@ -37,7 +37,9 @@ export default function ParticleField({
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ color, linkDistance, speed, mouseRadius });
-  opts.current = { color, linkDistance, speed, mouseRadius };
+  useEffect(() => {
+    opts.current = { color, linkDistance, speed, mouseRadius };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -91,7 +93,8 @@ export default function ParticleField({
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (!visible) return;
-      const { color, linkDistance, speed, mouseRadius } = opts.current;
+      const { color: fallback, linkDistance, speed, mouseRadius } = opts.current;
+      const color = getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || fallback;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = color;

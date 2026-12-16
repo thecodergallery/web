@@ -1,8 +1,8 @@
 .changelog {
-  --cl-bg: #121210;
-  --cl-fg: #ece8df;
-  --cl-muted: rgba(236, 232, 223, 0.62);
-  --cl-line: rgba(236, 232, 223, 0.14);
+  --cl-bg: var(--cg-bg, #121210);
+  --cl-fg: var(--cg-fg, #ece8df);
+  --cl-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --cl-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --cl-improved: #8fa3b8;
   --cl-fixed: #d98e6e;
   container-type: inline-size;
@@ -11,10 +11,10 @@
 }
 
 .changelog[data-theme='light'] {
-  --cl-bg: #f4f1ea;
-  --cl-fg: #121210;
-  --cl-muted: rgba(18, 18, 16, 0.62);
-  --cl-line: rgba(18, 18, 16, 0.12);
+  --cl-bg: var(--cg-bg, #f4f1ea);
+  --cl-fg: var(--cg-fg, #121210);
+  --cl-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --cl-line: var(--cg-border, rgba(18, 18, 16, 0.12));
 }
 
 .changelog__inner {

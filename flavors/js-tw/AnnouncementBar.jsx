@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const STYLES = `[data-announcement-bar]{--ab-bg:#1b1b18;--ab-fg:#ece8df;--ab-muted:rgba(236,232,223,0.6);--ab-line:rgba(236,232,223,0.12);--ab-ink:#121210}
-[data-announcement-bar][data-theme='light']{--ab-bg:#121210;--ab-fg:#f4f1ea;--ab-muted:rgba(244,241,234,0.62);--ab-line:rgba(244,241,234,0.14)}
+const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #1b1b18);--ab-fg:var(--cg-fg, #ece8df);--ab-muted:var(--cg-muted, rgba(236,232,223,0.6));--ab-line:var(--cg-border, rgba(236,232,223,0.12));--ab-ink:#121210}
+[data-announcement-bar][data-theme='light']{--ab-bg:var(--cg-bg, #121210);--ab-fg:var(--cg-fg, #f4f1ea);--ab-muted:var(--cg-muted, rgba(244,241,234,0.62));--ab-line:var(--cg-border, rgba(244,241,234,0.14))}
 [data-announcement-bar][data-closed]{grid-template-rows:0fr}
 [data-announcement-bar][data-closed] [data-ab-clip]{border-bottom-color:transparent}
 [data-ab-message][data-state='in']{opacity:0;transform:translateY(100%);pointer-events:none}
@@ -40,6 +40,8 @@ export default function AnnouncementBar({
   dismissible = true,
   storageKey = '',
   theme = 'dark', // 'dark' | 'light'
+  background = undefined,
+  foreground = undefined,
   accent = '#8CC7B5',
   className = '',
 }) {
@@ -52,7 +54,10 @@ export default function AnnouncementBar({
   useEffect(() => {
     if (!storageKey) return;
     try {
-      if (localStorage.getItem(storageKey) === 'closed') setClosed(true);
+      if (localStorage.getItem(storageKey) === 'closed') {
+        const frame = requestAnimationFrame(() => setClosed(true));
+        return () => cancelAnimationFrame(frame);
+      }
     } catch {
       /* storage blocked */
     }
@@ -67,11 +72,17 @@ export default function AnnouncementBar({
 
   useEffect(() => {
     const end = endsAt ? new Date(endsAt).getTime() : NaN;
-    if (Number.isNaN(end)) return setLeft(null);
+    if (Number.isNaN(end)) {
+      const frame = requestAnimationFrame(() => setLeft(null));
+      return () => cancelAnimationFrame(frame);
+    }
     const tick = () => setLeft(Math.max(0, end - Date.now()));
-    tick();
+    const first = requestAnimationFrame(tick);
     const t = setInterval(tick, 1000);
-    return () => clearInterval(t);
+    return () => {
+      cancelAnimationFrame(first);
+      clearInterval(t);
+    };
   }, [endsAt]);
 
   const close = () => {
@@ -98,7 +109,11 @@ export default function AnnouncementBar({
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}
       data-theme={theme}
       data-closed={closed || undefined}
-      style={{ '--ab-accent': accent }}
+      style={{
+        '--ab-bg': background || undefined,
+        '--ab-fg': foreground || undefined,
+        '--ab-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div

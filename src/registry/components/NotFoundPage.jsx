@@ -30,6 +30,7 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FF9BC0',
   className = '',
 }) {
@@ -60,7 +61,7 @@ export default function NotFoundPage({
       ref={rootRef}
       className={`not-found-page ${className}`}
       data-theme={theme}
-      style={{ '--nf-accent': accent, minHeight: height }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
       onPointerMove={lean}
       onPointerLeave={rest}
     >

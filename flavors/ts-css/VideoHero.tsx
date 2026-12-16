@@ -27,6 +27,11 @@ export interface VideoHeroProps {
   secondaryLabel?: string;
   secondaryHref?: string;
   /** The background video (mp4 or webm), muted and looping. Empty plays the moving light. */
+  images?: string[];
+  slideshow?: boolean;
+  interval?: number;
+  showControls?: boolean;
+  highlightWords?: string[];
   src?: string;
   /** A still shown before the video loads. */
   poster?: string;
@@ -41,6 +46,7 @@ export interface VideoHeroProps {
   /** Colour theme. Light puts dark words over a pale wash. */
   theme?: 'dark' | 'light';
   /** Accent colour for the button, the ring and the light. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -53,6 +59,11 @@ export default function VideoHero({
   primaryHref = '#',
   secondaryLabel = 'See our projects',
   secondaryHref = '#',
+  images = [],
+  slideshow = false,
+  interval = 5000,
+  showControls = true,
+  highlightWords = [],
   src = '',
   poster = '',
   filmSrc = '',
@@ -64,6 +75,7 @@ export default function VideoHero({
   ],
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#E8A13A',
   className = '',
 }: VideoHeroProps) {
@@ -72,14 +84,23 @@ export default function VideoHero({
   const filmRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   const [film, setFilm] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const count = images.length;
+  useEffect(() => {
+    if (count < 2 || !slideshow || paused || film) return;
+    const timer = setInterval(() => setSlide(i => (i + 1) % count), Math.max(1, interval));
+    return () => clearInterval(timer);
+  }, [count, slideshow, interval, paused, film]);
+
   const words = title.split(' ');
   const full = filmSrc || src;
 
   // start paused for people who prefer less motion
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPaused(true);
       videoRef.current?.pause();
+      const frame = requestAnimationFrame(() => setPaused(true));
+      return () => cancelAnimationFrame(frame);
     }
   }, []);
 
@@ -94,7 +115,7 @@ export default function VideoHero({
     };
     v.addEventListener('timeupdate', tick);
     return () => v.removeEventListener('timeupdate', tick);
-  }, [src]);
+  }, [src, count, showControls]);
 
   // the player closes with Escape and stops the background while it is open
   useEffect(() => {
@@ -124,13 +145,15 @@ export default function VideoHero({
       className={`video-hero ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}
-      style={{ '--vh-accent': accent, minHeight: height } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
     >
       <div className="video-hero__media" aria-hidden="true">
-        {src ? (
+        {count ? (
+          <img className="video-hero__video" src={images[slide % count]} alt="" />
+        ) : src ? (
           <video ref={videoRef} className="video-hero__video" src={src} poster={poster || undefined} autoPlay muted loop playsInline />
         ) : (
-          <div className="video-hero__scene">
+          <div className="video-hero__scene" style={{display: 'var(--cg-decoration, block)'}}>
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />
@@ -146,7 +169,7 @@ export default function VideoHero({
           {eyebrow && <span className="video-hero__eyebrow">{eyebrow}</span>}
           <h1 className="video-hero__title" aria-label={title}>
             {words.map((w, i) => (
-              <span key={i} className="video-hero__word" aria-hidden="true" style={{ '--vh-i': i } as CSSProperties}>
+              <span key={i} className="video-hero__word" aria-hidden="true" style={{ '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined } as CSSProperties}>
                 {w}
               </span>
             ))}
@@ -164,7 +187,7 @@ export default function VideoHero({
                 {secondaryLabel}
               </a>
             )}
-            {full && filmLabel && (
+            {showControls && full && filmLabel && (
               <button type="button" className="video-hero__film" onClick={() => setFilm(true)}>
                 <span className="video-hero__film-icon" aria-hidden="true">
                   <svg className="video-hero__play" viewBox="0 0 24 24">
@@ -188,15 +211,17 @@ export default function VideoHero({
               ))}
             </dl>
           )}
+          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
           <button type="button" className="video-hero__toggle" onClick={toggle} aria-label={paused ? 'Play background' : 'Pause background'}>
             <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
               <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
-              <circle ref={ringRef} className="video-hero__ring-fill" data-scene={!src || undefined} cx="24" cy="24" r="22" pathLength={1} />
+              <circle ref={ringRef} className="video-hero__ring-fill" data-scene={!!count || !src || undefined} cx="24" cy="24" r="22" pathLength={1} />
             </svg>
             <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
             </svg>
           </button>
+          )}
         </div>
       </div>
 

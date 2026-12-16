@@ -20,7 +20,9 @@ export default function GlyphField({
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({});
-  opts.current = { color, chars, cellSize, speed, radius, ripple };
+  useEffect(() => {
+    opts.current = { color, chars, cellSize, speed, radius, ripple };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -40,7 +42,8 @@ export default function GlyphField({
     const draw = () => {
       const { color, chars, cellSize, speed, radius } = opts.current;
       const set = chars.length ? chars : ' .';
-      const ink = color === 'currentColor' ? getComputedStyle(wrap).color : color;
+      const style = getComputedStyle(wrap);
+      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
       const cell = Math.max(6, cellSize);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);

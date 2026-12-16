@@ -3,8 +3,8 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
 const CASES: [number, number][][] = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
 
-const STYLES = `[data-contour-cta]{--cc-bg:#151b12;--cc-card:var(--cc-accent);--cc-ink:#121210;--cc-lines:#121210}
-[data-contour-cta][data-theme=light]{--cc-bg:#f4f1ea;--cc-card:#121210;--cc-ink:#ece8df;--cc-lines:var(--cc-accent)}
+const STYLES = `[data-contour-cta]{--cc-bg:var(--cg-bg, #151b12);--cc-card:var(--cg-card, var(--cc-accent));--cc-ink:#121210;--cc-lines:#121210}
+[data-contour-cta][data-theme=light]{--cc-bg:var(--cg-bg, #f4f1ea);--cc-card:var(--cg-card, #121210);--cc-ink:#ece8df;--cc-lines:var(--cc-accent)}
 @container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}`;
 
 /**
@@ -54,7 +54,9 @@ export default function ContourCTA({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ levels, speed });
   const redraw = useRef<(() => void) | null>(null);
-  opts.current = { levels, speed };
+  useEffect(() => {
+    opts.current = { levels, speed };
+  });
 
   useEffect(() => {
     const card = cardRef.current;
@@ -203,7 +205,7 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ '--cc-accent': accent } as CSSProperties}>
+    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{STYLES}</style>
       <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(20px,3cqi,32px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />

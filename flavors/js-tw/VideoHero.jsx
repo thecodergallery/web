@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-video-hero]{--vh-bg:#0e0e0c;--vh-fg:#f2eee6;--vh-muted:rgba(242,238,230,0.7);--vh-line:rgba(242,238,230,0.22);--vh-shade:linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%);--vh-ink:#121210}
-[data-video-hero][data-theme='light']{--vh-bg:#e9e4d8;--vh-fg:#121210;--vh-muted:rgba(18,18,16,0.7);--vh-line:rgba(18,18,16,0.2);--vh-shade:linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%)}
+const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg-fg, #f2eee6);--vh-muted:var(--cg-muted, rgba(242,238,230,0.7));--vh-line:var(--cg-border, rgba(242,238,230,0.22));--vh-shade:var(--cg-decoration, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:#121210}
+[data-video-hero][data-theme='light']{--vh-bg:var(--cg-bg, #e9e4d8);--vh-fg:var(--cg-fg, #121210);--vh-muted:var(--cg-muted, rgba(18,18,16,0.7));--vh-line:var(--cg-border, rgba(18,18,16,0.2));--vh-shade:var(--cg-decoration, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
 [data-vh-blob]:nth-child(1){top:5%;left:-5%;background:var(--vh-accent);opacity:0.55}
 [data-vh-blob]:nth-child(2){top:30%;right:-10%;background:#4d6a73;animation-duration:23s;animation-delay:-6s}
 [data-vh-blob]:nth-child(3){bottom:-20%;left:25%;background:#6b5a45;animation-duration:27s;animation-delay:-12s}
@@ -44,6 +44,11 @@ export default function VideoHero({
   primaryHref = '#',
   secondaryLabel = 'See our projects',
   secondaryHref = '#',
+  images = [],
+  slideshow = false,
+  interval = 5000,
+  showControls = true,
+  highlightWords = [],
   src = '',
   poster = '',
   filmSrc = '',
@@ -55,6 +60,7 @@ export default function VideoHero({
   ],
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#E8A13A',
   className = '',
 }) {
@@ -63,14 +69,23 @@ export default function VideoHero({
   const filmRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [film, setFilm] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const count = images.length;
+  useEffect(() => {
+    if (count < 2 || !slideshow || paused || film) return;
+    const timer = setInterval(() => setSlide((i) => (i + 1) % count), Math.max(1, interval));
+    return () => clearInterval(timer);
+  }, [count, slideshow, interval, paused, film]);
+
   const words = title.split(' ');
   const full = filmSrc || src;
 
   // start paused for people who prefer less motion
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setPaused(true);
       videoRef.current?.pause();
+      const frame = requestAnimationFrame(() => setPaused(true));
+      return () => cancelAnimationFrame(frame);
     }
   }, []);
 
@@ -85,7 +100,7 @@ export default function VideoHero({
     };
     v.addEventListener('timeupdate', tick);
     return () => v.removeEventListener('timeupdate', tick);
-  }, [src]);
+  }, [src, count, showControls]);
 
   // the player closes with Escape and stops the background while it is open
   useEffect(() => {
@@ -116,11 +131,17 @@ export default function VideoHero({
       className={`relative flex [container-type:inline-size] bg-[var(--vh-bg)] text-[color:var(--vh-fg)] overflow-hidden [isolation:isolate] ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}
-      style={{ '--vh-accent': accent, minHeight: height }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--vh-accent': `var(--cg-accent, ${accent})`,
+        minHeight: height,
+      }}
     >
       <style>{STYLES}</style>
       <div className="absolute inset-0 z-[-1]" aria-hidden="true">
-        {src ? (
+        {count ? (
+          <img className="absolute inset-0 w-full h-full object-cover" src={images[slide % count]} alt="" />
+        ) : src ? (
           <video
             ref={videoRef}
             className="absolute inset-0 w-full h-full object-cover"
@@ -132,7 +153,10 @@ export default function VideoHero({
             playsInline
           />
         ) : (
-          <div className="absolute [inset:-10%] [filter:blur(60px)_saturate(1.1)]">
+          <div
+            className="absolute [inset:-10%] [filter:blur(60px)_saturate(1.1)]"
+            style={{ display: 'var(--cg-decoration, block)' }}
+          >
             <span
               data-vh-blob=""
               className="absolute w-[60%] aspect-[1] rounded-full opacity-[0.75] [animation:vh-drift_18s_ease-in-out_infinite_alternate]"
@@ -147,7 +171,7 @@ export default function VideoHero({
             />
             <span
               data-vh-sweep=""
-              className="absolute top-[-20%] bottom-[-20%] left-[-40%] w-[40%] [background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] [transform:skewX(-18deg)] [animation:vh-sweep_11s_ease-in-out_infinite]"
+              className="absolute top-[-20%] bottom-[-20%] left-[-40%] w-[40%] [background:var(--cg-decoration, linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent))] [transform:skewX(-18deg)] [animation:vh-sweep_11s_ease-in-out_infinite]"
             />
           </div>
         )}
@@ -178,7 +202,7 @@ export default function VideoHero({
                 data-vh-word=""
                 className="inline-block mr-[0.22em]"
                 aria-hidden="true"
-                style={{ '--vh-i': i }}
+                style={{ '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined }}
               >
                 {w}
               </span>
@@ -215,7 +239,7 @@ export default function VideoHero({
                 {secondaryLabel}
               </a>
             )}
-            {full && filmLabel && (
+            {showControls && full && filmLabel && (
               <button
                 type="button"
                 data-vh-film=""
@@ -250,40 +274,42 @@ export default function VideoHero({
               ))}
             </dl>
           )}
-          <button
-            type="button"
-            data-vh-toggle=""
-            className="relative grid place-items-center flex-none w-[48px] h-[48px] p-0 border-0 rounded-full bg-transparent text-inherit cursor-pointer"
-            onClick={toggle}
-            aria-label={paused ? 'Play background' : 'Pause background'}
-          >
-            <svg
-              className="absolute inset-0 w-full h-full [transform:rotate(-90deg)]"
-              viewBox="0 0 48 48"
-              aria-hidden="true"
+          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
+            <button
+              type="button"
+              data-vh-toggle=""
+              className="relative grid place-items-center flex-none w-[48px] h-[48px] p-0 border-0 rounded-full bg-transparent text-inherit cursor-pointer"
+              onClick={toggle}
+              aria-label={paused ? 'Play background' : 'Pause background'}
             >
-              <circle
-                className="fill-none [stroke:var(--vh-line)] [stroke-width:2]"
-                cx="24"
-                cy="24"
-                r="22"
-                pathLength={1}
-              />
-              <circle
-                ref={ringRef}
-                data-vh-ring-fill=""
-                className="fill-none [stroke:var(--vh-accent)] [stroke-width:2] [stroke-linecap:round] [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_0.25s_linear]"
-                data-scene={!src || undefined}
-                cx="24"
-                cy="24"
-                r="22"
-                pathLength={1}
-              />
-            </svg>
-            <svg className="w-[16px] h-[16px] [fill:currentColor]" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
-            </svg>
-          </button>
+              <svg
+                className="absolute inset-0 w-full h-full [transform:rotate(-90deg)]"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+              >
+                <circle
+                  className="fill-none [stroke:var(--vh-line)] [stroke-width:2]"
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  pathLength={1}
+                />
+                <circle
+                  ref={ringRef}
+                  data-vh-ring-fill=""
+                  className="fill-none [stroke:var(--vh-accent)] [stroke-width:2] [stroke-linecap:round] [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_0.25s_linear]"
+                  data-scene={!!count || !src || undefined}
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  pathLength={1}
+                />
+              </svg>
+              <svg className="w-[16px] h-[16px] [fill:currentColor]" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 

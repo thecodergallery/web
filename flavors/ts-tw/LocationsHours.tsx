@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-locations-hours]{--lh-bg:#121210;--lh-fg:#ece8df;--lh-muted:rgba(236,232,223,0.62);--lh-line:rgba(236,232,223,0.14);--lh-card:#1b1b18;--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:#121210}
-[data-locations-hours][data-theme='light']{--lh-bg:#ebf7ed;--lh-fg:#184028;--lh-muted:rgba(18,18,16,0.62);--lh-line:rgba(18,18,16,0.12);--lh-card:#ffffff;--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
+const STYLES = `[data-locations-hours]{--lh-bg:var(--cg-bg, #121210);--lh-fg:var(--cg-fg, #ece8df);--lh-muted:var(--cg-muted, rgba(236,232,223,0.62));--lh-line:var(--cg-border, rgba(236,232,223,0.14));--lh-card:var(--cg-card, #1b1b18);--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:#121210}
+[data-locations-hours][data-theme='light']{--lh-bg:var(--cg-bg, #ebf7ed);--lh-fg:var(--cg-fg, #184028);--lh-muted:var(--cg-muted, rgba(18,18,16,0.62));--lh-line:var(--cg-border, rgba(18,18,16,0.12));--lh-card:var(--cg-card, #ffffff);--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
 [data-lh-pin][data-on] [data-lh-marker]{fill:var(--lh-accent);stroke:var(--lh-ink)}
 [data-lh-pin][data-on] [data-lh-dot]{fill:var(--lh-ink)}
 [data-lh-pin]:hover [data-lh-marker]{stroke:var(--lh-fg)}
@@ -152,9 +152,12 @@ export default function LocationsHours({
   const [now, setNow] = useState<Date | null>(null); // set after mount so the server and browser agree
 
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const t = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(t);
+    return () => {
+      cancelAnimationFrame(first);
+      clearInterval(t);
+    };
   }, []);
 
   const loc = locations[Math.min(sel, locations.length - 1)];
@@ -171,7 +174,7 @@ export default function LocationsHours({
       data-locations-hours=""
       className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--lh-accent': accent } as CSSProperties}
+      style={{ '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

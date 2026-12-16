@@ -1,18 +1,18 @@
 .faq-stack {
-  --fs-bg: #121210;
-  --fs-fg: #ece8df;
-  --fs-muted: rgba(236, 232, 223, 0.62);
-  --fs-line: rgba(236, 232, 223, 0.14);
+  --fs-bg: var(--cg-bg, #121210);
+  --fs-fg: var(--cg-fg, #ece8df);
+  --fs-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --fs-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   container-type: inline-size;
   background: var(--fs-bg);
   color: var(--fs-fg);
 }
 
 .faq-stack[data-theme='light'] {
-  --fs-bg: #f1f6ef;
-  --fs-fg: #172b1a;
-  --fs-muted: rgba(18, 18, 16, 0.62);
-  --fs-line: rgba(18, 18, 16, 0.12);
+  --fs-bg: var(--cg-bg, #f1f6ef);
+  --fs-fg: var(--cg-fg, #172b1a);
+  --fs-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --fs-line: var(--cg-border, rgba(18, 18, 16, 0.12));
 }
 
 .faq-stack__inner {

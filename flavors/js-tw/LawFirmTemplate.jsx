@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-law-template]{--lw-bg: #0c100e;--lw-panel: #131916;--lw-fg: #ece6da;--lw-photo: #1b211e;--lw-ok: #5fb37b;--lw-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;--lw-text: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;--lw-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--lw-gutter: clamp(18px, 3.4cqi, 64px);--lw-space: clamp(84px, 11cqi, 200px);--lw-ease: cubic-bezier(0.2, 0.7, 0.1, 1);container-type: inline-size;position: relative;overflow-x: clip;background: var(--lw-bg);color: var(--lw-fg);font-family: var(--lw-text);font-size: 16px;line-height: 1.6;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility}
-[data-law-template][data-theme='light']{--lw-bg: #f2eee5;--lw-panel: #e8e2d4;--lw-fg: #17150f;--lw-photo: #ddd6c6;--lw-ok: #2f7d4a}
-[data-law-template], [data-lw-consult]{--lw-muted: color-mix(in srgb, var(--lw-fg) 66%, transparent);--lw-faint: color-mix(in srgb, var(--lw-fg) 42%, transparent);--lw-line: color-mix(in srgb, var(--lw-fg) 14%, transparent);--lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent)}
+const STYLES = `[data-law-template]{--lw-bg: var(--cg-bg, #0c100e);--lw-panel: var(--cg-card, #131916);--lw-fg: var(--cg-fg, #ece6da);--lw-photo: #1b211e;--lw-ok: #5fb37b;--lw-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;--lw-text: var(--cg-fg, 'Libre Caslon Text', Georgia, 'Times New Roman', serif);--lw-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--lw-gutter: clamp(18px, 3.4cqi, 64px);--lw-space: clamp(84px, 11cqi, 200px);--lw-ease: cubic-bezier(0.2, 0.7, 0.1, 1);container-type: inline-size;position: relative;overflow-x: clip;background: var(--lw-bg);color: var(--lw-fg);font-family: var(--lw-text);font-size: 16px;line-height: 1.6;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility}
+[data-law-template][data-theme='light']{--lw-bg: var(--cg-bg, #f2eee5);--lw-panel: var(--cg-card, #e8e2d4);--lw-fg: var(--cg-fg, #17150f);--lw-photo: #ddd6c6;--lw-ok: #2f7d4a}
+[data-law-template], [data-lw-consult]{--lw-muted: var(--cg-muted, color-mix(in srgb, var(--lw-fg) 66%, transparent));--lw-faint: color-mix(in srgb, var(--lw-fg) 42%, transparent);--lw-line: var(--cg-border, color-mix(in srgb, var(--lw-fg) 14%, transparent));--lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent)}
 [data-law-template] *, [data-law-template] *::before, [data-law-template] *::after{box-sizing: border-box}
 :where([data-law-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset, legend){margin: 0;padding: 0}
 :where([data-law-template]) :where(ul, ol){list-style: none}
@@ -62,11 +62,11 @@ const STYLES = `[data-law-template]{--lw-bg: #0c100e;--lw-panel: #131916;--lw-fg
 [data-lw-file--cta]{justify-content: flex-end;gap: 14px;background: var(--lw-accent);border-color: var(--lw-accent);color: var(--lw-on-accent)}
 [data-lw-file--cta] [data-lw-file-court], [data-lw-file--cta] [data-lw-file-text]{color: inherit;opacity: 0.82}
 [data-lw-file--cta] [data-lw-file-result]{font-family: var(--lw-text);font-style: italic}
-[data-lw-file--cta] [data-lw-text-link]{align-self: flex-start;margin-top: 10px;background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor)}
+[data-lw-file--cta] [data-lw-text-link]{align-self: flex-start;margin-top: 10px;background-image: var(--cg-decoration, linear-gradient(currentColor, currentColor)), var(--cg-decoration, linear-gradient(currentColor, currentColor))}
 [data-lw-files-bar] span{display: block;height: 100%;background: var(--lw-fg);transform-origin: left;transform: scaleX(calc(0.14 + var(--lw-at, 0) * 0.86));transition: transform 0.2s linear}
 [data-lw-results] [data-lw-footnote]{padding: 0 var(--lw-gutter)}
 [data-lw-approach-figure] img{width: 100%;height: 100%;object-fit: cover;filter: grayscale(1) contrast(1.12);transform: scale(calc(1.06 + var(--lw-step, 0) * 0.06));transform-origin: 50% 30%;transition: transform 1.4s var(--lw-ease)}
-[data-lw-approach-figure]::after{content: '';position: absolute;inset: 0;background: linear-gradient(to top, rgba(8, 9, 8, 0.7), transparent 45%)}
+[data-lw-approach-figure]::after{content: '';position: absolute;inset: 0;background: var(--cg-decoration, linear-gradient(to top, rgba(8, 9, 8, 0.7), transparent 45%))}
 [data-lw-approach-count] span:first-child{font-family: var(--lw-display);font-size: clamp(64px, 8cqi, 150px);line-height: 1}
 [data-lw-approach-count] span:last-child{font-family: var(--lw-sans);font-size: 12px;font-weight: 600;letter-spacing: 0.16em;text-transform: uppercase;opacity: 0.8}
 [data-lw-approach-body] [data-lw-title]{margin-top: 14px}
@@ -82,8 +82,8 @@ const STYLES = `[data-law-template]{--lw-bg: #0c100e;--lw-panel: #131916;--lw-fg
 [data-lw-article-link]:hover [data-lw-article-photo] img{transform: scale(1.05);filter: grayscale(0)}
 [data-lw-article-meta] span:first-child{color: var(--lw-accent);font-weight: 600}
 [data-lw-article-link]:hover [data-lw-article-title]{background-size: 100% 1px}
-[data-lw-consult]{--lw-bg: #efe9dd;--lw-panel: #e6dfd0;--lw-fg: #15130e;--lw-ok: #2f7d4a;display: grid;gap: 48px;padding: var(--lw-space) var(--lw-gutter);background: var(--lw-bg);color: var(--lw-fg)}
-[data-law-template][data-theme='light'] [data-lw-consult]{--lw-bg: #111613;--lw-panel: #18201b;--lw-fg: #ece6da;--lw-ok: #5fb37b}
+[data-lw-consult]{--lw-bg: var(--cg-bg, #efe9dd);--lw-panel: var(--cg-card, #e6dfd0);--lw-fg: var(--cg-fg, #15130e);--lw-ok: #2f7d4a;display: grid;gap: 48px;padding: var(--lw-space) var(--lw-gutter);background: var(--lw-bg);color: var(--lw-fg)}
+[data-law-template][data-theme='light'] [data-lw-consult]{--lw-bg: var(--cg-bg, #111613);--lw-panel: var(--cg-card, #18201b);--lw-fg: var(--cg-fg, #ece6da);--lw-ok: #5fb37b}
 [data-lw-consult-phone]:hover{color: var(--lw-accent);border-color: var(--lw-accent)}
 [data-lw-office-status] span{width: 8px;height: 8px;border-radius: 50%;background: var(--lw-faint)}
 [data-lw-office-status][data-open]{color: var(--lw-fg)}
@@ -580,9 +580,12 @@ function useScrollProgress(root, scrollContainer, onScrolled) {
 function useOffices() {
   const [now, setNow] = useState(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 20000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return (zone) => {
     if (!now) return { time: '--:--', open: false, known: false };
@@ -613,7 +616,7 @@ function Count({ value, decimals, prefix, suffix, scrollContainer }) {
     if (!el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
-    setN(0);
+    const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -631,6 +634,7 @@ function Count({ value, decimals, prefix, suffix, scrollContainer }) {
     );
     io.observe(el);
     return () => {
+      cancelAnimationFrame(resetFrame);
       io.disconnect();
       cancelAnimationFrame(raf);
     };
@@ -731,6 +735,7 @@ function Wordmark({ text }) {
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
   theme = 'dark',
+  decoration = 'default',
   accent = '#B8432C',
   fonts = true,
   scrollContainer,
@@ -826,7 +831,10 @@ export default function LawFirmTemplate({
 
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const words = STATEMENT.split(' ');
   const q = WORDS[word];
   const sealId = `lw-seal-${initials(brand).toLowerCase()}`;
@@ -848,7 +856,11 @@ export default function LawFirmTemplate({
       data-law-template=""
       className={className}
       data-theme={theme}
-      style={{ '--lw-accent': accent, '--lw-on-accent': textOn(accent) }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--lw-accent': `var(--cg-accent, ${accent})`,
+        '--lw-on-accent': textOn(accent),
+      }}
     >
       <style>{STYLES}</style>
       {/* ── Navbar ─────────────────────────────────────────────── */}
@@ -1066,7 +1078,7 @@ export default function LawFirmTemplate({
                 <a
                   href="#lw-results"
                   data-lw-text-link=""
-                  className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:linear-gradient(currentColor,_currentColor),_linear-gradient(var(--lw-line-strong),_var(--lw-line-strong))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
+                  className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
                 >
                   See our results
                 </a>
@@ -1506,7 +1518,7 @@ export default function LawFirmTemplate({
               </span>
               <span
                 data-lw-text-link=""
-                className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:linear-gradient(currentColor,_currentColor),_linear-gradient(var(--lw-line-strong),_var(--lw-line-strong))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
+                className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
               >
                 Start a case review
               </span>
@@ -1657,7 +1669,7 @@ export default function LawFirmTemplate({
                   />
                   <blockquote
                     data-lw-portrait-quote=""
-                    className="[position:absolute] [left:0] [right:0] [bottom:0] [padding:48px_18px_18px] [background:linear-gradient(to_top,_rgba(10,_10,_8,_0.86),_transparent)] [color:#fbf8f2] [font-size:16px] [font-style:italic] [line-height:1.45] [opacity:0] [transform:translateY(24px)] [transition:opacity_0.5s_ease,_transform_0.6s_var(--lw-ease)]"
+                    className="[position:absolute] [left:0] [right:0] [bottom:0] [padding:48px_18px_18px] [background:var(--cg-decoration, linear-gradient(to_top,_rgba(10,_10,_8,_0.86),_transparent))] [color:#fbf8f2] [font-size:16px] [font-style:italic] [line-height:1.45] [opacity:0] [transform:translateY(24px)] [transition:opacity_0.5s_ease,_transform_0.6s_var(--lw-ease)]"
                   >
                     “{c.quote}”
                   </blockquote>
@@ -1795,7 +1807,7 @@ export default function LawFirmTemplate({
             <a
               href="#lw-journal"
               data-lw-text-link=""
-              className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:linear-gradient(currentColor,_currentColor),_linear-gradient(var(--lw-line-strong),_var(--lw-line-strong))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
+              className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
             >
               All articles
             </a>
@@ -1823,7 +1835,7 @@ export default function LawFirmTemplate({
                   </p>
                   <h3
                     data-lw-article-title=""
-                    className="[display:inline] [font-family:var(--lw-display)] [font-size:clamp(22px,_2cqi,_32px)] [line-height:1.2] [background-image:linear-gradient(currentColor,_currentColor)] [background-size:0%_1px] [background-position:0_100%] [background-repeat:no-repeat] [transition:background-size_0.6s_var(--lw-ease)]"
+                    className="[display:inline] [font-family:var(--lw-display)] [font-size:clamp(22px,_2cqi,_32px)] [line-height:1.2] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor))] [background-size:0%_1px] [background-position:0_100%] [background-repeat:no-repeat] [transition:background-size_0.6s_var(--lw-ease)]"
                   >
                     {a.title}
                   </h3>
@@ -1930,7 +1942,7 @@ export default function LawFirmTemplate({
                 <button
                   type="button"
                   data-lw-text-link=""
-                  className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:linear-gradient(currentColor,_currentColor),_linear-gradient(var(--lw-line-strong),_var(--lw-line-strong))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
+                  className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
                   onClick={() => setSent('')}
                 >
                   Send another message
@@ -2034,7 +2046,7 @@ export default function LawFirmTemplate({
             <a
               href="#lw-consult"
               data-lw-text-link=""
-              className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:linear-gradient(currentColor,_currentColor),_linear-gradient(var(--lw-line-strong),_var(--lw-line-strong))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
+              className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
             >
               Book a consultation
             </a>

@@ -1,20 +1,20 @@
 .case-showcase {
-  --csh-bg: #131514;
-  --csh-fg: #f4f8f6;
-  --csh-muted: rgba(236, 232, 223, 0.62);
-  --csh-line: rgba(236, 232, 223, 0.14);
-  --csh-card: #1b1b18;
+  --csh-bg: var(--cg-bg, #131514);
+  --csh-fg: var(--cg-fg, #f4f8f6);
+  --csh-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --csh-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --csh-card: var(--cg-card, #1b1b18);
   container-type: inline-size;
   background: var(--csh-bg);
   color: var(--csh-fg);
 }
 
 .case-showcase[data-theme='light'] {
-  --csh-bg: #f4f1ea;
-  --csh-fg: #121210;
-  --csh-muted: rgba(18, 18, 16, 0.62);
-  --csh-line: rgba(18, 18, 16, 0.12);
-  --csh-card: #ffffff;
+  --csh-bg: var(--cg-bg, #f4f1ea);
+  --csh-fg: var(--cg-fg, #121210);
+  --csh-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --csh-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --csh-card: var(--cg-card, #ffffff);
 }
 
 .case-showcase__inner {

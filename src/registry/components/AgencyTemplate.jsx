@@ -289,9 +289,12 @@ function useScrollProgress(root, scrollContainer, onScrolled) {
 function useClock() {
   const [now, setNow] = useState(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 20000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return (zone) =>
     now
@@ -323,6 +326,7 @@ function Wordmark({ text }) {
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   theme = 'light',
+  decoration = 'default',
   accent = '#DC6B46',
   fonts = true,
   scrollContainer,
@@ -379,7 +383,10 @@ export default function AgencyTemplate({
   const go = () => setMenu(false);
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const words = STATEMENT.split(' ');
   const q = QUOTES[quote];
   const step = (d) => setQuote((i) => (i + d + QUOTES.length) % QUOTES.length);
@@ -392,7 +399,7 @@ export default function AgencyTemplate({
   ];
 
   return (
-    <div ref={root} className={`agency-template ${className}`} data-theme={theme} style={{ '--ag-accent': accent }}>
+    <div ref={root} className={`agency-template ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ag-accent': `var(--cg-accent, ${accent})` }}>
       <header className="agency-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
         <a className="agency-template__brand" href="#top" onClick={go}>
           {brand}

@@ -15,6 +15,7 @@ export interface DockItem {
 export interface DockProps {
   items?: DockItem[];
   /** Icon size at rest, in px. */
+  decoration?: 'default' | 'none';
   baseSize?: number;
   /** Icon size at the cursor, in px. */
   magnification?: number;
@@ -25,6 +26,7 @@ export interface DockProps {
 
 export default function Dock({
   items = [],
+  decoration = 'default',
   baseSize = 48,
   magnification = 78,
   distance = 140,
@@ -58,7 +60,7 @@ export default function Dock({
       className={`dock ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ '--dock-base': `${baseSize}px` } as CSSProperties}
+      style={{ background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
     >
       {items.map((item, i) => {
         const content = (

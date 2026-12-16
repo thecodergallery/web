@@ -39,9 +39,9 @@ export default function SpotlightCard({
     <div
       ref={ref}
       onPointerMove={handleMove}
-      className={`group relative isolate overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#12171d] p-7 ${className}`}
+      className={`group relative isolate overflow-hidden rounded-[20px] border border-white/[0.08] bg-[color:var(--cg-card,#12171d)] p-7 ${className}`}
       {...rest}
-      style={{ '--spot-x': '50%', '--spot-y': '50%', ...style, '--spot-color': spotlightColor, '--spot-size': `${size}px` } as CSSProperties}
+      style={{ '--spot-x': '50%', '--spot-y': '50%', ...style, '--spot-color': `var(--cg-accent, ${spotlightColor})`, '--spot-size': `${size}px` } as CSSProperties}
     >
       {/* soft glow */}
       <span className={GLOW} aria-hidden="true" />

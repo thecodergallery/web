@@ -6,13 +6,13 @@
  * The page measures itself (container query units), so it fills any width.
  */
 .law-template {
-  --lw-bg: #0c100e;
-  --lw-panel: #131916;
-  --lw-fg: #ece6da;
+  --lw-bg: var(--cg-bg, #0c100e);
+  --lw-panel: var(--cg-card, #131916);
+  --lw-fg: var(--cg-fg, #ece6da);
   --lw-photo: #1b211e;
   --lw-ok: #5fb37b;
   --lw-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
-  --lw-text: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --lw-text: var(--cg-fg, 'Libre Caslon Text', Georgia, 'Times New Roman', serif);
   --lw-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --lw-gutter: clamp(18px, 3.4cqi, 64px);
   --lw-space: clamp(84px, 11cqi, 200px);
@@ -30,18 +30,18 @@
   text-rendering: optimizeLegibility;
 }
 .law-template[data-theme='light'] {
-  --lw-bg: #f2eee5;
-  --lw-panel: #e8e2d4;
-  --lw-fg: #17150f;
+  --lw-bg: var(--cg-bg, #f2eee5);
+  --lw-panel: var(--cg-card, #e8e2d4);
+  --lw-fg: var(--cg-fg, #17150f);
   --lw-photo: #ddd6c6;
   --lw-ok: #2f7d4a;
 }
 /* Colours worked out from the text colour. Set again wherever the text colour changes. */
 .law-template,
 .law-template__consult {
-  --lw-muted: color-mix(in srgb, var(--lw-fg) 66%, transparent);
+  --lw-muted: var(--cg-muted, color-mix(in srgb, var(--lw-fg) 66%, transparent));
   --lw-faint: color-mix(in srgb, var(--lw-fg) 42%, transparent);
-  --lw-line: color-mix(in srgb, var(--lw-fg) 14%, transparent);
+  --lw-line: var(--cg-border, color-mix(in srgb, var(--lw-fg) 14%, transparent));
   --lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent);
 }
 .law-template *,
@@ -154,7 +154,7 @@
   padding: 0 0 3px;
   border: 0;
   background-color: transparent;
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--lw-line-strong), var(--lw-line-strong));
+  background-image: var(--cg-decoration, linear-gradient(currentColor, currentColor)), var(--cg-decoration, linear-gradient(var(--lw-line-strong), var(--lw-line-strong)));
   background-size:
     0% 1px,
     100% 1px;
@@ -1042,7 +1042,7 @@
 .law-template__file--cta .law-template__text-link {
   align-self: flex-start;
   margin-top: 10px;
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-image: var(--cg-decoration, linear-gradient(currentColor, currentColor)), var(--cg-decoration, linear-gradient(currentColor, currentColor));
 }
 .law-template__files-bar {
   height: 2px;
@@ -1086,7 +1086,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 9, 8, 0.7), transparent 45%);
+  background: var(--cg-decoration, linear-gradient(to top, rgba(8, 9, 8, 0.7), transparent 45%));
 }
 .law-template__approach-count {
   position: absolute;
@@ -1184,7 +1184,7 @@
   right: 0;
   bottom: 0;
   padding: 48px 18px 18px;
-  background: linear-gradient(to top, rgba(10, 10, 8, 0.86), transparent);
+  background: var(--cg-decoration, linear-gradient(to top, rgba(10, 10, 8, 0.86), transparent));
   color: #fbf8f2;
   font-size: 16px;
   font-style: italic;
@@ -1356,7 +1356,7 @@
   font-family: var(--lw-display);
   font-size: clamp(22px, 2cqi, 32px);
   line-height: 1.2;
-  background-image: linear-gradient(currentColor, currentColor);
+  background-image: var(--cg-decoration, linear-gradient(currentColor, currentColor));
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
@@ -1368,9 +1368,9 @@
 
 /* ── Consultation (inverted) ───────────────────────────────── */
 .law-template__consult {
-  --lw-bg: #efe9dd;
-  --lw-panel: #e6dfd0;
-  --lw-fg: #15130e;
+  --lw-bg: var(--cg-bg, #efe9dd);
+  --lw-panel: var(--cg-card, #e6dfd0);
+  --lw-fg: var(--cg-fg, #15130e);
   --lw-ok: #2f7d4a;
   display: grid;
   gap: 48px;
@@ -1379,9 +1379,9 @@
   color: var(--lw-fg);
 }
 .law-template[data-theme='light'] .law-template__consult {
-  --lw-bg: #111613;
-  --lw-panel: #18201b;
-  --lw-fg: #ece6da;
+  --lw-bg: var(--cg-bg, #111613);
+  --lw-panel: var(--cg-card, #18201b);
+  --lw-fg: var(--cg-fg, #ece6da);
   --lw-ok: #5fb37b;
 }
 .law-template__consult-title {

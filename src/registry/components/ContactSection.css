@@ -1,20 +1,20 @@
 .contact-section {
-  --cs-bg: #24142c;
-  --cs-fg: #fff2fb;
-  --cs-muted: rgba(236, 232, 223, 0.62);
-  --cs-line: rgba(236, 232, 223, 0.16);
-  --cs-panel: #1c1c19;
+  --cs-bg: var(--cg-bg, #24142c);
+  --cs-fg: var(--cg-fg, #fff2fb);
+  --cs-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --cs-line: var(--cg-border, rgba(236, 232, 223, 0.16));
+  --cs-panel: var(--cg-card, #1c1c19);
   container-type: inline-size;
   background: var(--cs-bg);
   color: var(--cs-fg);
 }
 
 .contact-section[data-theme='light'] {
-  --cs-bg: #f4f1ea;
-  --cs-fg: #121210;
-  --cs-muted: rgba(18, 18, 16, 0.62);
-  --cs-line: rgba(18, 18, 16, 0.14);
-  --cs-panel: #ffffff;
+  --cs-bg: var(--cg-bg, #f4f1ea);
+  --cs-fg: var(--cg-fg, #121210);
+  --cs-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --cs-line: var(--cg-border, rgba(18, 18, 16, 0.14));
+  --cs-panel: var(--cg-card, #ffffff);
 }
 
 .contact-section__inner {
@@ -394,5 +394,5 @@
   }
 }
 
-.contact-section[data-theme='dark'] {background-image: radial-gradient(circle at 6% 21%,#702646,transparent 46%);}
+.contact-section[data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(circle at 6% 21%,#702646,transparent 46%));}
 .contact-section h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}

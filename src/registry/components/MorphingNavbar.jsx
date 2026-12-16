@@ -10,6 +10,10 @@ import './MorphingNavbar.css';
  */
 
 export default function MorphingNavbar({
+  logo = undefined,
+  transparentAtTop = false,
+  mobileBreakpoint = 760,
+  showCtaOnMobile = undefined,
   brand = 'Northwind',
   brandHref = '#',
   links = [
@@ -45,6 +49,14 @@ export default function MorphingNavbar({
   className = '',
 }) {
   const rootRef = useRef(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    if (!rootRef.current || (mobileBreakpoint === 760 && showCtaOnMobile === undefined)) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, [mobileBreakpoint, showCtaOnMobile]);
+  const compact = width < mobileBreakpoint;
   const closeTimer = useRef(undefined);
   const hovered = useRef(-1); // dropdown just opened by hover, so the click that follows keeps it open
   const [scrolled, setScrolled] = useState(false);
@@ -97,15 +109,16 @@ export default function MorphingNavbar({
       ref={rootRef}
       className={`morphing-navbar ${className}`}
       data-theme={theme}
+      data-mn-layout={mobileBreakpoint === 760 ? 'auto' : compact ? 'mobile' : 'desktop'}
       data-scrolled={scrolled || undefined}
       data-open={(panel?.items && true) || mobile || undefined}
-      style={{ '--mn-accent': accent }}
+      style={{ '--mn-accent': `var(--cg-accent, ${accent})` }}
     >
       <div className="morphing-navbar__frame" onPointerLeave={(e) => e.pointerType !== 'touch' && release()}>
-        <nav className="morphing-navbar__bar" aria-label="Main">
+        <nav style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined} className="morphing-navbar__bar" aria-label="Main">
           <a className="morphing-navbar__brand" href={brandHref}>
-            <i aria-hidden="true">{brand.charAt(0)}</i>
-            {brand}
+            {logo ?? <><i aria-hidden="true">{brand.charAt(0)}</i>
+            {brand}</>}
           </a>
           <ul className="morphing-navbar__links">
             {links.map((l, i) => (
@@ -148,7 +161,7 @@ export default function MorphingNavbar({
               </a>
             )}
             {ctaLabel && (
-              <a className="morphing-navbar__cta" href={ctaHref}>
+              <a style={showCtaOnMobile === undefined ? undefined : {display: !compact || showCtaOnMobile ? 'inline-flex' : 'none'}} className="morphing-navbar__cta" href={ctaHref}>
                 {ctaLabel}
               </a>
             )}
@@ -218,7 +231,7 @@ export default function MorphingNavbar({
               )}
             </div>
           ))}
-          {ctaLabel && (
+          {ctaLabel && showCtaOnMobile !== false && (
             <a className="morphing-navbar__cta morphing-navbar__cta--wide" href={ctaHref}>
               {ctaLabel}
             </a>

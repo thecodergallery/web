@@ -79,7 +79,7 @@ export default function Terminal({
   const done = still ? rows.length : line;
 
   return (
-    <div ref={ref} className={`terminal ${className}`} style={{ '--term-accent': accent }}>
+    <div ref={ref} className={`terminal ${className}`} style={{ '--term-accent': `var(--cg-accent, ${accent})` }}>
       <div className="terminal__bar">
         <span className="terminal__dots" aria-hidden="true">
           <i />

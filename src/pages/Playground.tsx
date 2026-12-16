@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffectEvent, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link2, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { compile, type Lang } from '@/components/playground/run';
@@ -7,41 +7,8 @@ import { PageHeader } from '@/components/site/PageHeader';
 
 const Editor = lazy(() => import('@/components/playground/Editor'));
 
-export const TEMPLATES: Record<Lang, string> = {
-  javascript: `// Press Run (or Ctrl/Cmd + Enter). console.log output shows on the right.
-function greet(name) {
-  return \`Hello, \${name}!\`;
-}
-
-console.log(greet('CoderGallery'));
-console.log([1, 2, 3].map((n) => n * 2));
-`,
-  typescript: `type Task = { title: string; done: boolean };
-
-const tasks: Task[] = [
-  { title: 'Learn TypeScript', done: false },
-  { title: 'Ship a side project', done: true },
-];
-
-function pending(items: Task[]): string[] {
-  return items.filter((t) => !t.done).map((t) => t.title);
-}
-
-console.log(pending(tasks));
-`,
-  react: `import { useState } from 'react';
-
-export default function App() {
-  const [count, setCount] = useState(0);
-  return (
-    <main>
-      <h1>Count: {count}</h1>
-      <button onClick={() => setCount((c) => c + 1)}>Add one</button>
-    </main>
-  );
-}
-`,
-};
+import { TEMPLATES } from '@/components/playground/templates';
+export { TEMPLATES } from '@/components/playground/templates';
 
 const LABEL: Record<Lang, string> = { javascript: 'JavaScript', react: 'React', typescript: 'TypeScript' };
 type Line = { level: string; text: string };
@@ -133,8 +100,11 @@ export default function Playground() {
   }, [code, lang]);
 
   // Run once on load so the output panel isn't empty.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => run(), [lang]);
+  const runInitial = useEffectEvent(run);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => runInitial());
+    return () => cancelAnimationFrame(frame);
+  }, [lang]);
 
   const share = async () => {
     const url = `${location.origin}/playground?lang=${lang}&code=${encodeURIComponent(encode(code))}`;

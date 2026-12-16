@@ -100,7 +100,7 @@ export default function NewsletterSignup({
     status === 'invalid' ? 'That address doesn’t look right.' : status === 'error' ? 'Something went wrong. Please try again.' : note;
 
   return (
-    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ '--nl-accent': accent } as CSSProperties}>
+    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="newsletter-signup__inner">
         <div className="newsletter-signup__card">
           <div className="newsletter-signup__main">

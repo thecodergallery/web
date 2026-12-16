@@ -1,9 +1,9 @@
 .orbit-hero {
-  --oh-bg: #0c0924;
-  --oh-fg: #ffffff;
-  --oh-muted: rgba(236, 232, 223, 0.64);
-  --oh-line: rgba(236, 232, 223, 0.12);
-  --oh-tile: #1c1c19;
+  --oh-bg: var(--cg-bg, #0c0924);
+  --oh-fg: var(--cg-fg, #ffffff);
+  --oh-muted: var(--cg-muted, rgba(236, 232, 223, 0.64));
+  --oh-line: var(--cg-border, rgba(236, 232, 223, 0.12));
+  --oh-tile: var(--cg-card, #1c1c19);
   container-type: inline-size;
   position: relative;
   display: flex;
@@ -15,11 +15,11 @@
 }
 
 .orbit-hero[data-theme='light'] {
-  --oh-bg: #f4f1ea;
-  --oh-fg: #121210;
-  --oh-muted: rgba(18, 18, 16, 0.64);
-  --oh-line: rgba(18, 18, 16, 0.12);
-  --oh-tile: #fbfaf6;
+  --oh-bg: var(--cg-bg, #f4f1ea);
+  --oh-fg: var(--cg-fg, #121210);
+  --oh-muted: var(--cg-muted, rgba(18, 18, 16, 0.64));
+  --oh-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --oh-tile: var(--cg-card, #fbfaf6);
 }
 
 /* the rings, centred on the section */
@@ -256,5 +256,5 @@
   }
 }
 
-.orbit-hero[data-theme='dark'] {--oh-tile: #272046; --oh-line: #ab92ff4a; background-image: radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%),radial-gradient(#bbafff55 1px,transparent 1.4px); background-size: 100% 100%,39px 39px;}
+.orbit-hero[data-theme='dark'] {--oh-tile: var(--cg-card, #272046); --oh-line: var(--cg-border, #ab92ff4a); background-image: var(--cg-decoration, radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%)),var(--cg-decoration, radial-gradient(#bbafff55 1px,transparent 1.4px)); background-size: 100% 100%,39px 39px;}
 .orbit-hero .orbit-hero__item {box-shadow: 0 0 28px #8869ff33;}

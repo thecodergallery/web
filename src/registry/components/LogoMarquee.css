@@ -1,8 +1,8 @@
 .logo-marquee {
-  --lm-bg: #121210;
-  --lm-fg: #ece8df;
-  --lm-muted: rgba(236, 232, 223, 0.62);
-  --lm-line: rgba(236, 232, 223, 0.14);
+  --lm-bg: var(--cg-bg, #121210);
+  --lm-fg: var(--cg-fg, #ece8df);
+  --lm-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --lm-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   container-type: inline-size;
   overflow: hidden;
   background: var(--lm-bg);
@@ -10,10 +10,10 @@
 }
 
 .logo-marquee[data-theme='light'] {
-  --lm-bg: #f4f1ea;
-  --lm-fg: #121210;
-  --lm-muted: rgba(18, 18, 16, 0.62);
-  --lm-line: rgba(18, 18, 16, 0.12);
+  --lm-bg: var(--cg-bg, #f4f1ea);
+  --lm-fg: var(--cg-fg, #121210);
+  --lm-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --lm-line: var(--cg-border, rgba(18, 18, 16, 0.12));
 }
 
 .logo-marquee__inner {

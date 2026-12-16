@@ -97,7 +97,7 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section className={`integrations-grid ${className}`} data-theme={theme} style={{ '--ig-accent': accent } as CSSProperties}>
+    <section className={`integrations-grid ${className}`} data-theme={theme} style={{ '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="integrations-grid__inner">
         <header className="integrations-grid__head">
           {eyebrow && <span className="integrations-grid__eyebrow">{eyebrow}</span>}

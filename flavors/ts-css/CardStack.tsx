@@ -88,7 +88,7 @@ export default function CardStack({
   return (
     <div
       className={`card-stack ${className}`}
-      style={{ paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
+      style={{ color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
       role="group"
       aria-roledescription="card stack"
     >

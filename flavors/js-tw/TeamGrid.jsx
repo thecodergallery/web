@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-team-grid]{--tg-bg:#121210;--tg-fg:#ece8df;--tg-muted:rgba(236,232,223,0.62);--tg-line:rgba(236,232,223,0.16)}
-[data-team-grid][data-theme='light']{--tg-bg:#fff5eb;--tg-fg:#3a251e;--tg-muted:rgba(18,18,16,0.62);--tg-line:rgba(18,18,16,0.14)}
+const STYLES = `[data-team-grid]{--tg-bg:var(--cg-bg, #121210);--tg-fg:var(--cg-fg, #ece8df);--tg-muted:var(--cg-muted, rgba(236,232,223,0.62));--tg-line:var(--cg-border, rgba(236,232,223,0.16))}
+[data-team-grid][data-theme='light']{--tg-bg:var(--cg-bg, #fff5eb);--tg-fg:var(--cg-fg, #3a251e);--tg-muted:var(--cg-muted, rgba(18,18,16,0.62));--tg-line:var(--cg-border, rgba(18,18,16,0.14))}
 [data-tg-filter]{font:inherit;font-size:14px}
 [data-tg-filter]:hover{border-color:var(--tg-fg)}
 [data-tg-filter][aria-pressed='true']{border-color:var(--tg-fg);background:var(--tg-fg);color:var(--tg-bg)}
@@ -90,7 +90,7 @@ export default function TeamGrid({
       data-team-grid=""
       className={`[container-type:inline-size] bg-[var(--tg-bg)] text-[color:var(--tg-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--tg-accent': accent }}
+      style={{ '--tg-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

@@ -45,7 +45,9 @@ export default function FollowCursor({
   const dotRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const opts = useRef({ smoothing, hoverScale });
-  opts.current = { smoothing, hoverScale };
+  useEffect(() => {
+    opts.current = { smoothing, hoverScale };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -125,7 +127,7 @@ export default function FollowCursor({
       className={`follow-cursor ${className}`}
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ '--fc-color': color, '--fc-label': labelColor, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
+      style={{ '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
     >
       {children}
       <div ref={ringRef} className="follow-cursor__ring" aria-hidden="true">

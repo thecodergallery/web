@@ -1,5 +1,5 @@
-const STYLES = `[data-logo-marquee]{--lm-bg:#121210;--lm-fg:#ece8df;--lm-muted:rgba(236,232,223,0.62);--lm-line:rgba(236,232,223,0.14)}
-[data-logo-marquee][data-theme='light']{--lm-bg:#f4f1ea;--lm-fg:#121210;--lm-muted:rgba(18,18,16,0.62);--lm-line:rgba(18,18,16,0.12)}
+const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #121210);--lm-fg:var(--cg-fg, #ece8df);--lm-muted:var(--cg-muted, rgba(236,232,223,0.62));--lm-line:var(--cg-border, rgba(236,232,223,0.14))}
+[data-logo-marquee][data-theme='light']{--lm-bg:var(--cg-bg, #f4f1ea);--lm-fg:var(--cg-fg, #121210);--lm-muted:var(--cg-muted, rgba(18,18,16,0.62));--lm-line:var(--cg-border, rgba(18,18,16,0.12))}
 [data-lm-row][data-reverse] [data-lm-track]{animation-direction:reverse}
 [data-lm-row]:hover [data-lm-track]{animation-play-state:paused}
 [data-lm-track]:hover [data-lm-logo]{opacity:0.32}
@@ -45,6 +45,8 @@ export default function LogoMarquee({
     'Atlas & Co',
     'Vela',
   ],
+  fontFamily = undefined,
+  showMarks = true,
   rows = 2,
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
@@ -59,7 +61,7 @@ export default function LogoMarquee({
       data-logo-marquee=""
       className={`[container-type:inline-size] overflow-hidden bg-[var(--lm-bg)] text-[color:var(--lm-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--lm-accent': accent, '--lm-speed': `${speed}s` }}
+      style={{ '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` }}
     >
       <style>{STYLES}</style>
       <div className="p-[clamp(56px,8cqi,104px)_0]">
@@ -98,11 +100,15 @@ export default function LogoMarquee({
                       data-look={(i + r * 3) % 6}
                       aria-hidden={copy === 1 || undefined}
                     >
-                      <span
-                        data-lm-mark=""
-                        className="flex-none w-[0.78em] h-[0.78em] bg-current [transition:transform_0.4s_cubic-bezier(0.3,0.7,0.2,1)]"
-                      />
-                      <span data-lm-name="">{name}</span>
+                      {showMarks && (
+                        <span
+                          data-lm-mark=""
+                          className="flex-none w-[0.78em] h-[0.78em] bg-current [transition:transform_0.4s_cubic-bezier(0.3,0.7,0.2,1)]"
+                        />
+                      )}
+                      <span data-lm-name="" style={{ fontFamily: fontFamily || undefined }}>
+                        {name}
+                      </span>
                     </li>
                   )),
                 )}

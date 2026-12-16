@@ -1,20 +1,20 @@
 .how-it-works {
-  --hw-bg: #121210;
-  --hw-fg: #ece8df;
-  --hw-muted: rgba(236, 232, 223, 0.62);
-  --hw-line: rgba(236, 232, 223, 0.14);
-  --hw-card: #1b1b18;
+  --hw-bg: var(--cg-bg, #121210);
+  --hw-fg: var(--cg-fg, #ece8df);
+  --hw-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --hw-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --hw-card: var(--cg-card, #1b1b18);
   container-type: inline-size;
   background: var(--hw-bg);
   color: var(--hw-fg);
 }
 
 .how-it-works[data-theme='light'] {
-  --hw-bg: #f4f1ea;
-  --hw-fg: #121210;
-  --hw-muted: rgba(18, 18, 16, 0.62);
-  --hw-line: rgba(18, 18, 16, 0.12);
-  --hw-card: #ffffff;
+  --hw-bg: var(--cg-bg, #f4f1ea);
+  --hw-fg: var(--cg-fg, #121210);
+  --hw-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --hw-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --hw-card: var(--cg-card, #ffffff);
 }
 
 .how-it-works__inner {

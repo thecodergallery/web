@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react';
+import { useRef, useState, useEffect, type CSSProperties } from 'react';
 import './TestimonialColumns.css';
 
 export type Testimonial = { quote: string, name: string, role?: string };
@@ -17,6 +17,7 @@ export interface TestimonialColumnsProps {
   /** The quotes: { quote, name, role }. They are dealt out over the columns. */
   testimonials?: Testimonial[];
   /** Seconds for the first column to scroll once. The others go a little faster or slower. */
+  columns?: number;
   duration?: number;
   /** Height of the moving wall in px. */
   wallHeight?: number;
@@ -50,6 +51,7 @@ export default function TestimonialColumns({
     { quote: 'Onboarding took ten minutes. The team was shipping by lunch.', name: 'Kenji Watanabe', role: 'Product manager, Tidal' },
     { quote: 'The keyboard shortcuts alone saved me an hour a week.', name: 'Maya Patel', role: 'Developer, Orbitly' },
   ],
+  columns = 3,
   duration = 40, // seconds for one loop of the first column
   wallHeight = 620, // px
   theme = 'light', // 'dark' | 'light'
@@ -57,14 +59,26 @@ export default function TestimonialColumns({
   className = '',
 }: TestimonialColumnsProps) {
   // deal the quotes out, one per column in turn
-  const cols: Testimonial[][] = [[], [], []];
-  testimonials.forEach((t, i) => cols[i % 3].push(t));
+  const root = useRef<HTMLElement>(null);
+  const [capacity, setCapacity] = useState(1);
+  useEffect(() => {
+    if (!root.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      setCapacity(width < 640 ? 1 : width < 760 ? 2 : Infinity);
+    });
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
+  const count = Math.max(1, Math.min(Math.floor(columns) || 1, capacity, testimonials.length));
+  const cols: Testimonial[][] = Array.from({ length: count }, () => []);
+  testimonials.forEach((t, i) => cols[i % count].push(t));
 
   return (
-    <section
+    <section ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}
-      style={{ '--tc-accent': accent, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` } as CSSProperties}
+      style={{ '--tc-columns': count, '--tc-accent': `var(--cg-accent, ${accent})`, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` } as CSSProperties}
     >
       <div className="testimonial-columns__inner">
         <header className="testimonial-columns__head">

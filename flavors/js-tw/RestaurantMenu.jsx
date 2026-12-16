@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-restaurant-menu]{--rm-bg:#121210;--rm-fg:#ece8df;--rm-muted:rgba(236,232,223,0.62);--rm-line:rgba(236,232,223,0.14);--rm-soft:rgba(236,232,223,0.06)}
-[data-restaurant-menu][data-theme='light']{--rm-bg:#fff3da;--rm-fg:#4e1f19;--rm-muted:rgba(18,18,16,0.62);--rm-line:rgba(18,18,16,0.14);--rm-soft:rgba(18,18,16,0.05)}
+const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #121210);--rm-fg:var(--cg-fg, #ece8df);--rm-muted:var(--cg-muted, rgba(236,232,223,0.62));--rm-line:var(--cg-border, rgba(236,232,223,0.14));--rm-soft:rgba(236,232,223,0.06)}
+[data-restaurant-menu][data-theme='light']{--rm-bg:var(--cg-bg, #fff3da);--rm-fg:var(--cg-fg, #4e1f19);--rm-muted:var(--cg-muted, rgba(18,18,16,0.62));--rm-line:var(--cg-border, rgba(18,18,16,0.14));--rm-soft:rgba(18,18,16,0.05)}
 [data-rm-tab]{font:inherit;font-size:15px;font-weight:500}
 [data-rm-tab]:hover{color:var(--rm-fg)}
 [data-rm-tab][data-on]{color:#121210}
@@ -19,7 +19,7 @@ const STYLES = `[data-restaurant-menu]{--rm-bg:#121210;--rm-fg:#ece8df;--rm-mute
 [data-rm-button]:focus-visible{outline:2px solid var(--rm-fg);outline-offset:3px}
 @container (min-width:760px){[data-rm-list]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-rm-bar]{flex-direction:row;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){[data-rm-item],[data-rm-empty]{animation:none}[data-rm-marker]{transition:none}}
-[data-restaurant-menu][data-theme='light'] {background-image: repeating-linear-gradient(90deg,transparent 0 26px,#bc80400b 26px 52px); border-block: 6px double var(--rm-fg);}
+[data-restaurant-menu][data-theme='light'] {background-image: var(--cg-decoration, repeating-linear-gradient(90deg,transparent 0 26px,#bc80400b 26px 52px)); border-block: 6px double var(--rm-fg);}
 [data-restaurant-menu] h2, [data-restaurant-menu] h3 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
 [data-restaurant-menu] h2 {letter-spacing: -.05em;}`;
 
@@ -110,6 +110,7 @@ export default function RestaurantMenu({
   buttonLabel = 'Book a table',
   buttonHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#F2AA6C',
   className = '',
 }) {
@@ -147,7 +148,10 @@ export default function RestaurantMenu({
       data-restaurant-menu=""
       className={`[container-type:inline-size] bg-[var(--rm-bg)] text-[color:var(--rm-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--rm-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--rm-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

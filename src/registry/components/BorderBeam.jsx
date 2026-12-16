@@ -16,8 +16,8 @@ export default function BorderBeam({
     <div
       className={`border-beam ${className}`}
       style={{
-        '--bb-c1': colors[0],
-        '--bb-c2': colors[1] || colors[0],
+        '--bb-c1': `var(--cg-accent, ${colors[0]})`,
+        '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
         '--bb-duration': `${duration}s`,
         '--bb-width': `${borderWidth}px`,
         '--bb-radius': `${radius}px`,

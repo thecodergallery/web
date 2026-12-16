@@ -23,7 +23,7 @@ export default function Aurora({
             key={i}
             className={`aurora__blob aurora__blob--${i + 1}`}
             style={{
-              background: color,
+              background: `var(--cg-accent, ${color})`,
               animationDuration: `${(16 + i * 5) / speed}s`,
             }}
           />

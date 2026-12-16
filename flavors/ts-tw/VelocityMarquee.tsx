@@ -30,7 +30,9 @@ export default function VelocityMarquee({
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const opts = useRef({ speed, velocityFactor, direction, pauseOnHover });
-  opts.current = { speed, velocityFactor, direction, pauseOnHover };
+  useEffect(() => {
+    opts.current = { speed, velocityFactor, direction, pauseOnHover };
+  });
 
   useEffect(() => {
     const track = trackRef.current;
@@ -90,7 +92,7 @@ export default function VelocityMarquee({
   );
 
   return (
-    <div ref={wrapRef} className={`relative w-full overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] ${className}`}>
+    <div ref={wrapRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`relative w-full overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] ${className}`}>
       <div ref={trackRef} className="flex w-max will-change-transform">
         {copy('a')}
         {copy('b')}

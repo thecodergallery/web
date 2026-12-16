@@ -6,7 +6,7 @@
   isolation: isolate;
   border-radius: 20px;
   padding: 28px;
-  background: #12171d;
+  background: var(--cg-card, #12171d);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 

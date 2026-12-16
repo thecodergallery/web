@@ -1,9 +1,9 @@
 .sign-in-panel {
-  --si-bg: #121210;
-  --si-fg: #ece8df;
-  --si-muted: rgba(236, 232, 223, 0.62);
-  --si-line: rgba(236, 232, 223, 0.14);
-  --si-card: #1b1b18;
+  --si-bg: var(--cg-bg, #121210);
+  --si-fg: var(--cg-fg, #ece8df);
+  --si-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --si-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --si-card: var(--cg-card, #1b1b18);
   --si-field: #121210;
   --si-bad: #e0876a;
   container-type: inline-size;
@@ -12,11 +12,11 @@
 }
 
 .sign-in-panel[data-theme='light'] {
-  --si-bg: #ece9ff;
-  --si-fg: #211d3a;
-  --si-muted: rgba(18, 18, 16, 0.62);
-  --si-line: rgba(18, 18, 16, 0.12);
-  --si-card: #ffffff;
+  --si-bg: var(--cg-bg, #ece9ff);
+  --si-fg: var(--cg-fg, #211d3a);
+  --si-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --si-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --si-card: var(--cg-card, #ffffff);
   --si-field: #f4f1ea;
   --si-bad: #b5482a;
 }
@@ -562,5 +562,5 @@
   }
 }
 
-.sign-in-panel[data-theme='light'] {--si-field: #f7f6fc; background-image: linear-gradient(120deg,#ffebfa,transparent);}
+.sign-in-panel[data-theme='light'] {--si-field: #f7f6fc; background-image: var(--cg-decoration, linear-gradient(120deg,#ffebfa,transparent));}
 .sign-in-panel[data-theme='light'] > div > div {box-shadow: 0 24px 75px -26px #3c279550;}

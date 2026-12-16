@@ -39,6 +39,7 @@ export interface BlogGridProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the pills and links. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -91,6 +92,7 @@ export default function BlogGrid({
   allLabel = 'All articles',
   allHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#ADCEAF',
   className = '',
 }: BlogGridProps) {
@@ -112,7 +114,7 @@ export default function BlogGrid({
   );
 
   return (
-    <section className={`blog-grid ${className}`} data-theme={theme} style={{ '--bl-accent': accent } as CSSProperties}>
+    <section className={`blog-grid ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="blog-grid__inner">
         <header className="blog-grid__head">
           <div>

@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type FormEvent, type PointerEvent } from 'react';
 
-const STYLES = `[data-not-found-page]{--nf-bg:#23104c;--nf-fg:#fff7fb;--nf-muted:rgba(236,232,223,0.62);--nf-line:rgba(236,232,223,0.14);--nf-soft:rgba(236,232,223,0.06);--nf-x:0;--nf-y:0}
-[data-not-found-page][data-theme='light']{--nf-bg:#f4f1ea;--nf-fg:#121210;--nf-muted:rgba(18,18,16,0.62);--nf-line:rgba(18,18,16,0.14);--nf-soft:rgba(18,18,16,0.05)}
+const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #23104c);--nf-fg:var(--cg-fg, #fff7fb);--nf-muted:var(--cg-muted, rgba(236,232,223,0.62));--nf-line:var(--cg-border, rgba(236,232,223,0.14));--nf-soft:rgba(236,232,223,0.06);--nf-x:0;--nf-y:0}
+[data-not-found-page][data-theme='light']{--nf-bg:var(--cg-bg, #f4f1ea);--nf-fg:var(--cg-fg, #121210);--nf-muted:var(--cg-muted, rgba(18,18,16,0.62));--nf-line:var(--cg-border, rgba(18,18,16,0.14));--nf-soft:rgba(18,18,16,0.05)}
 [data-nf-digit][data-last]{animation-delay:0.12s}
 @keyframes not-found-page-rise{from{opacity:0;transform:translateY(0.3em)}}
 @keyframes not-found-page-draw{to{stroke-dashoffset:0}}
@@ -22,7 +22,7 @@ const STYLES = `[data-not-found-page]{--nf-bg:#23104c;--nf-fg:#fff7fb;--nf-muted
 [data-nf-link]:hover{text-decoration-color:var(--nf-accent)}
 [data-nf-link]:focus-visible{outline:2px solid var(--nf-accent);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){[data-nf-digit],[data-nf-zero]{transform:none;animation:none;transition:none}[data-nf-o]{animation:none;stroke-dashoffset:0}[data-nf-moon-path]{animation:none}}
-[data-not-found-page][data-theme='dark'] {background-image: radial-gradient(ellipse at bottom,#763599,transparent 75%),radial-gradient(#ffa1dd66 1px,transparent 1.5px); background-size: auto,26px 26px;}`;
+[data-not-found-page][data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(ellipse at bottom,#763599,transparent 75%)),var(--cg-decoration, radial-gradient(#ffa1dd66 1px,transparent 1.5px)); background-size: auto,26px 26px;}`;
 
 export interface PageLink {
   label: string;
@@ -61,6 +61,7 @@ export interface NotFoundPageProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the ring, moon and button. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -86,6 +87,7 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FF9BC0',
   className = '',
 }: NotFoundPageProps) {
@@ -117,7 +119,7 @@ export default function NotFoundPage({
       data-not-found-page=""
       className={`[container-type:inline-size] flex items-center bg-[var(--nf-bg)] text-[color:var(--nf-fg)] overflow-hidden ${className}`}
       data-theme={theme}
-      style={{ '--nf-accent': accent, minHeight: height } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
       onPointerMove={lean}
       onPointerLeave={rest}
     >

@@ -67,13 +67,14 @@ export default function OdometerPricing({
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly', // 'monthly' | 'yearly'
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#BFA0FF',
   className = '',
 }) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
 
   return (
-    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ '--op-accent': accent }}>
+    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--op-accent': `var(--cg-accent, ${accent})` }}>
       <div className="odometer-pricing__inner">
         <header className="odometer-pricing__head">
           {eyebrow && <span className="odometer-pricing__eyebrow">{eyebrow}</span>}

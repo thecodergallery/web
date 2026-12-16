@@ -37,7 +37,9 @@ export default function FollowCursor({
   const dotRef = useRef(null);
   const labelRef = useRef(null);
   const opts = useRef({ smoothing, hoverScale });
-  opts.current = { smoothing, hoverScale };
+  useEffect(() => {
+    opts.current = { smoothing, hoverScale };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -119,7 +121,12 @@ export default function FollowCursor({
       data-fc=""
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ '--fc-color': color, '--fc-label': labelColor, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` }}
+      style={{
+        '--fc-color': `var(--cg-accent, ${color})`,
+        '--fc-label': `var(--cg-bg, ${labelColor})`,
+        '--fc-size': `${size}px`,
+        '--fc-dot': `${dotSize}px`,
+      }}
     >
       <style>{STATES}</style>
       {children}

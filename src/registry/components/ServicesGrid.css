@@ -1,9 +1,9 @@
 .services-grid {
-  --sg-bg: #121210;
-  --sg-fg: #ece8df;
-  --sg-muted: rgba(236, 232, 223, 0.62);
-  --sg-line: rgba(236, 232, 223, 0.14);
-  --sg-card: #1b1b18;
+  --sg-bg: var(--cg-bg, #121210);
+  --sg-fg: var(--cg-fg, #ece8df);
+  --sg-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --sg-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --sg-card: var(--cg-card, #1b1b18);
   --sg-ink: #121210;
   container-type: inline-size;
   background: var(--sg-bg);
@@ -11,11 +11,11 @@
 }
 
 .services-grid[data-theme='light'] {
-  --sg-bg: #e9f0fb;
-  --sg-fg: #172a45;
-  --sg-muted: rgba(18, 18, 16, 0.62);
-  --sg-line: rgba(18, 18, 16, 0.12);
-  --sg-card: #ffffff;
+  --sg-bg: var(--cg-bg, #e9f0fb);
+  --sg-fg: var(--cg-fg, #172a45);
+  --sg-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --sg-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --sg-card: var(--cg-card, #ffffff);
 }
 
 .services-grid__inner {
@@ -188,7 +188,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(420px circle at var(--sg-x) var(--sg-y), color-mix(in srgb, var(--sg-accent) 16%, transparent), transparent 60%);
+  background: var(--cg-decoration, radial-gradient(420px circle at var(--sg-x) var(--sg-y), color-mix(in srgb, var(--sg-accent) 16%, transparent), transparent 60%));
   opacity: 0;
   transition: opacity 0.35s;
   pointer-events: none;
@@ -199,7 +199,7 @@
 }
 
 .services-grid__card[data-featured] .services-grid__glow {
-  background: radial-gradient(420px circle at var(--sg-x) var(--sg-y), rgba(255, 255, 255, 0.35), transparent 60%);
+  background: var(--cg-decoration, radial-gradient(420px circle at var(--sg-x) var(--sg-y), rgba(255, 255, 255, 0.35), transparent 60%));
 }
 
 .services-grid__top {

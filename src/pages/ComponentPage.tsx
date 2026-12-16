@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
 import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
-import { useLibrary } from '@/components/gallery/LibraryLayout';
+import { useLibrary } from '@/components/gallery/useLibrary';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
 import { useComponentSource } from '@/lib/useComponentSource';
@@ -13,7 +13,7 @@ import { CopyButton } from '@/components/gallery/CopyButton';
 import { ColorPicker } from '@/components/gallery/ColorPicker';
 import { useSeo } from '@/lib/useSeo';
 import { Reveal } from '@/components/site/Reveal';
-import { pad, toned } from '@/components/gallery/ComponentCard';
+import { pad, toned } from '@/components/gallery/cardUtils';
 import NotFound from './NotFound';
 
 type Device = 'desktop' | 'tablet' | 'phone';
@@ -102,6 +102,7 @@ export default function ComponentPage() {
 function ComponentDetail({ slug }: { slug: string }) {
   const item = getItem(slug);
   const [params] = useSearchParams();
+  const [sharedPalette, setSharedPalette] = useState(false);
   const [values, setValues] = useState(() => item ? demoSettings(item, params) : {});
   const [tab, setTab] = useState<'preview' | 'code'>(params.get('tab') === 'code' ? 'code' : 'preview');
   const [file, setFile] = useState(0);
@@ -113,7 +114,12 @@ function ComponentDetail({ slug }: { slug: string }) {
   const { openBrowse } = useLibrary();
   const navigate = useNavigate();
 
-  useEffect(() => setFile(0), [flavor.lang, flavor.styling]);
+  const fileGroup = flavor.lang + flavor.styling;
+  const [previousGroup, setPreviousGroup] = useState(fileGroup);
+  if (previousGroup !== fileGroup) {
+    setPreviousGroup(fileGroup);
+    setFile(0);
+  }
 
   useSeo(
     item ? `${item.name}: free animated React component | CoderGallery` : 'Component not found | CoderGallery',
@@ -180,11 +186,12 @@ function ComponentDetail({ slug }: { slug: string }) {
     <>
       <div className="flex items-center justify-between">
         <span className="meta">Customise</span>
-        <button onClick={() => setValues(toned(item))} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
+        <button onClick={() => { setSharedPalette(false); setValues(toned(item)); }} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
           <RotateCcw size={13} /> Reset
         </button>
       </div>
       <div className={`mt-5 grid gap-x-8 gap-y-5 ${item.section ? 'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4' : 'sm:grid-cols-2 xl:grid-cols-1'}`}>
+        <ControlField c={{ prop: 'sharedPalette', type: 'toggle', label: 'Preview page palette' }} value={sharedPalette} onChange={(v) => setSharedPalette(Boolean(v))} />
         {item.controls.map((c) => (
           <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
         ))}
@@ -278,15 +285,15 @@ function ComponentDetail({ slug }: { slug: string }) {
                 </span>
               </div>
             )}
-            <div className={`lib-stage ${item.section ? 'is-section' : ''}`}>
+            <div data-cg-palette={sharedPalette || undefined} className={`lib-stage ${item.section ? 'is-section' : ''}`}>
               {item.section ? (
                 <div className="lib-device-row">
-                  <div key={run} className={`lib-device is-${device}`}>
+                  <div key={run + ':' + sharedPalette} className={`lib-device is-${device}`}>
                     {item.preview(values)}
                   </div>
                 </div>
               ) : (
-                <div key={run} className={`lib-device-fill ${item.fullBleed ? '' : 'flex items-center justify-center p-6'}`}>
+                <div key={run + ':' + sharedPalette} className={`lib-device-fill ${item.fullBleed ? '' : 'flex items-center justify-center p-6'}`}>
                   {item.preview(values)}
                 </div>
               )}

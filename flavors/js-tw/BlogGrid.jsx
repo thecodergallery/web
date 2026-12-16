@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-const STYLES = `[data-blog-grid]{--bl-bg:#121210;--bl-fg:#ece8df;--bl-muted:rgba(236,232,223,0.62);--bl-line:rgba(236,232,223,0.14);--bl-card:#1b1b18}
-[data-blog-grid][data-theme='light']{--bl-bg:#f9f6ef;--bl-fg:#1d261f;--bl-muted:rgba(18,18,16,0.62);--bl-line:rgba(18,18,16,0.12);--bl-card:#ffffff}
+const STYLES = `[data-blog-grid]{--bl-bg:var(--cg-bg, #121210);--bl-fg:var(--cg-fg, #ece8df);--bl-muted:var(--cg-muted, rgba(236,232,223,0.62));--bl-line:var(--cg-border, rgba(236,232,223,0.14));--bl-card:var(--cg-card, #1b1b18)}
+[data-blog-grid][data-theme='light']{--bl-bg:var(--cg-bg, #f9f6ef);--bl-fg:var(--cg-fg, #1d261f);--bl-muted:var(--cg-muted, rgba(18,18,16,0.62));--bl-line:var(--cg-border, rgba(18,18,16,0.12));--bl-card:var(--cg-card, #ffffff)}
 [data-bl-all] span{transition:transform 0.25s}
 [data-bl-all]:hover span{transform:translateX(5px)}
 [data-bl-pill]{font:inherit;font-size:14px}
@@ -151,6 +151,7 @@ export default function BlogGrid({
   allLabel = 'All articles',
   allHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#ADCEAF',
   className = '',
 }) {
@@ -178,7 +179,10 @@ export default function BlogGrid({
       data-blog-grid=""
       className={`[container-type:inline-size] bg-[var(--bl-bg)] text-[color:var(--bl-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--bl-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--bl-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
@@ -279,7 +283,7 @@ export default function BlogGrid({
                     {meta(p)}
                     <h3
                       data-bl-card-title=""
-                      className="m-0 [font-size:20px] font-semibold leading-[1.25] tracking-[-0.02em] [background-image:linear-gradient(currentColor,currentColor)] [background-repeat:no-repeat] [background-position:0_100%] [background-size:0_1px] [transition:background-size_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
+                      className="m-0 [font-size:20px] font-semibold leading-[1.25] tracking-[-0.02em] [background-image:var(--cg-decoration, linear-gradient(currentColor,currentColor))] [background-repeat:no-repeat] [background-position:0_100%] [background-size:0_1px] [transition:background-size_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
                     >
                       {p.title}
                     </h3>

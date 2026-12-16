@@ -1,10 +1,10 @@
 .reveal-hero {
-  --rh-bg: #121210;
-  --rh-fg: #ece8df;
-  --rh-muted: rgba(236, 232, 223, 0.62);
-  --rh-line: rgba(236, 232, 223, 0.14);
+  --rh-bg: var(--cg-bg, #121210);
+  --rh-fg: var(--cg-fg, #ece8df);
+  --rh-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --rh-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --rh-surface: #1b1b18;
-  --rh-panel: #23231f;
+  --rh-panel: var(--cg-card, #23231f);
   position: relative;
   height: 300svh;
   background: var(--rh-bg);
@@ -12,12 +12,12 @@
 }
 
 .reveal-hero[data-theme='light'] {
-  --rh-bg: #eef1ff;
-  --rh-fg: #232343;
-  --rh-muted: rgba(18, 18, 16, 0.62);
-  --rh-line: rgba(18, 18, 16, 0.12);
+  --rh-bg: var(--cg-bg, #eef1ff);
+  --rh-fg: var(--cg-fg, #232343);
+  --rh-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --rh-line: var(--cg-border, rgba(18, 18, 16, 0.12));
   --rh-surface: #ffffff;
-  --rh-panel: #f0ece3;
+  --rh-panel: var(--cg-card, #f0ece3);
 }
 
 .reveal-hero__stage {
@@ -296,4 +296,4 @@
   background: var(--rh-accent);
 }
 
-.reveal-hero {background-image: radial-gradient(ellipse 70% 410px at 50% 490px,var(--rh-accent),transparent);}
+.reveal-hero {background-image: var(--cg-decoration, radial-gradient(ellipse 70% 410px at 50% 490px,var(--rh-accent),transparent));}

@@ -43,6 +43,7 @@ export interface RestaurantMenuProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for the tab marker, chef's picks and button. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -108,6 +109,7 @@ export default function RestaurantMenu({
   buttonLabel = 'Book a table',
   buttonHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#F2AA6C',
   className = '',
 }: RestaurantMenuProps) {
@@ -141,7 +143,7 @@ export default function RestaurantMenu({
   };
 
   return (
-    <section className={`restaurant-menu ${className}`} data-theme={theme} style={{ '--rm-accent': accent } as CSSProperties}>
+    <section className={`restaurant-menu ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="restaurant-menu__inner">
         <header className="restaurant-menu__head">
           {eyebrow && <span className="restaurant-menu__eyebrow">{eyebrow}</span>}

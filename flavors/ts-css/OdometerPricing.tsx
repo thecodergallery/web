@@ -58,6 +58,7 @@ export interface OdometerPricingProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -100,13 +101,14 @@ export default function OdometerPricing({
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly', // 'monthly' | 'yearly'
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#BFA0FF',
   className = '',
 }: OdometerPricingProps) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
 
   return (
-    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ '--op-accent': accent } as CSSProperties}>
+    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--op-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="odometer-pricing__inner">
         <header className="odometer-pricing__head">
           {eyebrow && <span className="odometer-pricing__eyebrow">{eyebrow}</span>}

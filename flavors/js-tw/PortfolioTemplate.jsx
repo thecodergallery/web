@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-folio-template]{--fo-bg:#0c0c0d;--fo-fg:#f2f1ee;--fo-muted:rgba(242,241,238,0.6);--fo-line:rgba(242,241,238,0.12);--fo-card:#151517;--fo-ink:#0c0c0d;--fo-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-[data-folio-template][data-theme='light']{--fo-bg:#efefff;--fo-fg:#211b33;--fo-muted:rgba(17,17,16,0.6);--fo-line:rgba(17,17,16,0.12);--fo-card:#ffffff}
+const STYLES = `[data-folio-template]{--fo-bg:var(--cg-bg, #0c0c0d);--fo-fg:var(--cg-fg, #f2f1ee);--fo-muted:var(--cg-muted, rgba(242,241,238,0.6));--fo-line:var(--cg-border, rgba(242,241,238,0.12));--fo-card:var(--cg-card, #151517);--fo-ink:#0c0c0d;--fo-serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+[data-folio-template][data-theme='light']{--fo-bg:var(--cg-bg, #efefff);--fo-fg:var(--cg-fg, #211b33);--fo-muted:var(--cg-muted, rgba(17,17,16,0.6));--fo-line:var(--cg-border, rgba(17,17,16,0.12));--fo-card:var(--cg-card, #ffffff)}
 [data-folio-template] [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s cubic-bezier(0.2,0.8,0.2,1)}
 [data-folio-template] [data-reveal][data-shown]{opacity:1;transform:none}
 [data-fo-nav][data-scrolled]{background:color-mix(in srgb,var(--fo-bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -13,9 +13,9 @@ const STYLES = `[data-folio-template]{--fo-bg:#0c0c0d;--fo-fg:#f2f1ee;--fo-muted
 [data-fo-nav][data-open] [data-fo-burger-line]:last-child{transform:translateY(-3.75px) rotate(-45deg)}
 [data-fo-char][data-outline]{color:transparent;-webkit-text-stroke:1.5px var(--fo-fg)}
 [data-fo-scroll-line]::after{content:'';position:absolute;inset:0;background:var(--fo-accent);animation:fo-slide 2s ease-in-out infinite}
-[data-fo-screen][data-tone='1']{background:linear-gradient(150deg,#e9e4da,#b9c4b2)}
-[data-fo-screen][data-tone='2']{background:linear-gradient(160deg,#e7b8a0,#7d4a3a)}
-[data-fo-screen][data-tone='3']{background:linear-gradient(150deg,#1c2240,#4a5bb0)}
+[data-fo-screen][data-tone='1']{background:var(--cg-decoration, linear-gradient(150deg,#e9e4da,#b9c4b2))}
+[data-fo-screen][data-tone='2']{background:var(--cg-decoration, linear-gradient(160deg,#e7b8a0,#7d4a3a))}
+[data-fo-screen][data-tone='3']{background:var(--cg-decoration, linear-gradient(150deg,#1c2240,#4a5bb0))}
 [data-fo-screen-block]:nth-child(2){grid-row:span 2;background:rgba(255,255,255,0.6)}
 [data-fo-card]:hover [data-fo-screen-block]:nth-child(2){transform:translateY(-6px) scale(1.02)}
 [data-fo-card]:hover [data-fo-screen-block]:nth-child(4){transform:translateX(6px)}
@@ -36,7 +36,7 @@ const STYLES = `[data-folio-template]{--fo-bg:#0c0c0d;--fo-fg:#f2f1ee;--fo-muted
 [data-fo-social-link]:hover{background-size:100% 1px}
 [data-fo-top]:hover{color:var(--fo-accent)}
 @container (min-width:600px){[data-fo-clock]{display:inline}[data-fo-hero-foot]{flex-direction:row;align-items:flex-end;justify-content:space-between}[data-fo-card]{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:center}[data-fo-job-head]{grid-template-columns:9em 1fr 1fr auto;align-items:center}[data-fo-job-years],[data-fo-job-company],[data-fo-job-role]{grid-column:auto}[data-fo-job-icon]{grid-column:auto;grid-row:auto}[data-fo-footer]{flex-direction:row;justify-content:space-between}}
-@container (min-width:900px){[data-fo-burger]{display:none}[data-fo-links]{position:static;flex-direction:row;gap:26px;margin-left:auto;padding:0;border-bottom:0;background:transparent;opacity:1;visibility:visible;transform:none}[data-fo-link]{padding:0;font-family:inherit;font-size:14px;background:linear-gradient(var(--fo-accent),var(--fo-accent)) 0 100% / 0 1px no-repeat;transition:background-size 0.3s ease}[data-fo-link]:hover{background-size:100% 1px}[data-fo-about]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px}}
+@container (min-width:900px){[data-fo-burger]{display:none}[data-fo-links]{position:static;flex-direction:row;gap:26px;margin-left:auto;padding:0;border-bottom:0;background:transparent;opacity:1;visibility:visible;transform:none}[data-fo-link]{padding:0;font-family:inherit;font-size:14px;background:var(--cg-decoration, linear-gradient(var(--fo-accent),var(--fo-accent))) 0 100% / 0 1px no-repeat;transition:background-size 0.3s ease}[data-fo-link]:hover{background-size:100% 1px}[data-fo-about]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px}}
 @keyframes fo-ping{to{transform:scale(2.8);opacity:0}}
 @keyframes fo-fade{from{opacity:0}}
 @keyframes fo-up{from{transform:translateY(105%)}to{transform:none}}
@@ -175,6 +175,7 @@ function useReveal(root) {
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#AA97F6',
   height = '100svh',
   scrollContainer,
@@ -230,7 +231,10 @@ export default function PortfolioTemplate({
   const last = rest.join(' ');
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const links = [
     { label: 'Work', href: '#work' },
     { label: 'About', href: '#about' },
@@ -244,7 +248,10 @@ export default function PortfolioTemplate({
       data-folio-template=""
       className={`[container-type:inline-size] relative bg-[var(--fo-bg)] text-[color:var(--fo-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--fo-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--fo-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <header
@@ -410,7 +417,7 @@ export default function PortfolioTemplate({
               </div>
               <div
                 data-fo-screen=""
-                className="relative grid grid-cols-[1fr_1fr] grid-rows-[auto_1fr_1fr] gap-[10px] aspect-[16/11] p-[14px] overflow-hidden rounded-[16px] [background:linear-gradient(140deg,color-mix(in_srgb,var(--fo-accent)_70%,#ffffff),color-mix(in_srgb,var(--fo-accent)_40%,#1b1b1f))] [box-sizing:border-box]"
+                className="relative grid grid-cols-[1fr_1fr] grid-rows-[auto_1fr_1fr] gap-[10px] aspect-[16/11] p-[14px] overflow-hidden rounded-[16px] [background:var(--cg-decoration, linear-gradient(140deg,color-mix(in_srgb,var(--fo-accent)_70%,#ffffff),color-mix(in_srgb,var(--fo-accent)_40%,#1b1b1f)))] [box-sizing:border-box]"
                 data-tone={w.tone}
                 aria-hidden="true"
               >
@@ -617,7 +624,7 @@ export default function PortfolioTemplate({
               <li key={s}>
                 <a
                   data-fo-social-link=""
-                  className="text-inherit [font-size:15px] no-underline [background:linear-gradient(var(--fo-accent),var(--fo-accent))_0_100%/0_1px_no-repeat] [transition:background-size_0.3s_ease]"
+                  className="text-inherit [font-size:15px] no-underline [background:var(--cg-decoration, linear-gradient(var(--fo-accent),var(--fo-accent)))_0_100%/0_1px_no-repeat] [transition:background-size_0.3s_ease]"
                   href="#contact"
                 >
                   {s}

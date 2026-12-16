@@ -33,6 +33,7 @@ export interface DentalClinicTemplateProps {
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** One accent colour for buttons, the shade guide and highlights. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Load Funnel Display and Funnel Sans from Google Fonts. */
   fonts?: boolean;
@@ -404,9 +405,12 @@ function dayName(day: Day) {
 function useClinicClock() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   if (!now) return { now, known: false, open: false, weekday: -1, note: '' };
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -515,7 +519,7 @@ function Count({
     if (!el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
-    setN(0);
+    const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -533,6 +537,7 @@ function Count({
     );
     io.observe(el);
     return () => {
+      cancelAnimationFrame(resetFrame);
       io.disconnect();
       cancelAnimationFrame(raf);
     };
@@ -641,6 +646,7 @@ function Teeth({ hex, name }: { hex: string; name: string }) {
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
   theme = 'light',
+  decoration = 'default',
   accent = '#2B4BD8',
   fonts = true,
   scrollContainer,
@@ -714,7 +720,7 @@ export default function DentalClinicTemplate({
   };
 
   const style = {
-    '--dc-accent': accent,
+    '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dc-accent': `var(--cg-accent, ${accent})`,
     '--dc-on-accent': textOn(accent),
   } as CSSProperties;
 

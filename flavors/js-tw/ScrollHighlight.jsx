@@ -54,7 +54,7 @@ export default function ScrollHighlight({
     <Tag
       ref={ref}
       className={`m-0 ${className}`}
-      style={{ '--sh-p': 0, '--sh-n': words.length, '--sh-dim': dimOpacity }}
+      style={{ color: 'var(--cg-fg, revert-layer)', '--sh-p': 0, '--sh-n': words.length, '--sh-dim': dimOpacity }}
     >
       {words.map((w, i) => (
         <span key={i} className={WORD} style={{ '--i': i }}>

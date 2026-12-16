@@ -1,9 +1,9 @@
 .folio-template {
-  --fo-bg: #0c0c0d;
-  --fo-fg: #f2f1ee;
-  --fo-muted: rgba(242, 241, 238, 0.6);
-  --fo-line: rgba(242, 241, 238, 0.12);
-  --fo-card: #151517;
+  --fo-bg: var(--cg-bg, #0c0c0d);
+  --fo-fg: var(--cg-fg, #f2f1ee);
+  --fo-muted: var(--cg-muted, rgba(242, 241, 238, 0.6));
+  --fo-line: var(--cg-border, rgba(242, 241, 238, 0.12));
+  --fo-card: var(--cg-card, #151517);
   --fo-ink: #0c0c0d;
   --fo-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   container-type: inline-size;
@@ -14,11 +14,11 @@
 }
 
 .folio-template[data-theme='light'] {
-  --fo-bg: #efefff;
-  --fo-fg: #211b33;
-  --fo-muted: rgba(17, 17, 16, 0.6);
-  --fo-line: rgba(17, 17, 16, 0.12);
-  --fo-card: #ffffff;
+  --fo-bg: var(--cg-bg, #efefff);
+  --fo-fg: var(--cg-fg, #211b33);
+  --fo-muted: var(--cg-muted, rgba(17, 17, 16, 0.6));
+  --fo-line: var(--cg-border, rgba(17, 17, 16, 0.12));
+  --fo-card: var(--cg-card, #ffffff);
 }
 
 .folio-template [data-reveal] {
@@ -415,20 +415,20 @@
   padding: 14px;
   overflow: hidden;
   border-radius: 16px;
-  background: linear-gradient(140deg, color-mix(in srgb, var(--fo-accent) 70%, #ffffff), color-mix(in srgb, var(--fo-accent) 40%, #1b1b1f));
+  background: var(--cg-decoration, linear-gradient(140deg, color-mix(in srgb, var(--fo-accent) 70%, #ffffff), color-mix(in srgb, var(--fo-accent) 40%, #1b1b1f)));
   box-sizing: border-box;
 }
 
 .folio-template__screen[data-tone='1'] {
-  background: linear-gradient(150deg, #e9e4da, #b9c4b2);
+  background: var(--cg-decoration, linear-gradient(150deg, #e9e4da, #b9c4b2));
 }
 
 .folio-template__screen[data-tone='2'] {
-  background: linear-gradient(160deg, #e7b8a0, #7d4a3a);
+  background: var(--cg-decoration, linear-gradient(160deg, #e7b8a0, #7d4a3a));
 }
 
 .folio-template__screen[data-tone='3'] {
-  background: linear-gradient(150deg, #1c2240, #4a5bb0);
+  background: var(--cg-decoration, linear-gradient(150deg, #1c2240, #4a5bb0));
 }
 
 .folio-template__screen-bar {
@@ -775,7 +775,7 @@
   color: inherit;
   font-size: 15px;
   text-decoration: none;
-  background: linear-gradient(var(--fo-accent), var(--fo-accent)) 0 100% / 0 1px no-repeat;
+  background: var(--cg-decoration, linear-gradient(var(--fo-accent), var(--fo-accent))) 0 100% / 0 1px no-repeat;
   transition: background-size 0.3s ease;
 }
 
@@ -860,7 +860,7 @@
     padding: 0;
     font-family: inherit;
     font-size: 14px;
-    background: linear-gradient(var(--fo-accent), var(--fo-accent)) 0 100% / 0 1px no-repeat;
+    background: var(--cg-decoration, linear-gradient(var(--fo-accent), var(--fo-accent))) 0 100% / 0 1px no-repeat;
     transition: background-size 0.3s ease;
   }
   .folio-template__link:hover {

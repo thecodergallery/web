@@ -29,7 +29,7 @@ export default function SpotlightCard({
       onPointerMove={handleMove}
       className={`spotlight-card ${className}`}
       {...rest}
-      style={{ ...style, '--spot-color': spotlightColor, '--spot-size': `${size}px` }}
+      style={{ ...style, '--spot-color': `var(--cg-accent, ${spotlightColor})`, '--spot-size': `${size}px` }}
     >
       {children}
     </div>

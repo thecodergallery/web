@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-odometer-pricing]{--op-bg:#121210;--op-fg:#ece8df;--op-muted:rgba(236,232,223,.62);--op-line:rgba(236,232,223,.12);--op-card:#1a1a17}
-[data-odometer-pricing][data-theme=light]{--op-bg:#f1ebff;--op-fg:#301c42;--op-muted:rgba(18,18,16,.62);--op-line:rgba(18,18,16,.1);--op-card:#fbfaf6}
+const STYLES = `[data-odometer-pricing]{--op-bg:var(--cg-bg, #121210);--op-fg:var(--cg-fg, #ece8df);--op-muted:var(--cg-muted, rgba(236,232,223,.62));--op-line:var(--cg-border, rgba(236,232,223,.12));--op-card:var(--cg-card, #1a1a17)}
+[data-odometer-pricing][data-theme=light]{--op-bg:var(--cg-bg, #f1ebff);--op-fg:var(--cg-fg, #301c42);--op-muted:var(--cg-muted, rgba(18,18,16,.62));--op-line:var(--cg-border, rgba(18,18,16,.1));--op-card:var(--cg-card, #fbfaf6)}
 @container (min-width:760px){[data-op-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;max-width:none}}
 [data-op-plan]{--op-pfg:var(--op-fg);--op-pmuted:var(--op-muted);--op-pline:var(--op-line)}
 [data-op-plan][data-featured]{--op-pfg:#121210;--op-pmuted:rgba(18,18,16,.66);--op-pline:rgba(18,18,16,.14)}
@@ -9,7 +9,7 @@ const STYLES = `[data-odometer-pricing]{--op-bg:#121210;--op-fg:#ece8df;--op-mut
 [data-op-col]{transition:width .5s cubic-bezier(.3,.7,.2,1),opacity .3s}
 [data-op-wheel]{transform:translateY(calc(var(--op-d) * -1em));transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--op-i) * 70ms)}
 @media (prefers-reduced-motion:reduce){[data-op-wheel],[data-op-col],[data-op-thumb]{transition:none}}
-[data-odometer-pricing][data-theme='light'] {background-image: radial-gradient(ellipse at 25% 0%,#fff,transparent 65%);}
+[data-odometer-pricing][data-theme='light'] {background-image: var(--cg-decoration, radial-gradient(ellipse at 25% 0%,#fff,transparent 65%));}
 [data-odometer-pricing] h2 {font-weight: 700; letter-spacing: -.06em;}`;
 
 export interface PricingPlan {
@@ -81,6 +81,7 @@ export interface OdometerPricingProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -123,6 +124,7 @@ export default function OdometerPricing({
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly', // 'monthly' | 'yearly'
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#BFA0FF',
   className = '',
 }: OdometerPricingProps) {
@@ -133,7 +135,7 @@ export default function OdometerPricing({
       data-odometer-pricing=""
       className={`bg-[var(--op-bg)] text-[color:var(--op-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--op-accent': accent } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--op-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">

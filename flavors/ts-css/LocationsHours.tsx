@@ -133,9 +133,12 @@ export default function LocationsHours({
   const [now, setNow] = useState<Date | null>(null); // set after mount so the server and browser agree
 
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const t = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(t);
+    return () => {
+      cancelAnimationFrame(first);
+      clearInterval(t);
+    };
   }, []);
 
   const loc = locations[Math.min(sel, locations.length - 1)];
@@ -148,7 +151,7 @@ export default function LocationsHours({
   const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
 
   return (
-    <section className={`locations-hours ${className}`} data-theme={theme} style={{ '--lh-accent': accent } as CSSProperties}>
+    <section className={`locations-hours ${className}`} data-theme={theme} style={{ '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="locations-hours__inner">
         <header className="locations-hours__head">
           {eyebrow && <span className="locations-hours__eyebrow">{eyebrow}</span>}

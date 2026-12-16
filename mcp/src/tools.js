@@ -136,11 +136,11 @@ export function createServer() {
     {
       title: 'Search components',
       description:
-        'Find CoderGallery components that fit what the user wants, for example "hero for a SaaS landing page", "animated pricing", "text reveal" or "cursor effect". Leave query empty to list everything.',
+        'Find CoderGallery components that fit what the user wants, for example "hero for a SaaS landing page", "animated pricing", "text reveal" or "cursor effect". Leave query empty to browse everything. The maximum limit is 100.',
       inputSchema: {
         query: z.string().optional().describe('What the user is looking for, in plain words.'),
         category: z.string().optional().describe('Only this category, e.g. Sections, Backgrounds, Text Animations, Cards & UI, Scroll & Cursor.'),
-        limit: z.number().int().min(1).max(100).default(10).describe('How many results to return.'),
+        limit: z.number().int().min(1).max(100).default(10).describe('How many results to return (maximum 100).'),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },

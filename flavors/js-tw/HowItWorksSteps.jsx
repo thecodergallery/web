@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-how-it-works]{--hw-bg:#121210;--hw-fg:#ece8df;--hw-muted:rgba(236,232,223,0.62);--hw-line:rgba(236,232,223,0.14);--hw-card:#1b1b18}
-[data-how-it-works][data-theme='light']{--hw-bg:#f4f1ea;--hw-fg:#121210;--hw-muted:rgba(18,18,16,0.62);--hw-line:rgba(18,18,16,0.12);--hw-card:#ffffff}
+const STYLES = `[data-how-it-works]{--hw-bg:var(--cg-bg, #121210);--hw-fg:var(--cg-fg, #ece8df);--hw-muted:var(--cg-muted, rgba(236,232,223,0.62));--hw-line:var(--cg-border, rgba(236,232,223,0.14));--hw-card:var(--cg-card, #1b1b18)}
+[data-how-it-works][data-theme='light']{--hw-bg:var(--cg-bg, #f4f1ea);--hw-fg:var(--cg-fg, #121210);--hw-muted:var(--cg-muted, rgba(18,18,16,0.62));--hw-line:var(--cg-border, rgba(18,18,16,0.12));--hw-card:var(--cg-card, #ffffff)}
 [data-hw-list]{--hw-p:0}
 [data-hw-step][data-on] [data-hw-node]{border-color:var(--hw-accent);background:var(--hw-accent);color:#121210;transform:scale(1.06)}
 [data-hw-step][data-on] [data-hw-num]{opacity:0;transform:scale(0.6)}
@@ -110,7 +110,7 @@ export default function HowItWorksSteps({
       data-how-it-works=""
       className={`[container-type:inline-size] bg-[var(--hw-bg)] text-[color:var(--hw-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--hw-accent': accent }}
+      style={{ '--hw-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

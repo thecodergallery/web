@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const STYLES = `[data-integrations-grid]{--ig-bg:#081829;--ig-fg:#f1f9ff;--ig-muted:rgba(236,232,223,0.62);--ig-line:rgba(236,232,223,0.14);--ig-tile:#1b1b18}
-[data-integrations-grid][data-theme='light']{--ig-bg:#f4f1ea;--ig-fg:#121210;--ig-muted:rgba(18,18,16,0.62);--ig-line:rgba(18,18,16,0.14);--ig-tile:#ffffff}
+const STYLES = `[data-integrations-grid]{--ig-bg:var(--cg-bg, #081829);--ig-fg:var(--cg-fg, #f1f9ff);--ig-muted:var(--cg-muted, rgba(236,232,223,0.62));--ig-line:var(--cg-border, rgba(236,232,223,0.14));--ig-tile:var(--cg-card, #1b1b18)}
+[data-integrations-grid][data-theme='light']{--ig-bg:var(--cg-bg, #f4f1ea);--ig-fg:var(--cg-fg, #121210);--ig-muted:var(--cg-muted, rgba(18,18,16,0.62));--ig-line:var(--cg-border, rgba(18,18,16,0.14));--ig-tile:var(--cg-card, #ffffff)}
 [data-ig-link] span{transition:transform 0.25s}
 [data-ig-link]:hover span{transform:translateX(5px)}
 [data-ig-wires] g[data-on] [data-ig-wire]{stroke:var(--ig-accent);stroke-width:1.6}
@@ -93,7 +93,7 @@ export default function IntegrationsGrid({
       data-integrations-grid=""
       className={`[container-type:inline-size] bg-[var(--ig-bg)] text-[color:var(--ig-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--ig-accent': accent }}
+      style={{ '--ig-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div

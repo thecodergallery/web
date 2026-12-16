@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-services-grid]{--sg-bg:#121210;--sg-fg:#ece8df;--sg-muted:rgba(236,232,223,0.62);--sg-line:rgba(236,232,223,0.14);--sg-card:#1b1b18;--sg-ink:#121210}
-[data-services-grid][data-theme='light']{--sg-bg:#e9f0fb;--sg-fg:#172a45;--sg-muted:rgba(18,18,16,0.62);--sg-line:rgba(18,18,16,0.12);--sg-card:#ffffff}
+const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(--cg-fg, #ece8df);--sg-muted:var(--cg-muted, rgba(236,232,223,0.62));--sg-line:var(--cg-border, rgba(236,232,223,0.14));--sg-card:var(--cg-card, #1b1b18);--sg-ink:#121210}
+[data-services-grid][data-theme='light']{--sg-bg:var(--cg-bg, #e9f0fb);--sg-fg:var(--cg-fg, #172a45);--sg-muted:var(--cg-muted, rgba(18,18,16,0.62));--sg-line:var(--cg-border, rgba(18,18,16,0.12));--sg-card:var(--cg-card, #ffffff)}
 [data-sg-cta]:hover{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
 [data-sg-filter]{font:inherit;font-size:14px}
 [data-sg-filter]:hover{border-color:var(--sg-fg)}
@@ -13,7 +13,7 @@ const STYLES = `[data-services-grid]{--sg-bg:#121210;--sg-fg:#ece8df;--sg-muted:
 [data-sg-card]:focus-visible{outline:2px solid var(--sg-accent);outline-offset:3px}
 [data-sg-card][data-featured]{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
 [data-sg-card]:hover [data-sg-glow]{opacity:1}
-[data-sg-card][data-featured] [data-sg-glow]{background:radial-gradient(420px circle at var(--sg-x) var(--sg-y),rgba(255,255,255,0.35),transparent 60%)}
+[data-sg-card][data-featured] [data-sg-glow]{background:var(--cg-decoration, radial-gradient(420px circle at var(--sg-x) var(--sg-y),rgba(255,255,255,0.35),transparent 60%))}
 [data-sg-card]:hover [data-sg-badge]{transform:rotate(-8deg) scale(1.06)}
 [data-sg-card][data-featured] [data-sg-badge]{border-color:rgba(18,18,16,0.2);background:rgba(18,18,16,0.08);color:var(--sg-ink)}
 [data-sg-card][data-featured] [data-sg-desc]{color:rgba(18,18,16,0.72)}
@@ -132,6 +132,7 @@ export default function ServicesGrid({
   linkLabel = 'Get a free quote',
   linkHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFBB58',
   className = '',
 }) {
@@ -145,7 +146,10 @@ export default function ServicesGrid({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!('IntersectionObserver' in window)) return setShown(true);
+    if (!('IntersectionObserver' in window)) {
+      const frame = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(frame);
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -179,7 +183,10 @@ export default function ServicesGrid({
       className={`[container-type:inline-size] bg-[var(--sg-bg)] text-[color:var(--sg-fg)] ${className}`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ '--sg-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--sg-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
@@ -241,7 +248,7 @@ export default function ServicesGrid({
             >
               <span
                 data-sg-glow=""
-                className="absolute inset-0 z-[-1] [background:radial-gradient(420px_circle_at_var(--sg-x)_var(--sg-y),color-mix(in_srgb,var(--sg-accent)_16%,transparent),transparent_60%)] opacity-[0] [transition:opacity_0.35s] pointer-events-none"
+                className="absolute inset-0 z-[-1] [background:var(--cg-decoration, radial-gradient(420px_circle_at_var(--sg-x)_var(--sg-y),color-mix(in_srgb,var(--sg-accent)_16%,transparent),transparent_60%))] opacity-[0] [transition:opacity_0.35s] pointer-events-none"
                 aria-hidden="true"
               />
               <div className="flex items-start justify-between gap-[12px] mb-[28px]">

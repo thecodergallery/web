@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
-const STYLES = `[data-changelog]{--cl-bg:#121210;--cl-fg:#ece8df;--cl-muted:rgba(236,232,223,0.62);--cl-line:rgba(236,232,223,0.14);--cl-improved:#8fa3b8;--cl-fixed:#d98e6e}
-[data-changelog][data-theme='light']{--cl-bg:#f4f1ea;--cl-fg:#121210;--cl-muted:rgba(18,18,16,0.62);--cl-line:rgba(18,18,16,0.12)}
+const STYLES = `[data-changelog]{--cl-bg:var(--cg-bg, #121210);--cl-fg:var(--cg-fg, #ece8df);--cl-muted:var(--cg-muted, rgba(236,232,223,0.62));--cl-line:var(--cg-border, rgba(236,232,223,0.14));--cl-improved:#8fa3b8;--cl-fixed:#d98e6e}
+[data-changelog][data-theme='light']{--cl-bg:var(--cg-bg, #f4f1ea);--cl-fg:var(--cg-fg, #121210);--cl-muted:var(--cg-muted, rgba(18,18,16,0.62));--cl-line:var(--cg-border, rgba(18,18,16,0.12))}
 [data-cl-pill]{font:inherit;font-size:14px}
 [data-cl-pill][data-kind='new']::before,[data-cl-pill][data-kind='improved']::before,[data-cl-pill][data-kind='fixed']::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cl-accent)}
 [data-cl-pill][data-kind='improved']::before{background:var(--cl-improved)}
@@ -140,7 +140,7 @@ export default function Changelog({
       data-changelog=""
       className={`[container-type:inline-size] bg-[var(--cl-bg)] text-[color:var(--cl-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cl-accent': accent }}
+      style={{ '--cl-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

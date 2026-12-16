@@ -12,7 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 let n = 0;
 for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith('.tsx'))) {
-  const src = fs.readFileSync(path.join(SRC, f), 'utf8');
+  const src = fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\n');
   // Drop exported interfaces/types (with their doc comments) first, so no orphan comments remain.
   const noTypes = src.replace(/^(?:\/\*\*[^\n]*\*\/\n)?(?:export )?(?:interface|type) \w+[^=\n]*?(?:\{[^]*?^\}|=[^;]*;)\n/gm, '');
   let js = transform(noTypes, { transforms: ['typescript', 'jsx'], jsxRuntime: 'preserve', disableESTransforms: true, filePath: f }).code;

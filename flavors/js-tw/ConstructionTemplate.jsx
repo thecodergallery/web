@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-build-template]{--bt-bg:#121212;--bt-band:#1a1a19;--bt-fg:#f1eee8;--bt-muted:rgba(241,238,232,0.62);--bt-line:rgba(241,238,232,0.14);--bt-card:#1d1d1b;--bt-ink:#121212;--bt-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
-[data-build-template][data-theme='light']{--bt-bg:#f3f1ec;--bt-band:#e9e6df;--bt-fg:#151513;--bt-muted:rgba(21,21,19,0.64);--bt-line:rgba(21,21,19,0.16);--bt-card:#ffffff}
+const STYLES = `[data-build-template]{--bt-bg:var(--cg-bg, #121212);--bt-band:#1a1a19;--bt-fg:var(--cg-fg, #f1eee8);--bt-muted:var(--cg-muted, rgba(241,238,232,0.62));--bt-line:var(--cg-border, rgba(241,238,232,0.14));--bt-card:var(--cg-card, #1d1d1b);--bt-ink:#121212;--bt-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+[data-build-template][data-theme='light']{--bt-bg:var(--cg-bg, #f3f1ec);--bt-band:#e9e6df;--bt-fg:var(--cg-fg, #151513);--bt-muted:var(--cg-muted, rgba(21,21,19,0.64));--bt-line:var(--cg-border, rgba(21,21,19,0.16));--bt-card:var(--cg-card, #ffffff)}
 [data-build-template] [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity 0.7s ease,transform 0.7s cubic-bezier(0.25,0.8,0.25,1)}
 [data-build-template] [data-reveal][data-shown]{opacity:1;transform:none}
 [data-bt-licence-text]:last-child{display:none}
-[data-bt-stripe]{background:repeating-linear-gradient(-45deg,var(--bt-accent) 0 14px,var(--bt-ink) 14px 28px);background-size:40px 8px}
+[data-bt-stripe]{background:var(--cg-decoration, repeating-linear-gradient(-45deg,var(--bt-accent) 0 14px,var(--bt-ink) 14px 28px));background-size:40px 8px}
 [data-bt-beam]:last-child{width:60%}
 [data-bt-nav][data-open] [data-bt-links]{clip-path:inset(0 0 0 0)}
 [data-bt-link]:hover{background:var(--bt-accent);color:var(--bt-ink)}
@@ -23,17 +23,17 @@ const STYLES = `[data-build-template]{--bt-bg:#121212;--bt-band:#1a1a19;--bt-fg:
 [data-bt-projects] > *{max-width:1280px;margin-left:auto;margin-right:auto}
 [data-bt-projects-head] [data-bt-head]{margin-bottom:0}
 [data-bt-filter][data-on]{border-color:var(--bt-accent);background:var(--bt-accent);color:var(--bt-ink)}
-[data-bt-photo]::before{content:'';position:absolute;left:14%;right:22%;bottom:30%;height:46%;background:repeating-linear-gradient(90deg,transparent 0 18%,rgba(255,255,255,0.55) 18% 30%) 0 30% / 100% 34% no-repeat,#3a3833;clip-path:polygon(0 26%,50% 0,100% 26%,100% 100%,0 100%)}
-[data-bt-photo]::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.35),transparent 60%)}
-[data-bt-photo][data-tone='1']{background:linear-gradient(to top,#24231f 0 22%,transparent 22%),linear-gradient(180deg,#a4b4c0,#efe3c9)}
-[data-bt-photo][data-tone='1']::before{left:18%;right:18%;height:64%;bottom:22%;clip-path:none;background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,236,190,0.75) 14px 22px),#4a3f36}
-[data-bt-photo][data-tone='2']{background:linear-gradient(135deg,#e8dfcf,#c9b99c)}
-[data-bt-photo][data-tone='2']::before{left:8%;right:8%;bottom:12%;height:30%;clip-path:none;background:linear-gradient(var(--bt-accent),var(--bt-accent)) 0 0 / 100% 12% no-repeat,repeating-linear-gradient(90deg,#6f5e4a 0 24%,#5a4b3a 24% 25%)}
-[data-bt-photo][data-tone='3']{background:linear-gradient(to top,#1e1d1b 0 18%,transparent 18%),linear-gradient(180deg,#6f8aa0,#c6d3dc)}
-[data-bt-photo][data-tone='3']::before{left:10%;right:30%;bottom:18%;height:52%;clip-path:none;background:repeating-linear-gradient(90deg,rgba(210,230,240,0.85) 0 12%,#2c3237 12% 14%)}
-[data-bt-photo][data-tone='4']{background:linear-gradient(to top,#3b4a2f 0 26%,transparent 26%),linear-gradient(180deg,#b7c9d6,#f0e6cf)}
-[data-bt-photo][data-tone='5']{background:linear-gradient(160deg,#6b4632,#b4774d)}
-[data-bt-photo][data-tone='5']::before{left:0;right:0;bottom:0;height:100%;clip-path:none;background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(0,0,0,0.18) 18px 20px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,0.18) 38px 40px)}
+[data-bt-photo]::before{content:'';position:absolute;left:14%;right:22%;bottom:30%;height:46%;background:var(--cg-decoration, repeating-linear-gradient(90deg,transparent 0 18%,rgba(255,255,255,0.55) 18% 30%)) 0 30% / 100% 34% no-repeat,#3a3833;clip-path:polygon(0 26%,50% 0,100% 26%,100% 100%,0 100%)}
+[data-bt-photo]::after{content:'';position:absolute;inset:0;background:var(--cg-decoration, linear-gradient(to top,rgba(0,0,0,0.35),transparent 60%))}
+[data-bt-photo][data-tone='1']{background:var(--cg-decoration, linear-gradient(to top,#24231f 0 22%,transparent 22%)),var(--cg-decoration, linear-gradient(180deg,#a4b4c0,#efe3c9))}
+[data-bt-photo][data-tone='1']::before{left:18%;right:18%;height:64%;bottom:22%;clip-path:none;background:var(--cg-decoration, repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,236,190,0.75) 14px 22px)),#4a3f36}
+[data-bt-photo][data-tone='2']{background:var(--cg-decoration, linear-gradient(135deg,#e8dfcf,#c9b99c))}
+[data-bt-photo][data-tone='2']::before{left:8%;right:8%;bottom:12%;height:30%;clip-path:none;background:var(--cg-decoration, linear-gradient(var(--bt-accent),var(--bt-accent))) 0 0 / 100% 12% no-repeat,var(--cg-decoration, repeating-linear-gradient(90deg,#6f5e4a 0 24%,#5a4b3a 24% 25%))}
+[data-bt-photo][data-tone='3']{background:var(--cg-decoration, linear-gradient(to top,#1e1d1b 0 18%,transparent 18%)),var(--cg-decoration, linear-gradient(180deg,#6f8aa0,#c6d3dc))}
+[data-bt-photo][data-tone='3']::before{left:10%;right:30%;bottom:18%;height:52%;clip-path:none;background:var(--cg-decoration, repeating-linear-gradient(90deg,rgba(210,230,240,0.85) 0 12%,#2c3237 12% 14%))}
+[data-bt-photo][data-tone='4']{background:var(--cg-decoration, linear-gradient(to top,#3b4a2f 0 26%,transparent 26%)),var(--cg-decoration, linear-gradient(180deg,#b7c9d6,#f0e6cf))}
+[data-bt-photo][data-tone='5']{background:var(--cg-decoration, linear-gradient(160deg,#6b4632,#b4774d))}
+[data-bt-photo][data-tone='5']::before{left:0;right:0;bottom:0;height:100%;clip-path:none;background:var(--cg-decoration, repeating-linear-gradient(0deg,transparent 0 18px,rgba(0,0,0,0.18) 18px 20px)),var(--cg-decoration, repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,0.18) 38px 40px))}
 [data-bt-project]:hover [data-bt-photo]{transform:scale(0.98)}
 [data-bt-compare-after],[data-bt-compare-before]{position:absolute;inset:0}
 [data-bt-compare-after] [data-bt-compare-label]{right:14px;background:var(--bt-accent);color:var(--bt-ink)}
@@ -170,6 +170,7 @@ function useReveal(root) {
 export default function ConstructionTemplate({
   brand = 'Northbeam Build',
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#E8A13A',
   video = '',
   height = '100svh',
@@ -204,7 +205,10 @@ export default function ConstructionTemplate({
   const go = () => setMenu(false);
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const links = [
     { label: 'Services', href: '#services' },
     { label: 'Projects', href: '#projects' },
@@ -218,7 +222,10 @@ export default function ConstructionTemplate({
       data-build-template=""
       className={`[container-type:inline-size] relative bg-[var(--bt-bg)] text-[color:var(--bt-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--bt-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--bt-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="flex justify-between gap-[16px] p-[8px_clamp(16px,4cqi,48px)] text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.08em] uppercase">
@@ -302,7 +309,7 @@ export default function ConstructionTemplate({
             />
           ) : (
             <div
-              className="absolute inset-0 [background:linear-gradient(var(--bt-line)_1px,transparent_1px)_0_0/48px_48px,linear-gradient(90deg,var(--bt-line)_1px,transparent_1px)_0_0/48px_48px,radial-gradient(70%_60%_at_75%_35%,color-mix(in_srgb,var(--bt-accent)_24%,transparent),transparent_70%),var(--bt-band)] [animation:bt-pan_30s_linear_infinite]"
+              className="absolute inset-0 [background:var(--cg-decoration, linear-gradient(var(--bt-line)_1px,transparent_1px))_0_0/48px_48px,var(--cg-decoration, linear-gradient(90deg,var(--bt-line)_1px,transparent_1px))_0_0/48px_48px,var(--cg-decoration, radial-gradient(70%_60%_at_75%_35%,color-mix(in_srgb,var(--bt-accent)_24%,transparent),transparent_70%)),var(--bt-band)] [animation:bt-pan_30s_linear_infinite]"
               aria-hidden="true"
             >
               <span
@@ -312,7 +319,7 @@ export default function ConstructionTemplate({
             </div>
           )}
           <div
-            className="absolute inset-0 [background:linear-gradient(to_top,var(--bt-bg)_8%,transparent_70%)]"
+            className="absolute inset-0 [background:var(--cg-decoration, linear-gradient(to_top,var(--bt-bg)_8%,transparent_70%))]"
             aria-hidden="true"
           />
           <div className="relative flex flex-col items-start gap-[22px] p-[clamp(80px,12cqi,160px)_clamp(16px,4cqi,48px)_clamp(28px,4cqi,48px)]">
@@ -448,7 +455,7 @@ export default function ConstructionTemplate({
               >
                 <div
                   data-bt-photo=""
-                  className="relative aspect-[4/3] overflow-hidden [background:linear-gradient(to_top,#2b2a27_0_30%,transparent_30%),linear-gradient(180deg,#8fa3b3,#d9c8a8)] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)]"
+                  className="relative aspect-[4/3] overflow-hidden [background:var(--cg-decoration, linear-gradient(to_top,#2b2a27_0_30%,transparent_30%)),var(--cg-decoration, linear-gradient(180deg,#8fa3b3,#d9c8a8))] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)]"
                   data-tone={p.tone}
                   aria-hidden="true"
                 />
@@ -472,7 +479,7 @@ export default function ConstructionTemplate({
           >
             <div
               data-bt-compare-after=""
-              className="[background:linear-gradient(var(--bt-accent),var(--bt-accent))_8%_62%/84%_4%_no-repeat,repeating-linear-gradient(90deg,#7a6248_0_16%,#66523c_16%_16.4%)_8%_100%/84%_34%_no-repeat,radial-gradient(40%_30%_at_70%_20%,rgba(255,238,200,0.9),transparent_70%),linear-gradient(180deg,#efe6d6,#d8c9b0)]"
+              className="[background:var(--cg-decoration, linear-gradient(var(--bt-accent),var(--bt-accent)))_8%_62%/84%_4%_no-repeat,var(--cg-decoration, repeating-linear-gradient(90deg,#7a6248_0_16%,#66523c_16%_16.4%))_8%_100%/84%_34%_no-repeat,var(--cg-decoration, radial-gradient(40%_30%_at_70%_20%,rgba(255,238,200,0.9),transparent_70%)),var(--cg-decoration, linear-gradient(180deg,#efe6d6,#d8c9b0))]"
               aria-hidden="true"
             >
               <span
@@ -484,7 +491,7 @@ export default function ConstructionTemplate({
             </div>
             <div
               data-bt-compare-before=""
-              className="[background:linear-gradient(#6d6a63,#6d6a63)_8%_62%/84%_4%_no-repeat,repeating-linear-gradient(90deg,#5c5a54_0_16%,#4a4843_16%_16.6%)_8%_100%/84%_34%_no-repeat,repeating-linear-gradient(45deg,rgba(0,0,0,0.05)_0_6px,transparent_6px_12px),linear-gradient(180deg,#a19d94,#7d7a73)] [clip-path:inset(0_calc(100%_-_var(--bt-split))_0_0)]"
+              className="[background:var(--cg-decoration, linear-gradient(#6d6a63,#6d6a63))_8%_62%/84%_4%_no-repeat,var(--cg-decoration, repeating-linear-gradient(90deg,#5c5a54_0_16%,#4a4843_16%_16.6%))_8%_100%/84%_34%_no-repeat,var(--cg-decoration, repeating-linear-gradient(45deg,rgba(0,0,0,0.05)_0_6px,transparent_6px_12px)),var(--cg-decoration, linear-gradient(180deg,#a19d94,#7d7a73))] [clip-path:inset(0_calc(100%_-_var(--bt-split))_0_0)]"
               aria-hidden="true"
             >
               <span

@@ -44,6 +44,7 @@ export interface OrbitHeroProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
@@ -76,6 +77,7 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B398FF',
   height = '100svh', // min height of the section
   className = '',
@@ -92,7 +94,7 @@ export default function OrbitHero({
     <section
       className={`orbit-hero ${className}`}
       data-theme={theme}
-      style={{ '--oh-accent': accent, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
     >
       <div className="orbit-hero__stage" aria-hidden="true">
         {rings.map((ring, ri) => (

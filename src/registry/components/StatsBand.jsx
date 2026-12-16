@@ -36,8 +36,8 @@ export default function StatsBand({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setP(1);
-      return;
+      const frame = requestAnimationFrame(() => setP(1));
+      return () => cancelAnimationFrame(frame);
     }
     let raf = 0;
     const io = new IntersectionObserver(
@@ -62,7 +62,7 @@ export default function StatsBand({
   }, [duration]);
 
   return (
-    <section ref={ref} className={`stats-band ${className}`} data-theme={theme} style={{ '--sb-accent': accent }}>
+    <section ref={ref} className={`stats-band ${className}`} data-theme={theme} style={{ '--sb-accent': `var(--cg-accent, ${accent})` }}>
       <div className="stats-band__inner">
         <header className="stats-band__head">
           <div>

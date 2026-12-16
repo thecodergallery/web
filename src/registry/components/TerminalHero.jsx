@@ -36,6 +36,7 @@ export default function TerminalHero({
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#50F3AE',
   height = '100svh', // min height of the section
   className = '',
@@ -88,7 +89,7 @@ export default function TerminalHero({
     <section
       className={`terminal-hero ${className}`}
       data-theme={theme}
-      style={{ '--th-accent': accent, '--th-h': height }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height }}
     >
       <div className="terminal-hero__inner">
         <div className="terminal-hero__copy">

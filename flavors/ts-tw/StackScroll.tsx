@@ -82,7 +82,7 @@ export default function StackScroll({
   }, [scrollContainer, top, offset, scaleStep, dim, cards.length]);
 
   return (
-    <div ref={ref} className={`flex flex-col gap-[var(--ss-gap)] ${className}`} style={{ '--ss-gap': `${gap}px` } as CSSProperties}>
+    <div ref={ref} className={`flex flex-col gap-[var(--ss-gap)] ${className}`} style={{ color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` } as CSSProperties}>
       {cards.map((card, i) => (
         <div key={i} className="sticky" style={{ top: `${top + i * offset}px` }}>
           <div className="origin-top overflow-hidden rounded-[22px] shadow-[0_-12px_40px_-24px_rgba(0,0,0,0.5)] will-change-transform [filter:brightness(var(--ss-dim,1))] [transform:scale(var(--ss-scale,1))]">{card}</div>

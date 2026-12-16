@@ -99,6 +99,7 @@ export default function BlogGrid({
   allLabel = 'All articles',
   allHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#ADCEAF',
   className = '',
 }) {
@@ -118,7 +119,7 @@ export default function BlogGrid({
   );
 
   return (
-    <section className={`blog-grid ${className}`} data-theme={theme} style={{ '--bl-accent': accent }}>
+    <section className={`blog-grid ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` }}>
       <div className="blog-grid__inner">
         <header className="blog-grid__head">
           <div>

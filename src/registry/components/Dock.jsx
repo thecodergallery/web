@@ -9,6 +9,7 @@ import './Dock.css';
  */
 export default function Dock({
   items = [],
+  decoration = 'default',
   baseSize = 48, // px
   magnification = 78, // px at the cursor
   distance = 140, // px of influence
@@ -42,7 +43,7 @@ export default function Dock({
       className={`dock ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ '--dock-base': `${baseSize}px` }}
+      style={{ background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` }}
     >
       {items.map((item, i) => {
         const Tag = item.href ? 'a' : 'button';

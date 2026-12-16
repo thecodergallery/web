@@ -1,7 +1,7 @@
 import { useId, useState, type CSSProperties, type FormEvent } from 'react';
 
-const STYLES = `[data-contact-section]{--cs-bg:#24142c;--cs-fg:#fff2fb;--cs-muted:rgba(236,232,223,0.62);--cs-line:rgba(236,232,223,0.16);--cs-panel:#1c1c19}
-[data-contact-section][data-theme='light']{--cs-bg:#f4f1ea;--cs-fg:#121210;--cs-muted:rgba(18,18,16,0.62);--cs-line:rgba(18,18,16,0.14);--cs-panel:#ffffff}
+const STYLES = `[data-contact-section]{--cs-bg:var(--cg-bg, #24142c);--cs-fg:var(--cg-fg, #fff2fb);--cs-muted:var(--cg-muted, rgba(236,232,223,0.62));--cs-line:var(--cg-border, rgba(236,232,223,0.16));--cs-panel:var(--cg-card, #1c1c19)}
+[data-contact-section][data-theme='light']{--cs-bg:var(--cg-bg, #f4f1ea);--cs-fg:var(--cg-fg, #121210);--cs-muted:var(--cg-muted, rgba(18,18,16,0.62));--cs-line:var(--cg-border, rgba(18,18,16,0.14));--cs-panel:var(--cg-card, #ffffff)}
 [data-cs-link] span{transition:transform 0.25s}
 [data-cs-link]:hover{color:var(--cs-accent)}
 [data-cs-link]:hover span{transform:translate(2px,-2px)}
@@ -29,7 +29,7 @@ const STYLES = `[data-contact-section]{--cs-bg:#24142c;--cs-fg:#fff2fb;--cs-mute
 @keyframes cs-draw{to{stroke-dashoffset:0}}
 @keyframes cs-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){[data-cs-done],[data-cs-done-icon] circle,[data-cs-done-icon] path{animation:none;stroke-dashoffset:0}[data-cs-label]{transition:none}}
-[data-contact-section][data-theme='dark'] {background-image: radial-gradient(circle at 6% 21%,#702646,transparent 46%);}
+[data-contact-section][data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(circle at 6% 21%,#702646,transparent 46%));}
 [data-contact-section] h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}`;
 
 export interface ContactDetail {
@@ -62,15 +62,17 @@ export interface ContactSectionProps {
   /** Rows under the heading: { label, value, href? }. */
   details?: ContactDetail[];
   /** Pills to pick what the message is about. Empty hides them. */
+  fields?: { name: string; type?: string; label: string; required?: boolean }[];
   topics?: string[];
   submitLabel?: string;
   successTitle?: string;
   successText?: string;
   /** Called with { name, email, topic, message }. Throw to show an error. */
-  onSubmit?: (values: ContactValues) => void | Promise<void>;
+  onSubmit?: (values: ContactValues & Record<string, string>) => void | Promise<void>;
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for focus, pills and the button. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -86,12 +88,14 @@ export default function ContactSection({
     { label: 'Phone', value: '+1 (604) 555 0142', href: 'tel:+16045550142' },
     { label: 'Studio', value: '210 Water Street, Vancouver' },
   ],
+  fields = undefined,
   topics = ['New project', 'Partnership', 'Press', 'Something else'],
   submitLabel = 'Send message',
   successTitle = 'Message sent.',
   successText = "Thanks for writing. We'll get back to you within one working day.",
   onSubmit,
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFA9CA',
   className = '',
 }: ContactSectionProps) {
@@ -106,8 +110,13 @@ export default function ContactSection({
     if (status === 'sending') return;
     setStatus('sending');
     try {
-      if (onSubmit) await onSubmit({ ...values, topic });
-      else await new Promise((r) => setTimeout(r, 1100));
+      if (onSubmit) {
+        if (fields) {
+          const data = new FormData(e.currentTarget as HTMLFormElement);
+          const custom = Object.fromEntries(fields.map(field => [field.name, String(data.get(field.name) ?? '')]));
+          await onSubmit({ ...EMPTY, topic, ...custom });
+        } else await onSubmit({ ...values, topic });
+      } else await new Promise((r) => setTimeout(r, 1100));
       setStatus('sent');
       setValues(EMPTY);
     } catch {
@@ -120,7 +129,7 @@ export default function ContactSection({
       data-contact-section=""
       className={`[container-type:inline-size] bg-[var(--cs-bg)] text-[color:var(--cs-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cs-accent': accent } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-cs-inner="" className="grid gap-[clamp(40px,6cqi,72px)] max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
@@ -196,6 +205,18 @@ export default function ContactSection({
                   ))}
                 </fieldset>
               )}
+              {fields ? fields.map(field => (
+                <label key={field.name} style={{display:'grid',gap:8}}>
+                  <span>{field.label}</span>
+                  {field.type === 'textarea' ? (
+                    <textarea name={field.name} required={field.required} rows={4}
+                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                  ) : (
+                    <input name={field.name} type={field.type || 'text'} required={field.required}
+                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                  )}
+                </label>
+              )) : <>
               <div data-cs-row="" className="grid gap-[26px]">
                 <label className="relative block pt-[16px]">
                   <input
@@ -253,6 +274,7 @@ export default function ContactSection({
                   Your message
                 </span>
               </label>
+              </>}
               <div className="flex flex-wrap items-center gap-[16px]">
                 <button
                   type="submit"

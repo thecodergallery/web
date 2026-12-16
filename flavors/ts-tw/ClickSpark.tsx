@@ -39,7 +39,9 @@ export default function ClickSpark({
   const sparks = useRef<Spark[]>([]);
   const frame = useRef(0);
   const opts = useRef({ sparkColor, sparkSize, sparkRadius, duration });
-  opts.current = { sparkColor, sparkSize, sparkRadius, duration };
+  useEffect(() => {
+    opts.current = { sparkColor, sparkSize, sparkRadius, duration };
+  });
 
   // keep the canvas the same size as the wrapper (sharp on retina)
   useEffect(() => {
@@ -73,7 +75,7 @@ export default function ClickSpark({
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.strokeStyle = sparkColor;
+    ctx.strokeStyle = getComputedStyle(ctx.canvas).getPropertyValue('--cg-accent').trim() || sparkColor;
     ctx.lineWidth = 2;
     ctx.lineCap = 'round';
 

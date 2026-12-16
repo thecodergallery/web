@@ -54,7 +54,7 @@ export default function SplitText({
     <Tag
       ref={ref}
       aria-label={text}
-      className={`split-text split-text--${from} ${visible ? 'is-visible' : ''} ${className}`}
+      style={{ color: 'var(--cg-fg, revert-layer)' }} className={`split-text split-text--${from} ${visible ? 'is-visible' : ''} ${className}`}
     >
       {words.map((word, w) => (
         <span key={w} aria-hidden="true">

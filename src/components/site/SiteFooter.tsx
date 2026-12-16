@@ -3,6 +3,8 @@ import { Logo } from './Logo';
 import { INSTAGRAM } from './SiteNav';
 import { categories, registry } from '@/registry';
 
+const year = new Date().getFullYear();
+
 export function SiteFooter() {
   const cols = [
     { title: 'Components', links: categories.map((c) => ({ label: c, to: `/components?category=${encodeURIComponent(c)}` })) },
@@ -55,7 +57,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="container flex flex-col items-start justify-between gap-2 pb-6 text-xs text-fg-3 sm:flex-row">
-        <span>© {new Date().getFullYear()} CoderGallery. Components are free to use in personal and commercial projects.</span>
+        <span>© {year} CoderGallery. Components are free to use in personal and commercial projects.</span>
         <span>Built by Saifullah Khan</span>
       </div>
       <div className="pointer-events-none select-none overflow-hidden px-4 pb-2" aria-hidden="true">

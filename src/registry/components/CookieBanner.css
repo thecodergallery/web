@@ -1,8 +1,8 @@
 .cookie-banner {
-  --ck-bg: #1b1b18;
-  --ck-fg: #ece8df;
-  --ck-muted: rgba(236, 232, 223, 0.66);
-  --ck-line: rgba(236, 232, 223, 0.16);
+  --ck-bg: var(--cg-bg, #1b1b18);
+  --ck-fg: var(--cg-fg, #ece8df);
+  --ck-muted: var(--cg-muted, rgba(236, 232, 223, 0.66));
+  --ck-line: var(--cg-border, rgba(236, 232, 223, 0.16));
   --ck-soft: rgba(236, 232, 223, 0.07);
   --ck-off: rgba(236, 232, 223, 0.22);
   container-type: inline-size;
@@ -23,10 +23,10 @@
 }
 
 .cookie-banner[data-theme='light'] {
-  --ck-bg: #ffffff;
-  --ck-fg: #121210;
-  --ck-muted: rgba(18, 18, 16, 0.64);
-  --ck-line: rgba(18, 18, 16, 0.14);
+  --ck-bg: var(--cg-bg, #ffffff);
+  --ck-fg: var(--cg-fg, #121210);
+  --ck-muted: var(--cg-muted, rgba(18, 18, 16, 0.64));
+  --ck-line: var(--cg-border, rgba(18, 18, 16, 0.14));
   --ck-soft: rgba(18, 18, 16, 0.05);
   --ck-off: rgba(18, 18, 16, 0.2);
 }

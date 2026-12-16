@@ -33,6 +33,7 @@ export interface AgencyTemplateProps {
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** One accent colour for highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Load Instrument Serif and Inter Tight from Google Fonts. */
   fonts?: boolean;
@@ -315,9 +316,12 @@ function useScrollProgress(
 function useClock() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 20000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return (zone: string) =>
     now ? new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: zone }).format(now) : '--:--';
@@ -347,6 +351,7 @@ function Wordmark({ text }: { text: string }) {
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   theme = 'light',
+  decoration = 'default',
   accent = '#DC6B46',
   fonts = true,
   scrollContainer,
@@ -403,7 +408,10 @@ export default function AgencyTemplate({
   const go = () => setMenu(false);
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const words = STATEMENT.split(' ');
   const q = QUOTES[quote];
   const step = (d: number) => setQuote((i) => (i + d + QUOTES.length) % QUOTES.length);
@@ -420,7 +428,7 @@ export default function AgencyTemplate({
       ref={root}
       className={`agency-template ${className}`}
       data-theme={theme}
-      style={{ '--ag-accent': accent } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ag-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <header className="agency-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
         <a className="agency-template__brand" href="#top" onClick={go}>

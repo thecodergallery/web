@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 
-const STYLES = `[data-contact-section]{--cs-bg:#24142c;--cs-fg:#fff2fb;--cs-muted:rgba(236,232,223,0.62);--cs-line:rgba(236,232,223,0.16);--cs-panel:#1c1c19}
-[data-contact-section][data-theme='light']{--cs-bg:#f4f1ea;--cs-fg:#121210;--cs-muted:rgba(18,18,16,0.62);--cs-line:rgba(18,18,16,0.14);--cs-panel:#ffffff}
+const STYLES = `[data-contact-section]{--cs-bg:var(--cg-bg, #24142c);--cs-fg:var(--cg-fg, #fff2fb);--cs-muted:var(--cg-muted, rgba(236,232,223,0.62));--cs-line:var(--cg-border, rgba(236,232,223,0.16));--cs-panel:var(--cg-card, #1c1c19)}
+[data-contact-section][data-theme='light']{--cs-bg:var(--cg-bg, #f4f1ea);--cs-fg:var(--cg-fg, #121210);--cs-muted:var(--cg-muted, rgba(18,18,16,0.62));--cs-line:var(--cg-border, rgba(18,18,16,0.14));--cs-panel:var(--cg-card, #ffffff)}
 [data-cs-link] span{transition:transform 0.25s}
 [data-cs-link]:hover{color:var(--cs-accent)}
 [data-cs-link]:hover span{transform:translate(2px,-2px)}
@@ -29,7 +29,7 @@ const STYLES = `[data-contact-section]{--cs-bg:#24142c;--cs-fg:#fff2fb;--cs-mute
 @keyframes cs-draw{to{stroke-dashoffset:0}}
 @keyframes cs-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){[data-cs-done],[data-cs-done-icon] circle,[data-cs-done-icon] path{animation:none;stroke-dashoffset:0}[data-cs-label]{transition:none}}
-[data-contact-section][data-theme='dark'] {background-image: radial-gradient(circle at 6% 21%,#702646,transparent 46%);}
+[data-contact-section][data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(circle at 6% 21%,#702646,transparent 46%));}
 [data-contact-section] h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}`;
 
 /**
@@ -52,12 +52,14 @@ export default function ContactSection({
     { label: 'Phone', value: '+1 (604) 555 0142', href: 'tel:+16045550142' },
     { label: 'Studio', value: '210 Water Street, Vancouver' },
   ],
+  fields = undefined,
   topics = ['New project', 'Partnership', 'Press', 'Something else'],
   submitLabel = 'Send message',
   successTitle = 'Message sent.',
   successText = "Thanks for writing. We'll get back to you within one working day.",
   onSubmit,
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFA9CA',
   className = '',
 }) {
@@ -72,8 +74,13 @@ export default function ContactSection({
     if (status === 'sending') return;
     setStatus('sending');
     try {
-      if (onSubmit) await onSubmit({ ...values, topic });
-      else await new Promise((r) => setTimeout(r, 1100));
+      if (onSubmit) {
+        if (fields) {
+          const data = new FormData(e.currentTarget);
+          const custom = Object.fromEntries(fields.map((field) => [field.name, String(data.get(field.name) ?? '')]));
+          await onSubmit({ ...EMPTY, topic, ...custom });
+        } else await onSubmit({ ...values, topic });
+      } else await new Promise((r) => setTimeout(r, 1100));
       setStatus('sent');
       setValues(EMPTY);
     } catch {
@@ -86,7 +93,10 @@ export default function ContactSection({
       data-contact-section=""
       className={`[container-type:inline-size] bg-[var(--cs-bg)] text-[color:var(--cs-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cs-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--cs-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div
@@ -193,63 +203,100 @@ export default function ContactSection({
                   ))}
                 </fieldset>
               )}
-              <div data-cs-row="" className="grid gap-[26px]">
-                <label className="relative block pt-[16px]">
-                  <input
-                    data-cs-input=""
-                    className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder=" "
-                    value={values.name}
-                    onChange={set('name')}
-                  />
-                  <span
-                    data-cs-label=""
-                    className="absolute left-[0] top-[26px] text-[color:var(--cs-muted)] [font-size:16px] pointer-events-none origin-top-left [transition:transform_0.25s_cubic-bezier(0.3,0.7,0.2,1),color_0.2s]"
-                  >
-                    Your name
-                  </span>
-                </label>
-                <label className="relative block pt-[16px]">
-                  <input
-                    data-cs-input=""
-                    className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    required
-                    placeholder=" "
-                    value={values.email}
-                    onChange={set('email')}
-                  />
-                  <span
-                    data-cs-label=""
-                    className="absolute left-[0] top-[26px] text-[color:var(--cs-muted)] [font-size:16px] pointer-events-none origin-top-left [transition:transform_0.25s_cubic-bezier(0.3,0.7,0.2,1),color_0.2s]"
-                  >
-                    Email
-                  </span>
-                </label>
-              </div>
-              <label className="relative block pt-[16px]">
-                <textarea
-                  data-cs-input=""
-                  className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
-                  name="message"
-                  rows={4}
-                  required
-                  placeholder=" "
-                  value={values.message}
-                  onChange={set('message')}
-                />
-                <span
-                  data-cs-label=""
-                  className="absolute left-[0] top-[26px] text-[color:var(--cs-muted)] [font-size:16px] pointer-events-none origin-top-left [transition:transform_0.25s_cubic-bezier(0.3,0.7,0.2,1),color_0.2s]"
-                >
-                  Your message
-                </span>
-              </label>
+              {fields ? (
+                fields.map((field) => (
+                  <label key={field.name} style={{ display: 'grid', gap: 8 }}>
+                    <span>{field.label}</span>
+                    {field.type === 'textarea' ? (
+                      <textarea
+                        name={field.name}
+                        required={field.required}
+                        rows={4}
+                        style={{
+                          font: 'inherit',
+                          color: 'inherit',
+                          background: 'transparent',
+                          border: '1px solid var(--cs-line)',
+                          padding: 12,
+                        }}
+                      />
+                    ) : (
+                      <input
+                        name={field.name}
+                        type={field.type || 'text'}
+                        required={field.required}
+                        style={{
+                          font: 'inherit',
+                          color: 'inherit',
+                          background: 'transparent',
+                          border: '1px solid var(--cs-line)',
+                          padding: 12,
+                        }}
+                      />
+                    )}
+                  </label>
+                ))
+              ) : (
+                <>
+                  <div data-cs-row="" className="grid gap-[26px]">
+                    <label className="relative block pt-[16px]">
+                      <input
+                        data-cs-input=""
+                        className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
+                        name="name"
+                        autoComplete="name"
+                        required
+                        placeholder=" "
+                        value={values.name}
+                        onChange={set('name')}
+                      />
+                      <span
+                        data-cs-label=""
+                        className="absolute left-[0] top-[26px] text-[color:var(--cs-muted)] [font-size:16px] pointer-events-none origin-top-left [transition:transform_0.25s_cubic-bezier(0.3,0.7,0.2,1),color_0.2s]"
+                      >
+                        Your name
+                      </span>
+                    </label>
+                    <label className="relative block pt-[16px]">
+                      <input
+                        data-cs-input=""
+                        className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        required
+                        placeholder=" "
+                        value={values.email}
+                        onChange={set('email')}
+                      />
+                      <span
+                        data-cs-label=""
+                        className="absolute left-[0] top-[26px] text-[color:var(--cs-muted)] [font-size:16px] pointer-events-none origin-top-left [transition:transform_0.25s_cubic-bezier(0.3,0.7,0.2,1),color_0.2s]"
+                      >
+                        Email
+                      </span>
+                    </label>
+                  </div>
+                  <label className="relative block pt-[16px]">
+                    <textarea
+                      data-cs-input=""
+                      className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
+                      name="message"
+                      rows={4}
+                      required
+                      placeholder=" "
+                      value={values.message}
+                      onChange={set('message')}
+                    />
+                    <span
+                      data-cs-label=""
+                      className="absolute left-[0] top-[26px] text-[color:var(--cs-muted)] [font-size:16px] pointer-events-none origin-top-left [transition:transform_0.25s_cubic-bezier(0.3,0.7,0.2,1),color_0.2s]"
+                    >
+                      Your message
+                    </span>
+                  </label>
+                </>
+              )}
               <div className="flex flex-wrap items-center gap-[16px]">
                 <button
                   type="submit"

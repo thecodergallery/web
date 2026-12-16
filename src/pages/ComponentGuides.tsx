@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutList, RotateCcw } from 'lucide-react';
-import { useLibrary } from '@/components/gallery/LibraryLayout';
+import { useLibrary } from '@/components/gallery/useLibrary';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
 import { useFlavor } from '@/lib/flavor';

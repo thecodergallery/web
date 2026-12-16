@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState } from 'react';
+import './Modal.css';
+
+/** @param {Record<string, any>} props */
+export default function Modal({
+  open,
+  onOpenChange,
+  trigger = 'Open dialog',
+  title = 'Details',
+  children,
+  theme = 'dark',
+  accent = '#72e6bd',
+  className = '',
+}) {
+  const [local, setLocal] = useState(false);
+  const visible = open ?? local;
+  const ref = useRef(null);
+  function change(next) {
+    if (open === undefined) setLocal(next);
+    onOpenChange?.(next);
+  }
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog || !visible) return;
+    const previous = document.activeElement;
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      if (previous instanceof HTMLElement) previous.focus();
+    };
+  }, [visible]);
+  return (
+    <>
+      {trigger != null && (
+        <button
+          className="cg-trigger"
+          style={{ background: 'var(--cg-accent, ' + accent + ')' }}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => change(true)}
+        >
+          {trigger}
+        </button>
+      )}
+      <dialog
+        ref={ref}
+        aria-modal="true"
+        aria-label={title}
+        className={'cg-modal ' + className}
+        style={{
+          background: theme === 'dark' ? 'var(--cg-card,#171a21)' : 'var(--cg-card,#fff)',
+          color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
+          borderColor: 'var(--cg-border, var(--cg-accent, ' + accent + '))',
+        }}
+        onCancel={(e) => {
+          e.preventDefault();
+          change(false);
+        }}
+        onClose={(e) => {
+          if (!e.currentTarget.open && visible) change(false);
+        }}
+        onKeyDown={(e) => {
+          if (e.key !== 'Tab') return;
+          const nodes = Array.from(
+            e.currentTarget.querySelectorAll('a[href],button,input,textarea,select,[tabindex],[contenteditable]'),
+          ).filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length);
+          const first = nodes[0],
+            last = nodes[nodes.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last?.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first?.focus();
+          }
+        }}
+      >
+        <header className="cg-modal-head">
+          <strong>{title}</strong>
+          <button type="button" aria-label="Close dialog" onClick={() => change(false)}>
+            ×
+          </button>
+        </header>
+        {children}
+      </dialog>
+    </>
+  );
+}

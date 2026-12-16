@@ -39,8 +39,12 @@ export default function ScrambleText({
     }, speed);
   }, [text, speed, scramble, characters]);
 
-  useEffect(() => {
+  const [previous, remember] = useState(text);
+  if (previous !== text) {
+    remember(text);
     setOut(text);
+  }
+  useEffect(() => {
     if (trigger === 'hover') return;
     const el = ref.current;
     const io = new IntersectionObserver(([e]) => {
@@ -60,7 +64,7 @@ export default function ScrambleText({
     <Tag
       ref={ref}
       aria-label={text}
-      className={`scramble-text ${className}`}
+      style={{ color: 'var(--cg-fg, revert-layer)' }} className={`scramble-text ${className}`}
       onMouseEnter={trigger !== 'view' ? play : undefined}
     >
       <span aria-hidden="true">{out}</span>

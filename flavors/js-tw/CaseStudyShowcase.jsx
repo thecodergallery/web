@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-case-showcase]{--csh-bg:#131514;--csh-fg:#f4f8f6;--csh-muted:rgba(236,232,223,0.62);--csh-line:rgba(236,232,223,0.14);--csh-card:#1b1b18}
-[data-case-showcase][data-theme='light']{--csh-bg:#f4f1ea;--csh-fg:#121210;--csh-muted:rgba(18,18,16,0.62);--csh-line:rgba(18,18,16,0.12);--csh-card:#ffffff}
+const STYLES = `[data-case-showcase]{--csh-bg:var(--cg-bg, #131514);--csh-fg:var(--cg-fg, #f4f8f6);--csh-muted:var(--cg-muted, rgba(236,232,223,0.62));--csh-line:var(--cg-border, rgba(236,232,223,0.14));--csh-card:var(--cg-card, #1b1b18)}
+[data-case-showcase][data-theme='light']{--csh-bg:var(--cg-bg, #f4f1ea);--csh-fg:var(--cg-fg, #121210);--csh-muted:var(--cg-muted, rgba(18,18,16,0.62));--csh-line:var(--cg-border, rgba(18,18,16,0.12));--csh-card:var(--cg-card, #ffffff)}
 [data-csh-all]:hover{border-color:var(--csh-accent);background:var(--csh-accent);color:#121210}
 [data-csh-client]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
 [data-csh-card]:hover [data-csh-read-arrow]{transform:translateX(6px)}
@@ -40,8 +40,8 @@ function Card({ c, i, total, readLabel }) {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setP(1);
-      return;
+      const frame = requestAnimationFrame(() => setP(1));
+      return () => cancelAnimationFrame(frame);
     }
     let raf = 0;
     const io = new IntersectionObserver(
@@ -232,7 +232,7 @@ export default function CaseStudyShowcase({
       className={`[container-type:inline-size] bg-[var(--csh-bg)] text-[color:var(--csh-fg)] ${className}`}
       data-theme={theme}
       data-stack={stack || undefined}
-      style={{ '--csh-accent': accent }}
+      style={{ '--csh-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">

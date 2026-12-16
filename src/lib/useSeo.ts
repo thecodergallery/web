@@ -7,10 +7,14 @@ export type Head = { title: string; description: string; path: string; noindex?:
 /** During pre-rendering the page's head values are collected here (see src/entry-server.tsx). */
 export const ssrHead: { current: Head | null } = { current: null };
 
+function collectHead(head: Head) {
+  ssrHead.current = head;
+}
+
 /** Sets title, description and canonical for client-side navigation.
  *  The pre-render step writes the same values into each page's static HTML. */
 export function useSeo(title: string, description: string, path: string, noindex = false) {
-  if (typeof document === 'undefined') ssrHead.current = { title, description, path, noindex };
+  if (typeof document === 'undefined') collectHead({ title, description, path, noindex });
   useEffect(() => {
     document.title = title;
     const set = (selector: string, attr: string, value: string, create: () => HTMLElement) => {

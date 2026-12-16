@@ -21,6 +21,7 @@ export default function GlyphHero({
   cellSize = 14, // px per glyph
   speed = 1,
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FF78B3',
   height = '100svh', // min height of the section
   className = '',
@@ -29,7 +30,9 @@ export default function GlyphHero({
   const canvasRef = useRef(null);
   const opts = useRef({});
   const redraw = useRef(null);
-  opts.current = { chars, cellSize, speed };
+  useEffect(() => {
+    opts.current = { chars, cellSize, speed };
+  });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
 
@@ -258,7 +261,7 @@ export default function GlyphHero({
       ref={wrapRef}
       className={`glyph-hero ${className}`}
       data-theme={theme}
-      style={{ '--gh-accent': accent, '--gh-h': height }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height }}
     >
       <canvas ref={canvasRef} className="glyph-hero__canvas" aria-hidden="true" />
       <div className="glyph-hero__inner">

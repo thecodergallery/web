@@ -52,6 +52,7 @@ export default function NumberTicker({
   return (
     <span
       ref={ref}
+      style={{ color: 'var(--cg-fg, revert-layer)' }}
       className={`inline-flex items-baseline whitespace-nowrap leading-none tabular-nums ${className}`}
       role="img"
       aria-label={`${sign}${prefix}${text}${suffix}`}

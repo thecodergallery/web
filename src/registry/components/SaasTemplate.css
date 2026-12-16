@@ -1,12 +1,12 @@
 /* SaasTemplate: editorial serif on a hairline grid. One accent, two themes. */
 .saas-template {
-  --ss-bg: #0a0a09;
+  --ss-bg: var(--cg-bg, #0a0a09);
   --ss-bg-2: #10100f;
-  --ss-panel: #141413;
-  --ss-fg: #eeebe4;
-  --ss-muted: rgba(238, 235, 228, 0.62);
+  --ss-panel: var(--cg-card, #141413);
+  --ss-fg: var(--cg-fg, #eeebe4);
+  --ss-muted: var(--cg-muted, rgba(238, 235, 228, 0.62));
   --ss-faint: rgba(238, 235, 228, 0.38);
-  --ss-line: rgba(238, 235, 228, 0.1);
+  --ss-line: var(--cg-border, rgba(238, 235, 228, 0.1));
   --ss-line-2: rgba(238, 235, 228, 0.2);
   --ss-dot: rgba(238, 235, 228, 0.13);
   --ss-mark: var(--ss-accent);
@@ -33,13 +33,13 @@
 }
 
 .saas-template[data-theme='light'] {
-  --ss-bg: #f3f1eb;
+  --ss-bg: var(--cg-bg, #f3f1eb);
   --ss-bg-2: #ebe8e0;
-  --ss-panel: #faf9f5;
-  --ss-fg: #121211;
-  --ss-muted: rgba(18, 18, 17, 0.64);
+  --ss-panel: var(--cg-card, #faf9f5);
+  --ss-fg: var(--cg-fg, #121211);
+  --ss-muted: var(--cg-muted, rgba(18, 18, 17, 0.64));
   --ss-faint: rgba(18, 18, 17, 0.42);
-  --ss-line: rgba(18, 18, 17, 0.11);
+  --ss-line: var(--cg-border, rgba(18, 18, 17, 0.11));
   --ss-line-2: rgba(18, 18, 17, 0.22);
   --ss-dot: rgba(18, 18, 17, 0.14);
   --ss-mark: color-mix(in oklab, var(--ss-accent) 52%, #121211);
@@ -776,7 +776,7 @@
 .saas-template__stage {
   position: relative;
   margin: 18px;
-  background-image: radial-gradient(var(--ss-dot) 1px, transparent 1.3px);
+  background-image: var(--cg-decoration, radial-gradient(var(--ss-dot) 1px, transparent 1.3px));
   background-size: 22px 22px;
   background-position: center;
 }
@@ -1077,7 +1077,7 @@
   border: 1px solid var(--ss-line-2);
   border-radius: 10px;
   background-color: var(--ss-bg-2);
-  background-image: radial-gradient(var(--ss-dot) 1px, transparent 1.3px);
+  background-image: var(--cg-decoration, radial-gradient(var(--ss-dot) 1px, transparent 1.3px));
   background-size: 20px 20px;
   overflow: hidden;
 }
@@ -1685,12 +1685,12 @@
 
 .saas-template__range::-webkit-slider-runnable-track {
   height: 2px;
-  background: linear-gradient(90deg, var(--ss-mark) var(--ss-p), var(--ss-line-2) var(--ss-p));
+  background: var(--cg-decoration, linear-gradient(90deg, var(--ss-mark) var(--ss-p), var(--ss-line-2) var(--ss-p)));
 }
 
 .saas-template__range::-moz-range-track {
   height: 2px;
-  background: linear-gradient(90deg, var(--ss-mark) var(--ss-p), var(--ss-line-2) var(--ss-p));
+  background: var(--cg-decoration, linear-gradient(90deg, var(--ss-mark) var(--ss-p), var(--ss-line-2) var(--ss-p)));
 }
 
 .saas-template__range::-webkit-slider-thumb {
@@ -2109,7 +2109,7 @@
   border: 1px solid var(--ss-line-2);
   border-radius: 10px;
   background-color: var(--ss-bg-2);
-  background-image: radial-gradient(var(--ss-dot) 1px, transparent 1.3px);
+  background-image: var(--cg-decoration, radial-gradient(var(--ss-dot) 1px, transparent 1.3px));
   background-size: 22px 22px;
   cursor: crosshair;
 }
@@ -2129,8 +2129,8 @@
   border-radius: inherit;
   transition: opacity 0.3s ease;
   background:
-    linear-gradient(var(--ss-line-2), var(--ss-line-2)) 0 var(--ss-y) / 100% 1px no-repeat,
-    linear-gradient(var(--ss-line-2), var(--ss-line-2)) var(--ss-x) 0 / 1px 100% no-repeat;
+    var(--cg-decoration, linear-gradient(var(--ss-line-2), var(--ss-line-2))) 0 var(--ss-y) / 100% 1px no-repeat,
+    var(--cg-decoration, linear-gradient(var(--ss-line-2), var(--ss-line-2))) var(--ss-x) 0 / 1px 100% no-repeat;
 }
 
 .saas-template__readout {

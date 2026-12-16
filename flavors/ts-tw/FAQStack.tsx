@@ -1,7 +1,7 @@
 import { useId, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-faq-stack]{--fs-bg:#121210;--fs-fg:#ece8df;--fs-muted:rgba(236,232,223,.62);--fs-line:rgba(236,232,223,.14)}
-[data-faq-stack][data-theme=light]{--fs-bg:#f1f6ef;--fs-fg:#172b1a;--fs-muted:rgba(18,18,16,.62);--fs-line:rgba(18,18,16,.12)}
+const STYLES = `[data-faq-stack]{--fs-bg:var(--cg-bg, #121210);--fs-fg:var(--cg-fg, #ece8df);--fs-muted:var(--cg-muted, rgba(236,232,223,.62));--fs-line:var(--cg-border, rgba(236,232,223,.14))}
+[data-faq-stack][data-theme=light]{--fs-bg:var(--cg-bg, #f1f6ef);--fs-fg:var(--cg-fg, #172b1a);--fs-muted:var(--cg-muted, rgba(18,18,16,.62));--fs-line:var(--cg-border, rgba(18,18,16,.12))}
 [data-fs-title]{font-size:clamp(1.75rem,9cqi,2.6rem);text-wrap:balance}
 @container (min-width:720px){[data-fs-inner]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}[data-fs-head]{position:sticky;top:40px}[data-fs-title]{font-size:clamp(2.2rem,5.2cqi,3.75rem)}}
 [data-fs-item][data-open] [data-fs-num]{color:var(--fs-accent)}
@@ -80,7 +80,7 @@ export default function FAQStack({
       data-faq-stack=""
       className={`bg-[var(--fs-bg)] text-[color:var(--fs-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--fs-accent': accent } as CSSProperties}
+      style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-fs-inner className="mx-auto grid max-w-[1240px] gap-[clamp(36px,5cqi,64px)] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">

@@ -1,9 +1,9 @@
 .feature-tabs {
-  --ft-bg: #121210;
-  --ft-fg: #ece8df;
-  --ft-muted: rgba(236, 232, 223, 0.62);
-  --ft-line: rgba(236, 232, 223, 0.14);
-  --ft-panel: #1c1c19;
+  --ft-bg: var(--cg-bg, #121210);
+  --ft-fg: var(--cg-fg, #ece8df);
+  --ft-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --ft-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --ft-panel: var(--cg-card, #1c1c19);
   --ft-soft: rgba(236, 232, 223, 0.08);
   container-type: inline-size;
   background: var(--ft-bg);
@@ -11,11 +11,11 @@
 }
 
 .feature-tabs[data-theme='light'] {
-  --ft-bg: #f0f7ff;
-  --ft-fg: #182347;
-  --ft-muted: rgba(18, 18, 16, 0.62);
-  --ft-line: rgba(18, 18, 16, 0.12);
-  --ft-panel: #ffffff;
+  --ft-bg: var(--cg-bg, #f0f7ff);
+  --ft-fg: var(--cg-fg, #182347);
+  --ft-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --ft-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --ft-panel: var(--cg-card, #ffffff);
   --ft-soft: rgba(18, 18, 16, 0.06);
 }
 

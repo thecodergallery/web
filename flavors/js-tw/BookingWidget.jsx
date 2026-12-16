@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const STYLES = `[data-booking-widget]{--bk-bg:#121210;--bk-fg:#ece8df;--bk-muted:rgba(236,232,223,0.62);--bk-faint:rgba(236,232,223,0.26);--bk-line:rgba(236,232,223,0.14);--bk-card:#1b1b18;--bk-soft:rgba(236,232,223,0.06);--bk-bad:#e0876a}
-[data-booking-widget][data-theme='light']{--bk-bg:#def6f1;--bk-fg:#123733;--bk-muted:rgba(18,18,16,0.62);--bk-faint:rgba(18,18,16,0.26);--bk-line:rgba(18,18,16,0.12);--bk-card:#ffffff;--bk-soft:rgba(18,18,16,0.05);--bk-bad:#b5482a}
+const STYLES = `[data-booking-widget]{--bk-bg:var(--cg-bg, #121210);--bk-fg:var(--cg-fg, #ece8df);--bk-muted:var(--cg-muted, rgba(236,232,223,0.62));--bk-faint:rgba(236,232,223,0.26);--bk-line:var(--cg-border, rgba(236,232,223,0.14));--bk-card:var(--cg-card, #1b1b18);--bk-soft:rgba(236,232,223,0.06);--bk-bad:#e0876a}
+[data-booking-widget][data-theme='light']{--bk-bg:var(--cg-bg, #def6f1);--bk-fg:var(--cg-fg, #123733);--bk-muted:var(--cg-muted, rgba(18,18,16,0.62));--bk-faint:rgba(18,18,16,0.26);--bk-line:var(--cg-border, rgba(18,18,16,0.12));--bk-card:var(--cg-card, #ffffff);--bk-soft:rgba(18,18,16,0.05);--bk-bad:#b5482a}
 [data-bk-service]:hover:not(:disabled){background:var(--bk-soft)}
 [data-bk-service][data-on]{border-color:var(--bk-accent);background:var(--bk-soft)}
 [data-bk-service]:disabled{cursor:default}
@@ -43,7 +43,7 @@ const STYLES = `[data-booking-widget]{--bk-bg:#121210;--bk-fg:#ece8df;--bk-muted
 [data-bk-ghost]:focus-visible{outline:2px solid var(--bk-accent);outline-offset:2px}
 @container (min-width:820px){[data-bk-inner]{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:start}}
 @media (prefers-reduced-motion:reduce){[data-bk-days],[data-bk-slot],[data-bk-done],[data-bk-book][data-sending]{animation:none}[data-bk-done-icon] circle,[data-bk-done-icon] path{animation:none;stroke-dashoffset:0}}
-[data-booking-widget][data-theme='light'] {background-image: radial-gradient(ellipse at 30% 0%,#f6fffc,transparent 75%);}
+[data-booking-widget][data-theme='light'] {background-image: var(--cg-decoration, radial-gradient(ellipse at 30% 0%,#f6fffc,transparent 75%));}
 [data-booking-widget] h2 {letter-spacing: -.06em; font-weight: 550;}`;
 
 /**
@@ -81,6 +81,7 @@ export default function BookingWidget({
   onBook,
   locale = 'en-US',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#7ADAC9',
   className = '',
 }) {
@@ -93,10 +94,13 @@ export default function BookingWidget({
   const [status, setStatus] = useState('idle');
 
   useEffect(() => {
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    setToday(now);
-    setView({ y: now.getFullYear(), m: now.getMonth() });
+    const frame = requestAnimationFrame(() => {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      setToday(now);
+      setView({ y: now.getFullYear(), m: now.getMonth() });
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const cells = useMemo(() => {
@@ -154,7 +158,10 @@ export default function BookingWidget({
       data-booking-widget=""
       className={`[container-type:inline-size] bg-[var(--bk-bg)] text-[color:var(--bk-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--bk-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--bk-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div

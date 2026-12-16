@@ -83,7 +83,7 @@ export default function ComparisonTable({
   }, []);
 
   return (
-    <section className={`comparison-table ${className}`} data-theme={theme} style={{ '--ct-accent': accent } as CSSProperties}>
+    <section className={`comparison-table ${className}`} data-theme={theme} style={{ '--ct-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="comparison-table__inner">
         <header className="comparison-table__head">
           {eyebrow && <span className="comparison-table__eyebrow">{eyebrow}</span>}

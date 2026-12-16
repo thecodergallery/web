@@ -47,7 +47,9 @@ export default function ContourMap({
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const opts = useRef({ color, levels, detail, speed, lineWidth, radius, indexEvery });
-  opts.current = { color, levels, detail, speed, lineWidth, radius, indexEvery };
+  useEffect(() => {
+    opts.current = { color, levels, detail, speed, lineWidth, radius, indexEvery };
+  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -67,7 +69,8 @@ export default function ContourMap({
 
     const draw = () => {
       const { color, levels, detail, speed, lineWidth, radius, indexEvery } = opts.current;
-      const ink = color === 'currentColor' ? getComputedStyle(wrap).color : color;
+      const style = getComputedStyle(wrap);
+      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
       const cell = Math.max(4, detail);
       const cols = Math.ceil(w / cell) + 1;
       const rows = Math.ceil(h / cell) + 1;

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import './BentoFeatures.css';
 
 export type BentoDemo = 'search' | 'chart' | 'keys' | 'sync' | 'status';
-export type BentoFeature = { title: string, text?: string, demo?: BentoDemo };
+export type BentoFeature = { title: string, text?: string, demo?: BentoDemo | import('react').ReactNode; span?: number };
 
 const BARS = [38, 62, 46, 80, 56, 92, 70];
 
@@ -105,10 +105,12 @@ export interface BentoFeaturesProps {
   title?: string;
   text?: string;
   /** The cards, in order. The first is wide. demo: 'search' | 'chart' | 'keys' | 'sync' | 'status'. */
+  numbered?: boolean;
   features?: BentoFeature[];
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -117,6 +119,7 @@ export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
   text = 'Fast where it counts and quiet everywhere else. Point at a card to see it work.',
+  numbered = false,
   features = [
     { title: 'Find anything in a keystroke', text: 'Search across every doc, invoice and message, typo-proof and instant.', demo: 'search' },
     { title: 'Numbers that explain themselves', text: 'Live charts on every page, no spreadsheet required.', demo: 'chart' },
@@ -125,6 +128,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#45DEF5',
   className = '',
 }: BentoFeaturesProps) {
@@ -141,7 +145,7 @@ export default function BentoFeatures({
   }, []);
 
   return (
-    <section ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ '--bf-accent': accent } as CSSProperties}>
+    <section ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="bento-features__inner">
         <header className="bento-features__head">
           {eyebrow && <span className="bento-features__eyebrow">{eyebrow}</span>}
@@ -154,16 +158,18 @@ export default function BentoFeatures({
               key={i}
               className="bento-features__card"
               data-wide={i === 0 || undefined}
+              data-bf-span={f.span || undefined}
+              style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } as CSSProperties : undefined}
               data-play={touchOn || hovered === i || undefined}
               onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(i)}
               onPointerLeave={() => setHovered((h) => (h === i ? -1 : h))}
             >
-              {f.demo && (
+              {typeof f.demo === 'string' && ['search','chart','keys','sync','status'].includes(f.demo) ? (
                 <div className="bento-features__screen" aria-hidden="true">
-                  <Demo kind={f.demo} />
+                  <Demo kind={f.demo as BentoDemo} />
                 </div>
-              )}
-              <h3 className="bento-features__card-title">{f.title}</h3>
+              ) : f.demo}
+              <h3 className="bento-features__card-title">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="bento-features__card-text">{f.text}</p>}
             </article>
           ))}

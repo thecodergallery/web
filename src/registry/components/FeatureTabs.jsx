@@ -119,7 +119,16 @@ export default function FeatureTabs({
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
-  useEffect(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => setStill(media.matches);
+    const frame = requestAnimationFrame(syncMotion);
+    media.addEventListener('change', syncMotion);
+    return () => {
+      cancelAnimationFrame(frame);
+      media.removeEventListener('change', syncMotion);
+    };
+  }, []);
 
   const count = features.length;
   const current = features[Math.min(active, count - 1)];
@@ -141,7 +150,7 @@ export default function FeatureTabs({
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
-      style={{ '--ft-accent': accent, '--ft-interval': `${interval}s` }}
+      style={{ '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` }}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

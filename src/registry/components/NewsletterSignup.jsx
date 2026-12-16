@@ -71,7 +71,7 @@ export default function NewsletterSignup({
         : note;
 
   return (
-    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ '--nl-accent': accent }}>
+    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ '--nl-accent': `var(--cg-accent, ${accent})` }}>
       <div className="newsletter-signup__inner">
         <div className="newsletter-signup__card">
           <div className="newsletter-signup__main">

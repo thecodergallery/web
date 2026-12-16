@@ -62,6 +62,7 @@ export default function ProductRevealHero({
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B6BCFF',
   scrollContainer, // optional ref to a scrolling element
   className = '',
@@ -71,7 +72,9 @@ export default function ProductRevealHero({
   const copyRef = useRef(null);
   const lenRef = useRef(length);
   const refresh = useRef(null);
-  lenRef.current = length;
+  useEffect(() => {
+    lenRef.current = length;
+  });
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -128,7 +131,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ '--rh-accent': accent }}>
+    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` }}>
       <div ref={stageRef} className="reveal-hero__stage">
         <div ref={copyRef} className="reveal-hero__copy">
           {eyebrow && (

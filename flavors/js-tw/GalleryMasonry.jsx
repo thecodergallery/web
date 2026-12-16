@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-gallery-masonry]{--gm-bg:#121210;--gm-fg:#ece8df;--gm-muted:rgba(236,232,223,0.62);--gm-line:rgba(236,232,223,0.14);--gm-card:#1b1b18;--gm-soft:rgba(236,232,223,0.06)}
-[data-gallery-masonry][data-theme='light']{--gm-bg:#f4f2ef;--gm-fg:#151515;--gm-muted:rgba(18,18,16,0.62);--gm-line:rgba(18,18,16,0.12);--gm-card:#ffffff;--gm-soft:rgba(18,18,16,0.05)}
+const STYLES = `[data-gallery-masonry]{--gm-bg:var(--cg-bg, #121210);--gm-fg:var(--cg-fg, #ece8df);--gm-muted:var(--cg-muted, rgba(236,232,223,0.62));--gm-line:var(--cg-border, rgba(236,232,223,0.14));--gm-card:var(--cg-card, #1b1b18);--gm-soft:rgba(236,232,223,0.06)}
+[data-gallery-masonry][data-theme='light']{--gm-bg:var(--cg-bg, #f4f2ef);--gm-fg:var(--cg-fg, #151515);--gm-muted:var(--cg-muted, rgba(18,18,16,0.62));--gm-line:var(--cg-border, rgba(18,18,16,0.12));--gm-card:var(--cg-card, #ffffff);--gm-soft:rgba(18,18,16,0.05)}
 [data-gm-filter]{font:inherit;font-size:14px}
 [data-gm-filter]:hover{color:var(--gm-fg)}
 [data-gm-filter][data-on]{border-color:var(--gm-accent);background:var(--gm-accent);color:#121210}
@@ -19,7 +19,7 @@ const STYLES = `[data-gallery-masonry]{--gm-bg:#121210;--gm-fg:#ece8df;--gm-mute
 [data-gm-nav]{font:inherit;font-size:15px}
 [data-gm-nav]:hover{background:var(--gm-soft)}
 [data-gm-nav]:focus-visible{outline:2px solid var(--gm-accent);outline-offset:2px}
-@container (min-width:760px){[data-gm-grid]{column-count:3;column-gap:18px}[data-gm-item]{margin-bottom:18px}[data-gm-head]{flex-direction:row;align-items:flex-end;justify-content:space-between}[data-gm-filters]{justify-content:flex-end}}
+@container (min-width:760px){[data-gm-grid]{column-count:var(--gm-desktop);column-gap:18px}[data-gm-item]{margin-bottom:18px}[data-gm-head]{flex-direction:row;align-items:flex-end;justify-content:space-between}[data-gm-filters]{justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){[data-gm-item],[data-gm-dialog][open],[data-gm-view]{animation:none}[data-gm-art],[data-gm-img],[data-gm-caption]{transition:none}}`;
 
 /**
@@ -97,6 +97,8 @@ export default function GalleryMasonry({
   eyebrow = 'Our work',
   title = 'Spaces we have built.',
   text = 'A few of our favourite projects from the last two years. Click any picture to see it bigger.',
+  columns = {},
+  captions = 'hover',
   images = [
     { title: 'Oak kitchen with island', category: 'Kitchens', ratio: 1.3 },
     { title: 'Garden room and deck', category: 'Outdoor', ratio: 0.8 },
@@ -143,7 +145,11 @@ export default function GalleryMasonry({
       data-gallery-masonry=""
       className={`[container-type:inline-size] bg-[var(--gm-bg)] text-[color:var(--gm-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--gm-accent': accent }}
+      style={{
+        '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)),
+        '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)),
+        '--gm-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
@@ -185,7 +191,11 @@ export default function GalleryMasonry({
           )}
         </header>
 
-        <ul data-gm-grid="" className="m-0 p-0 list-none [column-count:2] [column-gap:14px]" key={filter ?? 'all'}>
+        <ul
+          data-gm-grid=""
+          className="m-0 p-0 list-none [column-count:var(--gm-mobile)] [column-gap:14px]"
+          key={filter ?? 'all'}
+        >
           {shown.map(({ im, i }, k) => (
             <li key={i} data-gm-item="" className="mb-[14px] [break-inside:avoid]" style={{ '--gm-i': k }}>
               <button
@@ -204,9 +214,11 @@ export default function GalleryMasonry({
                 </span>
                 <span
                   data-gm-caption=""
+                  style={captions === 'always' ? { opacity: 1, transform: 'none' } : undefined}
                   className="absolute left-[10px] right-[10px] bottom-[10px] flex flex-col gap-[2px] p-[12px_14px] rounded-[12px] bg-[#121210] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
                   <span className="[font-size:15px] font-semibold">{im.title}</span>
+                  {im.meta && <span>{im.meta}</span>}
                   {im.category && (
                     <span className="[color:rgba(236,232,223,0.6)] font-mono [font-size:11px] tracking-[0.08em] uppercase">
                       {im.category}
@@ -214,6 +226,14 @@ export default function GalleryMasonry({
                   )}
                 </span>
               </button>
+              {im.cta && (
+                <a
+                  href={im.cta.href}
+                  style={{ display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }}
+                >
+                  {im.cta.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

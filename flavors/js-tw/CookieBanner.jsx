@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react';
 
-const STYLES = `[data-cookie-banner]{--ck-bg:#1b1b18;--ck-fg:#ece8df;--ck-muted:rgba(236,232,223,0.66);--ck-line:rgba(236,232,223,0.16);--ck-soft:rgba(236,232,223,0.07);--ck-off:rgba(236,232,223,0.22)}
+const STYLES = `[data-cookie-banner]{--ck-bg:var(--cg-bg, #1b1b18);--ck-fg:var(--cg-fg, #ece8df);--ck-muted:var(--cg-muted, rgba(236,232,223,0.66));--ck-line:var(--cg-border, rgba(236,232,223,0.16));--ck-soft:rgba(236,232,223,0.07);--ck-off:rgba(236,232,223,0.22)}
 [data-cookie-banner][data-fixed]{position:fixed}
-[data-cookie-banner][data-theme='light']{--ck-bg:#ffffff;--ck-fg:#121210;--ck-muted:rgba(18,18,16,0.64);--ck-line:rgba(18,18,16,0.14);--ck-soft:rgba(18,18,16,0.05);--ck-off:rgba(18,18,16,0.2)}
+[data-cookie-banner][data-theme='light']{--ck-bg:var(--cg-bg, #ffffff);--ck-fg:var(--cg-fg, #121210);--ck-muted:var(--cg-muted, rgba(18,18,16,0.64));--ck-line:var(--cg-border, rgba(18,18,16,0.14));--ck-soft:rgba(18,18,16,0.05);--ck-off:rgba(18,18,16,0.2)}
 [data-cookie-banner][data-layout='card']{align-items:flex-start}
 [data-cookie-banner][data-layout='card'] [data-ck-panel]{max-width:420px;margin:0}
 [data-ck-panel][data-state='out']{animation:cookie-banner-out 0.38s cubic-bezier(0.5,0,0.75,0) forwards}
@@ -81,9 +81,11 @@ export default function CookieBanner({
       saved = null;
     }
     if (saved) {
-      setChoice((c) => ({ ...c, ...saved }));
-      setState('done');
-      return;
+      const frame = requestAnimationFrame(() => {
+        setChoice((c) => ({ ...c, ...saved }));
+        setState('done');
+      });
+      return () => cancelAnimationFrame(frame);
     }
     const t = setTimeout(() => setState('in'), delay);
     return () => clearTimeout(t);
@@ -113,7 +115,7 @@ export default function CookieBanner({
       data-theme={theme}
       data-layout={layout}
       data-fixed={fixed || undefined}
-      style={{ '--ck-accent': accent }}
+      style={{ '--ck-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       {(state === 'in' || state === 'out') && (

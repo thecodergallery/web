@@ -6,6 +6,8 @@ export interface GalleryImage {
   src?: string;
   alt?: string;
   title: string;
+  meta?: string;
+  cta?: { label: string; href: string };
   category?: string;
   /** Height divided by width, such as 1.25 for a tall picture. Used for the stand-in artwork and to hold space while images load. */
   ratio?: number;
@@ -26,6 +28,8 @@ export interface GalleryMasonryProps {
   title?: string;
   text?: string;
   /** The pictures: { src?, alt?, title, category?, ratio?, color? }. */
+  columns?: { desktop?: number; mobile?: number };
+  captions?: 'hover' | 'always';
   images?: GalleryImage[];
   /** Shows category pills made from the pictures' categories. */
   filters?: boolean;
@@ -86,6 +90,8 @@ export default function GalleryMasonry({
   eyebrow = 'Our work',
   title = 'Spaces we have built.',
   text = 'A few of our favourite projects from the last two years. Click any picture to see it bigger.',
+  columns = {},
+  captions = 'hover',
   images = [
     { title: 'Oak kitchen with island', category: 'Kitchens', ratio: 1.3 },
     { title: 'Garden room and deck', category: 'Outdoor', ratio: 0.8 },
@@ -128,7 +134,7 @@ export default function GalleryMasonry({
   const current = open !== null ? images[open] : null;
 
   return (
-    <section className={`gallery-masonry ${className}`} data-theme={theme} style={{ '--gm-accent': accent } as CSSProperties}>
+    <section className={`gallery-masonry ${className}`} data-theme={theme} style={{ '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="gallery-masonry__inner">
         <header className="gallery-masonry__head">
           <div className="gallery-masonry__intro">
@@ -162,11 +168,13 @@ export default function GalleryMasonry({
                 <span className="gallery-masonry__frame" style={{ aspectRatio: `1 / ${im.ratio ?? 1}` }}>
                   {im.src ? <img className="gallery-masonry__img" src={im.src} alt={im.alt ?? im.title} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
                 </span>
-                <span className="gallery-masonry__caption">
+                <span className="gallery-masonry__caption" style={captions === 'always' ? {opacity: 1, transform: 'none'} : undefined}>
                   <span className="gallery-masonry__caption-title">{im.title}</span>
+                  {im.meta && <span>{im.meta}</span>}
                   {im.category && <span className="gallery-masonry__caption-cat">{im.category}</span>}
                 </span>
               </button>
+              {im.cta && <a href={im.cta.href} style={{display:'inline-block',paddingBlock:8,color:'inherit',textDecoration:'underline'}}>{im.cta.label}</a>}
             </li>
           ))}
         </ul>

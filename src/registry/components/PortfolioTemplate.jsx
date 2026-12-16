@@ -131,6 +131,7 @@ function useReveal(root) {
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#AA97F6',
   height = '100svh',
   scrollContainer,
@@ -186,7 +187,10 @@ export default function PortfolioTemplate({
   const last = rest.join(' ');
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const links = [
     { label: 'Work', href: '#work' },
     { label: 'About', href: '#about' },
@@ -195,7 +199,7 @@ export default function PortfolioTemplate({
   ];
 
   return (
-    <div ref={root} className={`folio-template ${className}`} data-theme={theme} style={{ '--fo-accent': accent }}>
+    <div ref={root} className={`folio-template ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--fo-accent': `var(--cg-accent, ${accent})` }}>
       <header className="folio-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
         <a className="folio-template__brand" href="#top" aria-label={brand}>
           <span className="folio-template__initials">{initials}</span>

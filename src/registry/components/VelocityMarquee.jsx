@@ -17,7 +17,9 @@ export default function VelocityMarquee({
   const wrapRef = useRef(null);
   const trackRef = useRef(null);
   const opts = useRef({});
-  opts.current = { speed, velocityFactor, direction, pauseOnHover };
+  useEffect(() => {
+    opts.current = { speed, velocityFactor, direction, pauseOnHover };
+  });
 
   useEffect(() => {
     const track = trackRef.current;
@@ -76,7 +78,7 @@ export default function VelocityMarquee({
   );
 
   return (
-    <div ref={wrapRef} className={`velocity-marquee ${className}`}>
+    <div ref={wrapRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`velocity-marquee ${className}`}>
       <div ref={trackRef} className="velocity-marquee__track">
         {copy('a')}
         {copy('b')}

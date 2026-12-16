@@ -41,7 +41,7 @@ export default function RotatingText({
   return (
     <span
       className={`relative inline-flex overflow-hidden pb-[0.08em] align-bottom [transition:width_0.5s_cubic-bezier(0.2,0.8,0.2,1)] ${className}`}
-      style={{ width }}
+      style={{ color: 'var(--cg-fg, revert-layer)', width }}
       aria-live="polite"
     >
       <style>{KEYFRAMES}</style>

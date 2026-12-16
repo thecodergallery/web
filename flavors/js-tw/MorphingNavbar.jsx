@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-morphing-navbar]{--mn-bg:#121210;--mn-fg:#ece8df;--mn-muted:rgba(236,232,223,.66);--mn-line:rgba(236,232,223,.12);--mn-card:#1c1c19;--mn-hover:rgba(236,232,223,.07)}
-[data-morphing-navbar][data-theme=light]{--mn-bg:#f4f1ea;--mn-fg:#121210;--mn-muted:rgba(18,18,16,.66);--mn-line:rgba(18,18,16,.1);--mn-card:#fbfaf6;--mn-hover:rgba(18,18,16,.05)}
+const STYLES = `[data-morphing-navbar]{--mn-bg:var(--cg-bg, #121210);--mn-fg:var(--cg-fg, #ece8df);--mn-muted:var(--cg-muted, rgba(236,232,223,.66));--mn-line:var(--cg-border, rgba(236,232,223,.12));--mn-card:var(--cg-card, #1c1c19);--mn-hover:rgba(236,232,223,.07)}
+[data-morphing-navbar][data-theme=light]{--mn-bg:var(--cg-bg, #f4f1ea);--mn-fg:var(--cg-fg, #121210);--mn-muted:var(--cg-muted, rgba(18,18,16,.66));--mn-line:var(--cg-border, rgba(18,18,16,.1));--mn-card:var(--cg-card, #fbfaf6);--mn-hover:rgba(18,18,16,.05)}
 [data-mn-frame]{transition:max-width .6s cubic-bezier(.3,.7,.2,1),transform .6s cubic-bezier(.3,.7,.2,1)}
 [data-morphing-navbar][data-scrolled] [data-mn-frame]{max-width:min(720px,calc(100% - 48px));transform:translateY(12px)}
 [data-mn-bar]{border-bottom-color:var(--mn-line);transition:height .6s cubic-bezier(.3,.7,.2,1),padding .6s cubic-bezier(.3,.7,.2,1),border-radius .6s cubic-bezier(.3,.7,.2,1),border-color .4s,background-color .4s}
@@ -13,7 +13,8 @@ const STYLES = `[data-morphing-navbar]{--mn-bg:#121210;--mn-fg:#ece8df;--mn-mute
 [data-mn-burger][data-on] i:first-child{transform:translateY(3px) rotate(45deg)}
 [data-mn-burger][data-on] i:last-child{transform:translateY(-3px) rotate(-45deg)}
 @container (max-width:400px){[data-mn-cta]{display:none}}
-@container (min-width:760px){[data-mn-links]{display:flex}[data-mn-end],[data-mn-brand]{flex:1 0 0}[data-mn-signin]{display:inline}[data-mn-burger],[data-mn-sheet]{display:none}[data-mn-mega]:has([data-mn-featured]){grid-template-columns:minmax(0,1fr) 250px}}
+@container (min-width: 760px) {[data-mn-layout="auto"] [data-mn-links]{display:flex}[data-mn-layout="auto"] [data-mn-end],[data-mn-layout="auto"] [data-mn-brand]{flex:1 0 0}[data-mn-layout="auto"] [data-mn-signin]{display:inline}[data-mn-layout="auto"] [data-mn-burger],[data-mn-layout="auto"] [data-mn-sheet]{display:none}[data-mn-layout="auto"] [data-mn-mega]:has([data-mn-featured]){grid-template-columns:minmax(0,1fr) 250px}}
+[data-mn-layout="desktop"] [data-mn-links]{display:flex}[data-mn-layout="desktop"] [data-mn-end],[data-mn-layout="desktop"] [data-mn-brand]{flex:1 0 0}[data-mn-layout="desktop"] [data-mn-signin]{display:inline}[data-mn-layout="desktop"] [data-mn-burger],[data-mn-layout="desktop"] [data-mn-sheet]{display:none}[data-mn-layout="desktop"] [data-mn-mega]:has([data-mn-featured]){grid-template-columns:minmax(0,1fr) 250px}
 [data-mn-panel],[data-mn-sheet]{visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .25s,transform .35s cubic-bezier(.3,.7,.2,1),visibility 0s .35s}
 [data-morphing-navbar][data-scrolled] :is([data-mn-panel],[data-mn-sheet]){right:0;left:0}
 [data-mn-panel][data-show],[data-mn-sheet][data-show]{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.3,.7,.2,1)}
@@ -30,6 +31,10 @@ const STYLES = `[data-morphing-navbar]{--mn-bg:#121210;--mn-fg:#ece8df;--mn-mute
  */
 
 export default function MorphingNavbar({
+  logo = undefined,
+  transparentAtTop = false,
+  mobileBreakpoint = 760,
+  showCtaOnMobile = undefined,
   brand = 'Northwind',
   brandHref = '#',
   links = [
@@ -65,6 +70,14 @@ export default function MorphingNavbar({
   className = '',
 }) {
   const rootRef = useRef(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    if (!rootRef.current || (mobileBreakpoint === 760 && showCtaOnMobile === undefined)) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, [mobileBreakpoint, showCtaOnMobile]);
+  const compact = width < mobileBreakpoint;
   const closeTimer = useRef(undefined);
   const hovered = useRef(-1); // dropdown just opened by hover, so the click that follows keeps it open
   const [scrolled, setScrolled] = useState(false);
@@ -118,9 +131,10 @@ export default function MorphingNavbar({
       data-morphing-navbar=""
       className={`sticky top-0 z-50 text-sm text-[color:var(--mn-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
+      data-mn-layout={mobileBreakpoint === 760 ? 'auto' : compact ? 'mobile' : 'desktop'}
       data-scrolled={scrolled || undefined}
       data-open={(panel?.items && true) || mobile || undefined}
-      style={{ '--mn-accent': accent }}
+      style={{ '--mn-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div
@@ -129,6 +143,7 @@ export default function MorphingNavbar({
         onPointerLeave={(e) => e.pointerType !== 'touch' && release()}
       >
         <nav
+          style={transparentAtTop && !scrolled ? { background: 'transparent', borderColor: 'transparent' } : undefined}
           data-mn-bar
           className="flex h-[68px] items-center gap-2 rounded-none border border-transparent bg-[var(--mn-bg)] px-[clamp(16px,4cqi,40px)]"
           aria-label="Main"
@@ -138,13 +153,17 @@ export default function MorphingNavbar({
             className="mr-auto inline-flex flex-none items-center gap-2.5 text-base font-semibold tracking-[-0.01em] text-inherit no-underline"
             href={brandHref}
           >
-            <i
-              className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--mn-accent)] text-sm not-italic text-[#121210]"
-              aria-hidden="true"
-            >
-              {brand.charAt(0)}
-            </i>
-            {brand}
+            {logo ?? (
+              <>
+                <i
+                  className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--mn-accent)] text-sm not-italic text-[#121210]"
+                  aria-hidden="true"
+                >
+                  {brand.charAt(0)}
+                </i>
+                {brand}
+              </>
+            )}
           </a>
           <ul data-mn-links className="m-0 hidden list-none items-center gap-0.5 p-0">
             {links.map((l, i) => (
@@ -198,6 +217,11 @@ export default function MorphingNavbar({
             )}
             {ctaLabel && (
               <a
+                style={
+                  showCtaOnMobile === undefined
+                    ? undefined
+                    : { display: !compact || showCtaOnMobile ? 'inline-flex' : 'none' }
+                }
                 data-mn-cta=""
                 className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[#121210]"
                 href={ctaHref}
@@ -308,7 +332,7 @@ export default function MorphingNavbar({
               )}
             </div>
           ))}
-          {ctaLabel && (
+          {ctaLabel && showCtaOnMobile !== false && (
             <a
               className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] text-[15px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[#121210]"
               href={ctaHref}

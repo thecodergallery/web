@@ -13,6 +13,10 @@ export default function SilkCurrent({
   const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
+    const tokens = getComputedStyle(canvas);
+    const accent = tokens.getPropertyValue('--cg-accent').trim();
+    const inkColor = accent || color;
+    const base = tokens.getPropertyValue('--cg-bg').trim() || background;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,12 +31,12 @@ export default function SilkCurrent({
     const draw = () => {
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
-      ctx.fillStyle = background;
+      ctx.fillStyle = base;
       ctx.fillRect(0, 0, width, height);
       ctx.globalCompositeOperation = 'lighter';
       const glow = ctx.createRadialGradient(width * 0.53, height * 0.5, 0, width * 0.53, height * 0.5, width * 0.64);
-      glow.addColorStop(0, color);
-      glow.addColorStop(1, background);
+      glow.addColorStop(0, inkColor);
+      glow.addColorStop(1, base);
       ctx.fillStyle = glow;
       ctx.globalAlpha = 0.38;
       ctx.fillRect(0, 0, width, height);
@@ -42,9 +46,9 @@ export default function SilkCurrent({
       // Draw at a fixed number of steps so the folds scale with the canvas.
       for (const layer of [0, 1]) {
         const ink = ctx.createLinearGradient(0, 0, width, 0);
-        ink.addColorStop(0, color);
-        ink.addColorStop(layer ? 0.72 : 0.32, layer ? highlight : '#A1BFFF');
-        ink.addColorStop(1, layer ? color : highlight);
+        ink.addColorStop(0, inkColor);
+        ink.addColorStop(layer ? 0.72 : 0.32, accent || (layer ? highlight : '#A1BFFF'));
+        ink.addColorStop(1, layer ? inkColor : accent || highlight);
         ctx.strokeStyle = ink;
         for (let i = 0; i < 144; i++) {
           const k = i / 144;
@@ -127,7 +131,7 @@ export default function SilkCurrent({
   return (
     <div
       className={className}
-      style={{ height: '100%', width: '100%', position: 'relative', isolation: 'isolate', background }}
+      style={{ height: '100%', width: '100%', position: 'relative', isolation: 'isolate', background: `var(--cg-bg, ${background})` }}
     >
       <canvas
         ref={ref}

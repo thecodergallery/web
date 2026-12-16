@@ -1,6 +1,10 @@
+import { BONE, SAGE, AMBER, MINT, panels } from './demoData';
+import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductRevealDemo, TimelineDemo, NavbarDemo, HowItWorksDemo, TemplateDemo, CookieDemo, AnnouncementDemo } from './Demos';
+import Carousel from './components/Carousel.jsx';
+import Modal from './components/Modal.jsx';
 import KineticKnot from './components/KineticKnot.jsx';
 import SilkCurrent from './components/SilkCurrent.jsx';
-import { useRef, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import meta from './meta.json';
 import Aurora from './components/Aurora.jsx';
 import BorderBeam from './components/BorderBeam.jsx';
@@ -23,9 +27,7 @@ import OrbitHero from './components/OrbitHero.jsx';
 import BentoFeatures from './components/BentoFeatures.jsx';
 import OdometerPricing from './components/OdometerPricing.jsx';
 import TestimonialColumns from './components/TestimonialColumns.jsx';
-import ScrollTimeline from './components/ScrollTimeline.jsx';
 import FAQStack from './components/FAQStack.jsx';
-import MorphingNavbar from './components/MorphingNavbar.jsx';
 import WordmarkFooter from './components/WordmarkFooter.jsx';
 import LogoMarquee from './components/LogoMarquee.jsx';
 import StatsBand from './components/StatsBand.jsx';
@@ -40,12 +42,10 @@ import NewsletterSignup from './components/NewsletterSignup.jsx';
 import BlogGrid from './components/BlogGrid.jsx';
 import Changelog from './components/Changelog.jsx';
 import SignInPanel from './components/SignInPanel.jsx';
-import HowItWorksSteps from './components/HowItWorksSteps.jsx';
 import BookingWidget from './components/BookingWidget.jsx';
 import RestaurantMenu from './components/RestaurantMenu.jsx';
 import GalleryMasonry from './components/GalleryMasonry.jsx';
 import NotFoundPage from './components/NotFoundPage.jsx';
-import CookieBanner from './components/CookieBanner.jsx';
 import SaasTemplate from './components/SaasTemplate.jsx';
 import AgencyTemplate from './components/AgencyTemplate.jsx';
 import LocalBusinessTemplate from './components/LocalBusinessTemplate.jsx';
@@ -56,15 +56,12 @@ import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
 import NumberTicker from './components/NumberTicker.jsx';
 import ParticleField from './components/ParticleField.jsx';
-import ProductRevealHero from './components/ProductRevealHero.jsx';
 import RotatingText from './components/RotatingText.jsx';
 import ScrambleText from './components/ScrambleText.jsx';
-import ScrollHighlight from './components/ScrollHighlight.jsx';
 import ShinyText from './components/ShinyText.jsx';
 import SplitFlap from './components/SplitFlap.jsx';
 import SplitText from './components/SplitText.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
-import StackScroll from './components/StackScroll.jsx';
 import TactileKeys from './components/TactileKeys.jsx';
 import Terminal from './components/Terminal.jsx';
 import TerminalHero from './components/TerminalHero.jsx';
@@ -73,11 +70,9 @@ import TiltCard from './components/TiltCard.jsx';
 import Typewriter from './components/Typewriter.jsx';
 import VelocityMarquee from './components/VelocityMarquee.jsx';
 import WaveLines from './components/WaveLines.jsx';
-import ZoomReveal from './components/ZoomReveal.jsx';
 import ServicesGrid from './components/ServicesGrid.jsx';
 import LocationsHours from './components/LocationsHours.jsx';
 import VideoHero from './components/VideoHero.jsx';
-import AnnouncementBar from './components/AnnouncementBar.jsx';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Values = Record<string, any>;
@@ -141,197 +136,6 @@ const dockItems = [
 ];
 const techWords = ['React', 'TypeScript', 'Next.js', 'Tailwind', 'Vite', 'Node.js', 'GraphQL', 'Framer'];
 
-const Big = ({ children }: { children: ReactNode }) => (
-  <div className="flex h-full w-full items-center justify-center px-6 text-center">
-    <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">{children}</h2>
-  </div>
-);
-
-function ScrollDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto px-8">
-      <div className="flex h-[60%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest text-white/40">Scroll inside this box ↓</div>
-      <ScrollHighlight {...props} scrollContainer={ref} className="mx-auto max-w-2xl text-2xl font-medium leading-snug sm:text-4xl" />
-      <div className="h-[80%]" />
-    </div>
-  );
-}
-
-/* Reusable swatches for the example decks and panels. */
-const INK = '#121210';
-const BONE = '#ECE8DF';
-const SAGE = '#B3C7A6';
-const CLAY = '#D98E6E';
-const CHAR = '#1B1B18';
-const AMBER = '#E8A13A';
-const MINT = '#8CC7B5';
-
-const deck = [
-  { bg: BONE, fg: INK, tag: 'No. 01', title: 'Make it move.', text: 'Motion that explains, never decorates.' },
-  { bg: SAGE, fg: INK, tag: 'No. 02', title: 'Sweat the edges.', text: 'Radius, rhythm and a hairline border.' },
-  { bg: CLAY, fg: INK, tag: 'No. 03', title: 'Keep it light.', text: 'Zero dependencies. Copy, paste, ship.' },
-  { bg: CHAR, fg: BONE, tag: 'No. 04', title: 'Ship on Friday.', text: 'Then go and show it on Instagram.' },
-];
-const panels = [
-  { title: 'Backgrounds', subtitle: 'Canvas and pure CSS backdrops for hero sections.', color: BONE, textColor: INK },
-  { title: 'Text', subtitle: 'Headlines that type, roll, split and scramble.', color: SAGE, textColor: INK },
-  { title: 'Cards', subtitle: 'Decks, tilts, spotlights and panels like these.', color: CLAY, textColor: INK },
-  { title: 'Cursor', subtitle: 'Small pointer details people remember.', color: '#2A2A26', textColor: BONE },
-  { title: 'Scroll', subtitle: 'Pinning, stacking and highlighting as you scroll.', color: CHAR, textColor: BONE },
-];
-
-function StackScrollDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto px-6">
-      <div className="flex h-[38%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest text-white/40">Scroll inside this box ↓</div>
-      <StackScroll {...props} scrollContainer={ref} className="mx-auto max-w-xl">
-        {deck.map((c) => (
-          <div key={c.tag} className="flex h-[260px] flex-col justify-between p-8" style={{ background: c.bg, color: c.fg }}>
-            <span className="font-mono text-xs uppercase tracking-widest opacity-70">{c.tag}</span>
-            <div>
-              <h3 className="text-4xl font-semibold leading-none tracking-tight">{c.title}</h3>
-              <p className="mt-3 text-sm opacity-75">{c.text}</p>
-            </div>
-          </div>
-        ))}
-      </StackScroll>
-      <div className="h-[70%]" />
-    </div>
-  );
-}
-
-function ZoomRevealDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto">
-      <ZoomReveal {...props} scrollContainer={ref}>
-        <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: SAGE, color: INK }}>
-          <span className="font-mono text-xs uppercase tracking-widest opacity-70">Scroll inside this box</span>
-          <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">Your story, full screen.</h2>
-        </div>
-      </ZoomReveal>
-      <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest text-white/40">The page carries on</div>
-    </div>
-  );
-}
-
-/* Sections preview as a small scrolling page, in the section's own page colour. */
-const pageBg = (v: Values) => (v.theme === 'light' ? '#F4F1EA' : INK);
-function SectionDemo({ v, center = false, children }: { v: Values; center?: boolean; children: ReactNode }) {
-  return (
-    <div className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(v) }}>
-      <div className={center ? 'section-center flex min-h-full flex-col justify-center' : 'h-full'}>{children}</div>
-    </div>
-  );
-}
-
-function ProductRevealDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
-      <ProductRevealHero {...props} scrollContainer={ref} />
-      <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
-        The page carries on
-      </div>
-    </div>
-  );
-}
-
-function TimelineDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
-      <ScrollTimeline {...props} scrollContainer={ref} />
-      <div className="flex h-[50%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
-        The page carries on
-      </div>
-    </div>
-  );
-}
-
-function NavbarDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  const light = props.theme === 'light';
-  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : '#ECE8DF' }}>
-      <MorphingNavbar {...props} scrollContainer={ref} />
-      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-6 pb-24 pt-20">
-        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Scroll inside this box</span>
-        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Watch the bar turn into a pill.</h2>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="h-40 rounded-2xl" style={{ background: muted }} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function HowItWorksDemo(props: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  const light = props.theme === 'light';
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
-      <div className="flex h-[55%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest" style={{ color: light ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
-        Scroll inside this box ↓
-      </div>
-      <HowItWorksSteps {...props} scrollContainer={ref} />
-      <div className="h-[50%]" />
-    </div>
-  );
-}
-
-/* A page template scrolls inside the preview box, so the box is its scroll container. */
-function TemplateDemo({ Page, ...props }: Values) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
-      <Page {...props} scrollContainer={ref} />
-    </div>
-  );
-}
-
-function CookieDemo(props: Values) {
-  const light = props.theme === 'light';
-  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
-  return (
-    <div className="relative h-full w-full overflow-hidden" style={{ background: pageBg(props), color: light ? INK : BONE }}>
-      <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
-        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
-        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">The banner slides up from the bottom.</h2>
-        <div className="grid grid-cols-3 gap-4">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-32 rounded-2xl" style={{ background: muted }} />
-          ))}
-        </div>
-      </div>
-      <CookieBanner onConsent={undefined} {...props} fixed={false} storageKey="" key={props.layout} />
-    </div>
-  );
-}
-
-const DEMO_END = new Date(Date.now() + (3 * 24 + 5) * 3600 * 1000).toISOString();
-function AnnouncementDemo({ countdown, ...props }: Values) {
-  const light = props.theme === 'light';
-  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
-  return (
-    <div className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : BONE }}>
-      <AnnouncementBar {...props} endsAt={countdown ? DEMO_END : ''} storageKey="" />
-      <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
-        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
-        <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Point at the bar to pause it.</h2>
-        <div className="grid grid-cols-3 gap-4">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-32 rounded-2xl" style={{ background: muted }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const sectionCommon: Control[] = [
   { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
   { prop: 'accent', type: 'color', label: 'Accent' },
@@ -354,7 +158,33 @@ const heroHeight: PropRow = ['height', 'string', "'100svh'", 'Minimum height of 
 
 type Def = Omit<RegistryItem, 'slug' | 'name' | 'file' | 'category' | 'tagline' | 'isNew'>;
 
+const overlayRows: PropRow[] = [
+  ['theme','dark | light',"'dark'",'Colour scheme.'],
+  ['accent','string',"'#72e6bd'",'Highlight colour.'], common,
+];
 const defs: Record<string, Def> = {
+  carousel: {
+    defaults: {autoplay:false,interval:5000,theme:'dark',accent:'#72e6bd'},
+    controls: [{prop:'autoplay',type:'toggle',label:'Autoplay'},{prop:'interval',type:'range',label:'Interval (ms)',min:1000,max:10000,step:500},...sectionCommon],
+    props: [
+      ['slides','(ReactNode | {src, alt?})[]','[]','Strings are image URLs. Wrap text in an element.'],
+      ['label','string',"'Slides'",'Accessible name.'],
+      ['autoplay','boolean','false','Pause on hover or focus.'],
+      ['interval','number','5000','Milliseconds per slide.'],...overlayRows],
+    preview: v=><Carousel {...v} slides={['Dawn','Noon','Dusk'].map((label,i)=><div key={label} className="grid aspect-video w-full place-items-center text-5xl font-semibold" style={{background:['#f6c495','#8dd4d0','#b7a8ef'][i],color:'#13151b'}}>{label}</div>)}/>,
+    usage:(v,d)=>`import Carousel from './Carousel';
+
+<Carousel${changed(v,d)} slides={[{src:'/lake.jpg',alt:'Lake at dawn'}, <p>Day two</p>]} />`,
+  },
+  modal:{
+    defaults:{title:'Project details',theme:'dark',accent:'#72e6bd'},
+    controls:[{prop:'title',type:'text',label:'Title'},...sectionCommon],
+    props:[['title','string',"'Details'",'Heading and accessible name.'],['trigger','ReactNode',"'Open dialog'",'Button content. Set null for external control.'],['open','boolean','undefined','Omit for internal state, initially closed.'],['onOpenChange','(open: boolean) => void','—','Called on open and close requests.'],kids('Dialog content.'),...overlayRows],
+    preview:v=><Modal {...v}><p>Review the project brief before continuing.</p><a href="#brief">Read the brief</a></Modal>,
+    usage:(v,d)=>`import Modal from './Modal';
+
+<Modal${changed(v,d,['title'])} title={${JSON.stringify(v.title)}}><p>Project brief</p></Modal>`,
+  },
   'kinetic-knot': {
     fullBleed: true,
     defaults: { color: '#103CFF', folds: 216, speed: 1, interactive: true },
@@ -396,7 +226,7 @@ const defs: Record<string, Def> = {
       ['spread', 'number', '1', 'Distance between light strands.'],
       kids(), common,
     ],
-    preview: (v) => <SilkCurrent {...v} children={null} />,
+    preview: (v) => <SilkCurrent {...v}>{null}</SilkCurrent>,
     usage: (v, d) => `import SilkCurrent from './SilkCurrent';
 
 <div style={{ height: 420 }}>
@@ -636,13 +466,17 @@ const defs: Record<string, Def> = {
   'bento-features': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#45DEF5' },
-    controls: [{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
+    defaults: { numbered:false, title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#45DEF5' },
+    controls: [
+      {"prop":"numbered","type":"toggle","label":"Number cards"},{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
     props: [
+      ["numbered","boolean","false","Prefix titles with the card number."],
+      ["features[].span","number","4 then 2","Desktop span from 1 to 6. Capped at two on tablets and one on phones."],
+      ["features[].demo","ReactNode | BentoDemo","—","Use a built-in demo name or supply custom content."],
       ['eyebrow', 'string', "'Features'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
-      ['features', '{ title, text?, demo? }[]', '5 cards', "The cards, first one largest. demo is 'search', 'chart', 'keys', 'sync' or 'status'."],
+      ['features', '{ title, text?, span?, demo? }[]', '5 cards', "The cards, first one largest. demo is 'search', 'chart', 'keys', 'sync' or 'status'."],
       ...themeRowsWith('#45DEF5', 'dark'),
       common,
     ],
@@ -656,7 +490,7 @@ const defs: Record<string, Def> = {
 <BentoFeatures${changed(v, d)}
   features={[
     { title: 'Find anything', text: 'Search every doc at once.', demo: 'search' },
-    { title: 'Live numbers', demo: 'chart' },
+    { title: 'Live numbers', span: 2, demo: <strong>98%</strong> },
     { title: 'Keyboard first', demo: 'keys' },
     { title: 'Edit together', demo: 'sync' },
     { title: 'Always on', demo: 'status' },
@@ -703,14 +537,16 @@ const defs: Record<string, Def> = {
   'testimonial-columns': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'People ship more with it. Here is what they say.', duration: 40, wallHeight: 620, theme: 'light', accent: '#F3A35E' },
+    defaults: { columns:3, title: 'People ship more with it. Here is what they say.', duration: 40, wallHeight: 620, theme: 'light', accent: '#F3A35E' },
     controls: [
+      {prop:'columns',type:'range',label:'Columns',min:1,max:6,step:1},
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'duration', type: 'range', label: 'Seconds per loop', min: 12, max: 90, step: 2 },
       { prop: 'wallHeight', type: 'range', label: 'Wall height', min: 360, max: 900, step: 20 },
       ...sectionCommon,
     ],
     props: [
+      ["columns","number","3","Maximum columns. All quotes redistribute into one below 640px and up to two below 760px."],
       ['eyebrow', 'string', "'Loved by builders'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', "''", 'Optional paragraph under the heading.'],
@@ -766,14 +602,18 @@ const defs: Record<string, Def> = {
   'logo-marquee': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Over 4,000 teams build with us every day.', rows: 2, speed: 36, theme: 'dark', accent: SAGE },
+    defaults: { fontFamily:'', showMarks:true, title: 'Over 4,000 teams build with us every day.', rows: 2, speed: 36, theme: 'dark', accent: SAGE },
     controls: [
+      {"prop":"fontFamily","type":"text","label":"Font family"},
+      {"prop":"showMarks","type":"toggle","label":"Show marks"},
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'rows', type: 'range', label: 'Rows', min: 1, max: 2, step: 1 },
       { prop: 'speed', type: 'range', label: 'Loop time (s)', min: 10, max: 80, step: 2 },
       ...sectionCommon,
     ],
     props: [
+      ["fontFamily","string","per logo","Override wordmark typefaces."],
+      ["showMarks","boolean","true","Show symbols beside the names."],
       ['eyebrow', 'string', "'Trusted by'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading. Empty hides it.'],
       ['logos', 'string[]', '12 names', 'Company names, drawn as wordmarks with their own lettering and mark.'],
@@ -899,14 +739,16 @@ const defs: Record<string, Def> = {
   'contact-section': {
     section: true,
     fullBleed: true,
-    defaults: { title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: '#FFA9CA' },
+    defaults: { customFields:false, title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: '#FFA9CA' },
     controls: [
+      {"prop":"customFields","type":"toggle","label":"Custom fields"},
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'submitLabel', type: 'text', label: 'Button' },
       { prop: 'successTitle', type: 'text', label: 'Thank-you heading' },
       ...sectionCommon,
     ],
     props: [
+      ["fields","{ name, type?, label, required? }[]","name, email, message","Replace text fields. Input type defaults to text. Use textarea for multiline. Custom inputs default to optional. Values are submitted as strings alongside topic and blank unused standard fields."],
       ['eyebrow', 'string', "'Contact'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -921,12 +763,12 @@ const defs: Record<string, Def> = {
     ],
     preview: (v) => (
       <SectionDemo v={v} center>
-        <ContactSection onSubmit={undefined} {...v} />
+        <ContactSection fields={v.customFields ? [{name:'phone',type:'tel',label:'Phone',required:true},{name:'notes',label:'Notes',type:'textarea'}] : undefined} onSubmit={undefined} {...v} />
       </SectionDemo>
     ),
     usage: (v, d) => `import ContactSection from './ContactSection';
 
-<ContactSection${changed(v, d)}
+<ContactSection${changed(v, d, ['customFields'])}${v.customFields ? " fields={[{name:'phone',type:'tel',label:'Phone',required:true},{name:'notes',type:'textarea',label:'Notes'}]}" : ''}
   details={[{ label: 'Email', value: 'hello@yourdomain.com', href: 'mailto:hello@yourdomain.com' }]}
   onSubmit={async (values) => {
     await fetch('/api/contact', { method: 'POST', body: JSON.stringify(values) });
@@ -1360,17 +1202,24 @@ const defs: Record<string, Def> = {
   'gallery-masonry': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Spaces we have built.', filters: true, theme: 'light', accent: '#DDB7AF' },
+    defaults: { captions:'hover', desktop:3, mobile:2, title: 'Spaces we have built.', filters: true, theme: 'light', accent: '#DDB7AF' },
     controls: [
+      {prop:'desktop',type:'range',label:'Desktop columns',min:1,max:6,step:1},
+      {prop:'mobile',type:'range',label:'Mobile columns',min:1,max:3,step:1},
+      {"prop":"captions","type":"select","label":"Captions","options":["hover","always"]},
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Category pills' },
       ...sectionCommon,
     ],
     props: [
+      ["columns","{ desktop?: number, mobile?: number }","{ desktop: 3, mobile: 2 }","Desktop starts at 760px of container width."],
+      ["captions","hover | always","'hover'","Show captions on hover and focus or keep them visible."],
+      ["images[].meta","string","—","Secondary caption line."],
+      ["images[].cta","{ label, href }","—","Independent link below the tile."],
       ['eyebrow', 'string', "'Our work'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
-      ['images', 'GalleryImage[]', '10 artworks', '{ src?, alt?, title, category?, ratio?, color? }. Without src a flat artwork stands in.'],
+      ['images', 'GalleryImage[]', '10 artworks', '{ src?, alt?, title, category?, ratio?, color?, meta?, cta? }. Without src a flat artwork stands in.'],
       ['filters', 'boolean', 'true', "Category pills made from the pictures' categories."],
       ['allLabel', 'string', "'All'", 'Label of the pill that shows everything.'],
       ...themeRowsWith('#DDB7AF', 'light'),
@@ -1378,14 +1227,15 @@ const defs: Record<string, Def> = {
     ],
     preview: (v) => (
       <SectionDemo v={v}>
-        <GalleryMasonry {...v} />
+        <GalleryMasonry {...v} columns={{desktop:v.desktop,mobile:v.mobile}} />
       </SectionDemo>
     ),
     usage: (v, d) => `import GalleryMasonry from './GalleryMasonry';
 
-<GalleryMasonry${changed(v, d)}
+<GalleryMasonry${changed(v, d, ['desktop','mobile'])}
+  columns={{ desktop: ${v.desktop}, mobile: ${v.mobile} }}
   images={[
-    { src: '/work/kitchen.jpg', title: 'Oak kitchen', category: 'Kitchens', ratio: 1.3 },
+    { src: '/work/kitchen.jpg', title: 'Oak kitchen', meta: '2026', cta: {label: 'View project', href: '/work/oak'}, category: 'Kitchens', ratio: 1.3 },
     { src: '/work/patio.jpg', title: 'Stone patio', category: 'Outdoor', ratio: 0.8 },
   ]}
 />`,
@@ -1552,13 +1402,23 @@ const defs: Record<string, Def> = {
   'video-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: AMBER },
+    defaults: { imageList:'', highlights:'', showControls:true, slideshow:false, interval:5000, title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: AMBER },
     controls: [
+      {"prop":"imageList","type":"text","label":"Image URLs (comma separated)"},
+      {"prop":"highlights","type":"text","label":"Highlight words"},
+      {"prop":"showControls","type":"toggle","label":"Playback controls"},
+      {"prop":"slideshow","type":"toggle","label":"Slideshow"},
+      {"prop":"interval","type":"range","label":"Interval (ms)","min":1000,"max":10000,"step":500},
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
       ...sectionCommon,
     ],
     props: [
+      ["images","string[]","[]","Background URLs, taking priority over src."],
+      ["slideshow","boolean","false","Cycle multiple images."],
+      ["interval","number","5000","Milliseconds per image."],
+      ["showControls","boolean","true","Show playback and film buttons."],
+      ["highlightWords","string[]","[]","Exact headline words to colour with the accent."],
       ['eyebrow', 'string', "'Builders since 1998'", 'Small label above the headline.'],
       ['title', 'string', '—', 'The headline. It rises in word by word.'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
@@ -1574,12 +1434,14 @@ const defs: Record<string, Def> = {
     ],
     preview: (v) => (
       <SectionDemo v={v}>
-        <VideoHero {...v} height="100%" />
+        <VideoHero {...v} images={v.imageList.split(/,\s*/).filter(Boolean)} highlightWords={v.highlights.split(/\s+/).filter(Boolean)} height="100%" />
       </SectionDemo>
     ),
     usage: (v, d) => `import VideoHero from './VideoHero';
 
-<VideoHero${changed(v, d)}
+<VideoHero${changed(v, d, ['imageList','highlights'])}
+  images={${JSON.stringify(v.imageList.split(/,\s*/).filter(Boolean))}}
+  highlightWords={${JSON.stringify(v.highlights.split(/\s+/).filter(Boolean))}}
   src="/video/site-loop.mp4"
   poster="/video/site-loop.jpg"
   filmSrc="/video/our-story.mp4"
@@ -1588,14 +1450,18 @@ const defs: Record<string, Def> = {
   'announcement-bar': {
     section: true,
     fullBleed: true,
-    defaults: { countdown: true, dismissible: true, interval: 4500, theme: 'dark', accent: MINT },
+    defaults: { background:'', foreground:'', countdown: true, dismissible: true, interval: 4500, theme: 'dark', accent: MINT },
     controls: [
+      {"prop":"background","type":"text","label":"Background colour"},
+      {"prop":"foreground","type":"text","label":"Text colour"},
       { prop: 'countdown', type: 'toggle', label: 'Countdown' },
       { prop: 'dismissible', type: 'toggle', label: 'Close button' },
       { prop: 'interval', type: 'range', label: 'Each message (ms)', min: 2000, max: 9000, step: 500 },
       ...sectionCommon,
     ],
     props: [
+      ["background","string","theme","Bar background colour."],
+      ["foreground","string","theme","Bar text colour."],
       ['messages', 'Announcement[]', '3 messages', '{ tag?, text, linkLabel?, href? }. They take turns.'],
       ['interval', 'number', '4500', 'Milliseconds each message stays.'],
       ['endsAt', 'string', "''", 'End of an offer as a date string. Shows a live countdown.'],
@@ -1804,8 +1670,11 @@ export default function Home() {
   'morphing-navbar': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Northwind', ctaLabel: 'Get started', signInLabel: 'Sign in', threshold: 40, theme: 'dark', accent: SAGE },
+    defaults: { transparentAtTop:false, mobileBreakpoint:760, mobileCta:'auto', brand: 'Northwind', ctaLabel: 'Get started', signInLabel: 'Sign in', threshold: 40, theme: 'dark', accent: SAGE },
     controls: [
+      {prop:'mobileBreakpoint',type:'range',label:'Mobile below (px)',min:480,max:1200,step:20},
+      {"prop":"transparentAtTop","type":"toggle","label":"Transparent at top"},
+      {"prop":"mobileCta","type":"select","label":"Mobile CTA","options":["auto","show","hide"]},
       { prop: 'brand', type: 'text', label: 'Brand' },
       { prop: 'ctaLabel', type: 'text', label: 'Button' },
       { prop: 'signInLabel', type: 'text', label: 'Sign-in link' },
@@ -1813,6 +1682,10 @@ export default function Home() {
       ...sectionCommon,
     ],
     props: [
+      ["logo","ReactNode","—","Replaces the initial and name inside the brand link."],
+      ["transparentAtTop","boolean","false","Transparent until the scroll threshold."],
+      ["mobileBreakpoint","number","760","Container width in pixels below which the menu collapses."],
+      ["showCtaOnMobile","boolean","undefined","Auto hides the bar CTA through 400px. False also hides the drawer CTA."],
       ['brand', 'string', "'Northwind'", 'Your name, at the left.'],
       ['brandHref', 'string', "'#'", 'Where the brand links.'],
       ['links', 'NavLink[]', '4 links', '{ label, href?, items?, featured? }. A link with items opens a big menu; featured adds an accent card to it.'],
@@ -1825,10 +1698,10 @@ export default function Home() {
       ...themeRows,
       common,
     ],
-    preview: (v) => <NavbarDemo {...v} />,
+    preview: (v) => <NavbarDemo {...v} showCtaOnMobile={v.mobileCta==='auto'?undefined:v.mobileCta==='show'} />,
     usage: (v, d) => `import MorphingNavbar from './MorphingNavbar';
 
-<MorphingNavbar${changed(v, d)}
+<MorphingNavbar${changed(v, d, ['mobileCta'])}${v.mobileCta==='auto'?'':' showCtaOnMobile={'+(v.mobileCta==='show')+'}'}
   links={[
     { label: 'Product', items: [{ title: 'Editor', text: 'Write and design in one place.', href: '/editor' }] },
     { label: 'Pricing', href: '/pricing' },
@@ -1838,14 +1711,18 @@ export default function Home() {
   'wordmark-footer': {
     section: true,
     fullBleed: true,
-    defaults: { word: 'Northwind', lift: 0.22, theme: 'dark', accent: '#FF9B45' },
+    defaults: { wordSize:'', clip:true, word: 'Northwind', lift: 0.22, theme: 'dark', accent: '#FF9B45' },
     controls: [
+      {"prop":"clip","type":"toggle","label":"Clip bottom"},
+      {"prop":"wordSize","type":"text","label":"Word size (CSS, blank for auto)"},
       { prop: 'word', type: 'text', label: 'Wordmark' },
       { prop: 'lift', type: 'range', label: 'Letter lift', min: 0, max: 0.5, step: 0.02 },
       ...sectionCommon,
     ],
     props: [
-      ['word', 'string', "'Northwind'", 'The giant wordmark. It always fills the width.'],
+      ["wordSize","number | string","auto","Pixels or a CSS size. Omit to fit the width."],
+      ["clip","boolean","true","Allow the bottom edge to crop the letters."],
+      ['word', 'string', "'Northwind'", 'The giant wordmark. Auto-fits by default.'],
       ['tagline', 'string', '—', 'Line under the small wordmark at the top.'],
       ['columns', '{ title, links: { label, href? }[] }[]', '3 columns', 'Link columns.'],
       ['note', 'string', '© year Northwind', 'Small print at the bottom.'],
@@ -1857,7 +1734,7 @@ export default function Home() {
     preview: (v) => (
       <SectionDemo v={v}>
         <div className="flex min-h-full flex-col justify-end">
-          <WordmarkFooter {...v} />
+          <WordmarkFooter {...v} wordSize={v.wordSize || undefined} />
         </div>
       </SectionDemo>
     ),
@@ -1891,7 +1768,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <LiquidGradient colors={[v.color1, v.color2, v.color3]} background={v.background} speed={v.speed} grain={v.grain} interactive={v.interactive} children={null} />
+      <LiquidGradient colors={[v.color1, v.color2, v.color3]} background={v.background} speed={v.speed} grain={v.grain} interactive={v.interactive}>{null}</LiquidGradient>
     ),
     usage: (v) => `import LiquidGradient from './LiquidGradient';
 
@@ -1925,7 +1802,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <ParticleField key={v.count} {...v} children={null} />
+      <ParticleField key={v.count} {...v}>{null}</ParticleField>
     ),
     usage: (v, d) => `import ParticleField from './ParticleField';
 
@@ -1953,7 +1830,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <GridBeams {...v} children={null} />
+      <GridBeams {...v}>{null}</GridBeams>
     ),
     usage: (v, d) => `import GridBeams from './GridBeams';
 
@@ -1982,7 +1859,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <Aurora colors={[v.color1, v.color2, v.color3]} speed={v.speed} blur={v.blur} opacity={v.opacity} children={null} />
+      <Aurora colors={[v.color1, v.color2, v.color3]} speed={v.speed} blur={v.blur} opacity={v.opacity}>{null}</Aurora>
     ),
     usage: (v) => `import Aurora from './Aurora';
 
@@ -2013,7 +1890,7 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <DotMatrix {...v} children={null} className="bg-[#edeeff]" />
+      <DotMatrix {...v} className="bg-[#edeeff]">{null}</DotMatrix>
     ),
     usage: (v) => `import DotMatrix from './DotMatrix';
 
@@ -2043,7 +1920,7 @@ export default function Home() {
       ['radius', 'number', '160', 'Cursor reach in px. 0 turns it off.'],
       kids(), common,
     ],
-    preview: (v) => <WaveLines {...v} children={null} className="bg-[#fff2dc]" />,
+    preview: (v) => <WaveLines {...v} className="bg-[#fff2dc]">{null}</WaveLines>,
     usage: (v) => `import WaveLines from './WaveLines';
 
 <section style={{ height: 600, background: '#fff2dc' }}>
@@ -2668,7 +2545,7 @@ const items = [
       kids(), common,
     ],
     preview: (v) => (
-      <GlyphField {...v} children={null} className="bg-[#091b1a]" />
+      <GlyphField {...v} className="bg-[#091b1a]">{null}</GlyphField>
     ),
     usage: (v) => `import GlyphField from './GlyphField';
 
@@ -2701,7 +2578,7 @@ const items = [
       kids(), common,
     ],
     preview: (v) => (
-      <ContourMap {...v} children={null} className="bg-[#bcdbac]" />
+      <ContourMap {...v} className="bg-[#bcdbac]">{null}</ContourMap>
     ),
     usage: (v) => `import ContourMap from './ContourMap';
 
@@ -2920,7 +2797,18 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-export const registry: RegistryItem[] = meta.items.map((m) => ({ ...m, ...defs[m.slug] }));
+const decorated = new Set(["dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
+export const registry: RegistryItem[] = meta.items.map((m) => {
+  const def = defs[m.slug];
+  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-border and --cg-accent on an ancestor.'];
+  if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
+  return {
+    ...m, ...def,
+    defaults: { ...def.defaults, decoration: 'default' },
+    controls: [...def.controls, { prop: 'decoration', type: 'select', label: 'Gradients', options: ['default', 'none'] }],
+    props: [...def.props, palette, ['decoration', "'default' | 'none'", "'default'", 'Hide decorative background gradients with none.']],
+  };
+});
 
 export const getItem = (slug: string) => registry.find((r) => r.slug === slug);
 

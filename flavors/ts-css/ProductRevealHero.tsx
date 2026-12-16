@@ -69,6 +69,7 @@ export interface ProductRevealHeroProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
@@ -86,6 +87,7 @@ export default function ProductRevealHero({
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B6BCFF',
   scrollContainer, // optional ref to a scrolling element
   className = '',
@@ -95,7 +97,9 @@ export default function ProductRevealHero({
   const copyRef = useRef<HTMLDivElement>(null);
   const lenRef = useRef(length);
   const refresh = useRef<(() => void) | null>(null);
-  lenRef.current = length;
+  useEffect(() => {
+    lenRef.current = length;
+  });
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -152,7 +156,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ '--rh-accent': accent } as CSSProperties}>
+    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={stageRef} className="reveal-hero__stage">
         <div ref={copyRef} className="reveal-hero__copy">
           {eyebrow && (

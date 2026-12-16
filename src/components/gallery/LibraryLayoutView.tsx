@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Outlet, useOutletContext, useParams } from 'react-router-dom';
+import { Outlet, useParams } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { ComponentSidebar } from './ComponentSidebar';
 
-type LibraryContext = { openBrowse: () => void };
-
-/** The pages under the library call this to open the component list on phones. */
-export function useLibrary() {
-  return useOutletContext<LibraryContext | undefined>() ?? { openBrowse: () => {} };
-}
+import type { LibraryContext } from './useLibrary';
 
 /**
  * Shell for /components and /components/:slug: a floating side panel on the left
@@ -18,7 +13,11 @@ export function LibraryLayout() {
   const { slug } = useParams();
   const [browse, setBrowse] = useState(false);
 
-  useEffect(() => setBrowse(false), [slug]);
+  const [previousSlug, setPreviousSlug] = useState(slug);
+  if (previousSlug !== slug) {
+    setPreviousSlug(slug);
+    setBrowse(false);
+  }
 
   useEffect(() => {
     if (!browse) return;

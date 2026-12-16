@@ -103,8 +103,8 @@ export default function TactileKeys({
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
-        '--tk-color': color,
-        '--tk-text': textColor,
+        '--tk-color': `var(--cg-card, ${color})`,
+        '--tk-text': `var(--cg-fg, ${textColor})`,
         '--tk-side': sideColor || `color-mix(in srgb, ${color} 68%, #000)`,
       } as CSSProperties}
     >

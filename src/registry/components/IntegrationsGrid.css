@@ -1,20 +1,20 @@
 .integrations-grid {
-  --ig-bg: #081829;
-  --ig-fg: #f1f9ff;
-  --ig-muted: rgba(236, 232, 223, 0.62);
-  --ig-line: rgba(236, 232, 223, 0.14);
-  --ig-tile: #1b1b18;
+  --ig-bg: var(--cg-bg, #081829);
+  --ig-fg: var(--cg-fg, #f1f9ff);
+  --ig-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --ig-line: var(--cg-border, rgba(236, 232, 223, 0.14));
+  --ig-tile: var(--cg-card, #1b1b18);
   container-type: inline-size;
   background: var(--ig-bg);
   color: var(--ig-fg);
 }
 
 .integrations-grid[data-theme='light'] {
-  --ig-bg: #f4f1ea;
-  --ig-fg: #121210;
-  --ig-muted: rgba(18, 18, 16, 0.62);
-  --ig-line: rgba(18, 18, 16, 0.14);
-  --ig-tile: #ffffff;
+  --ig-bg: var(--cg-bg, #f4f1ea);
+  --ig-fg: var(--cg-fg, #121210);
+  --ig-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --ig-line: var(--cg-border, rgba(18, 18, 16, 0.14));
+  --ig-tile: var(--cg-card, #ffffff);
 }
 
 .integrations-grid__inner {

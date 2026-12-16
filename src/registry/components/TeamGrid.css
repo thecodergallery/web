@@ -1,18 +1,18 @@
 .team-grid {
-  --tg-bg: #121210;
-  --tg-fg: #ece8df;
-  --tg-muted: rgba(236, 232, 223, 0.62);
-  --tg-line: rgba(236, 232, 223, 0.16);
+  --tg-bg: var(--cg-bg, #121210);
+  --tg-fg: var(--cg-fg, #ece8df);
+  --tg-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --tg-line: var(--cg-border, rgba(236, 232, 223, 0.16));
   container-type: inline-size;
   background: var(--tg-bg);
   color: var(--tg-fg);
 }
 
 .team-grid[data-theme='light'] {
-  --tg-bg: #fff5eb;
-  --tg-fg: #3a251e;
-  --tg-muted: rgba(18, 18, 16, 0.62);
-  --tg-line: rgba(18, 18, 16, 0.14);
+  --tg-bg: var(--cg-bg, #fff5eb);
+  --tg-fg: var(--cg-fg, #3a251e);
+  --tg-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --tg-line: var(--cg-border, rgba(18, 18, 16, 0.14));
 }
 
 .team-grid__inner {

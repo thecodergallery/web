@@ -81,6 +81,7 @@ export default function KineticKnot({ color = '#103CFF', folds = 216, speed = 1,
   const pose = useRef({ pitch: 0.32, yaw: -0.09, time: 0 });
   useEffect(() => {
     const el = ref.current;
+    const ink = getComputedStyle(el).getPropertyValue('--cg-accent').trim() || color;
     const ctx = el.getContext('2d');
     if (!ctx) return;
     const state = pose.current;
@@ -97,7 +98,7 @@ export default function KineticKnot({ color = '#103CFF', folds = 216, speed = 1,
         state.yaw + 0.19 * Math.sin(t),
         0.56 + 0.26 * Math.sin(t * 0.74),
         Math.max(32, Math.min(360, Math.round(folds))),
-        color,
+        ink,
       );
     };
     const tick = (now) => {

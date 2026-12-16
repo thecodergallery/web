@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 
-const STYLES = `[data-scroll-timeline]{--st-bg:#14151f;--st-fg:#f9f8ff;--st-muted:rgba(236,232,223,.62);--st-line:rgba(236,232,223,.14);--st-card:#1a1a17}
-[data-scroll-timeline][data-theme=light]{--st-bg:#f4f1ea;--st-fg:#121210;--st-muted:rgba(18,18,16,.62);--st-line:rgba(18,18,16,.12);--st-card:#fbfaf6}
+const STYLES = `[data-scroll-timeline]{--st-bg:var(--cg-bg, #14151f);--st-fg:var(--cg-fg, #f9f8ff);--st-muted:var(--cg-muted, rgba(236,232,223,.62));--st-line:var(--cg-border, rgba(236,232,223,.14));--st-card:var(--cg-card, #1a1a17)}
+[data-scroll-timeline][data-theme=light]{--st-bg:var(--cg-bg, #f4f1ea);--st-fg:var(--cg-fg, #121210);--st-muted:var(--cg-muted, rgba(18,18,16,.62));--st-line:var(--cg-border, rgba(18,18,16,.12));--st-card:var(--cg-card, #fbfaf6)}
 [data-st-list]{--st-x:11px;--st-p:0}
 [data-st-fill]{transform:scaleY(var(--st-p));transform-origin:top}
 [data-st-entry]{padding-left:calc(var(--st-x) + 28px)}
@@ -97,7 +97,7 @@ export default function ScrollTimeline({
       data-scroll-timeline=""
       className={`bg-[var(--st-bg)] text-[color:var(--st-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--st-accent': accent } as CSSProperties}
+      style={{ '--st-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1080px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">

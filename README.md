@@ -30,3 +30,29 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## One palette across a page
+
+Turn on **Preview page palette** in a component demo to try the colours below. Set any subset of these custom properties on a wrapper or on :root. Unset values keep each component's own theme and accent. Text effects use the foreground, panels use the card colour and canvas effects use the accent. Use six-digit hex for canvas and WebGL colours. Remount canvas effects after switching palettes if they sample colours on mount.
+
+```css
+.launch {
+  --cg-bg: #101318;
+  --cg-fg: #f8fafc;
+  --cg-muted: #b1bccb;
+  --cg-card: #1a202b;
+  --cg-border: #354052;
+  --cg-accent: #72e6bd;
+}
+```
+
+```jsx
+<main className="launch">
+  <StatsBand />
+  <BentoFeatures decoration="none" />
+  <ContactSection decoration="none" />
+  <WordmarkFooter />
+</main>
+```
+
+Use the Gradients control in section demos to compare the original artwork with a flat background. Set --cg-decoration to none on the wrapper to turn off those gradients together. Check button contrast when overriding the accent.

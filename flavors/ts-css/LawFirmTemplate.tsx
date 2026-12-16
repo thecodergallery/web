@@ -34,6 +34,7 @@ export interface LawFirmTemplateProps {
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** One accent colour for the seal, stamps and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Load Libre Caslon and Hanken Grotesk from Google Fonts. */
   fonts?: boolean;
@@ -416,9 +417,12 @@ function useScrollProgress(
 function useOffices() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 20000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return (zone: string) => {
     if (!now) return { time: '--:--', open: false, known: false };
@@ -461,7 +465,7 @@ function Count({
     if (!el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
-    setN(0);
+    const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -479,6 +483,7 @@ function Count({
     );
     io.observe(el);
     return () => {
+      cancelAnimationFrame(resetFrame);
       io.disconnect();
       cancelAnimationFrame(raf);
     };
@@ -545,6 +550,7 @@ function Wordmark({ text }: { text: string }) {
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
   theme = 'dark',
+  decoration = 'default',
   accent = '#B8432C',
   fonts = true,
   scrollContainer,
@@ -640,7 +646,10 @@ export default function LawFirmTemplate({
 
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const words = STATEMENT.split(' ');
   const q = WORDS[word];
   const sealId = `lw-seal-${initials(brand).toLowerCase()}`;
@@ -658,7 +667,7 @@ export default function LawFirmTemplate({
       ref={root}
       className={`law-template ${className}`}
       data-theme={theme}
-      style={{ '--lw-accent': accent, '--lw-on-accent': textOn(accent) } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': textOn(accent) } as CSSProperties}
     >
       {/* ── Navbar ─────────────────────────────────────────────── */}
       <header className="law-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>

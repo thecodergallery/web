@@ -47,6 +47,7 @@ export interface ServicesGridProps {
   /** Colour theme. Both use flat colours. */
   theme?: 'dark' | 'light';
   /** Accent colour for the featured card, ticks and arrows. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -141,6 +142,7 @@ export default function ServicesGrid({
   linkLabel = 'Get a free quote',
   linkHref = '#',
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFBB58',
   className = '',
 }: ServicesGridProps) {
@@ -154,7 +156,10 @@ export default function ServicesGrid({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!('IntersectionObserver' in window)) return setShown(true);
+    if (!('IntersectionObserver' in window)) {
+      const frame = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(frame);
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -182,7 +187,7 @@ export default function ServicesGrid({
   };
 
   return (
-    <section ref={ref} className={`services-grid ${className}`} data-theme={theme} data-in={shown || undefined} style={{ '--sg-accent': accent } as CSSProperties}>
+    <section ref={ref} className={`services-grid ${className}`} data-theme={theme} data-in={shown || undefined} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="services-grid__inner">
         <header className="services-grid__head">
           <div className="services-grid__copy">

@@ -49,7 +49,7 @@ export default function FAQStack({
   const toggle = (i) => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : multiple ? [...o, i] : [i]));
 
   return (
-    <section className={`faq-stack ${className}`} data-theme={theme} style={{ '--fs-accent': accent }}>
+    <section className={`faq-stack ${className}`} data-theme={theme} style={{ '--fs-accent': `var(--cg-accent, ${accent})` }}>
       <div className="faq-stack__inner">
         <header className="faq-stack__head">
           {eyebrow && <span className="faq-stack__eyebrow">{eyebrow}</span>}

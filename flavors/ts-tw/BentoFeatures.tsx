@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 export type BentoDemo = 'search' | 'chart' | 'keys' | 'sync' | 'status';
-export type BentoFeature = { title: string; text?: string; demo?: BentoDemo };
+export type BentoFeature = { title: string; text?: string; demo?: BentoDemo | import('react').ReactNode; span?: number };
 
-const STYLES = `[data-bento-features]{--bf-bg:#071821;--bf-fg:#f1faff;--bf-muted:rgba(236,232,223,.62);--bf-line:rgba(236,232,223,.12);--bf-card:#1a1a17;--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
-[data-bento-features][data-theme=light]{--bf-bg:#f4f1ea;--bf-fg:#121210;--bf-muted:rgba(18,18,16,.62);--bf-line:rgba(18,18,16,.1);--bf-card:#fbfaf6;--bf-screen:#ece8df;--bf-soft:rgba(18,18,16,.14)}
+const STYLES = `@container (min-width:620px){[data-bf-span]{grid-column:span min(2,var(--bf-span)) !important}}
+@container (min-width:760px){[data-bf-span]{grid-column:span var(--bf-span) !important}}
+[data-bento-features]{--bf-bg:var(--cg-bg, #071821);--bf-fg:var(--cg-fg, #f1faff);--bf-muted:var(--cg-muted, rgba(236,232,223,.62));--bf-line:var(--cg-border, rgba(236,232,223,.12));--bf-card:var(--cg-card, #1a1a17);--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
+[data-bento-features][data-theme=light]{--bf-bg:var(--cg-bg, #f4f1ea);--bf-fg:var(--cg-fg, #121210);--bf-muted:var(--cg-muted, rgba(18,18,16,.62));--bf-line:var(--cg-border, rgba(18,18,16,.1));--bf-card:var(--cg-card, #fbfaf6);--bf-screen:#ece8df;--bf-soft:rgba(18,18,16,.14)}
 @container (min-width:620px){[data-bf-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-bf-card][data-wide]{grid-column:span 2}}
 @container (min-width:760px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
 [data-bf-card][data-play]{border-color:var(--bf-soft)}
@@ -30,7 +32,7 @@ const STYLES = `[data-bento-features]{--bf-bg:#071821;--bf-fg:#f1faff;--bf-muted
 @keyframes bento-features-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bf-accent) 70%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 @keyframes bento-features-scan{0%,60%,100%{transform:none}30%{transform:scaleY(.55)}}
 @media (prefers-reduced-motion:reduce){[data-bf-screen] *{animation:none!important}}
-[data-bento-features][data-theme='dark'] {--bf-card: #102632; background-image: radial-gradient(ellipse at top right,#144656,transparent 65%);}`;
+[data-bento-features][data-theme='dark'] {--bf-card: var(--cg-card, #102632); background-image: var(--cg-decoration, radial-gradient(ellipse at top right,#144656,transparent 65%));}`;
 
 const BARS = [38, 62, 46, 80, 56, 92, 70];
 const soft = 'border border-[color:var(--bf-soft)] bg-[var(--bf-card)]';
@@ -176,10 +178,12 @@ export interface BentoFeaturesProps {
   title?: string;
   text?: string;
   /** The cards, in order. The first is wide. demo: 'search' | 'chart' | 'keys' | 'sync' | 'status'. */
+  numbered?: boolean;
   features?: BentoFeature[];
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   className?: string;
 }
@@ -188,6 +192,7 @@ export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
   text = 'Fast where it counts and quiet everywhere else. Point at a card to see it work.',
+  numbered = false,
   features = [
     { title: 'Find anything in a keystroke', text: 'Search across every doc, invoice and message, typo-proof and instant.', demo: 'search' },
     { title: 'Numbers that explain themselves', text: 'Live charts on every page, no spreadsheet required.', demo: 'chart' },
@@ -196,6 +201,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#45DEF5',
   className = '',
 }: BentoFeaturesProps) {
@@ -217,7 +223,7 @@ export default function BentoFeatures({
       data-bento-features=""
       className={`bg-[var(--bf-bg)] text-[color:var(--bf-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--bf-accent': accent } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
@@ -233,20 +239,22 @@ export default function BentoFeatures({
               data-bf-card
               className="flex flex-col rounded-[22px] border border-[color:var(--bf-line)] bg-[var(--bf-card)] px-3.5 pb-[22px] pt-3.5 transition-[border-color] duration-[250ms]"
               data-wide={i === 0 || undefined}
+              data-bf-span={f.span || undefined}
+              style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } as CSSProperties : undefined}
               data-play={touchOn || hovered === i || undefined}
               onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(i)}
               onPointerLeave={() => setHovered((h) => (h === i ? -1 : h))}
             >
-              {f.demo && (
+              {typeof f.demo === 'string' && ['search','chart','keys','sync','status'].includes(f.demo) ? (
                 <div
                   data-bf-screen
                   className="relative grid h-[190px] place-items-center overflow-hidden rounded-[14px] bg-[var(--bf-screen)] text-[13px]"
                   aria-hidden="true"
                 >
-                  <Demo kind={f.demo} />
+                  <Demo kind={f.demo as BentoDemo} />
                 </div>
-              )}
-              <h3 className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]">{f.title}</h3>
+              ) : f.demo}
+              <h3 className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="mx-2 mt-2 text-[15px] leading-normal text-[color:var(--bf-muted)]">{f.text}</p>}
             </article>
           ))}

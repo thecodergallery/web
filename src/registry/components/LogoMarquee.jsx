@@ -25,6 +25,8 @@ export default function LogoMarquee({
     'Atlas & Co',
     'Vela',
   ],
+  fontFamily = undefined,
+  showMarks = true,
   rows = 2,
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
@@ -38,7 +40,7 @@ export default function LogoMarquee({
     <section
       className={`logo-marquee ${className}`}
       data-theme={theme}
-      style={{ '--lm-accent': accent, '--lm-speed': `${speed}s` }}
+      style={{ '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` }}
     >
       <div className="logo-marquee__inner">
         {(eyebrow || title) && (
@@ -59,8 +61,8 @@ export default function LogoMarquee({
                       data-look={(i + r * 3) % 6}
                       aria-hidden={copy === 1 || undefined}
                     >
-                      <span className="logo-marquee__mark" />
-                      <span className="logo-marquee__name">{name}</span>
+                      {showMarks && <span className="logo-marquee__mark" />}
+                      <span className="logo-marquee__name" style={{fontFamily: fontFamily || undefined}}>{name}</span>
                     </li>
                   )),
                 )}

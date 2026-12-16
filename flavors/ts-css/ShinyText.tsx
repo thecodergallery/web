@@ -26,7 +26,7 @@ export default function ShinyText({
   return (
     <span
       className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}
-      style={{ '--shiny-speed': `${speed}s`, '--shiny-base': baseColor, '--shiny-shine': shineColor } as CSSProperties}
+      style={{ '--shiny-speed': `${speed}s`, '--shiny-base': `var(--cg-fg, ${baseColor})`, '--shiny-shine': `var(--cg-accent, ${shineColor})` } as CSSProperties}
     >
       {text}
     </span>

@@ -51,7 +51,9 @@ export default function KeycapCTA({
   const [enter, setEnter] = useState(false);
   const [armed, setArmed] = useState(false);
   const live = useRef({ chars, letters, armed, keyboard });
-  live.current = { chars, letters, armed, keyboard };
+  useEffect(() => {
+    live.current = { chars, letters, armed, keyboard };
+  });
 
   const press = (i: number, on: boolean) =>
     setDown((s) => {
@@ -133,7 +135,7 @@ export default function KeycapCTA({
       ref={rootRef}
       className={`keycap-cta ${className}`}
       data-theme={theme}
-      style={{ '--kc-accent': accent, '--kc-units': units } as CSSProperties}
+      style={{ '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
     >
       <div className="keycap-cta__inner">
         {eyebrow && <span className="keycap-cta__eyebrow">{eyebrow}</span>}

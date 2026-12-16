@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
-const STYLES = `[data-feature-tabs]{--ft-bg:#121210;--ft-fg:#ece8df;--ft-muted:rgba(236,232,223,0.62);--ft-line:rgba(236,232,223,0.14);--ft-panel:#1c1c19;--ft-soft:rgba(236,232,223,0.08)}
-[data-feature-tabs][data-theme='light']{--ft-bg:#f0f7ff;--ft-fg:#182347;--ft-muted:rgba(18,18,16,0.62);--ft-line:rgba(18,18,16,0.12);--ft-panel:#ffffff;--ft-soft:rgba(18,18,16,0.06)}
+const STYLES = `[data-feature-tabs]{--ft-bg:var(--cg-bg, #121210);--ft-fg:var(--cg-fg, #ece8df);--ft-muted:var(--cg-muted, rgba(236,232,223,0.62));--ft-line:var(--cg-border, rgba(236,232,223,0.14));--ft-panel:var(--cg-card, #1c1c19);--ft-soft:rgba(236,232,223,0.08)}
+[data-feature-tabs][data-theme='light']{--ft-bg:var(--cg-bg, #f0f7ff);--ft-fg:var(--cg-fg, #182347);--ft-muted:var(--cg-muted, rgba(18,18,16,0.62));--ft-line:var(--cg-border, rgba(18,18,16,0.12));--ft-panel:var(--cg-card, #ffffff);--ft-soft:rgba(18,18,16,0.06)}
 [data-ft-tab]{border:0;border-top:1px solid var(--ft-line)}
 [data-ft-tab]:hover,[data-ft-tab][data-active]{color:var(--ft-fg)}
 [data-ft-tab]:focus-visible{outline:2px solid var(--ft-accent);outline-offset:4px;border-radius:4px}
@@ -166,7 +166,16 @@ export default function FeatureTabs({
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
-  useEffect(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => setStill(media.matches);
+    const frame = requestAnimationFrame(syncMotion);
+    media.addEventListener('change', syncMotion);
+    return () => {
+      cancelAnimationFrame(frame);
+      media.removeEventListener('change', syncMotion);
+    };
+  }, []);
 
   const count = features.length;
   const current = features[Math.min(active, count - 1)];
@@ -189,7 +198,7 @@ export default function FeatureTabs({
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
-      style={{ '--ft-accent': accent, '--ft-interval': `${interval}s` } as CSSProperties}
+      style={{ '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` } as CSSProperties}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

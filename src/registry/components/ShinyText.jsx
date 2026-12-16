@@ -17,8 +17,8 @@ export default function ShinyText({
       className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}
       style={{
         '--shiny-speed': `${speed}s`,
-        '--shiny-base': baseColor,
-        '--shiny-shine': shineColor,
+        '--shiny-base': `var(--cg-fg, ${baseColor})`,
+        '--shiny-shine': `var(--cg-accent, ${shineColor})`,
       }}
     >
       {text}

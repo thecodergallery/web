@@ -9,9 +9,9 @@ import {
 } from 'react';
 
 // Styles ship inside the component so this file works on its own.
-const STYLES = `.dental-template{--dc-bg:#f4f2ed;--dc-panel:#e9e6de;--dc-card:#fcfbf8;--dc-fg:#0d1626;--dc-stage:#0d1626;--dc-ok:#2f8a57;--dc-accent-ink:var(--dc-accent);--dc-display:"Funnel Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--dc-sans:"Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--dc-gutter:clamp(18px, 3.2cqi, 56px);--dc-pad:max(var(--dc-gutter), calc((100cqi - 1760px) / 2));--dc-space:clamp(96px, 10cqi, 184px);--dc-radius:clamp(20px, 2.2cqi, 36px);--dc-ease:cubic-bezier(.2, .7, .1, 1);background:var(--dc-bg);color:var(--dc-fg);font-family:var(--dc-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:16px;line-height:1.6;position:relative;overflow-x:clip;container-type:inline-size}
-.dental-template[data-theme=dark]{--dc-bg:#0a101c;--dc-panel:#111a2b;--dc-card:#152038;--dc-fg:#edf0f5;--dc-stage:#060b14;--dc-ok:#5fc48a;--dc-accent-ink:color-mix(in srgb, var(--dc-accent) 55%, #fff)}
-.dental-template{--dc-muted:color-mix(in srgb, var(--dc-fg) 64%, transparent);--dc-faint:color-mix(in srgb, var(--dc-fg) 40%, transparent);--dc-line:color-mix(in srgb, var(--dc-fg) 12%, transparent);--dc-line-strong:color-mix(in srgb, var(--dc-fg) 26%, transparent)}
+const STYLES = `.dental-template{--dc-bg:var(--cg-bg, #f4f2ed);--dc-panel:var(--cg-card, #e9e6de);--dc-card:var(--cg-card, #fcfbf8);--dc-fg:var(--cg-fg, #0d1626);--dc-stage:#0d1626;--dc-ok:#2f8a57;--dc-accent-ink:var(--dc-accent);--dc-display:"Funnel Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--dc-sans:"Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--dc-gutter:clamp(18px, 3.2cqi, 56px);--dc-pad:max(var(--dc-gutter), calc((100cqi - 1760px) / 2));--dc-space:clamp(96px, 10cqi, 184px);--dc-radius:clamp(20px, 2.2cqi, 36px);--dc-ease:cubic-bezier(.2, .7, .1, 1);background:var(--dc-bg);color:var(--dc-fg);font-family:var(--dc-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:16px;line-height:1.6;position:relative;overflow-x:clip;container-type:inline-size}
+.dental-template[data-theme=dark]{--dc-bg:var(--cg-bg, #0a101c);--dc-panel:var(--cg-card, #111a2b);--dc-card:var(--cg-card, #152038);--dc-fg:var(--cg-fg, #edf0f5);--dc-stage:#060b14;--dc-ok:#5fc48a;--dc-accent-ink:color-mix(in srgb, var(--dc-accent) 55%, #fff)}
+.dental-template{--dc-muted:var(--cg-muted, color-mix(in srgb, var(--dc-fg) 64%, transparent));--dc-faint:color-mix(in srgb, var(--dc-fg) 40%, transparent);--dc-line:var(--cg-border, color-mix(in srgb, var(--dc-fg) 12%, transparent));--dc-line-strong:color-mix(in srgb, var(--dc-fg) 26%, transparent)}
 .dental-template *,.dental-template :before,.dental-template :after{box-sizing:border-box}
 :where(.dental-template) :where(h1,h2,h3,p,figure,dl,dd,ul,ol,blockquote,fieldset,legend){margin:0;padding:0}
 :where(.dental-template) :where(ul,ol){list-style:none}
@@ -154,7 +154,7 @@ to{clip-path:inset(0)}}
 .dental-template__swatches button[aria-pressed=true]{box-shadow:0 0 0 2px var(--dc-panel), 0 0 0 4px var(--dc-accent);transform:translateY(-5px)}
 .dental-template__range{display:block}
 .dental-template__range output{font-family:var(--dc-display);color:var(--dc-fg);font-size:22px}
-.dental-template__range input{-webkit-appearance:none;appearance:none;background:linear-gradient(90deg, var(--dc-accent) var(--dc-fill,50%), var(--dc-line-strong) var(--dc-fill,50%));cursor:pointer;border-radius:999px;width:100%;height:6px}
+.dental-template__range input{-webkit-appearance:none;appearance:none;background:var(--cg-decoration, linear-gradient(90deg, var(--dc-accent) var(--dc-fill,50%), var(--dc-line-strong) var(--dc-fill,50%)));cursor:pointer;border-radius:999px;width:100%;height:6px}
 .dental-template__range input::-webkit-slider-thumb{-webkit-appearance:none;background:var(--dc-card);border:2px solid var(--dc-accent);border-radius:50%;width:28px;height:28px;box-shadow:0 6px 16px -6px #050a1480}
 .dental-template__range input::-moz-range-thumb{background:var(--dc-card);border:2px solid var(--dc-accent);border-radius:50%;width:24px;height:24px}
 .dental-template__shade-view{border-radius:var(--dc-radius);background:var(--dc-stage);color:#f2f4f8;align-content:center;justify-items:center;gap:clamp(20px,2.6cqi,40px);padding:clamp(28px,4cqi,72px) clamp(20px,3cqi,56px);display:grid}
@@ -226,7 +226,7 @@ to{clip-path:inset(0)}}
 .dental-template__book form{gap:26px;display:grid}
 .dental-template__field{min-width:0;display:block}
 .dental-template__field select,.dental-template__field input{border:1px solid var(--dc-line);background:var(--dc-card);border-radius:14px;outline:none;width:100%;padding:15px 16px;font-size:16px;transition:border-color .3s}
-.dental-template__field select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,#0000 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-repeat:no-repeat;background-size:6px 6px;padding-right:44px}
+.dental-template__field select{-webkit-appearance:none;appearance:none;background-image:var(--cg-decoration, linear-gradient(45deg,#0000 50%,currentColor 50%)),var(--cg-decoration, linear-gradient(135deg,currentColor 50%,#0000 50%));background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-repeat:no-repeat;background-size:6px 6px;padding-right:44px}
 .dental-template__field select:focus,.dental-template__field input:focus{border-color:var(--dc-accent-ink)}
 .dental-template__field input::placeholder{color:var(--dc-faint)}
 .dental-template__days>div{scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;padding:2px 2px 8px;display:flex;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 85%,#0000);mask-image:linear-gradient(90deg,#000 85%,#0000)}
@@ -270,7 +270,7 @@ to{clip-path:inset(0)}}
 .dental-template__faq summary span:after{transform:translate(-50%,-50%)rotate(90deg)}
 .dental-template__faq details[open] summary span{background:var(--dc-accent);border-color:var(--dc-accent);color:var(--dc-on-accent);transform:rotate(45deg)}
 .dental-template__faq details p{max-width:62ch;color:var(--dc-muted);padding-bottom:26px;font-size:17px}
-.dental-template__footer{margin-top:var(--dc-space);padding:clamp(56px, 7cqi, 120px) var(--dc-pad) 28px;background:var(--dc-stage);color:#eef1f6;border-radius:calc(var(--dc-radius) * 1.4) calc(var(--dc-radius) * 1.4) 0 0;--dc-line:#eef1f624;--dc-muted:#eef1f69e}
+.dental-template__footer{margin-top:var(--dc-space);padding:clamp(56px, 7cqi, 120px) var(--dc-pad) 28px;background:var(--dc-stage);color:#eef1f6;border-radius:calc(var(--dc-radius) * 1.4) calc(var(--dc-radius) * 1.4) 0 0;--dc-line:var(--cg-border, #eef1f624);--dc-muted:var(--cg-muted, #eef1f69e)}
 .dental-template__footer em{color:color-mix(in srgb, var(--dc-accent) 55%, #fff)}
 .dental-template__cta{flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;padding-bottom:clamp(48px,6cqi,100px);display:flex}
 .dental-template__cta h2{font-family:var(--dc-display);letter-spacing:-.025em;padding-bottom:.06em;font-size:clamp(48px,8cqi,164px);line-height:1}
@@ -352,6 +352,7 @@ export interface DentalClinicTemplateProps {
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** One accent colour for buttons, the shade guide and highlights. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Load Funnel Display and Funnel Sans from Google Fonts. */
   fonts?: boolean;
@@ -723,9 +724,12 @@ function dayName(day: Day) {
 function useClinicClock() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   if (!now) return { now, known: false, open: false, weekday: -1, note: '' };
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -834,7 +838,7 @@ function Count({
     if (!el || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
-    setN(0);
+    const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -852,6 +856,7 @@ function Count({
     );
     io.observe(el);
     return () => {
+      cancelAnimationFrame(resetFrame);
       io.disconnect();
       cancelAnimationFrame(raf);
     };
@@ -960,6 +965,7 @@ function Teeth({ hex, name }: { hex: string; name: string }) {
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
   theme = 'light',
+  decoration = 'default',
   accent = '#2B4BD8',
   fonts = true,
   scrollContainer,
@@ -1033,7 +1039,7 @@ export default function DentalClinicTemplate({
   };
 
   const style = {
-    '--dc-accent': accent,
+    '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dc-accent': `var(--cg-accent, ${accent})`,
     '--dc-on-accent': textOn(accent),
   } as CSSProperties;
 

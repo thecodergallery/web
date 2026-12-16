@@ -1,8 +1,8 @@
 .wordmark-footer {
-  --wf-bg: #14284a;
-  --wf-fg: #fffaee;
-  --wf-muted: rgba(236, 232, 223, 0.6);
-  --wf-line: rgba(236, 232, 223, 0.12);
+  --wf-bg: var(--cg-bg, #14284a);
+  --wf-fg: var(--cg-fg, #fffaee);
+  --wf-muted: var(--cg-muted, rgba(236, 232, 223, 0.6));
+  --wf-line: var(--cg-border, rgba(236, 232, 223, 0.12));
   container-type: inline-size;
   overflow: hidden;
   background: var(--wf-bg);
@@ -10,10 +10,10 @@
 }
 
 .wordmark-footer[data-theme='light'] {
-  --wf-bg: #f4f1ea;
-  --wf-fg: #121210;
-  --wf-muted: rgba(18, 18, 16, 0.6);
-  --wf-line: rgba(18, 18, 16, 0.12);
+  --wf-bg: var(--cg-bg, #f4f1ea);
+  --wf-fg: var(--cg-fg, #121210);
+  --wf-muted: var(--cg-muted, rgba(18, 18, 16, 0.6));
+  --wf-line: var(--cg-border, rgba(18, 18, 16, 0.12));
 }
 
 .wordmark-footer__inner {

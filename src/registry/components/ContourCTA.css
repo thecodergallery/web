@@ -1,7 +1,7 @@
 /* dark theme: an accent card with ink lines; light theme: an ink card with accent lines */
 .contour-cta {
-  --cc-bg: #151b12;
-  --cc-card: var(--cc-accent);
+  --cc-bg: var(--cg-bg, #151b12);
+  --cc-card: var(--cg-card, var(--cc-accent));
   --cc-ink: #121210;
   --cc-lines: #121210;
   container-type: inline-size;
@@ -11,8 +11,8 @@
 }
 
 .contour-cta[data-theme='light'] {
-  --cc-bg: #f4f1ea;
-  --cc-card: #121210;
+  --cc-bg: var(--cg-bg, #f4f1ea);
+  --cc-card: var(--cg-card, #121210);
   --cc-ink: #ece8df;
   --cc-lines: var(--cc-accent);
 }

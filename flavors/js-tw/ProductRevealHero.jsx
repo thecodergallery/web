@@ -56,15 +56,15 @@ function MockApp() {
   );
 }
 
-const STYLES = `[data-reveal-hero]{--rh-bg:#121210;--rh-fg:#ece8df;--rh-muted:rgba(236,232,223,.62);--rh-line:rgba(236,232,223,.14);--rh-surface:#1b1b18;--rh-panel:#23231f}
-[data-reveal-hero][data-theme=light]{--rh-bg:#eef1ff;--rh-fg:#232343;--rh-muted:rgba(18,18,16,.62);--rh-line:rgba(18,18,16,.12);--rh-surface:#fff;--rh-panel:#f0ece3}
+const STYLES = `[data-reveal-hero]{--rh-bg:var(--cg-bg, #121210);--rh-fg:var(--cg-fg, #ece8df);--rh-muted:var(--cg-muted, rgba(236,232,223,.62));--rh-line:var(--cg-border, rgba(236,232,223,.14));--rh-surface:#1b1b18;--rh-panel:var(--cg-card, #23231f)}
+[data-reveal-hero][data-theme=light]{--rh-bg:var(--cg-bg, #eef1ff);--rh-fg:var(--cg-fg, #232343);--rh-muted:var(--cg-muted, rgba(18,18,16,.62));--rh-line:var(--cg-border, rgba(18,18,16,.12));--rh-surface:#fff;--rh-panel:var(--cg-card, #f0ece3)}
 [data-rh-stage]{--rh-x:7%;--rh-y:62%;--rh-s:.86;--rh-r:20px;--rh-fade:1;--rh-lift:0px}
 [data-rh-frame]{transform:translate(var(--rh-x),var(--rh-y)) scale(var(--rh-s))}
 [data-rh-frame]>img,[data-rh-frame]>video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 @container (min-width:720px){[data-rh-side]{display:flex}}
 [data-rh-nav][data-on]{background:var(--rh-panel);color:var(--rh-fg)}
 [data-rh-chart]>i[data-on]{background:var(--rh-accent)}
-[data-reveal-hero] {background-image: radial-gradient(ellipse 70% 410px at 50% 490px,var(--rh-accent),transparent);}`;
+[data-reveal-hero] {background-image: var(--cg-decoration, radial-gradient(ellipse 70% 410px at 50% 490px,var(--rh-accent),transparent));}`;
 
 /**
  * ProductRevealHero — a scroll scene for a product launch. The headline
@@ -85,6 +85,7 @@ export default function ProductRevealHero({
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#B6BCFF',
   scrollContainer, // optional ref to a scrolling element
   className = '',
@@ -94,7 +95,9 @@ export default function ProductRevealHero({
   const copyRef = useRef(null);
   const lenRef = useRef(length);
   const refresh = useRef(null);
-  lenRef.current = length;
+  useEffect(() => {
+    lenRef.current = length;
+  });
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -156,7 +159,10 @@ export default function ProductRevealHero({
       data-reveal-hero=""
       className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--rh-accent': accent }}
+      style={{
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--rh-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <div
         ref={stageRef}

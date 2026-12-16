@@ -64,7 +64,7 @@ export default function Magnet({
   }, [strength, padding, disabled]);
 
   return (
-    <div ref={wrapRef} className={`relative inline-block ${className}`}>
+    <div ref={wrapRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`relative inline-block ${className}`}>
       <div ref={innerRef} className="will-change-transform">
         {children}
       </div>

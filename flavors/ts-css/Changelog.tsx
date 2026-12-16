@@ -147,7 +147,7 @@ export default function Changelog({
   }, [releases.length]);
 
   return (
-    <section className={`changelog ${className}`} data-theme={theme} style={{ '--cl-accent': accent } as CSSProperties}>
+    <section className={`changelog ${className}`} data-theme={theme} style={{ '--cl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="changelog__inner">
         <header className="changelog__head">
           {eyebrow && <span className="changelog__eyebrow">{eyebrow}</span>}

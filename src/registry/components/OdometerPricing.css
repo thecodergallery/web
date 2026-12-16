@@ -1,20 +1,20 @@
 .odometer-pricing {
-  --op-bg: #121210;
-  --op-fg: #ece8df;
-  --op-muted: rgba(236, 232, 223, 0.62);
-  --op-line: rgba(236, 232, 223, 0.12);
-  --op-card: #1a1a17;
+  --op-bg: var(--cg-bg, #121210);
+  --op-fg: var(--cg-fg, #ece8df);
+  --op-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
+  --op-line: var(--cg-border, rgba(236, 232, 223, 0.12));
+  --op-card: var(--cg-card, #1a1a17);
   container-type: inline-size;
   background: var(--op-bg);
   color: var(--op-fg);
 }
 
 .odometer-pricing[data-theme='light'] {
-  --op-bg: #f1ebff;
-  --op-fg: #301c42;
-  --op-muted: rgba(18, 18, 16, 0.62);
-  --op-line: rgba(18, 18, 16, 0.1);
-  --op-card: #fbfaf6;
+  --op-bg: var(--cg-bg, #f1ebff);
+  --op-fg: var(--cg-fg, #301c42);
+  --op-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
+  --op-line: var(--cg-border, rgba(18, 18, 16, 0.1));
+  --op-card: var(--cg-card, #fbfaf6);
 }
 
 .odometer-pricing__inner {
@@ -336,5 +336,5 @@
   }
 }
 
-.odometer-pricing[data-theme='light'] {background-image: radial-gradient(ellipse at 25% 0%,#fff,transparent 65%);}
+.odometer-pricing[data-theme='light'] {background-image: var(--cg-decoration, radial-gradient(ellipse at 25% 0%,#fff,transparent 65%));}
 .odometer-pricing h2 {font-weight: 700; letter-spacing: -.06em;}

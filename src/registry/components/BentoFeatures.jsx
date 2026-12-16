@@ -101,6 +101,7 @@ export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
   text = 'Fast where it counts and quiet everywhere else. Point at a card to see it work.',
+  numbered = false,
   features = [
     {
       title: 'Find anything in a keystroke',
@@ -117,6 +118,7 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#45DEF5',
   className = '',
 }) {
@@ -137,7 +139,7 @@ export default function BentoFeatures({
       ref={rootRef}
       className={`bento-features ${className}`}
       data-theme={theme}
-      style={{ '--bf-accent': accent }}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` }}
     >
       <div className="bento-features__inner">
         <header className="bento-features__head">
@@ -151,16 +153,18 @@ export default function BentoFeatures({
               key={i}
               className="bento-features__card"
               data-wide={i === 0 || undefined}
+              data-bf-span={f.span || undefined}
+              style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } : undefined}
               data-play={touchOn || hovered === i || undefined}
               onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(i)}
               onPointerLeave={() => setHovered((h) => (h === i ? -1 : h))}
             >
-              {f.demo && (
+              {typeof f.demo === 'string' && ['search','chart','keys','sync','status'].includes(f.demo) ? (
                 <div className="bento-features__screen" aria-hidden="true">
                   <Demo kind={f.demo} />
                 </div>
-              )}
-              <h3 className="bento-features__card-title">{f.title}</h3>
+              ) : f.demo}
+              <h3 className="bento-features__card-title">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="bento-features__card-text">{f.text}</p>}
             </article>
           ))}

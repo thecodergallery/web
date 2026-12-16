@@ -75,6 +75,7 @@ export interface DepartureBoardHeroProps {
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
@@ -94,6 +95,7 @@ export default function DepartureBoardHero({
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
   theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
   accent = '#FFD553',
   height = '100svh', // min height of the section
   className = '',
@@ -132,7 +134,7 @@ export default function DepartureBoardHero({
       ref={ref}
       className={`departure-hero ${className}`}
       data-theme={theme}
-      style={{ '--dh-accent': accent, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size } as CSSProperties}
+      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size } as CSSProperties}
     >
       <div className="departure-hero__inner">
         <div className="departure-hero__meta">
