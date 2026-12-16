@@ -22,7 +22,7 @@
   --gh-muted: var(--cg-muted, rgba(18, 18, 16, 0.64));
   --gh-line: var(--cg-border, rgba(18, 18, 16, 0.16));
   --gh-field: #ffffff;
-  --gh-glyph: #121210;
+  --gh-glyph: var(--cg-ink, #121210);
 }
 
 .glyph-hero__canvas {
@@ -135,7 +135,7 @@
 
 .glyph-hero__btn:hover {
   background: var(--gh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .glyph-hero__btn:focus-visible {
@@ -179,7 +179,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--gh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 13px;
 }
 

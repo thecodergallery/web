@@ -4,8 +4,8 @@ const STYLES = `[data-comparison-table]{--ct-bg:var(--cg-bg, #121210);--ct-fg:va
 [data-comparison-table][data-theme='light']{--ct-bg:var(--cg-bg, #f9faf7);--ct-fg:var(--cg-fg, #233326);--ct-muted:var(--cg-muted, rgba(18,18,16,0.62));--ct-line:var(--cg-border, rgba(18,18,16,0.12));--ct-hover:rgba(18,18,16,0.035)}
 [data-ct-corner],[data-ct-feature],[data-ct-blank]{position:sticky;left:0;z-index:1;background:var(--ct-bg)}
 [data-ct-corner] span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--ct-muted)}
-[data-ct-col][data-yours]{border-radius:18px 18px 0 0;background:var(--ct-accent);color:#121210;font-weight:600}
-[data-ct-cell][data-yours]{border-top-color:rgba(18,18,16,0.14);background:var(--ct-accent);color:#121210;font-weight:500}
+[data-ct-col][data-yours]{border-radius:18px 18px 0 0;background:var(--ct-accent);color:var(--cg-ink, #121210);font-weight:600}
+[data-ct-cell][data-yours]{border-top-color:rgba(18,18,16,0.14);background:var(--ct-accent);color:var(--cg-ink, #121210);font-weight:500}
 [data-ct-row]:hover [data-ct-cell]:not([data-yours]),[data-ct-row]:hover [data-ct-feature]{background:var(--ct-hover)}
 [data-ct-no] i{width:12px;height:2px;border-radius:1px;background:currentColor;opacity:0.5}
 [data-ct-scroll][data-seen] [data-ct-tick]{animation:ct-draw 0.45s calc(var(--i) * 80ms + 150ms) cubic-bezier(0.3,0.7,0.2,1) forwards}
@@ -172,7 +172,7 @@ export default function ComparisonTable({
                   <td className="p-[14px_12px_22px] rounded-[0_0_18px_18px] bg-[var(--ct-accent)] text-center" data-yours="">
                     <a
                       data-ct-cta=""
-                      className="inline-flex items-center gap-[8px] h-[42px] p-[0_20px] rounded-full bg-[#121210] text-[#ece8df] [font-size:14px] font-medium no-underline whitespace-nowrap"
+                      className="inline-flex items-center gap-[8px] h-[42px] p-[0_20px] rounded-full bg-[var(--cg-ink,#121210)] text-[var(--cg-paper,#ece8df)] [font-size:14px] font-medium no-underline whitespace-nowrap"
                       href={ctaHref}
                     >
                       {ctaLabel}

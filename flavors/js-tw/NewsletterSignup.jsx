@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 
-const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:var(--cg-fg, #ece8df);--nl-muted:var(--cg-muted, rgba(236,232,223,0.62));--nl-line:var(--cg-border, rgba(236,232,223,0.14));--nl-card:var(--cg-card, #1b1b18);--nl-field:#121210;--nl-bad:#e0876a}
+const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:var(--cg-fg, #ece8df);--nl-muted:var(--cg-muted, rgba(236,232,223,0.62));--nl-line:var(--cg-border, rgba(236,232,223,0.14));--nl-card:var(--cg-card, #1b1b18);--nl-field:var(--cg-ink, #121210);--nl-bad:#e0876a}
 [data-newsletter-signup][data-theme='light']{--nl-bg:var(--cg-bg, #ffe3b7);--nl-fg:var(--cg-fg, #4b301f);--nl-muted:var(--cg-muted, rgba(18,18,16,0.62));--nl-line:var(--cg-border, rgba(18,18,16,0.12));--nl-card:var(--cg-card, #ffffff);--nl-field:#f4f1ea;--nl-bad:#b5482a}
 [data-nl-field]:focus-within{border-color:var(--nl-accent)}
 [data-nl-field][data-bad]{border-color:var(--nl-bad)}
@@ -24,7 +24,7 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:v
 [data-nl-done-icon] path{stroke-dasharray:36;stroke-dashoffset:36;animation:newsletter-signup-draw 0.35s 0.6s forwards}
 @keyframes newsletter-signup-draw{to{stroke-dashoffset:0}}
 [data-nl-proof] strong{color:var(--nl-fg);font-weight:600}
-[data-nl-faces] i{display:grid;place-items:center;width:30px;height:30px;margin-left:-8px;border:2px solid var(--nl-card);border-radius:50%;color:#121210;font-size:10px;font-style:normal;font-weight:700}
+[data-nl-faces] i{display:grid;place-items:center;width:30px;height:30px;margin-left:-8px;border:2px solid var(--nl-card);border-radius:50%;color:var(--cg-ink, #121210);font-size:10px;font-style:normal;font-weight:700}
 [data-nl-faces] i:first-child{margin-left:0}
 [data-nl-issue]:last-child{border-bottom:1px solid var(--nl-line)}
 [data-nl-issue-link]:hover [data-nl-issue-arrow],[data-nl-issue-link]:focus-visible [data-nl-issue-arrow]{opacity:1;transform:none}
@@ -177,7 +177,7 @@ export default function NewsletterSignup({
                     style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     id={`${id}-email`}
                     data-nl-input=""
-                    className="flex-1 min-w-[0] p-[10px_14px] border-0 bg-transparent text-inherit outline-none"
+                    className="flex-1 min-w-[0] p-[10px_14px] border-0 bg-transparent text-inherit [outline:2px_solid_transparent]"
                     type="email"
                     autoComplete="email"
                     placeholder={placeholder}
@@ -192,7 +192,7 @@ export default function NewsletterSignup({
                   <button
                     style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-nl-button=""
-                    className="relative inline-flex flex-none items-center gap-[8px] p-[12px_18px_12px_20px] border-0 rounded-full bg-[var(--nl-accent)] text-[#121210] cursor-pointer overflow-hidden [transition:transform_0.2s]"
+                    className="relative inline-flex flex-none items-center gap-[8px] p-[12px_18px_12px_20px] border-0 rounded-full bg-[var(--nl-accent)] text-[var(--cg-ink,#121210)] cursor-pointer overflow-hidden [transition:transform_0.2s]"
                     type="submit"
                     data-sending={status === 'sending' || undefined}
                   >

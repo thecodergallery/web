@@ -9,7 +9,7 @@
   --lh-road: rgba(236, 232, 223, 0.16);
   --lh-park: rgba(140, 170, 120, 0.14);
   --lh-water: rgba(120, 160, 200, 0.2);
-  --lh-ink: #121210;
+  --lh-ink: var(--cg-ink, #121210);
   container-type: inline-size;
   background: var(--lh-bg);
   color: var(--lh-fg);

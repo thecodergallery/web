@@ -8,7 +8,7 @@ const STYLES = `[data-faq-stack]{--fs-bg:var(--cg-bg, #121210);--fs-fg:var(--cg-
 [data-fs-icon]{transition:background-color .3s,border-color .3s,transform .4s cubic-bezier(.3,.7,.2,1)}
 [data-fs-icon] i{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
 [data-fs-icon] i+i{transform:rotate(90deg)}
-[data-fs-item][data-open] [data-fs-icon]{border-color:var(--fs-accent);background:var(--fs-accent);color:#121210;transform:rotate(180deg)}
+[data-fs-item][data-open] [data-fs-icon]{border-color:var(--fs-accent);background:var(--fs-accent);color:var(--cg-ink, #121210);transform:rotate(180deg)}
 [data-fs-item][data-open] [data-fs-icon] i+i{transform:rotate(0deg)}
 [data-fs-a]{grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.7,.2,1)}
 [data-fs-item][data-open] [data-fs-a]{grid-template-rows:1fr}
@@ -90,7 +90,7 @@ export default function FAQStack({
           {text && <p className="mt-[18px] max-w-[26em] text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--fs-muted)]">{text}</p>}
           {contactLabel && (
             <a
-              className="group mt-7 inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[var(--fs-fg)] px-[22px] text-[15px] font-medium text-[color:var(--fs-bg)] no-underline transition-colors duration-200 hover:bg-[var(--fs-accent)] hover:text-[#121210] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--fs-accent)]"
+              className="group mt-7 inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[var(--fs-fg)] px-[22px] text-[15px] font-medium text-[color:var(--fs-bg)] no-underline transition-colors duration-200 hover:bg-[var(--fs-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--fs-accent)]"
               href={contactHref}
             >
               {contactLabel}

@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-locations-hours]{--lh-bg:var(--cg-bg, #121210);--lh-fg:var(--cg-fg, #ece8df);--lh-muted:var(--cg-muted, rgba(236,232,223,0.62));--lh-line:var(--cg-border, rgba(236,232,223,0.14));--lh-card:var(--cg-card, #1b1b18);--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:#121210}
+const STYLES = `[data-locations-hours]{--lh-bg:var(--cg-bg, #121210);--lh-fg:var(--cg-fg, #ece8df);--lh-muted:var(--cg-muted, rgba(236,232,223,0.62));--lh-line:var(--cg-border, rgba(236,232,223,0.14));--lh-card:var(--cg-card, #1b1b18);--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:var(--cg-ink, #121210)}
 [data-locations-hours][data-theme='light']{--lh-bg:var(--cg-bg, #ebf7ed);--lh-fg:var(--cg-fg, #184028);--lh-muted:var(--cg-muted, rgba(18,18,16,0.62));--lh-line:var(--cg-border, rgba(18,18,16,0.12));--lh-card:var(--cg-card, #ffffff);--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
 [data-lh-pin][data-on] [data-lh-marker]{fill:var(--lh-accent);stroke:var(--lh-ink)}
 [data-lh-pin][data-on] [data-lh-dot]{fill:var(--lh-ink)}

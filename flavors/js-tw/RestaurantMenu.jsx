@@ -4,7 +4,7 @@ const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #121210);--rm-fg:var
 [data-restaurant-menu][data-theme='light']{--rm-bg:var(--cg-bg, #fff3da);--rm-fg:var(--cg-fg, #4e1f19);--rm-muted:var(--cg-muted, rgba(18,18,16,0.62));--rm-line:var(--cg-border, rgba(18,18,16,0.14));--rm-soft:rgba(18,18,16,0.05)}
 [data-rm-tab]{font:inherit;font-size:15px;font-weight:500}
 [data-rm-tab]:hover{color:var(--rm-fg)}
-[data-rm-tab][data-on]{color:#121210}
+[data-rm-tab][data-on]{color:var(--cg-ink, #121210)}
 [data-rm-tab]:focus-visible{outline:2px solid var(--rm-accent);outline-offset:2px}
 [data-rm-filter]{font:inherit;font-size:13px}
 [data-rm-filter]:hover{color:var(--rm-fg)}
@@ -281,7 +281,7 @@ export default function RestaurantMenu({
                       {it.featured && (
                         <span
                           data-rm-pick=""
-                          className="inline-flex items-center gap-[5px] p-[3px_9px_3px_7px] rounded-full bg-[var(--rm-accent)] text-[#121210] [font-size:11px] font-semibold"
+                          className="inline-flex items-center gap-[5px] p-[3px_9px_3px_7px] rounded-full bg-[var(--rm-accent)] text-[var(--cg-ink,#121210)] [font-size:11px] font-semibold"
                         >
                           <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
@@ -322,7 +322,7 @@ export default function RestaurantMenu({
             {buttonLabel && (
               <a
                 data-rm-button=""
-                className="inline-flex items-center p-[13px_22px] rounded-full bg-[var(--rm-accent)] text-[#121210] [font-size:15px] font-semibold no-underline [transition:transform_0.2s]"
+                className="inline-flex items-center p-[13px_22px] rounded-full bg-[var(--rm-accent)] text-[var(--cg-ink,#121210)] [font-size:15px] font-semibold no-underline [transition:transform_0.2s]"
                 href={buttonHref}
               >
                 {buttonLabel}

@@ -4,7 +4,7 @@
   --nl-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
   --nl-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --nl-card: var(--cg-card, #1b1b18);
-  --nl-field: #121210;
+  --nl-field: var(--cg-ink, #121210);
   --nl-bad: #e0876a;
   container-type: inline-size;
   background: var(--nl-bg);
@@ -158,7 +158,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--nl-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -329,7 +329,7 @@
   margin-left: -8px;
   border: 2px solid var(--nl-card);
   border-radius: 50%;
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 10px;
   font-style: normal;
   font-weight: 700;

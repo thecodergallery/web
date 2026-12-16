@@ -38,7 +38,7 @@ export interface TestimonialColumnsProps {
   className?: string;
 }
 
-const TONES = ['bg-[var(--tc-accent)] text-[#121210]', 'bg-[var(--tc-tone)] text-[color:var(--tc-fg)]', 'bg-[var(--tc-fg)] text-[color:var(--tc-bg)]'];
+const TONES = ['bg-[var(--tc-accent)] text-[var(--cg-ink,#121210)]', 'bg-[var(--tc-tone)] text-[color:var(--tc-fg)]', 'bg-[var(--tc-fg)] text-[color:var(--tc-bg)]'];
 
 const initials = (name: string) =>
   name

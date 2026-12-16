@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
-const STYLES = `[data-keycap-cta]{--kc-bg:var(--cg-bg, #121210);--kc-fg:var(--cg-fg, #ece8df);--kc-muted:var(--cg-muted, rgba(236,232,223,.62));--kc-key:#ece8df;--kc-key-text:#121210}
-[data-keycap-cta][data-theme=light]{--kc-bg:var(--cg-bg, #d7e1eb);--kc-fg:var(--cg-fg, #1b2736);--kc-muted:var(--cg-muted, rgba(18,18,16,.62));--kc-key:#1b1b18;--kc-key-text:#ece8df}
+const STYLES = `[data-keycap-cta]{--kc-bg:var(--cg-bg, #121210);--kc-fg:var(--cg-fg, #ece8df);--kc-muted:var(--cg-muted, rgba(236,232,223,.62));--kc-key:var(--cg-paper, #ece8df);--kc-key-text:var(--cg-ink, #121210)}
+[data-keycap-cta][data-theme=light]{--kc-bg:var(--cg-bg, #d7e1eb);--kc-fg:var(--cg-fg, #1b2736);--kc-muted:var(--cg-muted, rgba(18,18,16,.62));--kc-key:#1b1b18;--kc-key-text:var(--cg-paper, #ece8df)}
 [data-kc-inner]{--kc-size:min(96px,calc((100cqi - 40px) / (var(--kc-units) * 1.18)));--kc-depth:calc(var(--kc-size) * 0.11)}
 [data-kc-key]{--kc-c:var(--kc-key);box-shadow:0 var(--kc-depth) 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4)}
-[data-kc-key][data-tone=accent]{--kc-c:var(--kc-accent);color:#121210}
+[data-kc-key][data-tone=accent]{--kc-c:var(--kc-accent);color:var(--cg-ink, #121210)}
 [data-kc-key][data-down]{transform:translateY(calc(var(--kc-depth) - 1px));box-shadow:0 1px 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition-duration:40ms}
 [data-kc-enter]{--kc-c:var(--kc-accent);box-shadow:0 7px 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4)}
 [data-kc-enter]:hover{transform:translateY(2px);box-shadow:0 5px 0 color-mix(in srgb,var(--kc-c) 66%,#000)}
@@ -177,7 +177,7 @@ export default function KeycapCTA({
           )}
         </h2>
         {text && <p className="mb-0 mt-9 max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] text-[color:var(--kc-muted)] [text-wrap:balance]">{text}</p>}
-        <a ref={linkRef} data-kc-enter className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[14px] bg-[var(--kc-c)] px-7 text-base font-semibold text-[#121210] no-underline" href={primaryHref} data-down={enter || undefined} data-armed={armed || undefined}>
+        <a ref={linkRef} data-kc-enter className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[14px] bg-[var(--kc-c)] px-7 text-base font-semibold text-[var(--cg-ink,#121210)] no-underline" href={primaryHref} data-down={enter || undefined} data-armed={armed || undefined}>
           {primaryLabel}
           <span className="text-[1.25em] opacity-70" aria-hidden="true">
             ↵

@@ -91,7 +91,7 @@
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(18, 18, 16, 0.72);
-  color: #ece8df;
+  color: var(--cg-paper, #ece8df);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -134,7 +134,7 @@
   border: 0;
   border-radius: 50%;
   background: var(--ba-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   cursor: ew-resize;
   transform: translate(-50%, -50%);
   transition: transform 0.2s;
@@ -184,7 +184,7 @@
   border-radius: 50%;
   background: var(--ba-accent);
   fill: none;
-  stroke: #121210;
+  stroke: var(--cg-ink, #121210);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -258,7 +258,7 @@
   flex-direction: column;
   height: 100%;
   background: #1b1b18;
-  color: #ece8df;
+  color: var(--cg-paper, #ece8df);
   font-family: inherit;
   overflow: hidden;
 }
@@ -287,7 +287,7 @@
   padding: 1.6cqi 3.4cqi;
   border-radius: 999px;
   background: var(--ba-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-style: normal;
   font-weight: 600;
 }
@@ -345,7 +345,7 @@
 .before-after__new-art i {
   position: absolute;
   border-radius: 50%;
-  background: #121210;
+  background: var(--cg-ink, #121210);
   opacity: 0.12;
 }
 

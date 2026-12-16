@@ -106,7 +106,7 @@
 
 .terminal-hero__btn--primary:hover {
   background: var(--th-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .terminal-hero__btn--ghost {
@@ -156,7 +156,7 @@
   border: 1px solid rgba(236, 232, 223, 0.1);
   border-radius: 18px;
   background: var(--th-term);
-  color: #ece8df;
+  color: var(--cg-paper, #ece8df);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: clamp(12.5px, 1.5cqi, 14.5px);
   text-align: left;

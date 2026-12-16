@@ -19,7 +19,7 @@ const STYLES = `[data-feature-tabs]{--ft-bg:var(--cg-bg, #121210);--ft-fg:var(--
 [data-ft-bars] i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:var(--ft-soft);transform-origin:bottom;animation:ft-grow 0.7s calc(var(--d) * 70ms) cubic-bezier(0.3,0.7,0.2,1) both}
 [data-ft-bars] i:nth-child(6){background:var(--ft-accent)}
 [data-ft-chat] p{align-self:flex-start;max-width:78%;margin:0;padding:12px 16px;border-radius:18px 18px 18px 6px;background:var(--ft-soft);font-size:15px;line-height:1.45;animation:ft-rise 0.45s calc(var(--d) * 110ms) both}
-[data-ft-chat] p[data-me]{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--ft-accent);color:#121210}
+[data-ft-chat] p[data-me]{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--ft-accent);color:var(--cg-ink, #121210)}
 [data-ft-typing] i{width:6px;height:6px;border-radius:50%;background:var(--ft-muted);animation:ft-dot 1.2s infinite}
 [data-ft-typing] i:nth-child(2){animation-delay:0.15s}
 [data-ft-typing] i:nth-child(3){animation-delay:0.3s}

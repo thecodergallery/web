@@ -145,7 +145,7 @@
 
 .testimonial-columns__avatar[data-tone='0'] {
   background: var(--tc-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .testimonial-columns__avatar[data-tone='2'] {

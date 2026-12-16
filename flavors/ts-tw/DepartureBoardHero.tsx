@@ -49,7 +49,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
 
 const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 
-const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #121210);--dh-fg:var(--cg-fg, #ece8df);--dh-muted:var(--cg-muted, rgba(236,232,223,.62));--dh-line:var(--cg-border, rgba(236,232,223,.14));--dh-tile:var(--cg-card, #262622);--dh-tile-text:#ece8df}
+const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #121210);--dh-fg:var(--cg-fg, #ece8df);--dh-muted:var(--cg-muted, rgba(236,232,223,.62));--dh-line:var(--cg-border, rgba(236,232,223,.14));--dh-tile:var(--cg-card, #262622);--dh-tile-text:var(--cg-paper, #ece8df)}
 [data-departure-hero][data-theme=light]{--dh-bg:var(--cg-bg, #ffbe37);--dh-fg:var(--cg-fg, #191716);--dh-muted:var(--cg-muted, rgba(18,18,16,.62));--dh-line:var(--cg-border, rgba(18,18,16,.14));--dh-tile:var(--cg-card, #1b1b18);--dh-tile-text:#f4f1ea}
 [data-dh-board]{font-size:min(10.5rem,calc((100cqi - clamp(40px,12cqi,144px)) / (var(--dh-size) * 0.9)))}
 [data-dh-tile]::after{content:'';position:absolute;left:0;right:0;top:50%;z-index:3;height:2px;margin-top:-1px;background:var(--dh-bg)}
@@ -183,7 +183,7 @@ export default function DepartureBoardHero({
           {text && <p className="m-0 max-w-[32em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] text-[color:var(--dh-muted)]">{text}</p>}
           <div className="flex flex-wrap gap-3">
             {primaryLabel && (
-              <a className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--dh-accent)] px-6 text-[15px] font-medium text-[#121210] no-underline transition-colors duration-200 hover:bg-[var(--dh-fg)] hover:text-[color:var(--dh-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--dh-accent)]" href={primaryHref}>
+              <a className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--dh-accent)] px-6 text-[15px] font-medium text-[var(--cg-ink,#121210)] no-underline transition-colors duration-200 hover:bg-[var(--dh-fg)] hover:text-[color:var(--dh-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--dh-accent)]" href={primaryHref}>
                 {primaryLabel}
                 <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                   →

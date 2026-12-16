@@ -244,7 +244,7 @@
   top: 2px;
   width: 5px;
   height: 10px;
-  border: solid #121210;
+  border: solid var(--cg-ink, #121210);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   animation: ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both;
@@ -316,7 +316,7 @@
   align-self: flex-end;
   border-radius: 18px 18px 6px 18px;
   background: var(--ft-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .feature-tabs__typing {

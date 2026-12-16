@@ -14,11 +14,11 @@ const STYLES = `[data-before-after]{--ba-bg:var(--cg-bg, #121210);--ba-fg:var(--
 [data-ba-old-copy] [data-ba-old-call]{color:#cc0000;font-weight:700;font-size:4cqi;text-align:center}
 [data-ba-new-nav] b{margin-right:auto;font-size:3.6cqi;letter-spacing:-0.03em}
 [data-ba-new-nav] span{display:none;opacity:0.6}
-[data-ba-new-nav] em,[data-ba-new-copy] em{padding:1.6cqi 3.4cqi;border-radius:999px;background:var(--ba-accent);color:#121210;font-style:normal;font-weight:600}
+[data-ba-new-nav] em,[data-ba-new-copy] em{padding:1.6cqi 3.4cqi;border-radius:999px;background:var(--ba-accent);color:var(--cg-ink, #121210);font-style:normal;font-weight:600}
 [data-ba-new-copy] strong{font-size:9cqi;font-weight:600;line-height:0.98;letter-spacing:-0.05em}
 [data-ba-new-copy] p{max-width:24em;margin:0;opacity:0.65;font-size:3.2cqi;line-height:1.4}
 [data-ba-new-copy] em{font-size:3cqi}
-[data-ba-new-art] i{position:absolute;border-radius:50%;background:#121210;opacity:0.12}
+[data-ba-new-art] i{position:absolute;border-radius:50%;background:var(--cg-ink, #121210);opacity:0.12}
 [data-ba-new-art] i:first-child{width:60%;aspect-ratio:1;right:-12%;bottom:-30%}
 [data-ba-new-art] i:last-child{width:28%;aspect-ratio:1;left:10%;top:14%;opacity:0.2}
 @container (min-width:640px){[data-ba-frame]{aspect-ratio:16 / 10}[data-ba-old]{font-size:1.7cqi}[data-ba-old-banner]{padding:2.2cqi;font-size:3.2cqi}[data-ba-old-links]{padding:0.9cqi;font-size:1.6cqi}[data-ba-old-body]{flex-direction:row;gap:2.4cqi;padding:2.4cqi 3cqi}[data-ba-old-photo]{flex:none;width:34%;height:20cqi}[data-ba-old-copy] p{margin-bottom:1.4cqi}[data-ba-old-copy] [data-ba-old-call]{font-size:2.4cqi}[data-ba-old-foot]{font-size:1.3cqi}[data-ba-new-nav]{gap:2.6cqi;padding:2.4cqi 3.4cqi;font-size:1.5cqi}[data-ba-new-nav] b{font-size:2cqi}[data-ba-new-nav] span{display:inline}[data-ba-new-nav] em,[data-ba-new-copy] em{padding:0.9cqi 2cqi}[data-ba-new-hero]{flex-direction:row;align-items:stretch;gap:3.4cqi;padding:2.4cqi 3.4cqi 3.4cqi}[data-ba-new-copy]{flex:1;justify-content:center;gap:1.8cqi}[data-ba-new-chip]{padding:0.6cqi 1.4cqi;font-size:1.3cqi}[data-ba-new-copy] strong{font-size:5.6cqi}[data-ba-new-copy] p{font-size:1.7cqi}[data-ba-new-copy] em{font-size:1.6cqi}[data-ba-new-art]{flex:0.9;border-radius:2cqi}}
@@ -77,7 +77,7 @@ function NewPage() {
   return (
     <div
       style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-      className="flex flex-col h-full bg-[#1b1b18] text-[#ece8df] [font-family:inherit] overflow-hidden"
+      className="flex flex-col h-full bg-[#1b1b18] text-[var(--cg-paper,#ece8df)] [font-family:inherit] overflow-hidden"
     >
       <div data-ba-new-nav="" className="flex items-center gap-[4cqi] p-[4cqi_5cqi] [font-size:2.8cqi]">
         <b>Harbour</b>
@@ -263,7 +263,7 @@ export default function BeforeAfterSlider({
           <span
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-ba-label=""
-            className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
+            className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[var(--cg-paper,#ece8df)] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
             data-side="before"
             data-hide={pos < 14 || undefined}
           >
@@ -272,7 +272,7 @@ export default function BeforeAfterSlider({
           <span
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-ba-label=""
-            className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
+            className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[var(--cg-paper,#ece8df)] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
             data-side="after"
             data-hide={pos > 86 || undefined}
           >
@@ -283,7 +283,7 @@ export default function BeforeAfterSlider({
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               data-ba-handle=""
-              className="absolute top-[50%] left-[50%] grid place-items-center w-[48px] h-[48px] p-0 border-0 rounded-full bg-[var(--ba-accent)] text-[#121210] [cursor:ew-resize] [transform:translate(-50%,-50%)] [transition:transform_0.2s]"
+              className="absolute top-[50%] left-[50%] grid place-items-center w-[48px] h-[48px] p-0 border-0 rounded-full bg-[var(--ba-accent)] text-[var(--cg-ink,#121210)] [cursor:ew-resize] [transform:translate(-50%,-50%)] [transition:transform_0.2s]"
               role="slider"
               aria-label={`${beforeLabel} and ${afterLabel}`}
               aria-valuemin={0}
@@ -304,7 +304,7 @@ export default function BeforeAfterSlider({
             {changes.map((c) => (
               <li key={c} className="flex items-center gap-[10px] [font-size:15px]">
                 <svg
-                  className="flex-none w-[22px] h-[22px] p-[3px] rounded-full bg-[var(--ba-accent)] fill-none [stroke:#121210] [stroke-width:2.4] [stroke-linecap:round] [stroke-linejoin:round]"
+                  className="flex-none w-[22px] h-[22px] p-[3px] rounded-full bg-[var(--ba-accent)] fill-none [stroke:var(--cg-ink,#121210)] [stroke-width:2.4] [stroke-linecap:round] [stroke-linejoin:round]"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >

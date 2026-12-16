@@ -4,7 +4,7 @@
   --sg-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
   --sg-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --sg-card: var(--cg-card, #1b1b18);
-  --sg-ink: #121210;
+  --sg-ink: var(--cg-ink, #121210);
   container-type: inline-size;
   background: var(--sg-bg);
   color: var(--sg-fg);

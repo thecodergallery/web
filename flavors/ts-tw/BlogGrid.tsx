@@ -6,14 +6,14 @@ const STYLES = `[data-blog-grid]{--bl-bg:var(--cg-bg, #121210);--bl-fg:var(--cg-
 [data-bl-all]:hover span{transform:translateX(5px)}
 [data-bl-pill]{font:inherit;font-size:14px}
 [data-bl-pill]:hover{border-color:var(--bl-accent)}
-[data-bl-pill][aria-pressed='true']{border-color:var(--bl-accent);background:var(--bl-accent);color:#121210}
+[data-bl-pill][aria-pressed='true']{border-color:var(--bl-accent);background:var(--bl-accent);color:var(--cg-ink, #121210)}
 [data-bl-pill]:focus-visible{outline:2px solid var(--bl-fg);outline-offset:2px}
 [data-bl-feature],[data-bl-item]{animation:blog-grid-in 0.5s cubic-bezier(0.2,0.8,0.2,1) both;animation-delay:calc(var(--n) * 60ms)}
 @keyframes blog-grid-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-[data-bl-author] i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--t);color:#121210;font-size:11px;font-style:normal;font-weight:700}
+[data-bl-author] i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--t);color:var(--cg-ink, #121210);font-size:11px;font-style:normal;font-weight:700}
 [data-bl-feature]:hover [data-bl-art],[data-bl-card]:hover [data-bl-art],[data-bl-feature]:hover [data-bl-image],[data-bl-card]:hover [data-bl-image]{transform:scale(1.05)}
-[data-bl-art] b{position:absolute;left:7%;bottom:2%;color:#121210;font-size:clamp(64px,14cqi,150px);font-weight:700;line-height:1;letter-spacing:-0.06em;opacity:0.85}
-[data-bl-art] i{position:absolute;background:#121210;opacity:0.12}
+[data-bl-art] b{position:absolute;left:7%;bottom:2%;color:var(--cg-ink, #121210);font-size:clamp(64px,14cqi,150px);font-weight:700;line-height:1;letter-spacing:-0.06em;opacity:0.85}
+[data-bl-art] i{position:absolute;background:var(--cg-ink, #121210);opacity:0.12}
 [data-bl-art][data-shape='circle'] i:nth-child(1){width:56%;aspect-ratio:1;right:-10%;top:-18%;border-radius:50%}
 [data-bl-art][data-shape='circle'] i:nth-child(2){width:22%;aspect-ratio:1;right:30%;bottom:14%;border-radius:50%;opacity:0.2}
 [data-bl-art][data-shape='arch'] i:nth-child(1){width:40%;height:80%;right:10%;bottom:0;border-radius:999px 999px 0 0}

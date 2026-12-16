@@ -17,7 +17,7 @@
   --bf-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
   --bf-line: var(--cg-border, rgba(18, 18, 16, 0.1));
   --bf-card: var(--cg-card, #fbfaf6);
-  --bf-screen: #ece8df;
+  --bf-screen: var(--cg-paper, #ece8df);
   --bf-soft: rgba(18, 18, 16, 0.14);
 }
 
@@ -313,7 +313,7 @@
 
 .bento-features__caps kbd + kbd {
   background: var(--bf-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   box-shadow: 0 4px 0 color-mix(in srgb, var(--bf-accent) 60%, #000);
   animation-delay: 0.12s;
 }
@@ -428,7 +428,7 @@
 }
 
 .bento-features__cursor[data-who='a'] b {
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 @keyframes bento-features-a {

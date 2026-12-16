@@ -4,7 +4,7 @@
   --si-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
   --si-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --si-card: var(--cg-card, #1b1b18);
-  --si-field: #121210;
+  --si-field: var(--cg-ink, #121210);
   --si-bad: #e0876a;
   container-type: inline-size;
   background: var(--si-bg);
@@ -44,7 +44,7 @@
   min-height: 240px;
   padding: clamp(24px, 4cqi, 44px);
   background: var(--si-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   overflow: hidden;
 }
 
@@ -63,13 +63,13 @@
   width: 22px;
   height: 22px;
   border-radius: 7px;
-  background: #121210;
+  background: var(--cg-ink, #121210);
 }
 
 .sign-in-panel__shape {
   position: absolute;
   border-radius: 50%;
-  background: #121210;
+  background: var(--cg-ink, #121210);
   opacity: 0.08;
   animation: sign-in-panel-float 14s ease-in-out infinite alternate;
 }
@@ -135,7 +135,7 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: #121210;
+  background: var(--cg-ink, #121210);
   opacity: 0.25;
   transition:
     width 0.4s,
@@ -431,7 +431,7 @@
   border: 0;
   border-radius: 14px;
   background: var(--si-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font: inherit;
   font-size: 16px;
   font-weight: 600;
@@ -459,7 +459,7 @@
   width: 20px;
   height: 20px;
   border: 2px solid rgba(18, 18, 16, 0.25);
-  border-top-color: #121210;
+  border-top-color: var(--cg-ink, #121210);
   border-radius: 50%;
   animation: sign-in-panel-spin 0.7s linear infinite;
 }

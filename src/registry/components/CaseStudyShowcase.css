@@ -80,7 +80,7 @@
 .case-showcase__all:hover {
   border-color: var(--csh-accent);
   background: var(--csh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .case-showcase__list {
@@ -247,7 +247,7 @@
   max-width: 520px;
   border-radius: 12px;
   background: #fbfaf7;
-  color: #121210;
+  color: var(--cg-ink, #121210);
   overflow: hidden;
   transform: translateY(24px) rotate(-1.5deg);
   opacity: 0;
@@ -271,7 +271,7 @@
   align-items: center;
   gap: 6px;
   padding: 10px 12px;
-  background: #ece8df;
+  background: var(--cg-paper, #ece8df);
 }
 
 .case-showcase__bar i {
@@ -328,7 +328,7 @@
 .case-showcase__hero span {
   height: 14px;
   border-radius: 4px;
-  background: #121210;
+  background: var(--cg-ink, #121210);
 }
 
 .case-showcase__hero span:nth-child(1) {

@@ -140,7 +140,7 @@ export default function TerminalHero({
           <div className="mt-[34px] flex flex-wrap gap-3">
             {primaryLabel && (
               <a
-                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--th-fg)] px-6 text-[15px] font-medium text-[color:var(--th-bg)] no-underline transition-colors duration-200 hover:bg-[var(--th-accent)] hover:text-[#121210] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--th-accent)]"
+                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--th-fg)] px-6 text-[15px] font-medium text-[color:var(--th-bg)] no-underline transition-colors duration-200 hover:bg-[var(--th-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--th-accent)]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -169,7 +169,7 @@ export default function TerminalHero({
           <div
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             ref={termRef}
-            className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[#ece8df]"
+            className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#ece8df)]"
           >
             <div className="relative flex h-[46px] items-center border-b border-[rgba(236,232,223,0.08)] px-[18px]">
               <span

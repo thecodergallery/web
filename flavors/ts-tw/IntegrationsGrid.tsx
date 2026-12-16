@@ -12,7 +12,7 @@ const STYLES = `[data-integrations-grid]{--ig-bg:var(--cg-bg, #081829);--ig-fg:v
 [data-ig-hub]::after{animation-delay:1.2s}
 @keyframes integrations-grid-ring{from{opacity:0.7;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
 [data-ig-tile]{font:inherit;font-size:clamp(14px,2.8cqi,26px);font-weight:700}
-[data-ig-tile][data-on]{border-color:var(--t);background:var(--t);color:#121210;transform:translate(-50%,-50%) scale(1.14)}
+[data-ig-tile][data-on]{border-color:var(--t);background:var(--t);color:var(--cg-ink, #121210);transform:translate(-50%,-50%) scale(1.14)}
 [data-ig-tile]:focus-visible{outline:2px solid var(--ig-fg);outline-offset:3px}
 @keyframes integrations-grid-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @container (min-width:900px){[data-ig-inner]{grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);align-items:center}}
@@ -174,7 +174,7 @@ export default function IntegrationsGrid({
 
             <div
               data-ig-hub=""
-              className="w-[18%] aspect-[1] rounded-[24%] bg-[var(--ig-accent)] text-[#121210] [font-size:clamp(22px,5cqi,48px)] font-bold tracking-[-0.04em]"
+              className="w-[18%] aspect-[1] rounded-[24%] bg-[var(--ig-accent)] text-[var(--cg-ink,#121210)] [font-size:clamp(22px,5cqi,48px)] font-bold tracking-[-0.04em]"
               style={{ left: '50%', top: '50%' }}
             >
               {logo ? <img className="w-[56%] h-[56%] [object-fit:contain]" src={logo} alt={name} /> : <span aria-label={name}>{name.charAt(0)}</span>}

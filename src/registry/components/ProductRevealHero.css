@@ -117,7 +117,7 @@
 
 .reveal-hero__btn--primary:hover {
   background: var(--rh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .reveal-hero__btn--ghost {

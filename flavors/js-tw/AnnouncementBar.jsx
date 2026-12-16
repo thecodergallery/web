@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #1b1b18);--ab-fg:var(--cg-fg, #ece8df);--ab-muted:var(--cg-muted, rgba(236,232,223,0.6));--ab-line:var(--cg-border, rgba(236,232,223,0.12));--ab-ink:#121210}
+const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #1b1b18);--ab-fg:var(--cg-fg, #ece8df);--ab-muted:var(--cg-muted, rgba(236,232,223,0.6));--ab-line:var(--cg-border, rgba(236,232,223,0.12));--ab-ink:var(--cg-ink, #121210)}
 [data-announcement-bar][data-theme='light']{--ab-bg:var(--cg-bg, #121210);--ab-fg:var(--cg-fg, #f4f1ea);--ab-muted:var(--cg-muted, rgba(244,241,234,0.62));--ab-line:var(--cg-border, rgba(244,241,234,0.14))}
 [data-announcement-bar][data-closed]{grid-template-rows:0fr}
 [data-announcement-bar][data-closed] [data-ab-clip]{border-bottom-color:transparent}

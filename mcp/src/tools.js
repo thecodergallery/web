@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -27,6 +27,8 @@ const THEME_ROOT = `:root {
   --cg-card-fg: #f7f4ef;   /* optional: text on cards (falls back to --cg-fg) */
   --cg-border: #343139;    /* lines and borders */
   --cg-accent: #cec2f7;    /* buttons, highlights, canvas effects (six-digit hex) */
+  --cg-ink: #121210;       /* optional: dark text on accent fills and light panels */
+  --cg-paper: #f2eee6;     /* optional: light text on ink fills */
   --cg-font-display: "Instrument Serif", Georgia, serif; /* headings, big numbers, wordmarks */
   --cg-font-body: "Inter", Arial, sans-serif;            /* everything else */
 }`;
@@ -44,6 +46,7 @@ Rules that keep a page consistent:
 - Light page: light --cg-bg and --cg-card, dark --cg-fg. Dark page: the opposite. Keep text readable on --cg-card (set --cg-card-fg if needed).
 - Load the two fonts at page level (e.g. @fontsource or Google Fonts) and name them in --cg-font-display and --cg-font-body.
 - \`decoration="none"\` removes decorative gradients and glows. Readability shading stays.
+- Video hero only (optional): --cg-hero-title-size, --cg-hero-title-weight, --cg-hero-copy-width and --cg-hero-shade (a full background value, e.g. a left-to-right gradient when the copy sits on the left).
 - Style through props and these variables. Do not write CSS that targets component class names or edit component files; if a prop is missing, keep the default.`;
 
 // The usual order of a landing page, with the CoderGallery sections that fit each step.

@@ -28,7 +28,7 @@ const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0c0924);--oh-fg:var(--cg
 [data-oh-item]{top:calc(var(--oh-tile-size) / -2);left:calc(var(--oh-tile-size) / -2);width:var(--oh-tile-size);height:var(--oh-tile-size);border-radius:calc(var(--oh-tile-size) * .28);animation:orbit-hero-spin var(--oh-spin) linear infinite reverse;transition:background-color .25s,color .25s,border-color .25s}
 [data-oh-ring="1"] [data-oh-item]{animation-direction:normal}
 [data-oh-item] b{font-size:calc(var(--oh-tile-size) * .36);font-weight:600}
-[data-oh-item]:hover{border-color:var(--oh-accent);background:var(--oh-accent);color:#121210}
+[data-oh-item]:hover{border-color:var(--oh-accent);background:var(--oh-accent);color:var(--cg-ink, #121210)}
 [data-oh-item]:hover [data-oh-label]{opacity:1;transform:translate(-50%,0)}
 [data-oh-stage]:has([data-oh-item]:hover) :is([data-oh-ring],[data-oh-item]){animation-play-state:paused}
 @keyframes orbit-hero-spin{to{transform:rotate(360deg)}}
@@ -175,7 +175,7 @@ export default function OrbitHero({
           <div className="mt-[34px] flex flex-wrap justify-center gap-3">
             {primaryLabel && (
               <a
-                className={`${btn} border-transparent bg-[var(--oh-fg)] text-[color:var(--oh-bg)] hover:bg-[var(--oh-accent)] hover:text-[#121210]`}
+                className={`${btn} border-transparent bg-[var(--oh-fg)] text-[color:var(--oh-bg)] hover:bg-[var(--oh-accent)] hover:text-[var(--cg-ink,#121210)]`}
                 href={primaryHref}
               >
                 {primaryLabel}

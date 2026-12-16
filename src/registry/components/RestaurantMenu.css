@@ -97,7 +97,7 @@
 }
 
 .restaurant-menu__tab[data-on] {
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .restaurant-menu__tab:focus-visible {
@@ -277,7 +277,7 @@
   padding: 3px 9px 3px 7px;
   border-radius: 999px;
   background: var(--rm-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 11px;
   font-weight: 600;
 }
@@ -324,7 +324,7 @@
   padding: 13px 22px;
   border-radius: 999px;
   background: var(--rm-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;

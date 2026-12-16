@@ -166,7 +166,7 @@
 .cookie-banner__accept {
   border: 0;
   background: var(--ck-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .cookie-banner__accept:hover {

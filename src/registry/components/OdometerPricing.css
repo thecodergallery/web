@@ -114,7 +114,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--op-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 11px;
   font-weight: 600;
 }
@@ -149,7 +149,7 @@
 }
 
 .odometer-pricing__plan[data-featured] {
-  --op-pfg: #121210;
+  --op-pfg: var(--cg-ink, #121210);
   --op-pmuted: rgba(18, 18, 16, 0.66);
   --op-pline: rgba(18, 18, 16, 0.14);
   border-color: var(--op-accent);
@@ -172,7 +172,7 @@
 .odometer-pricing__badge {
   padding: 4px 10px;
   border-radius: 999px;
-  background: #121210;
+  background: var(--cg-ink, #121210);
   color: var(--op-accent);
   font-size: 11px;
   font-weight: 600;
@@ -283,8 +283,8 @@
 }
 
 .odometer-pricing__plan[data-featured] .odometer-pricing__cta {
-  border-color: #121210;
-  background: #121210;
+  border-color: var(--cg-ink, #121210);
+  background: var(--cg-ink, #121210);
   color: var(--op-accent);
 }
 
@@ -325,7 +325,7 @@
 }
 
 .odometer-pricing__plan[data-featured] .odometer-pricing__features svg {
-  stroke: #121210;
+  stroke: var(--cg-ink, #121210);
 }
 
 @media (prefers-reduced-motion: reduce) {

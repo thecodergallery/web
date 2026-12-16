@@ -4,7 +4,7 @@
   --dh-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
   --dh-line: var(--cg-border, rgba(236, 232, 223, 0.14));
   --dh-tile: var(--cg-card, #262622);
-  --dh-tile-text: #ece8df;
+  --dh-tile-text: var(--cg-paper, #ece8df);
   container-type: inline-size;
   position: relative;
   display: flex;
@@ -220,7 +220,7 @@
 
 .departure-hero__btn--primary {
   background: var(--dh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .departure-hero__btn--primary:hover {

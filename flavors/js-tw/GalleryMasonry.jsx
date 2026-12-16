@@ -4,7 +4,7 @@ const STYLES = `[data-gallery-masonry]{--gm-bg:var(--cg-bg, #121210);--gm-fg:var
 [data-gallery-masonry][data-theme='light']{--gm-bg:var(--cg-bg, #f4f2ef);--gm-fg:var(--cg-fg, #151515);--gm-muted:var(--cg-muted, rgba(18,18,16,0.62));--gm-line:var(--cg-border, rgba(18,18,16,0.12));--gm-card:var(--cg-card, #ffffff);--gm-soft:rgba(18,18,16,0.05)}
 [data-gm-filter]{font:inherit;font-size:14px}
 [data-gm-filter]:hover{color:var(--gm-fg)}
-[data-gm-filter][data-on]{border-color:var(--gm-accent);background:var(--gm-accent);color:#121210}
+[data-gm-filter][data-on]{border-color:var(--gm-accent);background:var(--gm-accent);color:var(--cg-ink, #121210)}
 [data-gm-filter]:focus-visible{outline:2px solid var(--gm-accent);outline-offset:2px}
 [data-gm-item]{animation:gallery-masonry-in 0.55s cubic-bezier(0.2,0.8,0.2,1) backwards;animation-delay:calc(var(--gm-i) * 50ms)}
 @keyframes gallery-masonry-in{from{opacity:0;transform:translateY(16px) scale(0.98)}to{opacity:1;transform:none}}
@@ -215,7 +215,7 @@ export default function GalleryMasonry({
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-gm-tile=""
-                className="relative block w-full p-0 border-0 rounded-[18px] bg-[var(--gm-card)] text-[#ece8df] [font:inherit] text-left [cursor:zoom-in] overflow-hidden"
+                className="relative block w-full p-0 border-0 rounded-[18px] bg-[var(--gm-card)] text-[var(--cg-paper,#ece8df)] [font:inherit] text-left [cursor:zoom-in] overflow-hidden"
                 aria-label={`Open ${im.title}`}
                 onClick={() => setOpen(i)}
               >
@@ -236,7 +236,7 @@ export default function GalleryMasonry({
                       textShadow: '0 1px 5px #000',
                     }),
                   }}
-                  className="absolute left-[10px] right-[10px] bottom-[10px] flex flex-col gap-[2px] p-[12px_14px] rounded-[12px] bg-[#121210] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
+                  className="absolute left-[10px] right-[10px] bottom-[10px] flex flex-col gap-[2px] p-[12px_14px] rounded-[12px] bg-[var(--cg-ink,#121210)] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
                   <span
                     style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 const STYLES = `@container (min-width:620px){[data-bf-span]{grid-column:span min(2,var(--bf-span)) !important}}
 @container (min-width:760px){[data-bf-span]{grid-column:span var(--bf-span) !important}}
 [data-bento-features]{--bf-bg:var(--cg-bg, #071821);--bf-fg:var(--cg-fg, #f1faff);--bf-muted:var(--cg-muted, rgba(236,232,223,.62));--bf-line:var(--cg-border, rgba(236,232,223,.12));--bf-card:var(--cg-card, #1a1a17);--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
-[data-bento-features][data-theme=light]{--bf-bg:var(--cg-bg, #f4f1ea);--bf-fg:var(--cg-fg, #121210);--bf-muted:var(--cg-muted, rgba(18,18,16,.62));--bf-line:var(--cg-border, rgba(18,18,16,.1));--bf-card:var(--cg-card, #fbfaf6);--bf-screen:#ece8df;--bf-soft:rgba(18,18,16,.14)}
+[data-bento-features][data-theme=light]{--bf-bg:var(--cg-bg, #f4f1ea);--bf-fg:var(--cg-fg, #121210);--bf-muted:var(--cg-muted, rgba(18,18,16,.62));--bf-line:var(--cg-border, rgba(18,18,16,.1));--bf-card:var(--cg-card, #fbfaf6);--bf-screen:var(--cg-paper, #ece8df);--bf-soft:rgba(18,18,16,.14)}
 @container (min-width:620px){[data-bf-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-bf-card][data-wide]{grid-column:span 2}}
 @container (min-width:760px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
 @container (min-width: 760px) {
@@ -120,7 +120,7 @@ function Demo({ kind }) {
             <kbd
               data-bf-cap
               data-tone="accent"
-              className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-accent)] font-[inherit] text-base font-semibold text-[#121210]"
+              className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-accent)] font-[inherit] text-base font-semibold text-[var(--cg-ink,#121210)]"
             >
               K
             </kbd>
@@ -142,7 +142,7 @@ function Demo({ kind }) {
             className="absolute left-[30%] top-[18px] flex items-start gap-0.5 whitespace-nowrap"
           >
             {arrow}
-            <b className="mt-2.5 rounded-md bg-[var(--bf-tag)] px-[7px] py-[3px] text-[11px] font-semibold leading-[1.2] text-[#121210]">
+            <b className="mt-2.5 rounded-md bg-[var(--bf-tag)] px-[7px] py-[3px] text-[11px] font-semibold leading-[1.2] text-[var(--cg-ink,#121210)]">
               Ana
             </b>
           </span>

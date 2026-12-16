@@ -278,13 +278,13 @@
 
 .booking-widget__day[data-on] {
   background: var(--bk-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-weight: 600;
   transform: scale(1.04);
 }
 
 .booking-widget__day[data-on]::after {
-  background: #121210;
+  background: var(--cg-ink, #121210);
 }
 
 .booking-widget__day:focus-visible {
@@ -355,7 +355,7 @@
 .booking-widget__slot[data-on] {
   border-color: var(--bk-accent);
   background: var(--bk-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-weight: 600;
 }
 
@@ -398,7 +398,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--bk-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font: inherit;
   font-size: 15px;
   font-weight: 600;

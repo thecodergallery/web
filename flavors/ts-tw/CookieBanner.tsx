@@ -201,7 +201,7 @@ export default function CookieBanner({
               >
                 {rejectLabel}
               </button>
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" data-ck-accept="" className="border-0 bg-[var(--ck-accent)] text-[#121210]" onClick={() => decide(all(true))}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" data-ck-accept="" className="border-0 bg-[var(--ck-accent)] text-[var(--cg-ink,#121210)]" onClick={() => decide(all(true))}>
                 {acceptLabel}
               </button>
             </div>
@@ -245,7 +245,7 @@ export default function CookieBanner({
                 <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-ck-accept=""
-                  className="border-0 bg-[var(--ck-accent)] text-[#121210]"
+                  className="border-0 bg-[var(--ck-accent)] text-[var(--cg-ink,#121210)]"
                   tabIndex={prefs ? 0 : -1}
                   onClick={() => decide(choice)}
                 >

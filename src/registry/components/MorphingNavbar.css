@@ -84,7 +84,7 @@
   height: 28px;
   border-radius: 8px;
   background: var(--mn-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 14px;
   font-style: normal;
 }
@@ -180,7 +180,7 @@
 
 .morphing-navbar__cta:hover {
   background: var(--mn-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .morphing-navbar :is(a, button):focus-visible {
@@ -365,7 +365,7 @@
 .morphing-navbar__sub:hover i {
   border-color: var(--mn-accent);
   background: var(--mn-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .morphing-navbar__sub span {
@@ -393,7 +393,7 @@
   padding: 18px;
   border-radius: 18px;
   background: var(--mn-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   text-decoration: none;
 }
 

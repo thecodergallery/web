@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(--cg-fg, #ece8df);--sg-muted:var(--cg-muted, rgba(236,232,223,0.62));--sg-line:var(--cg-border, rgba(236,232,223,0.14));--sg-card:var(--cg-card, #1b1b18);--sg-ink:#121210}
+const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(--cg-fg, #ece8df);--sg-muted:var(--cg-muted, rgba(236,232,223,0.62));--sg-line:var(--cg-border, rgba(236,232,223,0.14));--sg-card:var(--cg-card, #1b1b18);--sg-ink:var(--cg-ink, #121210)}
 [data-services-grid][data-theme='light']{--sg-bg:var(--cg-bg, #e9f0fb);--sg-fg:var(--cg-fg, #172a45);--sg-muted:var(--cg-muted, rgba(18,18,16,0.62));--sg-line:var(--cg-border, rgba(18,18,16,0.12));--sg-card:var(--cg-card, #ffffff)}
 [data-sg-cta]:hover{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
 [data-sg-filter]{font:inherit;font-size:14px}

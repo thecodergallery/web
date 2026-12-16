@@ -152,7 +152,7 @@
 .contact-section__pill[data-on] {
   border-color: var(--cs-accent);
   background: var(--cs-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .contact-section__pill:has(:focus-visible) {
@@ -249,7 +249,7 @@
 
 .contact-section__submit:hover {
   background: var(--cs-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .contact-section__submit:focus-visible {

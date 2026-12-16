@@ -149,7 +149,7 @@ export default function TerminalHero({
           {text && <p className="mb-0 mt-[22px] max-w-[34em] text-[clamp(1rem,1.7cqi,1.1875rem)] leading-[1.55] text-[color:var(--th-muted)]">{text}</p>}
           <div className="mt-[34px] flex flex-wrap gap-3">
             {primaryLabel && (
-              <a className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--th-fg)] px-6 text-[15px] font-medium text-[color:var(--th-bg)] no-underline transition-colors duration-200 hover:bg-[var(--th-accent)] hover:text-[#121210] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--th-accent)]" href={primaryHref}>
+              <a className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--th-fg)] px-6 text-[15px] font-medium text-[color:var(--th-bg)] no-underline transition-colors duration-200 hover:bg-[var(--th-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--th-accent)]" href={primaryHref}>
                 {primaryLabel}
                 <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                   →
@@ -167,7 +167,7 @@ export default function TerminalHero({
 
         <div className="relative pb-4 pr-4">
           <i aria-hidden="true" className="absolute inset-[16px_0_0_16px] rounded-[18px] bg-[var(--th-accent)]" />
-          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[#ece8df]">
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#ece8df)]">
             <div className="relative flex h-[46px] items-center border-b border-[rgba(236,232,223,0.08)] px-[18px]">
               <span className="flex gap-2 [&>i]:h-[11px] [&>i]:w-[11px] [&>i]:rounded-full [&>i]:bg-[rgba(236,232,223,0.18)]" aria-hidden="true">
                 <i />

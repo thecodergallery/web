@@ -179,7 +179,7 @@ export default function ProductRevealHero({
           {text && <p className="mb-0 mt-[18px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.125rem)] leading-[1.55] text-[color:var(--rh-muted)] [text-wrap:balance]">{text}</p>}
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {primaryLabel && (
-              <a className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--rh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--rh-bg)] no-underline transition-colors duration-200 hover:bg-[var(--rh-accent)] hover:text-[#121210] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--rh-accent)]" href={primaryHref}>
+              <a className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--rh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--rh-bg)] no-underline transition-colors duration-200 hover:bg-[var(--rh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--rh-accent)]" href={primaryHref}>
                 {primaryLabel}
                 <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                   →

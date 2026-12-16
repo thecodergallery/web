@@ -3,7 +3,7 @@
   --ab-fg: var(--cg-fg, #ece8df);
   --ab-muted: var(--cg-muted, rgba(236, 232, 223, 0.6));
   --ab-line: var(--cg-border, rgba(236, 232, 223, 0.12));
-  --ab-ink: #121210;
+  --ab-ink: var(--cg-ink, #121210);
   display: grid;
   grid-template-rows: 1fr;
   container-type: inline-size;

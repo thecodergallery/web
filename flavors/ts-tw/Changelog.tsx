@@ -14,7 +14,7 @@ const STYLES = `[data-changelog]{--cl-bg:var(--cg-bg, #121210);--cl-fg:var(--cg-
 [data-cl-nav-item][aria-current='true']::before{height:60%}
 [data-cl-release][data-seen]{opacity:1;transform:none}
 [data-cl-release]:first-child{padding-top:0;border-top:0}
-[data-cl-version][data-latest]{border-color:var(--cl-accent);background:var(--cl-accent);color:#121210}
+[data-cl-version][data-latest]{border-color:var(--cl-accent);background:var(--cl-accent);color:var(--cg-ink, #121210)}
 [data-cl-change]{animation:changelog-in 0.4s cubic-bezier(0.2,0.8,0.2,1) both;animation-delay:calc(var(--k) * 50ms)}
 @keyframes changelog-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 [data-cl-badge][data-type='improved']{background:var(--cl-improved)}
@@ -261,7 +261,7 @@ export default function Changelog({
                         >
                           <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                             data-cl-badge=""
-                            className="flex-none w-[84px] mt-[1px] p-[3px_0] rounded-[6px] bg-[var(--cl-accent)] text-[#121210] font-mono [font-size:11px] font-semibold tracking-[0.08em] text-center uppercase"
+                            className="flex-none w-[84px] mt-[1px] p-[3px_0] rounded-[6px] bg-[var(--cl-accent)] text-[var(--cg-ink,#121210)] font-mono [font-size:11px] font-semibold tracking-[0.08em] text-center uppercase"
                             data-type={c.type}
                           >
                             {LABEL[c.type]}

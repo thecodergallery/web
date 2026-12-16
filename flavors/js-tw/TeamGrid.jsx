@@ -13,7 +13,7 @@ const STYLES = `[data-team-grid]{--tg-bg:var(--cg-bg, #121210);--tg-fg:var(--cg-
 [data-tg-card]:hover [data-tg-photo]{filter:none}
 a[data-tg-link]:hover [data-tg-badge]{opacity:1;transform:none}
 [data-tg-hiring]:hover{border-color:var(--tg-accent)}
-[data-tg-plus]::before,[data-tg-plus]::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:#121210}
+[data-tg-plus]::before,[data-tg-plus]::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:var(--cg-ink, #121210)}
 [data-tg-plus]::after{transform:rotate(90deg)}
 [data-tg-hiring]:hover [data-tg-plus]{transform:rotate(90deg)}
 [data-tg-hiring] [data-tg-name]{margin-top:0}
@@ -143,7 +143,7 @@ export default function TeamGrid({
               <>
                 <span
                   data-tg-tile=""
-                  className="relative flex items-end aspect-[4/5] overflow-hidden rounded-[18px] text-[#121210] [transition:transform_0.45s_cubic-bezier(0.3,0.7,0.2,1)]"
+                  className="relative flex items-end aspect-[4/5] overflow-hidden rounded-[18px] text-[var(--cg-ink,#121210)] [transition:transform_0.45s_cubic-bezier(0.3,0.7,0.2,1)]"
                   style={{ background: p.photo ? undefined : i === 0 ? accent : TONES[(i - 1) % TONES.length] }}
                 >
                   {p.photo ? (
@@ -163,7 +163,7 @@ export default function TeamGrid({
                   )}
                   <span
                     data-tg-badge=""
-                    className="absolute right-[12px] top-[12px] grid place-items-center w-[34px] h-[34px] rounded-full bg-[#121210] text-[#ece8df] [font-size:15px] opacity-[0] [transform:translateY(6px)_scale(0.8)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.3,0.7,0.2,1)]"
+                    className="absolute right-[12px] top-[12px] grid place-items-center w-[34px] h-[34px] rounded-full bg-[var(--cg-ink,#121210)] text-[var(--cg-paper,#ece8df)] [font-size:15px] opacity-[0] [transform:translateY(6px)_scale(0.8)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.3,0.7,0.2,1)]"
                     aria-hidden="true"
                   >
                     ↗

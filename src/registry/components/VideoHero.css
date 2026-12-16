@@ -3,8 +3,8 @@
   --vh-fg: var(--cg-fg, #f2eee6);
   --vh-muted: var(--cg-muted, rgba(242, 238, 230, 0.7));
   --vh-line: var(--cg-border, rgba(242, 238, 230, 0.22));
-  --vh-shade: linear-gradient(180deg, rgba(14, 14, 12, 0.35) 0%, rgba(14, 14, 12, 0.1) 35%, rgba(14, 14, 12, 0.82) 100%);
-  --vh-ink: #121210;
+  --vh-shade: var(--cg-hero-shade, linear-gradient(180deg, rgba(14, 14, 12, 0.35) 0%, rgba(14, 14, 12, 0.1) 35%, rgba(14, 14, 12, 0.82) 100%));
+  --vh-ink: var(--cg-ink, #121210);
   position: relative;
   display: flex;
   container-type: inline-size;
@@ -19,7 +19,7 @@
   --vh-fg: var(--cg-fg, #121210);
   --vh-muted: var(--cg-muted, rgba(18, 18, 16, 0.7));
   --vh-line: var(--cg-border, rgba(18, 18, 16, 0.2));
-  --vh-shade: linear-gradient(180deg, rgba(244, 241, 234, 0.3) 0%, rgba(244, 241, 234, 0.15) 35%, rgba(244, 241, 234, 0.92) 100%);
+  --vh-shade: var(--cg-hero-shade, linear-gradient(180deg, rgba(244, 241, 234, 0.3) 0%, rgba(244, 241, 234, 0.15) 35%, rgba(244, 241, 234, 0.92) 100%));
 }
 
 .video-hero__media {
@@ -154,7 +154,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  max-width: 980px;
+  max-width: var(--cg-hero-copy-width, 980px);
 }
 
 .video-hero__eyebrow {
@@ -178,8 +178,8 @@
 
 .video-hero__title {
   margin: 0;
-  font-size: clamp(2.5rem, 10cqi, 6.75rem);
-  font-weight: 600;
+  font-size: var(--cg-hero-title-size, clamp(2.5rem, 10cqi, 6.75rem));
+  font-weight: var(--cg-hero-title-weight, 600);
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
@@ -446,7 +446,7 @@
   border: 1px solid rgba(242, 238, 230, 0.25);
   border-radius: 50%;
   background: rgba(14, 14, 12, 0.6);
-  color: #f2eee6;
+  color: var(--cg-paper, #f2eee6);
   cursor: pointer;
 }
 
@@ -481,6 +481,6 @@
 /* light theme on narrow screens: the copy sits over the picture, so the scrim follows the page background */
 @media (max-width: 760px) {
   .video-hero[data-theme='light'] {
-    --vh-shade: linear-gradient(180deg, color-mix(in srgb, var(--vh-bg) 55%, transparent) 0%, color-mix(in srgb, var(--vh-bg) 78%, transparent) 45%, color-mix(in srgb, var(--vh-bg) 94%, transparent) 100%);
+    --vh-shade: var(--cg-hero-shade, linear-gradient(180deg, color-mix(in srgb, var(--vh-bg) 55%, transparent) 0%, color-mix(in srgb, var(--vh-bg) 78%, transparent) 45%, color-mix(in srgb, var(--vh-bg) 94%, transparent) 100%));
   }
 }

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 const STYLES = `[data-how-it-works]{--hw-bg:var(--cg-bg, #121210);--hw-fg:var(--cg-fg, #ece8df);--hw-muted:var(--cg-muted, rgba(236,232,223,0.62));--hw-line:var(--cg-border, rgba(236,232,223,0.14));--hw-card:var(--cg-card, #1b1b18)}
 [data-how-it-works][data-theme='light']{--hw-bg:var(--cg-bg, #f4f1ea);--hw-fg:var(--cg-fg, #121210);--hw-muted:var(--cg-muted, rgba(18,18,16,0.62));--hw-line:var(--cg-border, rgba(18,18,16,0.12));--hw-card:var(--cg-card, #ffffff)}
 [data-hw-list]{--hw-p:0}
-[data-hw-step][data-on] [data-hw-node]{border-color:var(--hw-accent);background:var(--hw-accent);color:#121210;transform:scale(1.06)}
+[data-hw-step][data-on] [data-hw-node]{border-color:var(--hw-accent);background:var(--hw-accent);color:var(--cg-ink, #121210);transform:scale(1.06)}
 [data-hw-step][data-on] [data-hw-num]{opacity:0;transform:scale(0.6)}
 [data-hw-step][data-on] [data-hw-check]{stroke-dashoffset:0}
 [data-hw-step][data-on] [data-hw-card]{opacity:1;transform:none}
@@ -189,7 +189,7 @@ export default function HowItWorksSteps({
           <div className="flex justify-center mt-[clamp(36px,5cqi,56px)]">
             <a
               data-hw-button=""
-              className="inline-flex items-center gap-[10px] p-[14px_24px] rounded-full bg-[var(--hw-accent)] text-[#121210] [font-size:15px] font-semibold no-underline [transition:transform_0.2s]"
+              className="inline-flex items-center gap-[10px] p-[14px_24px] rounded-full bg-[var(--hw-accent)] text-[var(--cg-ink,#121210)] [font-size:15px] font-semibold no-underline [transition:transform_0.2s]"
               href={buttonHref}
             >
               {buttonLabel}

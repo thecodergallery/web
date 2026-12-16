@@ -125,7 +125,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 18px;
-  color: #121210;
+  color: var(--cg-ink, #121210);
   transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
 
@@ -170,8 +170,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #121210;
-  color: #ece8df;
+  background: var(--cg-ink, #121210);
+  color: var(--cg-paper, #ece8df);
   font-size: 15px;
   opacity: 0;
   transform: translateY(6px) scale(0.8);
@@ -236,7 +236,7 @@ a.team-grid__link:hover .team-grid__badge {
   width: 16px;
   height: 2px;
   margin: -1px 0 0 -8px;
-  background: #121210;
+  background: var(--cg-ink, #121210);
 }
 
 .team-grid__plus::after {

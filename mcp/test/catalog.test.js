@@ -73,6 +73,6 @@ test('page requests get a section plan, templates only on request, and theming i
   assert.ok(tpl.includes('dental-clinic-template'));
 
   const theming = await call('get_theming');
-  for (const v of ['--cg-bg', '--cg-fg', '--cg-card-fg', '--cg-accent', '--cg-font-display', '--cg-font-body']) assert.ok(theming.includes(v), v);
+  for (const v of ['--cg-bg', '--cg-fg', '--cg-card-fg', '--cg-accent', '--cg-ink', '--cg-paper', '--cg-hero-shade', '--cg-font-display', '--cg-font-body']) assert.ok(theming.includes(v), v);
   assert.match(await call('get_component', { slug: 'stats-band' }), /## Theming[\s\S]*:root/);
 });

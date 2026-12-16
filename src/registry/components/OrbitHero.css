@@ -105,7 +105,7 @@
 .orbit-hero__item:hover {
   border-color: var(--oh-accent);
   background: var(--oh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .orbit-hero__label {
@@ -232,7 +232,7 @@
 
 .orbit-hero__btn--primary:hover {
   background: var(--oh-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .orbit-hero__btn--ghost {

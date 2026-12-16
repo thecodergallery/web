@@ -4,7 +4,7 @@ const STYLES = `[data-odometer-pricing]{--op-bg:var(--cg-bg, #121210);--op-fg:va
 [data-odometer-pricing][data-theme=light]{--op-bg:var(--cg-bg, #f1ebff);--op-fg:var(--cg-fg, #301c42);--op-muted:var(--cg-muted, rgba(18,18,16,.62));--op-line:var(--cg-border, rgba(18,18,16,.1));--op-card:var(--cg-card, #fbfaf6)}
 @container (min-width:760px){[data-op-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;max-width:none}}
 [data-op-plan]{--op-pfg:var(--op-fg);--op-pmuted:var(--op-muted);--op-pline:var(--op-line)}
-[data-op-plan][data-featured]{--op-pfg:#121210;--op-pmuted:rgba(18,18,16,.66);--op-pline:rgba(18,18,16,.14)}
+[data-op-plan][data-featured]{--op-pfg:var(--cg-ink, #121210);--op-pmuted:rgba(18,18,16,.66);--op-pline:rgba(18,18,16,.14)}
 [data-op-switch][data-yearly] [data-op-thumb]{transform:translateX(100%)}
 [data-op-col]{transition:width .5s cubic-bezier(.3,.7,.2,1),opacity .3s}
 [data-op-wheel]{transform:translateY(calc(var(--op-d) * -1em));transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--op-i) * 70ms)}
@@ -159,7 +159,7 @@ export default function OdometerPricing({
             >
               Yearly
               {yearlyNote && (
-                <small className="rounded-full bg-[var(--op-accent)] px-2 py-0.5 text-[11px] font-semibold text-[#121210]">
+                <small className="rounded-full bg-[var(--op-accent)] px-2 py-0.5 text-[11px] font-semibold text-[var(--cg-ink,#121210)]">
                   {yearlyNote}
                 </small>
               )}
@@ -186,7 +186,7 @@ export default function OdometerPricing({
                     {p.name}
                   </h3>
                   {p.featured && (
-                    <span className="rounded-full bg-[#121210] px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] text-[color:var(--op-accent)]">
+                    <span className="rounded-full bg-[var(--cg-ink,#121210)] px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] text-[color:var(--op-accent)]">
                       Most popular
                     </span>
                   )}
@@ -217,7 +217,7 @@ export default function OdometerPricing({
                 </div>
                 {p.cta && (
                   <a
-                    className={`mt-[26px] grid h-12 place-items-center rounded-full border text-[15px] font-medium no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--op-pfg)] ${p.featured ? 'border-[#121210] bg-[#121210] text-[color:var(--op-accent)] hover:bg-[#2a2a26]' : 'border-[color:var(--op-pline)] text-inherit hover:border-[color:var(--op-pfg)]'}`}
+                    className={`mt-[26px] grid h-12 place-items-center rounded-full border text-[15px] font-medium no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--op-pfg)] ${p.featured ? 'border-[var(--cg-ink,#121210)] bg-[var(--cg-ink,#121210)] text-[color:var(--op-accent)] hover:bg-[#2a2a26]' : 'border-[color:var(--op-pline)] text-inherit hover:border-[color:var(--op-pfg)]'}`}
                     href={p.href || '#'}
                   >
                     {p.cta}
@@ -228,7 +228,7 @@ export default function OdometerPricing({
                     {p.features.map((f) => (
                       <li key={f} className="flex items-center gap-2.5">
                         <svg
-                          className={`h-4 w-4 flex-none fill-none stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ${p.featured ? 'stroke-[#121210]' : 'stroke-[var(--op-accent)]'}`}
+                          className={`h-4 w-4 flex-none fill-none stroke-2 [stroke-linecap:round] [stroke-linejoin:round] ${p.featured ? 'stroke-[var(--cg-ink,#121210)]' : 'stroke-[var(--op-accent)]'}`}
                           viewBox="0 0 16 16"
                           aria-hidden="true"
                         >

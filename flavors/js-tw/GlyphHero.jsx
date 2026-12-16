@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #121210);--gh-fg:var(--cg-fg, #ece8df);--gh-muted:var(--cg-muted, rgba(236,232,223,.64));--gh-line:var(--cg-border, rgba(236,232,223,.16));--gh-field:#1b1b18;--gh-glyph:var(--gh-accent)}
-[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #ffe5f2);--gh-fg:var(--cg-fg, #430d37);--gh-muted:var(--cg-muted, rgba(18,18,16,.64));--gh-line:var(--cg-border, rgba(18,18,16,.16));--gh-field:#fff;--gh-glyph:#121210}
+[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #ffe5f2);--gh-fg:var(--cg-fg, #430d37);--gh-muted:var(--cg-muted, rgba(18,18,16,.64));--gh-line:var(--cg-border, rgba(18,18,16,.16));--gh-field:#fff;--gh-glyph:var(--cg-ink, #121210)}
 @container (max-width:479px){[data-gh-form]{flex-direction:column;border-radius:22px}[data-gh-form] input{height:46px}}
 [data-gh-done]{animation:glyph-hero-in .4s ease both}
 @keyframes glyph-hero-in{from{opacity:0;transform:translateY(6px)}}
@@ -322,7 +322,7 @@ export default function GlyphHero({
             role="status"
           >
             <span
-              className="grid h-6 w-6 place-items-center rounded-full bg-[var(--gh-accent)] text-[13px] text-[#121210]"
+              className="grid h-6 w-6 place-items-center rounded-full bg-[var(--gh-accent)] text-[13px] text-[var(--cg-ink,#121210)]"
               aria-hidden="true"
             >
               ✓
@@ -337,7 +337,7 @@ export default function GlyphHero({
           >
             <input
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] text-[color:inherit] outline-none placeholder:text-[color:var(--gh-muted)]"
+              className="min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] text-[color:inherit] [outline:2px_solid_transparent] placeholder:text-[color:var(--gh-muted)]"
               type="email"
               required
               value={email}
@@ -348,7 +348,7 @@ export default function GlyphHero({
             />
             <button
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="h-[46px] flex-none cursor-pointer rounded-full border-0 bg-[var(--gh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--gh-bg)] transition-colors duration-200 hover:bg-[var(--gh-accent)] hover:text-[#121210] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gh-accent)]"
+              className="h-[46px] flex-none cursor-pointer rounded-full border-0 bg-[var(--gh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--gh-bg)] transition-colors duration-200 hover:bg-[var(--gh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gh-accent)]"
               type="submit"
             >
               {buttonLabel}

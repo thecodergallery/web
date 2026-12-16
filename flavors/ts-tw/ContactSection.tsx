@@ -6,14 +6,14 @@ const STYLES = `[data-contact-section]{--cs-bg:var(--cg-bg, #24142c);--cs-fg:var
 [data-cs-link]:hover{color:var(--cs-accent)}
 [data-cs-link]:hover span{transform:translate(2px,-2px)}
 [data-cs-pill]:hover{border-color:var(--cs-fg)}
-[data-cs-pill][data-on]{border-color:var(--cs-accent);background:var(--cs-accent);color:#121210}
+[data-cs-pill][data-on]{border-color:var(--cs-accent);background:var(--cs-accent);color:var(--cg-ink, #121210)}
 [data-cs-pill]:has(:focus-visible){outline:2px solid var(--cs-accent);outline-offset:3px}
 [data-cs-input]{border:0;border-bottom:1px solid var(--cs-line);font:inherit;font-size:16px}
 [data-cs-input]:focus{border-bottom-color:var(--cs-accent);box-shadow:0 1px 0 var(--cs-accent)}
 [data-cs-input]:focus + [data-cs-label],[data-cs-input]:not(:placeholder-shown) + [data-cs-label]{transform:translateY(-24px) scale(0.8)}
 [data-cs-input]:focus + [data-cs-label]{color:var(--cs-accent)}
 [data-cs-submit]{font:inherit;font-size:15px;font-weight:500}
-[data-cs-submit]:hover{background:var(--cs-accent);color:#121210}
+[data-cs-submit]:hover{background:var(--cs-accent);color:var(--cg-ink, #121210)}
 [data-cs-submit]:focus-visible{outline:2px solid var(--cs-accent);outline-offset:3px}
 [data-cs-submit]:hover [data-cs-arrow]{transform:translateX(3px)}
 [data-cs-spinner]{border:2px solid currentColor;border-right-color:transparent}
@@ -221,7 +221,7 @@ export default function ContactSection({
                 <label className="relative block pt-[16px]">
                   <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-cs-input=""
-                    className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
+                    className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit [outline:2px_solid_transparent] resize-y [transition:border-color_0.2s]"
                     name="name"
                     autoComplete="name"
                     required
@@ -239,7 +239,7 @@ export default function ContactSection({
                 <label className="relative block pt-[16px]">
                   <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-cs-input=""
-                    className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
+                    className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit [outline:2px_solid_transparent] resize-y [transition:border-color_0.2s]"
                     type="email"
                     name="email"
                     autoComplete="email"
@@ -259,7 +259,7 @@ export default function ContactSection({
               <label className="relative block pt-[16px]">
                 <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-cs-input=""
-                  className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
+                  className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit [outline:2px_solid_transparent] resize-y [transition:border-color_0.2s]"
                   name="message"
                   rows={4}
                   required

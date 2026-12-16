@@ -19,7 +19,7 @@ const STYLES = `[data-testimonial-columns]{--tc-bg:var(--cg-bg, #121210);--tc-fg
  */
 
 const TONES = [
-  'bg-[var(--tc-accent)] text-[#121210]',
+  'bg-[var(--tc-accent)] text-[var(--cg-ink,#121210)]',
   'bg-[var(--tc-tone)] text-[color:var(--tc-fg)]',
   'bg-[var(--tc-fg)] text-[color:var(--tc-bg)]',
 ];

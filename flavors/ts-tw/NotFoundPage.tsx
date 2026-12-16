@@ -187,7 +187,7 @@ export default function NotFoundPage({
             </svg>
             <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-nf-input=""
-              className="flex-1 min-w-[0] p-[10px_6px] border-0 bg-transparent text-inherit outline-none"
+              className="flex-1 min-w-[0] p-[10px_6px] border-0 bg-transparent text-inherit [outline:2px_solid_transparent]"
               type="search"
               name="q"
               placeholder={searchPlaceholder}
@@ -201,7 +201,7 @@ export default function NotFoundPage({
 
         <div className="flex flex-wrap justify-center gap-[12px] mt-[20px]">
           {primaryLabel && (
-            <a data-nf-primary="" className="bg-[var(--nf-accent)] text-[#121210]" href={primaryHref}>
+            <a data-nf-primary="" className="bg-[var(--nf-accent)] text-[var(--cg-ink,#121210)]" href={primaryHref}>
               <span aria-hidden="true">←</span>
               {primaryLabel}
             </a>

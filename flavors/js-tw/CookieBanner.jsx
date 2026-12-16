@@ -182,7 +182,7 @@ export default function CookieBanner({
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-ck-accept=""
-                className="border-0 bg-[var(--ck-accent)] text-[#121210]"
+                className="border-0 bg-[var(--ck-accent)] text-[var(--cg-ink,#121210)]"
                 onClick={() => decide(all(true))}
               >
                 {acceptLabel}
@@ -240,7 +240,7 @@ export default function CookieBanner({
                   style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-ck-accept=""
-                  className="border-0 bg-[var(--ck-accent)] text-[#121210]"
+                  className="border-0 bg-[var(--ck-accent)] text-[var(--cg-ink,#121210)]"
                   tabIndex={prefs ? 0 : -1}
                   onClick={() => decide(choice)}
                 >

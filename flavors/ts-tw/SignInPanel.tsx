@@ -1,13 +1,13 @@
 import { useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
 
-const STYLES = `[data-sign-in-panel]{--si-bg:var(--cg-bg, #121210);--si-fg:var(--cg-fg, #ece8df);--si-muted:var(--cg-muted, rgba(236,232,223,0.62));--si-line:var(--cg-border, rgba(236,232,223,0.14));--si-card:var(--cg-card, #1b1b18);--si-field:#121210;--si-bad:#e0876a}
+const STYLES = `[data-sign-in-panel]{--si-bg:var(--cg-bg, #121210);--si-fg:var(--cg-fg, #ece8df);--si-muted:var(--cg-muted, rgba(236,232,223,0.62));--si-line:var(--cg-border, rgba(236,232,223,0.14));--si-card:var(--cg-card, #1b1b18);--si-field:var(--cg-ink, #121210);--si-bad:#e0876a}
 [data-sign-in-panel][data-theme='light']{--si-bg:var(--cg-bg, #ece9ff);--si-fg:var(--cg-fg, #211d3a);--si-muted:var(--cg-muted, rgba(18,18,16,0.62));--si-line:var(--cg-border, rgba(18,18,16,0.12));--si-card:var(--cg-card, #ffffff);--si-field:#f4f1ea;--si-bad:#b5482a}
-[data-si-brand] i{width:22px;height:22px;border-radius:7px;background:#121210}
+[data-si-brand] i{width:22px;height:22px;border-radius:7px;background:var(--cg-ink, #121210)}
 [data-si-shape][data-n='1']{width:70%;aspect-ratio:1;right:-24%;top:-18%}
 [data-si-shape][data-n='2']{width:36%;aspect-ratio:1;right:18%;top:34%;opacity:0.1;animation-duration:10s;animation-direction:alternate-reverse}
 @keyframes sign-in-panel-float{to{transform:translate(-6%,8%) scale(1.06)}}
 [data-si-quote-by] span{opacity:0.7}
-[data-si-dots] i{width:6px;height:6px;border-radius:999px;background:#121210;opacity:0.25;transition:width 0.4s,opacity 0.4s}
+[data-si-dots] i{width:6px;height:6px;border-radius:999px;background:var(--cg-ink, #121210);opacity:0.25;transition:width 0.4s,opacity 0.4s}
 [data-si-dots] i[data-on]{width:22px;opacity:0.9}
 [data-si-switch][data-mode='signup'] [data-si-thumb]{transform:translateX(100%)}
 [data-si-tab]{font:inherit;font-size:14px;font-weight:600}
@@ -32,7 +32,7 @@ const STYLES = `[data-sign-in-panel]{--si-bg:var(--cg-bg, #121210);--si-fg:var(-
 [data-si-submit]:hover{transform:translateY(-1px)}
 [data-si-submit][data-sending]{cursor:progress}
 [data-si-submit]:focus-visible,[data-si-provider]:focus-visible,[data-si-tab]:focus-visible,[data-si-eye]:focus-visible{outline:2px solid var(--si-fg);outline-offset:2px}
-[data-si-spinner]{border:2px solid rgba(18,18,16,0.25);border-top-color:#121210}
+[data-si-spinner]{border:2px solid rgba(18,18,16,0.25);border-top-color:var(--cg-ink, #121210)}
 @keyframes sign-in-panel-spin{to{transform:rotate(360deg)}}
 [data-si-done-icon] circle{stroke-dasharray:151;stroke-dashoffset:151;animation:sign-in-panel-draw 0.6s 0.1s forwards}
 [data-si-done-icon] path{stroke-dasharray:36;stroke-dashoffset:36;animation:sign-in-panel-draw 0.35s 0.6s forwards}
@@ -196,7 +196,7 @@ export default function SignInPanel({
         <div data-si-card="" className="grid [border:1px_solid_var(--si-line)] rounded-[32px] bg-[var(--si-card)] overflow-hidden">
           <aside
             data-si-art=""
-            className="relative flex flex-col justify-between gap-[28px] min-h-[240px] p-[clamp(24px,4cqi,44px)] bg-[var(--si-accent)] text-[#121210] overflow-hidden"
+            className="relative flex flex-col justify-between gap-[28px] min-h-[240px] p-[clamp(24px,4cqi,44px)] bg-[var(--si-accent)] text-[var(--cg-ink,#121210)] overflow-hidden"
           >
             <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} data-si-brand="" className="relative z-[1] inline-flex items-center gap-[10px] [font-size:18px] font-bold tracking-[-0.03em]">
               <i style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} aria-hidden="true" />
@@ -204,13 +204,13 @@ export default function SignInPanel({
             </span>
             <span
               data-si-shape=""
-              className="absolute rounded-full bg-[#121210] opacity-[0.08] [animation:sign-in-panel-float_14s_ease-in-out_infinite_alternate]"
+              className="absolute rounded-full bg-[var(--cg-ink,#121210)] opacity-[0.08] [animation:sign-in-panel-float_14s_ease-in-out_infinite_alternate]"
               data-n="1"
               aria-hidden="true"
             />
             <span
               data-si-shape=""
-              className="absolute rounded-full bg-[#121210] opacity-[0.08] [animation:sign-in-panel-float_14s_ease-in-out_infinite_alternate]"
+              className="absolute rounded-full bg-[var(--cg-ink,#121210)] opacity-[0.08] [animation:sign-in-panel-float_14s_ease-in-out_infinite_alternate]"
               data-n="2"
               aria-hidden="true"
             />
@@ -338,7 +338,7 @@ export default function SignInPanel({
                         <span className="[font-size:14px] font-medium">Name</span>
                         <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           data-si-input=""
-                          className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit outline-none [transition:border-color_0.2s,box-shadow_0.2s]"
+                          className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit [outline:2px_solid_transparent] [transition:border-color_0.2s,box-shadow_0.2s]"
                           type="text"
                           autoComplete="name"
                           placeholder="Ada Lovelace"
@@ -353,7 +353,7 @@ export default function SignInPanel({
                     <span className="[font-size:14px] font-medium">Email</span>
                     <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-si-input=""
-                      className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit outline-none [transition:border-color_0.2s,box-shadow_0.2s]"
+                      className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit [outline:2px_solid_transparent] [transition:border-color_0.2s,box-shadow_0.2s]"
                       type="email"
                       autoComplete="email"
                       placeholder="you@company.com"
@@ -373,7 +373,7 @@ export default function SignInPanel({
                     <span data-si-password="" className="relative flex">
                       <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-si-input=""
-                        className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit outline-none [transition:border-color_0.2s,box-shadow_0.2s]"
+                        className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit [outline:2px_solid_transparent] [transition:border-color_0.2s,box-shadow_0.2s]"
                         type={show ? 'text' : 'password'}
                         autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
                         placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
@@ -409,7 +409,7 @@ export default function SignInPanel({
 
                   <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-si-submit=""
-                    className="grid place-items-center h-[50px] mt-[4px] border-0 rounded-[14px] bg-[var(--si-accent)] text-[#121210] cursor-pointer [transition:transform_0.2s]"
+                    className="grid place-items-center h-[50px] mt-[4px] border-0 rounded-[14px] bg-[var(--si-accent)] text-[var(--cg-ink,#121210)] cursor-pointer [transition:transform_0.2s]"
                     type="submit"
                     data-sending={status === 'sending' || undefined}
                   >

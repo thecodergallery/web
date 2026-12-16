@@ -2,8 +2,8 @@
   --kc-bg: var(--cg-bg, #121210);
   --kc-fg: var(--cg-fg, #ece8df);
   --kc-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
-  --kc-key: #ece8df;
-  --kc-key-text: #121210;
+  --kc-key: var(--cg-paper, #ece8df);
+  --kc-key-text: var(--cg-ink, #121210);
   container-type: inline-size;
   background: var(--kc-bg);
   color: var(--kc-fg);
@@ -14,7 +14,7 @@
   --kc-fg: var(--cg-fg, #1b2736);
   --kc-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
   --kc-key: #1b1b18;
-  --kc-key-text: #ece8df;
+  --kc-key-text: var(--cg-paper, #ece8df);
 }
 
 .keycap-cta__inner {
@@ -72,7 +72,7 @@
 
 .keycap-cta__key[data-tone='accent'] {
   --kc-c: var(--kc-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .keycap-cta__key[data-down] {
@@ -101,7 +101,7 @@
   padding: 0 28px;
   border-radius: 14px;
   background: var(--kc-c);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;

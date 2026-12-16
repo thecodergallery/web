@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg-fg, #f2eee6);--vh-muted:var(--cg-muted, rgba(242,238,230,0.7));--vh-line:var(--cg-border, rgba(242,238,230,0.22));--vh-shade:linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%);--vh-ink:#121210}
-[data-video-hero][data-theme='light']{--vh-bg:var(--cg-bg, #e9e4d8);--vh-fg:var(--cg-fg, #121210);--vh-muted:var(--cg-muted, rgba(18,18,16,0.7));--vh-line:var(--cg-border, rgba(18,18,16,0.2));--vh-shade:linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%)}
+const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg-fg, #f2eee6);--vh-muted:var(--cg-muted, rgba(242,238,230,0.7));--vh-line:var(--cg-border, rgba(242,238,230,0.22));--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-ink, #121210)}
+[data-video-hero][data-theme='light']{--vh-bg:var(--cg-bg, #e9e4d8);--vh-fg:var(--cg-fg, #121210);--vh-muted:var(--cg-muted, rgba(18,18,16,0.7));--vh-line:var(--cg-border, rgba(18,18,16,0.2));--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
 [data-vh-blob]:nth-child(1){top:5%;left:-5%;background:var(--vh-accent);opacity:0.55}
 [data-vh-blob]:nth-child(2){top:30%;right:-10%;background:#4d6a73;animation-duration:23s;animation-delay:-6s}
 [data-vh-blob]:nth-child(3){bottom:-20%;left:25%;background:#6b5a45;animation-duration:27s;animation-delay:-12s}
@@ -25,7 +25,7 @@ const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg
 @keyframes vh-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @container (max-width:520px){[data-vh-stat]:nth-child(n + 3){display:none}}
 @media (prefers-reduced-motion:reduce){[data-vh-blob],[data-vh-sweep],[data-vh-ring-fill][data-scene],[data-vh-word],[data-vh-eyebrow],[data-vh-text],[data-vh-actions],[data-vh-stat]{animation:none}}
-@media (max-width:760px){[data-video-hero][data-theme='light']{--vh-shade:linear-gradient(180deg,color-mix(in srgb,var(--vh-bg) 55%,transparent) 0%,color-mix(in srgb,var(--vh-bg) 78%,transparent) 45%,color-mix(in srgb,var(--vh-bg) 94%,transparent) 100%)}}`;
+@media (max-width:760px){[data-video-hero][data-theme='light']{--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,color-mix(in srgb,var(--vh-bg) 55%,transparent) 0%,color-mix(in srgb,var(--vh-bg) 78%,transparent) 45%,color-mix(in srgb,var(--vh-bg) 94%,transparent) 100%))}}`;
 
 /**
  * VideoHero — a full-height hero over a muted, looping background video.
@@ -192,7 +192,7 @@ export default function VideoHero({
       </div>
 
       <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[1320px] mx-auto p-[clamp(110px,14cqi,160px)_clamp(20px,5cqi,56px)_clamp(24px,4cqi,44px)]">
-        <div className="flex flex-col items-start gap-[20px] max-w-[980px]">
+        <div className="flex flex-col items-start gap-[20px] max-w-[var(--cg-hero-copy-width,980px)]">
           {eyebrow && (
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
@@ -204,7 +204,7 @@ export default function VideoHero({
           )}
           <h1
             style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
-            className="m-0 [font-size:clamp(2.5rem,10cqi,6.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] [text-wrap:balance]"
+            className="m-0 [font-size:var(--cg-hero-title-size,clamp(2.5rem,10cqi,6.75rem))] [font-weight:var(--cg-hero-title-weight,600)] leading-[0.98] tracking-[-0.045em] [text-wrap:balance]"
             aria-label={title}
           >
             {words.map((w, i) => (
@@ -339,7 +339,7 @@ export default function VideoHero({
         >
           <video
             ref={filmRef}
-            className="w-full max-w-[1100px] [max-height:100%] rounded-[18px] bg-[#000] outline-none"
+            className="w-full max-w-[1100px] [max-height:100%] rounded-[18px] bg-[#000] [outline:2px_solid_transparent]"
             src={full}
             poster={poster || undefined}
             controls
@@ -350,7 +350,7 @@ export default function VideoHero({
           <button
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
-            className="absolute top-[18px] right-[18px] grid place-items-center w-[44px] h-[44px] [border:1px_solid_rgba(242,238,230,0.25)] rounded-full [background:rgba(14,14,12,0.6)] text-[#f2eee6] cursor-pointer"
+            className="absolute top-[18px] right-[18px] grid place-items-center w-[44px] h-[44px] [border:1px_solid_rgba(242,238,230,0.25)] rounded-full [background:rgba(14,14,12,0.6)] text-[var(--cg-paper,#f2eee6)] cursor-pointer"
             onClick={() => setFilm(false)}
             aria-label="Close the film"
           >

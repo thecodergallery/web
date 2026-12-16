@@ -86,7 +86,7 @@
 
 .faq-stack__contact:hover {
   background: var(--fs-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .faq-stack__contact:hover span {
@@ -190,7 +190,7 @@
 .faq-stack__item[data-open] .faq-stack__icon {
   border-color: var(--fs-accent);
   background: var(--fs-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   transform: rotate(180deg);
 }
 

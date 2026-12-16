@@ -177,7 +177,7 @@ export default function MorphingNavbar({
             className="mr-auto inline-flex flex-none items-center gap-2.5 text-base font-semibold tracking-[-0.01em] text-inherit no-underline"
             href={brandHref}
           >
-            {logo ?? <><i className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--mn-accent)] text-sm not-italic text-[#121210]" aria-hidden="true">
+            {logo ?? <><i className="grid h-7 w-7 place-items-center rounded-lg bg-[var(--mn-accent)] text-sm not-italic text-[var(--cg-ink,#121210)]" aria-hidden="true">
               {brand.charAt(0)}
             </i>
             {brand}</>}
@@ -235,7 +235,7 @@ export default function MorphingNavbar({
             {ctaLabel && (
               <a style={showCtaOnMobile === undefined ? undefined : {display: !compact || showCtaOnMobile ? 'inline-flex' : 'none'}}
                 data-mn-cta=""
-                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[#121210]"
+                className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[var(--cg-ink,#121210)]"
                 href={ctaHref}
               >
                 {ctaLabel}
@@ -273,7 +273,7 @@ export default function MorphingNavbar({
                       href={s.href || '#'}
                     >
                       <i
-                        className="grid h-9 w-9 flex-none place-items-center rounded-[10px] border border-[color:var(--mn-line)] font-semibold not-italic transition-colors duration-200 group-hover:border-[color:var(--mn-accent)] group-hover:bg-[var(--mn-accent)] group-hover:text-[#121210]"
+                        className="grid h-9 w-9 flex-none place-items-center rounded-[10px] border border-[color:var(--mn-line)] font-semibold not-italic transition-colors duration-200 group-hover:border-[color:var(--mn-accent)] group-hover:bg-[var(--mn-accent)] group-hover:text-[var(--cg-ink,#121210)]"
                         aria-hidden="true"
                       >
                         {s.title.charAt(0)}
@@ -289,7 +289,7 @@ export default function MorphingNavbar({
               {panel.featured && (
                 <a
                   data-mn-featured
-                  className="group flex min-h-[150px] flex-col justify-end gap-1.5 rounded-[18px] bg-[var(--mn-accent)] p-[18px] text-[#121210] no-underline"
+                  className="group flex min-h-[150px] flex-col justify-end gap-1.5 rounded-[18px] bg-[var(--mn-accent)] p-[18px] text-[var(--cg-ink,#121210)] no-underline"
                   href={panel.featured.href || '#'}
                 >
                   <b>{panel.featured.title}</b>
@@ -330,7 +330,7 @@ export default function MorphingNavbar({
           ))}
           {ctaLabel && showCtaOnMobile !== false && (
             <a
-              className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] text-[15px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[#121210]"
+              className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-[var(--mn-fg)] px-[18px] text-[15px] font-medium text-[color:var(--mn-bg)] no-underline transition-colors duration-200 hover:bg-[var(--mn-accent)] hover:text-[var(--cg-ink,#121210)]"
               href={ctaHref}
             >
               {ctaLabel}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-case-showcase]{--csh-bg:var(--cg-bg, #131514);--csh-fg:var(--cg-fg, #f4f8f6);--csh-muted:var(--cg-muted, rgba(236,232,223,0.62));--csh-line:var(--cg-border, rgba(236,232,223,0.14));--csh-card:var(--cg-card, #1b1b18)}
 [data-case-showcase][data-theme='light']{--csh-bg:var(--cg-bg, #f4f1ea);--csh-fg:var(--cg-fg, #121210);--csh-muted:var(--cg-muted, rgba(18,18,16,0.62));--csh-line:var(--cg-border, rgba(18,18,16,0.12));--csh-card:var(--cg-card, #ffffff)}
-[data-csh-all]:hover{border-color:var(--csh-accent);background:var(--csh-accent);color:#121210}
+[data-csh-all]:hover{border-color:var(--csh-accent);background:var(--csh-accent);color:var(--cg-ink, #121210)}
 [data-csh-client]::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
 [data-csh-card]:hover [data-csh-read-arrow]{transform:translateX(6px)}
 [data-csh-card][data-seen] [data-csh-browser]{transform:none;opacity:1}
@@ -10,7 +10,7 @@ const STYLES = `[data-case-showcase]{--csh-bg:var(--cg-bg, #131514);--csh-fg:var
 [data-csh-bar] i{width:9px;height:9px;border-radius:50%;background:rgba(18,18,16,0.18)}
 [data-csh-nav] b{margin-right:auto;font-weight:700;letter-spacing:-0.02em}
 [data-csh-nav] span{width:34px;height:6px;border-radius:3px;background:rgba(18,18,16,0.14)}
-[data-csh-hero] span{height:14px;border-radius:4px;background:#121210}
+[data-csh-hero] span{height:14px;border-radius:4px;background:var(--cg-ink, #121210)}
 [data-csh-hero] span:nth-child(1){width:78%}
 [data-csh-hero] span:nth-child(2){width:56%}
 [data-csh-hero] span:nth-child(3){width:64%;height:7px;margin-top:4px;background:rgba(18,18,16,0.16)}
@@ -144,9 +144,9 @@ function Card({ c, i, total, readLabel }) {
         ) : (
           <div
             data-csh-browser=""
-            className="w-full max-w-[520px] rounded-[12px] bg-[#fbfaf7] text-[#121210] overflow-hidden [transform:translateY(24px)_rotate(-1.5deg)] opacity-[0] [transition:transform_0.8s_cubic-bezier(0.2,0.8,0.2,1),opacity_0.6s]"
+            className="w-full max-w-[520px] rounded-[12px] bg-[#fbfaf7] text-[var(--cg-ink,#121210)] overflow-hidden [transform:translateY(24px)_rotate(-1.5deg)] opacity-[0] [transition:transform_0.8s_cubic-bezier(0.2,0.8,0.2,1),opacity_0.6s]"
           >
-            <div data-csh-bar="" className="flex items-center gap-[6px] p-[10px_12px] bg-[#ece8df]">
+            <div data-csh-bar="" className="flex items-center gap-[6px] p-[10px_12px] bg-[var(--cg-paper,#ece8df)]">
               <i />
               <i />
               <i />

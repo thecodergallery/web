@@ -228,7 +228,7 @@
 
 .not-found-page__primary {
   background: var(--nf-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .not-found-page__primary span {

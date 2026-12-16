@@ -18,13 +18,13 @@ const STYLES = `[data-booking-widget]{--bk-bg:var(--cg-bg, #121210);--bk-fg:var(
 [data-bk-day]:hover:not(:disabled){background:var(--bk-soft)}
 [data-bk-day]:disabled{color:var(--bk-faint);cursor:default}
 [data-bk-day][data-today]::after{content:'';position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--bk-accent)}
-[data-bk-day][data-on]{background:var(--bk-accent);color:#121210;font-weight:600;transform:scale(1.04)}
-[data-bk-day][data-on]::after{background:#121210}
+[data-bk-day][data-on]{background:var(--bk-accent);color:var(--cg-ink, #121210);font-weight:600;transform:scale(1.04)}
+[data-bk-day][data-on]::after{background:var(--cg-ink, #121210)}
 [data-bk-day]:focus-visible{outline:2px solid var(--bk-accent);outline-offset:1px}
 [data-bk-slot]{font:inherit;font-size:14px;font-variant-numeric:tabular-nums;animation:booking-widget-fade 0.35s backwards;animation-delay:calc(var(--bk-i) * 30ms)}
 [data-bk-slot]:hover:not(:disabled){border-color:var(--bk-accent)}
 [data-bk-slot]:disabled{color:var(--bk-faint);text-decoration:line-through;cursor:default}
-[data-bk-slot][data-on]{border-color:var(--bk-accent);background:var(--bk-accent);color:#121210;font-weight:600}
+[data-bk-slot][data-on]{border-color:var(--bk-accent);background:var(--bk-accent);color:var(--cg-ink, #121210);font-weight:600}
 [data-bk-slot]:focus-visible{outline:2px solid var(--bk-accent);outline-offset:2px}
 [data-bk-pick] strong{color:var(--bk-fg);font-weight:600}
 [data-bk-book]{font:inherit;font-size:15px;font-weight:600}
@@ -405,7 +405,7 @@ export default function BookingWidget({
                   style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-book=""
-                  className="p-[14px_22px] border-0 rounded-full bg-[var(--bk-accent)] text-[#121210] cursor-pointer [transition:transform_0.2s,opacity_0.2s]"
+                  className="p-[14px_22px] border-0 rounded-full bg-[var(--bk-accent)] text-[var(--cg-ink,#121210)] cursor-pointer [transition:transform_0.2s,opacity_0.2s]"
                   disabled={!picked || !time}
                   data-sending={status === 'sending' || undefined}
                   onClick={book}

@@ -104,7 +104,7 @@
 .blog-grid__pill[aria-pressed='true'] {
   border-color: var(--bl-accent);
   background: var(--bl-accent);
-  color: #121210;
+  color: var(--cg-ink, #121210);
 }
 
 .blog-grid__pill:focus-visible {
@@ -183,7 +183,7 @@
   height: 30px;
   border-radius: 50%;
   background: var(--t);
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: 11px;
   font-style: normal;
   font-weight: 700;
@@ -222,7 +222,7 @@
   position: absolute;
   left: 7%;
   bottom: 2%;
-  color: #121210;
+  color: var(--cg-ink, #121210);
   font-size: clamp(64px, 14cqi, 150px);
   font-weight: 700;
   line-height: 1;
@@ -232,7 +232,7 @@
 
 .blog-grid__art i {
   position: absolute;
-  background: #121210;
+  background: var(--cg-ink, #121210);
   opacity: 0.12;
 }
 
