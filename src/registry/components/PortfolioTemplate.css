@@ -19,8 +19,13 @@
   --pf-panel: #e4e2ea;
   --pf-fg: var(--cg-fg, #141218);
   --pf-accent-ink: color-mix(in srgb, var(--pf-accent) 62%, #141218);
-  --pf-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --pf-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Shared typography: --cg-font-display sets headings and large figures, --cg-font-body everything else. */
+  --pf-body: var(--cg-font-body, 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  --pf-display: var(
+    --cg-font-display,
+    var(--cg-font-body, 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif)
+  );
+  --pf-mono: var(--cg-font-body, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
   --pf-gutter: clamp(18px, 3cqi, 56px);
   --pf-pad: max(var(--pf-gutter), calc((100cqi - 1800px) / 2));
   --pf-space: clamp(96px, 11cqi, 200px);
@@ -32,7 +37,7 @@
   overflow-x: clip;
   background: var(--pf-bg);
   color: var(--pf-fg);
-  font-family: var(--pf-display);
+  font-family: var(--pf-body);
   font-size: 16px;
   line-height: 1.55;
   font-optical-sizing: auto;
@@ -69,6 +74,10 @@
   font-size: inherit;
   font-weight: inherit;
   letter-spacing: inherit;
+}
+:where(.portfolio-template) :where(h1, h2, h3, blockquote, dd),
+:where(.portfolio-template) :where(.portfolio-template__name-line, .portfolio-template__sheet a, .portfolio-template__intro, .portfolio-template__row-name, .portfolio-template__process b, .portfolio-template__email > span) {
+  font-family: var(--pf-display);
 }
 :where(.portfolio-template) :where(a) {
   color: inherit;
