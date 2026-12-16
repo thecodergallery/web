@@ -227,7 +227,7 @@ export default function ServicesGrid({
               <div className="services-grid__top">
                 <span className="services-grid__badge" aria-hidden="true">
                   <svg className="services-grid__icon" viewBox="0 0 24 24">
-                    <path d={ICONS[s.icon || ''] || ICONS.sparkle} />
+                    <path d={ICONS[s.icon || ''] || ICONS['sparkle']} />
                   </svg>
                 </span>
                 {s.tag && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__tag">{s.tag}</span>}

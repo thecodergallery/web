@@ -364,8 +364,8 @@ function useScrollFx(
         const end = last ? last.offsetLeft - track.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(track).paddingRight) : 0;
         const distance = Math.max(0, Math.round(end - track.clientWidth));
         const on = wide && distance > 0;
-        pin.dataset.pinned = on ? 'true' : 'false';
-        pin.dataset.distance = String(distance);
+        pin.dataset['pinned'] = on ? 'true' : 'false';
+        pin.dataset['distance'] = String(distance);
         pin.style.height = on ? `${Math.round(distance + v.height)}px` : '';
       });
     };
@@ -386,7 +386,7 @@ function useScrollFx(
       pins.forEach((pin) => {
         const track = pin.querySelector<HTMLElement>('[data-pin-track]');
         if (!track) return;
-        if (pin.dataset.pinned !== 'true') {
+        if (pin.dataset['pinned'] !== 'true') {
           track.style.transform = '';
           pin.style.setProperty('--lb-pin', '0');
           return;
@@ -394,7 +394,7 @@ function useScrollFx(
         const r = pin.getBoundingClientRect();
         const p = Math.min(1, Math.max(0, (v.top - r.top) / Math.max(1, r.height - v.height)));
         pin.style.setProperty('--lb-pin', p.toFixed(4));
-        track.style.transform = `translate3d(${(-p * Number(pin.dataset.distance || 0)).toFixed(1)}px,0,0)`;
+        track.style.transform = `translate3d(${(-p * Number(pin.dataset['distance'] || 0)).toFixed(1)}px,0,0)`;
       });
     };
 

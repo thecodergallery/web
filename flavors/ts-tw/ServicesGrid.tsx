@@ -287,7 +287,7 @@ export default function ServicesGrid({
                     className="w-[24px] h-[24px] fill-none stroke-current [stroke-width:1.6] [stroke-linecap:round] [stroke-linejoin:round]"
                     viewBox="0 0 24 24"
                   >
-                    <path d={ICONS[s.icon || ''] || ICONS.sparkle} />
+                    <path d={ICONS[s.icon || ''] || ICONS['sparkle']} />
                   </svg>
                 </span>
                 {s.tag && (

@@ -121,7 +121,7 @@ export default function Changelog({
     );
     const spy = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCurrent(Number(e.target.dataset.index));
+        for (const e of entries) if (e.isIntersecting) setCurrent(Number(e.target.dataset['index']));
       },
       { rootMargin: '-30% 0px -60% 0px' },
     );

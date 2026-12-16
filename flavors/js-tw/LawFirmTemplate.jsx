@@ -785,7 +785,7 @@ export default function LawFirmTemplate({
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setStep(Number(e.target.dataset.step));
+          if (e.isIntersecting) setStep(Number(e.target.dataset['step']));
         });
       },
       { root: scrollContainer?.current ?? null, rootMargin: '-45% 0px -45% 0px' },

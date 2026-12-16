@@ -439,7 +439,7 @@ function useScrollFx(root, scrollContainer, onScrolled, onRise, onElevation) {
       el.style.setProperty('--ct-vh', `${Math.round(v.height)}px`);
       pinned = el.clientWidth >= 900 && v.height >= 520 && !still.matches;
       if (rise) {
-        rise.dataset.pinned = pinned ? 'true' : 'false';
+        rise.dataset['pinned'] = pinned ? 'true' : 'false';
         rise.style.height = pinned ? `${Math.round(v.height * 3.4)}px` : '';
       }
     };

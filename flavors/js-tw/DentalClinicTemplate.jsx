@@ -984,7 +984,7 @@ export default function DentalClinicTemplate({
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setComfort(Number(e.target.dataset.comfort));
+          if (e.isIntersecting) setComfort(Number(e.target.dataset['comfort']));
         });
       },
       { root: scrollContainer?.current ?? null, rootMargin: '-45% 0px -45% 0px' },

@@ -8,7 +8,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "strict": true, "noUncheckedIndexedAccess": true,
+    "strict": true, "noUncheckedIndexedAccess": true, "noPropertyAccessFromIndexSignature": true, "noImplicitReturns": true, "noImplicitOverride": true, "exactOptionalPropertyTypes": false,
     "noUnusedLocals": true,
     "moduleDetection": "force"
   },
