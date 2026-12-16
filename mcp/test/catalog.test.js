@@ -46,3 +46,33 @@ test('the built catalog serves search aliases, limits and component props', asyn
     for (const prop of props) assert.ok(result.content[0].text.includes('| ' + prop.name + ' |'), slug + '.' + prop.name);
   }
 });
+
+test('page requests get a section plan, templates only on request, and theming is discoverable', async t => {
+  const catalog = json('catalog');
+  t.mock.method(globalThis, 'fetch', async () => Response.json(catalog));
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const server = createServer();
+  const client = new Client({ name: 'guidance-test', version: '1' });
+  t.after(async () => {
+    await client.close();
+    await server.close();
+  });
+  await server.connect(b);
+  await client.connect(a);
+  assert.match(client.getInstructions(), /--cg-font-display/);
+  const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
+
+  const page = await call('search_components', { query: 'landing page for a yoga studio' });
+  for (const slug of ['morphing-navbar', 'video-hero', 'faq-stack', 'wordmark-footer']) assert.ok(page.includes(slug), slug);
+  assert.ok(!page.includes('-template'), 'no templates in a page plan');
+  assert.ok(!page.includes('not-found-page'));
+
+  const hero = await call('search_components', { query: 'hero' });
+  assert.ok(!hero.includes('Templates'), 'templates hidden by default');
+  const tpl = await call('search_components', { query: 'dental template' });
+  assert.ok(tpl.includes('dental-clinic-template'));
+
+  const theming = await call('get_theming');
+  for (const v of ['--cg-bg', '--cg-fg', '--cg-card-fg', '--cg-accent', '--cg-font-display', '--cg-font-body']) assert.ok(theming.includes(v), v);
+  assert.match(await call('get_component', { slug: 'stats-band' }), /## Theming[\s\S]*:root/);
+});

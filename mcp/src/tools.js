@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -17,6 +17,67 @@ const flavorSchema = z
   .enum(['js-css', 'ts-css', 'js-tw', 'ts-tw'])
   .optional()
   .describe('Language and styling: js-css (default), ts-css, js-tw (Tailwind) or ts-tw (TypeScript + Tailwind). Match the user\'s project.');
+
+// Shared theming: every component reads these custom properties, so a page sets them once.
+const THEME_ROOT = `:root {
+  --cg-bg: #0c0b0e;        /* page and section background */
+  --cg-fg: #f7f4ef;        /* main text */
+  --cg-muted: #bcb8c1;     /* secondary text */
+  --cg-card: #19181d;      /* cards and panels */
+  --cg-card-fg: #f7f4ef;   /* optional: text on cards (falls back to --cg-fg) */
+  --cg-border: #343139;    /* lines and borders */
+  --cg-accent: #cec2f7;    /* buttons, highlights, canvas effects (six-digit hex) */
+  --cg-font-display: "Instrument Serif", Georgia, serif; /* headings, big numbers, wordmarks */
+  --cg-font-body: "Inter", Arial, sans-serif;            /* everything else */
+}`;
+
+const THEMING = `# Theming a CoderGallery page
+
+Set the shared CSS variables ONCE, on :root or a page wrapper. Every component reads them, so all sections share one palette and one pair of fonts. Unset variables keep each component's own look.
+
+\`\`\`css
+${THEME_ROOT}
+\`\`\`
+
+Rules that keep a page consistent:
+- Pass the same \`theme\` ('dark' or 'light') and \`accent\` to every component, and match --cg-accent to that accent.
+- Light page: light --cg-bg and --cg-card, dark --cg-fg. Dark page: the opposite. Keep text readable on --cg-card (set --cg-card-fg if needed).
+- Load the two fonts at page level (e.g. @fontsource or Google Fonts) and name them in --cg-font-display and --cg-font-body.
+- \`decoration="none"\` removes decorative gradients and glows. Readability shading stays.
+- Style through props and these variables. Do not write CSS that targets component class names or edit component files; if a prop is missing, keep the default.`;
+
+// The usual order of a landing page, with the CoderGallery sections that fit each step.
+const PAGE_RECIPE = [
+  ['Announcement bar (optional)', ['announcement-bar']],
+  ['Navbar', ['morphing-navbar']],
+  ['Hero', ['video-hero', 'orbit-hero', 'product-reveal-hero', 'glyph-hero', 'terminal-hero', 'departure-board-hero']],
+  ['Logos / trust (optional)', ['logo-marquee']],
+  ['Features or services', ['bento-features', 'feature-tabs', 'services-grid', 'integrations-grid']],
+  ['How it works', ['how-it-works-steps', 'scroll-timeline']],
+  ['Proof: numbers, work, people', ['stats-band', 'gallery-masonry', 'case-study-showcase', 'team-grid', 'before-after-slider']],
+  ['Testimonials', ['testimonial-columns']],
+  ['Pricing or booking', ['odometer-pricing', 'comparison-table', 'booking-widget', 'restaurant-menu']],
+  ['FAQ', ['faq-stack']],
+  ['Call to action or contact', ['contour-cta', 'keycap-cta', 'newsletter-signup', 'contact-section', 'locations-hours']],
+  ['Footer', ['wordmark-footer']],
+];
+
+const PAGE_WORDS = /\b(landing|website|site|homepage|home page|page|one[- ]pager|webpage)\b/;
+const wantsTemplate = (q) => /\btemplates?\b|\bfull[- ]?site\b|\bwhole site\b/.test(q);
+const isPageQuery = (q) => PAGE_WORDS.test(q) && !wantsTemplate(q) && !/\b(404|not found|sign[- ]?in|login)\b/.test(q);
+
+function recipe(components) {
+  const bySlug = new Map(components.map((c) => [c.slug, c]));
+  return PAGE_RECIPE.map(([step, slugs]) => {
+    const found = slugs.filter((s) => bySlug.has(s));
+    return found.length ? `${step}: ${found.map((s) => `${s} (${bySlug.get(s).name})`).join(', ')}` : null;
+  }).filter(Boolean);
+}
+
+const PAGE_GUIDE = (components) =>
+  `Build the page from separate sections, top to bottom. Pick one per step (skip the optional ones if they don't fit):\n` +
+  recipe(components).map((l, i) => `${i + 1}. ${l}`).join('\n') +
+  `\n\nGive every section the same theme and accent, and set the shared --cg-* variables once on :root (call get_theming for the copy-paste block). Then call get_component for each slug.`;
 
 let cache = { at: 0, data: null };
 
@@ -63,6 +124,7 @@ function pickFlavor(flavor, slug) {
   return m ? { 'ts-tw': 'ts-tw', ts: 'ts-css', tw: 'js-tw' }[m[1]] : 'js-css';
 }
 
+const themed = (c) => c.props.some((p) => p.name === 'CSS variables');
 const text = (t) => ({ content: [{ type: 'text', text: t }] });
 
 const words = (s) =>
@@ -109,7 +171,11 @@ export function createServer() {
       instructions:
         'CoderGallery is a free library of animated React components and full page sections (heroes, CTA banners, pricing, FAQ, navbars, footers, backgrounds, text animations). ' +
         'Use search_components to find candidates, get_component for props and a usage example, then get_install_command and run it in the user\'s project (it needs the shadcn CLI, which runs through npx), or get_component_code to write the files yourself. ' +
-        'Pick the flavour that matches the project: TypeScript or JavaScript, Tailwind or plain CSS. Components have zero dependencies besides React.',
+        'Pick the flavour that matches the project: TypeScript or JavaScript, Tailwind or plain CSS. Components have zero dependencies besides React.\n\n' +
+        'Building a whole page: compose it from sections in this order: navbar, hero, features or services, how it works, proof (stats, work, team), testimonials, pricing or booking, FAQ, call to action, footer. ' +
+        'search_components with a page request (e.g. "landing page for a yoga studio") returns the matching sections for each step. Only use a Templates entry when the user asks for a ready-made template.\n\n' +
+        'Theming: call get_theming once, then set the shared --cg-* CSS variables (colours plus --cg-font-display and --cg-font-body) on :root and pass the same theme and accent to every component. ' +
+        'Style through props and those variables only; do not write CSS that targets component class names.',
     },
   );
 
@@ -126,9 +192,21 @@ export function createServer() {
       const counts = {};
       for (const c of components) counts[c.category] = (counts[c.category] ?? 0) + 1;
       return text(
-        `${components.length} components:\n` + Object.entries(counts).map(([k, n]) => `- ${k}: ${n}`).join('\n'),
+        `${components.length} components:\n` + Object.entries(counts).map(([k, n]) => `- ${k}: ${n}`).join('\n') +
+          '\n\nBuilding a page? Search for it in plain words (e.g. "landing page for a bakery") to get a section-by-section plan, and call get_theming for the shared colours and fonts.',
       );
     },
+  );
+
+  server.registerTool(
+    'get_theming',
+    {
+      title: 'Get theming guide',
+      description: 'The shared CSS variables (colours and fonts) that every CoderGallery component reads, with a copy-paste :root block and the rules for a consistent page. Call it once before building a page.',
+      inputSchema: {},
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    async () => text(THEMING),
   );
 
   server.registerTool(
@@ -136,7 +214,7 @@ export function createServer() {
     {
       title: 'Search components',
       description:
-        'Find CoderGallery components that fit what the user wants, for example "hero for a SaaS landing page", "animated pricing", "text reveal" or "cursor effect". Leave query empty to browse everything. The maximum limit is 100.',
+        'Find CoderGallery components that fit what the user wants, for example "hero for a SaaS landing page", "animated pricing", "text reveal" or "cursor effect". A whole-page request such as "landing page for a yoga studio" returns a section-by-section plan. Full-page templates appear only when the query asks for a template. Leave query empty to browse everything. The maximum limit is 100.',
       inputSchema: {
         query: z.string().optional().describe('What the user is looking for, in plain words.'),
         category: z.string().optional().describe('Only this category, e.g. Sections, Backgrounds, Text Animations, Cards & UI, Scroll & Cursor.'),
@@ -146,7 +224,11 @@ export function createServer() {
     },
     async ({ query, category, limit }) => {
       const { components } = await catalog();
-      const hits = rank(components, query, category).slice(0, limit);
+      const q = String(query ?? '').toLowerCase();
+      const templatesOk = wantsTemplate(q) || /^templates$/i.test(category ?? '');
+      if (!category && isPageQuery(q)) return text(PAGE_GUIDE(components));
+      const pool = templatesOk ? components : components.filter((c) => c.category !== 'Templates');
+      const hits = rank(pool, query, category).slice(0, limit);
       if (!hits.length) return text(`No components match "${query ?? ''}". Try other words, or call list_categories.`);
       return text(
         hits
@@ -172,6 +254,7 @@ export function createServer() {
         `# ${c.name}\n${c.description}\n\nCategory: ${c.category}${c.section ? ' (full page section)' : ''}\nLive demo: ${c.url}\n\n` +
           `## Props\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n${props}\n\n` +
           `## Usage\n\`\`\`jsx\n${c.usage.trim()}\n\`\`\`\n\n` +
+          (themed(c) ? `## Theming\nSet these once on :root so every section matches (details: get_theming):\n\`\`\`css\n${THEME_ROOT}\n\`\`\`\n\n` : '') +
           `## Install\n` +
           Object.keys(FLAVORS).map((f) => `- ${FLAVORS[f].label}: \`${installCommand(c.slug, f)}\``).join('\n') +
           `\n\nFiles land in <components dir>/${c.usage.match(/import (\w+)/)?.[1] ?? c.name.replace(/\s/g, '')}/. Zero dependencies besides React.`,
@@ -200,6 +283,7 @@ export function createServer() {
       return text(
         `${c.name} (${FLAVORS[flavor].label}). Put these files next to each other, e.g. in src/components/${files.length ? item.files[0].path.split('/').slice(-2, -1)[0] : ''}/.\n\n${files.join('\n\n')}\n\n` +
           `Usage:\n\`\`\`jsx\n${c.usage.trim()}\n\`\`\`` +
+          (themed(c) ? '\n\nTheming: set the shared --cg-* variables once on :root (call get_theming); style through props and those variables, not through these class names.' : '') +
           (flavor.endsWith('tw') ? '\n\nNeeds Tailwind CSS set up in the project. Keep the class names as they are.' : '\n\nKeep the CSS file next to the component and keep its class names.'),
       );
     },
