@@ -207,7 +207,7 @@ export default function Changelog({
                       >
                         v{r.version}
                       </span>
-                      <span className="[font-size:12px] opacity-[0.8]">{r.date}</span>
+                      <span className="[font-size:12px] opacity-[0.94]">{r.date}</span>
                     </button>
                   </li>
                 ))}

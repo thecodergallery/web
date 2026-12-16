@@ -61,7 +61,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--bl-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--bl-fg) 68%,var(--bl-accent)));
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -395,7 +395,7 @@
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  color: var(--bl-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--bl-fg) 68%,var(--bl-accent)));
   font-size: 14px;
   font-weight: 600;
 }

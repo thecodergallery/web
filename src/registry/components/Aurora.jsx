@@ -8,7 +8,7 @@ export default function Aurora({
   colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
   speed = 1, // 1 = default, 2 = twice as fast
   blur = 80, // px
-  opacity = 0.65,
+  opacity = 0.4,
   className = '',
   children,
 }) {

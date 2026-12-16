@@ -6,7 +6,12 @@ const KEYFRAMES = `@keyframes terminal-blink{50%{opacity:0}}
 [data-term-caret]{animation:terminal-blink 1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){[data-term-caret]{animation:none}}`;
 
-const LINE = { cmd: '', ok: 'text-[var(--term-accent)]', dim: 'opacity-[0.45]', out: 'opacity-[0.78]' };
+const LINE = {
+  cmd: '',
+  ok: 'text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#ece8df)_68%,var(--term-accent)))]',
+  dim: 'opacity-[0.72]',
+  out: 'opacity-[0.78]',
+};
 
 const parse = (line) => {
   if (line.startsWith('$ ')) return { kind: 'cmd', text: line.slice(2) };
@@ -100,7 +105,7 @@ export default function Terminal({
         </span>
         <span
           style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
-          className="absolute left-1/2 -translate-x-1/2 font-mono text-[12px] font-medium leading-none tracking-[0.04em] opacity-50"
+          className="absolute left-1/2 -translate-x-1/2 font-mono text-[12px] font-medium leading-none tracking-[0.04em] opacity-75"
         >
           {title}
         </span>
@@ -120,8 +125,16 @@ export default function Terminal({
               key={i}
               className={`flex min-h-[1.75em] gap-[0.7em] whitespace-pre-wrap break-words ${LINE[row.kind]} ${shown ? '' : 'invisible'}`}
             >
-              {row.kind === 'cmd' && <span className="text-[var(--term-accent)]">{prompt}</span>}
-              {row.kind === 'ok' && <span className="text-[var(--term-accent)]">✓</span>}
+              {row.kind === 'cmd' && (
+                <span className="text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#ece8df)_68%,var(--term-accent)))]">
+                  {prompt}
+                </span>
+              )}
+              {row.kind === 'ok' && (
+                <span className="text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#ece8df)_68%,var(--term-accent)))]">
+                  ✓
+                </span>
+              )}
               <span>{text}</span>
               {caret && (
                 <span

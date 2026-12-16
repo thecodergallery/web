@@ -215,7 +215,7 @@ export default function BlogGrid({
           {allLabel && (
             <a
               data-bl-all=""
-              className="inline-flex items-center gap-[10px] text-[color:var(--bl-accent)] [font-size:15px] font-semibold no-underline"
+              className="inline-flex items-center gap-[10px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--bl-fg)_68%,var(--bl-accent)))] [font-size:15px] font-semibold no-underline"
               href={allHref}
             >
               {allLabel}
@@ -304,7 +304,7 @@ export default function BlogGrid({
                     </h3>
                     <span
                       data-bl-read=""
-                      className="inline-flex items-center gap-[8px] mt-[auto] text-[color:var(--bl-accent)] [font-size:14px] font-semibold"
+                      className="inline-flex items-center gap-[8px] mt-[auto] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--bl-fg)_68%,var(--bl-accent)))] [font-size:14px] font-semibold"
                     >
                       Read
                       <span aria-hidden="true">→</span>

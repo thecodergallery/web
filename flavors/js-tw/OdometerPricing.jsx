@@ -4,7 +4,7 @@ const STYLES = `[data-odometer-pricing]{--op-bg:var(--cg-bg, #121210);--op-fg:va
 [data-odometer-pricing][data-theme=light]{--op-bg:var(--cg-bg, #f1ebff);--op-fg:var(--cg-fg, #301c42);--op-muted:var(--cg-muted, rgba(18,18,16,.62));--op-line:var(--cg-border, rgba(18,18,16,.1));--op-card:var(--cg-card, #fbfaf6)}
 @container (min-width:760px){[data-op-plans]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;max-width:none}}
 [data-op-plan]{--op-pfg:var(--op-fg);--op-pmuted:var(--op-muted);--op-pline:var(--op-line)}
-[data-op-plan][data-featured]{--op-pfg:var(--cg-ink, #121210);--op-pmuted:rgba(18,18,16,.66);--op-pline:rgba(18,18,16,.14)}
+[data-op-plan][data-featured]{--op-pfg:var(--cg-ink, #121210);--op-pmuted:rgba(18,18,16,0.82);--op-pline:rgba(18,18,16,.14)}
 [data-op-switch][data-yearly] [data-op-thumb]{transform:translateX(100%)}
 [data-op-col]{transition:width .5s cubic-bezier(.3,.7,.2,1),opacity .3s}
 [data-op-wheel]{transform:translateY(calc(var(--op-d) * -1em));transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--op-i) * 70ms)}

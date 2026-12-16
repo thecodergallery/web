@@ -145,7 +145,7 @@
 }
 
 .faq-stack__item[data-open] .faq-stack__num {
-  color: var(--fs-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--fs-fg) 68%,var(--fs-accent)));
 }
 
 .faq-stack__question {

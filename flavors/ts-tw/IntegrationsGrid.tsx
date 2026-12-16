@@ -138,7 +138,7 @@ export default function IntegrationsGrid({
           {linkLabel && (
             <a
               data-ig-link=""
-              className="inline-flex items-center gap-[10px] mt-[6px] text-[color:var(--ig-accent)] [font-size:15px] font-semibold no-underline"
+              className="inline-flex items-center gap-[10px] mt-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ig-fg)_68%,var(--ig-accent)))] [font-size:15px] font-semibold no-underline"
               href={linkHref}
             >
               {linkLabel}

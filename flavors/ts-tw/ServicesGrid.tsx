@@ -18,8 +18,8 @@ const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(-
 [data-sg-card][data-featured] [data-sg-badge]{border-color:rgba(18,18,16,0.2);background:rgba(18,18,16,0.08);color:var(--sg-ink)}
 [data-sg-card][data-featured] [data-sg-desc]{color:rgba(18,18,16,0.72)}
 [data-sg-card][data-featured] [data-sg-tick]{stroke:var(--sg-ink)}
-[data-sg-card][data-featured] [data-sg-from]{color:rgba(18,18,16,0.62)}
-[data-sg-card][data-featured] [data-sg-duration]{color:rgba(18,18,16,0.62)}
+[data-sg-card][data-featured] [data-sg-from]{color:rgba(18,18,16,0.82)}
+[data-sg-card][data-featured] [data-sg-duration]{color:rgba(18,18,16,0.82)}
 [data-sg-card]:hover [data-sg-arrow]{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
 [data-sg-card]:hover [data-sg-arrow-icon]{transform:rotate(45deg)}
 [data-sg-card][data-featured] [data-sg-arrow]{border-color:var(--sg-ink);background:var(--sg-ink);color:var(--sg-accent)}

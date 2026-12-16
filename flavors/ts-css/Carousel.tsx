@@ -35,7 +35,7 @@ export default function Carousel({
   if (!count) return null;
   const move = (delta: number) => setIndex((i) => (i + delta + count) % count);
   const slide = slides[current];
-  const ink = 'var(--cg-accent, ' + accent + ')';
+  const ink = 'var(--cg-accent-text, color-mix(in srgb, currentColor 68%, var(--cg-accent, ' + accent + ')))';
   return (
     <section
       aria-roledescription="carousel"

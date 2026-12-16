@@ -166,7 +166,7 @@ export default function AnnouncementBar({
                 {m.linkLabel && (
                   <a
                     data-ab-link=""
-                    className="inline-flex items-center gap-[6px] flex-none text-[color:var(--ab-accent)] font-semibold no-underline whitespace-nowrap"
+                    className="inline-flex items-center gap-[6px] flex-none text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ab-fg)_68%,var(--ab-accent)))] font-semibold no-underline whitespace-nowrap"
                     href={m.href || '#'}
                     tabIndex={n === i ? 0 : -1}
                   >
@@ -188,7 +188,7 @@ export default function AnnouncementBar({
             >
               <span className="mr-[4px] text-[color:var(--ab-muted)] tracking-[0.06em] uppercase">{endsLabel}</span>
               {clock.map((c) => (
-                <span key={c.u} className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--ab-accent)]">
+                <span key={c.u} className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ab-fg)_68%,var(--ab-accent)))]">
                   {pad(c.v)}
                   <span className="ml-[1px] text-[color:var(--ab-muted)]">{c.u}</span>
                 </span>

@@ -39,7 +39,7 @@
   transform: translateX(-50%);
   font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: 0.04em;
-  opacity: 0.5;
+  opacity: 0.75;
 }
 
 .terminal__sr {
@@ -75,13 +75,13 @@
 }
 
 .terminal__line--dim {
-  opacity: 0.45;
+  opacity: 0.72;
 }
 
 .terminal__prompt,
 .terminal__tick,
 .terminal__line--ok {
-  color: var(--term-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--cg-fg,#ece8df) 68%,var(--term-accent)));
 }
 
 .terminal__caret {

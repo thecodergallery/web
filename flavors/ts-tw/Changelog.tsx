@@ -216,7 +216,7 @@ export default function Changelog({
                       }}
                     >
                       <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:14px] font-semibold">v{r.version}</span>
-                      <span className="[font-size:12px] opacity-[0.8]">{r.date}</span>
+                      <span className="[font-size:12px] opacity-[0.94]">{r.date}</span>
                     </button>
                   </li>
                 ))}

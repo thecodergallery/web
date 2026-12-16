@@ -150,7 +150,7 @@
 
 .odometer-pricing__plan[data-featured] {
   --op-pfg: var(--cg-ink, #121210);
-  --op-pmuted: rgba(18, 18, 16, 0.66);
+  --op-pmuted:rgba(18,18,16,0.82);
   --op-pline: rgba(18, 18, 16, 0.14);
   border-color: var(--op-accent);
   background: var(--op-accent);

@@ -120,7 +120,7 @@
   border: 1px solid var(--st-line);
   border-radius: 20px;
   background: var(--st-card);
-  opacity: 0.42;
+  opacity:1;
   transform: translateY(10px);
   transition:
     opacity 0.5s,
@@ -146,7 +146,7 @@
 }
 
 .scroll-timeline__entry[data-on] .scroll-timeline__date {
-  color: var(--st-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--st-fg) 68%,var(--st-accent)));
 }
 
 .scroll-timeline__entry-title {

@@ -62,7 +62,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 6px;
-  color: var(--ig-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--ig-fg) 68%,var(--ig-accent)));
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;

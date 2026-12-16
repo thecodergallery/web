@@ -338,7 +338,7 @@
 }
 
 .services-grid__card[data-featured] .services-grid__from {
-  color: rgba(18, 18, 16, 0.62);
+  color:rgba(18,18,16,0.82);
 }
 
 .services-grid__duration {
@@ -349,7 +349,7 @@
 }
 
 .services-grid__card[data-featured] .services-grid__duration {
-  color: rgba(18, 18, 16, 0.62);
+  color:rgba(18,18,16,0.82);
 }
 
 .services-grid__arrow {

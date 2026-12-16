@@ -4,7 +4,7 @@ const STYLES = `[data-faq-stack]{--fs-bg:var(--cg-bg, #121210);--fs-fg:var(--cg-
 [data-faq-stack][data-theme=light]{--fs-bg:var(--cg-bg, #f1f6ef);--fs-fg:var(--cg-fg, #172b1a);--fs-muted:var(--cg-muted, rgba(18,18,16,.62));--fs-line:var(--cg-border, rgba(18,18,16,.12))}
 [data-fs-title]{font-size:clamp(1.75rem,9cqi,2.6rem);text-wrap:balance}
 @container (min-width:720px){[data-fs-inner]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}[data-fs-head]{position:sticky;top:40px}[data-fs-title]{font-size:clamp(2.2rem,5.2cqi,3.75rem)}}
-[data-fs-item][data-open] [data-fs-num]{color:var(--fs-accent)}
+[data-fs-item][data-open] [data-fs-num]{color:var(--cg-accent-text,color-mix(in srgb,var(--fs-fg) 68%,var(--fs-accent)))}
 [data-fs-icon]{transition:background-color .3s,border-color .3s,transform .4s cubic-bezier(.3,.7,.2,1)}
 [data-fs-icon] i{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
 [data-fs-icon] i+i{transform:rotate(90deg)}

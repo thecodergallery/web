@@ -105,7 +105,7 @@
   align-items: center;
   gap: 6px;
   flex: none;
-  color: var(--ab-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--ab-fg) 68%,var(--ab-accent)));
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -140,7 +140,7 @@
   padding: 3px 6px;
   border: 1px solid var(--ab-line);
   border-radius: 6px;
-  color: var(--ab-accent);
+  color: var(--cg-accent-text,color-mix(in srgb,var(--ab-fg) 68%,var(--ab-accent)));
 }
 
 .announcement-bar__unit-name {

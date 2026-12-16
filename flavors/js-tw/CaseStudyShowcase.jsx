@@ -118,7 +118,7 @@ function Card({ c, i, total, readLabel }) {
         )}
         {c.href && (
           <a
-            className="inline-flex self-start items-center gap-[10px] mt-[auto] pt-[6px] text-[color:var(--csh-accent)] [font-size:15px] font-semibold no-underline"
+            className="inline-flex self-start items-center gap-[10px] mt-[auto] pt-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--csh-fg)_68%,var(--csh-accent)))] [font-size:15px] font-semibold no-underline"
             href={c.href}
           >
             {readLabel}
@@ -152,7 +152,7 @@ function Card({ c, i, total, readLabel }) {
               <i />
               <span
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                className="flex-1 ml-[8px] p-[3px_10px] rounded-full bg-[#fbfaf7] font-mono [font-size:11px] [color:rgba(18,18,16,0.55)]"
+                className="flex-1 ml-[8px] p-[3px_10px] rounded-full bg-[#fbfaf7] font-mono [font-size:11px] [color:rgba(18,18,16,0.72)]"
               >
                 {c.url ?? c.client.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com'}
               </span>
