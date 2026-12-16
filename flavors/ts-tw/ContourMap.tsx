@@ -101,10 +101,10 @@ export default function ContourMap({
         ctx.beginPath();
         for (let j = 0; j < rows - 1; j++) {
           for (let i = 0; i < cols - 1; i++) {
-            const a = field[j * cols + i];
-            const b = field[j * cols + i + 1];
-            const c = field[(j + 1) * cols + i + 1];
-            const d = field[(j + 1) * cols + i];
+            const a = field[j * cols + i]!;
+            const b = field[j * cols + i + 1]!;
+            const c = field[(j + 1) * cols + i + 1]!;
+            const d = field[(j + 1) * cols + i]!;
             const k = (a > th ? 8 : 0) | (b > th ? 4 : 0) | (c > th ? 2 : 0) | (d > th ? 1 : 0);
             if (k === 0 || k === 15) continue;
             const x0 = i * cell;
@@ -115,11 +115,11 @@ export default function ContourMap({
               if (e === 2) return [x0 + ((th - d) / (c - d)) * cell, y0 + cell];
               return [x0, y0 + ((th - a) / (d - a)) * cell];
             };
-            for (const [e1, e2] of CASES[k]) {
+            for (const [e1, e2] of CASES[k]!) {
               const p = edge(e1);
               const q = edge(e2);
-              ctx.moveTo(p[0], p[1]);
-              ctx.lineTo(q[0], q[1]);
+              ctx.moveTo(p[0]!, p[1]!);
+              ctx.lineTo(q[0]!, q[1]!);
             }
           }
         }
@@ -172,7 +172,7 @@ export default function ContourMap({
     wrap.addEventListener('pointerleave', onLeave);
 
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible = e!.isIntersecting;
       if (visible) start();
     });
     io.observe(wrap);

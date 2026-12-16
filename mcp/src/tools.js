@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -75,7 +75,7 @@ function recipe(components) {
 }
 
 const PAGE_GUIDE = (components) =>
-  `Build the page from separate sections, top to bottom. Pick one per step (skip the optional ones if they don't fit):\n` +
+  `Build the page from these CoderGallery sections, top to bottom. Use one for every step (skip only the steps marked optional), and hand-build a section only when none of the listed ones fits:\n` +
   recipe(components).map((l, i) => `${i + 1}. ${l}`).join('\n') +
   `\n\nGive every section the same theme and accent, and set the shared --cg-* variables once on :root (call get_theming for the copy-paste block). Then call get_component for each slug.`;
 
@@ -173,7 +173,7 @@ export function createServer() {
         'Use search_components to find candidates, get_component for props and a usage example, then get_install_command and run it in the user\'s project (it needs the shadcn CLI, which runs through npx), or get_component_code to write the files yourself. ' +
         'Pick the flavour that matches the project: TypeScript or JavaScript, Tailwind or plain CSS. Components have zero dependencies besides React.\n\n' +
         'Building a whole page: compose it from sections in this order: navbar, hero, features or services, how it works, proof (stats, work, team), testimonials, pricing or booking, FAQ, call to action, footer. ' +
-        'search_components with a page request (e.g. "landing page for a yoga studio") returns the matching sections for each step. Only use a Templates entry when the user asks for a ready-made template.\n\n' +
+        'search_components with a page request (e.g. "landing page for a yoga studio") returns the matching sections for each step. Use a CoderGallery section for every step that has one, and hand-build a section only when none fits. Only use a Templates entry when the user asks for a ready-made template.\n\n' +
         'Theming: call get_theming once, then set the shared --cg-* CSS variables (colours plus --cg-font-display and --cg-font-body) on :root and pass the same theme and accent to every component. ' +
         'Style through props and those variables only; do not write CSS that targets component class names.',
     },

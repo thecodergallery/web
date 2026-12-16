@@ -226,7 +226,7 @@ export default function BentoFeatures({
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !window.matchMedia('(hover: none)').matches) return;
-    const io = new IntersectionObserver(([e]) => setTouchOn(e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => setTouchOn(e!.isIntersecting), { threshold: 0.2 });
     io.observe(root);
     return () => io.disconnect();
   }, []);

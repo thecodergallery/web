@@ -57,8 +57,8 @@ export default function ElasticLetters({
           y += n.offsetTop;
           n = n.offsetParent as HTMLElement | null;
         }
-        s[i].cx = x;
-        s[i].cy = y;
+        s[i]!.cx = x;
+        s[i]!.cy = y;
       });
     };
 
@@ -67,7 +67,7 @@ export default function ElasticLetters({
       const { radius, strength, stiffness, damping } = opts.current;
       let moving = false;
       els.forEach((el, i) => {
-        const p = s[i];
+        const p = s[i]!;
         let tx = 0;
         let ty = 0;
         if (mouse.on) {

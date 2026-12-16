@@ -86,7 +86,7 @@ export default function VideoHero({
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
   const count = images.length;
-  const image = images[slide % (count || 1)];
+  const image = images[slide % (count || 1)]!;
   useEffect(() => {
     if (count < 2 || !slideshow || paused || film) return;
     const timer = setInterval(() => setSlide(i => (i + 1) % count), Math.max(1, interval));

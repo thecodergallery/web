@@ -19,7 +19,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
       const i = CHARSET.indexOf(cur);
       const jump = i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       setPrev(cur);
-      setCur(jump ? target : CHARSET[(i + 1) % CHARSET.length]);
+      setCur(jump ? target : CHARSET[(i + 1) % CHARSET.length]!);
       setN((x) => x + 1);
     }, stepMs);
     return () => clearTimeout(id);
@@ -125,11 +125,11 @@ export default function DepartureBoardHero({
   const [time, setTime] = useState('');
   const list = words.length ? words.map((w) => String(w).toUpperCase()) : [''];
   const size = Math.max(...list.map((w) => w.length));
-  const word = list[index % list.length];
+  const word = list[index % list.length]!;
   const shown = (active ? word : '').padEnd(size, ' ').slice(0, size);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setActive(true), { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => e!.isIntersecting && setActive(true), { threshold: 0.25 });
     if (ref.current) io.observe(ref.current);
     const tick = () => setTime(clock());
     const first = setTimeout(tick);

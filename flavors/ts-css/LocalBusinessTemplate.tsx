@@ -101,7 +101,7 @@ function Pic({ id, alt, max = 2000, sizes = '100vw', eager = false, className = 
   return (
     <img style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
       className={className}
-      src={photo(id, widths[widths.length - 1])}
+      src={photo(id, widths[widths.length - 1]!)}
       srcSet={widths.map((w) => `${photo(id, w)} ${w}w`).join(', ')}
       sizes={sizes}
       alt={alt}
@@ -250,13 +250,13 @@ function openState(now: Date | null) {
   if (!now) return { open: false, line: 'Open Tuesday to Sunday' };
   const day = now.getDay();
   const t = now.getHours() + now.getMinutes() / 60;
-  const today = HOURS[day];
+  const today = HOURS[day]!;
   if (today.open !== null && today.close !== null && t >= today.open && t < today.close) {
     return { open: true, line: `Open now · until ${clockHour(today.close)}` };
   }
   if (today.open !== null && t < today.open) return { open: false, line: `Closed · opens ${clockHour(today.open)} today` };
   for (let i = 1; i <= 7; i++) {
-    const next = HOURS[(day + i) % 7];
+    const next = HOURS[(day + i) % 7]!;
     if (next.open !== null) {
       const when = i === 1 ? 'tomorrow' : next.day;
       return { open: false, line: `Closed · opens ${when} at ${clockHour(next.open)}` };
@@ -269,12 +269,12 @@ function openState(now: Date | null) {
 function inkOn(hex: string) {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#14110d';
-  const full = m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1];
+  const full = m[1]!.length === 3 ? m[1]!.replace(/./g, (c) => c + c) : m[1];
   const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(full.slice(i, i + 2), 16) / 255;
+    const c = parseInt(full!.slice(i, i + 2), 16) / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.32 ? '#14110d' : '#fbf6ee';
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! > 0.32 ? '#14110d' : '#fbf6ee';
 }
 
 function useFonts(on: boolean) {
@@ -430,7 +430,7 @@ function CountUp({ value, from = 0, suffix = '' }: { value: number; from?: numbe
     let raf = 0;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        if (!e!.isIntersecting) return;
         io.disconnect();
         const start = performance.now();
         const tick = (t: number) => {
@@ -609,7 +609,7 @@ export default function LocalBusinessTemplate({
   const days = now
     ? Array.from({ length: 10 }, (_, i) => {
         const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-        const h = HOURS[d.getDay()];
+        const h = HOURS[d.getDay()]!;
         const times: string[] = [];
         if (h.open !== null && h.close !== null) {
           const soonest = now.getHours() + now.getMinutes() / 60 + 1;
@@ -651,8 +651,8 @@ export default function LocalBusinessTemplate({
     e.currentTarget.style.setProperty('--lb-ty', '0');
   };
 
-  const dishes = MENU[tab];
-  const active = dishes[Math.min(dish, dishes.length - 1)];
+  const dishes = MENU[tab!]!;
+  const active = dishes[Math.min(dish, dishes.length - 1)]!;
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
   const [year, setYear] = useState(2026);
   useEffect(() => {
@@ -902,12 +902,12 @@ export default function LocalBusinessTemplate({
                 }}
               >
                 {name}
-                <sup>{MENU[name].length}</sup>
+                <sup>{MENU[name]!.length}</sup>
               </button>
             ))}
           </div>
           <div className="lb-menu__body">
-            <ol className="lb-menu__list" id="lb-menu-panel" role="tabpanel" aria-labelledby={tabId(tab)} key={tab}>
+            <ol className="lb-menu__list" id="lb-menu-panel" role="tabpanel" aria-labelledby={tabId(tab!)} key={tab}>
               {dishes.map((d, i) => (
                 <li
                   key={d.name}
@@ -1229,7 +1229,7 @@ export default function LocalBusinessTemplate({
                   <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-info__title">Hours</h3>
                   <ul className="lb-hours">
                     {[1, 2, 3, 4, 5, 6, 0].map((i) => {
-                      const h = HOURS[i];
+                      const h = HOURS[i]!;
                       return (
                         <li key={h.day} data-today={i === today ? '' : undefined}>
                           <span>{h.day.slice(0, 3)}</span>

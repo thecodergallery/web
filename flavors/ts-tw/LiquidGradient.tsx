@@ -117,7 +117,7 @@ export default function LiquidGradient({
     window.addEventListener('pointermove', onMove);
 
     let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => (visible = e!.isIntersecting));
     io.observe(wrap);
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -141,9 +141,9 @@ export default function LiquidGradient({
         gl.uniform1f(U.time, t);
         gl.uniform2f(U.mouse, o.interactive ? mouse.x : 0.5, o.interactive ? mouse.y : 0.5);
         gl.uniform1f(U.grain, o.grain);
-        gl.uniform3fv(U.c1, c1);
-        gl.uniform3fv(U.c2, c2 || c1);
-        gl.uniform3fv(U.c3, c3 || c1);
+        gl.uniform3fv(U.c1, c1!);
+        gl.uniform3fv(U.c2, c2 || c1!);
+        gl.uniform3fv(U.c3, c3 || c1!);
         gl.uniform3fv(U.bg, hexToRgb(tokens.getPropertyValue('--cg-bg').trim() || o.background));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }

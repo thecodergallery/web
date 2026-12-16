@@ -94,7 +94,7 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
     let raf = 0;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        if (!e!.isIntersecting) return;
         io.disconnect();
         const t0 = performance.now();
         const step = (now: number) => {

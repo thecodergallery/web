@@ -335,7 +335,7 @@ function useFonts(on: boolean) {
 function textOn(hex: string) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#ffffff';
-  const n = parseInt(m[1], 16);
+  const n = parseInt(m[1]!, 16);
   const lin = (c: number) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -353,7 +353,7 @@ function clock(m: number) {
 /** Minutes from midnight for a slot like "1:30" (times before 8 are afternoon). */
 function slotMinutes(slot: string) {
   const [h, m] = slot.split(':').map(Number);
-  return (h < 8 ? h + 12 : h) * 60 + m;
+  return (h! < 8 ? h! + 12 : h!) * 60 + m!;
 }
 function slotLabel(slot: string) {
   return clock(slotMinutes(slot));
@@ -522,7 +522,7 @@ function Count({
     const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        if (!e!.isIntersecting) return;
         io.disconnect();
         let begin = -1;
         const tick = (t: number) => {
@@ -602,7 +602,7 @@ function gumPath() {
   const papilla = 56;
   let d = GUM_TOP;
   for (let i = TEETH.length - 1; i >= 0; i--) {
-    const t = TEETH[i];
+    const t = TEETH[i]!;
     const startX = i === TEETH.length - 1 ? 404 : t.x + t.w + 2;
     const endX = i === 0 ? 0 : t.x - 2;
     const startY = i === TEETH.length - 1 ? edge : papilla;
@@ -663,7 +663,7 @@ export default function DentalClinicTemplate({
   const [plan, setPlan] = useState(false);
   const [dayKey, setDayKey] = useState('');
   const [slot, setSlot] = useState('');
-  const [visitReason, setVisitReason] = useState(REASONS[0].key);
+  const [visitReason, setVisitReason] = useState(REASONS[0]!.key);
   const [sent, setSent] = useState('');
   const clinic = useClinicClock();
   useFonts(fonts);
@@ -704,7 +704,7 @@ export default function DentalClinicTemplate({
 
   const shade = Math.max(0, start - Math.round((days / 14) * 8));
   const lighter = start - shade;
-  const picked = REASONS[reason];
+  const picked = REASONS[reason]!;
 
   const bookThis = () => {
     setVisitReason(picked.key);
@@ -1028,12 +1028,12 @@ export default function DentalClinicTemplate({
             </label>
           </div>
           <div className="dental-template__shade-view">
-            <Teeth hex={SHADES[shade].hex} name={SHADES[shade].name} />
+            <Teeth hex={SHADES[shade]!.hex} name={SHADES[shade]!.name} />
             <div className="dental-template__shade-result" aria-live="polite">
               <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__shade-names">
-                <span>{SHADES[start].name}</span>
+                <span>{SHADES[start]!.name}</span>
                 <span aria-hidden="true">→</span>
-                <strong>{SHADES[shade].name}</strong>
+                <strong>{SHADES[shade]!.name}</strong>
               </p>
               <p>
                 {lighter > 0
@@ -1242,7 +1242,7 @@ export default function DentalClinicTemplate({
                               setSlot('');
                             }}
                           >
-                            <span>{d.offset < 2 ? dayName(d) : DAY_NAMES[d.weekday].slice(0, 3)}</span>
+                            <span>{d.offset < 2 ? dayName(d) : DAY_NAMES[d.weekday]!.slice(0, 3)}</span>
                             <strong>{d.date}</strong>
                             <span>{d.month}</span>
                           </button>

@@ -96,7 +96,7 @@ function Pic({ id, alt, max = 2000, sizes = '100vw', eager = false, className = 
   return (
     <img
       className={className}
-      src={photo(id, widths[widths.length - 1])}
+      src={photo(id, widths[widths.length - 1]!)}
       srcSet={widths.map((w) => `${photo(id, w)} ${w}w`).join(', ')}
       sizes={sizes}
       alt={alt}
@@ -313,12 +313,12 @@ const FONTS_URL =
 function inkOn(hex: string) {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#111111';
-  const full = m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1];
+  const full = m[1]!.length === 3 ? m[1]!.replace(/./g, (c) => c + c) : m[1];
   const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(full.slice(i, i + 2), 16) / 255;
+    const c = parseInt(full!.slice(i, i + 2), 16) / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.36 ? '#111111' : '#ffffff';
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! > 0.36 ? '#111111' : '#ffffff';
 }
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -487,7 +487,7 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals
     let raf = requestAnimationFrame(() => setShown(0));
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        if (!e!.isIntersecting) return;
         io.disconnect();
         done.current = true;
         const start = performance.now();
@@ -751,7 +751,7 @@ export default function ConstructionTemplate({
   // The week counter follows the stage list, so it reads Wk 9 when Frame starts.
   const weekAt = PHASES.map((ph) => Number(ph.week.replace(/\D/g, '')));
   const stageAt = Math.min(rise.progress * PHASES.length - phase, 1);
-  const week = Math.round(phase < PHASES.length - 1 ? weekAt[phase] + stageAt * (weekAt[phase + 1] - weekAt[phase]) : weekAt[phase]);
+  const week = Math.round(phase < PHASES.length - 1 ? weekAt[phase]! + stageAt * (weekAt[phase + 1]! - weekAt[phase]!) : weekAt[phase]!);
 
   // Drawing-to-built slider
   const planFrame = useRef<HTMLDivElement>(null);
@@ -782,8 +782,8 @@ export default function ConstructionTemplate({
   const [finish, setFinish] = useState(1);
   const [start, setStart] = useState(0);
   const [sent, setSent] = useState<string | null>(null);
-  const type = JOB_TYPES[job];
-  const factor = FINISHES[finish].factor;
+  const type = JOB_TYPES[job]!;
+  const factor = FINISHES[finish]!.factor;
   const low = area * type.rate[0] * factor;
   const high = area * type.rate[1] * factor;
   const weeks = Math.round(type.pace[1] + (area / 1000) * type.pace[0] * (0.85 + factor * 0.15));
@@ -1239,7 +1239,7 @@ export default function ConstructionTemplate({
               <Pic key={q.name} id={q.photo} alt={quote === i ? q.alt : ''} max={1400} sizes="(min-width: 900px) 32vw, 100vw" className={`ct-pic${quote === i ? ' ct-is-on' : ''}`} />
             ))}
             <Corners />
-            <span className="ct-words__tag">{QUOTES[quote].role.split(', ')[1]}</span>
+            <span className="ct-words__tag">{QUOTES[quote]!.role.split(', ')[1]}</span>
           </div>
           <div className="ct-words__nav">
             {QUOTES.map((q, i) => (

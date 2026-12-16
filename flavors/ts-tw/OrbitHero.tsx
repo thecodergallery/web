@@ -104,8 +104,8 @@ export default function OrbitHero({
   const rings: { label: string; icon?: string }[][] = [[], [], []];
   let r = 0;
   for (const it of items) {
-    while (r < 2 && rings[r].length >= RINGS[r]) r++;
-    rings[r].push(typeof it === 'string' ? { label: it } : it);
+    while (r < 2 && rings[r]!.length >= RINGS[r]!) r++;
+    rings[r]!.push(typeof it === 'string' ? { label: it } : it);
   }
   const btn =
     'inline-flex h-[50px] items-center rounded-full border px-6 text-[15px] font-medium no-underline transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--oh-accent)]';

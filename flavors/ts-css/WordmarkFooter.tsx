@@ -98,11 +98,11 @@ export default function WordmarkFooter({
       raf = 0;
       let moving = false;
       els.forEach((el, i) => {
-        now[i] += (want[i] - now[i]) * 0.16;
-        if (Math.abs(want[i] - now[i]) > 0.002) moving = true;
-        else now[i] = want[i];
-        el.style.setProperty('--wf-up', now[i].toFixed(3));
-        el.style.setProperty('--wf-t', `${Math.round((now[i] / (liftRef.current || 1)) * 100)}%`);
+        now[i]! += (want[i]! - now[i]!) * 0.16;
+        if (Math.abs(want[i]! - now[i]!) > 0.002) moving = true;
+        else now[i] = want[i]!;
+        el.style.setProperty('--wf-up', now[i]!.toFixed(3));
+        el.style.setProperty('--wf-t', `${Math.round((now[i]! / (liftRef.current || 1)) * 100)}%`);
       });
       if (moving) raf = requestAnimationFrame(tick);
     };
@@ -140,8 +140,8 @@ export default function WordmarkFooter({
       });
     };
     const ro = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width === lastWidth) return;
-      lastWidth = entry.contentRect.width;
+      if (entry!.contentRect.width === lastWidth) return;
+      lastWidth = entry!.contentRect.width;
       schedule();
     });
     document.fonts?.ready.then(schedule);

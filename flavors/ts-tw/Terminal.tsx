@@ -63,7 +63,7 @@ export default function Terminal({
   const [still, setStill] = useState(false);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setActive(true), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => e!.isIntersecting && setActive(true), { threshold: 0.35 });
     if (ref.current) io.observe(ref.current);
     const id = setTimeout(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches));
     return () => {
@@ -82,7 +82,7 @@ export default function Terminal({
           setChars(0);
         }, 2600);
     } else {
-      const row = parse(lines[line]);
+      const row = parse(lines[line]!);
       if (row.kind === 'cmd' && chars < row.text.length) {
         id = setTimeout(() => setChars((c) => c + 1), typeSpeed * (0.6 + Math.random() * 0.8));
       } else {

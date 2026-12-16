@@ -519,7 +519,7 @@ export default function AgencyTemplate({
     return () => cancelAnimationFrame(frame);
   }, []);
   const words = STATEMENT.split(' ');
-  const q = QUOTES[quote];
+  const q = QUOTES[quote]!;
   const step = (d: number) => setQuote((i) => (i + d + QUOTES.length) % QUOTES.length);
   const pad = (n: number) => String(n).padStart(2, '0');
   const links = [
@@ -573,7 +573,7 @@ export default function AgencyTemplate({
             className="[width:7px] [height:7px] rounded-full [background:var(--ag-accent)] [animation:ag-pulse_2.4s_ease-in-out_infinite]"
             aria-hidden="true"
           />
-          {OFFICES[0].city} {time(OFFICES[0].zone)}
+          {OFFICES[0]!.city} {time(OFFICES[0]!.zone)}
         </span>
         <a
           data-ag-cta=""
@@ -968,7 +968,7 @@ export default function AgencyTemplate({
               />
             ))}
             <span className="absolute [left:16px] [bottom:16px] [padding:7px_14px] rounded-full [background:rgb(0_0_0_/_0.4)] [color:#fff] [font-size:13px] font-medium [-webkit-backdrop-filter:blur(10px)] [backdrop-filter:blur(10px)]">
-              {pad(service + 1)} / {pad(SERVICES.length)} · {SERVICES[service].name}
+              {pad(service + 1)} / {pad(SERVICES.length)} · {SERVICES[service]!.name}
             </span>
           </div>
         </div>

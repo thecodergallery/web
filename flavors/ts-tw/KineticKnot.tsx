@@ -66,9 +66,9 @@ function draw(ctx: CanvasRenderingContext2D, pitch: number, yaw: number, roll: n
     const shade = 0.73 + 0.27 * z;
     const g = ctx.createLinearGradient(-radius, 0, radius, 0);
     for (const [p, value] of stops) {
-      const f = shade * (0.95 + (value - 0.95) * (0.53 + 0.47 * Math.abs(light)));
+      const f = shade * (0.95 + (value! - 0.95) * (0.53 + 0.47 * Math.abs(light)));
       const glint = Math.max(f - 1, 0) * 166;
-      g.addColorStop(light < 0 ? p : 1 - p, `rgb(${red * f + glint} ${green * f + glint} ${blue * f + glint})`);
+      g.addColorStop(light < 0 ? p! : 1 - p!, `rgb(${red * f + glint} ${green * f + glint} ${blue * f + glint})`);
     }
     ctx.beginPath();
     ctx.ellipse(0, 0, radius, hypot(radius * ratio, 21 / count), 0, 0, PI * 2);
@@ -133,7 +133,7 @@ export default function KineticKnot({
       render();
     });
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry!.isIntersecting;
       start();
     });
     resize.observe(el);

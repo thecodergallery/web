@@ -47,9 +47,9 @@ export default function CardStack({
     if (leaving || n < 2) return;
     const len = Math.hypot(dx, dy) || 1;
     setDrag(null);
-    setLeaving({ i: top, x: (dx / len) * 520, y: (dy / len) * 520 });
+    setLeaving({ i: top!, x: (dx / len) * 520, y: (dy / len) * 520 });
     timer.current = setTimeout(() => {
-      setOrder((o) => [...o.slice(1), o[0]]);
+      setOrder((o) => [...o.slice(1), o[0]!]);
       setLeaving(null);
     }, 320);
   };

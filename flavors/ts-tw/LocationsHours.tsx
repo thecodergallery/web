@@ -71,14 +71,14 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 
 const toMin = (t: string) => {
   const [h, m] = t.split(':').map(Number);
-  return h * 60 + (m || 0);
+  return h! * 60 + (m || 0);
 };
 
 const fmt = (t: string, twelve: boolean) => {
   if (!twelve) return t;
   const [h, m] = t.split(':').map(Number);
-  const hh = h % 12 || 12;
-  return `${hh}${m ? `:${String(m).padStart(2, '0')}` : ''}${h < 12 || h === 24 ? 'am' : 'pm'}`;
+  const hh = h! % 12 || 12;
+  return `${hh}${m ? `:${String(m).padStart(2, '0')}` : ''}${h! < 12 || h === 24 ? 'am' : 'pm'}`;
 };
 
 // what to say about a place right now: open until, or when it opens next
@@ -88,15 +88,15 @@ function status(hours: (string | null)[], now: Date, days: string[], twelve: boo
   const span = hours[today];
   if (span) {
     const [a, b] = span.split('-');
-    if (mins >= toMin(a) && mins < toMin(b)) return { open: true, text: `${openLabel}, closes at ${fmt(b, twelve)}` };
-    if (mins < toMin(a)) return { open: false, text: `${closedLabel}, opens today at ${fmt(a, twelve)}` };
+    if (mins >= toMin(a!) && mins < toMin(b!)) return { open: true, text: `${openLabel}, closes at ${fmt(b!, twelve)}` };
+    if (mins < toMin(a!)) return { open: false, text: `${closedLabel}, opens today at ${fmt(a!, twelve)}` };
   }
   for (let i = 1; i <= 7; i++) {
     const d = (today + i) % 7;
     const next = hours[d];
     if (next) {
       const when = i === 1 ? 'tomorrow' : days[d];
-      return { open: false, text: `${closedLabel}, opens ${when} at ${fmt(next.split('-')[0], twelve)}` };
+      return { open: false, text: `${closedLabel}, opens ${when} at ${fmt(next.split('-')[0]!, twelve)}` };
     }
   }
   return { open: false, text: closedLabel };

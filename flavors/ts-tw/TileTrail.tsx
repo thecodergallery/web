@@ -86,7 +86,7 @@ export default function TileTrail({
         const k = 1 - age;
         const inset = gap / 2 + age * cellSize * 0.18; // tiles shrink a little as they fade
         ctx.globalAlpha = k * k * 0.9;
-        ctx.fillRect(i * cellSize + inset, j * cellSize + inset, cellSize - inset * 2, cellSize - inset * 2);
+        ctx.fillRect(i! * cellSize + inset, j! * cellSize + inset, cellSize - inset * 2, cellSize - inset * 2);
       }
       ctx.globalAlpha = 1;
     };

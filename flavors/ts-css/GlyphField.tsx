@@ -73,7 +73,7 @@ export default function GlyphField({
       const ox = (w - cols * cell) / 2 + cell / 2;
       const oy = (h - rows * cell) / 2 + cell / 2;
       const s = t * speed;
-      for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t > 2.2) waves.splice(i, 1);
+      for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i]!.t > 2.2) waves.splice(i, 1);
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
           const x = ox + i * cell;
@@ -97,7 +97,7 @@ export default function GlyphField({
           }
           if (v <= 0.02) continue;
           const k = Math.min(set.length - 1, Math.floor(Math.min(1, v) * set.length));
-          const ch = set[k];
+          const ch = set[k]!;
           if (ch === ' ') continue;
           ctx.globalAlpha = Math.min(1, 0.2 + v * 0.8);
           ctx.fillText(ch, x, y);
@@ -139,7 +139,7 @@ export default function GlyphField({
 
     const local = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect();
-      return [e.clientX - r.left, e.clientY - r.top];
+      return [e.clientX - r.left, e.clientY - r.top] as [number, number];
     };
     const onMove = (e: PointerEvent) => {
       [mouse.x, mouse.y] = local(e);
@@ -162,7 +162,7 @@ export default function GlyphField({
     wrap.addEventListener('pointerdown', onDown);
 
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible = e!.isIntersecting;
       if (visible) start();
     });
     io.observe(wrap);

@@ -149,7 +149,7 @@ export default function BeforeAfterSlider({
     const keys = [from, 78, 22, from];
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        if (!e!.isIntersecting) return;
         io.disconnect();
         const t0 = performance.now();
         const dur = 2600;

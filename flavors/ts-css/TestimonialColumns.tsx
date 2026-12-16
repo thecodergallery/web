@@ -64,7 +64,7 @@ export default function TestimonialColumns({
   useEffect(() => {
     if (!root.current) return;
     const observer = new ResizeObserver(([entry]) => {
-      const { width } = entry.contentRect;
+      const { width } = entry!.contentRect;
       setCapacity(width < 640 ? 1 : width < 760 ? 2 : Infinity);
     });
     observer.observe(root.current);
@@ -72,7 +72,7 @@ export default function TestimonialColumns({
   }, []);
   const count = Math.max(1, Math.min(Math.floor(columns) || 1, capacity, testimonials.length));
   const cols: Testimonial[][] = Array.from({ length: count }, () => []);
-  testimonials.forEach((t, i) => cols[i % count].push(t));
+  testimonials.forEach((t, i) => cols[i % count]!.push(t));
 
   return (
     <section ref={root}

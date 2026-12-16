@@ -283,7 +283,7 @@ function useFonts(on: boolean) {
 function textOn(hex: string) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#ffffff';
-  const n = parseInt(m[1], 16);
+  const n = parseInt(m[1]!, 16);
   const lin = (c: number) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -953,9 +953,9 @@ export default function PortfolioTemplate({
           ))}
           <figcaption aria-live="polite">
             <b>
-              {pin + 1}. {DESK[pin].title}
+              {pin + 1}. {DESK[pin]!.title}
             </b>
-            {DESK[pin].text}
+            {DESK[pin]!.text}
           </figcaption>
         </figure>
         <div className="portfolio-template__about-text">

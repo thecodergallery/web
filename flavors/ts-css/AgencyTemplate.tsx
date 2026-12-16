@@ -413,7 +413,7 @@ export default function AgencyTemplate({
     return () => cancelAnimationFrame(frame);
   }, []);
   const words = STATEMENT.split(' ');
-  const q = QUOTES[quote];
+  const q = QUOTES[quote]!;
   const step = (d: number) => setQuote((i) => (i + d + QUOTES.length) % QUOTES.length);
   const pad = (n: number) => String(n).padStart(2, '0');
   const links = [
@@ -445,7 +445,7 @@ export default function AgencyTemplate({
         </nav>
         <span className="agency-template__clock">
           <span className="agency-template__clock-dot" aria-hidden="true" />
-          {OFFICES[0].city} {time(OFFICES[0].zone)}
+          {OFFICES[0]!.city} {time(OFFICES[0]!.zone)}
         </span>
         <a className="agency-template__cta" href="#contact">
           Start a project
@@ -676,7 +676,7 @@ export default function AgencyTemplate({
               />
             ))}
             <span className="agency-template__service-caption">
-              {pad(service + 1)} / {pad(SERVICES.length)} · {SERVICES[service].name}
+              {pad(service + 1)} / {pad(SERVICES.length)} · {SERVICES[service]!.name}
             </span>
           </div>
         </div>

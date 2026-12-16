@@ -81,7 +81,7 @@ export default function MorphingNavbar({
   const [width, setWidth] = useState(0);
   useEffect(() => {
     if (!rootRef.current || (mobileBreakpoint === 760 && showCtaOnMobile === undefined)) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    const observer = new ResizeObserver(([entry]) => setWidth(entry!.contentRect.width));
     observer.observe(rootRef.current);
     return () => observer.disconnect();
   }, [mobileBreakpoint, showCtaOnMobile]);

@@ -86,8 +86,8 @@ export default function OrbitHero({
   const rings: { label: string; icon?: string }[][] = [[], [], []];
   let r = 0;
   for (const it of items) {
-    while (r < 2 && rings[r].length >= RINGS[r]) r++;
-    rings[r].push(typeof it === 'string' ? { label: it } : it);
+    while (r < 2 && rings[r]!.length >= RINGS[r]!) r++;
+    rings[r]!.push(typeof it === 'string' ? { label: it } : it);
   }
 
   return (

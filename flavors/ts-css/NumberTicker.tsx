@@ -6,7 +6,7 @@ const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 /** 12480.5 -> "12,480.50" with your separator and number of decimals. */
 const format = (value: number, decimals: number, separator: string) => {
   const [int, frac] = Math.abs(value).toFixed(decimals).split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+$)/g, separator);
+  const grouped = int!.replace(/\B(?=(\d{3})+$)/g, separator);
   return frac ? `${grouped}.${frac}` : grouped;
 };
 
@@ -46,7 +46,7 @@ export default function NumberTicker({
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        if (e!.isIntersecting) {
           setShown(true);
           io.disconnect();
         }

@@ -94,7 +94,7 @@ export default function TerminalHero({
   const [chars, setChars] = useState(0); // letters typed of the current command
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setActive(true), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => e!.isIntersecting && setActive(true), { threshold: 0.3 });
     if (termRef.current) io.observe(termRef.current);
     const id = setTimeout(() => setStill(window.matchMedia('(prefers-reduced-motion: reduce)').matches));
     return () => {
@@ -112,7 +112,7 @@ export default function TerminalHero({
         setChars(0);
       }, 3200);
     } else {
-      const row = parse(lines[line]);
+      const row = parse(lines[line]!);
       if (row.kind === 'cmd' && chars < row.text.length) {
         id = setTimeout(() => setChars((c) => c + 1), typeSpeed * (0.6 + Math.random() * 0.8));
       } else {

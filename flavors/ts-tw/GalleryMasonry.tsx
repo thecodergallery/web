@@ -160,7 +160,7 @@ export default function GalleryMasonry({
 
   const step = (by: number) => {
     if (pos < 0 || !shown.length) return;
-    setOpen(shown[(pos + by + shown.length) % shown.length].i);
+    setOpen(shown[(pos + by + shown.length) % shown.length]!.i);
   };
 
   const current = open !== null ? images[open] : null;

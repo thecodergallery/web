@@ -78,9 +78,9 @@ export default function GlyphHero({
     for (let i = 255, seed = 7; i > 0; i--) {
       seed = (seed * 16807) % 2147483647;
       const j = seed % (i + 1);
-      [perm[i], perm[j]] = [perm[j], perm[i]];
+      [perm[i], perm[j]] = [perm[j]!, perm[i]!];
     }
-    const hash = (x: number, y: number, z: number) => perm[(perm[(perm[x & 255] + y) & 255] + z) & 255] / 255;
+    const hash = (x: number, y: number, z: number) => perm[(perm[(perm[x & 255]! + y) & 255]! + z) & 255]! / 255;
     const ease = (v: number) => v * v * (3 - 2 * v);
     const mix = (a: number, b: number, v: number) => a + (b - a) * v;
     const noise = (x: number, y: number, z: number) => {
@@ -140,7 +140,7 @@ export default function GlyphHero({
         actx.font = `${Math.round(px * 0.9)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
         actx.textAlign = 'center';
         actx.textBaseline = 'middle';
-        for (let i = 0; i < set.length; i++) actx.fillText(set[i], i * px + px / 2, px / 2 + px * 0.04);
+        for (let i = 0; i < set.length; i++) actx.fillText(set[i]!, i * px + px / 2, px / 2 + px * 0.04);
       }
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -155,7 +155,7 @@ export default function GlyphHero({
       const rx = Math.max(150, w * 0.34);
       const ry = Math.max(150, h * 0.3);
       const top = set.length - 1;
-      for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i].t > 2.2) waves.splice(i, 1);
+      for (let i = waves.length - 1; i >= 0; i--) if (t - waves[i]!.t > 2.2) waves.splice(i, 1);
 
       for (let j = 0; j < rows; j++) {
         const y = oy + j * cell;
@@ -231,7 +231,7 @@ export default function GlyphHero({
 
     const local = (e: PointerEvent): [number, number] => {
       const r = wrap.getBoundingClientRect();
-      return [e.clientX - r.left, e.clientY - r.top];
+      return [e.clientX - r.left, e.clientY - r.top] as [number, number];
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
@@ -258,7 +258,7 @@ export default function GlyphHero({
     wrap.addEventListener('pointerleave', onLeave);
     wrap.addEventListener('pointerdown', onDown);
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible = e!.isIntersecting;
       if (visible) start();
     });
     io.observe(wrap);

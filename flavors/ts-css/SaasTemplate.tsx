@@ -155,12 +155,12 @@ const scrollMax = (t: Target) =>
 function onAccent(hex: string) {
   const m = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(hex.trim());
   if (!m) return '#0b0b0a';
-  const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+  const h = m[1]!.length === 3 ? m[1]!.replace(/./g, '$&$&') : m[1];
   const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    const c = parseInt(h!.slice(i, i + 2), 16) / 255;
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.32 ? '#0b0b0a' : '#ffffff';
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! > 0.32 ? '#0b0b0a' : '#ffffff';
 }
 
 function curve(a: Pt, b: Pt, tall: boolean) {
@@ -193,7 +193,7 @@ function useInView<T extends Element>(ref: RefObject<T | null>, threshold = 0.3)
       const frame = requestAnimationFrame(() => setSeen(true));
       return () => cancelAnimationFrame(frame);
     }
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold });
+    const io = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting), { threshold });
     io.observe(el);
     return () => io.disconnect();
   }, [ref, threshold]);
@@ -261,7 +261,7 @@ function FlowCanvas({ brand, reduce }: { brand: string; reduce: boolean }) {
   const [route, setRoute] = useState(1);
   const [runs, setRuns] = useState(48210);
   const [log, setLog] = useState<LogRow[]>(() =>
-    [4820, 4819, 4818].map((o, i) => ({ id: (0x8f2a - i * 37).toString(16), order: o, outcome: BRANCHES[i].outcome, ms: [212, 188, 264][i] })),
+    [4820, 4819, 4818].map((o, i) => ({ id: (0x8f2a - i * 37).toString(16), order: o, outcome: BRANCHES[i]!.outcome, ms: [212, 188, 264][i]! })),
   );
   const visible = useInView(wrap, 0.2);
 
@@ -269,7 +269,7 @@ function FlowCanvas({ brand, reduce }: { brand: string; reduce: boolean }) {
     const el = stage.current;
     if (!el) return;
     // The wide layout needs about 640px for its four columns of nodes.
-    const ro = new ResizeObserver(([e]) => setTall(e.contentRect.width < 640));
+    const ro = new ResizeObserver(([e]) => setTall(e!.contentRect.width < 640));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -287,7 +287,7 @@ function FlowCanvas({ brand, reduce }: { brand: string; reduce: boolean }) {
     let order = 4821;
     let alive = true;
     const runOnce = (branch: number) => {
-      const b = BRANCHES[branch];
+      const b = BRANCHES[branch]!;
       setRoute(branch);
       const hops: [string, string][] = [
         ['in', 'stock'],
@@ -320,18 +320,18 @@ function FlowCanvas({ brand, reduce }: { brand: string; reduce: boolean }) {
         const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         let d = eased * total;
         let i = 0;
-        while (i < lens.length - 1 && d > lens[i]) {
-          d -= lens[i];
+        while (i < lens.length - 1 && d > lens[i]!) {
+          d -= lens[i]!;
           i++;
         }
         const el = els[i];
         if (el && packet.current) {
-          const pt = el.getPointAtLength(Math.min(d, lens[i]));
+          const pt = el.getPointAtLength(Math.min(d, lens[i]!));
           packet.current.setAttribute('cx', String(pt.x));
           packet.current.setAttribute('cy', String(pt.y));
         }
         const reached = ['in', ...hops.slice(0, i).map((h) => h[1])];
-        if (d >= lens[i] - 1) reached.push(hops[i][1]);
+        if (d >= lens[i]! - 1) reached.push(hops[i]![1]);
         setLit((prev) => (prev.length === reached.length ? prev : reached));
         if (p < 1) frame = requestAnimationFrame(tick);
         else finish();
@@ -346,7 +346,7 @@ function FlowCanvas({ brand, reduce }: { brand: string; reduce: boolean }) {
     };
   }, [visible, reduce, tall]);
 
-  const via = BRANCHES[route].via;
+  const via = BRANCHES[route]!.via;
   const onRoute = (a: string, z: string) => (a === 'in' && z === 'stock') || (a === 'stock' && z === via) || (a === via && z === 'done');
 
   return (
@@ -708,7 +708,7 @@ export default function SaasTemplate({
     if (readout.current) readout.current.textContent = `x ${String(x).padStart(4, '0')}  y ${String(y).padStart(3, '0')}`;
   };
 
-  const runs = STOPS[stop];
+  const runs = STOPS[stop]!;
   const fit = runs <= 1000 ? 0 : runs <= 50000 ? 1 : 2;
   const fmt = (n: number) => (n >= 1000000 ? `${n / 1000000}M` : n >= 1000 ? `${n / 1000}k` : String(n));
   // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
@@ -717,7 +717,7 @@ export default function SaasTemplate({
     const frame = requestAnimationFrame(() => setYear(new Date().getFullYear()));
     return () => cancelAnimationFrame(frame);
   }, []);
-  const q = QUOTES[quote];
+  const q = QUOTES[quote]!;
   const go = () => setMenu(false);
 
   return (
@@ -852,7 +852,7 @@ export default function SaasTemplate({
           <div className="saas-template__pin" aria-hidden="true">
             <div className="saas-template__pin-frame">
               <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__pin-index">
-                {STEPS[step].n} <span>/ 03</span>
+                {STEPS[step]!.n} <span>/ 03</span>
               </span>
               {STEPS.map((s, i) => (
                 <div key={s.n} className="saas-template__pin-layer" data-on={i === step || undefined}>

@@ -119,7 +119,7 @@ export default function SilkCurrent({
       if (width && height) draw();
     });
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry!.isIntersecting;
       if (visible) start();
     });
     const wrap = canvas.parentElement!;

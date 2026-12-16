@@ -99,7 +99,7 @@ export default function KeycapCTA({
     };
     const loop = setInterval(wave, 4200);
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible = e!.isIntersecting;
       if (visible) timers.push(setTimeout(wave, 500));
     });
     io.observe(root);

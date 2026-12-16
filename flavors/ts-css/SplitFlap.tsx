@@ -16,7 +16,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
       const jump = i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const next = jump ? target : CHARSET[(i + 1) % CHARSET.length];
       setPrev(jump ? target : cur);
-      setCur(next);
+      setCur(next!);
       setN((x) => x + 1);
     }, stepMs);
     return () => clearTimeout(id);
@@ -78,11 +78,11 @@ export default function SplitFlap({
   const [index, setIndex] = useState(0);
   const list = words.length ? words.map((w) => String(w).toUpperCase()) : [''];
   const size = length || Math.max(...list.map((w) => w.length));
-  const word = list[index % list.length];
+  const word = list[index % list.length]!;
   const shown = (active ? word : '').padEnd(size, ' ').slice(0, size);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setActive(true), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => e!.isIntersecting && setActive(true), { threshold: 0.3 });
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, []);

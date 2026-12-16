@@ -52,7 +52,7 @@ export default function StackScroll({
       // how far each card has slid over the one before it (0 to 1)
       const arrive = items.map((el, j) => {
         if (j === 0) return 0;
-        const prev = items[j - 1].getBoundingClientRect();
+        const prev = items[j - 1]!.getBoundingClientRect();
         const pin = boxTop + top + (j - 1) * offset;
         const from = pin + prev.height;
         const to = pin + offset;
@@ -61,10 +61,10 @@ export default function StackScroll({
       });
       let above = 0;
       for (let i = items.length - 1; i >= 0; i--) {
-        const card = items[i].firstElementChild as HTMLElement | null;
+        const card = items[i]!.firstElementChild as HTMLElement | null;
         card?.style.setProperty('--ss-scale', String(1 - above * scaleStep));
         card?.style.setProperty('--ss-dim', String(Math.max(0, 1 - above * dim)));
-        above += arrive[i];
+        above += arrive[i]!;
       }
     };
     const onScroll = () => {

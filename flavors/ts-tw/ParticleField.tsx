@@ -86,7 +86,7 @@ export default function ParticleField({
     document.addEventListener('pointerleave', onLeave);
 
     let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => (visible = e!.isIntersecting));
     io.observe(wrap);
 
     let raf = 0;
@@ -121,9 +121,9 @@ export default function ParticleField({
 
       ctx.lineWidth = 1;
       for (let i = 0; i < parts.length; i++) {
-        const a = parts[i];
+        const a = parts[i]!;
         for (let j = i + 1; j < parts.length; j++) {
-          const b = parts[j];
+          const b = parts[j]!;
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < linkDistance) {
             ctx.globalAlpha = (1 - d / linkDistance) * 0.35;

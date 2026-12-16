@@ -60,12 +60,12 @@ export default function Carousel({
         }
       }}
       onTouchStart={(e) => {
-        const t = e.touches[0];
+        const t = e.touches[0]!;
         start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
       }}
       onTouchEnd={(e) => {
         if (!start.current) return;
-        const t = e.changedTouches[0],
+        const t = e.changedTouches[0]!,
           dx = t.clientX - start.current[0],
           dy = t.clientY - start.current[1];
         start.current = null;

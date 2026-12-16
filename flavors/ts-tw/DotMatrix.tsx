@@ -146,7 +146,7 @@ export default function DotMatrix({
     wrap.addEventListener('pointerleave', onLeave);
 
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+      visible = e!.isIntersecting;
       if (visible) start();
     });
     io.observe(wrap);

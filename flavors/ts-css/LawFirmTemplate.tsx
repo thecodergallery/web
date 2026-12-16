@@ -326,7 +326,7 @@ function useFonts(on: boolean) {
 function textOn(hex: string) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#fbf8f2';
-  const n = parseInt(m[1], 16);
+  const n = parseInt(m[1]!, 16);
   const lin = (c: number) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
@@ -338,7 +338,7 @@ function textOn(hex: string) {
 /** Two letters for the seal: the first letters of the first two words. */
 function initials(name: string) {
   const words = name.split(/[\s&+]+/).filter(Boolean);
-  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+  return (words.length > 1 ? words[0]![0]! + words[1]![0]! : name.slice(0, 2)).toUpperCase();
 }
 
 /** Adds data-shown to [data-reveal] elements the first time they scroll into view. */
@@ -468,7 +468,7 @@ function Count({
     const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
+        if (!e!.isIntersecting) return;
         io.disconnect();
         let start = -1;
         const tick = (t: number) => {
@@ -651,7 +651,7 @@ export default function LawFirmTemplate({
     return () => cancelAnimationFrame(frame);
   }, []);
   const words = STATEMENT.split(' ');
-  const q = WORDS[word];
+  const q = WORDS[word]!;
   const sealId = `lw-seal-${initials(brand).toLowerCase()}`;
   const links = [
     { n: '1', label: 'Practice', long: 'Practice areas', href: '#lw-practice', page: '02' },
@@ -1000,7 +1000,7 @@ export default function LawFirmTemplate({
                 loading="lazy"
               />
               <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__approach-count">
-                <span>{STEPS[step].mark}</span>
+                <span>{STEPS[step]!.mark}</span>
                 <span>of IV</span>
               </figcaption>
             </figure>

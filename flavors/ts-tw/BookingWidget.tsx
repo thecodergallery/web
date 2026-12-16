@@ -172,7 +172,7 @@ export default function BookingWidget({
     if (!picked || !time || status === 'sending') return;
     setStatus('sending');
     try {
-      const booking = { service: services[service], date: picked, time };
+      const booking = { service: services[service]!, date: picked, time };
       if (onBook) await onBook(booking);
       else await new Promise((r) => setTimeout(r, 900));
       setStatus('done');
@@ -187,7 +187,7 @@ export default function BookingWidget({
     setStatus('idle');
   };
 
-  const s = services[service];
+  const s = services[service]!;
 
   return (
     <section
