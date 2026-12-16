@@ -219,6 +219,11 @@ var e=`.folio-template {
   padding-bottom: 0.06em;
 }
 
+/* Leave room for the outlined descenders inside the animation mask. */
+.folio-template__name-row:last-child {
+  padding-bottom: 0.26em;
+}
+
 .folio-template__char {
   display: inline-block;
   animation: fo-up 1s calc(0.1s + var(--fo-i) * 45ms) cubic-bezier(0.2, 0.9, 0.2, 1) both;
