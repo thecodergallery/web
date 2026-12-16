@@ -1,13 +1,4 @@
-var e=`import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent,
-  type RefObject,
-} from 'react';
+var e=`import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const STYLES = \`[data-law-template]{--lw-bg: var(--cg-bg, #0c100e);--lw-panel: var(--cg-card, #131916);--lw-fg: var(--cg-fg, #ece6da);--lw-photo: #1b211e;--lw-ok: #5fb37b;--lw-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;--lw-text: var(--cg-fg, 'Libre Caslon Text', Georgia, 'Times New Roman', serif);--lw-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--lw-gutter: clamp(18px, 3.4cqi, 64px);--lw-space: clamp(84px, 11cqi, 200px);--lw-ease: cubic-bezier(0.2, 0.7, 0.1, 1);container-type: inline-size;position: relative;overflow-x: clip;background: var(--lw-bg);color: var(--lw-fg);font-family: var(--lw-text);font-size: 16px;line-height: 1.6;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility}
 [data-law-template][data-theme='light']{--lw-bg: var(--cg-bg, #f2eee5);--lw-panel: var(--cg-card, #e8e2d4);--lw-fg: var(--cg-fg, #17150f);--lw-photo: #ddd6c6;--lw-ok: #2f7d4a}
@@ -215,20 +206,6 @@ to{opacity: 0.9;transform: rotate(-9deg) scale(1)}
  * Fonts: Libre Caslon Display, Libre Caslon Text and Hanken Grotesk from
  * Google Fonts (set fonts={false} to load your own).
  */
-export interface LawFirmTemplateProps {
-  /** Firm name, used in the navbar, the seal and the big footer wordmark. */
-  brand?: string;
-  /** Colour theme for the whole page. */
-  theme?: 'dark' | 'light';
-  /** One accent colour for the seal, stamps and buttons. */
-  decoration?: 'default' | 'none';
-  accent?: string;
-  /** Load Libre Caslon and Hanken Grotesk from Google Fonts. */
-  fonts?: boolean;
-  /** Optional scrolling element. Defaults to the window. */
-  scrollContainer?: RefObject<HTMLElement | null>;
-  className?: string;
-}
 
 const PHOTO = {
   library: '1502700807168-484a3e7889d0',
@@ -250,10 +227,10 @@ const PHOTO = {
 const WIDTHS = [480, 800, 1200, 1800, 2400];
 
 /** One Unsplash photo at a given width (and an optional height for a fixed crop). */
-function photo(id: string, w: number, h?: number) {
+function photo(id, w, h) {
   return \`https://images.unsplash.com/photo-\${id}?auto=format&fit=crop&q=78&w=\${w}\${h ? \`&h=\${h}\` : ''}\`;
 }
-function srcSet(id: string, max = 2400) {
+function srcSet(id, max = 2400) {
   return WIDTHS.filter((w) => w <= max)
     .map((w) => \`\${photo(id, w)} \${w}w\`)
     .join(', ');
@@ -502,7 +479,7 @@ const URGENCY = ['This week', 'This month', 'Just exploring'];
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap';
 
-function useFonts(on: boolean) {
+function useFonts(on) {
   useEffect(() => {
     if (!on || document.querySelector(\`link[href="\${FONTS_URL}"]\`)) return;
     const link = document.createElement('link');
@@ -513,11 +490,11 @@ function useFonts(on: boolean) {
 }
 
 /** Dark or light text for a background colour, whichever reads better. */
-function textOn(hex: string) {
+function textOn(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#fbf8f2';
-  const n = parseInt(m[1]!, 16);
-  const lin = (c: number) => {
+  const n = parseInt(m[1], 16);
+  const lin = (c) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
@@ -526,17 +503,17 @@ function textOn(hex: string) {
 }
 
 /** Two letters for the seal: the first letters of the first two words. */
-function initials(name: string) {
+function initials(name) {
   const words = name.split(/[\\s&+]+/).filter(Boolean);
-  return (words.length > 1 ? words[0]![0]! + words[1]![0]! : name.slice(0, 2)).toUpperCase();
+  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
 }
 
 /** Adds data-shown to [data-reveal] elements the first time they scroll into view. */
-function useReveal(root: RefObject<HTMLElement | null>, scrollContainer?: RefObject<HTMLElement | null>) {
+function useReveal(root, scrollContainer) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const items = Array.from(el.querySelectorAll('[data-reveal]'));
     if (!('IntersectionObserver' in window)) {
       items.forEach((i) => i.setAttribute('data-shown', ''));
       return;
@@ -563,16 +540,12 @@ function useReveal(root: RefObject<HTMLElement | null>, scrollContainer?: RefObj
  * The CSS turns that number into the scroll effects. Also reports whether the
  * page has scrolled, for the navbar.
  */
-function useScrollProgress(
-  root: RefObject<HTMLElement | null>,
-  scrollContainer: RefObject<HTMLElement | null> | undefined,
-  onScrolled: (scrolled: boolean) => void,
-) {
+function useScrollProgress(root, scrollContainer, onScrolled) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const target: HTMLElement | Window = scrollContainer?.current ?? window;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-scroll]'));
+    const target = scrollContainer?.current ?? window;
+    const items = Array.from(el.querySelectorAll('[data-scroll]'));
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     const update = () => {
@@ -605,7 +578,7 @@ function useScrollProgress(
 
 /** The local time in a time zone and whether the office is open (Mon–Fri, 8:30–18:00). */
 function useOffices() {
-  const [now, setNow] = useState<Date | null>(null);
+  const [now, setNow] = useState(null);
   useEffect(() => {
     const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 20000);
@@ -614,7 +587,7 @@ function useOffices() {
       window.clearInterval(id);
     };
   }, []);
-  return (zone: string) => {
+  return (zone) => {
     if (!now) return { time: '--:--', open: false, known: false };
     const parts = new Intl.DateTimeFormat('en-US', {
       hour: '2-digit',
@@ -623,7 +596,7 @@ function useOffices() {
       hourCycle: 'h23',
       timeZone: zone,
     }).formatToParts(now);
-    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+    const get = (t) => parts.find((p) => p.type === t)?.value ?? '';
     const minutes = Number(get('hour')) * 60 + Number(get('minute'));
     const weekday = !['Sat', 'Sun'].includes(get('weekday'));
     return {
@@ -635,20 +608,8 @@ function useOffices() {
 }
 
 /** A number that counts up once it scrolls into view. */
-function Count({
-  value,
-  decimals,
-  prefix,
-  suffix,
-  scrollContainer,
-}: {
-  value: number;
-  decimals: number;
-  prefix: string;
-  suffix: string;
-  scrollContainer?: RefObject<HTMLElement | null>;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
+function Count({ value, decimals, prefix, suffix, scrollContainer }) {
+  const ref = useRef(null);
   const [n, setN] = useState(value);
   useEffect(() => {
     const el = ref.current;
@@ -658,10 +619,10 @@ function Count({
     const resetFrame = requestAnimationFrame(() => setN(0));
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e!.isIntersecting) return;
+        if (!e.isIntersecting) return;
         io.disconnect();
         let start = -1;
-        const tick = (t: number) => {
+        const tick = (t) => {
           if (start < 0) start = t;
           const p = Math.min(1, Math.max(0, (t - start) / 1800));
           setN(value * (1 - Math.pow(1 - p, 4)));
@@ -692,7 +653,7 @@ function Count({
 }
 
 /** A circle of text around the firm's initials. Turns slowly, and with the page. */
-function Seal({ brand, id }: { brand: string; id: string }) {
+function Seal({ brand, id }) {
   const ring = \`\${brand.toUpperCase()} · ATTORNEYS AT LAW · EST. 1994 · \`;
   return (
     <div
@@ -725,7 +686,8 @@ function Seal({ brand, id }: { brand: string; id: string }) {
           className="[fill:none] [stroke:var(--lw-on-accent)] [stroke-opacity:0.45] [stroke-width:0.8]"
         />
         <g data-lw-seal-ring="" className="[transform-origin:100px_100px] [animation:lw-spin_48s_linear_infinite]">
-          <text style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <text
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-lw-seal-text=""
             className="[fill:var(--lw-on-accent)] [font-family:var(--lw-sans)] [font-size:12.5px] [font-weight:600] [letter-spacing:0.08em]"
           >
@@ -735,7 +697,8 @@ function Seal({ brand, id }: { brand: string; id: string }) {
           </text>
         </g>
       </svg>
-      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+      <span
+        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
         data-lw-seal-mark=""
         className="[position:absolute] [inset:0] [display:grid] [place-items:center] [color:var(--lw-on-accent)] [font-family:var(--lw-display)] [font-size:clamp(26px,_3.4cqi,_54px)] [letter-spacing:0.02em]"
       >
@@ -746,8 +709,8 @@ function Seal({ brand, id }: { brand: string; id: string }) {
 }
 
 /** A big wordmark that always fills the full width, whatever the name. */
-function Wordmark({ text }: { text: string }) {
-  const ref = useRef<SVGTextElement>(null);
+function Wordmark({ text }) {
+  const ref = useRef(null);
   const [box, setBox] = useState('0 -80 1000 100');
   useLayoutEffect(() => {
     const fit = () => {
@@ -758,7 +721,8 @@ function Wordmark({ text }: { text: string }) {
     document.fonts?.ready.then(fit);
   }, [text]);
   return (
-    <svg style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+    <svg
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
       data-lw-wordmark=""
       className="[width:calc(100%_-_var(--lw-gutter)_*_2)] [height:auto] [margin:clamp(60px,_7cqi,_120px)_var(--lw-gutter)_0] [overflow:visible]"
       viewBox={box}
@@ -779,9 +743,9 @@ export default function LawFirmTemplate({
   fonts = true,
   scrollContainer,
   className = '',
-}: LawFirmTemplateProps) {
-  const root = useRef<HTMLDivElement>(null);
-  const files = useRef<HTMLDivElement>(null);
+}) {
+  const root = useRef(null);
+  const files = useRef(null);
   const drag = useRef({ on: false, x: 0, left: 0, moved: false });
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -801,7 +765,7 @@ export default function LawFirmTemplate({
   // Close the contents menu with Escape.
   useEffect(() => {
     if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    const key = (e) => e.key === 'Escape' && setMenu(false);
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [menu]);
@@ -817,11 +781,11 @@ export default function LawFirmTemplate({
   useEffect(() => {
     const el = root.current;
     if (!el || !('IntersectionObserver' in window)) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-step]'));
+    const items = Array.from(el.querySelectorAll('[data-step]'));
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.step));
+          if (e.isIntersecting) setStep(Number(e.target.dataset['step']));
         });
       },
       { root: scrollContainer?.current ?? null, rootMargin: '-45% 0px -45% 0px' },
@@ -837,11 +801,11 @@ export default function LawFirmTemplate({
     const max = el.scrollWidth - el.clientWidth;
     setFilesAt(max > 0 ? el.scrollLeft / max : 0);
   };
-  const grab = (e: PointerEvent<HTMLDivElement>) => {
+  const grab = (e) => {
     if (e.pointerType !== 'mouse' || !files.current) return;
     drag.current = { on: true, x: e.clientX, left: files.current.scrollLeft, moved: false };
   };
-  const pull = (e: PointerEvent<HTMLDivElement>) => {
+  const pull = (e) => {
     const d = drag.current;
     if (!d.on || !files.current) return;
     const dx = e.clientX - d.x;
@@ -855,14 +819,14 @@ export default function LawFirmTemplate({
     drag.current.on = false;
     files.current?.removeAttribute('data-dragging');
   };
-  const page = (dir: number) => {
+  const page = (dir) => {
     const el = files.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>('[data-file]');
+    const card = el.querySelector('[data-file]');
     el.scrollBy({ left: dir * (card ? card.offsetWidth + 16 : el.clientWidth * 0.8), behavior: 'smooth' });
   };
 
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  const send = (e) => {
     e.preventDefault();
     const n = String(Math.floor(1000 + Math.random() * 9000));
     setSent(\`\${initials(brand)}-\${new Date().getFullYear()}-\${n}\`);
@@ -875,7 +839,7 @@ export default function LawFirmTemplate({
     return () => cancelAnimationFrame(frame);
   }, []);
   const words = STATEMENT.split(' ');
-  const q = WORDS[word]!;
+  const q = WORDS[word];
   const sealId = \`lw-seal-\${initials(brand).toLowerCase()}\`;
   const links = [
     { n: '1', label: 'Practice', long: 'Practice areas', href: '#lw-practice', page: '02' },
@@ -895,7 +859,12 @@ export default function LawFirmTemplate({
       data-law-template=""
       className={className}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': \`var(--cg-accent, \${accent})\`, '--lw-on-accent': textOn(accent) } as CSSProperties}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--lw-accent': \`var(--cg-accent, \${accent})\`,
+        '--lw-on-accent': textOn(accent),
+      }}
     >
       <style>{STYLES}</style>
       {/* ── Navbar ─────────────────────────────────────────────── */}
@@ -905,20 +874,23 @@ export default function LawFirmTemplate({
         data-scrolled={scrolled || undefined}
         data-open={menu || undefined}
       >
-        <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+        <a
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
           href="#lw-top"
           data-lw-brand=""
           className="[display:inline-flex] [align-items:center] [gap:12px] [flex-shrink:0]"
           onClick={go}
         >
-          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          <span
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-lw-brand-seal=""
             className="[display:grid] [place-items:center] [width:36px] [height:36px] [border-radius:50%] [background:var(--lw-accent)] [color:var(--lw-on-accent)] [font-family:var(--lw-display)] [font-size:14px] [letter-spacing:0.04em] [box-shadow:inset_0_0_0_3px_var(--lw-accent),_inset_0_0_0_4px_color-mix(in_srgb,_var(--lw-on-accent)_45%,_transparent)]"
             aria-hidden="true"
           >
             {initials(brand)}
           </span>
-          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          <span
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-lw-brand-name=""
             className="[font-family:var(--lw-display)] [font-size:21px] [letter-spacing:0.01em] [white-space:nowrap]"
           >
@@ -931,7 +903,8 @@ export default function LawFirmTemplate({
           aria-label="Main"
         >
           {links.map((l) => (
-            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <a
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               key={l.href}
               href={l.href}
               data-lw-link=""
@@ -945,14 +918,16 @@ export default function LawFirmTemplate({
           ))}
         </nav>
         <div data-lw-nav-end="" className="[display:flex] [align-items:center] [gap:20px] [margin-left:auto]">
-          <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <a
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             href={TEL}
             data-lw-nav-phone=""
             className="[display:none] [font-family:var(--lw-sans)] [font-size:14px] [font-variant-numeric:tabular-nums] [color:var(--lw-muted)] [transition:color_0.3s_ease]"
           >
             {PHONE}
           </a>
-          <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <a
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             href="#lw-consult"
             data-lw-nav-cta=""
             className="[display:none] [padding:10px_18px] [border-radius:2px] [background:var(--lw-fg)] [color:var(--lw-bg)] [font-family:var(--lw-sans)] [font-size:13px] [font-weight:600] [transition:background-color_0.3s_ease]"
@@ -960,7 +935,8 @@ export default function LawFirmTemplate({
           >
             Book a consultation
           </a>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             data-lw-menu-btn=""
             className="[display:inline-flex] [align-items:center] [gap:12px] [padding:8px_0] [border:0] [background:none] [color:inherit] [font-family:var(--lw-sans)] [font-size:13px] [font-weight:600] [letter-spacing:0.12em] [text-transform:uppercase] [cursor:pointer]"
@@ -978,7 +954,8 @@ export default function LawFirmTemplate({
           className="[position:absolute] [top:100%] [left:0] [right:0] [max-height:calc(100vh_-_64px)] [overflow-y:auto] [padding:26px_var(--lw-gutter)_32px] [background:var(--lw-bg)] [border-bottom:1px_solid_var(--lw-line)] [clip-path:inset(0_0_100%_0)] [visibility:hidden] [transition:clip-path_0.6s_var(--lw-ease),_visibility_0s_linear_0.6s]"
           aria-hidden={!menu}
         >
-          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <p
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-lw-contents-head=""
             className="[display:flex] [justify-content:space-between] [padding-bottom:12px] [border-bottom:1px_solid_var(--lw-line-strong)] [font-family:var(--lw-sans)] [font-size:11px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-faint)]"
           >
@@ -987,7 +964,7 @@ export default function LawFirmTemplate({
           </p>
           <ol data-lw-contents-list="">
             {contents.map((l, i) => (
-              <li key={l.href} style={{ '--lw-i': i } as CSSProperties}>
+              <li key={l.href} style={{ '--lw-i': i }}>
                 <a
                   href={l.href}
                   data-lw-contents-link=""
@@ -995,13 +972,15 @@ export default function LawFirmTemplate({
                   tabIndex={menu ? 0 : -1}
                   onClick={go}
                 >
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-lw-contents-n=""
                     className="[width:3ch] [font-family:var(--lw-sans)] [font-size:12px] [color:var(--lw-accent)]"
                   >
                     §{l.n}
                   </span>
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-lw-contents-name=""
                     className="[font-family:var(--lw-display)] [font-size:clamp(28px,_7cqi,_46px)] [line-height:1.05] [transition:transform_0.4s_var(--lw-ease)]"
                   >
@@ -1012,7 +991,8 @@ export default function LawFirmTemplate({
                     className="[flex:1] [min-width:18px] [height:0] [border-bottom:2px_dotted_var(--lw-line-strong)]"
                     aria-hidden="true"
                   />
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-lw-contents-page=""
                     className="[font-family:var(--lw-sans)] [font-size:13px] [font-variant-numeric:tabular-nums] [color:var(--lw-muted)]"
                   >
@@ -1022,7 +1002,8 @@ export default function LawFirmTemplate({
               </li>
             ))}
           </ol>
-          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <div
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-lw-contents-foot=""
             className="[display:flex] [flex-wrap:wrap] [justify-content:space-between] [gap:8px_20px] [margin-top:24px] [font-family:var(--lw-sans)] [font-size:14px] [color:var(--lw-muted)]"
           >
@@ -1042,7 +1023,8 @@ export default function LawFirmTemplate({
           className="[padding:clamp(18px,_2cqi,_34px)_var(--lw-gutter)_clamp(56px,_7cqi,_120px)]"
           aria-labelledby="lw-hero-title"
         >
-          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <div
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-lw-hero-meta=""
             className="[display:flex] [flex-wrap:wrap] [justify-content:space-between] [gap:6px_20px] [padding-bottom:14px] [border-bottom:1px_solid_var(--lw-line)] [font-family:var(--lw-sans)] [font-size:11px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-muted)]"
           >
@@ -1062,7 +1044,8 @@ export default function LawFirmTemplate({
                 <li key={i}>{i + 1}</li>
               ))}
             </ol>
-            <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            <h1
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               id="lw-hero-title"
               data-lw-hero-title=""
               className="[font-family:var(--lw-display)] [font-size:clamp(48px,_10.4cqi,_214px)] [line-height:0.92] [letter-spacing:-0.025em]"
@@ -1071,19 +1054,19 @@ export default function LawFirmTemplate({
                 data-lw-line=""
                 className="[display:block] [overflow:hidden] [padding-bottom:0.2em] [margin-bottom:-0.2em]"
               >
-                <span style={{ '--lw-i': 0 } as CSSProperties}>Counsel for</span>
+                <span style={{ '--lw-i': 0 }}>Counsel for</span>
               </span>
               <span
                 data-lw-line=""
                 className="[display:block] [overflow:hidden] [padding-bottom:0.2em] [margin-bottom:-0.2em]"
               >
-                <span style={{ '--lw-i': 1 } as CSSProperties}>the moments that</span>
+                <span style={{ '--lw-i': 1 }}>the moments that</span>
               </span>
               <span
                 data-lw-line=""
                 className="[display:block] [overflow:hidden] [padding-bottom:0.2em] [margin-bottom:-0.2em]"
               >
-                <span style={{ '--lw-i': 2 } as CSSProperties}>
+                <span style={{ '--lw-i': 2 }}>
                   <em>decide</em> everything.
                 </span>
               </span>
@@ -1102,7 +1085,8 @@ export default function LawFirmTemplate({
                 data-lw-hero-actions=""
                 className="[display:flex] [flex-wrap:wrap] [align-items:center] [gap:16px_26px] [margin:30px_0_36px]"
               >
-                <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <a
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   href="#lw-consult"
                   data-lw-button=""
                   className="[display:inline-flex] [align-items:center] [gap:14px] [padding:17px_26px] [border:0] [border-radius:2px] [background:var(--lw-accent)] [color:var(--lw-on-accent)] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:600] [letter-spacing:0.02em] [cursor:pointer] [transition:transform_0.35s_var(--lw-ease),_box-shadow_0.35s_var(--lw-ease)]"
@@ -1110,7 +1094,8 @@ export default function LawFirmTemplate({
                   Book a free consultation
                   <span aria-hidden="true">→</span>
                 </a>
-                <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <a
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   href="#lw-results"
                   data-lw-text-link=""
                   className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
@@ -1118,7 +1103,8 @@ export default function LawFirmTemplate({
                   See our results
                 </a>
               </div>
-              <ul style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <ul
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-promises=""
                 className="[border-top:1px_solid_var(--lw-line)] [font-family:var(--lw-sans)] [font-size:14px] [color:var(--lw-muted)]"
               >
@@ -1142,7 +1128,8 @@ export default function LawFirmTemplate({
                   fetchPriority="high"
                 />
               </div>
-              <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <figcaption
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-caption=""
                 className="[display:flex] [justify-content:space-between] [gap:16px] [margin-top:12px] [font-family:var(--lw-sans)] [font-size:11px] [letter-spacing:0.12em] [text-transform:uppercase] [color:var(--lw-faint)]"
               >
@@ -1172,19 +1159,22 @@ export default function LawFirmTemplate({
                     data-lw-honour=""
                     className="[display:flex] [align-items:baseline] [gap:14px] [padding:0_clamp(26px,_3cqi,_48px)] [border-right:1px_solid_var(--lw-line)] [white-space:nowrap]"
                   >
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-lw-honour-body=""
                       className="[font-family:var(--lw-display)] [font-size:clamp(19px,_1.8cqi,_26px)]"
                     >
                       {h.body}
                     </span>
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-lw-honour-prize=""
                       className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:500] [letter-spacing:0.1em] [text-transform:uppercase] [color:var(--lw-muted)]"
                     >
                       {h.prize}
                     </span>
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-lw-honour-year=""
                       className="[font-family:var(--lw-sans)] [font-size:12px] [font-variant-numeric:tabular-nums] [color:var(--lw-accent)]"
                     >
@@ -1204,13 +1194,15 @@ export default function LawFirmTemplate({
           aria-labelledby="lw-firm-title"
         >
           <aside data-lw-margin="">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-section-no=""
               className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
             >
               § 01
             </p>
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               id="lw-firm-title"
               data-lw-section-name=""
               className="[font-family:var(--lw-display)] [font-size:clamp(26px,_2.4cqi,_36px)] [line-height:1.1] [margin-top:10px]"
@@ -1225,7 +1217,8 @@ export default function LawFirmTemplate({
             </p>
           </aside>
           <div data-lw-firm-body="">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-statement=""
               className="[font-family:var(--lw-display)] [font-size:clamp(30px,_4.5cqi,_86px)] [line-height:1.14] [letter-spacing:-0.012em] [max-width:24ch]"
               data-scroll
@@ -1235,7 +1228,7 @@ export default function LawFirmTemplate({
                   key={i}
                   data-lw-word=""
                   className="[position:relative] [display:inline-block] [margin-right:0.24em]"
-                  style={{ '--lw-w': i / words.length } as CSSProperties}
+                  style={{ '--lw-w': i / words.length }}
                 >
                   {w}
                 </span>
@@ -1251,7 +1244,7 @@ export default function LawFirmTemplate({
                   data-lw-fact=""
                   className="[display:flex] [flex-direction:column-reverse] [justify-content:flex-end] [gap:10px] [padding:24px_16px_24px_0] [border-bottom:1px_solid_var(--lw-line)]"
                   data-reveal
-                  style={{ '--lw-i': i } as CSSProperties}
+                  style={{ '--lw-i': i }}
                 >
                   <dt>
                     {f.label}
@@ -1273,7 +1266,8 @@ export default function LawFirmTemplate({
                 </div>
               ))}
             </dl>
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-footnote=""
               className="[font-family:var(--lw-sans)] [font-size:12px] [color:var(--lw-faint)] [margin-top:18px]"
             >
@@ -1293,13 +1287,15 @@ export default function LawFirmTemplate({
             data-lw-head=""
             className="[display:grid] [gap:14px] [padding:0_var(--lw-gutter)] [margin-bottom:clamp(40px,_5cqi,_84px)]"
           >
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-section-no=""
               className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
             >
               § 02
             </p>
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               id="lw-practice-title"
               data-lw-title=""
               className="[font-family:var(--lw-display)] [font-size:clamp(42px,_7.2cqi,_140px)] [line-height:0.94] [letter-spacing:-0.02em] [text-wrap:balance]"
@@ -1323,8 +1319,12 @@ export default function LawFirmTemplate({
                   className="[border-bottom:1px_solid_var(--lw-line)]"
                   data-open={open || undefined}
                 >
-                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} data-lw-clause-h="">
-                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <h3
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    data-lw-clause-h=""
+                  >
+                    <button
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       type="button"
                       data-lw-clause-btn=""
                       className="[display:flex] [align-items:center] [gap:clamp(12px,_1.6cqi,_26px)] [width:100%] [padding:clamp(18px,_2.2cqi,_32px)_0] [border:0] [background:none] [color:inherit] [font:inherit] [text-align:left] [cursor:pointer]"
@@ -1332,13 +1332,15 @@ export default function LawFirmTemplate({
                       aria-controls={\`lw-area-\${i}\`}
                       onClick={() => setArea(open ? -1 : i)}
                     >
-                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      <span
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-lw-clause-n=""
                         className="[width:3ch] [flex-shrink:0] [font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [font-variant-numeric:tabular-nums] [color:var(--lw-accent)]"
                       >
                         2.{i + 1}
                       </span>
-                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      <span
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-lw-clause-name=""
                         className="[font-family:var(--lw-display)] [font-size:clamp(28px,_4.6cqi,_84px)] [line-height:1] [letter-spacing:-0.015em] [transition:transform_0.5s_var(--lw-ease),_color_0.3s_ease]"
                       >
@@ -1349,7 +1351,8 @@ export default function LawFirmTemplate({
                         className="[flex:1] [min-width:18px] [height:0] [border-bottom:2px_dotted_var(--lw-line-strong)]"
                         aria-hidden="true"
                       />
-                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      <span
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-lw-clause-tag=""
                         className="[display:none] [font-family:var(--lw-sans)] [font-size:13px] [color:var(--lw-muted)] [white-space:nowrap]"
                       >
@@ -1380,7 +1383,8 @@ export default function LawFirmTemplate({
                         >
                           {p.text}
                         </p>
-                        <ul style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        <ul
+                          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           data-lw-clause-items=""
                           className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [column-gap:18px] [font-family:var(--lw-sans)] [font-size:14px] [color:var(--lw-muted)] [max-width:520px]"
                         >
@@ -1388,7 +1392,8 @@ export default function LawFirmTemplate({
                             <li key={it}>{it}</li>
                           ))}
                         </ul>
-                        <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        <p
+                          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           data-lw-clause-meta=""
                           className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.12em] [text-transform:uppercase] [color:var(--lw-accent)]"
                         >
@@ -1428,13 +1433,15 @@ export default function LawFirmTemplate({
             className="[display:grid] [gap:14px] [padding:0_var(--lw-gutter)] [margin-bottom:clamp(40px,_5cqi,_84px)]"
           >
             <div>
-              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <p
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-section-no=""
                 className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
               >
                 § 03
               </p>
-              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              <h2
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                 id="lw-results-title"
                 data-lw-title=""
                 className="[font-family:var(--lw-display)] [font-size:clamp(42px,_7.2cqi,_140px)] [line-height:0.94] [letter-spacing:-0.02em] [text-wrap:balance]"
@@ -1443,7 +1450,8 @@ export default function LawFirmTemplate({
               </h2>
             </div>
             <div data-lw-files-ctrl="" className="[display:flex] [gap:10px]">
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-lw-round=""
                 className="[display:grid] [place-items:center] [width:52px] [height:52px] [border:1px_solid_var(--lw-line-strong)] [border-radius:50%] [background:none] [color:inherit] [font-family:var(--lw-sans)] [font-size:18px] [cursor:pointer] [transition:background-color_0.3s_ease,_color_0.3s_ease,_border-color_0.3s_ease]"
@@ -1452,7 +1460,8 @@ export default function LawFirmTemplate({
               >
                 ←
               </button>
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-lw-round=""
                 className="[display:grid] [place-items:center] [width:52px] [height:52px] [border:1px_solid_var(--lw-line-strong)] [border-radius:50%] [background:none] [color:inherit] [font-family:var(--lw-sans)] [font-size:18px] [cursor:pointer] [transition:background-color_0.3s_ease,_color_0.3s_ease,_border-color_0.3s_ease]"
@@ -1490,28 +1499,32 @@ export default function LawFirmTemplate({
                 className="[position:relative] [display:flex] [flex-direction:column] [flex:0_0_clamp(272px,_29cqi,_430px)] [min-height:clamp(380px,_32cqi,_480px)] [padding:22px_clamp(20px,_2cqi,_30px)_26px] [scroll-snap-align:start] [background:var(--lw-bg)] [border:1px_solid_var(--lw-line)] [border-top:3px_solid_var(--lw-fg)] [transition:transform_0.5s_var(--lw-ease)]"
                 data-file
                 data-reveal
-                style={{ '--lw-i': i } as CSSProperties}
+                style={{ '--lw-i': i }}
               >
-                <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <div
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-file-tab=""
                   className="[display:flex] [justify-content:space-between] [gap:12px] [padding-bottom:12px] [border-bottom:1px_dashed_var(--lw-line-strong)] [font-family:var(--lw-sans)] [font-size:11px] [font-weight:600] [letter-spacing:0.1em] [text-transform:uppercase] [font-variant-numeric:tabular-nums] [color:var(--lw-muted)]"
                 >
                   <span>Case No. {m.no}</span>
                   <span>{m.year}</span>
                 </div>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-file-court=""
                   className="[margin-top:18px] [font-family:var(--lw-sans)] [font-size:13px] [font-weight:500] [color:var(--lw-muted)]"
                 >
                   {m.court}
                 </p>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-file-result=""
                   className="[margin-top:auto] [padding-top:40px] [font-family:var(--lw-display)] [font-size:clamp(54px,_5.8cqi,_100px)] [line-height:1] [letter-spacing:-0.03em]"
                 >
                   {m.result}
                 </p>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-file-kind=""
                   className="[margin-top:10px] [font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.14em] [text-transform:uppercase] [color:var(--lw-accent)]"
                 >
@@ -1533,13 +1546,15 @@ export default function LawFirmTemplate({
               className="[position:relative] [display:flex] [flex-direction:column] [flex:0_0_clamp(272px,_29cqi,_430px)] [min-height:clamp(380px,_32cqi,_480px)] [padding:22px_clamp(20px,_2cqi,_30px)_26px] [scroll-snap-align:start] [background:var(--lw-bg)] [border:1px_solid_var(--lw-line)] [border-top:3px_solid_var(--lw-fg)] [transition:transform_0.5s_var(--lw-ease)]"
               draggable={false}
             >
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-file-court=""
                 className="[margin-top:18px] [font-family:var(--lw-sans)] [font-size:13px] [font-weight:500] [color:var(--lw-muted)]"
               >
                 Your matter
               </span>
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-file-result=""
                 className="[margin-top:auto] [padding-top:40px] [font-family:var(--lw-display)] [font-size:clamp(54px,_5.8cqi,_100px)] [line-height:1] [letter-spacing:-0.03em]"
               >
@@ -1551,7 +1566,8 @@ export default function LawFirmTemplate({
               >
                 Tell us what happened. A partner will call you back today.
               </span>
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-text-link=""
                 className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
               >
@@ -1564,9 +1580,10 @@ export default function LawFirmTemplate({
             className="[height:2px] [margin:0_var(--lw-gutter)] [background:var(--lw-line)]"
             aria-hidden="true"
           >
-            <span style={{ '--lw-at': filesAt } as CSSProperties} />
+            <span style={{ '--lw-at': filesAt }} />
           </div>
-          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <p
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-lw-footnote=""
             className="[font-family:var(--lw-sans)] [font-size:12px] [color:var(--lw-faint)] [margin-top:18px]"
           >
@@ -1584,7 +1601,7 @@ export default function LawFirmTemplate({
             <figure
               data-lw-approach-figure=""
               className="[position:relative] [overflow:hidden] [aspect-ratio:16_/_11] [background:var(--lw-photo)]"
-              style={{ '--lw-step': step } as CSSProperties}
+              style={{ '--lw-step': step }}
             >
               <img
                 src={photo(PHOTO.columns, 1400)}
@@ -1597,19 +1614,21 @@ export default function LawFirmTemplate({
                 data-lw-approach-count=""
                 className="[position:absolute] [left:clamp(18px,_2cqi,_32px)] [bottom:clamp(14px,_1.6cqi,_26px)] [z-index:1] [display:flex] [align-items:baseline] [gap:12px] [color:#fbf8f2]"
               >
-                <span>{STEPS[step]!.mark}</span>
+                <span>{STEPS[step].mark}</span>
                 <span>of IV</span>
               </figcaption>
             </figure>
           </div>
           <div data-lw-approach-body="">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-section-no=""
               className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
             >
               § 04
             </p>
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               id="lw-approach-title"
               data-lw-title=""
               className="[font-family:var(--lw-display)] [font-size:clamp(42px,_7.2cqi,_140px)] [line-height:0.94] [letter-spacing:-0.02em] [text-wrap:balance]"
@@ -1625,14 +1644,16 @@ export default function LawFirmTemplate({
                   data-step={i}
                   data-active={step === i || undefined}
                 >
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-lw-step-mark=""
                     className="[font-family:var(--lw-display)] [font-size:34px] [line-height:1] [color:var(--lw-accent)]"
                   >
                     {s.mark}
                   </span>
                   <div>
-                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    <h3
+                      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                       data-lw-step-title=""
                       className="[font-family:var(--lw-display)] [font-size:clamp(26px,_2.6cqi,_40px)] [line-height:1.1]"
                     >
@@ -1664,13 +1685,15 @@ export default function LawFirmTemplate({
             className="[display:grid] [gap:14px] [padding:0_var(--lw-gutter)] [margin-bottom:clamp(40px,_5cqi,_84px)]"
           >
             <div>
-              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <p
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-section-no=""
                 className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
               >
                 § 05
               </p>
-              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              <h2
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                 id="lw-counsel-title"
                 data-lw-title=""
                 className="[font-family:var(--lw-display)] [font-size:clamp(42px,_7.2cqi,_140px)] [line-height:0.94] [letter-spacing:-0.02em] [text-wrap:balance]"
@@ -1690,7 +1713,7 @@ export default function LawFirmTemplate({
             className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:clamp(30px,_3cqi,_48px)_clamp(14px,_2cqi,_32px)] [padding:0_var(--lw-gutter)]"
           >
             {COUNSEL.map((c, i) => (
-              <li key={c.name} data-lw-person="" data-reveal style={{ '--lw-i': i } as CSSProperties}>
+              <li key={c.name} data-lw-person="" data-reveal style={{ '--lw-i': i }}>
                 <figure
                   data-lw-portrait=""
                   className="[position:relative] [overflow:hidden] [aspect-ratio:4_/_5] [background:var(--lw-photo)]"
@@ -1709,19 +1732,22 @@ export default function LawFirmTemplate({
                     “{c.quote}”
                   </blockquote>
                 </figure>
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                   data-lw-person-name=""
                   className="[margin-top:16px] [font-family:var(--lw-display)] [font-size:clamp(21px,_1.9cqi,_28px)] [line-height:1.15]"
                 >
                   {c.name}
                 </h3>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-person-role=""
                   className="[margin-top:6px] [font-family:var(--lw-sans)] [font-size:13px] [font-weight:500]"
                 >
                   {c.role} · {c.area}
                 </p>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-person-bar=""
                   className="[margin-top:4px] [font-family:var(--lw-sans)] [font-size:12px] [color:var(--lw-faint)]"
                 >
@@ -1743,20 +1769,23 @@ export default function LawFirmTemplate({
           onBlur={() => setHold(false)}
         >
           <div data-lw-words-side="" className="[position:relative]">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-section-no=""
               className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
             >
               § 06
             </p>
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               id="lw-words-title"
               data-lw-section-name=""
               className="[font-family:var(--lw-display)] [font-size:clamp(26px,_2.4cqi,_36px)] [line-height:1.1] [margin-top:10px]"
             >
               In their words
             </h2>
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-quote-mark=""
               className="[display:block] [margin-top:12px] [font-family:var(--lw-display)] [font-size:clamp(120px,_14cqi,_260px)] [line-height:0.7] [color:var(--lw-accent)]"
               aria-hidden="true"
@@ -1766,13 +1795,15 @@ export default function LawFirmTemplate({
           </div>
           <div data-lw-words-main="">
             <figure data-lw-testimony="" className="[animation:lw-fade-up_0.8s_var(--lw-ease)_both]" key={word}>
-              <blockquote style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <blockquote
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-testimony-text=""
                 className="[font-family:var(--lw-display)] [font-size:clamp(27px,_3.8cqi,_68px)] [line-height:1.16] [letter-spacing:-0.012em] [max-width:26ch] [text-wrap:pretty]"
               >
                 {q.quote}
               </blockquote>
-              <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <figcaption
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-testimony-who=""
                 className="[margin-top:28px] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:600]"
               >
@@ -1786,7 +1817,8 @@ export default function LawFirmTemplate({
               aria-label="Client words"
             >
               {WORDS.map((w, i) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={w.name}
                   type="button"
                   role="tab"
@@ -1825,13 +1857,15 @@ export default function LawFirmTemplate({
             className="[display:grid] [gap:14px] [padding:0_var(--lw-gutter)] [margin-bottom:clamp(40px,_5cqi,_84px)]"
           >
             <div>
-              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <p
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-section-no=""
                 className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
               >
                 § 07
               </p>
-              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              <h2
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                 id="lw-journal-title"
                 data-lw-title=""
                 className="[font-family:var(--lw-display)] [font-size:clamp(42px,_7.2cqi,_140px)] [line-height:0.94] [letter-spacing:-0.02em] [text-wrap:balance]"
@@ -1839,7 +1873,8 @@ export default function LawFirmTemplate({
                 From the <em>journal</em>
               </h2>
             </div>
-            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <a
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               href="#lw-journal"
               data-lw-text-link=""
               className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
@@ -1852,7 +1887,7 @@ export default function LawFirmTemplate({
             className="[display:grid] [gap:40px_clamp(16px,_2cqi,_32px)] [padding:0_var(--lw-gutter)]"
           >
             {JOURNAL.map((a, i) => (
-              <article key={a.title} data-lw-article="" data-reveal style={{ '--lw-i': i } as CSSProperties}>
+              <article key={a.title} data-lw-article="" data-reveal style={{ '--lw-i': i }}>
                 <a href="#lw-journal" data-lw-article-link="" className="[display:block]">
                   <div
                     data-lw-article-photo=""
@@ -1860,7 +1895,8 @@ export default function LawFirmTemplate({
                   >
                     <img src={photo(a.photo, i === 0 ? 1400 : 900, i === 0 ? 900 : 700)} alt={a.alt} loading="lazy" />
                   </div>
-                  <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <p
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-lw-article-meta=""
                     className="[display:flex] [flex-wrap:wrap] [gap:6px_16px] [margin:18px_0_10px] [font-family:var(--lw-sans)] [font-size:12px] [font-weight:500] [letter-spacing:0.08em] [text-transform:uppercase] [color:var(--lw-muted)]"
                   >
@@ -1868,7 +1904,8 @@ export default function LawFirmTemplate({
                     <span>{a.date}</span>
                     <span>{a.read}</span>
                   </p>
-                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  <h3
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                     data-lw-article-title=""
                     className="[display:inline] [font-family:var(--lw-display)] [font-size:clamp(22px,_2cqi,_32px)] [line-height:1.2] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor))] [background-size:0%_1px] [background-position:0_100%] [background-repeat:no-repeat] [transition:background-size_0.6s_var(--lw-ease)]"
                   >
@@ -1883,13 +1920,15 @@ export default function LawFirmTemplate({
         {/* ── Consultation ──────────────────────────────────────── */}
         <section id="lw-consult" data-lw-consult="" aria-labelledby="lw-consult-title">
           <div data-lw-consult-copy="">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-section-no=""
               className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
             >
               § 08
             </p>
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               id="lw-consult-title"
               data-lw-consult-title=""
               className="[margin-top:14px] [font-family:var(--lw-display)] [font-size:clamp(40px,_5.6cqi,_108px)] [line-height:0.98] [letter-spacing:-0.02em] [text-wrap:balance]"
@@ -1903,7 +1942,8 @@ export default function LawFirmTemplate({
               Your first meeting is free and confidential. A partner reads every message and calls back within two
               working hours.
             </p>
-            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <a
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               href={TEL}
               data-lw-consult-phone=""
               className="[display:inline-block] [margin:30px_0_40px] [font-family:var(--lw-display)] [font-size:clamp(30px,_3.4cqi,_54px)] [line-height:1] [font-variant-numeric:lining-nums] [border-bottom:1px_solid_var(--lw-line-strong)] [padding-bottom:6px] [transition:color_0.3s_ease,_border-color_0.3s_ease]"
@@ -1922,7 +1962,8 @@ export default function LawFirmTemplate({
                     data-lw-office=""
                     className="[display:grid] [gap:8px] [font-size:15px] [line-height:1.5] [color:var(--lw-muted)]"
                   >
-                    <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <p
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-lw-office-city=""
                       className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.14em] [text-transform:uppercase] [color:var(--lw-fg)]"
                     >
@@ -1933,7 +1974,8 @@ export default function LawFirmTemplate({
                       <br />
                       {o.post}
                     </p>
-                    <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <p
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-lw-office-status=""
                       className="[display:flex] [align-items:center] [gap:8px] [font-family:var(--lw-sans)] [font-size:13px] [font-variant-numeric:tabular-nums]"
                       data-open={(s.known && s.open) || undefined}
@@ -1956,25 +1998,29 @@ export default function LawFirmTemplate({
                 className="[display:grid] [justify-items:start] [gap:16px] [padding:30px_0] [animation:lw-fade-up_0.7s_var(--lw-ease)_both]"
                 role="status"
               >
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-section-no=""
                   className="[font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.16em] [text-transform:uppercase] [color:var(--lw-accent)]"
                 >
                   Received
                 </p>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-sent-title=""
                   className="[font-family:var(--lw-display)] [font-size:clamp(30px,_3cqi,_46px)] [line-height:1.1]"
                 >
                   Thank you. A partner will call you today.
                 </p>
-                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <p
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-lw-sent-ref=""
                   className="[font-family:var(--lw-sans)] [font-size:14px] [font-variant-numeric:tabular-nums] [color:var(--lw-muted)]"
                 >
                   Your reference: {sent}
                 </p>
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-lw-text-link=""
                   className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
@@ -1990,7 +2036,8 @@ export default function LawFirmTemplate({
                   <div data-lw-chips="" className="[display:flex] [flex-wrap:wrap] [gap:8px]">
                     {MATTER_TYPES.map((t) => (
                       <label key={t} data-lw-chip="">
-                        <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        <input
+                          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           type="radio"
                           name="lw-matter"
                           value={t}
@@ -2005,15 +2052,33 @@ export default function LawFirmTemplate({
                 <div data-lw-fields="" className="[display:grid] [gap:22px_24px]">
                   <label data-lw-field="">
                     <span>Full name</span>
-                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="text" name="name" autoComplete="name" required />
+                    <input
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      type="text"
+                      name="name"
+                      autoComplete="name"
+                      required
+                    />
                   </label>
                   <label data-lw-field="">
                     <span>Phone</span>
-                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="tel" name="phone" autoComplete="tel" required />
+                    <input
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      type="tel"
+                      name="phone"
+                      autoComplete="tel"
+                      required
+                    />
                   </label>
                   <label data-lw-field="" data-lw-field--wide="">
                     <span>Email</span>
-                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="email" name="email" autoComplete="email" required />
+                    <input
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      required
+                    />
                   </label>
                   <label data-lw-field="" data-lw-field--wide="">
                     <span>In a few lines, what happened?</span>
@@ -2028,7 +2093,8 @@ export default function LawFirmTemplate({
                   >
                     {URGENCY.map((u) => (
                       <label key={u} data-lw-segment-opt="">
-                        <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        <input
+                          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           type="radio"
                           name="lw-urgency"
                           value={u}
@@ -2044,13 +2110,15 @@ export default function LawFirmTemplate({
                   data-lw-form-end=""
                   className="[display:flex] [flex-wrap:wrap] [align-items:center] [justify-content:space-between] [gap:20px] [padding-top:6px]"
                 >
-                  <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <p
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-lw-fine=""
                     className="[max-width:40ch] [font-family:var(--lw-sans)] [font-size:12px] [line-height:1.5] [color:var(--lw-faint)]"
                   >
                     Sending this form does not make us your lawyers, and everything you tell us stays confidential.
                   </p>
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     type="submit"
                     data-lw-button=""
                     className="[display:inline-flex] [align-items:center] [gap:14px] [padding:17px_26px] [border:0] [border-radius:2px] [background:var(--lw-accent)] [color:var(--lw-on-accent)] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:600] [letter-spacing:0.02em] [cursor:pointer] [transition:transform_0.35s_var(--lw-ease),_box-shadow_0.35s_var(--lw-ease)]"
@@ -2072,13 +2140,15 @@ export default function LawFirmTemplate({
           className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:40px_24px] [padding:0_var(--lw-gutter)]"
         >
           <div data-lw-footer-lead="" className="[grid-column:1_/_-1]">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-footer-line=""
               className="[margin-bottom:18px] [font-family:var(--lw-display)] [font-size:clamp(30px,_3cqi,_48px)] [line-height:1.05]"
             >
               Steady counsel <em>since 1994.</em>
             </p>
-            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <a
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               href="#lw-consult"
               data-lw-text-link=""
               className="[display:inline-block] [padding:0_0_3px] [border:0] [background-color:transparent] [background-image:var(--cg-decoration, linear-gradient(currentColor,_currentColor)),_var(--cg-decoration, linear-gradient(var(--lw-line-strong),_var(--lw-line-strong)))] [background-size:0%_1px,_100%_1px] [background-position:0_100%,_0_100%] [background-repeat:no-repeat] [color:inherit] [font-family:var(--lw-sans)] [font-size:15px] [font-weight:500] [cursor:pointer] [transition:background-size_0.5s_var(--lw-ease)]"
@@ -2092,7 +2162,8 @@ export default function LawFirmTemplate({
               data-lw-footer-col=""
               className="[font-size:15px] [line-height:1.55] [color:var(--lw-muted)]"
             >
-              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <p
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-lw-footer-h=""
                 className="[margin-bottom:14px] [font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.14em] [text-transform:uppercase] [color:var(--lw-faint)]"
               >
@@ -2106,7 +2177,8 @@ export default function LawFirmTemplate({
             </div>
           ))}
           <div data-lw-footer-col="" className="[font-size:15px] [line-height:1.55] [color:var(--lw-muted)]">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-footer-h=""
               className="[margin-bottom:14px] [font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.14em] [text-transform:uppercase] [color:var(--lw-faint)]"
             >
@@ -2121,7 +2193,8 @@ export default function LawFirmTemplate({
             </ul>
           </div>
           <div data-lw-footer-col="" className="[font-size:15px] [line-height:1.55] [color:var(--lw-muted)]">
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <p
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-lw-footer-h=""
               className="[margin-bottom:14px] [font-family:var(--lw-sans)] [font-size:12px] [font-weight:600] [letter-spacing:0.14em] [text-transform:uppercase] [color:var(--lw-faint)]"
             >
@@ -2137,7 +2210,8 @@ export default function LawFirmTemplate({
           </div>
         </div>
         <Wordmark text={brand} />
-        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        <div
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           data-lw-footer-base=""
           className="[display:flex] [flex-wrap:wrap] [justify-content:space-between] [gap:10px_26px] [margin-top:clamp(22px,_2.4cqi,_40px)] [padding:22px_var(--lw-gutter)_30px] [border-top:1px_solid_var(--lw-line)] [font-family:var(--lw-sans)] [font-size:12px] [color:var(--lw-faint)]"
         >

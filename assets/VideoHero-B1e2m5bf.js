@@ -89,6 +89,7 @@ export default function VideoHero({
       const frame = requestAnimationFrame(() => setPaused(true));
       return () => cancelAnimationFrame(frame);
     }
+    return undefined;
   }, []);
 
   // the ring around the pause button follows the video
@@ -187,7 +188,7 @@ export default function VideoHero({
           data-vh-grain=""
           className="absolute inset-0 opacity-[0.16] [mix-blend-mode:overlay] pointer-events-none"
         />
-        <span className="absolute inset-0 bg-[var(--vh-shade)]" />
+        <span className="absolute inset-0 [background:var(--vh-shade)]" />
       </div>
 
       <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[1320px] mx-auto p-[clamp(110px,14cqi,160px)_clamp(20px,5cqi,56px)_clamp(24px,4cqi,44px)]">

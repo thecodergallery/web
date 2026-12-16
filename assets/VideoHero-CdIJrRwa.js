@@ -103,6 +103,7 @@ export default function VideoHero({
       const frame = requestAnimationFrame(() => setPaused(true));
       return () => cancelAnimationFrame(frame);
     }
+    return undefined;
   }, []);
 
   // the ring around the pause button follows the video

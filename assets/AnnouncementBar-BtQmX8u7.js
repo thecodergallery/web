@@ -74,6 +74,7 @@ export default function AnnouncementBar({
     } catch {
       /* storage blocked */
     }
+    return undefined;
   }, [storageKey]);
 
   useEffect(() => {

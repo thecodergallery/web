@@ -1,4 +1,4 @@
-var e=`import { useEffect, useState, type CSSProperties } from 'react';
+var e=`import { useEffect, useState } from 'react';
 
 const STYLES = \`[data-announcement-bar]{--ab-bg:var(--cg-bg, #1b1b18);--ab-fg:var(--cg-fg, #ece8df);--ab-muted:var(--cg-muted, rgba(236,232,223,0.6));--ab-line:var(--cg-border, rgba(236,232,223,0.12));--ab-ink:#121210}
 [data-announcement-bar][data-theme='light']{--ab-bg:var(--cg-bg, #121210);--ab-fg:var(--cg-fg, #f4f1ea);--ab-muted:var(--cg-muted, rgba(244,241,234,0.62));--ab-line:var(--cg-border, rgba(244,241,234,0.14))}
@@ -12,14 +12,6 @@ const STYLES = \`[data-announcement-bar]{--ab-bg:var(--cg-bg, #1b1b18);--ab-fg:v
 @container (max-width:420px){[data-ab-tag]{display:none}}
 @media (prefers-reduced-motion:reduce){[data-announcement-bar],[data-ab-message]{transition:none}}\`;
 
-export interface Announcement {
-  /** Small pill before the message, such as New. */
-  tag?: string;
-  text: string;
-  linkLabel?: string;
-  href?: string;
-}
-
 /**
  * AnnouncementBar — a slim bar for the top of a page. Several messages
  * take turns, sliding up one after another, and pause while someone points
@@ -28,34 +20,18 @@ export interface Announcement {
  * on the next visit. Sizes itself to its own width. Dark or light theme,
  * flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
-export interface AnnouncementBarProps {
-  /** The messages, in order: { tag?, text, linkLabel?, href? }. */
-  messages?: Announcement[];
-  /** Milliseconds each message stays. */
-  interval?: number;
-  /** End of an offer, as a date string. Shows a countdown. Empty hides it. */
-  endsAt?: string;
-  /** Words before the countdown. */
-  endsLabel?: string;
-  /** Show a close button. */
-  dismissible?: boolean;
-  /** Remembers a closed bar in the browser under this key. Empty forgets it. */
-  storageKey?: string;
-  /** Colour theme. Both use flat colours. */
-  theme?: 'dark' | 'light';
-  /** Accent colour for the tag, link and countdown. */
-  background?: string;
-  foreground?: string;
-  accent?: string;
-  className?: string;
-}
 
-const pad = (n: number) => String(n).padStart(2, '0');
+const pad = (n) => String(n).padStart(2, '0');
 
 export default function AnnouncementBar({
   messages = [
     { tag: 'New', text: 'Evening appointments now on Wednesdays until 8pm.', linkLabel: 'Book a time', href: '#' },
-    { tag: 'Offer', text: 'New patients get a check-up and clean for $59 this month.', linkLabel: 'Claim it', href: '#' },
+    {
+      tag: 'Offer',
+      text: 'New patients get a check-up and clean for $59 this month.',
+      linkLabel: 'Claim it',
+      href: '#',
+    },
     { text: 'Rated 4.9 out of 5 from 1,200 Google reviews.', linkLabel: 'Read them', href: '#' },
   ],
   interval = 4500,
@@ -68,11 +44,11 @@ export default function AnnouncementBar({
   foreground = undefined,
   accent = '#8CC7B5',
   className = '',
-}: AnnouncementBarProps) {
+}) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
   const [closed, setClosed] = useState(false);
-  const [left, setLeft] = useState<number | null>(null); // ms to the end date, after mount
+  const [left, setLeft] = useState(null); // ms to the end date, after mount
 
   // stays closed on the next visit when a key is given
   useEffect(() => {
@@ -85,6 +61,7 @@ export default function AnnouncementBar({
     } catch {
       /* storage blocked */
     }
+    return undefined;
   }, [storageKey]);
 
   useEffect(() => {
@@ -133,10 +110,18 @@ export default function AnnouncementBar({
       className={\`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] \${className}\`}
       data-theme={theme}
       data-closed={closed || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--ab-bg': background || undefined,
+        '--ab-fg': foreground || undefined,
+        '--ab-accent': \`var(--cg-accent, \${accent})\`,
+      }}
     >
       <style>{STYLES}</style>
-      <div data-ab-clip="" className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)] [transition:border-color_0.45s]">
+      <div
+        data-ab-clip=""
+        className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)] [transition:border-color_0.45s]"
+      >
         <div
           className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
           onPointerEnter={() => setHold(true)}
@@ -154,7 +139,8 @@ export default function AnnouncementBar({
                 aria-hidden={n !== i}
               >
                 {m.tag && (
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-ab-tag=""
                     className="flex-none p-[3px_9px] rounded-full bg-[var(--ab-accent)] text-[color:var(--ab-ink)] font-mono [font-size:11px] font-semibold tracking-[0.08em] uppercase"
                   >
@@ -170,7 +156,11 @@ export default function AnnouncementBar({
                     tabIndex={n === i ? 0 : -1}
                   >
                     {m.linkLabel}
-                    <span data-ab-arrow="" className="[transition:transform_0.3s_cubic-bezier(0.3,1.6,0.5,1)]" aria-hidden="true">
+                    <span
+                      data-ab-arrow=""
+                      className="[transition:transform_0.3s_cubic-bezier(0.3,1.6,0.5,1)]"
+                      aria-hidden="true"
+                    >
                       →
                     </span>
                   </a>
@@ -180,14 +170,18 @@ export default function AnnouncementBar({
           </div>
 
           {left !== null && (
-            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <div
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-ab-count=""
               className="flex items-center gap-[6px] flex-none font-mono [font-size:12px] tabular-nums"
               aria-label={\`\${endsLabel} \${clock.map((c) => \`\${c.v}\${c.u}\`).join(' ')}\`}
             >
               <span className="mr-[4px] text-[color:var(--ab-muted)] tracking-[0.06em] uppercase">{endsLabel}</span>
               {clock.map((c) => (
-                <span key={c.u} className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--ab-accent)]">
+                <span
+                  key={c.u}
+                  className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--ab-accent)]"
+                >
                   {pad(c.v)}
                   <span className="ml-[1px] text-[color:var(--ab-muted)]">{c.u}</span>
                 </span>
@@ -196,14 +190,19 @@ export default function AnnouncementBar({
           )}
 
           {dismissible && (
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               data-ab-close=""
               className="grid place-items-center flex-none w-[30px] h-[30px] p-0 border-0 rounded-full bg-transparent text-[color:var(--ab-muted)] cursor-pointer [transition:background-color_0.2s,color_0.2s]"
               onClick={close}
               aria-label="Close announcement"
             >
-              <svg className="w-[16px] h-[16px] fill-none stroke-current [stroke-width:2] [stroke-linecap:round]" viewBox="0 0 24 24" aria-hidden="true">
+              <svg
+                className="w-[16px] h-[16px] fill-none stroke-current [stroke-width:2] [stroke-linecap:round]"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
                 <path d="M6 6l12 12 M18 6L6 18" />
               </svg>
             </button>

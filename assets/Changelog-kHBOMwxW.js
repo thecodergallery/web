@@ -1,4 +1,4 @@
-var e=`import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+var e=`import { useEffect, useId, useRef, useState } from 'react';
 
 const STYLES = \`[data-changelog]{--cl-bg:var(--cg-bg, #121210);--cl-fg:var(--cg-fg, #ece8df);--cl-muted:var(--cg-muted, rgba(236,232,223,0.62));--cl-line:var(--cg-border, rgba(236,232,223,0.14));--cl-improved:#8fa3b8;--cl-fixed:#d98e6e}
 [data-changelog][data-theme='light']{--cl-bg:var(--cg-bg, #f4f1ea);--cl-fg:var(--cg-fg, #121210);--cl-muted:var(--cg-muted, rgba(18,18,16,0.62));--cl-line:var(--cg-border, rgba(18,18,16,0.12))}
@@ -22,21 +22,6 @@ const STYLES = \`[data-changelog]{--cl-bg:var(--cg-bg, #121210);--cl-fg:var(--cg
 @container (min-width:860px){[data-cl-layout][data-nav]{grid-template-columns:200px minmax(0,1fr);gap:56px}[data-cl-nav]{display:block;position:sticky;top:32px;align-self:start}}
 @media (prefers-reduced-motion:reduce){[data-cl-release]{opacity:1;transform:none;transition:none}[data-cl-change]{animation:none}}\`;
 
-export type ChangeType = 'new' | 'improved' | 'fixed';
-
-export interface Change {
-  type: ChangeType;
-  text: string;
-}
-
-export interface Release {
-  version: string;
-  date: string;
-  title?: string;
-  summary?: string;
-  changes: Change[];
-}
-
 /**
  * Changelog — a release notes section. Each version with its date, a short
  * summary and its changes marked New, Improved or Fixed. Pills filter by
@@ -44,27 +29,10 @@ export interface Release {
  * list of versions follows along and jumps to any release. Sizes itself to
  * its own width. Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
-export interface ChangelogProps {
-  /** Small label above the heading. */
-  eyebrow?: string;
-  title?: string;
-  text?: string;
-  /** Newest first: { version, date, title?, summary?, changes: { type, text }[] }. */
-  releases?: Release[];
-  /** Show the New / Improved / Fixed filter pills. */
-  filters?: boolean;
-  /** Show the sticky list of versions on wide screens. */
-  nav?: boolean;
-  /** Colour theme. Both use flat colours. */
-  theme?: 'dark' | 'light';
-  /** Accent colour for the current version and New badges. */
-  accent?: string;
-  className?: string;
-}
 
-const LABEL: Record<ChangeType, string> = { new: 'New', improved: 'Improved', fixed: 'Fixed' };
+const LABEL = { new: 'New', improved: 'Improved', fixed: 'Fixed' };
 
-function scrollToEl(el: HTMLElement) {
+function scrollToEl(el) {
   let p = el.parentElement;
   while (p) {
     const oy = getComputedStyle(p).overflowY;
@@ -72,7 +40,7 @@ function scrollToEl(el: HTMLElement) {
     p = p.parentElement;
   }
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const behavior: ScrollBehavior = smooth ? 'smooth' : 'auto';
+  const behavior = smooth ? 'smooth' : 'auto';
   if (p) p.scrollBy({ top: el.getBoundingClientRect().top - p.getBoundingClientRect().top - 24, behavior });
   else window.scrollBy({ top: el.getBoundingClientRect().top - 24, behavior });
 }
@@ -131,14 +99,14 @@ export default function Changelog({
   theme = 'dark', // 'dark' | 'light'
   accent = '#B3C7A6',
   className = '',
-}: ChangelogProps) {
+}) {
   const uid = useId().replace(/:/g, '');
-  const [kind, setKind] = useState<ChangeType | 'all'>('all');
+  const [kind, setKind] = useState('all');
   const [current, setCurrent] = useState(0);
-  const refs = useRef<(HTMLElement | null)[]>([]);
+  const refs = useRef([]);
 
   useEffect(() => {
-    const els = refs.current.filter((e): e is HTMLElement => Boolean(e));
+    const els = refs.current.filter((e) => Boolean(e));
     if (!els.length) return;
     const reveal = new IntersectionObserver(
       (entries) => {
@@ -153,7 +121,7 @@ export default function Changelog({
     );
     const spy = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCurrent(Number((e.target as HTMLElement).dataset.index));
+        for (const e of entries) if (e.isIntersecting) setCurrent(Number(e.target.dataset['index']));
       },
       { rootMargin: '-30% 0px -60% 0px' },
     );
@@ -172,18 +140,35 @@ export default function Changelog({
       data-changelog=""
       className={\`[container-type:inline-size] bg-[var(--cl-bg)] text-[color:var(--cl-fg)] \${className}\`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cl-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cl-accent': \`var(--cg-accent, \${accent})\` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-start gap-[18px] mb-[clamp(36px,5cqi,64px)]">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--cl-muted)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
-          {text && <p className="max-w-[28em] m-0 text-[color:var(--cl-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--cl-muted)]"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+          >
+            {title}
+          </h2>
+          {text && (
+            <p className="max-w-[28em] m-0 text-[color:var(--cl-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">
+              {text}
+            </p>
+          )}
           {filters && (
             <div className="flex flex-wrap gap-[8px] mt-[6px]" role="group" aria-label="Show changes">
-              {(['all', 'new', 'improved', 'fixed'] as const).map((k) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              {['all', 'new', 'improved', 'fixed'].map((k) => (
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={k}
                   type="button"
                   data-cl-pill=""
@@ -205,7 +190,8 @@ export default function Changelog({
               <ol className="flex flex-col gap-[2px] m-0 p-[0_0_0_14px] [border-left:1px_solid_var(--cl-line)] list-none">
                 {releases.map((r, i) => (
                   <li key={r.version}>
-                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <button
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       type="button"
                       data-cl-nav-item=""
                       className="relative flex flex-col gap-[2px] w-full p-[10px_12px] border-0 rounded-[12px] bg-transparent text-[color:var(--cl-muted)] [font:inherit] text-left cursor-pointer [transition:background-color_0.2s,color_0.2s]"
@@ -215,7 +201,12 @@ export default function Changelog({
                         if (el) scrollToEl(el);
                       }}
                     >
-                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:14px] font-semibold">v{r.version}</span>
+                      <span
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        className="font-mono [font-size:14px] font-semibold"
+                      >
+                        v{r.version}
+                      </span>
                       <span className="[font-size:12px] opacity-[0.8]">{r.date}</span>
                     </button>
                   </li>
@@ -239,7 +230,8 @@ export default function Changelog({
                   className="flex flex-col gap-[14px] p-[32px_0] [border-top:1px_solid_var(--cl-line)] opacity-[0] [transform:translateY(18px)] [transition:opacity_0.6s,transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
                   <div className="flex items-center gap-[14px]">
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-cl-version=""
                       className="p-[5px_12px] [border:1px_solid_var(--cl-line)] rounded-full font-mono [font-size:13px] font-semibold"
                       data-latest={i === 0 || undefined}
@@ -248,8 +240,19 @@ export default function Changelog({
                     </span>
                     <time className="text-[color:var(--cl-muted)] [font-size:14px]">{r.date}</time>
                   </div>
-                  {r.title && <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[4px_0_0] [font-size:clamp(1.4rem,2.8cqi,2rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{r.title}</h3>}
-                  {r.summary && <p className="max-w-[36em] m-0 text-[color:var(--cl-muted)] [font-size:16px] leading-[1.55]">{r.summary}</p>}
+                  {r.title && (
+                    <h3
+                      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                      className="m-[4px_0_0] [font-size:clamp(1.4rem,2.8cqi,2rem)] font-semibold leading-[1.1] tracking-[-0.03em]"
+                    >
+                      {r.title}
+                    </h3>
+                  )}
+                  {r.summary && (
+                    <p className="max-w-[36em] m-0 text-[color:var(--cl-muted)] [font-size:16px] leading-[1.55]">
+                      {r.summary}
+                    </p>
+                  )}
                   {list.length > 0 ? (
                     <ul className="flex flex-col gap-[12px] m-[6px_0_0] p-0 list-none" key={kind}>
                       {list.map((c, k) => (
@@ -257,9 +260,10 @@ export default function Changelog({
                           key={k}
                           data-cl-change=""
                           className="flex items-start gap-[14px] [font-size:16px] leading-[1.5]"
-                          style={{ '--k': k } as CSSProperties}
+                          style={{ '--k': k }}
                         >
-                          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                          <span
+                            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                             data-cl-badge=""
                             className="flex-none w-[84px] mt-[1px] p-[3px_0] rounded-[6px] bg-[var(--cl-accent)] text-[#121210] font-mono [font-size:11px] font-semibold tracking-[0.08em] text-center uppercase"
                             data-type={c.type}
