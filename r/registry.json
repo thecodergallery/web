@@ -4039,7 +4039,7 @@
       "name": "portfolio-template",
       "type": "registry:component",
       "title": "Portfolio Website",
-      "description": "A personal site for a designer or developer, with its own sections: an available-for-work navbar with local time, big name hero, stacked work cards, skill rows, experience, writing and copy-email contact.",
+      "description": "A personal site for an independent designer, with its own sections: a navbar with local time and when you are free, a full-width name hero with a portrait lens, stacking case studies, a filterable work index with a photo that follows the cursor, a desk story, services with a process line, a draggable lab, kind words, writing and a contact page with open months and a brief form.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/portfolio-template",
       "categories": [
@@ -4063,7 +4063,7 @@
       "name": "portfolio-template-ts",
       "type": "registry:component",
       "title": "Portfolio Website (TypeScript + CSS)",
-      "description": "A personal site for a designer or developer, with its own sections: an available-for-work navbar with local time, big name hero, stacked work cards, skill rows, experience, writing and copy-email contact.",
+      "description": "A personal site for an independent designer, with its own sections: a navbar with local time and when you are free, a full-width name hero with a portrait lens, stacking case studies, a filterable work index with a photo that follows the cursor, a desk story, services with a process line, a draggable lab, kind words, writing and a contact page with open months and a brief form.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/portfolio-template",
       "categories": [
@@ -4087,7 +4087,7 @@
       "name": "portfolio-template-tw",
       "type": "registry:component",
       "title": "Portfolio Website (JavaScript + Tailwind CSS)",
-      "description": "A personal site for a designer or developer, with its own sections: an available-for-work navbar with local time, big name hero, stacked work cards, skill rows, experience, writing and copy-email contact.",
+      "description": "A personal site for an independent designer, with its own sections: a navbar with local time and when you are free, a full-width name hero with a portrait lens, stacking case studies, a filterable work index with a photo that follows the cursor, a desk story, services with a process line, a draggable lab, kind words, writing and a contact page with open months and a brief form.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/portfolio-template",
       "categories": [
@@ -4106,7 +4106,7 @@
       "name": "portfolio-template-ts-tw",
       "type": "registry:component",
       "title": "Portfolio Website (TypeScript + Tailwind CSS)",
-      "description": "A personal site for a designer or developer, with its own sections: an available-for-work navbar with local time, big name hero, stacked work cards, skill rows, experience, writing and copy-email contact.",
+      "description": "A personal site for an independent designer, with its own sections: a navbar with local time and when you are free, a full-width name hero with a portrait lens, stacking case studies, a filterable work index with a photo that follows the cursor, a desk story, services with a process line, a draggable lab, kind words, writing and a contact page with open months and a brief form.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/portfolio-template",
       "categories": [
