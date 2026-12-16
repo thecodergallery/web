@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
-import { aiPrompt, filesFor, getItem, installCommand, registry, type Control } from '@/registry';
+import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
 import { useLibrary } from '@/components/gallery/LibraryLayout';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
+import { useComponentSource } from '@/lib/useComponentSource';
+import { demoSettings } from '@/lib/demoSettings';
 import { useFlavor } from '@/lib/flavor';
 import { useFavorites } from '@/lib/favorites';
 import { CopyButton } from '@/components/gallery/CopyButton';
@@ -93,13 +95,15 @@ function CodeBlock({ code }: { code: string }) {
 
 export default function ComponentPage() {
   const { slug = '' } = useParams();
-  return <ComponentDetail key={slug} slug={slug} />;
+  const [params] = useSearchParams();
+  return <ComponentDetail key={slug + params.toString()} slug={slug} />;
 }
 
 function ComponentDetail({ slug }: { slug: string }) {
   const item = getItem(slug);
-  const [values, setValues] = useState(item ? toned(item) : {});
-  const [tab, setTab] = useState<'preview' | 'code'>('preview');
+  const [params] = useSearchParams();
+  const [values, setValues] = useState(() => item ? demoSettings(item, params) : {});
+  const [tab, setTab] = useState<'preview' | 'code'>(params.get('tab') === 'code' ? 'code' : 'preview');
   const [file, setFile] = useState(0);
   const [flavor, setFlavor] = useFlavor();
   const { isFav, toggle } = useFavorites();
@@ -121,7 +125,9 @@ function ComponentDetail({ slug }: { slug: string }) {
   const next = registry[(index + 1) % registry.length];
   const prev = registry[(index - 1 + registry.length) % registry.length];
   const usage = useMemo(() => (item ? item.usage(values, item.defaults) : ''), [item, values]);
-  const files = item ? filesFor(item, flavor) : [];
+  const { source, failed, retry } = useComponentSource(item, flavor);
+  const files = source?.files ?? [];
+  const uses = source?.uses ?? [];
 
   // ← / → move between works (ignored while typing)
   useEffect(() => {
@@ -250,7 +256,11 @@ function ComponentDetail({ slug }: { slug: string }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <CopyButton text={aiPrompt(item, flavor)} label="Copy for AI" icon={<Bot size={15} />} className="lib-pill" />
+          {source ? (
+            <CopyButton text={aiPrompt(item, source, flavor, values)} label="Copy for AI" icon={<Bot size={15} />} className="lib-pill" />
+          ) : failed ? (
+            <button type="button" className="lib-pill" onClick={retry}>Retry loading source</button>
+          ) : <span className="lib-pill" role="status">Loading source…</span>}
           {tab === 'preview' && <TemplatePreviewLink item={item} values={values} className="lib-pill" />}
           {tab === 'preview' && item.section && devices}
           {tab === 'preview' && stageTools}
@@ -300,11 +310,11 @@ function ComponentDetail({ slug }: { slug: string }) {
             <div className="mt-3">
               <CodeBlock code={installCommand(item.slug, flavor)} />
             </div>
-            <p className="mt-3 text-sm text-fg-2">
-              {item.uses?.length
-                ? `This page is built from ${item.uses.length} sections, and the command adds them too. To copy it by hand, add each section first, each in its own folder, then the file below.`
+            {source && <p className="mt-3 text-sm text-fg-2">
+              {uses.length
+                ? `This page is built from ${uses.length} sections, and the command adds them too. To copy it by hand, add each section first, each in its own folder, then the file below.`
                 : `Or copy ${files.length > 1 ? `the ${files.length} files` : 'the file'} below into your project. No other dependencies.`}
-            </p>
+            </p>}
           </section>
           <section>
             <h2 className="text-2xl font-medium tracking-tight"><span className="serif-num mr-2">II.</span>Source</h2>
@@ -316,7 +326,9 @@ function ComponentDetail({ slug }: { slug: string }) {
               ))}
             </div>
             <div className="mt-3">
-              <CodeBlock code={(files[file] ?? files[0]).code} />
+              {files.length ? <CodeBlock code={(files[file] ?? files[0]).code} /> : failed ? (
+                <button className="h-link" onClick={retry}>Couldn’t load the code. Try again</button>
+              ) : <p role="status">Loading source…</p>}
             </div>
           </section>
         </div>

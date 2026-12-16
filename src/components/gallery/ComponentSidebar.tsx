@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
+import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
 import { useFavorites } from '@/lib/favorites';
 
@@ -55,13 +56,10 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
   }, [current]);
 
   const match = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return (slug: string) => {
-      const r = registry.find((x) => x.slug === slug);
-      if (!r) return false;
-      if (room !== 'All' && r.category !== room) return false;
-      return !s || `${r.name} ${r.tagline} ${r.category}`.toLowerCase().includes(s);
-    };
+    const slugs = new Set(searchComponents(registry, q)
+      .filter((item) => room === 'All' || item.category === room)
+      .map((item) => item.slug));
+    return (slug: string) => slugs.has(slug);
   }, [q, room]);
 
   const groups = [

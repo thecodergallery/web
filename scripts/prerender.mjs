@@ -23,7 +23,12 @@ function page(html, head, route) {
     `<meta property="og:title" content="${esc(head.title)}" />`,
     `<meta property="og:description" content="${esc(head.description)}" />`,
     head.noindex ? '' : `<meta property="og:url" content="${url}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image" content="${SITE}/codergallery-social.png" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="CoderGallery React components with the blue Kinetic Knot" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:image" content="${SITE}/codergallery-social.png" />`,
   ].filter(Boolean).join('\n    ');
   return template
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
@@ -53,7 +58,7 @@ for (const route of list) {
 
 // Component catalog for the CoderGallery MCP server (mcp/): names, props and usage of every component.
 fs.mkdirSync(path.join(DIST, 'r'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(catalog()));
+fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(await catalog()));
 
 // 404 page: rendered app shell for a path that doesn't exist, not hydrated (no data-path).
 {

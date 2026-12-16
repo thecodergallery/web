@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { useTheme } from '@/lib/theme';
+import { searchComponents } from '@/lib/componentSearch';
 import { registry } from '@/registry';
 import { GitHubStars } from './GitHubStars';
 
@@ -19,9 +20,7 @@ function QuickSearch() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
-  const matches = registry
-    .filter((r) => `${r.name} ${r.category}`.toLowerCase().includes(query.toLowerCase()))
-    .slice(0, 7);
+  const matches = searchComponents(registry, query).slice(0, 7);
   const show = () => {
     setQuery('');
     dialog.current?.showModal();
@@ -80,6 +79,7 @@ function QuickSearch() {
             </button>
           </form>
           <div className="p-2" onClick={() => dialog.current?.close()}>
+            {!matches.length && <p role="status" className="muted p-3 text-sm">No matches. Try “pricing”, “login” or “backgrounds”.</p>}
             {matches.map((r) => (
               <Link key={r.slug} to={'/components/' + r.slug}>
                 {r.name} <span className="muted ml-auto text-xs">{r.category}</span>

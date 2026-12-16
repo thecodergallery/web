@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { ArrowDownAZ, Heart, LayoutList, Search, X } from 'lucide-react';
 import { useLibrary } from '@/components/gallery/LibraryLayout';
+import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
 import { ComponentCard } from '@/components/gallery/ComponentCard';
 import { useSeo } from '@/lib/useSeo';
@@ -39,11 +40,9 @@ export default function ComponentsIndex() {
   );
 
   const base = sort === 'az' ? [...registry].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'new' ? [...registry.filter((r) => r.isNew), ...registry.filter((r) => !r.isNew)] : category === 'All' ? collection : registry;
-  const list = base.filter(
-    (r) =>
-      (category === 'All' || r.category === category) &&
-      (!saved || isFav(r.slug)) &&
-      `${r.name} ${r.tagline} ${r.category}`.toLowerCase().includes(q.trim().toLowerCase()),
+  const list = searchComponents(
+    base.filter((r) => (category === 'All' || r.category === category) && (!saved || isFav(r.slug))),
+    q,
   );
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(params);

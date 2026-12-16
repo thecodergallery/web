@@ -11,6 +11,9 @@ import {
   LayoutTemplate,
   MousePointer2,
   Box,
+  Waves,
+  Megaphone,
+  Video,
   Sparkles,
   Type,
   Shapes,
@@ -29,6 +32,7 @@ import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { LatestPosts } from '@/components/site/LatestPosts';
 import { INSTAGRAM } from '@/components/site/SiteNav';
+import { useComponentSource } from '@/lib/useComponentSource';
 import { useSeo } from '@/lib/useSeo';
 import { courseIndex, lessonCount } from '@/lib/learn';
 
@@ -52,32 +56,38 @@ const rooms = [
   { name: 'Templates', slug: 'dental-clinic-template', icon: LayoutTemplate },
 ];
 
-function Sculpture() {
-  const [paint, setPaint] = useState(0);
-  const [paused, setPaused] = useState(false);
+function Sculpture({ color, speed, onColor, onPause }: {
+  color: string;
+  speed: number;
+  onColor: (color: string) => void;
+  onPause: () => void;
+}) {
+  const paused = speed === 0;
+  const query = new URLSearchParams({ color, speed: String(speed), tab: 'code' });
   return (
     <div className="sculpture">
       <div className="sculpture-stage">
-        <KineticKnot color={materials[paint][1]} speed={paused ? 0 : 0.85} />
+        <KineticKnot color={color} speed={speed} />
       </div>
       <div className="art-tools">
-        <Link to="/components/kinetic-knot">
-          <Box size={15} /> Kinetic Knot <ArrowUpRight size={13} />
-        </Link>
+        <strong>Kinetic Knot</strong>
         <div role="group" aria-label="Knot colour">
-          {materials.map(([name, color], i) => (
-            <button key={name} onClick={() => setPaint(i)} aria-label={name} title={name} aria-pressed={paint === i}>
-              <span style={{ backgroundColor: color }} />
+          {materials.map(([name, shade]) => (
+            <button key={name} onClick={() => onColor(shade)} aria-label={name} title={name} aria-pressed={color === shade}>
+              <span style={{ backgroundColor: shade }} />
             </button>
           ))}
         </div>
         <button
-          onClick={() => setPaused(!paused)}
+          onClick={onPause}
           className="motion-button"
           aria-label={paused ? 'Play motion' : 'Pause motion'}
         >
           {paused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
         </button>
+        <Link to={`/components/kinetic-knot?${query}`}>
+          Get code <ArrowUpRight size={15} />
+        </Link>
       </div>
     </div>
   );
@@ -129,9 +139,32 @@ function Featured() {
               <h3>{item.name}</h3>
               <p>{item.category}</p>
               <Link to={'/components/' + slug} className="tile-link" aria-label={item.name} />
+              <CopyButton text={installCommand(slug)} srLabel={`Copy install command for ${item.name}`} className="quick-install" />
             </article>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+const recent = [
+  { slug: 'kinetic-knot', icon: Box },
+  { slug: 'silk-current', icon: Waves },
+  { slug: 'announcement-bar', icon: Megaphone },
+  { slug: 'video-hero', icon: Video },
+];
+
+function RecentlyAdded() {
+  return (
+    <section className="recent gallery-width" aria-labelledby="recent-heading">
+      <h2 id="recent-heading"><Sparkles size={18} /> Recently added</h2>
+      <div>
+        {recent.map(({ slug, icon: Icon }) => (
+          <Link key={slug} to={'/components/' + slug}>
+            <Icon size={17} /> {getItem(slug)!.name} <ArrowUpRight size={14} />
+          </Link>
+        ))}
       </div>
     </section>
   );
@@ -176,8 +209,8 @@ function Collection() {
 }
 
 const templates = [
-  ['agency-template', 'Showcase client work and let visitors build a project brief.'],
-  ['saas-template', 'Demo your product and compare monthly and yearly plans.'],
+  ['agency-template', 'Showcase selected work, services and your team.'],
+  ['saas-template', 'Show your product in action with interactive pricing.'],
   ['portfolio-template', 'Share selected work, experience and writing in one place.'],
 ];
 
@@ -223,7 +256,7 @@ function FlapStudio() {
   const item = getItem('split-flap')!;
   const settings = { words: [message.trim().toUpperCase().slice(0, 8) || 'GALLERY'], textColor: inks[ink][1], stepMs: 30 };
   return (
-    <section className="collection-band" aria-labelledby="flap-heading">
+    <section aria-labelledby="flap-heading">
       <div className="gallery-width collection-layout flap-studio">
         <div className="flap-controls">
           <h2 className="gallery-title" id="flap-heading">Try Split Flap</h2>
@@ -261,7 +294,9 @@ function FlapStudio() {
           </div>
           <div className="flex flex-wrap items-center gap-5">
             <CopyButton text={item.usage(settings, item.defaults)} label="Copy JSX" className="main-action" />
-            <Link className="h-link text-sm" to="/components/split-flap">
+            <Link className="h-link text-sm" to={`/components/split-flap?${new URLSearchParams({
+              word: settings.words[0], color: settings.textColor,
+            })}`}>
               Get component <ArrowUpRight size={16} />
             </Link>
           </div>
@@ -323,38 +358,40 @@ export default function Home() {
   );
   const knot = getItem('kinetic-knot')!;
   const command = installCommand(knot.slug);
+  const [color, setColor] = useState(materials[0][1]);
+  const [paused, setPaused] = useState(false);
+  const speed = paused ? 0 : 0.85;
+  const { source, failed, retry } = useComponentSource(knot);
   const lessons = courseIndex.reduce((n, c) => n + lessonCount(c), 0);
   return (
     <div className="gallery-home" id="top">
       <section className="intro gallery-width" aria-labelledby="hero-title">
         <div className="intro-copy">
-          <Link to="/components/kinetic-knot" className="new-link">
-            <span>New</span> Introducing Kinetic Knot <ArrowUpRight size={14} />
-          </Link>
+          <p className="license-note"><span>Free</span> For personal and commercial projects</p>
           <h1 id="hero-title">
             React components
             <br />
             with <em>character.</em>
           </h1>
-          <p>
-            Explore {registry.length} free React components, animated backgrounds and page templates. Customize them
-            live, then copy the code.
+          <p className="intro-description">
+            Pick from {registry.length} components, sections and templates. Customize one live, then copy the code or install with shadcn.
           </p>
           <div className="hero-actions">
             <Link to="/components" className="main-action">
               Browse components <ArrowRight size={17} />
             </Link>
-            <Link to="/ai" className="alt-action">
-              <Sparkles size={17} /> Use with AI
+            <Link to="/components?category=Templates" className="alt-action">
+              View templates
             </Link>
           </div>
         </div>
-        <Sculpture />
+        <Sculpture color={color} speed={speed} onColor={setColor} onPause={() => setPaused(!paused)} />
       </section>
 
       <Featured />
-      <Collection />
+      <RecentlyAdded />
       <Templates />
+      <Collection />
       <FlapStudio />
 
       <section className="gallery-width studio-row">
@@ -368,12 +405,18 @@ export default function Home() {
             <code>{command}</code>
             <CopyButton text={command} srLabel="Copy install command" className="nav-icon" />
           </div>
-          <CopyButton
-            text={aiPrompt(knot)}
-            label="Copy prompt for AI"
-            icon={<WandSparkles size={16} />}
-            className="h-link text-sm"
-          />
+          <div className="flex flex-wrap items-center gap-5">
+            {source && (
+              <CopyButton
+                text={aiPrompt(knot, source, undefined, { ...knot.defaults, color, speed })}
+                label="Copy prompt for AI"
+                icon={<WandSparkles size={16} />}
+                className="h-link text-sm"
+              />
+            )}
+            {failed && <button className="h-link text-sm" onClick={retry}>Retry loading prompt</button>}
+            <Link to="/ai" className="h-link text-sm">Use with AI <ArrowRight size={15} /></Link>
+          </div>
         </div>
         <div>
           <div className="studio-icon">

@@ -21,7 +21,7 @@ export function CopyButton({ text, label, srLabel = 'Copy', icon, className = ''
     setTimeout(() => setDone(false), 1600);
   };
   return (
-    <button type="button" onClick={copy} className={className || 'btn-secondary !min-h-[38px] !px-3.5 !py-1.5 !text-[13.5px]'} aria-label={label ? undefined : srLabel}>
+    <button type="button" onClick={copy} className={className || 'btn-secondary !min-h-[38px] !px-3.5 !py-1.5 !text-[13.5px]'} aria-label={label ? undefined : srLabel} title={label ? undefined : srLabel}>
       <span aria-hidden="true" className="contents">
         {done ? <Check size={15} /> : icon ?? <Copy size={15} />}
       </span>

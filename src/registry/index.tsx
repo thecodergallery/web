@@ -107,13 +107,14 @@ export interface RegistryItem {
   props: PropRow[];
   preview: (v: Values) => ReactNode;
   usage: (v: Values, d: Values) => string;
-  files: { name: string; code: string }[];
-  /** For a page template: the sections it is built from, by slug. */
-  uses?: string[];
 }
 
-// Raw source of every component file, shown in the Code tab and used for "copy prompt".
-const raw = import.meta.glob('./components/*.{jsx,css}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+// Keep the downloadable source out of the initial bundle. Vite loads only the
+// selected language and styling when the visitor opens a component.
+const raw = import.meta.glob<string>(['/src/registry/components/*.{jsx,css}', '/flavors/*/*.{tsx,jsx}'], {
+  query: '?raw',
+  import: 'default',
+});
 
 const fmt = (v: unknown) => (typeof v === 'string' ? `"${v}"` : `{${JSON.stringify(v)}}`);
 const changed = (v: Values, d: Values, skip: string[] = [], indent = '  ') =>
@@ -351,7 +352,7 @@ const buttonRows: PropRow[] = [
 ];
 const heroHeight: PropRow = ['height', 'string', "'100svh'", 'Minimum height of the section.'];
 
-type Def = Omit<RegistryItem, 'slug' | 'name' | 'file' | 'category' | 'tagline' | 'isNew' | 'files'>;
+type Def = Omit<RegistryItem, 'slug' | 'name' | 'file' | 'category' | 'tagline' | 'isNew'>;
 
 const defs: Record<string, Def> = {
   'kinetic-knot': {
@@ -2918,19 +2919,7 @@ const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-export const registry: RegistryItem[] = meta.items.map((m) => {
-  const js = raw[`./components/${m.file}.jsx`] ?? '';
-  const uses = sectionFiles(js).map((file) => meta.items.find((x) => x.file === file)?.slug).filter((x): x is string => Boolean(x));
-  return {
-    ...m,
-    ...defs[m.slug],
-    // Every component ships its .jsx, plus its .css when it has one.
-    files: [`${m.file}.jsx`, `${m.file}.css`]
-      .filter((name) => raw[`./components/${name}`] !== undefined)
-      .map((name) => ({ name, code: linkSections(raw[`./components/${name}`]) })),
-    ...(uses.length ? { uses } : {}),
-  };
-});
+export const registry: RegistryItem[] = meta.items.map((m) => ({ ...m, ...defs[m.slug] }));
 
 export const getItem = (slug: string) => registry.find((r) => r.slug === slug);
 
@@ -2945,27 +2934,33 @@ export interface Flavor {
   styling: Styling;
 }
 export const DEFAULT_FLAVOR: Flavor = { lang: 'js', styling: 'css' };
-const flavorRaw = import.meta.glob('/flavors/*/*.{tsx,jsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-
 /** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw'. */
 export const flavorSuffix = (f: Flavor) => `${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
 
-export function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR): { name: string; code: string }[] {
-  if (f.lang === 'js' && f.styling === 'css') return item.files;
-  const ext = f.lang === 'ts' ? 'tsx' : 'jsx';
-  const dir = `${f.lang}-${f.styling}`;
-  const main = { name: `${item.file}.${ext}`, code: linkSections(flavorRaw[`/flavors/${dir}/${item.file}.${ext}`] ?? '') };
-  return f.styling === 'css' ? [main, ...item.files.slice(1)] : [main];
+export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
+  const dir = f.lang === 'js' && f.styling === 'css' ? '/src/registry/components' : `/flavors/${f.lang}-${f.styling}`;
+  const name = `${item.file}.${f.lang === 'ts' ? 'tsx' : 'jsx'}`;
+  const css = `${item.file}.css`;
+  const [code, styles] = await Promise.all([
+    raw[`${dir}/${name}`](),
+    f.styling === 'css' ? raw[`/src/registry/components/${css}`]?.() : undefined,
+  ]);
+  const uses = sectionFiles(code).map((file) => registry.find((r) => r.file === file)?.slug)
+    .filter((slug): slug is string => Boolean(slug));
+  const files = [{ name, code: linkSections(code) }];
+  if (styles !== undefined) files.push({ name: css, code: styles });
+  return { files, uses };
 }
+
+export type ComponentSource = Awaited<ReturnType<typeof filesFor>>;
 
 export const installCommand = (slug: string, f: Flavor = DEFAULT_FLAVOR) => `npx shadcn@latest add ${SITE_URL}/r/${slug}${flavorSuffix(f)}.json`;
 
-export function aiPrompt(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
-  const list = filesFor(item, f);
+export function aiPrompt(item: RegistryItem, { files: list, uses }: ComponentSource, f: Flavor = DEFAULT_FLAVOR, values = item.defaults) {
   const files = list.map((x) => `--- ${x.name} ---\n${x.code.trim()}`).join('\n\n');
   const where = list.length > 1 ? `these ${list.length} files exactly as written, next to each other` : 'this file exactly as written';
-  if (item.uses?.length) {
-    const sections = item.uses.map((slug) => registry.find((r) => r.slug === slug)).filter((r): r is RegistryItem => Boolean(r));
+  if (uses.length) {
+    const sections = uses.map((slug) => registry.find((r) => r.slug === slug)).filter((r): r is RegistryItem => Boolean(r));
     return `Add the "${item.name}" page from CoderGallery (${SITE_URL}/components/${item.slug}) to my project.
 
 What it is: ${item.tagline}
@@ -2982,7 +2977,7 @@ ${files}
 
 3. Use it like this:
 
-${item.usage(item.defaults, item.defaults)}
+${item.usage(values, item.defaults)}
 
 Notes:
 - Change the words in ${list[0].name} to fit my business; keep the section components as they are.
@@ -3006,7 +3001,7 @@ ${files}
 
 2. Use it like this (adapt the content and props to my page):
 
-${item.usage(item.defaults, item.defaults)}
+${item.usage(values, item.defaults)}
 
 Notes:
 ${notes}`;
