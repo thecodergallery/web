@@ -28,7 +28,15 @@ const slugOf = Object.fromEntries(meta.items.map((m) => [m.file, m.slug]));
 const items = meta.items.flatMap((m) =>
   FLAVORS.map((flavor) => {
     const sections = new Set();
-    const files = flavor.files(m).filter(([dir, name]) => !name.endsWith('.css') || fs.existsSync(path.join(dir, name))).map(([dir, name]) => {
+    // A Tailwind flavour can still import its own stylesheet (the SaaS template does): ship it too.
+    const listed = flavor.files(m).filter(([dir, name]) => !name.endsWith('.css') || fs.existsSync(path.join(dir, name)));
+    const main = fs.readFileSync(path.join(...listed[0]), 'utf8');
+    for (const [, css] of main.matchAll(/^import '\.\/([\w-]+\.css)';/gm)) {
+      if (listed.some(([, name]) => name === css)) continue;
+      if (!fs.existsSync(path.join(SRC, css))) throw new Error(`${listed[0][1]} imports ./${css}, which does not exist`);
+      listed.push([SRC, css]);
+    }
+    const files = listed.map(([dir, name]) => {
       const content = fs.readFileSync(path.join(dir, name), 'utf8').replace(SECTION_IMPORT, (_, file) => {
         if (!slugOf[file]) throw new Error(`${name} imports ./${file}, which is not in meta.json`);
         sections.add(slugOf[file]);
@@ -37,8 +45,18 @@ const items = meta.items.flatMap((m) =>
       const foreign = [...content.matchAll(/^\s*import\s[^'"]*?['"]([^'"]+)['"]/gm)].map((x) => x[1]).filter((d) => !d.startsWith('.') && d !== 'react');
       if (foreign.length) throw new Error(`${name} imports ${foreign.join(', ')}: add them to "dependencies"`);
       // The path ends in components/<Name>/<file>, so shadcn puts the files in <your components dir>/<Name>/ and a './Name.css' import keeps working.
-      return { path: `registry/components/${m.file}/${name}`, type: 'registry:component', content };
+      const filePath = `registry/components/${m.file}/${name}`;
+      // shadcn runs every registry:component file through its JS/TS transformer, which crashes on CSS in a
+      // JavaScript project ("Unexpected token (1:0)"). registry:file is copied as-is; the @components/ target
+      // puts it next to the component in whatever folder the project's components alias points at.
+      if (name.endsWith('.css')) return { path: filePath, type: 'registry:file', target: `@components/${m.file}/${name}`, content };
+      return { path: filePath, type: 'registry:component', content };
     });
+    for (const f of files) {
+      for (const [, local] of f.content.matchAll(/^import '\.\/([^']+)';/gm)) {
+        if (!files.some((x) => x.path.endsWith(`/${local}`))) throw new Error(`${m.slug}${flavor.suffix}: ${f.path} imports ./${local}, which the item does not ship`);
+      }
+    }
     return {
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
       name: `${m.slug}${flavor.suffix}`,

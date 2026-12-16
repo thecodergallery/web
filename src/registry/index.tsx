@@ -2941,10 +2941,10 @@ export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
   const dir = f.lang === 'js' && f.styling === 'css' ? '/src/registry/components' : `/flavors/${f.lang}-${f.styling}`;
   const name = `${item.file}.${f.lang === 'ts' ? 'tsx' : 'jsx'}`;
   const css = `${item.file}.css`;
-  const [code, styles] = await Promise.all([
-    raw[`${dir}/${name}`](),
-    f.styling === 'css' ? raw[`/src/registry/components/${css}`]?.() : undefined,
-  ]);
+  const code = await raw[`${dir}/${name}`]();
+  // Tailwind flavours have no stylesheet, unless the file still imports one (the SaaS template does).
+  const needsCss = f.styling === 'css' || code.includes(`'./${css}'`);
+  const styles = needsCss ? await raw[`/src/registry/components/${css}`]?.() : undefined;
   const uses = sectionFiles(code).map((file) => registry.find((r) => r.file === file)?.slug)
     .filter((slug): slug is string => Boolean(slug));
   const files = [{ name, code: linkSections(code) }];
@@ -2985,7 +2985,7 @@ Notes:
   }
   const notes = [
     '- It has zero dependencies besides React, and it respects prefers-reduced-motion.',
-    f.styling === 'tw'
+    f.styling === 'tw' && !list.some((file) => file.name.endsWith('.css'))
       ? '- Use the Tailwind CSS version. Preserve all utility classes and any embedded styles.'
       : list.some((file) => file.name.endsWith('.css'))
         ? "- Keep the CSS file next to the component and don't change the CSS class names."
