@@ -377,7 +377,9 @@ export default function AgencyTemplate({
   };
 
   const go = () => setMenu(false);
-  const year = new Date().getFullYear();
+  // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const words = STATEMENT.split(' ');
   const q = QUOTES[quote];
   const step = (d) => setQuote((i) => (i + d + QUOTES.length) % QUOTES.length);

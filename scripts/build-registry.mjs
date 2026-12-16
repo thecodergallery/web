@@ -23,6 +23,9 @@ const FLAVORS = [
 // A page template imports its sections as './Name'. Installed, each component has its own folder,
 // so the template points one folder up and lists the sections as registry dependencies.
 const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
+// Every component uses hooks or the DOM, so Next.js (App Router) needs 'use client'. Vite and other setups ignore the
+// directive. The site's copy-code adds it the same way (filesFor in src/registry).
+const withUseClient = (code) => (/^['"]use client['"]/.test(code) ? code : `'use client';\n\n${code}`);
 const slugOf = Object.fromEntries(meta.items.map((m) => [m.file, m.slug]));
 
 const items = meta.items.flatMap((m) =>
@@ -50,7 +53,7 @@ const items = meta.items.flatMap((m) =>
       // JavaScript project ("Unexpected token (1:0)"). registry:file is copied as-is; the @components/ target
       // puts it next to the component in whatever folder the project's components alias points at.
       if (name.endsWith('.css')) return { path: filePath, type: 'registry:file', target: `@components/${m.file}/${name}`, content };
-      return { path: filePath, type: 'registry:component', content };
+      return { path: filePath, type: 'registry:component', content: withUseClient(content) };
     });
     for (const f of files) {
       for (const [, local] of f.content.matchAll(/^import '\.\/([^']+)';/gm)) {

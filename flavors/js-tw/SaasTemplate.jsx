@@ -769,7 +769,9 @@ export default function SaasTemplate({
   const runs = STOPS[stop];
   const fit = runs <= 1000 ? 0 : runs <= 50000 ? 1 : 2;
   const fmt = (n) => (n >= 1000000 ? `${n / 1000000}M` : n >= 1000 ? `${n / 1000}k` : String(n));
-  const year = new Date().getFullYear();
+  // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const q = QUOTES[quote];
   const go = () => setMenu(false);
 

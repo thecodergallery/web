@@ -228,7 +228,9 @@ export default function PortfolioTemplate({
     .slice(0, 2);
   const [first, ...rest] = brand.split(' ');
   const last = rest.join(' ');
-  const year = new Date().getFullYear();
+  // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const links = [
     { label: 'Work', href: '#work' },
     { label: 'About', href: '#about' },

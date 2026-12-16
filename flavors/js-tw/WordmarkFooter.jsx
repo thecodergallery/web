@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const STYLES = `[data-wordmark-footer]{--wf-bg:#14284a;--wf-fg:#fffaee;--wf-muted:rgba(236,232,223,.6);--wf-line:rgba(236,232,223,.12)}
 [data-wordmark-footer][data-theme=light]{--wf-bg:#f4f1ea;--wf-fg:#121210;--wf-muted:rgba(18,18,16,.6);--wf-line:rgba(18,18,16,.12)}
@@ -31,13 +31,18 @@ export default function WordmarkFooter({
       links: [{ label: 'Instagram' }, { label: 'GitHub' }, { label: 'YouTube' }, { label: 'Newsletter' }],
     },
   ],
-  note = `© ${new Date().getFullYear()} Northwind. All rights reserved.`,
+  note,
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF9B45',
   className = '',
 }) {
+  // The default note's year starts at the year this was written and updates after mount, so server rendering
+  // (Next.js) never reads the clock. Pass note="" to hide it.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+  const footNote = note ?? `© ${year} Northwind. All rights reserved.`;
   const rootRef = useRef(null);
   const wordRef = useRef(null);
   const letters = Array.from(word);
@@ -149,7 +154,7 @@ export default function WordmarkFooter({
           </nav>
         </div>
         <div className="mt-[clamp(44px,6cqi,72px)] flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[color:var(--wf-line)] pt-[22px] text-[13px] text-[color:var(--wf-muted)]">
-          {note && <span>{note}</span>}
+          {footNote && <span>{footNote}</span>}
           {legal.length > 0 && (
             <span className="flex gap-5">
               {legal.map((l) => (

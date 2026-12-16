@@ -2916,6 +2916,7 @@ export const categories: string[] = meta.categories;
 /* A page template imports its sections as './Name'. Installed with shadcn, every component gets its own
    folder (components/Name/Name.jsx), so the code people copy points one folder up: '../Name/Name'. */
 const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
+const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code : `'use client';\n\n${code}`);
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
@@ -2947,7 +2948,8 @@ export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
   const styles = needsCss ? await raw[`/src/registry/components/${css}`]?.() : undefined;
   const uses = sectionFiles(code).map((file) => registry.find((r) => r.file === file)?.slug)
     .filter((slug): slug is string => Boolean(slug));
-  const files = [{ name, code: linkSections(code) }];
+  // Next.js (App Router) needs 'use client' for anything with hooks; Vite and others ignore it. Matches scripts/build-registry.mjs.
+  const files = [{ name, code: withUseClient(linkSections(code)) }];
   if (styles !== undefined) files.push({ name: css, code: styles });
   return { files, uses };
 }

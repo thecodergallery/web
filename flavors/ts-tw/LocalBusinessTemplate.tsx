@@ -650,7 +650,9 @@ export default function LocalBusinessTemplate({
 
   const dishes = MENU[tab];
   const active = dishes[Math.min(dish, dishes.length - 1)];
-  const year = new Date().getFullYear();
+  // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const handle = slug(brand);
   const email = `tables@${handle}.com`;
   const links = [

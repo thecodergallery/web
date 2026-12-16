@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './WordmarkFooter.css';
 
 export type FooterColumn = { title: string; links: { label: string; href?: string }[] };
@@ -38,13 +38,18 @@ export default function WordmarkFooter({
     { title: 'Company', links: [{ label: 'About' }, { label: 'Careers' }, { label: 'Press' }, { label: 'Contact' }] },
     { title: 'Elsewhere', links: [{ label: 'Instagram' }, { label: 'GitHub' }, { label: 'YouTube' }, { label: 'Newsletter' }] },
   ],
-  note = `© ${new Date().getFullYear()} Northwind. All rights reserved.`,
+  note,
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF9B45',
   className = '',
 }: WordmarkFooterProps) {
+  // The default note's year starts at the year this was written and updates after mount, so server rendering
+  // (Next.js) never reads the clock. Pass note="" to hide it.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+  const footNote = note ?? `© ${year} Northwind. All rights reserved.`;
   const rootRef = useRef<HTMLElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
   const letters = Array.from(word);
@@ -148,7 +153,7 @@ export default function WordmarkFooter({
           </nav>
         </div>
         <div className="wordmark-footer__bottom">
-          {note && <span>{note}</span>}
+          {footNote && <span>{footNote}</span>}
           {legal.length > 0 && (
             <span className="wordmark-footer__links">
               {legal.map((l) => (

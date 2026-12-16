@@ -125,7 +125,9 @@ export default function ConstructionTemplate({
     else setSent(true);
   };
   const go = () => setMenu(false);
-  const year = new Date().getFullYear();
+  // Starts at the year this was written and updates after mount, so server rendering (Next.js) never reads the clock.
+  const [year, setYear] = useState(2026);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const links = [
     { label: 'Services', href: '#services' },
     { label: 'Projects', href: '#projects' },
