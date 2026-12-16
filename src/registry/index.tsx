@@ -3,6 +3,18 @@ import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductR
 import Carousel from './components/Carousel.jsx';
 import Modal from './components/Modal.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
+import HoverPreviewList from './components/HoverPreviewList.jsx';
+import LensReveal from './components/LensReveal.jsx';
+import LightRays from './components/LightRays.jsx';
+import FlowField from './components/FlowField.jsx';
+import MaskRevealText from './components/MaskRevealText.jsx';
+import ProximityType from './components/ProximityType.jsx';
+import KanbanBoard from './components/KanbanBoard.jsx';
+import ChartReveal from './components/ChartReveal.jsx';
+import StepForm from './components/StepForm.jsx';
+import UploadDropzone from './components/UploadDropzone.jsx';
+import ToastStack from './components/ToastStack.jsx';
+import CodeTabs from './components/CodeTabs.jsx';
 import KineticKnot from './components/KineticKnot.jsx';
 import SilkCurrent from './components/SilkCurrent.jsx';
 import { type ReactNode } from 'react';
@@ -179,6 +191,476 @@ const defs: Record<string, Def> = {
     usage:(v,d)=>`import Carousel from './Carousel';
 
 <Carousel${changed(v,d)} slides={[{src:'/lake.jpg',alt:'Lake at dawn'}, <p>Day two</p>]} />`,
+  },
+  'code-tabs': {
+    defaults: { theme: 'dark', accent: '#2EE6C5', lineNumbers: true, label: 'Code examples' },
+    controls: [
+      { prop: 'lineNumbers', type: 'toggle', label: 'Line numbers' },
+      { prop: 'label', type: 'text', label: 'Tab list name' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['tabs', 'CodeTab[]', 'sample files', 'Tabs: { label, code?, language?, filename?, highlight?, lineNumbers?, tokens? }. language: js, jsx, ts, tsx, css, json, sh/bash/shell or text. highlight: line numbers from 1. tokens: your own colouring, one array of { text, kind? } per line (kinds: keyword, string, comment, number, punct, fn, type, prop, plain). The built-in tabs are sample code.'],
+      ['defaultIndex', 'number', '0', 'Tab shown first.'],
+      ['onTabChange', '(index: number) => void', '—', 'Called when another tab is chosen.'],
+      ['lineNumbers', 'boolean', 'true', 'Number the lines (a tab can override it).'],
+      ['maxHeight', 'number', '—', 'Height limit in px. Longer code scrolls inside the block.'],
+      ['label', 'string', "'Code examples'", 'Accessible name of the tab list.'],
+      ...themeRowsWith('#2EE6C5'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[480px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F2F6F6' : '#071012' }}>
+        <div className="w-full max-w-[640px]"><CodeTabs {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import CodeTabs from './CodeTabs';
+
+<CodeTabs${changed(v, d)}
+  tabs={[
+    { label: 'npm', language: 'sh', code: 'npm install my-package' },
+    { label: 'pnpm', language: 'sh', code: 'pnpm add my-package' },
+    { label: 'Button.tsx', filename: 'src/Button.tsx', language: 'tsx', highlight: [2], code: \`export function Button() {
+  return <button type="button">Save</button>;
+}\` },
+  ]}
+/>`,
+  },
+  'toast-stack': {
+    defaults: { inline: true, theme: 'dark', accent: '#A78BFA', position: 'bottom-right', max: 3, duration: 5000 },
+    controls: [
+      { prop: 'position', type: 'select', label: 'Position', options: ['bottom-right', 'bottom-center', 'bottom-left', 'top-right', 'top-center', 'top-left'] },
+      { prop: 'max', type: 'range', label: 'Visible', min: 1, max: 5, step: 1 },
+      { prop: 'duration', type: 'range', label: 'Duration (ms)', min: 0, max: 10000, step: 500 },
+      { prop: 'inline', type: 'toggle', label: 'Inline demo frame (off: fixed to the window)' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['toasts', 'ToastItem[]', '—', 'Controlled list, oldest first: { id, title, description?, kind?, duration?, action? }. kind: success | error | info | warning (errors are announced with role=alert). action: { label, onClick? }. Omit for the built-in demo.'],
+      ['onDismiss', '(id: string) => void', '—', 'Called when a toast closes (close button, Escape, swipe, timer or action). Remove it from your list here.'],
+      ['onAction', '(toast: ToastItem) => void', '—', 'Called when a toast’s action button is pressed; the toast then closes.'],
+      ['defaultToasts', 'ToastItem[]', 'two samples', 'Starting list when uncontrolled. The built-in toasts are sample data.'],
+      ['duration', 'number', '5000', 'Time on screen in ms. 0 keeps toasts until closed. Timers pause on hover, focus, hidden tab and the Pause button.'],
+      ['max', 'number', '3', 'How many toasts show at once; the rest wait and the stack says “+N more”.'],
+      ['position', "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'", "'bottom-right'", 'Corner or edge of the stack.'],
+      ['inline', 'boolean', 'false', 'Show the stack inside a demo frame instead of fixed to the window.'],
+      ['demo', 'boolean', 'true', 'Show the “Show a toast” button when uncontrolled.'],
+      ['label', 'string', "'Notifications'", 'Accessible name of the notification region.'],
+      ...themeRowsWith('#A78BFA'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F4F2F8' : '#09080d' }}>
+        <div className="w-full max-w-[720px]"><ToastStack key={String(v.inline) + v.position} {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import { useState } from 'react';
+import ToastStack from './ToastStack';
+
+function App() {
+  const [toasts, setToasts] = useState([]);
+  const notify = (toast) => setToasts((list) => [...list, { id: crypto.randomUUID(), ...toast }]);
+  return (
+    <>
+      <button onClick={() => notify({ kind: 'success', title: 'Saved' })}>Save</button>
+      <ToastStack${changed(v, d, ['inline'])}
+        toasts={toasts}
+        onDismiss={(id) => setToasts((list) => list.filter((t) => t.id !== id))}
+      />
+    </>
+  );
+}`,
+  },
+  'upload-dropzone': {
+    defaults: { theme: 'dark', accent: '#3EE0A1', accept: 'image/*,.pdf', maxFiles: 6, multiple: true, title: 'Drop files here or browse' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Title' },
+      { prop: 'accept', type: 'text', label: 'Accept' },
+      { prop: 'maxFiles', type: 'range', label: 'Max files', min: 1, max: 20, step: 1 },
+      { prop: 'multiple', type: 'toggle', label: 'Multiple files' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['accept', 'string', "'image/*,.pdf'", 'Same syntax as the input accept attribute. Empty accepts anything. Wrong types are listed with a readable error.'],
+      ['maxSize', 'number', '5 MB', 'Largest file in bytes. 0 means no limit.'],
+      ['maxFiles', 'number', '6', 'Most files kept at once. Extra files are listed as not added.'],
+      ['multiple', 'boolean', 'true', 'Off: one file, and a new one replaces it.'],
+      ['onUpload', '(file, { onProgress, signal }) => Promise', '—', 'Uploads one file. Call onProgress(0–100); stop when signal aborts (cancel, remove, unmount). Throw an Error to show its message. Without it a sample upload fakes progress in the browser (files with "fail" in the name fail).'],
+      ['onFilesChange', '(files: File[]) => void', '—', 'Called with every accepted file whenever the list changes.'],
+      ['title', 'string', "'Drop files here or browse'", 'Big line in the drop area.'],
+      ['hint', 'string', 'the rules', 'Line under it. Defaults to the types, size and count.'],
+      ['listLabel', 'string', "'Files'", 'Accessible name of the file list.'],
+      ['disabled', 'boolean', 'false', 'Turns the drop area off.'],
+      ...themeRowsWith('#3EE0A1'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F2F5F3' : '#0a0f0d' }}>
+        <UploadDropzone {...v} />
+      </div>
+    ),
+    usage: (v, d) => `import UploadDropzone from './UploadDropzone';
+
+<UploadDropzone${changed(v, d)}
+  onUpload={(file, { onProgress, signal }) =>
+    new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/api/upload');
+      xhr.upload.onprogress = (e) => e.lengthComputable && onProgress((e.loaded / e.total) * 100);
+      xhr.onload = () => (xhr.status < 300 ? resolve(xhr.response) : reject(new Error('Upload failed (' + xhr.status + ')')));
+      xhr.onerror = () => reject(new Error('Network error'));
+      signal.addEventListener('abort', () => xhr.abort());
+      const body = new FormData();
+      body.append('file', file);
+      xhr.send(body);
+    })
+  }
+/>`,
+  },
+  'step-form': {
+    defaults: { theme: 'dark', accent: '#FF7A5C', title: 'Create your workspace', review: true, submitLabel: 'Submit' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Title' },
+      { prop: 'submitLabel', type: 'text', label: 'Submit label' },
+      { prop: 'review', type: 'toggle', label: 'Review step' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['steps', 'FormStep[]', 'sample sign-up', '{ title, description?, fields: StepField[] }. A field is { name, label, type?, required?, options?, placeholder?, hint?, minLength?, autoComplete?, validate? }; type is text, email, password, textarea, select or checkbox. validate(value, values) returns an error message or nothing. The built-in steps are sample data.'],
+      ['onSubmit', '(values) => void | Promise', '—', 'Gets every value by field name. Return a promise to show a spinner; throw an Error to show its message. Without it the form only pretends (labelled Sample form).'],
+      ['defaultValues', 'Record<string, string | boolean>', '{}', 'Starting values by field name.'],
+      ['title', 'string', "'Create your workspace'", 'Heading above the steps. Empty hides it.'],
+      ['review', 'boolean', 'true', 'Adds a last step listing every answer, with Edit links.'],
+      ['reviewTitle', 'string', "'Review'", 'Name of that step.'],
+      ['nextLabel', 'string', "'Next'", 'Next button.'],
+      ['backLabel', 'string', "'Back'", 'Back button.'],
+      ['submitLabel', 'string', "'Submit'", 'Button on the last step.'],
+      ['successTitle', 'string', "'You are all set'", 'Heading after a successful submit.'],
+      ['successText', 'string', "'Thanks. We have everything we need.'", 'Line under it.'],
+      ...themeRowsWith('#FF7A5C'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[640px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F4F3FA' : '#0b0a18' }}>
+        <StepForm {...v} />
+      </div>
+    ),
+    usage: (v, d) => `import StepForm from './StepForm';
+
+const steps = [
+  { title: 'Account', fields: [
+    { name: 'email', label: 'Email', type: 'email', required: true },
+    { name: 'password', label: 'Password', type: 'password', required: true, minLength: 8 },
+  ] },
+  { title: 'Details', fields: [
+    { name: 'role', label: 'Role', type: 'select', required: true, options: ['Designer', 'Developer'] },
+    { name: 'terms', label: 'I accept the terms', type: 'checkbox', required: true },
+  ] },
+];
+
+<StepForm${changed(v, d)}
+  steps={steps}
+  onSubmit={async (values) => {
+    const res = await fetch('/api/signup', { method: 'POST', body: JSON.stringify(values) });
+    if (!res.ok) throw new Error('Please try again in a minute.');
+  }}
+/>`,
+  },
+  'chart-reveal': {
+    defaults: { theme: 'dark', accent: '#4CB8FF', type: 'area', title: 'Monthly readers', height: 240 },
+    controls: [
+      { prop: 'type', type: 'select', label: 'Chart type', options: ['area', 'line', 'bar'] },
+      { prop: 'title', type: 'text', label: 'Title' },
+      { prop: 'height', type: 'range', label: 'Plot height', min: 160, max: 400, step: 20 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['labels', 'string[]', 'sample months', 'One label per point, along the bottom.'],
+      ['series', 'ChartSeries[]', 'sample data', 'Up to 3 series: { name, values: number[] }. Each series has its own line style and marker shape (solid + circle, dashed + square, dotted + diamond; bars: solid, hatched, outlined), so they never differ by colour alone. The built-in data is labelled "Sample data".'],
+      ['type', "'area' | 'line' | 'bar'", "'area'", 'Area fills the first series with a gradient.'],
+      ['title', 'string', "'Monthly readers'", 'Chart title; also the caption of the data table.'],
+      ['note', 'string', "'Sample data' with the sample, else —", 'Small pill next to the title, e.g. a source.'],
+      ['format', '(value: number) => string', 'compact en-US (9.4K)', 'Formats every value: axis, readout, live region and table.'],
+      ['height', 'number', '240', 'Plot height in px (min 120). Width follows the container.'],
+      ...themeRowsWith('#4CB8FF'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#EEF4FA' : '#050c13' }}>
+        <div className="w-full max-w-[720px]"><ChartReveal {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import ChartReveal from './ChartReveal';
+
+<ChartReveal${changed(v, d)}
+  labels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
+  series={[
+    { name: 'Orders', values: [120, 180, 150, 210, 260] },
+    { name: 'Returns', values: [12, 20, 9, 15, 18] },
+  ]}
+  note="Source: your shop"
+  format={(v) => v.toLocaleString('en-US')}
+/>`,
+  },
+  'kanban-board': {
+    defaults: { theme: 'dark', accent: '#93C79C', title: 'Sprint board', listHeight: 460 },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Board name' },
+      { prop: 'listHeight', type: 'range', label: 'Column height', min: 200, max: 640, step: 20 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['columns', 'KanbanColumn[]', '—', 'Controlled columns: { id, title, cards: { id, title, note?, tag? }[] }. Use with onChange.'],
+      ['defaultColumns', 'KanbanColumn[]', 'sample cards', 'Starting columns when uncontrolled. The built-in cards are labelled "Sample cards".'],
+      ['onChange', '(columns: KanbanColumn[]) => void', '—', 'Called with the new columns after a card is dropped in a new place.'],
+      ['title', 'string', "'Sprint board' with the sample, else 'Board'", 'Board name, also the name of the board group.'],
+      ['note', 'string', "'Sample cards' with the sample, else —", 'Small pill next to the title.'],
+      ['listHeight', 'number', '460', 'Maximum height of a column list in px; more cards scroll inside the column.'],
+      ...themeRowsWith('#93C79C'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#ECEBE2' : '#0a0f0c' }}>
+        <div className="w-full max-w-[1180px]"><KanbanBoard {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import { useState } from 'react';
+import KanbanBoard from './KanbanBoard';
+
+export function Board() {
+  const [columns, setColumns] = useState([
+    { id: 'todo', title: 'To do', cards: [{ id: 'a', title: 'Write docs', tag: 'Docs' }] },
+    { id: 'doing', title: 'Doing', cards: [] },
+    { id: 'done', title: 'Done', cards: [] },
+  ]);
+  return (
+    <KanbanBoard${changed(v, d, [], '      ')}
+      columns={columns}
+      onChange={setColumns}
+    />
+  );
+}`,
+  },
+  'proximity-type': {
+    defaults: { text: 'Letters lean in when you come close', radius: 170, minWeight: 320, maxWeight: 860, stretch: 112, idle: false, theme: 'dark', accent: '#38E1FF' },
+    controls: [
+      { prop: 'text', type: 'text', label: 'Text' },
+      { prop: 'radius', type: 'range', label: 'Reach (px)', min: 60, max: 360, step: 10 },
+      { prop: 'minWeight', type: 'range', label: 'Rest weight', min: 100, max: 600, step: 10 },
+      { prop: 'maxWeight', type: 'range', label: 'Peak weight', min: 500, max: 1000, step: 10 },
+      { prop: 'stretch', type: 'range', label: 'Peak width (%)', min: 100, max: 125, step: 1 },
+      { prop: 'idle', type: 'toggle', label: 'Idle wave' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['text', 'string', "'Letters lean in when you come close'", 'The heading. Lines wrap between words, never inside one.'],
+      ['as', "'h1' … 'h6' | 'p'", "'h2'", 'Element to render. Screen readers read the text once from it.'],
+      ['font', 'string', '--cg-font-display, then Inter var, Roboto Flex, Segoe UI Variable, system-ui', 'CSS font-family. A variable font with a wght axis (and optionally wdth) gives the real effect; a static font switches to a scale, stroke and colour swell automatically.'],
+      ['size', 'string', 'fluid, 2.25rem–6.5rem', 'CSS font-size.'],
+      ['radius', 'number', '170', 'Reach of the pointer in px.'],
+      ['minWeight', 'number', '320', 'Weight of letters at rest (wght axis).'],
+      ['maxWeight', 'number', '860', 'Weight of the letter right under the pointer.'],
+      ['stretch', 'number', '112', 'Width (wdth axis, %) of the letter under the pointer. 100 turns width off; ignored by fonts without a wdth axis.'],
+      ['idle', 'boolean', 'false', 'A slow wave moves through the letters when nobody is pointing. Shows a Pause wave button; off with reduced motion.'],
+      ...themeRowsWith('#38E1FF'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[420px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F3F6FA' : '#0A0E17' }}>
+        <div className="w-full max-w-[880px]"><ProximityType {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import ProximityType from './ProximityType';
+
+<ProximityType${changed(v, d)}
+  as="h1"
+  font="'Inter var', system-ui, sans-serif"
+/>`,
+  },
+  'mask-reveal-text': {
+    defaults: { text: 'Every line surfaces through a slow band of light as it scrolls into view.', mode: 'once', duration: 1800, delay: 120, hold: 2200, theme: 'dark', accent: '#FF8A5B' },
+    controls: [
+      { prop: 'text', type: 'text', label: 'Text' },
+      { prop: 'mode', type: 'select', label: 'Play', options: ['once', 'loop'] },
+      { prop: 'duration', type: 'range', label: 'Sweep (ms)', min: 400, max: 4000, step: 100 },
+      { prop: 'hold', type: 'range', label: 'Loop rest (ms)', min: 0, max: 5000, step: 100 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['text', 'string', "'Every line surfaces through a slow band of light as it scrolls into view.'", 'The text. Real, selectable text.'],
+      ['as', "'h1' … 'h6' | 'p'", "'h2'", 'Element to render.'],
+      ['mode', "'once' | 'loop'", "'once'", "'once' reveals when it comes into view. 'loop' reveals and hides again while on screen, with a pause button."],
+      ['duration', 'number', '1800', 'Length of one sweep in ms.'],
+      ['delay', 'number', '120', 'Wait before the first sweep, in ms.'],
+      ['hold', 'number', '2200', 'Loop mode: how long the text rests between sweeps, in ms.'],
+      ['threshold', 'number', '0.35', 'How much must be visible before it starts (0–1).'],
+      ['size', 'string', 'fluid, 2rem–5.25rem', 'CSS font-size.'],
+      ...themeRowsWith('#FF8A5B'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[420px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#FBF7F2' : '#120C18' }}>
+        <div className="w-full max-w-[880px]"><MaskRevealText key={JSON.stringify(v)} {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import MaskRevealText from './MaskRevealText';
+
+<MaskRevealText${changed(v, d)}
+  as="h2"
+  text="Your headline here"
+/>`,
+  },
+  'flow-field': {
+    fullBleed: true,
+    defaults: { theme: 'dark', accent: '#9BF26B', density: 16, speed: 1, fieldScale: 1, trail: 0.6, interactive: true, scrim: true },
+    controls: [
+      { prop: 'density', type: 'range', label: 'Particles per 10,000 px²', min: 2, max: 40, step: 1 },
+      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 3, step: 0.1 },
+      { prop: 'fieldScale', type: 'range', label: 'Swirl size', min: 0.4, max: 3, step: 0.1 },
+      { prop: 'trail', type: 'range', label: 'Trail length', min: 0, max: 1, step: 0.05 },
+      { prop: 'interactive', type: 'toggle', label: 'Part around pointer' },
+      { prop: 'scrim', type: 'toggle', label: 'Scrim behind text' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['density', 'number', '16', 'Particles per 10,000 px² of area. The count follows the size of the section and is recalculated on resize (existing streaks keep flowing).'],
+      ['maxParticles', 'number', '4000', 'Upper limit, whatever the size. The lower limit is 60.'],
+      ['speed', 'number', '1', 'Flow speed. 0 shows the still frame.'],
+      ['fieldScale', 'number', '1', 'Size of the swirls: higher = wider, calmer curves.'],
+      ['trail', 'number', '0.6', 'How long the trails linger, 0 (short) to 1 (long).'],
+      ['interactive', 'boolean', 'true', 'The stream parts and curls around the pointer (mouse, pen, touch while pressed). The page still scrolls on touch.'],
+      ['defaultPaused', 'boolean', 'false', 'Start paused. A 44 px pause button (aria-pressed) sits in the bottom-right corner.'],
+      ['seed', 'number', '11', 'Same seed, same field and same still frame.'],
+      ['scrim', 'boolean', 'true', 'Soft radial wash of the base colour behind the content so text stays readable over the busiest streaks.'],
+      ['height', 'number | string', '520', 'Minimum height (px or any CSS length).'],
+      ['pauseLabel', 'string', "'Pause background animation'", 'Accessible name of the pause button.'],
+      ...themeRowsWith('#9BF26B'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
+      kids('Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone.'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="h-full w-full">
+        <FlowField {...v} height="100%" />
+      </div>
+    ),
+    usage: (v, d) => `import FlowField from './FlowField';
+
+<FlowField${changed(v, d)}>
+  <h2>Let your ideas find their current</h2>
+  <p>Your supporting line goes here.</p>
+</FlowField>`,
+  },
+  'light-rays': {
+    fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FFC56B', source: 'top', rays: 9, intensity: 1, speed: 1, motes: 1, scrim: true },
+    controls: [
+      { prop: 'source', type: 'select', label: 'Light source', options: ['top', 'top-left', 'top-right', 'heading'] },
+      { prop: 'rays', type: 'range', label: 'Rays', min: 1, max: 24, step: 1 },
+      { prop: 'intensity', type: 'range', label: 'Intensity', min: 0, max: 2, step: 0.1 },
+      { prop: 'speed', type: 'range', label: 'Sway speed', min: 0, max: 3, step: 0.1 },
+      { prop: 'motes', type: 'range', label: 'Dust motes', min: 0, max: 2, step: 0.1 },
+      { prop: 'scrim', type: 'toggle', label: 'Scrim behind text' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['source', "'top' | 'top-left' | 'top-right' | 'heading'", "'top'", 'Where the light comes from. heading puts it behind the middle of the content, with rays all around.'],
+      ['rays', 'number', '9', 'Number of rays, 1 to 24. They are spread over 3 overlapping layers (2 when the section is narrower than 640 px).'],
+      ['intensity', 'number', '1', 'Brightness of the rays, 0 to 2.'],
+      ['spread', 'number', '84 (top), 66 (corners), 360 (heading)', 'Width of the fan of rays in degrees.'],
+      ['speed', 'number', '1', 'Sway and drift speed. 0 holds everything still.'],
+      ['motes', 'number', '1', 'Amount of dust motes (they scale with the area): 0 none, 2 twice as many.'],
+      ['defaultPaused', 'boolean', 'false', 'Start paused. A 44 px pause button (aria-pressed) sits in the bottom-right corner.'],
+      ['scrim', 'boolean', 'true', 'Soft radial wash of the base colour behind the content so text stays readable over the brightest rays.'],
+      ['height', 'number | string', '560', 'Minimum height (px or any CSS length).'],
+      ['pauseLabel', 'string', "'Pause background animation'", 'Accessible name of the pause button.'],
+      ...themeRowsWith('#FFC56B'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the source glow and the sky gradient.'],
+      kids('Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone.'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="h-full w-full">
+        <LightRays {...v} height="100%" />
+      </div>
+    ),
+    usage: (v, d) => `import LightRays from './LightRays';
+
+<LightRays${changed(v, d)}>
+  <h2>First light on something new</h2>
+  <p>Your supporting line goes here.</p>
+</LightRays>`,
+  },
+  'lens-reveal': {
+    defaults: { size: 200, magnify: 1.2, sizeControl: true, ratio: '3 / 2', theme: 'dark', accent: '#B9A7FF' },
+    controls: [
+      { prop: 'size', type: 'range', label: 'Lens size (px)', min: 96, max: 360, step: 8 },
+      { prop: 'magnify', type: 'range', label: 'Zoom', min: 1, max: 3, step: 0.1 },
+      { prop: 'sizeControl', type: 'toggle', label: 'Size buttons' },
+      { prop: 'ratio', type: 'select', label: 'Ratio', options: ['3 / 2', '16 / 9', '4 / 3', '1 / 1', '4 / 5'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['base', 'LensLayer', 'sample day scene', "The picture on top: { src, alt, label? }. The built-in pictures are drawn sample art."],
+      ['reveal', 'LensLayer', 'sample night scene', 'The picture seen through the lens, same framing as base: { src, alt, label? }. Both alt texts are read to screen readers.'],
+      ['size', 'number', '200', 'Lens diameter in px. Capped at 60% of the picture width.'],
+      ['minSize', 'number', '96', 'Smallest size the size control allows.'],
+      ['maxSize', 'number', '360', 'Largest size the size control allows.'],
+      ['sizeControl', 'boolean', 'true', 'Show − / + buttons under the picture. The + and − keys resize either way.'],
+      ['magnify', 'number', '1.2', 'Zoom inside the lens. 1 is none.'],
+      ['startX', 'number', '62', 'Where the lens starts, 0–100 across.'],
+      ['startY', 'number', '40', 'Where the lens starts, 0–100 down.'],
+      ['ratio', 'string', "'3 / 2'", 'Aspect ratio of the picture box (no layout shift).'],
+      ['label', 'string', 'the two labels', 'Accessible name of the picture.'],
+      ['hint', 'string', 'how-to line', 'Help text under the picture, also its accessible description. Empty hides it.'],
+      ...themeRowsWith('#B9A7FF'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[480px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F6F4FD' : '#0A0912' }}>
+        <div className="w-full max-w-[760px]"><LensReveal {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import LensReveal from './LensReveal';
+
+<LensReveal${changed(v, d)}
+  base={{ src: '/before.jpg', alt: 'The kitchen before the renovation', label: 'Before' }}
+  reveal={{ src: '/after.jpg', alt: 'The same kitchen after the renovation', label: 'After' }}
+/>`,
+  },
+  'hover-preview-list': {
+    defaults: { heading: 'Recent projects', eyebrow: 'Selected work · sample data', previewWidth: 300, lag: 0.5, theme: 'dark', accent: '#CDF24B' },
+    controls: [
+      { prop: 'heading', type: 'text', label: 'Heading' },
+      { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
+      { prop: 'previewWidth', type: 'range', label: 'Preview width (px)', min: 160, max: 440, step: 10 },
+      { prop: 'lag', type: 'range', label: 'Trail', min: 0, max: 1, step: 0.05 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['items', 'HoverPreviewItem[]', '6 sample projects', '{ title, href?, meta?, image? }. With href the row is a link, without it a button (use onSelect). image is shown floating on hover/focus and inline on touch screens. The built-in items and artwork are sample data.'],
+      ['eyebrow', 'string', "'Selected work · sample data'", 'Small line above the heading. Empty hides it.'],
+      ['heading', 'string', "'Recent projects'", 'Heading above the list (h2). Empty hides it.'],
+      ['previewWidth', 'number', '300', 'Width of the floating preview in px (4:3). Never more than 62% of the screen.'],
+      ['lag', 'number', '0.5', 'How far the preview trails the cursor: 0 none, 1 heavy. Ignored with reduced motion.'],
+      ['emptyText', 'string', "'No projects to show yet.'", 'Shown when items is empty.'],
+      ['onSelect', '(item, index) => void', '—', 'Called when a row is chosen. Links still navigate.'],
+      ...themeRowsWith('#CDF24B'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="h-full min-h-[520px] w-full p-4 sm:p-8" style={{ background: v.theme === 'light' ? '#F3F5EC' : '#080907' }}>
+        <div className="mx-auto w-full max-w-[1000px]"><HoverPreviewList {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import HoverPreviewList from './HoverPreviewList';
+
+<HoverPreviewList${changed(v, d)}
+  items={[
+    { title: 'Spring campaign', meta: 'Branding · 2026', href: '/work/spring', image: '/work/spring.jpg' },
+    { title: 'Booking flow', meta: 'Product · 2025', href: '/work/booking', image: '/work/booking.jpg' },
+  ]}
+/>`,
   },
   'command-palette': {
     defaults: { inline: true, theme: 'dark', accent: '#E8552F', placeholder: 'Type a command or search…' },
@@ -2860,7 +3342,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
+const decorated = new Set(["hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
 export const registry: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
