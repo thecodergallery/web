@@ -2,6 +2,7 @@ import { BONE, SAGE, AMBER, MINT, panels } from './demoData';
 import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductRevealDemo, TimelineDemo, NavbarDemo, HowItWorksDemo, TemplateDemo, CookieDemo, AnnouncementDemo } from './Demos';
 import Carousel from './components/Carousel.jsx';
 import Modal from './components/Modal.jsx';
+import CommandPalette from './components/CommandPalette.jsx';
 import KineticKnot from './components/KineticKnot.jsx';
 import SilkCurrent from './components/SilkCurrent.jsx';
 import { type ReactNode } from 'react';
@@ -178,6 +179,50 @@ const defs: Record<string, Def> = {
     usage:(v,d)=>`import Carousel from './Carousel';
 
 <Carousel${changed(v,d)} slides={[{src:'/lake.jpg',alt:'Lake at dawn'}, <p>Day two</p>]} />`,
+  },
+  'command-palette': {
+    defaults: { inline: true, theme: 'dark', accent: '#E8552F', placeholder: 'Type a command or search…' },
+    controls: [
+      { prop: 'inline', type: 'toggle', label: 'Inline (off: dialog)' },
+      { prop: 'placeholder', type: 'text', label: 'Placeholder' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['items', 'CommandItem[]', 'sample set', 'Commands: { id, label, group?, hint?, keywords?, shortcut?, icon?, href?, disabled?, items?, onSelect? }. Items with items open a page of choices. The built-in list is sample data.'],
+      ['onSelect', '(item: CommandItem) => void', '—', 'Called with the chosen command. Without it, an item with href is followed.'],
+      ['open', 'boolean', 'undefined', 'Controlled open state. Omit to let the palette manage it.'],
+      ['defaultOpen', 'boolean', 'false', 'Start open (uncontrolled).'],
+      ['onOpenChange', '(open: boolean) => void', '—', 'Called on every open and close request.'],
+      ['inline', 'boolean', 'false', 'Show the panel in the page instead of a dialog.'],
+      ['shortcut', 'boolean', 'true', 'Listen for Ctrl/Cmd + hotkey. Turn off if your app already uses it. With two palettes, the first one takes the key.'],
+      ['hotkey', 'string', "'k'", 'Letter used with Ctrl/Cmd.'],
+      ['trigger', 'ReactNode', "'Search'", 'Text of the button that opens it. null hides the button (open it yourself).'],
+      ['placeholder', 'string', "'Type a command or search…'", 'Field placeholder.'],
+      ['label', 'string', "'Command palette'", 'Accessible name.'],
+      ['emptyText', 'string', "'No results'", 'Shown when nothing matches.'],
+      ['closeOnSelect', 'boolean', 'true', 'Close the dialog after a command runs.'],
+      ...themeRowsWith('#E8552F'),
+      ['className', 'string', "''", 'Extra classes on the trigger (on the panel when inline).'],
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F4F1EA' : '#0c0c0e' }}>
+        <CommandPalette {...v} shortcut={false} />
+      </div>
+    ),
+    usage: (v, d) => `import CommandPalette from './CommandPalette';
+
+const commands = [
+  { id: 'home', label: 'Home', group: 'Go to', href: '/' },
+  { id: 'docs', label: 'Documentation', group: 'Go to', href: '/docs', keywords: ['help'] },
+  { id: 'theme', label: 'Change theme', group: 'Actions', items: [
+    { id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' },
+  ] },
+];
+
+<CommandPalette${changed(v, d, ['inline'])}${v.inline ? '\n  inline' : ''}
+  items={commands}
+  onSelect={(item) => console.log(item.id)}
+/>`,
   },
   modal: {
     defaults: { primaryVariant:'solid', secondaryVariant:'outline',title:'Project details',theme:'dark',accent:'#72e6bd'},
@@ -2815,7 +2860,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
+const decorated = new Set(["command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
 export const registry: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];

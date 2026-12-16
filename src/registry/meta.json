@@ -1,6 +1,7 @@
 {
   "categories": ["Sections", "Templates", "Backgrounds", "Text Animations", "Cards & UI", "Scroll & Cursor"],
   "items": [
+    { "slug": "command-palette", "name": "Command Palette", "file": "CommandPalette", "category": "Cards & UI", "isNew": true, "tagline": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined." },
     { "slug": "carousel", "name": "Carousel", "file": "Carousel", "category": "Cards & UI", "isNew": true, "tagline": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter." },
     { "slug": "modal", "name": "Modal", "file": "Modal", "category": "Cards & UI", "isNew": true, "tagline": "A native dialog with focus trapping, Escape dismissal and a configurable trigger." },
     { "slug": "kinetic-knot", "name": "Kinetic Knot", "file": "KineticKnot", "category": "Cards & UI", "isNew": true, "tagline": "A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys." },
