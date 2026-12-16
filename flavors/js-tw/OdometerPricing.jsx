@@ -102,6 +102,7 @@ export default function OdometerPricing({
       className={`bg-[var(--op-bg)] text-[color:var(--op-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--op-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -110,11 +111,17 @@ export default function OdometerPricing({
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
         <header className="flex flex-col items-center text-center">
           {eyebrow && (
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--op-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--op-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-[18px] max-w-[14em] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mt-[18px] max-w-[14em] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
+          >
             {title}
           </h2>
           {text && (
@@ -134,10 +141,22 @@ export default function OdometerPricing({
               className="absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-full bg-[var(--op-fg)] transition-transform duration-[450ms] ease-[cubic-bezier(.3,.7,.2,1)]"
               aria-hidden="true"
             />
-            <button type="button" className={SWITCH} aria-pressed={!yearly} onClick={() => setYearly(false)}>
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              type="button"
+              className={SWITCH}
+              aria-pressed={!yearly}
+              onClick={() => setYearly(false)}
+            >
               Monthly
             </button>
-            <button type="button" className={SWITCH} aria-pressed={yearly} onClick={() => setYearly(true)}>
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              type="button"
+              className={SWITCH}
+              aria-pressed={yearly}
+              onClick={() => setYearly(true)}
+            >
               Yearly
               {yearlyNote && (
                 <small className="rounded-full bg-[var(--op-accent)] px-2 py-0.5 text-[11px] font-semibold text-[#121210]">
@@ -160,7 +179,12 @@ export default function OdometerPricing({
                 className={`flex flex-col rounded-3xl border p-7 text-[color:var(--op-pfg)] ${p.featured ? 'border-[color:var(--op-accent)] bg-[var(--op-accent)]' : 'border-[color:var(--op-line)] bg-[var(--op-card)]'}`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="m-0 text-lg font-semibold">{p.name}</h3>
+                  <h3
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    className="m-0 text-lg font-semibold"
+                  >
+                    {p.name}
+                  </h3>
                   {p.featured && (
                     <span className="rounded-full bg-[#121210] px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] text-[color:var(--op-accent)]">
                       Most popular

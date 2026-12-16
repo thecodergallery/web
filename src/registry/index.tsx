@@ -162,6 +162,9 @@ const overlayRows: PropRow[] = [
   ['theme','dark | light',"'dark'",'Colour scheme.'],
   ['accent','string',"'#72e6bd'",'Highlight colour.'], common,
 ];
+const heroImages = (v: Values) => String(v.imageList || '').split(/,\s*/).filter(Boolean)
+  .map((src, index) => index === 0 && v.imageFocus ? { src, focus: v.imageFocus } : src);
+
 const defs: Record<string, Def> = {
   carousel: {
     defaults: {autoplay:false,interval:5000,theme:'dark',accent:'#72e6bd'},
@@ -176,14 +179,20 @@ const defs: Record<string, Def> = {
 
 <Carousel${changed(v,d)} slides={[{src:'/lake.jpg',alt:'Lake at dawn'}, <p>Day two</p>]} />`,
   },
-  modal:{
-    defaults:{title:'Project details',theme:'dark',accent:'#72e6bd'},
-    controls:[{prop:'title',type:'text',label:'Title'},...sectionCommon],
-    props:[['title','string',"'Details'",'Heading and accessible name.'],['trigger','ReactNode',"'Open dialog'",'Button content. Set null for external control.'],['open','boolean','undefined','Omit for internal state, initially closed.'],['onOpenChange','(open: boolean) => void','—','Called on open and close requests.'],kids('Dialog content.'),...overlayRows],
-    preview:v=><Modal {...v}><p>Review the project brief before continuing.</p><a href="#brief">Read the brief</a></Modal>,
+  modal: {
+    defaults: { primaryVariant:'solid', secondaryVariant:'outline',title:'Project details',theme:'dark',accent:'#72e6bd'},
+    controls: [
+      {"prop":"primaryVariant","type":"select","label":"Primary","options":["solid","outline","ghost"]},
+      {"prop":"secondaryVariant","type":"select","label":"Secondary","options":["solid","outline","ghost"]},{prop:'title',type:'text',label:'Title'},...sectionCommon],
+    props: [
+      ["primaryAction","{ label: ReactNode, onClick?: () => void }","—","Optional action. Closes by default. Supply onClick to handle it yourself."],
+      ["secondaryAction","{ label: ReactNode, onClick?: () => void }","—","Optional secondary action. Closes by default."],
+      ["primaryVariant","solid | outline | ghost","'solid'","Accent button. Set --cg-on-accent to override the solid label colour."],
+      ["secondaryVariant","solid | outline | ghost","'outline'","Accent treatment for the secondary action."],['title','string',"'Details'",'Heading and accessible name.'],['trigger','ReactNode',"'Open dialog'",'Button content. Set null for external control.'],['open','boolean','undefined','Omit for internal state, initially closed.'],['onOpenChange','(open: boolean) => void','—','Called on open and close requests.'],kids('Dialog content.'),...overlayRows],
+    preview:v=><Modal {...v} primaryAction={{label:"Continue"}} secondaryAction={{label:"Cancel"}}><p>Review the project brief before continuing.</p><a href="#brief">Read the brief</a></Modal>,
     usage:(v,d)=>`import Modal from './Modal';
 
-<Modal${changed(v,d,['title'])} title={${JSON.stringify(v.title)}}><p>Project brief</p></Modal>`,
+<Modal${changed(v,d,['title'])} title={${JSON.stringify(v.title)}} primaryAction={{label:"Continue"}} secondaryAction={{label:"Cancel"}}><p>Project brief</p></Modal>`,
   },
   'kinetic-knot': {
     fullBleed: true,
@@ -466,10 +475,12 @@ const defs: Record<string, Def> = {
   'bento-features': {
     section: true,
     fullBleed: true,
-    defaults: { numbered:false, title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#45DEF5' },
+    defaults: { columns:'auto', numbered:false, title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#45DEF5' },
     controls: [
+      {"prop":"columns","type":"select","label":"Desktop columns","options":["auto","1","2","3","4","5","6"]},
       {"prop":"numbered","type":"toggle","label":"Number cards"},{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
     props: [
+      ["columns","number | 'auto'","'auto'","At 760px and up, auto uses three equal columns for six or more cards and the original bento layout otherwise. Explicit spans are capped to fit. One column below 620px."],
       ["numbered","boolean","false","Prefix titles with the card number."],
       ["features[].span","number","4 then 2","Desktop span from 1 to 6. Capped at two on tablets and one on phones."],
       ["features[].demo","ReactNode | BentoDemo","—","Use a built-in demo name or supply custom content."],
@@ -482,12 +493,12 @@ const defs: Record<string, Def> = {
     ],
     preview: (v) => (
       <SectionDemo v={v} center>
-        <BentoFeatures {...v} />
+        <BentoFeatures {...v} columns={v.columns === 'auto' ? 'auto' : Number(v.columns)} />
       </SectionDemo>
     ),
     usage: (v, d) => `import BentoFeatures from './BentoFeatures';
 
-<BentoFeatures${changed(v, d)}
+<BentoFeatures${changed({...v,columns:v.columns === 'auto' ? 'auto' : Number(v.columns)}, d)}
   features={[
     { title: 'Find anything', text: 'Search every doc at once.', demo: 'search' },
     { title: 'Live numbers', span: 2, demo: <strong>98%</strong> },
@@ -1202,8 +1213,10 @@ const defs: Record<string, Def> = {
   'gallery-masonry': {
     section: true,
     fullBleed: true,
-    defaults: { captions:'hover', desktop:3, mobile:2, title: 'Spaces we have built.', filters: true, theme: 'light', accent: '#DDB7AF' },
+    defaults: { ctaStyle:'link', captionStyle:'box', captions:'hover', desktop:3, mobile:2, title: 'Spaces we have built.', filters: true, theme: 'light', accent: '#DDB7AF' },
     controls: [
+      {"prop":"ctaStyle","type":"select","label":"CTA style","options":["link","button"]},
+      {"prop":"captionStyle","type":"select","label":"Caption style","options":["box","plain"]},
       {prop:'desktop',type:'range',label:'Desktop columns',min:1,max:6,step:1},
       {prop:'mobile',type:'range',label:'Mobile columns',min:1,max:3,step:1},
       {"prop":"captions","type":"select","label":"Captions","options":["hover","always"]},
@@ -1212,6 +1225,8 @@ const defs: Record<string, Def> = {
       ...sectionCommon,
     ],
     props: [
+      ["ctaStyle","link | button","'link'","Use an accent outline pill with an arrow or the original underlined link."],
+      ["captionStyle","box | plain","'box'","Plain removes the caption background."],
       ["columns","{ desktop?: number, mobile?: number }","{ desktop: 3, mobile: 2 }","Desktop starts at 760px of container width."],
       ["captions","hover | always","'hover'","Show captions on hover and focus or keep them visible."],
       ["images[].meta","string","—","Secondary caption line."],
@@ -1227,7 +1242,7 @@ const defs: Record<string, Def> = {
     ],
     preview: (v) => (
       <SectionDemo v={v}>
-        <GalleryMasonry {...v} columns={{desktop:v.desktop,mobile:v.mobile}} />
+        <GalleryMasonry {...v} {...(v.ctaStyle === 'button' && { images: ['Kitchen', 'Patio', 'Studio'].map((title,i) => ({title,category:'Projects',ratio:1+i/10,cta:{label:'View project',href:'#project'}})) })} columns={{desktop:v.desktop,mobile:v.mobile}} />
       </SectionDemo>
     ),
     usage: (v, d) => `import GalleryMasonry from './GalleryMasonry';
@@ -1402,8 +1417,9 @@ const defs: Record<string, Def> = {
   'video-hero': {
     section: true,
     fullBleed: true,
-    defaults: { imageList:'', highlights:'', showControls:true, slideshow:false, interval:5000, title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: AMBER },
+    defaults: { imageFocus:'', imageList:'', highlights:'', showControls:true, slideshow:false, interval:5000, title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: AMBER },
     controls: [
+      {"prop":"imageFocus","type":"text","label":"First image focus"},
       {"prop":"imageList","type":"text","label":"Image URLs (comma separated)"},
       {"prop":"highlights","type":"text","label":"Highlight words"},
       {"prop":"showControls","type":"toggle","label":"Playback controls"},
@@ -1414,7 +1430,8 @@ const defs: Record<string, Def> = {
       ...sectionCommon,
     ],
     props: [
-      ["images","string[]","[]","Background URLs, taking priority over src."],
+      ["images[].focus","string","'50% 50%'","CSS object-position for this image, for example 50% 30%."],
+      ["images","(string | { src, focus? })[]","[]","Background URLs, taking priority over src."],
       ["slideshow","boolean","false","Cycle multiple images."],
       ["interval","number","5000","Milliseconds per image."],
       ["showControls","boolean","true","Show playback and film buttons."],
@@ -1434,13 +1451,13 @@ const defs: Record<string, Def> = {
     ],
     preview: (v) => (
       <SectionDemo v={v}>
-        <VideoHero {...v} images={v.imageList.split(/,\s*/).filter(Boolean)} highlightWords={v.highlights.split(/\s+/).filter(Boolean)} height="100%" />
+        <VideoHero {...v} images={heroImages(v)} highlightWords={v.highlights.split(/\s+/).filter(Boolean)} height="100%" />
       </SectionDemo>
     ),
     usage: (v, d) => `import VideoHero from './VideoHero';
 
-<VideoHero${changed(v, d, ['imageList','highlights'])}
-  images={${JSON.stringify(v.imageList.split(/,\s*/).filter(Boolean))}}
+<VideoHero${changed(v, d, ['imageList','highlights','imageFocus'])}
+  images={${JSON.stringify(heroImages(v))}}
   highlightWords={${JSON.stringify(v.highlights.split(/\s+/).filter(Boolean))}}
   src="/video/site-loop.mp4"
   poster="/video/site-loop.jpg"
@@ -2800,7 +2817,7 @@ const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x
 const decorated = new Set(["dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
 export const registry: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
-  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-border and --cg-accent on an ancestor.'];
+  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-border --cg-accent, --cg-font-display and --cg-font-body on an ancestor.'];
   if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
   return {
     ...m, ...def,

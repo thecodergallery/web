@@ -159,6 +159,7 @@ export default function BookingWidget({
       className={`[container-type:inline-size] bg-[var(--bk-bg)] text-[color:var(--bk-fg)] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--bk-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -170,11 +171,17 @@ export default function BookingWidget({
       >
         <div className="flex flex-col items-start gap-[16px] min-w-[0]">
           {eyebrow && (
-            <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bk-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bk-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+          >
             {title}
           </h2>
           {text && (
@@ -190,6 +197,7 @@ export default function BookingWidget({
           >
             {services.map((sv, i) => (
               <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={sv.name}
                 type="button"
                 role="radio"
@@ -260,6 +268,7 @@ export default function BookingWidget({
                 )}
               </dl>
               <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-bk-ghost=""
                 className="mt-[6px] p-[12px_20px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer"
@@ -272,6 +281,7 @@ export default function BookingWidget({
             <>
               <div className="flex items-center justify-between gap-[12px]">
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-arrow=""
                   className="grid place-items-center w-[38px] h-[38px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s,opacity_0.2s]"
@@ -285,6 +295,7 @@ export default function BookingWidget({
                   {monthLabel}
                 </p>
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-arrow=""
                   className="grid place-items-center w-[38px] h-[38px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s,opacity_0.2s]"
@@ -297,6 +308,7 @@ export default function BookingWidget({
               </div>
 
               <div
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 className="grid grid-cols-[repeat(7,minmax(0,1fr))] text-[color:var(--bk-muted)] font-mono [font-size:11px] text-center"
                 aria-hidden="true"
               >
@@ -312,6 +324,7 @@ export default function BookingWidget({
                 {cells.map((c, i) =>
                   c && c.inMonth ? (
                     <button
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       key={c.key}
                       type="button"
                       data-bk-day=""
@@ -350,7 +363,7 @@ export default function BookingWidget({
                             type="button"
                             data-bk-slot=""
                             className="p-[10px_8px] [border:1px_solid_var(--bk-line)] rounded-[12px] bg-transparent text-inherit whitespace-nowrap cursor-pointer [transition:border-color_0.2s,background_0.2s,color_0.2s]"
-                            style={{ '--bk-i': i }}
+                            style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--bk-i': i }}
                             disabled={taken}
                             aria-pressed={time === t}
                             data-on={time === t || undefined}
@@ -389,6 +402,7 @@ export default function BookingWidget({
                   )}
                 </p>
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-book=""
                   className="p-[14px_22px] border-0 rounded-full bg-[var(--bk-accent)] text-[#121210] cursor-pointer [transition:transform_0.2s,opacity_0.2s]"

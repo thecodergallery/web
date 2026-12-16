@@ -76,11 +76,11 @@ export default function ScrollTimeline({
   }, [scrollContainer, entries.length]);
 
   return (
-    <section className={`scroll-timeline ${className}`} data-theme={theme} style={{ '--st-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`scroll-timeline ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--st-accent': `var(--cg-accent, ${accent})` }}>
       <div className="scroll-timeline__inner">
         <header className="scroll-timeline__head">
-          {eyebrow && <span className="scroll-timeline__eyebrow">{eyebrow}</span>}
-          <h2 className="scroll-timeline__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="scroll-timeline__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="scroll-timeline__title">{title}</h2>
           {text && <p className="scroll-timeline__text">{text}</p>}
         </header>
         <ol ref={listRef} className="scroll-timeline__list">
@@ -96,8 +96,8 @@ export default function ScrollTimeline({
             >
               <span className="scroll-timeline__dot" data-st-dot aria-hidden="true" />
               <div className="scroll-timeline__card">
-                <time className="scroll-timeline__date">{e.date}</time>
-                <h3 className="scroll-timeline__entry-title">{e.title}</h3>
+                <time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="scroll-timeline__date">{e.date}</time>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="scroll-timeline__entry-title">{e.title}</h3>
                 {e.text && <p className="scroll-timeline__entry-text">{e.text}</p>}
               </div>
             </li>

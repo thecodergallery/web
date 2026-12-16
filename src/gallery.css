@@ -1858,4 +1858,6 @@ body:has(.quick-search[open]) {
   --cg-card: #1a202b;
   --cg-border: #354052;
   --cg-accent: #72e6bd;
+  --cg-font-display: Georgia, serif;
+  --cg-font-body: Arial, sans-serif;
 }

@@ -88,7 +88,7 @@ export default function CookieBanner({
       data-theme={theme}
       data-layout={layout}
       data-fixed={fixed || undefined}
-      style={{ '--ck-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ck-accent': `var(--cg-accent, ${accent})` }}
     >
       {(state === 'in' || state === 'out') && (
         <div
@@ -103,7 +103,7 @@ export default function CookieBanner({
               <path d={COOKIE} />
             </svg>
             <div className="cookie-banner__copy">
-              <p id={`${id}-t`} className="cookie-banner__title">
+              <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id={`${id}-t`} className="cookie-banner__title">
                 {title}
               </p>
               <p id={`${id}-d`} className="cookie-banner__text">
@@ -116,7 +116,7 @@ export default function CookieBanner({
               </p>
             </div>
             <div className="cookie-banner__buttons">
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 className="cookie-banner__ghost"
                 aria-expanded={prefs}
@@ -125,10 +125,10 @@ export default function CookieBanner({
               >
                 {settingsLabel}
               </button>
-              <button type="button" className="cookie-banner__ghost" onClick={() => decide(all(false))}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="cookie-banner__ghost" onClick={() => decide(all(false))}>
                 {rejectLabel}
               </button>
-              <button type="button" className="cookie-banner__accept" onClick={() => decide(all(true))}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="cookie-banner__accept" onClick={() => decide(all(true))}>
                 {acceptLabel}
               </button>
             </div>
@@ -143,7 +143,7 @@ export default function CookieBanner({
                       <p className="cookie-banner__row-label">{c.label}</p>
                       {c.text && <p className="cookie-banner__row-text">{c.text}</p>}
                     </div>
-                    <button
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       type="button"
                       role="switch"
                       className="cookie-banner__switch"
@@ -160,7 +160,7 @@ export default function CookieBanner({
                 ))}
               </ul>
               <div className="cookie-banner__save-row">
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   className="cookie-banner__accept"
                   tabIndex={prefs ? 0 : -1}
@@ -175,7 +175,7 @@ export default function CookieBanner({
       )}
 
       {state === 'done' && reopenButton && (
-        <button
+        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           type="button"
           className="cookie-banner__reopen"
           aria-label="Cookie settings"

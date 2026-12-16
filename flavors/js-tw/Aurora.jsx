@@ -21,7 +21,11 @@ export default function Aurora({
   return (
     <div
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
-      style={{ '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--aurora-blur': `${blur}px`,
+        '--aurora-opacity': opacity,
+      }}
     >
       <style>{KEYFRAMES}</style>
       <div

@@ -105,6 +105,7 @@ export default function TestimonialColumns({
       className={`bg-[var(--tc-bg)] text-[color:var(--tc-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--tc-columns': count,
         '--tc-accent': `var(--cg-accent, ${accent})`,
         '--tc-turn': `${Math.max(6, duration)}s`,
@@ -115,11 +116,17 @@ export default function TestimonialColumns({
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
         <header className="mx-auto flex max-w-[720px] flex-col items-center text-center">
           {eyebrow && (
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--tc-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--tc-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
+          >
             {title}
           </h2>
           {text && (

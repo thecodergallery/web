@@ -56,11 +56,11 @@ export default function FAQStack({
     setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : multiple ? [...o, i] : [i]));
 
   return (
-    <section className={`faq-stack ${className}`} data-theme={theme} style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`faq-stack ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="faq-stack__inner">
         <header className="faq-stack__head">
-          {eyebrow && <span className="faq-stack__eyebrow">{eyebrow}</span>}
-          <h2 className="faq-stack__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="faq-stack__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="faq-stack__title">{title}</h2>
           {text && <p className="faq-stack__text">{text}</p>}
           {contactLabel && (
             <a className="faq-stack__contact" href={contactHref}>
@@ -74,9 +74,9 @@ export default function FAQStack({
             const on = open.includes(i);
             return (
               <div key={i} className="faq-stack__item" data-open={on || undefined}>
-                <h3 className="faq-stack__q">
-                  <button type="button" id={`${id}-q${i}`} aria-expanded={on} aria-controls={`${id}-a${i}`} onClick={() => toggle(i)}>
-                    <span className="faq-stack__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="faq-stack__q">
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" id={`${id}-q${i}`} aria-expanded={on} aria-controls={`${id}-a${i}`} onClick={() => toggle(i)}>
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="faq-stack__num">{String(i + 1).padStart(2, '0')}</span>
                     <span className="faq-stack__question">{it.question}</span>
                     <span className="faq-stack__icon" aria-hidden="true">
                       <i />

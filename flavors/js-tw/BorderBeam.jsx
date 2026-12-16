@@ -17,6 +17,7 @@ export default function BorderBeam({
     <div
       className={`relative isolate overflow-hidden rounded-[var(--bb-radius)] bg-white/[0.08] p-[var(--bb-width)] ${className}`}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--bb-c1': `var(--cg-accent, ${colors[0]})`,
         '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
         '--bb-width': `${borderWidth}px`,

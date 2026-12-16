@@ -139,12 +139,12 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section className={`sign-in-panel ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`sign-in-panel ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="sign-in-panel__inner">
         <div className="sign-in-panel__card">
           <aside className="sign-in-panel__art">
-            <span className="sign-in-panel__brand">
-              <i aria-hidden="true" />
+            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="sign-in-panel__brand">
+              <i style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} aria-hidden="true" />
               {brand}
             </span>
             <span className="sign-in-panel__shape" data-n="1" aria-hidden="true" />
@@ -174,9 +174,9 @@ export default function SignInPanel({
                   <circle cx="26" cy="26" r="24" />
                   <path d="M15 27l7 7 15-15" />
                 </svg>
-                <h2 className="sign-in-panel__title">{mode === 'signin' ? 'You’re signed in.' : 'Account created.'}</h2>
+                <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="sign-in-panel__title">{mode === 'signin' ? 'You’re signed in.' : 'Account created.'}</h2>
                 <p className="sign-in-panel__sub">{mode === 'signin' ? 'Taking you to your workspace.' : `Welcome to ${brand}. Check your inbox to confirm your email.`}</p>
-                <button type="button" className="sign-in-panel__text-button" onClick={() => switchTo(mode)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__text-button" onClick={() => switchTo(mode)}>
                   Back to the form
                 </button>
               </div>
@@ -184,15 +184,15 @@ export default function SignInPanel({
               <>
                 <div className="sign-in-panel__switch" role="group" aria-label="Sign in or create an account" data-mode={mode}>
                   <span className="sign-in-panel__thumb" aria-hidden="true" />
-                  <button type="button" className="sign-in-panel__tab" aria-pressed={mode === 'signin'} onClick={() => switchTo('signin')}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__tab" aria-pressed={mode === 'signin'} onClick={() => switchTo('signin')}>
                     Sign in
                   </button>
-                  <button type="button" className="sign-in-panel__tab" aria-pressed={mode === 'signup'} onClick={() => switchTo('signup')}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__tab" aria-pressed={mode === 'signup'} onClick={() => switchTo('signup')}>
                     Create account
                   </button>
                 </div>
 
-                <h2 className="sign-in-panel__title" key={mode}>
+                <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="sign-in-panel__title" key={mode}>
                   {mode === 'signin' ? signInTitle : signUpTitle}
                 </h2>
 
@@ -200,7 +200,7 @@ export default function SignInPanel({
                   <>
                     <div className="sign-in-panel__providers">
                       {providers.map((p) => (
-                        <button key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
                           <ProviderIcon name={p} />
                           {p}
                         </button>
@@ -217,7 +217,7 @@ export default function SignInPanel({
                     <div className="sign-in-panel__collapse-inner">
                       <label className="sign-in-panel__field">
                         <span className="sign-in-panel__label">Name</span>
-                        <input
+                        <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           className="sign-in-panel__input"
                           type="text"
                           autoComplete="name"
@@ -231,7 +231,7 @@ export default function SignInPanel({
                   </div>
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label">Email</span>
-                    <input className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} />
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} />
                   </label>
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label-row">
@@ -243,7 +243,7 @@ export default function SignInPanel({
                       )}
                     </span>
                     <span className="sign-in-panel__password">
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="sign-in-panel__input"
                         type={show ? 'text' : 'password'}
                         autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
@@ -251,7 +251,7 @@ export default function SignInPanel({
                         value={values.password}
                         onChange={set('password')}
                       />
-                      <button type="button" className="sign-in-panel__eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow((s) => !s)}>
+                      <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow((s) => !s)}>
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
                           <circle cx="12" cy="12" r="3" />
@@ -265,7 +265,7 @@ export default function SignInPanel({
                     {error}
                   </p>
 
-                  <button className="sign-in-panel__submit" type="submit" data-sending={status === 'sending' || undefined}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="sign-in-panel__submit" type="submit" data-sending={status === 'sending' || undefined}>
                     {status === 'sending' ? <span className="sign-in-panel__spinner" aria-label="Working" /> : mode === 'signin' ? 'Sign in' : 'Create account'}
                   </button>
 

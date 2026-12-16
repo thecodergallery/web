@@ -205,10 +205,10 @@ export default function ConstructionTemplate({
       data-build-template=""
       className={`[container-type:inline-size] relative bg-[var(--bt-bg)] text-[color:var(--bt-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bt-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bt-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="flex justify-between gap-[16px] p-[8px_clamp(16px,4cqi,48px)] text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.08em] uppercase">
+      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex justify-between gap-[16px] p-[8px_clamp(16px,4cqi,48px)] text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.08em] uppercase">
         <span data-bt-licence-text="">Licensed and insured · Lic. CB-204417</span>
         <span data-bt-licence-text="">Mon to Sat, 7 am to 5 pm</span>
       </div>
@@ -225,7 +225,7 @@ export default function ConstructionTemplate({
             <span data-bt-beam="" className="block h-[5px] bg-[var(--bt-ink)]" />
             <span data-bt-beam="" className="block h-[5px] bg-[var(--bt-ink)]" />
           </span>
-          <span className="[font-size:18px] font-extrabold tracking-[-0.02em] uppercase">{brand}</span>
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="[font-size:18px] font-extrabold tracking-[-0.02em] uppercase">{brand}</span>
         </a>
         <nav
           data-bt-links=""
@@ -240,7 +240,7 @@ export default function ConstructionTemplate({
               href={l.href}
               onClick={go}
             >
-              <span className="[font-family:var(--bt-mono)] [font-size:11px] font-normal opacity-[0.6]">0{i + 1}</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-family:var(--bt-mono)] [font-size:11px] font-normal opacity-[0.6]">0{i + 1}</span>
               {l.label}
             </a>
           ))}
@@ -253,7 +253,7 @@ export default function ConstructionTemplate({
         >
           Get a quote
         </a>
-        <button
+        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           data-bt-burger=""
           className="w-[84px] bg-transparent text-inherit [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase cursor-pointer"
           type="button"
@@ -282,11 +282,11 @@ export default function ConstructionTemplate({
           )}
           <div className="absolute inset-0 [background:var(--cg-decoration, linear-gradient(to_top,var(--bt-bg)_8%,transparent_70%))]" aria-hidden="true" />
           <div className="relative flex flex-col items-start gap-[22px] p-[clamp(80px,12cqi,160px)_clamp(16px,4cqi,48px)_clamp(28px,4cqi,48px)]">
-            <span className="inline-flex items-center gap-[10px] p-[8px_12px] [border:1px_solid_var(--bt-line)] [background:color-mix(in_srgb,var(--bt-bg)_70%,transparent)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.08em] uppercase">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-flex items-center gap-[10px] p-[8px_12px] [border:1px_solid_var(--bt-line)] [background:color-mix(in_srgb,var(--bt-bg)_70%,transparent)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.08em] uppercase">
               <span className="w-[8px] h-[8px] bg-[var(--bt-accent)] [animation:bt-blink_1.2s_steps(2)_infinite]" aria-hidden="true" />
               Now on site: 6 projects across the county
             </span>
-            <h1 className="m-0 [font-size:clamp(3.2rem,15cqi,9.5rem)] [font-weight:900] leading-[0.86] tracking-[-0.05em] uppercase [animation:bt-rise_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both]">
+            <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(3.2rem,15cqi,9.5rem)] [font-weight:900] leading-[0.86] tracking-[-0.05em] uppercase [animation:bt-rise_0.9s_cubic-bezier(0.2,0.8,0.2,1)_both]">
               We build
               <br />
               what <span className="text-[color:var(--bt-accent)]">lasts.</span>
@@ -318,7 +318,7 @@ export default function ConstructionTemplate({
                 className="flex flex-col-reverse gap-[6px] p-[18px_clamp(16px,4cqi,48px)] [border-right:1px_solid_var(--bt-line)] [border-bottom:1px_solid_var(--bt-line)] [animation:bt-rise_0.7s_calc(0.3s_+_var(--bt-i)_*_90ms)_cubic-bezier(0.2,0.8,0.2,1)_both]"
                 style={{ '--bt-i': i } as CSSProperties}
               >
-                <dt className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.06em] uppercase">{s.label}</dt>
+                <dt style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.06em] uppercase">{s.label}</dt>
                 <dd className="m-0 [font-size:clamp(1.8rem,5cqi,2.8rem)] [font-weight:900] tracking-[-0.04em]">{s.value}</dd>
               </div>
             ))}
@@ -327,8 +327,8 @@ export default function ConstructionTemplate({
 
         <section id="services" className="max-w-[1280px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(16px,4cqi,48px)]">
           <div data-bt-head="" className="flex flex-col gap-[14px] mb-[clamp(28px,4cqi,48px)]" data-reveal="">
-            <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">01 / Services</span>
-            <h2 className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">01 / Services</span>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
               One crew. Every trade.
             </h2>
           </div>
@@ -341,8 +341,8 @@ export default function ConstructionTemplate({
                 href="#quote"
                 data-reveal=""
               >
-                <span className="[font-family:var(--bt-mono)] [font-size:13px] opacity-[0.7]">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="m-[auto_0_0] [font-size:24px] font-extrabold tracking-[-0.02em] uppercase">{s.name}</h3>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-family:var(--bt-mono)] [font-size:13px] opacity-[0.7]">{String(i + 1).padStart(2, '0')}</span>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[auto_0_0] [font-size:24px] font-extrabold tracking-[-0.02em] uppercase">{s.name}</h3>
                 <p className="m-0 [font-size:15px] leading-[1.55] opacity-[0.75]">{s.text}</p>
                 <span
                   data-bt-service-arrow=""
@@ -359,14 +359,14 @@ export default function ConstructionTemplate({
         <section id="projects" data-bt-projects="" className="p-[clamp(64px,9cqi,120px)_clamp(16px,4cqi,48px)] bg-[var(--bt-band)]">
           <div data-bt-projects-head="" className="flex flex-col gap-[20px] mb-[28px]" data-reveal="">
             <div data-bt-head="" className="flex flex-col gap-[14px] mb-[clamp(28px,4cqi,48px)]">
-              <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">02 / Projects</span>
-              <h2 className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">02 / Projects</span>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
                 Built, signed off, lived in.
               </h2>
             </div>
             <div className="flex flex-wrap gap-[6px]" role="tablist" aria-label="Project type">
               {KINDS.map((k) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={k}
                   data-bt-filter=""
                   className="p-[10px_16px] [border:1px_solid_var(--bt-line)] bg-transparent text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.06em] uppercase cursor-pointer [transition:background_0.2s_ease,color_0.2s_ease]"
@@ -396,8 +396,8 @@ export default function ConstructionTemplate({
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-[4px]">
-                  <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.1em] uppercase">{p.kind}</span>
-                  <h3 className="m-0 [font-size:21px] font-extrabold tracking-[-0.02em]">{p.name}</h3>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.1em] uppercase">{p.kind}</span>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:21px] font-extrabold tracking-[-0.02em]">{p.name}</h3>
                   <span className="text-[color:var(--bt-muted)] [font-size:14px]">
                     {p.place} · {p.size} · {p.weeks}
                   </span>
@@ -416,7 +416,7 @@ export default function ConstructionTemplate({
               className="[background:var(--cg-decoration, linear-gradient(var(--bt-accent),var(--bt-accent)))_8%_62%/84%_4%_no-repeat,var(--cg-decoration, repeating-linear-gradient(90deg,#7a6248_0_16%,#66523c_16%_16.4%))_8%_100%/84%_34%_no-repeat,var(--cg-decoration, radial-gradient(40%_30%_at_70%_20%,rgba(255,238,200,0.9),transparent_70%)),var(--cg-decoration, linear-gradient(180deg,#efe6d6,#d8c9b0))]"
               aria-hidden="true"
             >
-              <span
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-bt-compare-label=""
                 className="absolute top-[14px] p-[6px_10px] bg-[var(--bt-ink)] text-[#f1eee8] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.1em] uppercase"
               >
@@ -428,7 +428,7 @@ export default function ConstructionTemplate({
               className="[background:var(--cg-decoration, linear-gradient(#6d6a63,#6d6a63))_8%_62%/84%_4%_no-repeat,var(--cg-decoration, repeating-linear-gradient(90deg,#5c5a54_0_16%,#4a4843_16%_16.6%))_8%_100%/84%_34%_no-repeat,var(--cg-decoration, repeating-linear-gradient(45deg,rgba(0,0,0,0.05)_0_6px,transparent_6px_12px)),var(--cg-decoration, linear-gradient(180deg,#a19d94,#7d7a73))] [clip-path:inset(0_calc(100%_-_var(--bt-split))_0_0)]"
               aria-hidden="true"
             >
-              <span
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-bt-compare-label=""
                 className="absolute top-[14px] p-[6px_10px] bg-[var(--bt-ink)] text-[#f1eee8] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.1em] uppercase"
               >
@@ -440,7 +440,7 @@ export default function ConstructionTemplate({
               className="absolute top-[0] bottom-[0] left-[var(--bt-split)] w-[3px] bg-[var(--bt-accent)] [transform:translateX(-50%)] pointer-events-none"
               aria-hidden="true"
             />
-            <input
+            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="absolute inset-0 w-full h-full m-0 opacity-[0] [cursor:ew-resize]"
               type="range"
               min={0}
@@ -457,8 +457,8 @@ export default function ConstructionTemplate({
 
         <section id="process" className="max-w-[1280px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(16px,4cqi,48px)]">
           <div data-bt-head="" className="flex flex-col gap-[14px] mb-[clamp(28px,4cqi,48px)]" data-reveal="">
-            <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">03 / How we build</span>
-            <h2 className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">03 / How we build</span>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
               A schedule you can hold us to.
             </h2>
           </div>
@@ -470,10 +470,10 @@ export default function ConstructionTemplate({
                 className="relative grid gap-[6px] opacity-[0.25] [transition:opacity_0.5s_calc(0.2s_+_var(--bt-i)_*_300ms)_ease]"
                 style={{ '--bt-i': i } as CSSProperties}
               >
-                <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.08em] uppercase">{t.week}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.08em] uppercase">{t.week}</span>
                 <span data-bt-phase-pin="" className="absolute top-[4px] left-[-28px] w-[12px] h-[12px] bg-[var(--bt-accent)]" aria-hidden="true" />
                 <div className="flex flex-col gap-[6px]">
-                  <h3 className="m-0 [font-size:22px] font-extrabold tracking-[-0.02em] uppercase">{t.title}</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:22px] font-extrabold tracking-[-0.02em] uppercase">{t.title}</h3>
                   <p className="max-w-[36em] m-0 text-[color:var(--bt-muted)] [font-size:15px] leading-[1.6]">{t.text}</p>
                 </div>
               </li>
@@ -501,8 +501,8 @@ export default function ConstructionTemplate({
         <section id="quote" className="max-w-[1280px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(16px,4cqi,48px)]">
           <div data-bt-quote="" className="grid gap-[32px]" data-reveal="">
             <div className="flex flex-col gap-[14px]">
-              <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">04 / Fixed quote</span>
-              <h2 className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">04 / Fixed quote</span>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2rem,8cqi,4.6rem)] [font-weight:900] leading-[0.92] tracking-[-0.045em] uppercase [text-wrap:balance]">
                 Tell us what you want to build.
               </h2>
               <p className="m-0 text-[color:var(--bt-muted)] [font-size:15px] leading-[1.6]">
@@ -533,7 +533,7 @@ export default function ConstructionTemplate({
                       />
                     ))}
                   </div>
-                  <span className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.1em] uppercase">
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.1em] uppercase">
                     Step {step + 1} of 3
                   </span>
                   {step === 0 && (
@@ -541,7 +541,7 @@ export default function ConstructionTemplate({
                       <legend className="mb-[12px] p-0 [font-size:22px] font-extrabold tracking-[-0.02em]">What are we building?</legend>
                       <div className="grid grid-cols-[1fr_1fr] gap-[8px]">
                         {TYPES.map((t) => (
-                          <button
+                          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                             key={t}
                             data-bt-type=""
                             className="min-h-[60px] [border:1px_solid_var(--bt-line)] bg-transparent text-inherit cursor-pointer [transition:background_0.2s_ease,color_0.2s_ease]"
@@ -560,7 +560,7 @@ export default function ConstructionTemplate({
                     <fieldset className="flex flex-col gap-[12px] min-w-[0] m-0 p-0 border-0 [animation:bt-rise_0.45s_ease_both]">
                       <legend className="mb-[12px] p-0 [font-size:22px] font-extrabold tracking-[-0.02em]">Rough budget</legend>
                       <output className="[font-size:clamp(2.6rem,8cqi,4rem)] [font-weight:900] tracking-[-0.04em] tabular-nums">${budget}k</output>
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="w-full [accent-color:var(--bt-accent)]"
                         type="range"
                         min={20}
@@ -570,7 +570,7 @@ export default function ConstructionTemplate({
                         aria-label="Budget in thousands of dollars"
                         onChange={(e) => setBudget(Number(e.target.value))}
                       />
-                      <div className="flex justify-between text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:12px]">
+                      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex justify-between text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:12px]">
                         <span>$20k</span>
                         <span>$900k+</span>
                       </div>
@@ -579,7 +579,7 @@ export default function ConstructionTemplate({
                   {step === 2 && (
                     <fieldset className="flex flex-col gap-[12px] min-w-[0] m-0 p-0 border-0 [animation:bt-rise_0.45s_ease_both]">
                       <legend className="mb-[12px] p-0 [font-size:22px] font-extrabold tracking-[-0.02em]">Where can we reach you?</legend>
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-bt-input=""
                         className="w-full h-[52px] p-[0_14px] [border:1px_solid_var(--bt-line)] bg-[var(--bt-bg)] text-[color:var(--bt-fg)] [box-sizing:border-box]"
                         name="name"
@@ -587,7 +587,7 @@ export default function ConstructionTemplate({
                         required
                         autoComplete="name"
                       />
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-bt-input=""
                         className="w-full h-[52px] p-[0_14px] [border:1px_solid_var(--bt-line)] bg-[var(--bt-bg)] text-[color:var(--bt-fg)] [box-sizing:border-box]"
                         name="phone"
@@ -596,7 +596,7 @@ export default function ConstructionTemplate({
                         required
                         autoComplete="tel"
                       />
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-bt-input=""
                         className="w-full h-[52px] p-[0_14px] [border:1px_solid_var(--bt-line)] bg-[var(--bt-bg)] text-[color:var(--bt-fg)] [box-sizing:border-box]"
                         name="postcode"
@@ -608,7 +608,7 @@ export default function ConstructionTemplate({
                   )}
                   <div className="flex justify-end gap-[10px]">
                     {step > 0 && (
-                      <button
+                      <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-bt-line-btn=""
                         className="inline-flex items-center min-h-[52px] p-[0_24px] [border:1px_solid_var(--bt-fg)] bg-transparent text-inherit tracking-[0.04em] no-underline uppercase cursor-pointer"
                         type="button"
@@ -617,7 +617,7 @@ export default function ConstructionTemplate({
                         Back
                       </button>
                     )}
-                    <button
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-bt-btn=""
                       className="inline-flex items-center justify-center min-h-[52px] p-[0_26px] border-0 bg-[var(--bt-accent)] text-[color:var(--bt-ink)] tracking-[0.04em] no-underline uppercase cursor-pointer [box-shadow:5px_5px_0_var(--bt-fg)] [transition:transform_0.15s_ease,box-shadow_0.15s_ease]"
                       type="submit"
@@ -635,12 +635,12 @@ export default function ConstructionTemplate({
       <footer className="bg-[var(--bt-band)]">
         <div data-bt-stripe="" className="h-[8px] [animation:bt-stripe_1.6s_linear_infinite]" aria-hidden="true" />
         <div className="max-w-[1280px] mx-auto p-[clamp(48px,8cqi,96px)_clamp(16px,4cqi,48px)_24px]">
-          <strong className="block mb-[40px] [font-size:clamp(2.6rem,12cqi,8rem)] [font-weight:900] leading-[0.85] tracking-[-0.06em] uppercase">
+          <strong style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="block mb-[40px] [font-size:clamp(2.6rem,12cqi,8rem)] [font-weight:900] leading-[0.85] tracking-[-0.06em] uppercase">
             {brand}
           </strong>
           <div data-bt-footer-cols="" className="grid gap-[28px] pb-[36px] [border-bottom:1px_solid_var(--bt-line)]">
             <div className="flex flex-col items-start gap-[10px]">
-              <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">Yard</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">Yard</span>
               <p className="m-0 text-[color:var(--bt-muted)] [font-size:15px] leading-[1.6]">
                 900 Industrial Way, Unit 4
                 <br />
@@ -648,7 +648,7 @@ export default function ConstructionTemplate({
               </p>
             </div>
             <div className="flex flex-col items-start gap-[10px]">
-              <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">Talk to us</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">Talk to us</span>
               <a data-bt-footer-link="" className="text-inherit [font-size:15px] font-semibold no-underline" href="tel:+15550188300">
                 (555) 018-8300
               </a>
@@ -657,7 +657,7 @@ export default function ConstructionTemplate({
               </a>
             </div>
             <div className="flex flex-col items-start gap-[10px]">
-              <span className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">Pages</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-accent)] [font-family:var(--bt-mono)] [font-size:12px] tracking-[0.1em] uppercase">Pages</span>
               {links.map((l) => (
                 <a key={l.href} data-bt-footer-link="" className="text-inherit [font-size:15px] font-semibold no-underline" href={l.href}>
                   {l.label}
@@ -666,10 +666,10 @@ export default function ConstructionTemplate({
             </div>
           </div>
           <div data-bt-footer-bottom="" className="flex flex-col gap-[6px] pt-[20px]">
-            <span className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.06em] uppercase">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.06em] uppercase">
               © {year} {brand}. Lic. CB-204417.
             </span>
-            <span className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.06em] uppercase">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[color:var(--bt-muted)] [font-family:var(--bt-mono)] [font-size:11px] tracking-[0.06em] uppercase">
               Built to code. Built to last.
             </span>
           </div>

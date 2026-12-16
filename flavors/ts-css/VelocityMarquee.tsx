@@ -92,7 +92,7 @@ export default function VelocityMarquee({
   );
 
   return (
-    <div ref={wrapRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`velocity-marquee ${className}`}>
+    <div ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }} className={`velocity-marquee ${className}`}>
       <div ref={trackRef} className="velocity-marquee__track">
         {copy('a')}
         {copy('b')}

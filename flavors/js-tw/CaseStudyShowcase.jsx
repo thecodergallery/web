@@ -74,7 +74,10 @@ function Card({ c, i, total, readLabel }) {
       style={{ '--i': i, '--c': c.color ?? '#D98E6E' }}
     >
       <div className="flex flex-col gap-[18px] min-w-[0]">
-        <div className="flex items-center justify-between gap-[12px] font-mono [font-size:12px] tracking-[0.1em] uppercase text-[color:var(--csh-muted)]">
+        <div
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          className="flex items-center justify-between gap-[12px] font-mono [font-size:12px] tracking-[0.1em] uppercase text-[color:var(--csh-muted)]"
+        >
           <span>
             {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
@@ -82,7 +85,10 @@ function Card({ c, i, total, readLabel }) {
             {c.client}
           </span>
         </div>
-        <h3 className="m-0 [font-size:clamp(1.6rem,3.4cqi,2.4rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+        <h3
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="m-0 [font-size:clamp(1.6rem,3.4cqi,2.4rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+        >
           {c.title}
         </h3>
         {c.summary && <p className="m-0 text-[color:var(--csh-muted)] [font-size:16px] leading-[1.55]">{c.summary}</p>}
@@ -144,7 +150,10 @@ function Card({ c, i, total, readLabel }) {
               <i />
               <i />
               <i />
-              <span className="flex-1 ml-[8px] p-[3px_10px] rounded-full bg-[#fbfaf7] font-mono [font-size:11px] [color:rgba(18,18,16,0.55)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="flex-1 ml-[8px] p-[3px_10px] rounded-full bg-[#fbfaf7] font-mono [font-size:11px] [color:rgba(18,18,16,0.55)]"
+              >
                 {c.url ?? c.client.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com'}
               </span>
             </div>
@@ -232,18 +241,24 @@ export default function CaseStudyShowcase({
       className={`[container-type:inline-size] bg-[var(--csh-bg)] text-[color:var(--csh-fg)] ${className}`}
       data-theme={theme}
       data-stack={stack || undefined}
-      style={{ '--csh-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--csh-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-csh-head="" className="grid gap-[20px] mb-[clamp(36px,5cqi,64px)]">
           <div>
             {eyebrow && (
-              <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--csh-muted)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--csh-muted)]"
+              >
                 {eyebrow}
               </span>
             )}
-            <h2 className="max-w-[13em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="max-w-[13em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            >
               {title}
             </h2>
           </div>

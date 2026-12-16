@@ -131,7 +131,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` }}>
+    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` }}>
       <div ref={stageRef} className="reveal-hero__stage">
         <div ref={copyRef} className="reveal-hero__copy">
           {eyebrow && (
@@ -140,7 +140,7 @@ export default function ProductRevealHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="reveal-hero__title">{title}</h1>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="reveal-hero__title">{title}</h1>
           {text && <p className="reveal-hero__text">{text}</p>}
           <div className="reveal-hero__actions">
             {primaryLabel && (

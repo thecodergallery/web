@@ -162,7 +162,7 @@ export default function GlyphField({
   }, []);
 
   return (
-    <div ref={wrapRef} className={`glyph-field ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`glyph-field ${className}`}>
       <canvas ref={canvasRef} className="glyph-field__canvas" aria-hidden="true" />
       {children && <div className="glyph-field__content">{children}</div>}
     </div>

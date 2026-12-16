@@ -100,6 +100,7 @@ export default function SplitFlap({
       ref={ref}
       className={`inline-block font-mono font-semibold leading-none ${className}`}
       style={{
+        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
         '--sf-tile': `var(--cg-card, ${tileColor})`,
         '--sf-text': `var(--cg-fg, ${textColor})`,
         '--sf-step': `${stepMs}ms`,

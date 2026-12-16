@@ -122,6 +122,7 @@ export default function FollowCursor({
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--fc-color': `var(--cg-accent, ${color})`,
         '--fc-label': `var(--cg-bg, ${labelColor})`,
         '--fc-size': `${size}px`,
@@ -138,6 +139,7 @@ export default function FollowCursor({
         aria-hidden="true"
       >
         <span
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           ref={labelRef}
           data-fc-text=""
           className="whitespace-nowrap font-mono text-[calc(var(--fc-size)*0.15)] uppercase tracking-[0.08em] text-[var(--fc-label)] opacity-0 [transition:opacity_0.2s_ease]"

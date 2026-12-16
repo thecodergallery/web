@@ -174,13 +174,13 @@ export default function LocationsHours({
       data-locations-hours=""
       className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-start gap-[16px] max-w-[720px] mb-[clamp(32px,5cqi,56px)]">
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lh-muted)]">{eyebrow}</span>}
-          <h2 className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lh-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
           {text && <p className="max-w-[32em] m-0 text-[color:var(--lh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
 
@@ -264,7 +264,7 @@ export default function LocationsHours({
             {locations.length > 1 && (
               <div className="flex gap-[8px] overflow-x-auto [scrollbar-width:none]" role="tablist" aria-label="Locations">
                 {locations.map((l, i) => (
-                  <button
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     key={l.name}
                     type="button"
                     role="tab"
@@ -293,7 +293,7 @@ export default function LocationsHours({
                 <span data-lh-led="" className="w-[8px] h-[8px] rounded-full bg-[var(--lh-muted)]" aria-hidden="true" />
                 {st ? st.text : 'Opening hours'}
               </div>
-              <h3 className="m-[18px_0_0] [font-size:clamp(1.5rem,3cqi,2rem)] font-semibold leading-[1.05] tracking-[-0.03em]">{loc.name}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[18px_0_0] [font-size:clamp(1.5rem,3cqi,2rem)] font-semibold leading-[1.05] tracking-[-0.03em]">{loc.name}</h3>
               <p className="m-[8px_0_0] text-[color:var(--lh-muted)] [font-size:15px] leading-[1.5]">{loc.address}</p>
               {(loc.phone || loc.email) && (
                 <div className="flex flex-wrap gap-[6px_18px] mt-[10px]">

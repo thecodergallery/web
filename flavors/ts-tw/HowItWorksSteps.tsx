@@ -116,13 +116,13 @@ export default function HowItWorksSteps({
       data-how-it-works=""
       className={`[container-type:inline-size] bg-[var(--hw-bg)] text-[color:var(--hw-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--hw-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--hw-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-start gap-[16px] max-w-[720px] mb-[clamp(40px,6cqi,72px)]">
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--hw-muted)]">{eyebrow}</span>}
-          <h2 className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--hw-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[32em] m-0 text-[color:var(--hw-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
 
@@ -146,7 +146,7 @@ export default function HowItWorksSteps({
                 data-hw-node=""
                 className="relative z-[1] grid place-items-center w-[48px] h-[48px] [border:1px_solid_var(--hw-line)] rounded-full bg-[var(--hw-bg)] text-[color:var(--hw-muted)] [transition:background_0.4s,border-color_0.4s,color_0.4s,transform_0.4s_cubic-bezier(0.3,1.6,0.5,1)]"
               >
-                <span data-hw-num="" className="font-mono [font-size:13px] font-semibold [transition:opacity_0.3s,transform_0.3s]">
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-hw-num="" className="font-mono [font-size:13px] font-semibold [transition:opacity_0.3s,transform_0.3s]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <svg
@@ -173,12 +173,12 @@ export default function HowItWorksSteps({
                     </svg>
                   )}
                   {s.detail && (
-                    <span className="p-[5px_10px] [border:1px_solid_var(--hw-line)] rounded-full text-[color:var(--hw-muted)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap">
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[5px_10px] [border:1px_solid_var(--hw-line)] rounded-full text-[color:var(--hw-muted)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap">
                       {s.detail}
                     </span>
                   )}
                 </div>
-                <h3 className="m-[4px_0_0] [font-size:20px] font-semibold leading-[1.2] tracking-[-0.02em]">{s.title}</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[4px_0_0] [font-size:20px] font-semibold leading-[1.2] tracking-[-0.02em]">{s.title}</h3>
                 {s.text && <p className="m-0 text-[color:var(--hw-muted)] [font-size:15px] leading-[1.55]">{s.text}</p>}
               </div>
             </li>

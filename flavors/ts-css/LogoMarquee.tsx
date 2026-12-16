@@ -44,12 +44,12 @@ export default function LogoMarquee({
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
   return (
-    <section className={`logo-marquee ${className}`} data-theme={theme} style={{ '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` } as CSSProperties}>
+    <section className={`logo-marquee ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` } as CSSProperties}>
       <div className="logo-marquee__inner">
         {(eyebrow || title) && (
           <header className="logo-marquee__head">
-            {eyebrow && <span className="logo-marquee__eyebrow">{eyebrow}</span>}
-            {title && <h2 className="logo-marquee__title">{title}</h2>}
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="logo-marquee__eyebrow">{eyebrow}</span>}
+            {title && <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="logo-marquee__title">{title}</h2>}
           </header>
         )}
         <div className="logo-marquee__rows">
@@ -58,9 +58,9 @@ export default function LogoMarquee({
               <ul className="logo-marquee__track">
                 {[0, 1].map((copy) =>
                   line.map((name, i) => (
-                    <li key={`${copy}-${i}`} className="logo-marquee__logo" data-look={(i + r * 3) % 6} aria-hidden={copy === 1 || undefined}>
+                    <li style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={`${copy}-${i}`} className="logo-marquee__logo" data-look={(i + r * 3) % 6} aria-hidden={copy === 1 || undefined}>
                       {showMarks && <span className="logo-marquee__mark" />}
-                      <span className="logo-marquee__name" style={{fontFamily: fontFamily || undefined}}>{name}</span>
+                      <span className="logo-marquee__name" style={{fontFamily: fontFamily || 'var(--cg-font-display, var(--cg-font-body, revert-layer))'}}>{name}</span>
                     </li>
                   )),
                 )}

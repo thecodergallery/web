@@ -94,11 +94,11 @@ export default function HowItWorksSteps({
   }, [scrollContainer, steps.length]);
 
   return (
-    <section className={`how-it-works ${className}`} data-theme={theme} style={{ '--hw-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`how-it-works ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--hw-accent': `var(--cg-accent, ${accent})` }}>
       <div className="how-it-works__inner">
         <header className="how-it-works__head">
-          {eyebrow && <span className="how-it-works__eyebrow">{eyebrow}</span>}
-          <h2 className="how-it-works__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="how-it-works__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="how-it-works__title">{title}</h2>
           {text && <p className="how-it-works__text">{text}</p>}
         </header>
 
@@ -109,7 +109,7 @@ export default function HowItWorksSteps({
           {steps.map((s, i) => (
             <li key={i} className="how-it-works__step" data-on={i < lit || undefined} style={{ '--hw-i': i }}>
               <div className="how-it-works__node">
-                <span className="how-it-works__num">{String(i + 1).padStart(2, '0')}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="how-it-works__num">{String(i + 1).padStart(2, '0')}</span>
                 <svg className="how-it-works__check" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 12.5l4 4 8-9" />
                 </svg>
@@ -121,9 +121,9 @@ export default function HowItWorksSteps({
                       <path d={ICONS[s.icon]} />
                     </svg>
                   )}
-                  {s.detail && <span className="how-it-works__detail">{s.detail}</span>}
+                  {s.detail && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="how-it-works__detail">{s.detail}</span>}
                 </div>
-                <h3 className="how-it-works__step-title">{s.title}</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="how-it-works__step-title">{s.title}</h3>
                 {s.text && <p className="how-it-works__step-text">{s.text}</p>}
               </div>
             </li>

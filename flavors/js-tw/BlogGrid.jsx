@@ -163,7 +163,10 @@ export default function BlogGrid({
   const grid = big ? rest : shown;
 
   const meta = (p) => (
-    <span className="flex flex-wrap items-center gap-[6px_14px] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--bl-muted)]">
+    <span
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+      className="flex flex-wrap items-center gap-[6px_14px] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--bl-muted)]"
+    >
       {p.category && (
         <span data-bl-cat="" className="inline-flex items-center gap-[7px] text-[color:var(--bl-fg)]">
           {p.category}
@@ -180,6 +183,7 @@ export default function BlogGrid({
       className={`[container-type:inline-size] bg-[var(--bl-bg)] text-[color:var(--bl-fg)] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--bl-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -189,11 +193,17 @@ export default function BlogGrid({
         <header className="flex flex-wrap items-end justify-between gap-[20px] mb-[28px]">
           <div>
             {eyebrow && (
-              <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bl-muted)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bl-muted)]"
+              >
                 {eyebrow}
               </span>
             )}
-            <h2 className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            >
               {title}
             </h2>
             {text && (
@@ -222,6 +232,7 @@ export default function BlogGrid({
           >
             {['All', ...cats].map((c) => (
               <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c}
                 type="button"
                 data-bl-pill=""
@@ -248,7 +259,10 @@ export default function BlogGrid({
               </div>
               <div className="flex flex-col justify-center gap-[16px] p-[4px_6px_10px]">
                 {meta(big.p)}
-                <h3 className="m-0 [font-size:clamp(1.6rem,3.6cqi,2.6rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="m-0 [font-size:clamp(1.6rem,3.6cqi,2.6rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+                >
                   {big.p.title}
                 </h3>
                 {big.p.excerpt && (
@@ -282,6 +296,7 @@ export default function BlogGrid({
                     </div>
                     {meta(p)}
                     <h3
+                      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                       data-bl-card-title=""
                       className="m-0 [font-size:20px] font-semibold leading-[1.25] tracking-[-0.02em] [background-image:var(--cg-decoration, linear-gradient(currentColor,currentColor))] [background-repeat:no-repeat] [background-position:0_100%] [background-size:0_1px] [transition:background-size_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
                     >

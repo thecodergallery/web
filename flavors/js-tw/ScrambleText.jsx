@@ -65,7 +65,10 @@ export default function ScrambleText({
     <Tag
       ref={ref}
       aria-label={text}
-      style={{ color: 'var(--cg-fg, revert-layer)' }}
+      style={{
+        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
       className={`inline-block whitespace-pre-wrap tabular-nums ${className}`}
       onMouseEnter={trigger !== 'view' ? play : undefined}
     >

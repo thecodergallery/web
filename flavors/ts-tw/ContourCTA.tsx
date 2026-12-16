@@ -205,13 +205,13 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{STYLES}</style>
       <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(20px,3cqi,32px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
         <div className="min-w-0">
-          {eyebrow && <span className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70">{eyebrow}</span>}
-          <h2 className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">{title}</h2>
           {text && <p className="mb-0 mt-[22px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] opacity-[0.78]">{text}</p>}
         </div>
         <div className="flex flex-wrap gap-3">

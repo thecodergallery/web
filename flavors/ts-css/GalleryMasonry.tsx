@@ -29,6 +29,8 @@ export interface GalleryMasonryProps {
   text?: string;
   /** The pictures: { src?, alt?, title, category?, ratio?, color? }. */
   columns?: { desktop?: number; mobile?: number };
+  ctaStyle?: 'link' | 'button';
+  captionStyle?: 'box' | 'plain';
   captions?: 'hover' | 'always';
   images?: GalleryImage[];
   /** Shows category pills made from the pictures' categories. */
@@ -91,6 +93,8 @@ export default function GalleryMasonry({
   title = 'Spaces we have built.',
   text = 'A few of our favourite projects from the last two years. Click any picture to see it bigger.',
   columns = {},
+  ctaStyle = 'link',
+  captionStyle = 'box',
   captions = 'hover',
   images = [
     { title: 'Oak kitchen with island', category: 'Kitchens', ratio: 1.3 },
@@ -134,18 +138,18 @@ export default function GalleryMasonry({
   const current = open !== null ? images[open] : null;
 
   return (
-    <section className={`gallery-masonry ${className}`} data-theme={theme} style={{ '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`gallery-masonry ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="gallery-masonry__inner">
         <header className="gallery-masonry__head">
           <div className="gallery-masonry__intro">
-            {eyebrow && <span className="gallery-masonry__eyebrow">{eyebrow}</span>}
-            <h2 className="gallery-masonry__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="gallery-masonry__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="gallery-masonry__title">{title}</h2>
             {text && <p className="gallery-masonry__text">{text}</p>}
           </div>
           {filters && cats.length > 1 && (
             <div className="gallery-masonry__filters" role="group" aria-label="Filter pictures">
               {[null, ...cats].map((c) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={c ?? 'all'}
                   type="button"
                   className="gallery-masonry__filter"
@@ -154,7 +158,7 @@ export default function GalleryMasonry({
                   onClick={() => setFilter(c)}
                 >
                   {c ?? allLabel}
-                  <span className="gallery-masonry__count">{c ? images.filter((im) => im.category === c).length : images.length}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="gallery-masonry__count">{c ? images.filter((im) => im.category === c).length : images.length}</span>
                 </button>
               ))}
             </div>
@@ -164,17 +168,31 @@ export default function GalleryMasonry({
         <ul className="gallery-masonry__grid" key={filter ?? 'all'}>
           {shown.map(({ im, i }, k) => (
             <li key={i} className="gallery-masonry__item" style={{ '--gm-i': k } as CSSProperties}>
-              <button type="button" className="gallery-masonry__tile" aria-label={`Open ${im.title}`} onClick={() => setOpen(i)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="gallery-masonry__tile" aria-label={`Open ${im.title}`} onClick={() => setOpen(i)}>
                 <span className="gallery-masonry__frame" style={{ aspectRatio: `1 / ${im.ratio ?? 1}` }}>
                   {im.src ? <img className="gallery-masonry__img" src={im.src} alt={im.alt ?? im.title} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
                 </span>
-                <span className="gallery-masonry__caption" style={captions === 'always' ? {opacity: 1, transform: 'none'} : undefined}>
-                  <span className="gallery-masonry__caption-title">{im.title}</span>
+                <span className="gallery-masonry__caption" style={{
+                    ...(captions === 'always' && { opacity: 1, transform: 'none' }),
+                    ...(captionStyle === 'plain' && {
+                      background: 'transparent', padding: 4, textShadow: '0 1px 5px #000',
+                    }),
+                  }}>
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="gallery-masonry__caption-title">{im.title}</span>
                   {im.meta && <span>{im.meta}</span>}
-                  {im.category && <span className="gallery-masonry__caption-cat">{im.category}</span>}
+                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="gallery-masonry__caption-cat">{im.category}</span>}
                 </span>
               </button>
-              {im.cta && <a href={im.cta.href} style={{display:'inline-block',paddingBlock:8,color:'inherit',textDecoration:'underline'}}>{im.cta.label}</a>}
+              {im.cta && (
+                <a href={im.cta.href} style={ctaStyle === 'button' ? {
+                  display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 10,
+                  border: '1px solid currentColor', borderRadius: 999, padding: '8px 16px',
+                  color: 'var(--gm-accent)', textDecoration: 'none',
+                } : { display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }}>
+                  {im.cta.label}
+                  {ctaStyle === 'button' && <span aria-hidden="true">→</span>}
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -200,20 +218,20 @@ export default function GalleryMasonry({
             </div>
             <div className="gallery-masonry__bar">
               <div>
-                <p className="gallery-masonry__view-title">{current.title}</p>
+                <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="gallery-masonry__view-title">{current.title}</p>
                 <p className="gallery-masonry__view-meta">
                   {current.category && `${current.category} · `}
                   {pos + 1} of {shown.length}
                 </p>
               </div>
               <div className="gallery-masonry__controls">
-                <button type="button" className="gallery-masonry__nav" aria-label="Previous picture" onClick={() => step(-1)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="gallery-masonry__nav" aria-label="Previous picture" onClick={() => step(-1)}>
                   ←
                 </button>
-                <button type="button" className="gallery-masonry__nav" aria-label="Next picture" onClick={() => step(1)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="gallery-masonry__nav" aria-label="Next picture" onClick={() => step(1)}>
                   →
                 </button>
-                <button type="button" className="gallery-masonry__nav" aria-label="Close" onClick={() => setOpen(null)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="gallery-masonry__nav" aria-label="Close" onClick={() => setOpen(null)}>
                   ✕
                 </button>
               </div>

@@ -74,7 +74,7 @@ export default function GridBeams({
     <div
       ref={ref}
       className={`grid-beams ${className}`}
-      style={{ '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
     >
       <div className="grid-beams__grid" aria-hidden="true">
         {beams.map((b, i) => (

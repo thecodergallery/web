@@ -154,7 +154,10 @@ export default function LiquidGradient({
     <div
       ref={wrapRef}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
-      style={{ background: `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        background: `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))`,
+      }}
     >
       <canvas ref={canvasRef} className="absolute inset-0 -z-10 block h-full w-full" aria-hidden="true" />
       {children && <div className="relative h-full">{children}</div>}

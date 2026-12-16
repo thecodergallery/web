@@ -211,7 +211,7 @@ export default function ContourCTA({
       data-contour-cta=""
       className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--cc-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div
@@ -226,9 +226,17 @@ export default function ContourCTA({
         />
         <div className="min-w-0">
           {eyebrow && (
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70">{eyebrow}</span>
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70"
+            >
+              {eyebrow}
+            </span>
           )}
-          <h2 className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]"
+          >
             {title}
           </h2>
           {text && (

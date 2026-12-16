@@ -61,19 +61,29 @@ export default function LogoMarquee({
       data-logo-marquee=""
       className={`[container-type:inline-size] overflow-hidden bg-[var(--lm-bg)] text-[color:var(--lm-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--lm-accent': `var(--cg-accent, ${accent})`,
+        '--lm-speed': `${speed}s`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="p-[clamp(56px,8cqi,104px)_0]">
         {(eyebrow || title) && (
           <header className="flex flex-col items-center gap-[14px] max-w-[760px] m-[0_auto_clamp(36px,5cqi,56px)] p-[0_24px] text-center">
             {eyebrow && (
-              <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lm-muted)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lm-muted)]"
+              >
                 {eyebrow}
               </span>
             )}
             {title && (
-              <h2 className="m-0 [font-size:clamp(1.5rem,3.4cqi,2.375rem)] font-semibold leading-[1.1] tracking-[-0.03em]">
+              <h2
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="m-0 [font-size:clamp(1.5rem,3.4cqi,2.375rem)] font-semibold leading-[1.1] tracking-[-0.03em]"
+              >
                 {title}
               </h2>
             )}
@@ -106,7 +116,12 @@ export default function LogoMarquee({
                           className="flex-none w-[0.78em] h-[0.78em] bg-current [transition:transform_0.4s_cubic-bezier(0.3,0.7,0.2,1)]"
                         />
                       )}
-                      <span data-lm-name="" style={{ fontFamily: fontFamily || undefined }}>
+                      <span
+                        data-lm-name=""
+                        style={{
+                          fontFamily: fontFamily || 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+                        }}
+                      >
                         {name}
                       </span>
                     </li>

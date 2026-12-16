@@ -134,7 +134,7 @@ export default function MorphingNavbar({
       data-mn-layout={mobileBreakpoint === 760 ? 'auto' : compact ? 'mobile' : 'desktop'}
       data-scrolled={scrolled || undefined}
       data-open={(panel?.items && true) || mobile || undefined}
-      style={{ '--mn-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--mn-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div
@@ -149,6 +149,7 @@ export default function MorphingNavbar({
           aria-label="Main"
         >
           <a
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-mn-brand
             className="mr-auto inline-flex flex-none items-center gap-2.5 text-base font-semibold tracking-[-0.01em] text-inherit no-underline"
             href={brandHref}
@@ -170,6 +171,7 @@ export default function MorphingNavbar({
               <li key={l.label}>
                 {l.items?.length ? (
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     type="button"
                     data-mn-link
                     className="inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full border-0 bg-transparent px-3.5 font-[inherit] font-medium text-[color:var(--mn-muted)] no-underline transition-colors duration-200 hover:bg-[var(--mn-hover)] hover:text-[color:var(--mn-fg)]"
@@ -230,6 +232,7 @@ export default function MorphingNavbar({
               </a>
             )}
             <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               data-mn-burger
               className="relative h-10 w-10 cursor-pointer rounded-full border border-[color:var(--mn-line)] bg-transparent text-inherit [&>i]:absolute [&>i]:left-3 [&>i]:h-[1.5px] [&>i]:w-3.5 [&>i]:rounded-[1px] [&>i]:bg-current [&>i]:transition-transform [&>i]:duration-[350ms] [&>i]:ease-[cubic-bezier(.3,.7,.2,1)]"
@@ -271,7 +274,12 @@ export default function MorphingNavbar({
                         {s.title.charAt(0)}
                       </i>
                       <span className="grid gap-[3px]">
-                        <b className="font-semibold">{s.title}</b>
+                        <b
+                          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                          className="font-semibold"
+                        >
+                          {s.title}
+                        </b>
                         {s.text && (
                           <small className="text-[13px] leading-[1.4] text-[color:var(--mn-muted)]">{s.text}</small>
                         )}
@@ -316,11 +324,19 @@ export default function MorphingNavbar({
             >
               {l.items?.length ? (
                 <>
-                  <span className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--mn-muted)]">
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--mn-muted)]"
+                  >
                     {l.label}
                   </span>
                   {l.items.map((s) => (
-                    <a key={s.title} href={s.href || '#'} onClick={() => setMobile(false)}>
+                    <a
+                      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                      key={s.title}
+                      href={s.href || '#'}
+                      onClick={() => setMobile(false)}
+                    >
                       {s.title}
                     </a>
                   ))}

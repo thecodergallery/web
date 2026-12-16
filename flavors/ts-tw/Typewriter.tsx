@@ -73,7 +73,7 @@ export default function Typewriter({
   }, [length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
 
   return (
-    <Tag style={{ color: 'var(--cg-fg, revert-layer)' }} className={`whitespace-pre-wrap ${className}`}>
+    <Tag style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`whitespace-pre-wrap ${className}`}>
       <style>{KEYFRAMES}</style>
       <span className="sr-only">{phrases.join('. ')}</span>
       <span aria-hidden="true">

@@ -535,3 +535,12 @@
 
 @container (min-width:620px){[data-bf-span]{grid-column:span min(2,var(--bf-span)) !important}}
 @container (min-width:760px){[data-bf-span]{grid-column:span var(--bf-span) !important}}
+
+@container (min-width: 760px) {
+  [data-bf-columns] {
+    grid-template-columns: repeat(var(--bf-columns), minmax(0, 1fr));
+  }
+  [data-bf-columns] > article {
+    grid-column: span min(var(--bf-columns), var(--bf-span, 1)) !important;
+  }
+}

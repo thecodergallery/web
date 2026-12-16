@@ -106,7 +106,7 @@ export default function BlogGrid({
   const grid = big ? rest : shown;
 
   const meta = (p: Post) => (
-    <span className="blog-grid__meta">
+    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="blog-grid__meta">
       {p.category && <span className="blog-grid__cat">{p.category}</span>}
       {p.date && <span>{p.date}</span>}
       {p.readTime && <span>{p.readTime}</span>}
@@ -114,12 +114,12 @@ export default function BlogGrid({
   );
 
   return (
-    <section className={`blog-grid ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`blog-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="blog-grid__inner">
         <header className="blog-grid__head">
           <div>
-            {eyebrow && <span className="blog-grid__eyebrow">{eyebrow}</span>}
-            <h2 className="blog-grid__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="blog-grid__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="blog-grid__title">{title}</h2>
             {text && <p className="blog-grid__text">{text}</p>}
           </div>
           {allLabel && (
@@ -133,7 +133,7 @@ export default function BlogGrid({
         {filters && cats.length > 1 && (
           <div className="blog-grid__filters" role="group" aria-label="Filter by category">
             {['All', ...cats].map((c) => (
-              <button key={c} type="button" className="blog-grid__pill" aria-pressed={c === cat} onClick={() => setCat(c)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={c} type="button" className="blog-grid__pill" aria-pressed={c === cat} onClick={() => setCat(c)}>
                 {c}
               </button>
             ))}
@@ -148,7 +148,7 @@ export default function BlogGrid({
               </div>
               <div className="blog-grid__feature-body">
                 {meta(big.p)}
-                <h3 className="blog-grid__feature-title">{big.p.title}</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="blog-grid__feature-title">{big.p.title}</h3>
                 {big.p.excerpt && <p className="blog-grid__excerpt">{big.p.excerpt}</p>}
                 {big.p.author && (
                   <span className="blog-grid__author">
@@ -168,7 +168,7 @@ export default function BlogGrid({
                       <Cover post={p} index={i} />
                     </div>
                     {meta(p)}
-                    <h3 className="blog-grid__card-title">{p.title}</h3>
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="blog-grid__card-title">{p.title}</h3>
                     <span className="blog-grid__read">
                       Read
                       <span aria-hidden="true">→</span>

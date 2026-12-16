@@ -29,7 +29,7 @@ export default function ShinyText({
     <span
       data-shiny-text=""
       className={`inline-block bg-clip-text bg-no-repeat text-transparent [-webkit-background-clip:text] [background-image:linear-gradient(110deg,var(--shiny-base)_0%,var(--shiny-base)_40%,var(--shiny-shine)_50%,var(--shiny-base)_60%,var(--shiny-base)_100%)] [background-size:250%_100%] ${className}`}
-      style={{
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
         ...({ '--shiny-base': `var(--cg-fg, ${baseColor})`, '--shiny-shine': `var(--cg-accent, ${shineColor})` } as CSSProperties),
         ...(disabled ? { backgroundPosition: '0 0' } : { animation: `shiny-text-sweep ${speed}s linear infinite` }),
       }}

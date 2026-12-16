@@ -60,7 +60,7 @@ export default function Dock({
       className={`dock ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
     >
       {items.map((item, i) => {
         const content = (
@@ -77,7 +77,7 @@ export default function Dock({
             {content}
           </a>
         ) : (
-          <button key={item.label || i} ref={setRef} type="button" className="dock__item" onClick={item.onClick} aria-label={item.label}>
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={item.label || i} ref={setRef} type="button" className="dock__item" onClick={item.onClick} aria-label={item.label}>
             {content}
           </button>
         );

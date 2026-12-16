@@ -119,7 +119,7 @@ export default function NotFoundPage({
       data-not-found-page=""
       className={`[container-type:inline-size] flex items-center bg-[var(--nf-bg)] text-[color:var(--nf-fg)] overflow-hidden ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
       onPointerMove={lean}
       onPointerLeave={rest}
     >
@@ -166,7 +166,7 @@ export default function NotFoundPage({
           </span>
         </p>
 
-        <h1 className="max-w-[14em] m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{title}</h1>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[14em] m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{title}</h1>
         {text && <p className="max-w-[30em] m-[16px_0_0] text-[color:var(--nf-muted)] [font-size:clamp(1rem,1.6cqi,1.125rem)] leading-[1.55]">{text}</p>}
 
         {search && (
@@ -185,7 +185,7 @@ export default function NotFoundPage({
             >
               <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
             </svg>
-            <input
+            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-nf-input=""
               className="flex-1 min-w-[0] p-[10px_6px] border-0 bg-transparent text-inherit outline-none"
               type="search"
@@ -193,7 +193,7 @@ export default function NotFoundPage({
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
             />
-            <button data-nf-go="" className="flex-none p-[10px_18px] border-0 rounded-full bg-[var(--nf-soft)] text-inherit cursor-pointer" type="submit">
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-nf-go="" className="flex-none p-[10px_18px] border-0 rounded-full bg-[var(--nf-soft)] text-inherit cursor-pointer" type="submit">
               Search
             </button>
           </form>
@@ -215,7 +215,7 @@ export default function NotFoundPage({
 
         {links.length > 0 && (
           <nav className="flex flex-col items-center gap-[12px] mt-[clamp(36px,6cqi,56px)]" aria-label={linksLabel}>
-            <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nf-muted)]">{linksLabel}</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nf-muted)]">{linksLabel}</span>
             <ul className="flex flex-wrap justify-center gap-[4px_20px] m-0 p-0 list-none">
               {links.map((l) => (
                 <li key={l.href}>

@@ -84,7 +84,11 @@ export default function ZoomReveal({
   }, [length, startScale, radius]);
 
   return (
-    <div ref={outerRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`relative w-full ${className}`}>
+    <div
+      ref={outerRef}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }}
+      className={`relative w-full ${className}`}
+    >
       <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden [container-type:inline-size]" style={STAGE}>
         <div className="pointer-events-none absolute inset-0 flex items-center" aria-hidden="true">
           <span className="absolute whitespace-nowrap text-[clamp(1.5rem,9cqi,6rem)] font-semibold leading-none tracking-[-0.03em] opacity-[calc(1_-_var(--zr-p)*1.4)] right-[calc(50%_+_var(--zr-gap)_+_0.3em)] translate-x-[calc(var(--zr-shift)*-1)]">

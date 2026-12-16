@@ -69,7 +69,11 @@ export default function StackScroll({
     <div
       ref={ref}
       className={`flex flex-col gap-[var(--ss-gap)] ${className}`}
-      style={{ color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        color: 'var(--cg-fg, revert-layer)',
+        '--ss-gap': `${gap}px`,
+      }}
     >
       {cards.map((card, i) => (
         <div key={i} className="sticky" style={{ top: `${top + i * offset}px` }}>

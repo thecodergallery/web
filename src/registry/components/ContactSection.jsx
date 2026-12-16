@@ -58,17 +58,17 @@ export default function ContactSection({
   };
 
   return (
-    <section className={`contact-section ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`contact-section ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` }}>
       <div className="contact-section__inner">
         <div className="contact-section__side">
-          {eyebrow && <span className="contact-section__eyebrow">{eyebrow}</span>}
-          <h2 className="contact-section__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="contact-section__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="contact-section__title">{title}</h2>
           {text && <p className="contact-section__text">{text}</p>}
           {details.length > 0 && (
             <dl className="contact-section__details">
               {details.map((d, i) => (
                 <div key={i} className="contact-section__detail">
-                  <dt className="contact-section__detail-label">{d.label}</dt>
+                  <dt style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="contact-section__detail-label">{d.label}</dt>
                   <dd className="contact-section__detail-value">
                     {d.href ? (
                       <a className="contact-section__link" href={d.href}>
@@ -92,9 +92,9 @@ export default function ContactSection({
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />
               </svg>
-              <h3 className="contact-section__done-title">{successTitle}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="contact-section__done-title">{successTitle}</h3>
               <p className="contact-section__done-text">{successText}</p>
-              <button type="button" className="contact-section__again" onClick={() => setStatus('idle')}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="contact-section__again" onClick={() => setStatus('idle')}>
                 Send another
               </button>
             </div>
@@ -105,7 +105,7 @@ export default function ContactSection({
                   <legend className="contact-section__legend">What is it about?</legend>
                   {topics.map((t) => (
                     <label key={t} className="contact-section__pill" data-on={t === topic || undefined}>
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="contact-section__radio"
                         type="radio"
                         name={`${id}-topic`}
@@ -123,16 +123,16 @@ export default function ContactSection({
                   <span>{field.label}</span>
                   {field.type === 'textarea' ? (
                     <textarea name={field.name} required={field.required} rows={4}
-                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
                   ) : (
                     <input name={field.name} type={field.type || 'text'} required={field.required}
-                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
                   )}
                 </label>
               )) : <>
               <div className="contact-section__row">
                 <label className="contact-section__field">
-                  <input
+                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     className="contact-section__input"
                     name="name"
                     autoComplete="name"
@@ -144,7 +144,7 @@ export default function ContactSection({
                   <span className="contact-section__label">Your name</span>
                 </label>
                 <label className="contact-section__field">
-                  <input
+                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     className="contact-section__input"
                     type="email"
                     name="email"
@@ -158,7 +158,7 @@ export default function ContactSection({
                 </label>
               </div>
               <label className="contact-section__field">
-                <textarea
+                <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   className="contact-section__input"
                   name="message"
                   rows={4}
@@ -171,7 +171,7 @@ export default function ContactSection({
               </label>
               </>}
               <div className="contact-section__actions">
-                <button type="submit" className="contact-section__submit" data-state={status}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="submit" className="contact-section__submit" data-state={status}>
                   <span className="contact-section__submit-label">
                     {status === 'sending' ? 'Sending' : submitLabel}
                   </span>

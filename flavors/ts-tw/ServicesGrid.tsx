@@ -222,14 +222,14 @@ export default function ServicesGrid({
       className={`[container-type:inline-size] bg-[var(--sg-bg)] text-[color:var(--sg-fg)] ${className}`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-sg-head="" className="flex flex-col items-start gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[720px]">
-            {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sg-muted)]">{eyebrow}</span>}
-            <h2 className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sg-muted)]">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
             {text && <p className="max-w-[34em] m-0 text-[color:var(--sg-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {linkLabel && (
@@ -247,7 +247,7 @@ export default function ServicesGrid({
         {cats.length > 1 && (
           <div className="flex flex-wrap gap-[8px] mb-[24px]" role="group" aria-label="Filter services">
             {[allLabel, ...cats].map((c) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c}
                 type="button"
                 data-sg-filter=""
@@ -291,12 +291,12 @@ export default function ServicesGrid({
                   </svg>
                 </span>
                 {s.tag && (
-                  <span className="p-[6px_11px] rounded-full bg-[var(--sg-ink)] text-[color:var(--sg-accent)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap">
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[6px_11px] rounded-full bg-[var(--sg-ink)] text-[color:var(--sg-accent)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap">
                     {s.tag}
                   </span>
                 )}
               </div>
-              <h3 className="m-0 [font-size:clamp(1.35rem,2.2cqi,1.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{s.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.35rem,2.2cqi,1.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{s.title}</h3>
               {s.text && (
                 <p data-sg-desc="" className="m-[10px_0_0] text-[color:var(--sg-muted)] [font-size:15px] leading-[1.55]">
                   {s.text}
@@ -330,7 +330,7 @@ export default function ServicesGrid({
                     </span>
                   )}
                   {s.duration && (
-                    <span data-sg-duration="" className="text-[color:var(--sg-muted)] font-mono [font-size:12px] tracking-[0.04em]">
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-sg-duration="" className="text-[color:var(--sg-muted)] font-mono [font-size:12px] tracking-[0.04em]">
                       {s.duration}
                     </span>
                   )}

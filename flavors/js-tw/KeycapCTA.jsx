@@ -134,7 +134,11 @@ export default function KeycapCTA({
       data-keycap-cta=""
       className={`bg-[var(--kc-bg)] text-[color:var(--kc-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--kc-accent': `var(--cg-accent, ${accent})`,
+        '--kc-units': units,
+      }}
     >
       <style>{STYLES}</style>
       <div
@@ -142,9 +146,17 @@ export default function KeycapCTA({
         className="mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(72px,11cqi,140px)] text-center"
       >
         {eyebrow && (
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--kc-muted)]">{eyebrow}</span>
+          <span
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--kc-muted)]"
+          >
+            {eyebrow}
+          </span>
         )}
-        <h2 className="mb-0 mt-8 flex gap-[calc(var(--kc-size)*0.16)] pb-[var(--kc-depth)] text-[calc(var(--kc-size)*0.42)] font-semibold leading-none">
+        <h2
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="mb-0 mt-8 flex gap-[calc(var(--kc-size)*0.16)] pb-[var(--kc-depth)] text-[calc(var(--kc-size)*0.42)] font-semibold leading-none"
+        >
           <span className="sr-only">{word}</span>
           {chars.map((c, i) =>
             c === ' ' ? (
@@ -186,6 +198,7 @@ export default function KeycapCTA({
         </a>
         {keyboard && (
           <p
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-kc-hint
             className="mb-0 mt-6 font-mono text-xs tracking-[0.08em] text-[color:var(--kc-muted)]"
             aria-hidden="true"

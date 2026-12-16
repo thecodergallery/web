@@ -97,13 +97,13 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
   return (
     <article ref={ref} className="case-showcase__card" data-seen={p > 0 || undefined} style={{ '--i': i, '--c': c.color ?? '#D98E6E' } as CSSProperties}>
       <div className="case-showcase__info">
-        <div className="case-showcase__meta">
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="case-showcase__meta">
           <span className="case-showcase__count">
             {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
           <span className="case-showcase__client">{c.client}</span>
         </div>
-        <h3 className="case-showcase__card-title">{c.title}</h3>
+        <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="case-showcase__card-title">{c.title}</h3>
         {c.summary && <p className="case-showcase__summary">{c.summary}</p>}
         {c.tags && c.tags.length > 0 && (
           <ul className="case-showcase__tags">
@@ -145,7 +145,7 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
               <i />
               <i />
               <i />
-              <span className="case-showcase__url">{c.url ?? c.client.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com'}</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="case-showcase__url">{c.url ?? c.client.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com'}</span>
             </div>
             <div className="case-showcase__page">
               <div className="case-showcase__nav">
@@ -224,12 +224,12 @@ export default function CaseStudyShowcase({
   className = '',
 }: CaseStudyShowcaseProps) {
   return (
-    <section className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="case-showcase__inner">
         <header className="case-showcase__head">
           <div>
-            {eyebrow && <span className="case-showcase__eyebrow">{eyebrow}</span>}
-            <h2 className="case-showcase__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="case-showcase__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="case-showcase__title">{title}</h2>
           </div>
           <div className="case-showcase__aside">
             {text && <p className="case-showcase__text">{text}</p>}

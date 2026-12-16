@@ -21,7 +21,7 @@ const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 function Odometer({ value, width }: { value: number; width: number }) {
   const text = String(Math.max(0, Math.round(value))).padStart(width, ' ');
   return (
-    <span className="odometer-pricing__number" aria-hidden="true">
+    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="odometer-pricing__number" aria-hidden="true">
       {Array.from(text).map((c, i) => (
         <span key={i} className="odometer-pricing__col" data-blank={c === ' ' || undefined} style={{ '--op-i': i } as CSSProperties}>
           <span className="odometer-pricing__wheel" style={{ '--op-d': c === ' ' ? 0 : Number(c) } as CSSProperties}>
@@ -108,18 +108,18 @@ export default function OdometerPricing({
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
 
   return (
-    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--op-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--op-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="odometer-pricing__inner">
         <header className="odometer-pricing__head">
-          {eyebrow && <span className="odometer-pricing__eyebrow">{eyebrow}</span>}
-          <h2 className="odometer-pricing__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="odometer-pricing__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="odometer-pricing__title">{title}</h2>
           {text && <p className="odometer-pricing__text">{text}</p>}
           <div className="odometer-pricing__switch" role="group" aria-label="Billing period" data-yearly={yearly || undefined}>
             <span className="odometer-pricing__thumb" aria-hidden="true" />
-            <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>
               Monthly
             </button>
-            <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
               Yearly
               {yearlyNote && <small>{yearlyNote}</small>}
             </button>
@@ -133,11 +133,11 @@ export default function OdometerPricing({
             return (
               <article key={p.name} className="odometer-pricing__plan" data-featured={p.featured || undefined}>
                 <div className="odometer-pricing__plan-head">
-                  <h3>{p.name}</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{p.name}</h3>
                   {p.featured && <span className="odometer-pricing__badge">Most popular</span>}
                 </div>
                 {p.description && <p className="odometer-pricing__desc">{p.description}</p>}
-                <div className="odometer-pricing__price">
+                <div style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="odometer-pricing__price">
                   <span className="odometer-pricing__sr">
                     {currency}
                     {price} per month{yearly ? ', billed yearly' : ''}

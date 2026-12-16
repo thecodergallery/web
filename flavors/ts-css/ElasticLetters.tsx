@@ -134,10 +134,10 @@ export default function ElasticLetters({
   const words = text.split(' ');
 
   return (
-    <Tag ref={wrapRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`elastic-letters ${className}`} aria-label={text}>
+    <Tag ref={wrapRef} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`elastic-letters ${className}`} aria-label={text}>
       {words.map((word, wi) => (
         <span key={wi} aria-hidden="true">
-          <span className="elastic-letters__word">
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="elastic-letters__word">
             {Array.from(word).map((ch) => {
               const i = k++;
               return (

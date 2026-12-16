@@ -194,18 +194,18 @@ export default function BookingWidget({
       data-booking-widget=""
       className={`[container-type:inline-size] bg-[var(--bk-bg)] text-[color:var(--bk-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bk-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bk-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-bk-inner="" className="grid gap-[clamp(36px,5cqi,64px)] max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <div className="flex flex-col items-start gap-[16px] min-w-[0]">
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bk-muted)]">{eyebrow}</span>}
-          <h2 className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bk-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[28em] m-0 text-[color:var(--bk-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
 
           <div className="flex flex-col gap-[8px] w-full max-w-[460px] mt-[12px]" role="radiogroup" aria-label="Service">
             {services.map((sv, i) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={sv.name}
                 type="button"
                 role="radio"
@@ -260,7 +260,7 @@ export default function BookingWidget({
                   </div>
                 )}
               </dl>
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-bk-ghost=""
                 className="mt-[6px] p-[12px_20px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer"
@@ -272,7 +272,7 @@ export default function BookingWidget({
           ) : (
             <>
               <div className="flex items-center justify-between gap-[12px]">
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-arrow=""
                   className="grid place-items-center w-[38px] h-[38px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s,opacity_0.2s]"
@@ -285,7 +285,7 @@ export default function BookingWidget({
                 <p className="m-0 [font-size:18px] font-semibold tracking-[-0.01em]" aria-live="polite">
                   {monthLabel}
                 </p>
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-arrow=""
                   className="grid place-items-center w-[38px] h-[38px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s,opacity_0.2s]"
@@ -297,7 +297,7 @@ export default function BookingWidget({
                 </button>
               </div>
 
-              <div className="grid grid-cols-[repeat(7,minmax(0,1fr))] text-[color:var(--bk-muted)] font-mono [font-size:11px] text-center" aria-hidden="true">
+              <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="grid grid-cols-[repeat(7,minmax(0,1fr))] text-[color:var(--bk-muted)] font-mono [font-size:11px] text-center" aria-hidden="true">
                 {weekdays.map((w, i) => (
                   <span key={i}>{w}</span>
                 ))}
@@ -309,7 +309,7 @@ export default function BookingWidget({
               >
                 {cells.map((c, i) =>
                   c && c.inMonth ? (
-                    <button
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       key={c.key}
                       type="button"
                       data-bk-day=""
@@ -348,7 +348,7 @@ export default function BookingWidget({
                             type="button"
                             data-bk-slot=""
                             className="p-[10px_8px] [border:1px_solid_var(--bk-line)] rounded-[12px] bg-transparent text-inherit whitespace-nowrap cursor-pointer [transition:border-color_0.2s,background_0.2s,color_0.2s]"
-                            style={{ '--bk-i': i } as CSSProperties}
+                            style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--bk-i': i } as CSSProperties}
                             disabled={taken}
                             aria-pressed={time === t}
                             data-on={time === t || undefined}
@@ -380,7 +380,7 @@ export default function BookingWidget({
                     <span>{s.name}</span>
                   )}
                 </p>
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-bk-book=""
                   className="p-[14px_22px] border-0 rounded-full bg-[var(--bk-accent)] text-[#121210] cursor-pointer [transition:transform_0.2s,opacity_0.2s]"

@@ -171,7 +171,7 @@ export default function ContourMap({
   }, []);
 
   return (
-    <div ref={wrapRef} className={`contour-map ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`contour-map ${className}`}>
       <canvas ref={canvasRef} className="contour-map__canvas" aria-hidden="true" />
       {children && <div className="contour-map__content">{children}</div>}
     </div>

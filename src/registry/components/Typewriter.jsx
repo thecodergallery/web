@@ -51,7 +51,7 @@ export default function Typewriter({
   }, [length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
 
   return (
-    <Tag style={{ color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
+    <Tag style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
       <span className="typewriter__sr">{phrases.join('. ')}</span>
       <span aria-hidden="true">
         {chars.slice(0, length).join('')}

@@ -160,6 +160,7 @@ export default function ProductRevealHero({
       className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--rh-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -180,7 +181,10 @@ export default function ProductRevealHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="mb-0 mt-[22px] text-[clamp(2.25rem,6.6cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]">
+          <h1
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mb-0 mt-[22px] text-[clamp(2.25rem,6.6cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]"
+          >
             {title}
           </h1>
           {text && (

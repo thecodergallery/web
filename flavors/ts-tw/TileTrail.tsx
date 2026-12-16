@@ -162,7 +162,7 @@ export default function TileTrail({
   }, [color, cellSize, grid]);
 
   return (
-    <div ref={wrapRef} className={`relative isolate h-full w-full overflow-hidden ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`relative isolate h-full w-full overflow-hidden ${className}`}>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
       {children && <div className="relative h-full">{children}</div>}
     </div>

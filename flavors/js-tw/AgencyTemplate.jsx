@@ -415,6 +415,7 @@ function Wordmark({ text }) {
   }, [text]);
   return (
     <svg
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
       data-ag-wordmark=""
       className="block w-full [height:auto] [margin:clamp(56px,8cqi,140px)_0_clamp(16px,2cqi,32px)] [overflow:visible]"
       viewBox={box}
@@ -509,6 +510,7 @@ export default function AgencyTemplate({
       className={className || undefined}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--ag-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -521,6 +523,7 @@ export default function AgencyTemplate({
         data-open={menu || undefined}
       >
         <a
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
           data-ag-brand=""
           className="[margin-right:auto] [font-size:19px] font-semibold [letter-spacing:-0.03em] no-underline whitespace-nowrap [transition:color_0.5s_ease]"
           href="#top"
@@ -559,6 +562,7 @@ export default function AgencyTemplate({
           Start a project
         </a>
         <button
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           data-ag-menu-btn=""
           className="hidden items-center [gap:12px] [padding:10px_16px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] font-medium cursor-pointer [transition:color_0.5s_ease,border-color_0.5s_ease]"
           type="button"
@@ -611,6 +615,7 @@ export default function AgencyTemplate({
           <span>Since 2014</span>
         </div>
         <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
           data-ag-hero-title=""
           className="[font-size:clamp(46px,9.4cqi,230px)] font-medium [letter-spacing:-0.055em] [line-height:0.9]"
         >
@@ -629,6 +634,7 @@ export default function AgencyTemplate({
             >
               people{' '}
               <em
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-ag-serif=""
                 className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]"
               >
@@ -639,7 +645,10 @@ export default function AgencyTemplate({
           </span>
         </h1>
         <div className="flex flex-wrap items-end justify-between [gap:24px_48px] [margin:clamp(32px,4cqi,64px)_0_clamp(36px,5cqi,80px)] [animation:ag-fade_1.2s_var(--ag-ease)_0.45s_both]">
-          <p className="[max-width:34ch] [font-size:clamp(18px,1.45cqi,24px)] [line-height:1.4] [letter-spacing:-0.01em]">
+          <p
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="[max-width:34ch] [font-size:clamp(18px,1.45cqi,24px)] [line-height:1.4] [letter-spacing:-0.01em]"
+          >
             {brand} builds brands, websites and films for companies that would rather be remembered than liked.
           </p>
           <a
@@ -764,11 +773,16 @@ export default function AgencyTemplate({
             (03) Selected work
           </span>
           <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-ag-title=""
             className="[grid-column:4_/_-1] [font-size:clamp(46px,7.2cqi,156px)] font-medium [letter-spacing:-0.05em] [line-height:0.92]"
           >
             Recent{' '}
-            <em data-ag-serif="" className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]">
+            <em
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              data-ag-serif=""
+              className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]"
+            >
               projects
             </em>
             <sup className="[margin-left:0.2em] [color:var(--ag-muted)] [font-size:0.2em] font-medium [letter-spacing:0] [vertical-align:3.4em] [line-height:0]">
@@ -852,11 +866,16 @@ export default function AgencyTemplate({
             (04) What we do
           </span>
           <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-ag-title=""
             className="[grid-column:4_/_-1] [font-size:clamp(46px,7.2cqi,156px)] font-medium [letter-spacing:-0.05em] [line-height:0.92]"
           >
             Four ways{' '}
-            <em data-ag-serif="" className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]">
+            <em
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              data-ag-serif=""
+              className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]"
+            >
               we help
             </em>
           </h2>
@@ -870,8 +889,12 @@ export default function AgencyTemplate({
                 className="[border-top:1px_solid_var(--ag-line)]"
                 data-on={service === i || undefined}
               >
-                <h3 className="[font:inherit]">
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="[font:inherit]"
+                >
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-ag-service-btn=""
                     className="grid [grid-template-columns:clamp(40px,5cqi,96px)_minmax(0,1fr)_auto] items-center w-full [padding:clamp(20px,2.2cqi,34px)_0] border-0 bg-none [color:inherit] [font:inherit] text-left cursor-pointer"
                     type="button"
@@ -962,11 +985,16 @@ export default function AgencyTemplate({
             (05) How we work
           </span>
           <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-ag-title=""
             className="[grid-column:4_/_-1] [font-size:clamp(46px,7.2cqi,156px)] font-medium [letter-spacing:-0.05em] [line-height:0.92]"
           >
             Eleven weeks,{' '}
-            <em data-ag-serif="" className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]">
+            <em
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              data-ag-serif=""
+              className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]"
+            >
               no surprises
             </em>
           </h2>
@@ -978,13 +1006,19 @@ export default function AgencyTemplate({
         >
           {PROCESS.map((p, i) => (
             <li key={p.title} data-ag-step="" className="relative" data-reveal="" style={{ '--ag-i': i }}>
-              <span className="block [color:var(--ag-accent)] [font-family:var(--ag-serif)] [font-size:clamp(64px,6.6cqi,128px)] italic [line-height:0.9]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="block [color:var(--ag-accent)] [font-family:var(--ag-serif)] [font-size:clamp(64px,6.6cqi,128px)] italic [line-height:0.9]"
+              >
                 {pad(i + 1)}
               </span>
               <span className="block [margin-top:20px] [color:var(--ag-muted)] [font-size:12px] font-medium [letter-spacing:0.08em] uppercase">
                 {p.time}
               </span>
-              <h3 className="[margin-top:8px] [font-size:clamp(24px,2cqi,34px)] font-medium [letter-spacing:-0.03em]">
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="[margin-top:8px] [font-size:clamp(24px,2cqi,34px)] font-medium [letter-spacing:-0.03em]"
+              >
                 {p.title}
               </h3>
               <p className="[max-width:32ch] [margin-top:10px] [color:var(--ag-muted)]">{p.text}</p>
@@ -1022,11 +1056,13 @@ export default function AgencyTemplate({
               (06) People
             </span>
             <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               data-ag-title=""
               className="[grid-column:4_/_-1] [font-size:clamp(46px,7.2cqi,156px)] font-medium [letter-spacing:-0.05em] [line-height:0.92]"
             >
               Small on{' '}
               <em
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-ag-serif=""
                 className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]"
               >
@@ -1124,6 +1160,7 @@ export default function AgencyTemplate({
             />
           </span>
           <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-ag-arrow=""
             className="grid place-items-center [width:52px] [height:52px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] [font-size:18px] cursor-pointer [transition:background-color_0.3s_ease,color_0.3s_ease,border-color_0.3s_ease]"
             type="button"
@@ -1133,6 +1170,7 @@ export default function AgencyTemplate({
             ←
           </button>
           <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-ag-arrow=""
             className="grid place-items-center [width:52px] [height:52px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] [font-size:18px] cursor-pointer [transition:background-color_0.3s_ease,color_0.3s_ease,border-color_0.3s_ease]"
             type="button"
@@ -1156,6 +1194,7 @@ export default function AgencyTemplate({
             (08) Recognition
           </span>
           <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-ag-title=""
             className="[grid-column:4_/_-1] [font-size:clamp(46px,7.2cqi,156px)] font-medium [letter-spacing:-0.05em] [line-height:0.92]"
           >
@@ -1200,11 +1239,16 @@ export default function AgencyTemplate({
             (09) Contact
           </span>
           <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             data-ag-contact-title=""
             className="[margin-top:28px] [font-size:clamp(50px,7.4cqi,160px)] font-medium [letter-spacing:-0.05em] [line-height:0.92]"
           >
             Have an idea?{' '}
-            <em data-ag-serif="" className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]">
+            <em
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              data-ag-serif=""
+              className="[font-family:var(--ag-serif)] italic font-normal [letter-spacing:-0.015em]"
+            >
               Let us talk.
             </em>
           </h2>
@@ -1244,7 +1288,10 @@ export default function AgencyTemplate({
             className="flex flex-col [gap:10px] [padding:clamp(28px,3cqi,48px)] [border-radius:6px] [background:var(--ag-panel)] [animation:ag-fade_0.8s_var(--ag-ease)_both]"
             role="status"
           >
-            <strong className="[font-family:var(--ag-serif)] [font-size:clamp(40px,4cqi,64px)] italic font-normal [line-height:1]">
+            <strong
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="[font-family:var(--ag-serif)] [font-size:clamp(40px,4cqi,64px)] italic font-normal [line-height:1]"
+            >
               Thank you.
             </strong>
             <span>We will write back within two working days.</span>
@@ -1257,6 +1304,7 @@ export default function AgencyTemplate({
               </legend>
               {KINDS.map((k) => (
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={k}
                   data-ag-chip=""
                   className="[padding:10px_18px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] [font-size:14px] cursor-pointer [transition:background-color_0.3s_ease,color_0.3s_ease,border-color_0.3s_ease]"
@@ -1276,6 +1324,7 @@ export default function AgencyTemplate({
               <label className="flex flex-col [gap:6px]">
                 <span data-ag-field-label="">Name</span>
                 <input
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-ag-input=""
                   className="w-full [padding:10px_0] border-0 [border-bottom:1px_solid_var(--ag-line)] [border-radius:0] [background:transparent] [color:inherit] [font:inherit] [font-size:18px] [resize:vertical] [transition:border-color_0.3s_ease]"
                   required
@@ -1285,6 +1334,7 @@ export default function AgencyTemplate({
               <label className="flex flex-col [gap:6px]">
                 <span data-ag-field-label="">Email</span>
                 <input
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-ag-input=""
                   className="w-full [padding:10px_0] border-0 [border-bottom:1px_solid_var(--ag-line)] [border-radius:0] [background:transparent] [color:inherit] [font:inherit] [font-size:18px] [resize:vertical] [transition:border-color_0.3s_ease]"
                   type="email"
@@ -1296,6 +1346,7 @@ export default function AgencyTemplate({
             <label className="flex flex-col [gap:6px]">
               <span data-ag-field-label="">About the project</span>
               <textarea
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-ag-input=""
                 className="w-full [padding:10px_0] border-0 [border-bottom:1px_solid_var(--ag-line)] [border-radius:0] [background:transparent] [color:inherit] [font:inherit] [font-size:18px] [resize:vertical] [transition:border-color_0.3s_ease]"
                 rows={3}
@@ -1307,6 +1358,7 @@ export default function AgencyTemplate({
               </legend>
               {BUDGETS.map((b) => (
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={b}
                   data-ag-chip=""
                   className="[padding:10px_18px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] [font-size:14px] cursor-pointer [transition:background-color_0.3s_ease,color_0.3s_ease,border-color_0.3s_ease]"
@@ -1320,6 +1372,7 @@ export default function AgencyTemplate({
               ))}
             </fieldset>
             <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-ag-submit=""
               className="inline-flex items-center self-start [gap:12px] [padding:18px_30px] border-0 rounded-full [background:var(--ag-fg)] [color:var(--ag-bg)] [font:inherit] font-medium cursor-pointer [transition:background-color_0.3s_ease,color_0.3s_ease]"
               type="submit"

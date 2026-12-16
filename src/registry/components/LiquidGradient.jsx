@@ -148,7 +148,7 @@ export default function LiquidGradient({
     <div
       ref={wrapRef}
       className={`liquid-gradient ${className}`}
-      style={{ '--lg-fallback': `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lg-fallback': `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
     >
       <canvas ref={canvasRef} className="liquid-gradient__canvas" aria-hidden="true" />
       {children && <div className="liquid-gradient__content">{children}</div>}

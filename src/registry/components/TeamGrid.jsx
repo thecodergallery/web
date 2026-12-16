@@ -65,18 +65,18 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section className={`team-grid ${className}`} data-theme={theme} style={{ '--tg-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`team-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--tg-accent': `var(--cg-accent, ${accent})` }}>
       <div className="team-grid__inner">
         <header className="team-grid__head">
           <div>
-            {eyebrow && <span className="team-grid__eyebrow">{eyebrow}</span>}
-            <h2 className="team-grid__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="team-grid__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="team-grid__title">{title}</h2>
             {text && <p className="team-grid__text">{text}</p>}
           </div>
           {filters && teams.length > 1 && (
             <div className="team-grid__filters" role="group" aria-label="Filter by team">
               {['All', ...teams].map((t) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={t}
                   type="button"
                   className="team-grid__filter"

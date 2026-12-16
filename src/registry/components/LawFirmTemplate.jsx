@@ -478,14 +478,14 @@ function Seal({ brand, id }) {
         <circle cx="100" cy="100" r="88" className="law-template__seal-rule" />
         <circle cx="100" cy="100" r="58" className="law-template__seal-rule" />
         <g className="law-template__seal-ring">
-          <text className="law-template__seal-text">
+          <text style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__seal-text">
             <textPath href={`#${id}`} textLength="462" lengthAdjust="spacingAndGlyphs">
               {ring}
             </textPath>
           </text>
         </g>
       </svg>
-      <span className="law-template__seal-mark">{initials(brand)}</span>
+      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__seal-mark">{initials(brand)}</span>
     </div>
   );
 }
@@ -503,7 +503,7 @@ function Wordmark({ text }) {
     document.fonts?.ready.then(fit);
   }, [text]);
   return (
-    <svg className="law-template__wordmark" viewBox={box} aria-hidden="true">
+    <svg style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__wordmark" viewBox={box} aria-hidden="true">
       <text ref={ref} x="0" y="0">
         {text}
       </text>
@@ -634,32 +634,32 @@ export default function LawFirmTemplate({
       ref={root}
       className={`law-template ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': textOn(accent) }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': textOn(accent) }}
     >
       {/* ── Navbar ─────────────────────────────────────────────── */}
       <header className="law-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
-        <a href="#lw-top" className="law-template__brand" onClick={go}>
-          <span className="law-template__brand-seal" aria-hidden="true">
+        <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} href="#lw-top" className="law-template__brand" onClick={go}>
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__brand-seal" aria-hidden="true">
             {initials(brand)}
           </span>
-          <span className="law-template__brand-name">{brand}</span>
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__brand-name">{brand}</span>
         </a>
         <nav className="law-template__links" aria-label="Main">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="law-template__link">
+            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={l.href} href={l.href} className="law-template__link">
               <span className="law-template__link-n">§{l.n}</span>
               {l.label}
             </a>
           ))}
         </nav>
         <div className="law-template__nav-end">
-          <a href={TEL} className="law-template__nav-phone">
+          <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href={TEL} className="law-template__nav-phone">
             {PHONE}
           </a>
-          <a href="#lw-consult" className="law-template__nav-cta" onClick={go}>
+          <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href="#lw-consult" className="law-template__nav-cta" onClick={go}>
             Book a consultation
           </a>
-          <button
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="law-template__menu-btn"
             aria-expanded={menu}
@@ -671,7 +671,7 @@ export default function LawFirmTemplate({
           </button>
         </div>
         <div id="lw-contents" className="law-template__contents" aria-hidden={!menu}>
-          <p className="law-template__contents-head">
+          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__contents-head">
             <span>Contents</span>
             <span>Page</span>
           </p>
@@ -679,15 +679,15 @@ export default function LawFirmTemplate({
             {contents.map((l, i) => (
               <li key={l.href} style={{ '--lw-i': i }}>
                 <a href={l.href} className="law-template__contents-link" tabIndex={menu ? 0 : -1} onClick={go}>
-                  <span className="law-template__contents-n">§{l.n}</span>
-                  <span className="law-template__contents-name">{l.long}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__contents-n">§{l.n}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__contents-name">{l.long}</span>
                   <span className="law-template__leader" aria-hidden="true" />
-                  <span className="law-template__contents-page">{l.page}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__contents-page">{l.page}</span>
                 </a>
               </li>
             ))}
           </ol>
-          <div className="law-template__contents-foot">
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__contents-foot">
             <a href={TEL} tabIndex={menu ? 0 : -1}>
               {PHONE}
             </a>
@@ -699,19 +699,19 @@ export default function LawFirmTemplate({
       <main>
         {/* ── Hero ──────────────────────────────────────────────── */}
         <section id="lw-top" className="law-template__hero" aria-labelledby="lw-hero-title">
-          <div className="law-template__hero-meta">
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__hero-meta">
             <span>Attorneys at law</span>
             <span>Toronto · New York</span>
             <span className="law-template__hide-sm">Litigation · Corporate · Private client</span>
             <span>Est. 1994</span>
           </div>
           <div className="law-template__hero-head">
-            <ol className="law-template__lines" aria-hidden="true">
+            <ol style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__lines" aria-hidden="true">
               {Array.from({ length: 9 }, (_, i) => (
                 <li key={i}>{i + 1}</li>
               ))}
             </ol>
-            <h1 id="lw-hero-title" className="law-template__hero-title">
+            <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-hero-title" className="law-template__hero-title">
               <span className="law-template__line">
                 <span style={{ '--lw-i': 0 }}>Counsel for</span>
               </span>
@@ -732,15 +732,15 @@ export default function LawFirmTemplate({
                 through, from the first call to the final word.
               </p>
               <div className="law-template__hero-actions">
-                <a href="#lw-consult" className="law-template__button">
+                <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href="#lw-consult" className="law-template__button">
                   Book a free consultation
                   <span aria-hidden="true">→</span>
                 </a>
-                <a href="#lw-results" className="law-template__text-link">
+                <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href="#lw-results" className="law-template__text-link">
                   See our results
                 </a>
               </div>
-              <ul className="law-template__promises">
+              <ul style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__promises">
                 <li>A partner replies within two hours</li>
                 <li>First meeting free of charge</li>
                 <li>No win, no fee on injury claims</li>
@@ -757,7 +757,7 @@ export default function LawFirmTemplate({
                   fetchPriority="high"
                 />
               </div>
-              <figcaption className="law-template__caption">
+              <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__caption">
                 <span>Plate I</span>
                 <span>The reading room, where every case begins</span>
               </figcaption>
@@ -773,9 +773,9 @@ export default function LawFirmTemplate({
               <ul key={copy} className="law-template__ledger-row" aria-hidden={copy === 1 || undefined}>
                 {HONOURS.map((h) => (
                   <li key={h.body} className="law-template__honour">
-                    <span className="law-template__honour-body">{h.body}</span>
-                    <span className="law-template__honour-prize">{h.prize}</span>
-                    <span className="law-template__honour-year">{h.year}</span>
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__honour-body">{h.body}</span>
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__honour-prize">{h.prize}</span>
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__honour-year">{h.year}</span>
                   </li>
                 ))}
               </ul>
@@ -786,8 +786,8 @@ export default function LawFirmTemplate({
         {/* ── The firm ──────────────────────────────────────────── */}
         <section className="law-template__firm" aria-labelledby="lw-firm-title">
           <aside className="law-template__margin">
-            <p className="law-template__section-no">§ 01</p>
-            <h2 id="lw-firm-title" className="law-template__section-name">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 01</p>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-firm-title" className="law-template__section-name">
               The firm
             </h2>
             <p className="law-template__marginalia">
@@ -795,16 +795,16 @@ export default function LawFirmTemplate({
             </p>
           </aside>
           <div className="law-template__firm-body">
-            <p className="law-template__statement" data-scroll>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__statement" data-scroll>
               {words.map((w, i) => (
-                <span key={i} className="law-template__word" style={{ '--lw-w': i / words.length }}>
+                <span key={i} className="law-template__word" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--lw-w': i / words.length }}>
                   {w}
                 </span>
               ))}
             </p>
             <dl className="law-template__facts">
               {FACTS.map((f, i) => (
-                <div key={f.label} className="law-template__fact" data-reveal style={{ '--lw-i': i }}>
+                <div key={f.label} className="law-template__fact" data-reveal style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lw-i': i }}>
                   <dt>
                     {f.label}
                     {f.note && <sup className="law-template__note-ref">*</sup>}
@@ -821,15 +821,15 @@ export default function LawFirmTemplate({
                 </div>
               ))}
             </dl>
-            <p className="law-template__footnote">* Past results do not guarantee a similar outcome in your matter.</p>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footnote">* Past results do not guarantee a similar outcome in your matter.</p>
           </div>
         </section>
 
         {/* ── Practice areas ────────────────────────────────────── */}
         <section id="lw-practice" className="law-template__practice" aria-labelledby="lw-practice-title">
           <div className="law-template__head">
-            <p className="law-template__section-no">§ 02</p>
-            <h2 id="lw-practice-title" className="law-template__title">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 02</p>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-practice-title" className="law-template__title">
               Six practices, <em>one standard</em>
             </h2>
             <p className="law-template__head-note">
@@ -840,19 +840,19 @@ export default function LawFirmTemplate({
             {PRACTICE.map((p, i) => {
               const open = area === i;
               return (
-                <li key={p.name} className="law-template__clause" data-open={open || undefined}>
-                  <h3 className="law-template__clause-h">
-                    <button
+                <li style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={p.name} className="law-template__clause" data-open={open || undefined}>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__clause-h">
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       type="button"
                       className="law-template__clause-btn"
                       aria-expanded={open}
                       aria-controls={`lw-area-${i}`}
                       onClick={() => setArea(open ? -1 : i)}
                     >
-                      <span className="law-template__clause-n">2.{i + 1}</span>
-                      <span className="law-template__clause-name">{p.name}</span>
+                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__clause-n">2.{i + 1}</span>
+                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__clause-name">{p.name}</span>
                       <span className="law-template__leader" aria-hidden="true" />
-                      <span className="law-template__clause-tag">{p.tag}</span>
+                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__clause-tag">{p.tag}</span>
                       <span className="law-template__clause-plus" aria-hidden="true" />
                     </button>
                   </h3>
@@ -860,12 +860,12 @@ export default function LawFirmTemplate({
                     <div className="law-template__clause-inner">
                       <div className="law-template__clause-copy">
                         <p className="law-template__clause-text">{p.text}</p>
-                        <ul className="law-template__clause-items">
+                        <ul style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__clause-items">
                           {p.items.map((it) => (
                             <li key={it}>{it}</li>
                           ))}
                         </ul>
-                        <p className="law-template__clause-meta">
+                        <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__clause-meta">
                           {p.lawyers} {p.lawyers === 1 ? 'lawyer' : 'lawyers'} in this practice
                         </p>
                       </div>
@@ -890,16 +890,16 @@ export default function LawFirmTemplate({
         <section id="lw-results" className="law-template__results" aria-labelledby="lw-results-title">
           <div className="law-template__head law-template__head--row">
             <div>
-              <p className="law-template__section-no">§ 03</p>
-              <h2 id="lw-results-title" className="law-template__title">
+              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 03</p>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-results-title" className="law-template__title">
                 The record <em>speaks</em>
               </h2>
             </div>
             <div className="law-template__files-ctrl">
-              <button type="button" className="law-template__round" aria-label="Previous case" onClick={() => page(-1)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="law-template__round" aria-label="Previous case" onClick={() => page(-1)}>
                 ←
               </button>
-              <button type="button" className="law-template__round" aria-label="Next case" onClick={() => page(1)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="law-template__round" aria-label="Next case" onClick={() => page(1)}>
                 →
               </button>
             </div>
@@ -925,30 +925,30 @@ export default function LawFirmTemplate({
           >
             {MATTERS.map((m, i) => (
               <article key={m.no} className="law-template__file" data-file data-reveal style={{ '--lw-i': i }}>
-                <div className="law-template__file-tab">
+                <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__file-tab">
                   <span>Case No. {m.no}</span>
                   <span>{m.year}</span>
                 </div>
-                <p className="law-template__file-court">{m.court}</p>
-                <p className="law-template__file-result">{m.result}</p>
-                <p className="law-template__file-kind">{m.kind}</p>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__file-court">{m.court}</p>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__file-result">{m.result}</p>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__file-kind">{m.kind}</p>
                 <p className="law-template__file-text">{m.text}</p>
-                <span className="law-template__stamp">{m.stamp}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__stamp">{m.stamp}</span>
               </article>
             ))}
             <a href="#lw-consult" className="law-template__file law-template__file--cta" draggable={false}>
-              <span className="law-template__file-court">Your matter</span>
-              <span className="law-template__file-result">Next?</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__file-court">Your matter</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__file-result">Next?</span>
               <span className="law-template__file-text">
                 Tell us what happened. A partner will call you back today.
               </span>
-              <span className="law-template__text-link">Start a case review</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__text-link">Start a case review</span>
             </a>
           </div>
           <div className="law-template__files-bar" aria-hidden="true">
             <span style={{ '--lw-at': filesAt }} />
           </div>
-          <p className="law-template__footnote">
+          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footnote">
             Case numbers are shortened. Past results do not guarantee a similar outcome.
           </p>
         </section>
@@ -964,23 +964,23 @@ export default function LawFirmTemplate({
                 alt="A row of stone columns in strong sunlight, in black and white"
                 loading="lazy"
               />
-              <figcaption className="law-template__approach-count">
+              <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__approach-count">
                 <span>{STEPS[step].mark}</span>
                 <span>of IV</span>
               </figcaption>
             </figure>
           </div>
           <div className="law-template__approach-body">
-            <p className="law-template__section-no">§ 04</p>
-            <h2 id="lw-approach-title" className="law-template__title">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 04</p>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-approach-title" className="law-template__title">
               How a case <em>runs</em> here
             </h2>
             <ol className="law-template__steps">
               {STEPS.map((s, i) => (
                 <li key={s.mark} className="law-template__step" data-step={i} data-active={step === i || undefined}>
-                  <span className="law-template__step-mark">{s.mark}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__step-mark">{s.mark}</span>
                   <div>
-                    <h3 className="law-template__step-title">{s.title}</h3>
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__step-title">{s.title}</h3>
                     <p className="law-template__step-text">{s.text}</p>
                   </div>
                 </li>
@@ -993,8 +993,8 @@ export default function LawFirmTemplate({
         <section id="lw-counsel" className="law-template__counsel" aria-labelledby="lw-counsel-title">
           <div className="law-template__head law-template__head--row">
             <div>
-              <p className="law-template__section-no">§ 05</p>
-              <h2 id="lw-counsel-title" className="law-template__title">
+              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 05</p>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-counsel-title" className="law-template__title">
                 The people <em>on your side</em>
               </h2>
             </div>
@@ -1015,11 +1015,11 @@ export default function LawFirmTemplate({
                   />
                   <blockquote className="law-template__portrait-quote">“{c.quote}”</blockquote>
                 </figure>
-                <h3 className="law-template__person-name">{c.name}</h3>
-                <p className="law-template__person-role">
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__person-name">{c.name}</h3>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__person-role">
                   {c.role} · {c.area}
                 </p>
-                <p className="law-template__person-bar">{c.bar}</p>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__person-bar">{c.bar}</p>
               </li>
             ))}
           </ul>
@@ -1035,24 +1035,24 @@ export default function LawFirmTemplate({
           onBlur={() => setHold(false)}
         >
           <div className="law-template__words-side">
-            <p className="law-template__section-no">§ 06</p>
-            <h2 id="lw-words-title" className="law-template__section-name">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 06</p>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-words-title" className="law-template__section-name">
               In their words
             </h2>
-            <span className="law-template__quote-mark" aria-hidden="true">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__quote-mark" aria-hidden="true">
               “
             </span>
           </div>
           <div className="law-template__words-main">
             <figure className="law-template__testimony" key={word}>
-              <blockquote className="law-template__testimony-text">{q.quote}</blockquote>
-              <figcaption className="law-template__testimony-who">
+              <blockquote style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__testimony-text">{q.quote}</blockquote>
+              <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__testimony-who">
                 {q.name} <span>· {q.matter} client</span>
               </figcaption>
             </figure>
-            <div className="law-template__word-tabs" role="tablist" aria-label="Client words">
+            <div style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__word-tabs" role="tablist" aria-label="Client words">
               {WORDS.map((w, i) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                   key={w.name}
                   type="button"
                   role="tab"
@@ -1062,9 +1062,9 @@ export default function LawFirmTemplate({
                   data-hold={hold || undefined}
                   onClick={() => setWord(i)}
                 >
-                  <span className="law-template__word-tab-n">0{i + 1}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__word-tab-n">0{i + 1}</span>
                   <span>{w.matter}</span>
-                  <span className="law-template__word-tab-bar" aria-hidden="true" />
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__word-tab-bar" aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -1075,12 +1075,12 @@ export default function LawFirmTemplate({
         <section id="lw-journal" className="law-template__journal" aria-labelledby="lw-journal-title">
           <div className="law-template__head law-template__head--row">
             <div>
-              <p className="law-template__section-no">§ 07</p>
-              <h2 id="lw-journal-title" className="law-template__title">
+              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 07</p>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-journal-title" className="law-template__title">
                 From the <em>journal</em>
               </h2>
             </div>
-            <a href="#lw-journal" className="law-template__text-link">
+            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href="#lw-journal" className="law-template__text-link">
               All articles
             </a>
           </div>
@@ -1091,12 +1091,12 @@ export default function LawFirmTemplate({
                   <div className="law-template__article-photo">
                     <img src={photo(a.photo, i === 0 ? 1400 : 900, i === 0 ? 900 : 700)} alt={a.alt} loading="lazy" />
                   </div>
-                  <p className="law-template__article-meta">
+                  <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__article-meta">
                     <span>{a.kind}</span>
                     <span>{a.date}</span>
                     <span>{a.read}</span>
                   </p>
-                  <h3 className="law-template__article-title">{a.title}</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__article-title">{a.title}</h3>
                 </a>
               </article>
             ))}
@@ -1106,15 +1106,15 @@ export default function LawFirmTemplate({
         {/* ── Consultation ──────────────────────────────────────── */}
         <section id="lw-consult" className="law-template__consult" aria-labelledby="lw-consult-title">
           <div className="law-template__consult-copy">
-            <p className="law-template__section-no">§ 08</p>
-            <h2 id="lw-consult-title" className="law-template__consult-title">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">§ 08</p>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="lw-consult-title" className="law-template__consult-title">
               Tell us what happened. <em>We’ll take it from here.</em>
             </h2>
             <p className="law-template__consult-lede">
               Your first meeting is free and confidential. A partner reads every message and calls back within two
               working hours.
             </p>
-            <a href={TEL} className="law-template__consult-phone">
+            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href={TEL} className="law-template__consult-phone">
               {PHONE}
             </a>
             <ul className="law-template__offices">
@@ -1122,13 +1122,13 @@ export default function LawFirmTemplate({
                 const s = office(o.zone);
                 return (
                   <li key={o.city} className="law-template__office">
-                    <p className="law-template__office-city">{o.city}</p>
+                    <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__office-city">{o.city}</p>
                     <p>
                       {o.street}
                       <br />
                       {o.post}
                     </p>
-                    <p className="law-template__office-status" data-open={(s.known && s.open) || undefined}>
+                    <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__office-status" data-open={(s.known && s.open) || undefined}>
                       <span aria-hidden="true" />
                       {s.known ? `${s.open ? 'Open now' : 'Closed now'} · ${s.time} local` : 'Mon–Fri, 8:30–18:00'}
                     </p>
@@ -1140,21 +1140,21 @@ export default function LawFirmTemplate({
           <div className="law-template__consult-card">
             {sent ? (
               <div className="law-template__sent" role="status">
-                <p className="law-template__section-no">Received</p>
-                <p className="law-template__sent-title">Thank you. A partner will call you today.</p>
-                <p className="law-template__sent-ref">Your reference: {sent}</p>
-                <button type="button" className="law-template__text-link" onClick={() => setSent('')}>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__section-no">Received</p>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__sent-title">Thank you. A partner will call you today.</p>
+                <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__sent-ref">Your reference: {sent}</p>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="law-template__text-link" onClick={() => setSent('')}>
                   Send another message
                 </button>
               </div>
             ) : (
               <form className="law-template__form" onSubmit={send}>
                 <fieldset className="law-template__fieldset">
-                  <legend className="law-template__legend">What is it about?</legend>
+                  <legend style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__legend">What is it about?</legend>
                   <div className="law-template__chips">
                     {MATTER_TYPES.map((t) => (
-                      <label key={t} className="law-template__chip">
-                        <input
+                      <label style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={t} className="law-template__chip">
+                        <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           type="radio"
                           name="lw-matter"
                           value={t}
@@ -1167,29 +1167,29 @@ export default function LawFirmTemplate({
                   </div>
                 </fieldset>
                 <div className="law-template__fields">
-                  <label className="law-template__field">
+                  <label style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__field">
                     <span>Full name</span>
-                    <input type="text" name="name" autoComplete="name" required />
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="text" name="name" autoComplete="name" required />
                   </label>
-                  <label className="law-template__field">
+                  <label style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__field">
                     <span>Phone</span>
-                    <input type="tel" name="phone" autoComplete="tel" required />
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="tel" name="phone" autoComplete="tel" required />
                   </label>
                   <label className="law-template__field law-template__field--wide">
                     <span>Email</span>
-                    <input type="email" name="email" autoComplete="email" required />
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="email" name="email" autoComplete="email" required />
                   </label>
                   <label className="law-template__field law-template__field--wide">
                     <span>In a few lines, what happened?</span>
-                    <textarea name="message" rows={4} />
+                    <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} name="message" rows={4} />
                   </label>
                 </div>
                 <fieldset className="law-template__fieldset">
-                  <legend className="law-template__legend">How soon do you need help?</legend>
+                  <legend style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__legend">How soon do you need help?</legend>
                   <div className="law-template__segment">
                     {URGENCY.map((u) => (
-                      <label key={u} className="law-template__segment-opt">
-                        <input
+                      <label style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={u} className="law-template__segment-opt">
+                        <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           type="radio"
                           name="lw-urgency"
                           value={u}
@@ -1202,10 +1202,10 @@ export default function LawFirmTemplate({
                   </div>
                 </fieldset>
                 <div className="law-template__form-end">
-                  <p className="law-template__fine">
+                  <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__fine">
                     Sending this form does not make us your lawyers, and everything you tell us stays confidential.
                   </p>
-                  <button type="submit" className="law-template__button">
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="submit" className="law-template__button">
                     Request a call back
                     <span aria-hidden="true">→</span>
                   </button>
@@ -1220,16 +1220,16 @@ export default function LawFirmTemplate({
       <footer className="law-template__footer">
         <div className="law-template__footer-grid">
           <div className="law-template__footer-lead">
-            <p className="law-template__footer-line">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footer-line">
               Steady counsel <em>since 1994.</em>
             </p>
-            <a href="#lw-consult" className="law-template__text-link">
+            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href="#lw-consult" className="law-template__text-link">
               Book a consultation
             </a>
           </div>
           {OFFICES.map((o) => (
             <div key={o.city} className="law-template__footer-col">
-              <p className="law-template__footer-h">{o.city}</p>
+              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footer-h">{o.city}</p>
               <p>
                 {o.street}
                 <br />
@@ -1238,7 +1238,7 @@ export default function LawFirmTemplate({
             </div>
           ))}
           <div className="law-template__footer-col">
-            <p className="law-template__footer-h">Practice</p>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footer-h">Practice</p>
             <ul>
               {PRACTICE.slice(0, 4).map((p) => (
                 <li key={p.name}>
@@ -1248,7 +1248,7 @@ export default function LawFirmTemplate({
             </ul>
           </div>
           <div className="law-template__footer-col">
-            <p className="law-template__footer-h">Firm</p>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footer-h">Firm</p>
             <ul>
               {links.map((l) => (
                 <li key={l.href}>
@@ -1259,7 +1259,7 @@ export default function LawFirmTemplate({
           </div>
         </div>
         <Wordmark text={brand} />
-        <div className="law-template__footer-base">
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__footer-base">
           <span>
             © {year} {brand} LLP
           </span>

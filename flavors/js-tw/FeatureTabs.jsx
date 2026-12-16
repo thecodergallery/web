@@ -105,7 +105,11 @@ function Visual({ kind }) {
     );
   if (kind === 'code')
     return (
-      <div data-ft-code="" className="grid gap-[4px] font-mono [font-size:clamp(13px,1.6cqi,15px)]">
+      <div
+        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        data-ft-code=""
+        className="grid gap-[4px] font-mono [font-size:clamp(13px,1.6cqi,15px)]"
+      >
         {CODE.map(([indent, kw, rest], i) => (
           <p key={i} data-indent={indent || undefined} style={{ '--d': i * 2 }}>
             <b>{kw}</b> {rest}
@@ -196,7 +200,11 @@ export default function FeatureTabs({
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
-      style={{ '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--ft-accent': `var(--cg-accent, ${accent})`,
+        '--ft-interval': `${interval}s`,
+      }}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -206,11 +214,17 @@ export default function FeatureTabs({
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="max-w-[720px] mb-[clamp(36px,5cqi,64px)]">
           {eyebrow && (
-            <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ft-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ft-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+          >
             {title}
           </h2>
           {text && (
@@ -223,6 +237,7 @@ export default function FeatureTabs({
           <div className="flex flex-col" role="tablist" aria-orientation="vertical" onKeyDown={onKey}>
             {features.map((f, i) => (
               <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={i}
                 type="button"
                 role="tab"
@@ -236,7 +251,10 @@ export default function FeatureTabs({
                 onClick={() => go(i)}
               >
                 <span className="flex items-baseline gap-[14px] [font-size:clamp(1.125rem,2cqi,1.375rem)] font-medium tracking-[-0.015em]">
-                  <span className="font-mono [font-size:0.62em] tracking-[0.06em] text-[color:var(--ft-muted)]">
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    className="font-mono [font-size:0.62em] tracking-[0.06em] text-[color:var(--ft-muted)]"
+                  >
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {f.title}
@@ -272,7 +290,9 @@ export default function FeatureTabs({
               <i />
               <i />
               <i />
-              <span>{current.title}</span>
+              <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>
+                {current.title}
+              </span>
             </div>
             <div
               key={active}

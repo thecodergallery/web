@@ -61,7 +61,7 @@ export default function NotFoundPage({
       ref={rootRef}
       className={`not-found-page ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
       onPointerMove={lean}
       onPointerLeave={rest}
     >
@@ -84,7 +84,7 @@ export default function NotFoundPage({
           </span>
         </p>
 
-        <h1 className="not-found-page__title">{title}</h1>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="not-found-page__title">{title}</h1>
         {text && <p className="not-found-page__text">{text}</p>}
 
         {search && (
@@ -92,14 +92,14 @@ export default function NotFoundPage({
             <svg className="not-found-page__search-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
             </svg>
-            <input
+            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="not-found-page__input"
               type="search"
               name="q"
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
             />
-            <button className="not-found-page__go" type="submit">
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="not-found-page__go" type="submit">
               Search
             </button>
           </form>
@@ -121,7 +121,7 @@ export default function NotFoundPage({
 
         {links.length > 0 && (
           <nav className="not-found-page__links" aria-label={linksLabel}>
-            <span className="not-found-page__links-label">{linksLabel}</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="not-found-page__links-label">{linksLabel}</span>
             <ul className="not-found-page__list">
               {links.map((l) => (
                 <li key={l.href}>

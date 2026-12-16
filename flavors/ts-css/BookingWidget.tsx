@@ -145,16 +145,16 @@ export default function BookingWidget({
   const s = services[service];
 
   return (
-    <section className={`booking-widget ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bk-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`booking-widget ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bk-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="booking-widget__inner">
         <div className="booking-widget__intro">
-          {eyebrow && <span className="booking-widget__eyebrow">{eyebrow}</span>}
-          <h2 className="booking-widget__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="booking-widget__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="booking-widget__title">{title}</h2>
           {text && <p className="booking-widget__text">{text}</p>}
 
           <div className="booking-widget__services" role="radiogroup" aria-label="Service">
             {services.map((sv, i) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={sv.name}
                 type="button"
                 role="radio"
@@ -199,25 +199,25 @@ export default function BookingWidget({
                   </div>
                 )}
               </dl>
-              <button type="button" className="booking-widget__ghost" onClick={reset}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="booking-widget__ghost" onClick={reset}>
                 Book another time
               </button>
             </div>
           ) : (
             <>
               <div className="booking-widget__month">
-                <button type="button" className="booking-widget__arrow" aria-label="Previous month" disabled={!canBack} onClick={() => move(-1)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="booking-widget__arrow" aria-label="Previous month" disabled={!canBack} onClick={() => move(-1)}>
                   ←
                 </button>
                 <p className="booking-widget__month-label" aria-live="polite">
                   {monthLabel}
                 </p>
-                <button type="button" className="booking-widget__arrow" aria-label="Next month" disabled={!canNext} onClick={() => move(1)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="booking-widget__arrow" aria-label="Next month" disabled={!canNext} onClick={() => move(1)}>
                   →
                 </button>
               </div>
 
-              <div className="booking-widget__weekdays" aria-hidden="true">
+              <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="booking-widget__weekdays" aria-hidden="true">
                 {weekdays.map((w, i) => (
                   <span key={i}>{w}</span>
                 ))}
@@ -225,7 +225,7 @@ export default function BookingWidget({
               <div className="booking-widget__days" key={`${view.y}-${view.m}`}>
                 {cells.map((c, i) =>
                   c && c.inMonth ? (
-                    <button
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       key={c.key}
                       type="button"
                       className="booking-widget__day"
@@ -260,7 +260,7 @@ export default function BookingWidget({
                             key={t}
                             type="button"
                             className="booking-widget__slot"
-                            style={{ '--bk-i': i } as CSSProperties}
+                            style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--bk-i': i } as CSSProperties}
                             disabled={taken}
                             aria-pressed={time === t}
                             data-on={time === t || undefined}
@@ -292,7 +292,7 @@ export default function BookingWidget({
                     <span>{s.name}</span>
                   )}
                 </p>
-                <button type="button" className="booking-widget__book" disabled={!picked || !time} data-sending={status === 'sending' || undefined} onClick={book}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="booking-widget__book" disabled={!picked || !time} data-sending={status === 'sending' || undefined} onClick={book}>
                   {status === 'sending' ? 'Booking' : buttonLabel}
                 </button>
               </div>

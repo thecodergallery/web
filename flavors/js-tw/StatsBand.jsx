@@ -75,18 +75,24 @@ export default function StatsBand({
       data-stats-band=""
       className={`[container-type:inline-size] bg-[var(--sb-bg)] text-[color:var(--sb-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--sb-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--sb-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-sb-head="" className="grid gap-[20px] mb-[clamp(40px,6cqi,80px)]">
           <div>
             {eyebrow && (
-              <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sb-muted)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sb-muted)]"
+              >
                 {eyebrow}
               </span>
             )}
-            <h2 className="max-w-[14em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="max-w-[14em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            >
               {title}
             </h2>
           </div>
@@ -108,7 +114,10 @@ export default function StatsBand({
                 className="flex flex-col-reverse justify-end gap-[14px] pt-[22px] [border-top:1px_solid_var(--sb-line)]"
               >
                 <dt className="text-[color:var(--sb-muted)] [font-size:15px] leading-[1.4]">{s.label}</dt>
-                <dd className="flex flex-col gap-[18px] m-0">
+                <dd
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="flex flex-col gap-[18px] m-0"
+                >
                   <span className="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap">
                     {format(s, s.value)}
                   </span>

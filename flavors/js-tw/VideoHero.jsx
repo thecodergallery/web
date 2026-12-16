@@ -71,6 +71,7 @@ export default function VideoHero({
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
   const count = images.length;
+  const image = images[slide % (count || 1)];
   useEffect(() => {
     if (count < 2 || !slideshow || paused || film) return;
     const timer = setInterval(() => setSlide((i) => (i + 1) % count), Math.max(1, interval));
@@ -132,6 +133,7 @@ export default function VideoHero({
       data-theme={theme}
       data-paused={paused || undefined}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--vh-accent': `var(--cg-accent, ${accent})`,
         minHeight: height,
@@ -140,7 +142,12 @@ export default function VideoHero({
       <style>{STYLES}</style>
       <div className="absolute inset-0 z-[-1]" aria-hidden="true">
         {count ? (
-          <img className="absolute inset-0 w-full h-full object-cover" src={images[slide % count]} alt="" />
+          <img
+            className="absolute inset-0 w-full h-full object-cover"
+            src={typeof image === 'string' ? image : image.src}
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }}
+            alt=""
+          />
         ) : src ? (
           <video
             ref={videoRef}
@@ -186,6 +193,7 @@ export default function VideoHero({
         <div className="flex flex-col items-start gap-[20px] max-w-[980px]">
           {eyebrow && (
             <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-vh-eyebrow=""
               className="inline-flex items-center gap-[10px] font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--vh-muted)] [animation:vh-fade_0.8s_0.1s_both]"
             >
@@ -193,6 +201,7 @@ export default function VideoHero({
             </span>
           )}
           <h1
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
             className="m-0 [font-size:clamp(2.5rem,10cqi,6.75rem)] font-semibold leading-[0.98] tracking-[-0.045em] [text-wrap:balance]"
             aria-label={title}
           >
@@ -241,6 +250,7 @@ export default function VideoHero({
             )}
             {showControls && full && filmLabel && (
               <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-vh-film=""
                 className="inline-flex items-center gap-[12px] h-[52px] p-[0_8px] border-0 bg-transparent text-inherit cursor-pointer"
@@ -267,7 +277,10 @@ export default function VideoHero({
               {stats.map((s, i) => (
                 <div key={s.label} data-vh-stat="" className="flex flex-col-reverse gap-[4px]" style={{ '--vh-i': i }}>
                   <dt className="text-[color:var(--vh-muted)] [font-size:13px]">{s.label}</dt>
-                  <dd className="m-0 [font-size:clamp(1.35rem,3cqi,2rem)] font-semibold tracking-[-0.03em] tabular-nums">
+                  <dd
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    className="m-0 [font-size:clamp(1.35rem,3cqi,2rem)] font-semibold tracking-[-0.03em] tabular-nums"
+                  >
                     {s.value}
                   </dd>
                 </div>
@@ -276,6 +289,7 @@ export default function VideoHero({
           )}
           {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
             <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               data-vh-toggle=""
               className="relative grid place-items-center flex-none w-[48px] h-[48px] p-0 border-0 rounded-full bg-transparent text-inherit cursor-pointer"
@@ -332,6 +346,7 @@ export default function VideoHero({
             onClick={(e) => e.stopPropagation()}
           />
           <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="absolute top-[18px] right-[18px] grid place-items-center w-[44px] h-[44px] [border:1px_solid_rgba(242,238,230,0.25)] rounded-full [background:rgba(14,14,12,0.6)] text-[#f2eee6] cursor-pointer"
             onClick={() => setFilm(false)}

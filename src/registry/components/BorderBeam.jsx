@@ -15,7 +15,7 @@ export default function BorderBeam({
   return (
     <div
       className={`border-beam ${className}`}
-      style={{
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
         '--bb-c1': `var(--cg-accent, ${colors[0]})`,
         '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
         '--bb-duration': `${duration}s`,

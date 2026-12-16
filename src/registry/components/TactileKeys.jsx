@@ -64,7 +64,7 @@ export default function TactileKeys({
   return (
     <div
       className={`tactile-keys ${className}`}
-      style={{
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
@@ -79,7 +79,7 @@ export default function TactileKeys({
           type="button"
           className="tactile-keys__key"
           data-down={down.has(i) || undefined}
-          style={{
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
             width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,
             '--tk-color': k.color,
             '--tk-text': k.textColor,

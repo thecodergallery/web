@@ -541,7 +541,7 @@ function Wordmark({ text }) {
     document.fonts?.ready.then(fit);
   }, [text]);
   return (
-    <svg className="dental-template__wordmark" viewBox={box} aria-hidden="true">
+    <svg style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__wordmark" viewBox={box} aria-hidden="true">
       <text ref={ref} x="0" y="0">
         {text}
       </text>
@@ -700,6 +700,7 @@ export default function DentalClinicTemplate({
   };
 
   const style = {
+    fontFamily: 'var(--cg-font-body, revert-layer)',
     '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dc-accent': `var(--cg-accent, ${accent})`,
     '--dc-on-accent': textOn(accent),
   };
@@ -714,9 +715,9 @@ export default function DentalClinicTemplate({
         aria-label="Main"
       >
         <div className="dental-template__nav-pill">
-          <a href="#dc-top" className="dental-template__brand" onClick={() => setMenu(false)}>
+          <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} href="#dc-top" className="dental-template__brand" onClick={() => setMenu(false)}>
             <Mark />
-            <span>{brand}</span>
+            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{brand}</span>
           </a>
           <ul className="dental-template__nav-links">
             {NAV.map((n) => (
@@ -732,7 +733,7 @@ export default function DentalClinicTemplate({
           <a href="#dc-visit" className="dental-template__nav-cta">
             Book a visit
           </a>
-          <button
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="dental-template__burger"
             aria-expanded={menu}
@@ -743,7 +744,7 @@ export default function DentalClinicTemplate({
             <span className="dental-template__sr">{menu ? 'Close menu' : 'Open menu'}</span>
           </button>
         </div>
-        <div id="dc-sheet" className="dental-template__sheet">
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} id="dc-sheet" className="dental-template__sheet">
           <ul>
             {NAV.map((n, i) => (
               <li key={n.href} style={{ '--dc-i': i }}>
@@ -768,7 +769,7 @@ export default function DentalClinicTemplate({
           <span aria-hidden="true" />
           Dental studio in North Vancouver
         </p>
-        <h1 className="dental-template__title">
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__title">
           <span className="dental-template__line">
             <span style={{ '--dc-i': 1 }}>Dentistry that feels</span>
           </span>
@@ -825,7 +826,7 @@ export default function DentalClinicTemplate({
               fetchPriority="high"
             />
           </div>
-          <figcaption className="dental-template__slot">
+          <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__slot">
             <span>Next free visit</span>
             <strong>{firstFree || 'Tomorrow morning'}</strong>
             <a href="#dc-visit">
@@ -836,7 +837,7 @@ export default function DentalClinicTemplate({
       </header>
 
       {/* ── Insurers ticker ────────────────────────────────── */}
-      <section className="dental-template__ticker" aria-label="Insurance plans we bill directly">
+      <section style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__ticker" aria-label="Insurance plans we bill directly">
         <p>We bill your plan directly</p>
         <div className="dental-template__ticker-track">
           <ul>
@@ -853,7 +854,7 @@ export default function DentalClinicTemplate({
       <section id="dc-treatments" className="dental-template__section dental-template__finder">
         <div className="dental-template__head" data-reveal>
           <p className="dental-template__kicker">01 · Treatments</p>
-          <h2 className="dental-template__h2">
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
             What brings you <em>in?</em>
           </h2>
         </div>
@@ -866,7 +867,7 @@ export default function DentalClinicTemplate({
             data-reveal
           >
             {REASONS.map((r, i) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={r.key}
                 type="button"
                 role="tab"
@@ -884,7 +885,7 @@ export default function DentalClinicTemplate({
                 }}
               >
                 <span className="dental-template__reason-no">{String(i + 1).padStart(2, '0')}</span>
-                <span className="dental-template__reason-label">{r.label}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__reason-label">{r.label}</span>
                 <span className="dental-template__reason-arrow" aria-hidden="true">
                   →
                 </span>
@@ -911,8 +912,8 @@ export default function DentalClinicTemplate({
                 />
               ))}
             </div>
-            <div className="dental-template__answer-body" key={picked.key}>
-              <h3>{picked.title}</h3>
+            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__answer-body" key={picked.key}>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{picked.title}</h3>
               <p>{picked.text}</p>
               <dl>
                 <div>
@@ -921,14 +922,14 @@ export default function DentalClinicTemplate({
                 </div>
                 <div>
                   <dt>Price</dt>
-                  <dd>{picked.price}</dd>
+                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{picked.price}</dd>
                 </div>
                 <div>
                   <dt>With the plan</dt>
                   <dd>{picked.plan}</dd>
                 </div>
               </dl>
-              <button type="button" className="dental-template__button" onClick={bookThis}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="dental-template__button" onClick={bookThis}>
                 Book this visit <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -940,7 +941,7 @@ export default function DentalClinicTemplate({
       <section id="dc-studio" className="dental-template__section dental-template__studio">
         <div className="dental-template__head" data-reveal>
           <p className="dental-template__kicker">02 · The studio</p>
-          <h2 className="dental-template__h2">
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
             Built for calm, <em>down to the chairs.</em>
           </h2>
         </div>
@@ -961,7 +962,7 @@ export default function DentalClinicTemplate({
               {String(comfort + 1).padStart(2, '0')} / {String(COMFORTS.length).padStart(2, '0')}
             </span>
           </div>
-          <ol className="dental-template__comforts">
+          <ol style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__comforts">
             {COMFORTS.map((c, i) => (
               <li key={c.title} data-comfort={i} data-on={i === comfort ? '' : undefined}>
                 <img
@@ -971,7 +972,7 @@ export default function DentalClinicTemplate({
                   loading="lazy"
                 />
                 <span className="dental-template__comfort-no">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{c.title}</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{c.title}</h3>
                 <p>{c.text}</p>
               </li>
             ))}
@@ -984,7 +985,7 @@ export default function DentalClinicTemplate({
         <div className="dental-template__shade" data-reveal>
           <div className="dental-template__shade-copy">
             <p className="dental-template__kicker">03 · Whitening</p>
-            <h2 className="dental-template__h2">
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
               See your shade <em>before you start.</em>
             </h2>
             <p className="dental-template__shade-text">
@@ -999,7 +1000,7 @@ export default function DentalClinicTemplate({
                     key={s.name}
                     type="button"
                     aria-pressed={start === i}
-                    style={{ '--dc-swatch': s.hex }}
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--dc-swatch': s.hex }}
                     onClick={() => setStart(i)}
                   >
                     <span className="dental-template__sr">Shade </span>
@@ -1008,7 +1009,7 @@ export default function DentalClinicTemplate({
                 ))}
               </div>
             </fieldset>
-            <label className="dental-template__range">
+            <label style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__range">
               <span>
                 Days of whitening <output>{days}</output>
               </span>
@@ -1018,7 +1019,7 @@ export default function DentalClinicTemplate({
                 max={14}
                 step={1}
                 value={days}
-                style={{ '--dc-fill': `${(days / 14) * 100}%` }}
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--dc-fill': `${(days / 14) * 100}%` }}
                 onChange={(e) => setDays(Number(e.target.value))}
               />
             </label>
@@ -1026,7 +1027,7 @@ export default function DentalClinicTemplate({
           <div className="dental-template__shade-view">
             <Teeth hex={SHADES[shade].hex} name={SHADES[shade].name} />
             <div className="dental-template__shade-result" aria-live="polite">
-              <p className="dental-template__shade-names">
+              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__shade-names">
                 <span>{SHADES[start].name}</span>
                 <span aria-hidden="true">→</span>
                 <strong>{SHADES[shade].name}</strong>
@@ -1047,7 +1048,7 @@ export default function DentalClinicTemplate({
       <section className="dental-template__facts" aria-label="The clinic in numbers">
         {FACTS.map((f, i) => (
           <div key={f.label} data-reveal style={{ '--dc-i': i }}>
-            <p className="dental-template__fact">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__fact">
               <Count value={f.value} decimals={f.decimals} suffix={f.suffix} scrollContainer={scrollContainer} />
             </p>
             <p className="dental-template__fact-label">{f.label}</p>
@@ -1060,7 +1061,7 @@ export default function DentalClinicTemplate({
         <div className="dental-template__head dental-template__head--split" data-reveal>
           <div>
             <p className="dental-template__kicker">04 · The team</p>
-            <h2 className="dental-template__h2">
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
               Four people, <em>one standard.</em>
             </h2>
           </div>
@@ -1068,7 +1069,7 @@ export default function DentalClinicTemplate({
             The same dentist at every visit, unless you would like to switch. No rotating locums, and no rushing.
           </p>
         </div>
-        <ul className="dental-template__team">
+        <ul style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__team">
           {TEAM.map((t, i) => (
             <li key={t.name} data-reveal style={{ '--dc-i': i }}>
               <figure>
@@ -1096,17 +1097,17 @@ export default function DentalClinicTemplate({
       <section id="dc-fees" className="dental-template__section dental-template__fees">
         <div className="dental-template__head" data-reveal>
           <p className="dental-template__kicker">05 · Fees</p>
-          <h2 className="dental-template__h2">
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
             Prices, <em>in writing.</em>
           </h2>
         </div>
         <div className="dental-template__fees-grid">
-          <div className="dental-template__fee-table" data-reveal>
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__fee-table" data-reveal>
             <div className="dental-template__toggle" role="group" aria-label="Show prices">
-              <button type="button" aria-pressed={!plan} onClick={() => setPlan(false)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={!plan} onClick={() => setPlan(false)}>
                 Pay per visit
               </button>
-              <button type="button" aria-pressed={plan} onClick={() => setPlan(true)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={plan} onClick={() => setPlan(true)}>
                 With the {PLAN.name}
               </button>
             </div>
@@ -1131,7 +1132,7 @@ export default function DentalClinicTemplate({
           </div>
           <aside className="dental-template__plan" data-reveal>
             <p className="dental-template__plan-name">{PLAN.name}</p>
-            <p className="dental-template__plan-price">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__plan-price">
               <strong>${PLAN.price}</strong>
               <span>a month</span>
             </p>
@@ -1151,7 +1152,7 @@ export default function DentalClinicTemplate({
       <section className="dental-template__section dental-template__reviews" aria-labelledby="dc-reviews-title">
         <div className="dental-template__score" data-reveal>
           <p className="dental-template__kicker">06 · Reviews</p>
-          <h2 id="dc-reviews-title" className="dental-template__score-big">
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id="dc-reviews-title" className="dental-template__score-big">
             4.9
           </h2>
           <p className="dental-template__score-note">Average from 1,240 reviews on Google</p>
@@ -1167,13 +1168,13 @@ export default function DentalClinicTemplate({
             ))}
           </ul>
         </div>
-        <ul className="dental-template__quotes">
+        <ul style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__quotes">
           {REVIEWS.map((r, i) => (
             <li key={r.name} data-reveal style={{ '--dc-i': i }}>
               <blockquote>
                 <p>“{r.text}”</p>
               </blockquote>
-              <div className="dental-template__who">
+              <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__who">
                 {r.photo ? (
                   <img src={photo(r.photo, 120, 120)} alt="" loading="lazy" />
                 ) : (
@@ -1194,21 +1195,21 @@ export default function DentalClinicTemplate({
       <section id="dc-visit" ref={booking} className="dental-template__section dental-template__visit">
         <div className="dental-template__head" data-reveal>
           <p className="dental-template__kicker">07 · Book</p>
-          <h2 className="dental-template__h2">
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
             Pick a time. <em>We will do the rest.</em>
           </h2>
         </div>
         <div className="dental-template__visit-grid">
           <div className="dental-template__book" data-reveal>
             {sent ? (
-              <div className="dental-template__done" role="status">
+              <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__done" role="status">
                 <Mark />
-                <h3>You are booked in.</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>You are booked in.</h3>
                 <p>{sent}</p>
                 <p className="dental-template__fine">
                   We sent the details by text. Reply to it any time to move or cancel.
                 </p>
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   className="dental-template__ghost"
                   onClick={() => {
@@ -1223,21 +1224,21 @@ export default function DentalClinicTemplate({
               <form onSubmit={send}>
                 <label className="dental-template__field">
                   <span>What is it for?</span>
-                  <select value={visitReason} onChange={(e) => setVisitReason(e.target.value)}>
+                  <select style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} value={visitReason} onChange={(e) => setVisitReason(e.target.value)}>
                     {REASONS.map((r) => (
-                      <option key={r.key} value={r.key}>
+                      <option style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} key={r.key} value={r.key}>
                         {r.title}
                       </option>
                     ))}
                   </select>
                 </label>
-                <fieldset className="dental-template__days">
+                <fieldset style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__days">
                   <legend>Day</legend>
                   <div>
                     {calendar.length === 0
                       ? Array.from({ length: 7 }, (_, i) => <span key={i} className="dental-template__day-ghost" />)
                       : calendar.map((d) => (
-                          <button
+                          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                             key={d.key}
                             type="button"
                             aria-pressed={activeDay?.key === d.key}
@@ -1257,7 +1258,7 @@ export default function DentalClinicTemplate({
                   <legend>Time</legend>
                   <div>
                     {times.map((t) => (
-                      <button
+                      <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         key={t.slot}
                         type="button"
                         disabled={t.taken}
@@ -1273,14 +1274,14 @@ export default function DentalClinicTemplate({
                 <div className="dental-template__pair">
                   <label className="dental-template__field">
                     <span>Name</span>
-                    <input name="name" autoComplete="name" required placeholder="Your full name" />
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} name="name" autoComplete="name" required placeholder="Your full name" />
                   </label>
                   <label className="dental-template__field">
                     <span>Mobile</span>
-                    <input name="phone" type="tel" autoComplete="tel" required placeholder="For a reminder text" />
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} name="phone" type="tel" autoComplete="tel" required placeholder="For a reminder text" />
                   </label>
                 </div>
-                <button type="submit" className="dental-template__button dental-template__submit" disabled={!slot}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="submit" className="dental-template__button dental-template__submit" disabled={!slot}>
                   {slot && activeDay ? `Book ${dayName(activeDay)} at ${slotLabel(slot)}` : 'Choose a time'}
                   <span aria-hidden="true">→</span>
                 </button>
@@ -1319,7 +1320,7 @@ export default function DentalClinicTemplate({
                 })}
               </ul>
             </div>
-            <a href={TEL} className="dental-template__emergency">
+            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} href={TEL} className="dental-template__emergency">
               <span>Toothache or a broken tooth?</span>
               <strong>{PHONE}</strong>
               <span>Call before 11 for a same-day visit</span>
@@ -1332,7 +1333,7 @@ export default function DentalClinicTemplate({
       <section className="dental-template__section dental-template__faq">
         <div className="dental-template__head" data-reveal>
           <p className="dental-template__kicker">08 · Questions</p>
-          <h2 className="dental-template__h2">
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="dental-template__h2">
             Good to <em>know.</em>
           </h2>
         </div>
@@ -1351,8 +1352,8 @@ export default function DentalClinicTemplate({
 
       {/* ── Footer ─────────────────────────────────────────── */}
       <footer className="dental-template__footer">
-        <div className="dental-template__cta" data-reveal>
-          <h2>
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__cta" data-reveal>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>
             Your smile, <em>looked after.</em>
           </h2>
           <a href="#dc-visit" className="dental-template__button dental-template__button--big">

@@ -43,7 +43,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
             <span>New project</span>
             <span>Invite people</span>
           </div>
-          <div className="bento-features__caps">
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="bento-features__caps">
             <kbd>⌘</kbd>
             <kbd>K</kbd>
           </div>
@@ -84,7 +84,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
               <i key={i} data-slow={i === 19 || undefined} style={{ '--bf-i': i } as CSSProperties} />
             ))}
           </div>
-          <span className="bento-features__pct">99.98% uptime · last 30 days</span>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="bento-features__pct">99.98% uptime · last 30 days</span>
         </div>
       );
     default:
@@ -105,6 +105,7 @@ export interface BentoFeaturesProps {
   title?: string;
   text?: string;
   /** The cards, in order. The first is wide. demo: 'search' | 'chart' | 'keys' | 'sync' | 'status'. */
+  columns?: number | 'auto';
   numbered?: boolean;
   features?: BentoFeature[];
   /** Colour theme. */
@@ -119,6 +120,7 @@ export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
   text = 'Fast where it counts and quiet everywhere else. Point at a card to see it work.',
+  columns = 'auto',
   numbered = false,
   features = [
     { title: 'Find anything in a keystroke', text: 'Search across every doc, invoice and message, typo-proof and instant.', demo: 'search' },
@@ -132,6 +134,9 @@ export default function BentoFeatures({
   accent = '#45DEF5',
   className = '',
 }: BentoFeaturesProps) {
+  const desktop = columns === 'auto'
+    ? (features.length >= 6 ? 3 : undefined)
+    : Math.max(1, Math.floor(columns) || 1);
   const rootRef = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState(-1);
   const [touchOn, setTouchOn] = useState(false); // no hover on this device: play while on screen
@@ -145,14 +150,14 @@ export default function BentoFeatures({
   }, []);
 
   return (
-    <section ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="bento-features__inner">
         <header className="bento-features__head">
-          {eyebrow && <span className="bento-features__eyebrow">{eyebrow}</span>}
-          <h2 className="bento-features__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="bento-features__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="bento-features__title">{title}</h2>
           {text && <p className="bento-features__text">{text}</p>}
         </header>
-        <div className="bento-features__grid">
+        <div data-bf-columns={desktop} style={{ '--bf-columns': desktop } as CSSProperties} className="bento-features__grid">
           {features.map((f, i) => (
             <article
               key={i}
@@ -169,7 +174,7 @@ export default function BentoFeatures({
                   <Demo kind={f.demo as BentoDemo} />
                 </div>
               ) : f.demo}
-              <h3 className="bento-features__card-title">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="bento-features__card-title">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="bento-features__card-text">{f.text}</p>}
             </article>
           ))}

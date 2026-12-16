@@ -132,6 +132,7 @@ export default function SilkCurrent({
     <div
       className={className}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         height: '100%',
         width: '100%',
         position: 'relative',

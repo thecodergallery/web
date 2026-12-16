@@ -154,13 +154,13 @@ export default function ServicesGrid({
       className={`services-grid ${className}`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` }}
     >
       <div className="services-grid__inner">
         <header className="services-grid__head">
           <div className="services-grid__copy">
-            {eyebrow && <span className="services-grid__eyebrow">{eyebrow}</span>}
-            <h2 className="services-grid__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="services-grid__title">{title}</h2>
             {text && <p className="services-grid__text">{text}</p>}
           </div>
           {linkLabel && (
@@ -174,7 +174,7 @@ export default function ServicesGrid({
         {cats.length > 1 && (
           <div className="services-grid__filters" role="group" aria-label="Filter services">
             {[allLabel, ...cats].map((c) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c}
                 type="button"
                 className="services-grid__filter"
@@ -204,9 +204,9 @@ export default function ServicesGrid({
                     <path d={ICONS[s.icon || ''] || ICONS.sparkle} />
                   </svg>
                 </span>
-                {s.tag && <span className="services-grid__tag">{s.tag}</span>}
+                {s.tag && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__tag">{s.tag}</span>}
               </div>
-              <h3 className="services-grid__name">{s.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="services-grid__name">{s.title}</h3>
               {s.text && <p className="services-grid__desc">{s.text}</p>}
               {s.includes && s.includes.length > 0 && (
                 <ul className="services-grid__includes">
@@ -223,12 +223,12 @@ export default function ServicesGrid({
               <div className="services-grid__foot">
                 <div className="services-grid__meta">
                   {s.price && (
-                    <span className="services-grid__price">
+                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="services-grid__price">
                       <span className="services-grid__from">{priceLabel}</span>
                       {s.price}
                     </span>
                   )}
-                  {s.duration && <span className="services-grid__duration">{s.duration}</span>}
+                  {s.duration && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__duration">{s.duration}</span>}
                 </div>
                 <span className="services-grid__arrow" aria-hidden="true">
                   <svg className="services-grid__arrow-icon" viewBox="0 0 24 24">

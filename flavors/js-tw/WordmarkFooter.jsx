@@ -157,7 +157,11 @@ export default function WordmarkFooter({
       data-wordmark-footer=""
       className={`overflow-hidden bg-[var(--wf-bg)] text-[color:var(--wf-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--wf-accent': `var(--cg-accent, ${accent})`, '--wf-n': letters.length }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--wf-accent': `var(--cg-accent, ${accent})`,
+        '--wf-n': letters.length,
+      }}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] pt-[clamp(56px,8cqi,100px)]">
@@ -170,7 +174,10 @@ export default function WordmarkFooter({
           <nav className="grid grid-cols-[repeat(auto-fit,minmax(110px,1fr))] gap-x-6 gap-y-8" aria-label="Footer">
             {columns.map((c) => (
               <div key={c.title}>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-muted)]">
+                <span
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-muted)]"
+                >
                   {c.title}
                 </span>
                 <ul className="m-0 mt-4 grid list-none gap-2.5 p-0 text-[15px]">
@@ -199,7 +206,10 @@ export default function WordmarkFooter({
       </div>
       <div
         ref={wordRef}
-        style={clip ? undefined : { lineHeight: 1.2, paddingBottom: '0.2em' }}
+        style={{
+          fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+          ...(!clip && { lineHeight: 1.2, paddingBottom: '0.2em' }),
+        }}
         data-wf-word
         className="mx-[clamp(12px,2.5cqi,36px)] mt-[clamp(12px,2cqi,28px)] touch-pan-y select-none whitespace-nowrap font-bold leading-[0.78] tracking-[-0.055em]"
         aria-label={word}

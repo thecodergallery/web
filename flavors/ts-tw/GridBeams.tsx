@@ -81,7 +81,7 @@ export default function GridBeams({
     <div
       ref={ref}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
-      style={{ '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
     >
       <style>{KEYFRAMES}</style>
       <div className={GRID} aria-hidden="true">

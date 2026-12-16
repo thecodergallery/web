@@ -44,7 +44,7 @@ export default function ExpandingPanels({
   return (
     <div
       className={`expanding-panels ${className}`}
-      style={{ '--ep-height': `${height}px`, '--ep-gap': `${gap}px`, '--ep-duration': `${duration}ms` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ep-height': `${height}px`, '--ep-gap': `${gap}px`, '--ep-duration': `${duration}ms` } as CSSProperties}
     >
       {items.map((item, i) => {
         const open = i === active;
@@ -71,12 +71,12 @@ export default function ExpandingPanels({
             }}
           >
             {item.image && <span className="expanding-panels__shade" aria-hidden="true" />}
-            <span className="expanding-panels__index">{String(i + 1).padStart(2, '0')}</span>
-            <span className="expanding-panels__spine" aria-hidden={open}>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="expanding-panels__index">{String(i + 1).padStart(2, '0')}</span>
+            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="expanding-panels__spine" aria-hidden={open}>
               {item.title}
             </span>
             <div className="expanding-panels__body" aria-hidden={!open}>
-              <h3 className="expanding-panels__title">{item.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="expanding-panels__title">{item.title}</h3>
               {item.subtitle && <p className="expanding-panels__subtitle">{item.subtitle}</p>}
               {item.content && <div className="expanding-panels__content">{item.content}</div>}
             </div>

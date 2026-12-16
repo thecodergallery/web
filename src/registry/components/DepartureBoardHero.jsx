@@ -104,10 +104,10 @@ export default function DepartureBoardHero({
       ref={ref}
       className={`departure-hero ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size }}
     >
       <div className="departure-hero__inner">
-        <div className="departure-hero__meta">
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="departure-hero__meta">
           <span>{board}</span>
           <i className="departure-hero__rule" aria-hidden="true" />
           <span className="departure-hero__status">
@@ -117,7 +117,7 @@ export default function DepartureBoardHero({
           <span className="departure-hero__time">{time || '--:--'}</span>
         </div>
 
-        <h1 className="departure-hero__title">
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="departure-hero__title">
           <span className="departure-hero__lead">{lead}</span>
           <span className="departure-hero__sr" aria-live="polite">
             {word.toLowerCase()}

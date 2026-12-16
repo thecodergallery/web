@@ -137,7 +137,7 @@ export default function FollowCursor({
       data-fc=""
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
     >
       <style>{STATES}</style>
       {children}
@@ -148,7 +148,7 @@ export default function FollowCursor({
         className={`${PART} grid h-[var(--fc-size)] w-[var(--fc-size)] place-items-center border border-[var(--fc-color)] [transition:opacity_0.25s_ease,background-color_0.25s_ease]`}
         aria-hidden="true"
       >
-        <span
+        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           ref={labelRef}
           data-fc-text=""
           className="whitespace-nowrap font-mono text-[calc(var(--fc-size)*0.15)] uppercase tracking-[0.08em] text-[var(--fc-label)] opacity-0 [transition:opacity_0.2s_ease]"

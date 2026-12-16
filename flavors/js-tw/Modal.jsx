@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+
 export default function Modal({
   open,
   onOpenChange,
+  primaryAction,
+  secondaryAction,
+  primaryVariant = 'solid',
+  secondaryVariant = 'outline',
   trigger = 'Open dialog',
   title = 'Details',
   children,
@@ -9,6 +14,28 @@ export default function Modal({
   accent = '#72e6bd',
   className = '',
 }) {
+  const accentColor = 'var(--cg-accent, ' + accent + ')';
+  function action(item, variant) {
+    if (!item) return null;
+    const solid = variant === 'solid';
+    return (
+      <button
+        type="button"
+        onClick={() => (item.onClick ? item.onClick() : change(false))}
+        style={{
+          cursor: 'pointer',
+          font: 'inherit',
+          borderRadius: 999,
+          padding: '10px 18px',
+          border: '1px solid ' + (variant === 'ghost' ? 'transparent' : accentColor),
+          background: solid ? accentColor : 'transparent',
+          color: solid ? 'var(--cg-on-accent, #101318)' : accentColor,
+        }}
+      >
+        {item.label}
+      </button>
+    );
+  }
   const [local, setLocal] = useState(false);
   const visible = open ?? local;
   const ref = useRef(null);
@@ -31,7 +58,7 @@ export default function Modal({
       {trigger != null && (
         <button
           className="rounded-full px-5 py-3 text-black cursor-pointer"
-          style={{ background: 'var(--cg-accent, ' + accent + ')' }}
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-accent, ' + accent + ')' }}
           type="button"
           aria-haspopup="dialog"
           onClick={() => change(true)}
@@ -48,6 +75,7 @@ export default function Modal({
           className
         }
         style={{
+          fontFamily: 'var(--cg-font-body, revert-layer)',
           background: theme === 'dark' ? 'var(--cg-card,#171a21)' : 'var(--cg-card,#fff)',
           color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
           borderColor: 'var(--cg-border, var(--cg-accent, ' + accent + '))',
@@ -76,12 +104,23 @@ export default function Modal({
         }}
       >
         <header className="flex justify-between items-center mb-4 text-xl [&>button]:cursor-pointer">
-          <strong>{title}</strong>
-          <button type="button" aria-label="Close dialog" onClick={() => change(false)}>
+          <strong style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{title}</strong>
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            type="button"
+            aria-label="Close dialog"
+            onClick={() => change(false)}
+          >
             ×
           </button>
         </header>
         {children}
+        {(primaryAction || secondaryAction) && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
+            {action(secondaryAction, secondaryVariant)}
+            {action(primaryAction, primaryVariant)}
+          </div>
+        )}
       </dialog>
     </>
   );

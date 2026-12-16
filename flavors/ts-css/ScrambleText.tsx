@@ -74,7 +74,7 @@ export default function ScrambleText({
   }, [text, trigger, play]);
 
   return (
-    <Tag ref={ref} aria-label={text} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`scramble-text ${className}`} onMouseEnter={trigger !== 'view' ? play : undefined}>
+    <Tag ref={ref} aria-label={text} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`scramble-text ${className}`} onMouseEnter={trigger !== 'view' ? play : undefined}>
       <span aria-hidden="true">{out}</span>
     </Tag>
   );

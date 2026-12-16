@@ -176,6 +176,7 @@ export default function KineticKnot({ color = '#103CFF', folds = 216, speed = 1,
       aria-label={interactive ? 'Trefoil knot. Drag or use the arrow keys to rotate.' : 'Trefoil knot'}
       tabIndex={interactive ? 0 : undefined}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         width: '100%',
         height: '100%',
         display: 'block',

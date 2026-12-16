@@ -101,7 +101,7 @@ export default function Terminal({
   const done = still ? rows.length : line;
 
   return (
-    <div ref={ref} className={`w-full max-w-[640px] overflow-hidden rounded-[14px] border border-[#ECE8DF]/[0.12] bg-[color:var(--cg-bg,#1B1B18)] text-left text-[color:var(--cg-fg,#ECE8DF)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] ${className}`} style={{ '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div ref={ref} className={`w-full max-w-[640px] overflow-hidden rounded-[14px] border border-[#ECE8DF]/[0.12] bg-[color:var(--cg-bg,#1B1B18)] text-left text-[color:var(--cg-fg,#ECE8DF)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{KEYFRAMES}</style>
       <div className="relative flex h-[38px] items-center border-b border-[#ECE8DF]/[0.08] px-[14px]">
         <span className="flex gap-[7px]" aria-hidden="true">
@@ -109,10 +109,10 @@ export default function Terminal({
           <i className="h-[11px] w-[11px] rounded-full bg-[#ECE8DF]/[0.16]" />
           <i className="h-[11px] w-[11px] rounded-full bg-[#ECE8DF]/[0.16]" />
         </span>
-        <span className="absolute left-1/2 -translate-x-1/2 font-mono text-[12px] font-medium leading-none tracking-[0.04em] opacity-50">{title}</span>
+        <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="absolute left-1/2 -translate-x-1/2 font-mono text-[12px] font-medium leading-none tracking-[0.04em] opacity-50">{title}</span>
       </div>
       <pre className="sr-only">{lines.join('\n')}</pre>
-      <div className="px-5 pb-[22px] pt-[18px] font-mono text-[13.5px] leading-[1.75]" aria-hidden="true">
+      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="px-5 pb-[22px] pt-[18px] font-mono text-[13.5px] leading-[1.75]" aria-hidden="true">
         {rows.map((row, i) => {
           const shown = i < done || (i === done && row.kind === 'cmd' && active);
           const text = i === done && row.kind === 'cmd' ? row.text.slice(0, chars) : row.text;

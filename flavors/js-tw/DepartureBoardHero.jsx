@@ -128,6 +128,7 @@ export default function DepartureBoardHero({
       className={`relative flex min-h-[var(--dh-h,100svh)] items-center overflow-hidden bg-[var(--dh-bg)] text-[color:var(--dh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--dh-accent': `var(--cg-accent, ${accent})`,
         '--dh-h': height,
@@ -137,7 +138,10 @@ export default function DepartureBoardHero({
     >
       <style>{STYLES}</style>
       <div className="mx-auto w-full max-w-[1240px] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,8cqi,112px)]">
-        <div className="flex items-center gap-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--dh-muted)]">
+        <div
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          className="flex items-center gap-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--dh-muted)]"
+        >
           <span>{board}</span>
           <i className="h-px flex-1 bg-[var(--dh-line)]" aria-hidden="true" />
           <span className="inline-flex items-center gap-2">
@@ -147,7 +151,10 @@ export default function DepartureBoardHero({
           <span className="min-w-[5ch] text-right text-[color:var(--dh-fg)]">{time || '--:--'}</span>
         </div>
 
-        <h1 className="mb-0 mt-[clamp(36px,6cqi,72px)] font-semibold">
+        <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="mb-0 mt-[clamp(36px,6cqi,72px)] font-semibold"
+        >
           <span className="block text-[clamp(1.375rem,3.6cqi,2.75rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[color:var(--dh-muted)]">
             {lead}
           </span>
@@ -155,6 +162,7 @@ export default function DepartureBoardHero({
             {word.toLowerCase()}
           </span>
           <span
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-dh-board
             className="mt-[0.22em] inline-flex gap-[0.08em] font-mono leading-none"
             aria-hidden="true"

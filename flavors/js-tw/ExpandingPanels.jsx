@@ -20,7 +20,12 @@ export default function ExpandingPanels({
   return (
     <div
       className={`flex h-[var(--ep-height)] w-full gap-[var(--ep-gap)] max-sm:flex-col ${className}`}
-      style={{ '--ep-height': `${height}px`, '--ep-gap': `${gap}px`, '--ep-duration': `${duration}ms` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--ep-height': `${height}px`,
+        '--ep-gap': `${gap}px`,
+        '--ep-duration': `${duration}ms`,
+      }}
     >
       {items.map((item, i) => {
         const open = i === active;
@@ -49,10 +54,14 @@ export default function ExpandingPanels({
             }}
           >
             {item.image && <span className="absolute inset-0 bg-[rgba(10,10,9,0.45)]" aria-hidden="true" />}
-            <span className="absolute left-[18px] top-[18px] font-mono text-[12px] tracking-[0.12em] opacity-70 max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="absolute left-[18px] top-[18px] font-mono text-[12px] tracking-[0.12em] opacity-70 max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0"
+            >
               {String(i + 1).padStart(2, '0')}
             </span>
             <span
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               className="absolute bottom-[22px] left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap text-[15px] font-medium tracking-[-0.01em] [writing-mode:vertical-rl] [transition:opacity_calc(var(--ep-duration)*0.5)_ease] group-data-[open]:opacity-0 max-sm:bottom-auto max-sm:left-[56px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:translate-x-0 max-sm:rotate-0 max-sm:[writing-mode:horizontal-tb] motion-reduce:!transition-none"
               aria-hidden={open}
             >
@@ -62,7 +71,10 @@ export default function ExpandingPanels({
               className="pointer-events-none absolute bottom-[22px] left-6 right-6 min-w-[240px] translate-y-3 opacity-0 [transition:opacity_calc(var(--ep-duration)*0.4)_ease,transform_calc(var(--ep-duration)*0.4)_ease] group-data-[open]:pointer-events-auto group-data-[open]:translate-y-0 group-data-[open]:opacity-100 group-data-[open]:[transition-delay:calc(var(--ep-duration)*0.35)] motion-reduce:!transition-none"
               aria-hidden={!open}
             >
-              <h3 className="m-0 text-[clamp(22px,3vw,30px)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="m-0 text-[clamp(22px,3vw,30px)] font-semibold leading-[1.05] tracking-[-0.03em]"
+              >
                 {item.title}
               </h3>
               {item.subtitle && (

@@ -129,19 +129,19 @@ export default function ContactSection({
       data-contact-section=""
       className={`[container-type:inline-size] bg-[var(--cs-bg)] text-[color:var(--cs-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-cs-inner="" className="grid gap-[clamp(40px,6cqi,72px)] max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <div>
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--cs-muted)]">{eyebrow}</span>}
-          <h2 className="max-w-[10em] m-[18px_0_0] [font-size:clamp(2.2rem,5.6cqi,4rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--cs-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[10em] m-[18px_0_0] [font-size:clamp(2.2rem,5.6cqi,4rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[26em] m-[18px_0_0] text-[color:var(--cs-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           {details.length > 0 && (
             <dl className="m-[clamp(32px,5cqi,56px)_0_0] [border-top:1px_solid_var(--cs-line)]">
               {details.map((d, i) => (
                 <div key={i} className="flex flex-wrap items-baseline justify-between gap-[6px_20px] p-[18px_0] [border-bottom:1px_solid_var(--cs-line)]">
-                  <dt className="font-mono [font-size:12px] tracking-[0.12em] uppercase text-[color:var(--cs-muted)]">{d.label}</dt>
+                  <dt style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.12em] uppercase text-[color:var(--cs-muted)]">{d.label}</dt>
                   <dd className="m-0 [font-size:16px]">
                     {d.href ? (
                       <a data-cs-link="" className="inline-flex gap-[8px] text-inherit no-underline [transition:color_0.2s]" href={d.href}>
@@ -174,9 +174,9 @@ export default function ContactSection({
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />
               </svg>
-              <h3 className="m-[24px_0_0] [font-size:clamp(1.75rem,3.6cqi,2.5rem)] font-semibold tracking-[-0.03em]">{successTitle}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[24px_0_0] [font-size:clamp(1.75rem,3.6cqi,2.5rem)] font-semibold tracking-[-0.03em]">{successTitle}</h3>
               <p className="max-w-[24em] m-[12px_0_0] text-[color:var(--cs-muted)] leading-[1.55]">{successText}</p>
-              <button type="button" data-cs-again="" className="mt-[28px] p-0 bg-transparent text-inherit cursor-pointer" onClick={() => setStatus('idle')}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" data-cs-again="" className="mt-[28px] p-0 bg-transparent text-inherit cursor-pointer" onClick={() => setStatus('idle')}>
                 Send another
               </button>
             </div>
@@ -192,7 +192,7 @@ export default function ContactSection({
                       className="relative inline-flex items-center h-[38px] p-[0_16px] [border:1px_solid_var(--cs-line)] rounded-full [font-size:14px] cursor-pointer select-none [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
                       data-on={t === topic || undefined}
                     >
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="absolute w-[1px] h-[1px] opacity-[0] pointer-events-none"
                         type="radio"
                         name={`${id}-topic`}
@@ -210,16 +210,16 @@ export default function ContactSection({
                   <span>{field.label}</span>
                   {field.type === 'textarea' ? (
                     <textarea name={field.name} required={field.required} rows={4}
-                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
                   ) : (
                     <input name={field.name} type={field.type || 'text'} required={field.required}
-                      style={{font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
                   )}
                 </label>
               )) : <>
               <div data-cs-row="" className="grid gap-[26px]">
                 <label className="relative block pt-[16px]">
-                  <input
+                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-cs-input=""
                     className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
                     name="name"
@@ -237,7 +237,7 @@ export default function ContactSection({
                   </span>
                 </label>
                 <label className="relative block pt-[16px]">
-                  <input
+                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-cs-input=""
                     className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
                     type="email"
@@ -257,7 +257,7 @@ export default function ContactSection({
                 </label>
               </div>
               <label className="relative block pt-[16px]">
-                <textarea
+                <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-cs-input=""
                   className="block w-full p-[10px_0_12px] rounded-[0] bg-transparent text-inherit outline-none resize-y [transition:border-color_0.2s]"
                   name="message"
@@ -276,7 +276,7 @@ export default function ContactSection({
               </label>
               </>}
               <div className="flex flex-wrap items-center gap-[16px]">
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="submit"
                   data-cs-submit=""
                   className="relative inline-flex items-center gap-[10px] h-[52px] p-[0_26px] border-0 rounded-full bg-[var(--cs-fg)] text-[color:var(--cs-bg)] cursor-pointer [transition:background-color_0.2s]"

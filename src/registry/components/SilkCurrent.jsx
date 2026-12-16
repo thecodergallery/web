@@ -131,7 +131,7 @@ export default function SilkCurrent({
   return (
     <div
       className={className}
-      style={{ height: '100%', width: '100%', position: 'relative', isolation: 'isolate', background: `var(--cg-bg, ${background})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', height: '100%', width: '100%', position: 'relative', isolation: 'isolate', background: `var(--cg-bg, ${background})` }}
     >
       <canvas
         ref={ref}

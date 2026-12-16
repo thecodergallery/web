@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './Modal.css';
+export type ModalAction = { label: ReactNode; onClick?: () => void };
+export type ModalVariant = 'solid' | 'outline' | 'ghost';
+
 export interface ModalProps {
+  primaryAction?: ModalAction;
+  secondaryAction?: ModalAction;
+  primaryVariant?: ModalVariant;
+  secondaryVariant?: ModalVariant;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   trigger?: ReactNode;
@@ -14,6 +21,10 @@ export interface ModalProps {
 export default function Modal({
   open,
   onOpenChange,
+  primaryAction,
+  secondaryAction,
+  primaryVariant = 'solid',
+  secondaryVariant = 'outline',
   trigger = 'Open dialog',
   title = 'Details',
   children,
@@ -21,6 +32,28 @@ export default function Modal({
   accent = '#72e6bd',
   className = '',
 }: ModalProps) {
+  const accentColor = 'var(--cg-accent, ' + accent + ')';
+  function action(item: ModalAction | undefined, variant: ModalVariant) {
+    if (!item) return null;
+    const solid = variant === 'solid';
+    return (
+      <button
+        type="button"
+        onClick={() => item.onClick ? item.onClick() : change(false)}
+        style={{
+          cursor: 'pointer',
+          font: 'inherit',
+          borderRadius: 999,
+          padding: '10px 18px',
+          border: '1px solid ' + (variant === 'ghost' ? 'transparent' : accentColor),
+          background: solid ? accentColor : 'transparent',
+          color: solid ? 'var(--cg-on-accent, #101318)' : accentColor,
+        }}
+      >
+        {item.label}
+      </button>
+    );
+  }
   const [local, setLocal] = useState(false);
   const visible = open ?? local;
   const ref = useRef<HTMLDialogElement>(null);
@@ -43,7 +76,7 @@ export default function Modal({
       {trigger != null && (
         <button
           className="cg-trigger"
-          style={{ background: 'var(--cg-accent, ' + accent + ')' }}
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-accent, ' + accent + ')' }}
           type="button"
           aria-haspopup="dialog"
           onClick={() => change(true)}
@@ -56,7 +89,7 @@ export default function Modal({
         aria-modal="true"
         aria-label={title}
         className={'cg-modal ' + className}
-        style={{
+        style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
           background: theme === 'dark' ? 'var(--cg-card,#171a21)' : 'var(--cg-card,#fff)',
           color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
           borderColor: 'var(--cg-border, var(--cg-accent, ' + accent + '))',
@@ -87,12 +120,18 @@ export default function Modal({
         }}
       >
         <header className="cg-modal-head">
-          <strong>{title}</strong>
-          <button type="button" aria-label="Close dialog" onClick={() => change(false)}>
+          <strong style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{title}</strong>
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="Close dialog" onClick={() => change(false)}>
             ×
           </button>
         </header>
         {children}
+        {(primaryAction || secondaryAction) && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
+            {action(secondaryAction, secondaryVariant)}
+            {action(primaryAction, primaryVariant)}
+          </div>
+        )}
       </dialog>
     </>
   );

@@ -38,7 +38,7 @@ export default function TiltCard({
   };
 
   return (
-    <div style={{ color: 'var(--cg-fg, revert-layer)' }} className={`tilt-card-wrap ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }} className={`tilt-card-wrap ${className}`}>
       <div
         ref={ref}
         className="tilt-card"

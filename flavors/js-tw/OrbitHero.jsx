@@ -92,6 +92,7 @@ export default function OrbitHero({
       className={`relative flex min-h-[var(--oh-h,100svh)] items-center overflow-hidden bg-[var(--oh-bg)] text-[color:var(--oh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--oh-accent': `var(--cg-accent, ${accent})`,
         '--oh-h': height,
@@ -152,7 +153,10 @@ export default function OrbitHero({
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-[26px] max-w-[13em] text-[clamp(2.4rem,6.4cqi,4.6rem)] font-semibold leading-none tracking-[-0.04em] [text-wrap:balance]">
+        <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="mt-[26px] max-w-[13em] text-[clamp(2.4rem,6.4cqi,4.6rem)] font-semibold leading-none tracking-[-0.04em] [text-wrap:balance]"
+        >
           {title}
         </h1>
         {text && (

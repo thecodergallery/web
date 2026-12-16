@@ -163,7 +163,7 @@ export default function DotMatrix({
   }, []);
 
   return (
-    <div ref={wrapRef} className={`dot-matrix ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`dot-matrix ${className}`}>
       <canvas ref={canvasRef} className="dot-matrix__canvas" aria-hidden="true" />
       {children && <div className="dot-matrix__content">{children}</div>}
     </div>

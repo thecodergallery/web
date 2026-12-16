@@ -37,11 +37,11 @@ export default function RotatingText({
   const word = words[index % words.length] || '';
 
   return (
-    <span className={`rotating-text ${className}`} style={{ color: 'var(--cg-fg, revert-layer)', width }} aria-live="polite">
+    <span className={`rotating-text ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)', width }} aria-live="polite">
       <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
         {word}
       </span>
-      <span key={index} className="rotating-text__word" aria-label={word}>
+      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} key={index} className="rotating-text__word" aria-label={word}>
         {Array.from(word).map((ch, i) => (
           <span key={i} aria-hidden="true" className="rotating-text__char" style={{ animationDelay: `${i * stagger}ms` }}>
             {ch === ' ' ? ' ' : ch}

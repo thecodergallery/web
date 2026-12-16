@@ -63,7 +63,7 @@ function Visual({ kind }) {
     );
   if (kind === 'code')
     return (
-      <div className="feature-tabs__code">
+      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__code">
         {CODE.map(([indent, kw, rest], i) => (
           <p key={i} data-indent={indent || undefined} style={{ '--d': i * 2 }}>
             <b>{kw}</b> {rest}
@@ -150,7 +150,7 @@ export default function FeatureTabs({
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
-      style={{ '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` }}
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -158,14 +158,14 @@ export default function FeatureTabs({
     >
       <div className="feature-tabs__inner">
         <header className="feature-tabs__head">
-          {eyebrow && <span className="feature-tabs__eyebrow">{eyebrow}</span>}
-          <h2 className="feature-tabs__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="feature-tabs__title">{title}</h2>
           {text && <p className="feature-tabs__text">{text}</p>}
         </header>
         <div className="feature-tabs__body">
           <div className="feature-tabs__list" role="tablist" aria-orientation="vertical" onKeyDown={onKey}>
             {features.map((f, i) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={i}
                 type="button"
                 role="tab"
@@ -178,7 +178,7 @@ export default function FeatureTabs({
                 onClick={() => go(i)}
               >
                 <span className="feature-tabs__tab-title">
-                  <span className="feature-tabs__num">{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__num">{String(i + 1).padStart(2, '0')}</span>
                   {f.title}
                 </span>
                 <span className="feature-tabs__tab-text">
@@ -200,7 +200,7 @@ export default function FeatureTabs({
               <i />
               <i />
               <i />
-              <span>{current.title}</span>
+              <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{current.title}</span>
             </div>
             <div key={active} className="feature-tabs__view">
               {current.image ? (

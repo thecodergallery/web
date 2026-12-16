@@ -100,12 +100,12 @@ export default function NewsletterSignup({
     status === 'invalid' ? 'That address doesn’t look right.' : status === 'error' ? 'Something went wrong. Please try again.' : note;
 
   return (
-    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="newsletter-signup__inner">
         <div className="newsletter-signup__card">
           <div className="newsletter-signup__main">
-            {eyebrow && <span className="newsletter-signup__eyebrow">{eyebrow}</span>}
-            <h2 className="newsletter-signup__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="newsletter-signup__title">{title}</h2>
             {text && <p className="newsletter-signup__text">{text}</p>}
 
             {status === 'done' ? (
@@ -125,7 +125,7 @@ export default function NewsletterSignup({
                   <label className="newsletter-signup__sr" htmlFor={`${id}-email`}>
                     Email address
                   </label>
-                  <input
+                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     id={`${id}-email`}
                     className="newsletter-signup__input"
                     type="email"
@@ -139,7 +139,7 @@ export default function NewsletterSignup({
                       if (status === 'invalid' || status === 'error') setStatus('idle');
                     }}
                   />
-                  <button className="newsletter-signup__button" type="submit" data-sending={status === 'sending' || undefined}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__button" type="submit" data-sending={status === 'sending' || undefined}>
                     <span className="newsletter-signup__button-label">{status === 'sending' ? 'Sending' : buttonLabel}</span>
                     <svg className="newsletter-signup__plane" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z" />
@@ -173,16 +173,16 @@ export default function NewsletterSignup({
 
           {issues.length > 0 && (
             <div className="newsletter-signup__issues">
-              <p className="newsletter-signup__issues-label">{issuesLabel}</p>
+              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__issues-label">{issuesLabel}</p>
               <ul className="newsletter-signup__list">
                 {issues.map((it, i) => (
                   <li key={i} className="newsletter-signup__issue">
                     <a className="newsletter-signup__issue-link" href={it.href ?? '#'}>
-                      <span className="newsletter-signup__issue-meta">
+                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__issue-meta">
                         <span>{it.number}</span>
                         {it.date && <span>{it.date}</span>}
                       </span>
-                      <span className="newsletter-signup__issue-title">{it.title}</span>
+                      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="newsletter-signup__issue-title">{it.title}</span>
                       <span className="newsletter-signup__issue-arrow" aria-hidden="true">
                         →
                       </span>

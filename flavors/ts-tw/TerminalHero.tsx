@@ -134,7 +134,7 @@ export default function TerminalHero({
     <section
       data-terminal-hero="" className={`relative flex min-h-[var(--th-h,100svh)] items-center overflow-hidden bg-[var(--th-bg)] text-[color:var(--th-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-th-inner className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,9cqi,120px)]">
@@ -145,7 +145,7 @@ export default function TerminalHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="mb-0 mt-[26px] text-[clamp(2.5rem,7.2cqi,4.9rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]">{title}</h1>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-[26px] text-[clamp(2.5rem,7.2cqi,4.9rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]">{title}</h1>
           {text && <p className="mb-0 mt-[22px] max-w-[34em] text-[clamp(1rem,1.7cqi,1.1875rem)] leading-[1.55] text-[color:var(--th-muted)]">{text}</p>}
           <div className="mt-[34px] flex flex-wrap gap-3">
             {primaryLabel && (
@@ -167,7 +167,7 @@ export default function TerminalHero({
 
         <div className="relative pb-4 pr-4">
           <i aria-hidden="true" className="absolute inset-[16px_0_0_16px] rounded-[18px] bg-[var(--th-accent)]" />
-          <div ref={termRef} className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[#ece8df]">
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[#ece8df]">
             <div className="relative flex h-[46px] items-center border-b border-[rgba(236,232,223,0.08)] px-[18px]">
               <span className="flex gap-2 [&>i]:h-[11px] [&>i]:w-[11px] [&>i]:rounded-full [&>i]:bg-[rgba(236,232,223,0.18)]" aria-hidden="true">
                 <i />

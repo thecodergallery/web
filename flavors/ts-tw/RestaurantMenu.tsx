@@ -169,13 +169,13 @@ export default function RestaurantMenu({
       data-restaurant-menu=""
       className={`[container-type:inline-size] bg-[var(--rm-bg)] text-[color:var(--rm-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-center gap-[16px] max-w-[720px] m-[0_auto_clamp(36px,5cqi,56px)] text-center">
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--rm-muted)]">{eyebrow}</span>}
-          <h2 className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--rm-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[30em] m-0 text-[color:var(--rm-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
 
@@ -188,7 +188,7 @@ export default function RestaurantMenu({
             onKeyDown={onKey}
           >
             {categories.map((c, i) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c.name}
                 type="button"
                 role="tab"
@@ -213,7 +213,7 @@ export default function RestaurantMenu({
           {filters && (
             <div className="flex flex-wrap justify-center gap-[8px]" role="group" aria-label="Dietary filters">
               {DIETS.map((d) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={d.key}
                   type="button"
                   data-rm-filter=""
@@ -236,7 +236,7 @@ export default function RestaurantMenu({
 
         <div className="min-h-[240px]" role="tabpanel" aria-label={cat?.name} key={`${tab}-${want.join()}`}>
           {cat?.note && (
-            <p className="m-[18px_0_0] text-[color:var(--rm-muted)] font-mono [font-size:12px] tracking-[0.1em] text-center uppercase">{cat.note}</p>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="m-[18px_0_0] text-[color:var(--rm-muted)] font-mono [font-size:12px] tracking-[0.1em] text-center uppercase">{cat.note}</p>
           )}
           {shown.length ? (
             <ul data-rm-list="" className="grid [column-gap:56px] m-0 p-0 list-none">
@@ -249,11 +249,11 @@ export default function RestaurantMenu({
                   style={{ '--rm-i': i } as CSSProperties}
                 >
                   <div className="flex items-baseline gap-[12px]">
-                    <h3 data-rm-name="" className="m-0 [font-size:clamp(1.1rem,2cqi,1.3rem)] font-semibold tracking-[-0.015em]">
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} data-rm-name="" className="m-0 [font-size:clamp(1.1rem,2cqi,1.3rem)] font-semibold tracking-[-0.015em]">
                       {it.name}
                     </h3>
                     <span className="flex-1 min-w-[24px] [border-bottom:2px_dotted_var(--rm-line)] [transform:translateY(-4px)]" aria-hidden="true" />
-                    <span className="[font-size:clamp(1.05rem,1.8cqi,1.2rem)] font-semibold tabular-nums">{it.price}</span>
+                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="[font-size:clamp(1.05rem,1.8cqi,1.2rem)] font-semibold tabular-nums">{it.price}</span>
                   </div>
                   {it.description && <p className="m-0 text-[color:var(--rm-muted)] [font-size:15px] leading-[1.5]">{it.description}</p>}
                   {(it.featured || (it.tags && it.tags.length > 0)) && (
@@ -271,7 +271,7 @@ export default function RestaurantMenu({
                       )}
                       {it.tags?.map((t) =>
                         TAGS[t] ? (
-                          <abbr
+                          <abbr style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                             key={t}
                             className="p-[2px_7px] [border:1px_solid_var(--rm-line)] rounded-[6px] text-[color:var(--rm-muted)] font-mono [font-size:10px] font-semibold tracking-[0.06em] no-underline [cursor:help]"
                             title={TAGS[t]}

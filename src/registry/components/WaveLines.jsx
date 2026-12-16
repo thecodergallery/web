@@ -137,7 +137,7 @@ export default function WaveLines({
   }, []);
 
   return (
-    <div ref={wrapRef} className={`wave-lines ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`wave-lines ${className}`}>
       <canvas ref={canvasRef} className="wave-lines__canvas" aria-hidden="true" />
       {children && <div className="wave-lines__content">{children}</div>}
     </div>

@@ -163,7 +163,7 @@ export default function TileTrail({
   }, [color, cellSize, grid]);
 
   return (
-    <div ref={wrapRef} className={`tile-trail ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`tile-trail ${className}`}>
       <canvas ref={canvasRef} className="tile-trail__canvas" aria-hidden="true" />
       {children && <div className="tile-trail__content">{children}</div>}
     </div>

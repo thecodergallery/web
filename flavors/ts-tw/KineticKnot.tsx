@@ -187,7 +187,7 @@ export default function KineticKnot({
       role="img"
       aria-label={interactive ? 'Trefoil knot. Drag or use the arrow keys to rotate.' : 'Trefoil knot'}
       tabIndex={interactive ? 0 : undefined}
-      style={{
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
         width: '100%',
         height: '100%',
         display: 'block',

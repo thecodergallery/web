@@ -165,7 +165,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section ref={outerRef} data-reveal-hero="" className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section ref={outerRef} data-reveal-hero="" className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={stageRef} data-rh-stage className="sticky top-0 h-[100svh] overflow-hidden [container-type:inline-size]">
         <style>{STYLES}</style>
         <div ref={copyRef} className="relative mx-auto flex max-w-[900px] translate-y-[var(--rh-lift)] flex-col items-center px-[clamp(20px,6cqi,48px)] pt-[clamp(48px,8cqi,104px)] text-center opacity-[var(--rh-fade)]">
@@ -175,7 +175,7 @@ export default function ProductRevealHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="mb-0 mt-[22px] text-[clamp(2.25rem,6.6cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]">{title}</h1>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-[22px] text-[clamp(2.25rem,6.6cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]">{title}</h1>
           {text && <p className="mb-0 mt-[18px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.125rem)] leading-[1.55] text-[color:var(--rh-muted)] [text-wrap:balance]">{text}</p>}
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {primaryLabel && (

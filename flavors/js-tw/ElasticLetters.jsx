@@ -125,7 +125,10 @@ export default function ElasticLetters({
   return (
     <Tag
       ref={wrapRef}
-      style={{ color: 'var(--cg-fg, revert-layer)' }}
+      style={{
+        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
       className={`relative m-0 ${className}`}
       aria-label={text}
     >

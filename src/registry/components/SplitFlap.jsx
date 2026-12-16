@@ -84,7 +84,7 @@ export default function SplitFlap({
     <span
       ref={ref}
       className={`split-flap ${className}`}
-      style={{ '--sf-tile': `var(--cg-card, ${tileColor})`, '--sf-text': `var(--cg-fg, ${textColor})`, '--sf-step': `${stepMs}ms` }}
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--sf-tile': `var(--cg-card, ${tileColor})`, '--sf-text': `var(--cg-fg, ${textColor})`, '--sf-step': `${stepMs}ms` }}
     >
       <span className="split-flap__sr" aria-live="polite">
         {word}

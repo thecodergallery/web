@@ -94,7 +94,7 @@ export default function OrbitHero({
     <section
       className={`orbit-hero ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
     >
       <div className="orbit-hero__stage" aria-hidden="true">
         {rings.map((ring, ri) => (
@@ -124,7 +124,7 @@ export default function OrbitHero({
             {eyebrow}
           </span>
         )}
-        <h1 className="orbit-hero__title">{title}</h1>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="orbit-hero__title">{title}</h1>
         {text && <p className="orbit-hero__text">{text}</p>}
         {(primaryLabel || secondaryLabel) && (
           <div className="orbit-hero__actions">

@@ -35,6 +35,7 @@ export default function SpotlightCard({
       className={`group relative isolate overflow-hidden rounded-[20px] border border-white/[0.08] bg-[color:var(--cg-card,#12171d)] p-7 ${className}`}
       {...rest}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--spot-x': '50%',
         '--spot-y': '50%',
         ...style,

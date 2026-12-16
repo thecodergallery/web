@@ -133,7 +133,7 @@ export default function ParticleField({
   }, [count]);
 
   return (
-    <div ref={wrapRef} className={`particle-field ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`particle-field ${className}`}>
       <canvas ref={canvasRef} className="particle-field__canvas" aria-hidden="true" />
       {children && <div className="particle-field__content">{children}</div>}
     </div>

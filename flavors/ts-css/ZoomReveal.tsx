@@ -91,11 +91,11 @@ export default function ZoomReveal({
   }, [length, startScale, radius]);
 
   return (
-    <div ref={outerRef} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`zoom-reveal ${className}`}>
+    <div ref={outerRef} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }} className={`zoom-reveal ${className}`}>
       <div ref={stageRef} className="zoom-reveal__stage">
         <div className="zoom-reveal__words" aria-hidden="true">
-          <span className="zoom-reveal__word zoom-reveal__word--left">{left}</span>
-          <span className="zoom-reveal__word zoom-reveal__word--right">{right}</span>
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="zoom-reveal__word zoom-reveal__word--left">{left}</span>
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="zoom-reveal__word zoom-reveal__word--right">{right}</span>
         </div>
         <span className="zoom-reveal__sr">{`${left} ${right}`}</span>
         <div className="zoom-reveal__window">{children}</div>

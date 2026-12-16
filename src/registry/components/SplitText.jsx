@@ -54,11 +54,11 @@ export default function SplitText({
     <Tag
       ref={ref}
       aria-label={text}
-      style={{ color: 'var(--cg-fg, revert-layer)' }} className={`split-text split-text--${from} ${visible ? 'is-visible' : ''} ${className}`}
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`split-text split-text--${from} ${visible ? 'is-visible' : ''} ${className}`}
     >
       {words.map((word, w) => (
         <span key={w} aria-hidden="true">
-          <span className="split-text__word">
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="split-text__word">
             {splitBy === 'words'
               ? piece(word, w)
               : Array.from(word).map((char, c) => piece(char, `${w}-${c}`))}

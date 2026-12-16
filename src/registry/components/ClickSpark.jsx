@@ -90,7 +90,7 @@ export default function ClickSpark({
   };
 
   return (
-    <div ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
       <canvas ref={canvasRef} className="click-spark__canvas" aria-hidden="true" />
       {children}
     </div>

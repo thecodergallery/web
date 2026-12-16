@@ -98,6 +98,8 @@ export default function GalleryMasonry({
   title = 'Spaces we have built.',
   text = 'A few of our favourite projects from the last two years. Click any picture to see it bigger.',
   columns = {},
+  ctaStyle = 'link',
+  captionStyle = 'box',
   captions = 'hover',
   images = [
     { title: 'Oak kitchen with island', category: 'Kitchens', ratio: 1.3 },
@@ -146,6 +148,7 @@ export default function GalleryMasonry({
       className={`[container-type:inline-size] bg-[var(--gm-bg)] text-[color:var(--gm-fg)] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)),
         '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)),
         '--gm-accent': `var(--cg-accent, ${accent})`,
@@ -156,11 +159,17 @@ export default function GalleryMasonry({
         <header data-gm-head="" className="flex flex-col gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[640px]">
             {eyebrow && (
-              <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--gm-muted)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--gm-muted)]"
+              >
                 {eyebrow}
               </span>
             )}
-            <h2 className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            >
               {title}
             </h2>
             {text && (
@@ -173,6 +182,7 @@ export default function GalleryMasonry({
             <div data-gm-filters="" className="flex flex-wrap gap-[8px]" role="group" aria-label="Filter pictures">
               {[null, ...cats].map((c) => (
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={c ?? 'all'}
                   type="button"
                   data-gm-filter=""
@@ -182,7 +192,10 @@ export default function GalleryMasonry({
                   onClick={() => setFilter(c)}
                 >
                   {c ?? allLabel}
-                  <span className="font-mono [font-size:11px] opacity-[0.7]">
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    className="font-mono [font-size:11px] opacity-[0.7]"
+                  >
                     {c ? images.filter((im) => im.category === c).length : images.length}
                   </span>
                 </button>
@@ -199,6 +212,7 @@ export default function GalleryMasonry({
           {shown.map(({ im, i }, k) => (
             <li key={i} data-gm-item="" className="mb-[14px] [break-inside:avoid]" style={{ '--gm-i': k }}>
               <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-gm-tile=""
                 className="relative block w-full p-0 border-0 rounded-[18px] bg-[var(--gm-card)] text-[#ece8df] [font:inherit] text-left [cursor:zoom-in] overflow-hidden"
@@ -214,13 +228,28 @@ export default function GalleryMasonry({
                 </span>
                 <span
                   data-gm-caption=""
-                  style={captions === 'always' ? { opacity: 1, transform: 'none' } : undefined}
+                  style={{
+                    ...(captions === 'always' && { opacity: 1, transform: 'none' }),
+                    ...(captionStyle === 'plain' && {
+                      background: 'transparent',
+                      padding: 4,
+                      textShadow: '0 1px 5px #000',
+                    }),
+                  }}
                   className="absolute left-[10px] right-[10px] bottom-[10px] flex flex-col gap-[2px] p-[12px_14px] rounded-[12px] bg-[#121210] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
-                  <span className="[font-size:15px] font-semibold">{im.title}</span>
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    className="[font-size:15px] font-semibold"
+                  >
+                    {im.title}
+                  </span>
                   {im.meta && <span>{im.meta}</span>}
                   {im.category && (
-                    <span className="[color:rgba(236,232,223,0.6)] font-mono [font-size:11px] tracking-[0.08em] uppercase">
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      className="[color:rgba(236,232,223,0.6)] font-mono [font-size:11px] tracking-[0.08em] uppercase"
+                    >
                       {im.category}
                     </span>
                   )}
@@ -229,9 +258,24 @@ export default function GalleryMasonry({
               {im.cta && (
                 <a
                   href={im.cta.href}
-                  style={{ display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }}
+                  style={
+                    ctaStyle === 'button'
+                      ? {
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 10,
+                          marginTop: 10,
+                          border: '1px solid currentColor',
+                          borderRadius: 999,
+                          padding: '8px 16px',
+                          color: 'var(--gm-accent)',
+                          textDecoration: 'none',
+                        }
+                      : { display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }
+                  }
                 >
                   {im.cta.label}
+                  {ctaStyle === 'button' && <span aria-hidden="true">→</span>}
                 </a>
               )}
             </li>
@@ -267,7 +311,12 @@ export default function GalleryMasonry({
             </div>
             <div className="flex items-center justify-between gap-[16px] p-[16px_20px]">
               <div>
-                <p className="m-0 [font-size:17px] font-semibold">{current.title}</p>
+                <p
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="m-0 [font-size:17px] font-semibold"
+                >
+                  {current.title}
+                </p>
                 <p className="m-[2px_0_0] text-[color:var(--gm-muted)] [font-size:13px]">
                   {current.category && `${current.category} · `}
                   {pos + 1} of {shown.length}
@@ -275,6 +324,7 @@ export default function GalleryMasonry({
               </div>
               <div className="flex gap-[8px]">
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-gm-nav=""
                   className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--gm-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s]"
@@ -284,6 +334,7 @@ export default function GalleryMasonry({
                   ←
                 </button>
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-gm-nav=""
                   className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--gm-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s]"
@@ -293,6 +344,7 @@ export default function GalleryMasonry({
                   →
                 </button>
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-gm-nav=""
                   className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--gm-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s]"

@@ -108,7 +108,7 @@ export default function NewsletterSignup({
       data-newsletter-signup=""
       className={`[container-type:inline-size] bg-[var(--nl-bg)] text-[color:var(--nl-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--nl-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--nl-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
@@ -118,11 +118,17 @@ export default function NewsletterSignup({
         >
           <div className="flex flex-col items-start gap-[18px] min-w-[0]">
             {eyebrow && (
-              <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nl-muted)]">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nl-muted)]"
+              >
                 {eyebrow}
               </span>
             )}
-            <h2 className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            >
               {title}
             </h2>
             {text && (
@@ -168,6 +174,7 @@ export default function NewsletterSignup({
                     Email address
                   </label>
                   <input
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     id={`${id}-email`}
                     data-nl-input=""
                     className="flex-1 min-w-[0] p-[10px_14px] border-0 bg-transparent text-inherit outline-none"
@@ -183,6 +190,7 @@ export default function NewsletterSignup({
                     }}
                   />
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-nl-button=""
                     className="relative inline-flex flex-none items-center gap-[8px] p-[12px_18px_12px_20px] border-0 rounded-full bg-[var(--nl-accent)] text-[#121210] cursor-pointer overflow-hidden [transition:transform_0.2s]"
                     type="submit"
@@ -235,7 +243,10 @@ export default function NewsletterSignup({
 
           {issues.length > 0 && (
             <div className="flex flex-col gap-[14px] min-w-[0]">
-              <p className="m-0 font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nl-muted)]">
+              <p
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="m-0 font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nl-muted)]"
+              >
                 {issuesLabel}
               </p>
               <ul className="flex flex-col m-0 p-0 list-none">
@@ -246,11 +257,19 @@ export default function NewsletterSignup({
                       className="grid grid-cols-[minmax(0,1fr)_auto] gap-[6px_16px] p-[18px_4px] text-inherit no-underline"
                       href={it.href ?? '#'}
                     >
-                      <span className="flex gap-[12px] [grid-column:1/-1] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--nl-muted)]">
+                      <span
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        className="flex gap-[12px] [grid-column:1/-1] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--nl-muted)]"
+                      >
                         <span>{it.number}</span>
                         {it.date && <span>{it.date}</span>}
                       </span>
-                      <span className="[font-size:17px] font-medium leading-[1.35] tracking-[-0.01em]">{it.title}</span>
+                      <span
+                        style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                        className="[font-size:17px] font-medium leading-[1.35] tracking-[-0.01em]"
+                      >
+                        {it.title}
+                      </span>
                       <span
                         data-nl-issue-arrow=""
                         className="[align-self:center] text-[color:var(--nl-accent)] opacity-[0] [transform:translateX(-8px)] [transition:opacity_0.25s,transform_0.25s]"

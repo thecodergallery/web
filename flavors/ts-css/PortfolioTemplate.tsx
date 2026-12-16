@@ -153,10 +153,10 @@ export default function PortfolioTemplate({
   ];
 
   return (
-    <div ref={root} className={`folio-template ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--fo-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div ref={root} className={`folio-template ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--fo-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <header className="folio-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
-        <a className="folio-template__brand" href="#top" aria-label={brand}>
-          <span className="folio-template__initials">{initials}</span>
+        <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__brand" href="#top" aria-label={brand}>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__initials">{initials}</span>
         </a>
         <span className="folio-template__status">
           <span className="folio-template__status-dot" aria-hidden="true" />
@@ -167,20 +167,20 @@ export default function PortfolioTemplate({
         </span>
         <nav className="folio-template__links" aria-label="Main">
           {links.map((l) => (
-            <a key={l.href} className="folio-template__link" href={l.href} onClick={go}>
+            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={l.href} className="folio-template__link" href={l.href} onClick={go}>
               {l.label}
             </a>
           ))}
         </nav>
-        <button className="folio-template__burger" type="button" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
+        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__burger" type="button" aria-expanded={menu} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
           <span className="folio-template__burger-line" />
           <span className="folio-template__burger-line" />
         </button>
       </header>
 
       <section id="top" className="folio-template__hero" style={{ minHeight: height }}>
-        <p className="folio-template__hello">Hello, I am</p>
-        <h1 className="folio-template__name" aria-label={brand}>
+        <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__hello">Hello, I am</p>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__name" aria-label={brand}>
           <span className="folio-template__name-row" aria-hidden="true">
             {first.split('').map((c, i) => (
               <span key={i} className="folio-template__char" style={{ '--fo-i': i } as CSSProperties}>
@@ -201,7 +201,7 @@ export default function PortfolioTemplate({
         <div className="folio-template__hero-foot">
           <p className="folio-template__intro">
             A{' '}
-            <span className="folio-template__role" key={role}>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__role" key={role}>
               {ROLES[role]}
             </span>{' '}
             who makes calm, fast products for the web. Eight years, forty launches, one rule: make it simple.
@@ -216,7 +216,7 @@ export default function PortfolioTemplate({
       <section id="work" className="folio-template__section">
         <div className="folio-template__head" data-reveal="">
           <span className="folio-template__eyebrow">01 / Selected work</span>
-          <h2 className="folio-template__title">Things I made with good people.</h2>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__title">Things I made with good people.</h2>
         </div>
         <div className="folio-template__stack">
           {WORK.map((w, i) => (
@@ -226,7 +226,7 @@ export default function PortfolioTemplate({
                   <span className="folio-template__card-num">0{i + 1}</span>
                   <span className="folio-template__card-year">{w.year}</span>
                 </div>
-                <h3 className="folio-template__card-name">{w.name}</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__card-name">{w.name}</h3>
                 <p className="folio-template__card-kind">
                   {w.kind} · {w.role}
                 </p>
@@ -254,19 +254,19 @@ export default function PortfolioTemplate({
       </section>
 
       <section className="folio-template__skills" aria-label="Skills">
-        <div className="folio-template__skill-row">
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__skill-row">
           <div className="folio-template__skill-track">
             {[...SKILLS_A, ...SKILLS_A].map((s, i) => (
-              <span key={i} className="folio-template__skill" aria-hidden={i >= SKILLS_A.length || undefined}>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={i} className="folio-template__skill" aria-hidden={i >= SKILLS_A.length || undefined}>
                 {s}
               </span>
             ))}
           </div>
         </div>
-        <div className="folio-template__skill-row" data-reverse="">
+        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__skill-row" data-reverse="">
           <div className="folio-template__skill-track">
             {[...SKILLS_B, ...SKILLS_B].map((s, i) => (
-              <span key={i} className="folio-template__skill" aria-hidden={i >= SKILLS_B.length || undefined}>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={i} className="folio-template__skill" aria-hidden={i >= SKILLS_B.length || undefined}>
                 {s}
               </span>
             ))}
@@ -278,16 +278,16 @@ export default function PortfolioTemplate({
         <div className="folio-template__about">
           <div className="folio-template__head" data-reveal="">
             <span className="folio-template__eyebrow">02 / Experience</span>
-            <h2 className="folio-template__title">Where I have been.</h2>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__title">Where I have been.</h2>
             <p className="folio-template__muted">I like small teams, clear goals and shipping every week. Open a row to read more.</p>
           </div>
           <ul className="folio-template__jobs" data-reveal="">
             {JOBS.map((j, i) => (
               <li key={j.years} className="folio-template__job" data-open={job === i || undefined}>
-                <button className="folio-template__job-head" type="button" aria-expanded={job === i} onClick={() => setJob(job === i ? -1 : i)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__job-head" type="button" aria-expanded={job === i} onClick={() => setJob(job === i ? -1 : i)}>
                   <span className="folio-template__job-years">{j.years}</span>
                   <span className="folio-template__job-company">{j.company}</span>
-                  <span className="folio-template__job-role">{j.role}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__job-role">{j.role}</span>
                   <span className="folio-template__job-icon" aria-hidden="true" />
                 </button>
                 <div className="folio-template__job-body">
@@ -302,13 +302,13 @@ export default function PortfolioTemplate({
       <section id="writing" className="folio-template__section">
         <div className="folio-template__head" data-reveal="">
           <span className="folio-template__eyebrow">03 / Writing</span>
-          <h2 className="folio-template__title">Notes from the work.</h2>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__title">Notes from the work.</h2>
         </div>
         <ul className="folio-template__posts" data-reveal="">
           {WRITING.map((p) => (
             <li key={p.title}>
               <a className="folio-template__post" href="#writing">
-                <span className="folio-template__post-title">{p.title}</span>
+                <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__post-title">{p.title}</span>
                 <span className="folio-template__post-meta">
                   {p.date} · {p.read}
                 </span>
@@ -324,10 +324,10 @@ export default function PortfolioTemplate({
       <section id="contact" className="folio-template__contact">
         <div className="folio-template__contact-inner" data-reveal="">
           <span className="folio-template__eyebrow">04 / Contact</span>
-          <h2 className="folio-template__contact-title">
-            Have a project? <span className="folio-template__contact-accent">Let us talk.</span>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="folio-template__contact-title">
+            Have a project? <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__contact-accent">Let us talk.</span>
           </h2>
-          <button className="folio-template__email" type="button" onClick={copy} data-on={copied || undefined}>
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="folio-template__email" type="button" onClick={copy} data-on={copied || undefined}>
             <span className="folio-template__email-text">{EMAIL}</span>
             <span className="folio-template__email-hint">{copied ? 'Copied' : 'Copy'}</span>
           </button>

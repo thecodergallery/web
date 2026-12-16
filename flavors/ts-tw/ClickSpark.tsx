@@ -113,7 +113,7 @@ export default function ClickSpark({
   };
 
   return (
-    <div ref={wrapRef} onClick={handleClick} className={`relative h-full w-full ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} onClick={handleClick} className={`relative h-full w-full ${className}`}>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
       {children}
     </div>

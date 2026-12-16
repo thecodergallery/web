@@ -108,6 +108,7 @@ export default function TerminalHero({
       className={`relative flex min-h-[var(--th-h,100svh)] items-center overflow-hidden bg-[var(--th-bg)] text-[color:var(--th-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--th-accent': `var(--cg-accent, ${accent})`,
         '--th-h': height,
@@ -125,7 +126,10 @@ export default function TerminalHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="mb-0 mt-[26px] text-[clamp(2.5rem,7.2cqi,4.9rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]">
+          <h1
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mb-0 mt-[26px] text-[clamp(2.5rem,7.2cqi,4.9rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]"
+          >
             {title}
           </h1>
           {text && (
@@ -163,6 +167,7 @@ export default function TerminalHero({
         <div className="relative pb-4 pr-4">
           <i aria-hidden="true" className="absolute inset-[16px_0_0_16px] rounded-[18px] bg-[var(--th-accent)]" />
           <div
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             ref={termRef}
             className="relative overflow-hidden rounded-[18px] border border-[rgba(236,232,223,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[#ece8df]"
           >

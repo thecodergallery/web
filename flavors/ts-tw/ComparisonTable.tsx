@@ -113,13 +113,13 @@ export default function ComparisonTable({
       data-comparison-table=""
       className={`[container-type:inline-size] bg-[var(--ct-bg)] text-[color:var(--ct-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--ct-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ct-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1120px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="max-w-[680px] m-[0_auto_clamp(36px,5cqi,64px)] text-center">
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ct-muted)]">{eyebrow}</span>}
-          <h2 className="m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ct-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="m-[18px_0_0] text-[color:var(--ct-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
         <div ref={ref} data-ct-scroll="" className="overflow-x-auto [overscroll-behavior-x:contain]" data-seen={seen || undefined}>

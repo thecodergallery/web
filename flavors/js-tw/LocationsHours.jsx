@@ -137,17 +137,23 @@ export default function LocationsHours({
       data-locations-hours=""
       className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--lh-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lh-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-start gap-[16px] max-w-[720px] mb-[clamp(32px,5cqi,56px)]">
           {eyebrow && (
-            <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lh-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lh-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
+          >
             {title}
           </h2>
           {text && (
@@ -257,6 +263,7 @@ export default function LocationsHours({
               >
                 {locations.map((l, i) => (
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     key={l.name}
                     type="button"
                     role="tab"
@@ -285,7 +292,10 @@ export default function LocationsHours({
                 <span data-lh-led="" className="w-[8px] h-[8px] rounded-full bg-[var(--lh-muted)]" aria-hidden="true" />
                 {st ? st.text : 'Opening hours'}
               </div>
-              <h3 className="m-[18px_0_0] [font-size:clamp(1.5rem,3cqi,2rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="m-[18px_0_0] [font-size:clamp(1.5rem,3cqi,2rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
+              >
                 {loc.name}
               </h3>
               <p className="m-[8px_0_0] text-[color:var(--lh-muted)] [font-size:15px] leading-[1.5]">{loc.address}</p>

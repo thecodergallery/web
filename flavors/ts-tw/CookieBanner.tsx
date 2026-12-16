@@ -148,7 +148,7 @@ export default function CookieBanner({
       data-theme={theme}
       data-layout={layout}
       data-fixed={fixed || undefined}
-      style={{ '--ck-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ck-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       {(state === 'in' || state === 'out') && (
@@ -170,7 +170,7 @@ export default function CookieBanner({
               <path d={COOKIE} />
             </svg>
             <div className="min-w-[0]">
-              <p id={`${id}-t`} className="m-[2px_0_4px] [font-size:16px] font-semibold">
+              <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} id={`${id}-t`} className="m-[2px_0_4px] [font-size:16px] font-semibold">
                 {title}
               </p>
               <p id={`${id}-d`} className="m-0 text-[color:var(--ck-muted)] [font-size:14px] leading-[1.5]">
@@ -183,7 +183,7 @@ export default function CookieBanner({
               </p>
             </div>
             <div data-ck-buttons="" className="flex flex-wrap gap-[8px] [grid-column:1/-1]">
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-ck-ghost=""
                 className="[border:1px_solid_var(--ck-line)] bg-transparent text-inherit"
@@ -193,7 +193,7 @@ export default function CookieBanner({
               >
                 {settingsLabel}
               </button>
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 type="button"
                 data-ck-ghost=""
                 className="[border:1px_solid_var(--ck-line)] bg-transparent text-inherit"
@@ -201,7 +201,7 @@ export default function CookieBanner({
               >
                 {rejectLabel}
               </button>
-              <button type="button" data-ck-accept="" className="border-0 bg-[var(--ck-accent)] text-[#121210]" onClick={() => decide(all(true))}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" data-ck-accept="" className="border-0 bg-[var(--ck-accent)] text-[#121210]" onClick={() => decide(all(true))}>
                 {acceptLabel}
               </button>
             </div>
@@ -221,7 +221,7 @@ export default function CookieBanner({
                       <p className="m-0 [font-size:14px] font-semibold">{c.label}</p>
                       {c.text && <p className="m-[2px_0_0] text-[color:var(--ck-muted)] [font-size:13px] leading-[1.45]">{c.text}</p>}
                     </div>
-                    <button
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       type="button"
                       role="switch"
                       data-ck-switch=""
@@ -242,7 +242,7 @@ export default function CookieBanner({
                 ))}
               </ul>
               <div data-ck-save-row="" className="flex justify-end p-[16px_20px_20px]">
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-ck-accept=""
                   className="border-0 bg-[var(--ck-accent)] text-[#121210]"
@@ -258,7 +258,7 @@ export default function CookieBanner({
       )}
 
       {state === 'done' && reopenButton && (
-        <button
+        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           type="button"
           data-ck-reopen=""
           className="grid place-items-center self-start w-[46px] h-[46px] p-0 [border:1px_solid_var(--ck-line)] rounded-full bg-[var(--ck-bg)] text-[color:var(--ck-accent)] [box-shadow:0_10px_30px_-12px_rgba(0,0,0,0.5)] cursor-pointer [pointer-events:auto] [animation:cookie-banner-pop_0.4s_cubic-bezier(0.3,1.5,0.5,1)] [transition:transform_0.2s]"

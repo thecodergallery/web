@@ -179,12 +179,12 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section className={`contour-cta ${className}`} data-theme={theme} style={{ '--cc-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': `var(--cg-accent, ${accent})` }}>
       <div ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
         <div className="contour-cta__copy">
-          {eyebrow && <span className="contour-cta__eyebrow">{eyebrow}</span>}
-          <h2 className="contour-cta__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="contour-cta__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="contour-cta__title">{title}</h2>
           {text && <p className="contour-cta__text">{text}</p>}
         </div>
         <div className="contour-cta__actions">

@@ -6,6 +6,15 @@ const STYLES = `@container (min-width:620px){[data-bf-span]{grid-column:span min
 [data-bento-features][data-theme=light]{--bf-bg:var(--cg-bg, #f4f1ea);--bf-fg:var(--cg-fg, #121210);--bf-muted:var(--cg-muted, rgba(18,18,16,.62));--bf-line:var(--cg-border, rgba(18,18,16,.1));--bf-card:var(--cg-card, #fbfaf6);--bf-screen:#ece8df;--bf-soft:rgba(18,18,16,.14)}
 @container (min-width:620px){[data-bf-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-bf-card][data-wide]{grid-column:span 2}}
 @container (min-width:760px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
+@container (min-width: 760px) {
+  [data-bf-columns] {
+    grid-template-columns: repeat(var(--bf-columns), minmax(0, 1fr));
+  }
+  [data-bf-columns] > article {
+    grid-column: span min(var(--bf-columns), var(--bf-span, 1)) !important;
+  }
+}
+
 [data-bf-card][data-play]{border-color:var(--bf-soft)}
 [data-bf-screen] *{animation-play-state:paused!important}
 [data-bf-card][data-play] [data-bf-screen] *{animation-play-state:running!important}
@@ -166,7 +175,12 @@ function Demo({ kind }) {
               />
             ))}
           </div>
-          <span className="font-mono text-[11px] text-[color:var(--bf-muted)]">99.98% uptime · last 30 days</span>
+          <span
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="font-mono text-[11px] text-[color:var(--bf-muted)]"
+          >
+            99.98% uptime · last 30 days
+          </span>
         </div>
       );
     default:
@@ -186,6 +200,7 @@ export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
   text = 'Fast where it counts and quiet everywhere else. Point at a card to see it work.',
+  columns = 'auto',
   numbered = false,
   features = [
     {
@@ -207,6 +222,7 @@ export default function BentoFeatures({
   accent = '#45DEF5',
   className = '',
 }) {
+  const desktop = columns === 'auto' ? (features.length >= 6 ? 3 : undefined) : Math.max(1, Math.floor(columns) || 1);
   const rootRef = useRef(null);
   const [hovered, setHovered] = useState(-1);
   const [touchOn, setTouchOn] = useState(false); // no hover on this device: play while on screen
@@ -226,6 +242,7 @@ export default function BentoFeatures({
       className={`bg-[var(--bf-bg)] text-[color:var(--bf-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--bf-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -234,11 +251,17 @@ export default function BentoFeatures({
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
         <header className="max-w-[640px]">
           {eyebrow && (
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--bf-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--bf-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
+          >
             {title}
           </h2>
           {text && (
@@ -247,7 +270,12 @@ export default function BentoFeatures({
             </p>
           )}
         </header>
-        <div data-bf-grid className="mt-[clamp(36px,5cqi,56px)] grid gap-3.5">
+        <div
+          data-bf-columns={desktop}
+          style={{ '--bf-columns': desktop }}
+          data-bf-grid
+          className="mt-[clamp(36px,5cqi,56px)] grid gap-3.5"
+        >
           {features.map((f, i) => (
             <article
               key={i}
@@ -271,7 +299,10 @@ export default function BentoFeatures({
               ) : (
                 f.demo
               )}
-              <h3 className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]">
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]"
+              >
                 {numbered && String(i + 1).padStart(2, '0') + ' '}
                 {f.title}
               </h3>

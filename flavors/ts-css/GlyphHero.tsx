@@ -292,7 +292,7 @@ export default function GlyphHero({
       ref={wrapRef}
       className={`glyph-hero ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
     >
       <canvas ref={canvasRef} className="glyph-hero__canvas" aria-hidden="true" />
       <div className="glyph-hero__inner">
@@ -302,7 +302,7 @@ export default function GlyphHero({
             {eyebrow}
           </span>
         )}
-        <h1 className="glyph-hero__title">{title}</h1>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="glyph-hero__title">{title}</h1>
         {text && <p className="glyph-hero__text">{text}</p>}
         {sent ? (
           <p className="glyph-hero__done" role="status">
@@ -313,7 +313,7 @@ export default function GlyphHero({
           </p>
         ) : (
           <form className="glyph-hero__form" onSubmit={submit}>
-            <input
+            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="glyph-hero__input"
               type="email"
               required
@@ -323,7 +323,7 @@ export default function GlyphHero({
               aria-label="Email address"
               autoComplete="email"
             />
-            <button className="glyph-hero__btn" type="submit">
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="glyph-hero__btn" type="submit">
               {buttonLabel}
             </button>
           </form>

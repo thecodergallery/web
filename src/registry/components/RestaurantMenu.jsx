@@ -122,11 +122,11 @@ export default function RestaurantMenu({
   };
 
   return (
-    <section className={`restaurant-menu ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`restaurant-menu ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` }}>
       <div className="restaurant-menu__inner">
         <header className="restaurant-menu__head">
-          {eyebrow && <span className="restaurant-menu__eyebrow">{eyebrow}</span>}
-          <h2 className="restaurant-menu__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="restaurant-menu__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="restaurant-menu__title">{title}</h2>
           {text && <p className="restaurant-menu__text">{text}</p>}
         </header>
 
@@ -139,7 +139,7 @@ export default function RestaurantMenu({
             onKeyDown={onKey}
           >
             {categories.map((c, i) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c.name}
                 type="button"
                 role="tab"
@@ -162,7 +162,7 @@ export default function RestaurantMenu({
           {filters && (
             <div className="restaurant-menu__filters" role="group" aria-label="Dietary filters">
               {DIETS.map((d) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={d.key}
                   type="button"
                   className="restaurant-menu__filter"
@@ -179,7 +179,7 @@ export default function RestaurantMenu({
         </div>
 
         <div className="restaurant-menu__panel" role="tabpanel" aria-label={cat?.name} key={`${tab}-${want.join()}`}>
-          {cat?.note && <p className="restaurant-menu__cat-note">{cat.note}</p>}
+          {cat?.note && <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="restaurant-menu__cat-note">{cat.note}</p>}
           {shown.length ? (
             <ul className="restaurant-menu__list">
               {shown.map((it, i) => (
@@ -190,9 +190,9 @@ export default function RestaurantMenu({
                   style={{ '--rm-i': i }}
                 >
                   <div className="restaurant-menu__line">
-                    <h3 className="restaurant-menu__name">{it.name}</h3>
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="restaurant-menu__name">{it.name}</h3>
                     <span className="restaurant-menu__dots" aria-hidden="true" />
-                    <span className="restaurant-menu__price">{it.price}</span>
+                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="restaurant-menu__price">{it.price}</span>
                   </div>
                   {it.description && <p className="restaurant-menu__desc">{it.description}</p>}
                   {(it.featured || (it.tags && it.tags.length > 0)) && (
@@ -207,7 +207,7 @@ export default function RestaurantMenu({
                       )}
                       {it.tags?.map((t) =>
                         TAGS[t] ? (
-                          <abbr key={t} className="restaurant-menu__tag" title={TAGS[t]}>
+                          <abbr style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={t} className="restaurant-menu__tag" title={TAGS[t]}>
                             {t === 'spicy' ? 'HOT' : t.toUpperCase()}
                           </abbr>
                         ) : null,

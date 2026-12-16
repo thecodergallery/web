@@ -89,7 +89,7 @@ function OldPage() {
 
 function NewPage() {
   return (
-    <div className="flex flex-col h-full bg-[#1b1b18] text-[#ece8df] [font-family:inherit] overflow-hidden">
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex flex-col h-full bg-[#1b1b18] text-[#ece8df] [font-family:inherit] overflow-hidden">
       <div data-ba-new-nav="" className="flex items-center gap-[4cqi] p-[4cqi_5cqi] [font-size:2.8cqi]">
         <b>Harbour</b>
         <span>Care</span>
@@ -204,13 +204,13 @@ export default function BeforeAfterSlider({
       data-before-after=""
       className={`[container-type:inline-size] bg-[var(--ba-bg)] text-[color:var(--ba-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-center gap-[18px] mb-[clamp(32px,5cqi,56px)] text-center">
-          {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ba-muted)]">{eyebrow}</span>}
-          <h2 className="max-w-[14em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ba-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[14em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[30em] m-0 text-[color:var(--ba-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
 
@@ -239,7 +239,7 @@ export default function BeforeAfterSlider({
               <OldPage />
             )}
           </div>
-          <span
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-ba-label=""
             className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
             data-side="before"
@@ -247,7 +247,7 @@ export default function BeforeAfterSlider({
           >
             {beforeLabel}
           </span>
-          <span
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-ba-label=""
             className="absolute bottom-[16px] p-[6px_12px] rounded-full [background:rgba(18,18,16,0.72)] text-[#ece8df] font-mono [font-size:11px] tracking-[0.12em] uppercase pointer-events-none [transition:opacity_0.2s]"
             data-side="after"
@@ -256,7 +256,7 @@ export default function BeforeAfterSlider({
             {afterLabel}
           </span>
           <div className="absolute top-[0] bottom-[0] left-[var(--pos)] w-[2px] ml-[-1px] bg-[var(--ba-accent)]">
-            <button
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               data-ba-handle=""
               className="absolute top-[50%] left-[50%] grid place-items-center w-[48px] h-[48px] p-0 border-0 rounded-full bg-[var(--ba-accent)] text-[#121210] [cursor:ew-resize] [transform:translate(-50%,-50%)] [transition:transform_0.2s]"

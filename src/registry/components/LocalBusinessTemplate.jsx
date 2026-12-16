@@ -65,7 +65,7 @@ function photo(id, w) {
 function Pic({ id, alt, max = 2000, sizes = '100vw', eager = false, className = 'lb-pic' }) {
   const widths = WIDTHS.filter((w) => w <= max);
   return (
-    <img
+    <img style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
       className={className}
       src={photo(id, widths[widths.length - 1])}
       srcSet={widths.map((w) => `${photo(id, w)} ${w}w`).join(', ')}
@@ -799,7 +799,7 @@ export default function LocalBusinessTemplate({
       ref={root}
       className={`local-business-template ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': inkOn(accent) }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': inkOn(accent) }}
     >
       <div className="lb-topbar">
         <span className="lb-status" data-open={status.open ? 'true' : 'false'}>
@@ -820,7 +820,7 @@ export default function LocalBusinessTemplate({
             </a>
           ))}
         </nav>
-        <a href="#top" className="lb-nav__brand" aria-label={`${brand}, back to top`} onClick={close}>
+        <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} href="#top" className="lb-nav__brand" aria-label={`${brand}, back to top`} onClick={close}>
           <Brand text={brand} />
         </a>
         <div className="lb-nav__end">
@@ -830,7 +830,7 @@ export default function LocalBusinessTemplate({
           <a href="#book" className="lb-btn lb-btn--accent lb-nav__cta" onClick={close}>
             Book a table
           </a>
-          <button
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="lb-nav__toggle"
             aria-expanded={menuOpen}
@@ -871,7 +871,7 @@ export default function LocalBusinessTemplate({
       <main className="lb-main">
         {/* Hero: the headline, with photos set inside the words */}
         <section className="lb-hero" id="top" aria-labelledby="lb-hero-title">
-          <h1 className="lb-hero__title" id="lb-hero-title">
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-hero__title" id="lb-hero-title">
             <span className="lb-hero__line" style={{ '--lb-i': 0 }}>
               <span>Cooked over</span>
             </span>
@@ -964,7 +964,7 @@ export default function LocalBusinessTemplate({
           <div className="lb-label" data-reveal>
             <span>01</span> Our story
           </div>
-          <h2 className="lb-story__text" id="lb-story-title" data-reveal>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-story__text" id="lb-story-title" data-reveal>
             {STORY.map((part, i) =>
               typeof part === 'string' ? (
                 <span key={i}>{part}</span>
@@ -1016,13 +1016,13 @@ export default function LocalBusinessTemplate({
             <div className="lb-label" data-reveal>
               <span>02</span> The menu
             </div>
-            <h2 className="lb-h2" id="lb-menu-title" data-reveal>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-h2" id="lb-menu-title" data-reveal>
               Simple plates, <em>big fire</em>
             </h2>
           </div>
           <div className="lb-menu__tabs" role="tablist" aria-label="Menu sections">
             {Object.keys(MENU).map((name) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={name}
                 type="button"
                 role="tab"
@@ -1068,7 +1068,7 @@ export default function LocalBusinessTemplate({
                     <span className="lb-dish__text">{d.text}</span>
                   </span>
                   <span className="lb-dish__dots" aria-hidden="true" />
-                  <span className="lb-dish__price">£{d.price}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-dish__price">£{d.price}</span>
                 </li>
               ))}
             </ol>
@@ -1102,7 +1102,7 @@ export default function LocalBusinessTemplate({
               <div className="lb-label">
                 <span>03</span> A night here
               </div>
-              <h2 className="lb-h2" id="lb-night-title">
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-h2" id="lb-night-title">
                 From the first match <em>to the last ember</em>
               </h2>
               <div className="lb-night__progress" aria-hidden="true">
@@ -1121,7 +1121,7 @@ export default function LocalBusinessTemplate({
                       {pad(i + 1)} / {pad(NIGHT.length)}
                     </span>
                   </div>
-                  <h3 className="lb-hour__title">{n.title}</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-hour__title">{n.title}</h3>
                   <p className="lb-hour__text">{n.text}</p>
                 </li>
               ))}
@@ -1189,7 +1189,7 @@ export default function LocalBusinessTemplate({
             </div>
             <div className="lb-reviews__dots" role="group" aria-label="Choose a review">
               {REVIEWS.map((r, i) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={r.name}
                   type="button"
                   aria-label={`Review by ${r.name}`}
@@ -1206,7 +1206,7 @@ export default function LocalBusinessTemplate({
         {/* Photo wall */}
         <section className="lb-wall" aria-labelledby="lb-wall-title">
           <div className="lb-wall__head">
-            <h2 className="lb-h2" id="lb-wall-title" data-reveal>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-h2" id="lb-wall-title" data-reveal>
               Come as <em>you are</em>
             </h2>
             <a className="lb-link" href="#top" data-reveal>
@@ -1238,7 +1238,7 @@ export default function LocalBusinessTemplate({
             <div className="lb-label">
               <span>05</span> Private dining
             </div>
-            <h2 className="lb-events__title" id="lb-events-title">
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-events__title" id="lb-events-title">
               One long table, <em>for up to 24</em>
             </h2>
             <p>
@@ -1257,7 +1257,7 @@ export default function LocalBusinessTemplate({
             <div className="lb-label" data-reveal>
               <span>06</span> Visit
             </div>
-            <h2 className="lb-h2" id="lb-visit-title" data-reveal>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-h2" id="lb-visit-title" data-reveal>
               Pull up <em>a chair</em>
             </h2>
           </div>
@@ -1270,19 +1270,19 @@ export default function LocalBusinessTemplate({
                       <path d="M5 12.5l4.5 4.5L19 7.5" />
                     </svg>
                   </span>
-                  <h3>Your table is held</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>Your table is held</h3>
                   <p>
                     {guests} {guests === 1 ? 'guest' : 'guests'} on {chosen.long} at {time}. We will text you to
                     confirm.
                   </p>
-                  <button type="button" className="lb-btn lb-btn--ghost" onClick={() => setBooked(false)}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="lb-btn lb-btn--ghost" onClick={() => setBooked(false)}>
                     Change booking
                   </button>
                 </div>
               ) : (
                 <>
                   <div className="lb-book__top">
-                    <h3>Book a table</h3>
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>Book a table</h3>
                     <span className="lb-status" data-open={status.open ? 'true' : 'false'}>
                       <i aria-hidden="true" />
                       {status.line}
@@ -1293,7 +1293,7 @@ export default function LocalBusinessTemplate({
                     <div className="lb-book__days">
                       {days.length
                         ? days.map((d) => (
-                            <button
+                            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                               key={d.key}
                               type="button"
                               className="lb-book__day"
@@ -1316,7 +1316,7 @@ export default function LocalBusinessTemplate({
                     <fieldset className="lb-book__field">
                       <legend>Guests</legend>
                       <div className="lb-stepper">
-                        <button
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           type="button"
                           aria-label="One guest fewer"
                           disabled={guests <= 1}
@@ -1327,7 +1327,7 @@ export default function LocalBusinessTemplate({
                         <output aria-live="polite">
                           {guests} {guests === 1 ? 'guest' : 'guests'}
                         </output>
-                        <button
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           type="button"
                           aria-label="One guest more"
                           disabled={guests >= MAX_GUESTS}
@@ -1347,7 +1347,7 @@ export default function LocalBusinessTemplate({
                     <legend>Time</legend>
                     <div className="lb-book__times">
                       {chosen?.times.map((t) => (
-                        <button
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           key={t}
                           type="button"
                           className="lb-chip"
@@ -1362,14 +1362,14 @@ export default function LocalBusinessTemplate({
                   <div className="lb-book__row lb-book__row--inputs">
                     <label className="lb-input">
                       <span>Name</span>
-                      <input required name="name" autoComplete="name" placeholder="Your name" />
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} required name="name" autoComplete="name" placeholder="Your name" />
                     </label>
                     <label className="lb-input">
                       <span>Phone</span>
-                      <input required name="phone" type="tel" autoComplete="tel" placeholder="For a text to confirm" />
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} required name="phone" type="tel" autoComplete="tel" placeholder="For a text to confirm" />
                     </label>
                   </div>
-                  <button type="submit" className="lb-btn lb-btn--accent lb-book__submit" disabled={!time}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="submit" className="lb-btn lb-btn--accent lb-book__submit" disabled={!time}>
                     {chosen && time
                       ? `Book for ${guests} · ${chosen.weekday} ${chosen.weekday === 'Today' ? '' : chosen.date + ' '}at ${time}`
                       : 'Book a table'}
@@ -1393,7 +1393,7 @@ export default function LocalBusinessTemplate({
               </div>
               <div className="lb-info__cols">
                 <div>
-                  <h3 className="lb-info__title">Find us</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-info__title">Find us</h3>
                   <p>
                     {ADDRESS.street}
                     <br />
@@ -1406,7 +1406,7 @@ export default function LocalBusinessTemplate({
                   </p>
                 </div>
                 <div>
-                  <h3 className="lb-info__title">Hours</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="lb-info__title">Hours</h3>
                   <ul className="lb-hours">
                     {[1, 2, 3, 4, 5, 6, 0].map((i) => {
                       const h = HOURS[i];
@@ -1432,7 +1432,7 @@ export default function LocalBusinessTemplate({
       <footer className="lb-footer">
         <div className="lb-footer__top">
           <form className="lb-news" onSubmit={join}>
-            <h3>
+            <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>
               Tonight’s plates, <em>once a week</em>
             </h3>
             {joined ? (
@@ -1442,8 +1442,8 @@ export default function LocalBusinessTemplate({
                 <label className="lb-sr" htmlFor="lb-news-email">
                   Email
                 </label>
-                <input id="lb-news-email" type="email" required placeholder="Your email" autoComplete="email" />
-                <button type="submit" className="lb-btn lb-btn--accent">
+                <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} id="lb-news-email" type="email" required placeholder="Your email" autoComplete="email" />
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="submit" className="lb-btn lb-btn--accent">
                   Join
                 </button>
               </div>
@@ -1451,7 +1451,7 @@ export default function LocalBusinessTemplate({
           </form>
           <div className="lb-footer__cols">
             <div>
-              <h4>Visit</h4>
+              <h4 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>Visit</h4>
               <p>
                 {ADDRESS.street}
                 <br />
@@ -1459,7 +1459,7 @@ export default function LocalBusinessTemplate({
               </p>
             </div>
             <div>
-              <h4>Open</h4>
+              <h4 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>Open</h4>
               <p>
                 Tue to Thu, 5 pm to 11 pm
                 <br />
@@ -1469,7 +1469,7 @@ export default function LocalBusinessTemplate({
               </p>
             </div>
             <div>
-              <h4>Follow</h4>
+              <h4 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>Follow</h4>
               <ul>
                 {SOCIAL.map((s) => (
                   <li key={s}>

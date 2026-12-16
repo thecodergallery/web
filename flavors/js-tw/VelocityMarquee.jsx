@@ -81,7 +81,7 @@ export default function VelocityMarquee({
   return (
     <div
       ref={wrapRef}
-      style={{ color: 'var(--cg-fg, revert-layer)' }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }}
       className={`relative w-full overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] ${className}`}
     >
       <div ref={trackRef} className="flex w-max will-change-transform">

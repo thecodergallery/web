@@ -93,17 +93,23 @@ export default function ScrollTimeline({
       data-scroll-timeline=""
       className={`bg-[var(--st-bg)] text-[color:var(--st-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--st-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--st-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1080px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
         <header className="mx-auto flex max-w-[680px] flex-col items-center text-center">
           {eyebrow && (
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--st-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--st-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
+          >
             {title}
           </h2>
           {text && (
@@ -141,12 +147,18 @@ export default function ScrollTimeline({
                 className="rounded-[20px] border border-[color:var(--st-line)] bg-[var(--st-card)] px-6 pb-[22px] pt-5"
               >
                 <time
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-st-date
                   className="font-mono text-xs uppercase tracking-[0.08em] text-[color:var(--st-muted)]"
                 >
                   {e.date}
                 </time>
-                <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em]">{e.title}</h3>
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="mt-2 text-xl font-semibold tracking-[-0.015em]"
+                >
+                  {e.title}
+                </h3>
                 {e.text && <p className="mt-2 text-[15px] leading-[1.55] text-[color:var(--st-muted)]">{e.text}</p>}
               </div>
             </li>

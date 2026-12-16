@@ -289,6 +289,7 @@ export default function GlyphHero({
       className={`relative isolate flex min-h-[var(--gh-h,100svh)] items-center overflow-hidden bg-[var(--gh-bg)] text-[color:var(--gh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--gh-accent': `var(--cg-accent, ${accent})`,
         '--gh-h': height,
@@ -303,7 +304,10 @@ export default function GlyphHero({
             {eyebrow}
           </span>
         )}
-        <h1 className="mb-0 mt-[26px] text-[clamp(2.75rem,8.4cqi,6rem)] font-semibold leading-[0.96] tracking-[-0.045em] [text-wrap:balance]">
+        <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="mb-0 mt-[26px] text-[clamp(2.75rem,8.4cqi,6rem)] font-semibold leading-[0.96] tracking-[-0.045em] [text-wrap:balance]"
+        >
           {title}
         </h1>
         {text && (
@@ -332,6 +336,7 @@ export default function GlyphHero({
             onSubmit={submit}
           >
             <input
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] text-[color:inherit] outline-none placeholder:text-[color:var(--gh-muted)]"
               type="email"
               required
@@ -342,6 +347,7 @@ export default function GlyphHero({
               autoComplete="email"
             />
             <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="h-[46px] flex-none cursor-pointer rounded-full border-0 bg-[var(--gh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--gh-bg)] transition-colors duration-200 hover:bg-[var(--gh-accent)] hover:text-[#121210] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gh-accent)]"
               type="submit"
             >

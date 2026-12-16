@@ -55,7 +55,7 @@ export default function TiltCard({
   };
 
   return (
-    <div style={{ color: 'var(--cg-fg, revert-layer)' }} className={`inline-block [perspective:900px] ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }} className={`inline-block [perspective:900px] ${className}`}>
       <div
         ref={ref}
         data-active={active}

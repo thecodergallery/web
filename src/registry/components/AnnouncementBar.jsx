@@ -97,7 +97,7 @@ export default function AnnouncementBar({
       className={`announcement-bar ${className}`}
       data-theme={theme}
       data-closed={closed || undefined}
-      style={{ '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` }}
     >
       <div className="announcement-bar__clip">
         <div
@@ -115,7 +115,7 @@ export default function AnnouncementBar({
                 data-state={n === i ? 'on' : n === (i - 1 + messages.length) % messages.length ? 'out' : 'in'}
                 aria-hidden={n !== i}
               >
-                {m.tag && <span className="announcement-bar__tag">{m.tag}</span>}
+                {m.tag && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="announcement-bar__tag">{m.tag}</span>}
                 <span className="announcement-bar__text">{m.text}</span>
                 {m.linkLabel && (
                   <a className="announcement-bar__link" href={m.href || '#'} tabIndex={n === i ? 0 : -1}>
@@ -130,7 +130,7 @@ export default function AnnouncementBar({
           </div>
 
           {left !== null && (
-            <div
+            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="announcement-bar__count"
               aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}
             >
@@ -145,7 +145,7 @@ export default function AnnouncementBar({
           )}
 
           {dismissible && (
-            <button type="button" className="announcement-bar__close" onClick={close} aria-label="Close announcement">
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="announcement-bar__close" onClick={close} aria-label="Close announcement">
               <svg className="announcement-bar__close-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6l12 12 M18 6L6 18" />
               </svg>

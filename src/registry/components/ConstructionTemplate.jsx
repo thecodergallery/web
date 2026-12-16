@@ -158,25 +158,25 @@ export default function ConstructionTemplate({
   ];
 
   return (
-    <div ref={root} className={`build-template ${className}`} data-theme={theme} style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bt-accent': `var(--cg-accent, ${accent})` }}>
-      <div className="build-template__licence">
+    <div ref={root} className={`build-template ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bt-accent': `var(--cg-accent, ${accent})` }}>
+      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__licence">
         <span className="build-template__licence-text">Licensed and insured · Lic. CB-204417</span>
         <span className="build-template__licence-text">Mon to Sat, 7 am to 5 pm</span>
       </div>
       <div className="build-template__stripe" aria-hidden="true" />
 
       <header className="build-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
-        <a className="build-template__brand" href="#top">
+        <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__brand" href="#top">
           <span className="build-template__mark" aria-hidden="true">
             <span className="build-template__beam" />
             <span className="build-template__beam" />
           </span>
-          <span className="build-template__brand-name">{brand}</span>
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__brand-name">{brand}</span>
         </a>
         <nav className="build-template__links" aria-label="Main">
           {links.map((l, i) => (
             <a key={l.href} className="build-template__link" href={l.href} onClick={go}>
-              <span className="build-template__link-num">0{i + 1}</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__link-num">0{i + 1}</span>
               {l.label}
             </a>
           ))}
@@ -184,7 +184,7 @@ export default function ConstructionTemplate({
         <a className="build-template__nav-cta" href="#quote" onClick={go}>
           Get a quote
         </a>
-        <button
+        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           className="build-template__burger"
           type="button"
           aria-label={menu ? 'Close menu' : 'Open menu'}
@@ -206,11 +206,11 @@ export default function ConstructionTemplate({
           )}
           <div className="build-template__shade" aria-hidden="true" />
           <div className="build-template__hero-inner">
-            <span className="build-template__live">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__live">
               <span className="build-template__live-dot" aria-hidden="true" />
               Now on site: 6 projects across the county
             </span>
-            <h1 className="build-template__hero-title">
+            <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__hero-title">
               We build
               <br />
               what <span className="build-template__hero-accent">lasts.</span>
@@ -230,8 +230,8 @@ export default function ConstructionTemplate({
           <dl className="build-template__stats">
             {STATS.map((s, i) => (
               <div key={s.label} className="build-template__stat" style={{ '--bt-i': i }}>
-                <dt className="build-template__stat-label">{s.label}</dt>
-                <dd className="build-template__stat-value">{s.value}</dd>
+                <dt style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__stat-label">{s.label}</dt>
+                <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__stat-value">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -239,14 +239,14 @@ export default function ConstructionTemplate({
 
         <section id="services" className="build-template__section">
           <div className="build-template__head" data-reveal="">
-            <span className="build-template__tag">01 / Services</span>
-            <h2 className="build-template__title">One crew. Every trade.</h2>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">01 / Services</span>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__title">One crew. Every trade.</h2>
           </div>
           <div className="build-template__services">
             {SERVICES.map((s, i) => (
               <a key={s.name} className="build-template__service" href="#quote" data-reveal="">
-                <span className="build-template__service-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="build-template__service-name">{s.name}</h3>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__service-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__service-name">{s.name}</h3>
                 <p className="build-template__service-text">{s.text}</p>
                 <span className="build-template__service-arrow" aria-hidden="true">
                   ↗
@@ -259,12 +259,12 @@ export default function ConstructionTemplate({
         <section id="projects" className="build-template__projects">
           <div className="build-template__projects-head" data-reveal="">
             <div className="build-template__head">
-              <span className="build-template__tag">02 / Projects</span>
-              <h2 className="build-template__title">Built, signed off, lived in.</h2>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">02 / Projects</span>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__title">Built, signed off, lived in.</h2>
             </div>
             <div className="build-template__filters" role="tablist" aria-label="Project type">
               {KINDS.map((k) => (
-                <button
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={k}
                   className="build-template__filter"
                   type="button"
@@ -283,8 +283,8 @@ export default function ConstructionTemplate({
               <article key={p.name} className="build-template__project" style={{ '--bt-i': i }}>
                 <div className="build-template__photo" data-tone={p.tone} aria-hidden="true" />
                 <div className="build-template__project-meta">
-                  <span className="build-template__project-kind">{p.kind}</span>
-                  <h3 className="build-template__project-name">{p.name}</h3>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__project-kind">{p.kind}</span>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__project-name">{p.name}</h3>
                   <span className="build-template__project-facts">
                     {p.place} · {p.size} · {p.weeks}
                   </span>
@@ -295,13 +295,13 @@ export default function ConstructionTemplate({
 
           <div className="build-template__compare" data-reveal="" style={{ '--bt-split': `${split}%` }}>
             <div className="build-template__compare-after" aria-hidden="true">
-              <span className="build-template__compare-label">After</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__compare-label">After</span>
             </div>
             <div className="build-template__compare-before" aria-hidden="true">
-              <span className="build-template__compare-label">Before</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__compare-label">Before</span>
             </div>
             <span className="build-template__compare-handle" aria-hidden="true" />
-            <input
+            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="build-template__compare-range"
               type="range"
               min={0}
@@ -316,16 +316,16 @@ export default function ConstructionTemplate({
 
         <section id="process" className="build-template__section">
           <div className="build-template__head" data-reveal="">
-            <span className="build-template__tag">03 / How we build</span>
-            <h2 className="build-template__title">A schedule you can hold us to.</h2>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">03 / How we build</span>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__title">A schedule you can hold us to.</h2>
           </div>
           <ol className="build-template__timeline" data-reveal="">
             {TIMELINE.map((t, i) => (
               <li key={t.title} className="build-template__phase" style={{ '--bt-i': i }}>
-                <span className="build-template__phase-week">{t.week}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__phase-week">{t.week}</span>
                 <span className="build-template__phase-pin" aria-hidden="true" />
                 <div className="build-template__phase-body">
-                  <h3 className="build-template__phase-title">{t.title}</h3>
+                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__phase-title">{t.title}</h3>
                   <p className="build-template__phase-text">{t.text}</p>
                 </div>
               </li>
@@ -349,8 +349,8 @@ export default function ConstructionTemplate({
         <section id="quote" className="build-template__section">
           <div className="build-template__quote" data-reveal="">
             <div className="build-template__quote-copy">
-              <span className="build-template__tag">04 / Fixed quote</span>
-              <h2 className="build-template__title">Tell us what you want to build.</h2>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">04 / Fixed quote</span>
+              <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__title">Tell us what you want to build.</h2>
               <p className="build-template__muted">
                 Three quick steps. A site lead calls you within one working day to book a free visit.
               </p>
@@ -370,13 +370,13 @@ export default function ConstructionTemplate({
                       <span key={s} className="build-template__progress-step" data-on={step >= s || undefined} />
                     ))}
                   </div>
-                  <span className="build-template__step-label">Step {step + 1} of 3</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__step-label">Step {step + 1} of 3</span>
                   {step === 0 && (
                     <fieldset className="build-template__fieldset">
                       <legend className="build-template__legend">What are we building?</legend>
                       <div className="build-template__types">
                         {TYPES.map((t) => (
-                          <button
+                          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                             key={t}
                             className="build-template__type"
                             type="button"
@@ -394,7 +394,7 @@ export default function ConstructionTemplate({
                     <fieldset className="build-template__fieldset">
                       <legend className="build-template__legend">Rough budget</legend>
                       <output className="build-template__budget">${budget}k</output>
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="build-template__slider"
                         type="range"
                         min={20}
@@ -404,7 +404,7 @@ export default function ConstructionTemplate({
                         aria-label="Budget in thousands of dollars"
                         onChange={(e) => setBudget(Number(e.target.value))}
                       />
-                      <div className="build-template__slider-ends">
+                      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__slider-ends">
                         <span>$20k</span>
                         <span>$900k+</span>
                       </div>
@@ -413,14 +413,14 @@ export default function ConstructionTemplate({
                   {step === 2 && (
                     <fieldset className="build-template__fieldset">
                       <legend className="build-template__legend">Where can we reach you?</legend>
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="build-template__input"
                         name="name"
                         placeholder="Name"
                         required
                         autoComplete="name"
                       />
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="build-template__input"
                         name="phone"
                         type="tel"
@@ -428,7 +428,7 @@ export default function ConstructionTemplate({
                         required
                         autoComplete="tel"
                       />
-                      <input
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         className="build-template__input"
                         name="postcode"
                         placeholder="Site postcode"
@@ -439,11 +439,11 @@ export default function ConstructionTemplate({
                   )}
                   <div className="build-template__form-actions">
                     {step > 0 && (
-                      <button className="build-template__line-btn" type="button" onClick={() => setStep(step - 1)}>
+                      <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__line-btn" type="button" onClick={() => setStep(step - 1)}>
                         Back
                       </button>
                     )}
-                    <button className="build-template__btn" type="submit">
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__btn" type="submit">
                       {step < 2 ? 'Next' : 'Send request'}
                     </button>
                   </div>
@@ -457,10 +457,10 @@ export default function ConstructionTemplate({
       <footer className="build-template__footer">
         <div className="build-template__stripe" aria-hidden="true" />
         <div className="build-template__footer-inner">
-          <strong className="build-template__footer-brand">{brand}</strong>
+          <strong style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="build-template__footer-brand">{brand}</strong>
           <div className="build-template__footer-cols">
             <div className="build-template__footer-col">
-              <span className="build-template__tag">Yard</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">Yard</span>
               <p className="build-template__muted">
                 900 Industrial Way, Unit 4
                 <br />
@@ -468,7 +468,7 @@ export default function ConstructionTemplate({
               </p>
             </div>
             <div className="build-template__footer-col">
-              <span className="build-template__tag">Talk to us</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">Talk to us</span>
               <a className="build-template__footer-link" href="tel:+15550188300">
                 (555) 018-8300
               </a>
@@ -477,7 +477,7 @@ export default function ConstructionTemplate({
               </a>
             </div>
             <div className="build-template__footer-col">
-              <span className="build-template__tag">Pages</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__tag">Pages</span>
               {links.map((l) => (
                 <a key={l.href} className="build-template__footer-link" href={l.href}>
                   {l.label}
@@ -486,10 +486,10 @@ export default function ConstructionTemplate({
             </div>
           </div>
           <div className="build-template__footer-bottom">
-            <span className="build-template__small">
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__small">
               © {year} {brand}. Lic. CB-204417.
             </span>
-            <span className="build-template__small">Built to code. Built to last.</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="build-template__small">Built to code. Built to last.</span>
           </div>
         </div>
       </footer>

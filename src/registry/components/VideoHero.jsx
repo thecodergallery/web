@@ -19,7 +19,7 @@ export default function VideoHero({
   primaryHref = '#',
   secondaryLabel = 'See our projects',
   secondaryHref = '#',
-  images = [],
+  images = /** @type {(string | {src:string, focus?:string})[]} */ ([]),
   slideshow = false,
   interval = 5000,
   showControls = true,
@@ -46,6 +46,7 @@ export default function VideoHero({
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
   const count = images.length;
+  const image = images[slide % (count || 1)];
   useEffect(() => {
     if (count < 2 || !slideshow || paused || film) return;
     const timer = setInterval(() => setSlide(i => (i + 1) % count), Math.max(1, interval));
@@ -105,11 +106,12 @@ export default function VideoHero({
       className={`video-hero ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
     >
       <div className="video-hero__media" aria-hidden="true">
         {count ? (
-          <img className="video-hero__video" src={images[slide % count]} alt="" />
+          <img className="video-hero__video" src={typeof image === 'string' ? image : image.src}
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
         ) : src ? (
           <video
             ref={videoRef}
@@ -135,10 +137,10 @@ export default function VideoHero({
 
       <div className="video-hero__inner">
         <div className="video-hero__copy">
-          {eyebrow && <span className="video-hero__eyebrow">{eyebrow}</span>}
-          <h1 className="video-hero__title" aria-label={title}>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="video-hero__eyebrow">{eyebrow}</span>}
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__title" aria-label={title}>
             {words.map((w, i) => (
-              <span key={i} className="video-hero__word" aria-hidden="true" style={{ '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined }}>
+              <span key={i} className="video-hero__word" aria-hidden="true" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined }}>
                 {w}
               </span>
             ))}
@@ -157,7 +159,7 @@ export default function VideoHero({
               </a>
             )}
             {showControls && full && filmLabel && (
-              <button type="button" className="video-hero__film" onClick={() => setFilm(true)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__film" onClick={() => setFilm(true)}>
                 <span className="video-hero__film-icon" aria-hidden="true">
                   <svg className="video-hero__play" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5z" />
@@ -175,13 +177,13 @@ export default function VideoHero({
               {stats.map((s, i) => (
                 <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i }}>
                   <dt className="video-hero__stat-label">{s.label}</dt>
-                  <dd className="video-hero__stat-value">{s.value}</dd>
+                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__stat-value">{s.value}</dd>
                 </div>
               ))}
             </dl>
           )}
           {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
-          <button
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="video-hero__toggle"
             onClick={toggle}
@@ -225,7 +227,7 @@ export default function VideoHero({
             playsInline
             onClick={(e) => e.stopPropagation()}
           />
-          <button
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="video-hero__close"
             onClick={() => setFilm(false)}

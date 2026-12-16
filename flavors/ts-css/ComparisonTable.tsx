@@ -83,18 +83,18 @@ export default function ComparisonTable({
   }, []);
 
   return (
-    <section className={`comparison-table ${className}`} data-theme={theme} style={{ '--ct-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`comparison-table ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ct-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="comparison-table__inner">
         <header className="comparison-table__head">
-          {eyebrow && <span className="comparison-table__eyebrow">{eyebrow}</span>}
-          <h2 className="comparison-table__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="comparison-table__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="comparison-table__title">{title}</h2>
           {text && <p className="comparison-table__text">{text}</p>}
         </header>
         <div ref={ref} className="comparison-table__scroll" data-seen={seen || undefined}>
           <table className="comparison-table__table">
             <thead>
               <tr>
-                <th className="comparison-table__corner" scope="col">
+                <th style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="comparison-table__corner" scope="col">
                   <span>Feature</span>
                 </th>
                 {columns.map((c, i) => (

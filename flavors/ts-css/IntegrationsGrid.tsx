@@ -97,11 +97,11 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section className={`integrations-grid ${className}`} data-theme={theme} style={{ '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`integrations-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="integrations-grid__inner">
         <header className="integrations-grid__head">
-          {eyebrow && <span className="integrations-grid__eyebrow">{eyebrow}</span>}
-          <h2 className="integrations-grid__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="integrations-grid__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="integrations-grid__title">{title}</h2>
           {text && <p className="integrations-grid__text">{text}</p>}
           {linkLabel && (
             <a className="integrations-grid__link" href={linkHref}>
@@ -139,7 +139,7 @@ export default function IntegrationsGrid({
                   data-on={i === active || undefined}
                   aria-pressed={i === active}
                   aria-label={a.category ? `${a.name}, ${a.category}` : a.name}
-                  style={{ left: `${c * 20 + 10}%`, top: `${(r * 100 + 50) / 3}%`, '--t': a.color ?? TONES[i % TONES.length] } as CSSProperties}
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)', left: `${c * 20 + 10}%`, top: `${(r * 100 + 50) / 3}%`, '--t': a.color ?? TONES[i % TONES.length] } as CSSProperties}
                   onPointerEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
@@ -156,7 +156,7 @@ export default function IntegrationsGrid({
               <div>
                 <p className="integrations-grid__caption-name">
                   {current.name}
-                  {current.category && <span className="integrations-grid__caption-cat">{current.category}</span>}
+                  {current.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="integrations-grid__caption-cat">{current.category}</span>}
                 </p>
                 {current.text && <p className="integrations-grid__caption-text">{current.text}</p>}
               </div>

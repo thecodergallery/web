@@ -110,6 +110,7 @@ export default function AnnouncementBar({
       data-theme={theme}
       data-closed={closed || undefined}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--ab-bg': background || undefined,
         '--ab-fg': foreground || undefined,
         '--ab-accent': `var(--cg-accent, ${accent})`,
@@ -138,6 +139,7 @@ export default function AnnouncementBar({
               >
                 {m.tag && (
                   <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-ab-tag=""
                     className="flex-none p-[3px_9px] rounded-full bg-[var(--ab-accent)] text-[color:var(--ab-ink)] font-mono [font-size:11px] font-semibold tracking-[0.08em] uppercase"
                   >
@@ -168,6 +170,7 @@ export default function AnnouncementBar({
 
           {left !== null && (
             <div
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-ab-count=""
               className="flex items-center gap-[6px] flex-none font-mono [font-size:12px] tabular-nums"
               aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}
@@ -187,6 +190,7 @@ export default function AnnouncementBar({
 
           {dismissible && (
             <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               data-ab-close=""
               className="grid place-items-center flex-none w-[30px] h-[30px] p-0 border-0 rounded-full bg-transparent text-[color:var(--ab-muted)] cursor-pointer [transition:background-color_0.2s,color_0.2s]"

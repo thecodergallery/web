@@ -62,12 +62,12 @@ export default function StatsBand({
   }, [duration]);
 
   return (
-    <section ref={ref} className={`stats-band ${className}`} data-theme={theme} style={{ '--sb-accent': `var(--cg-accent, ${accent})` }}>
+    <section ref={ref} className={`stats-band ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--sb-accent': `var(--cg-accent, ${accent})` }}>
       <div className="stats-band__inner">
         <header className="stats-band__head">
           <div>
-            {eyebrow && <span className="stats-band__eyebrow">{eyebrow}</span>}
-            <h2 className="stats-band__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="stats-band__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__title">{title}</h2>
           </div>
           {text && <p className="stats-band__text">{text}</p>}
         </header>
@@ -77,9 +77,9 @@ export default function StatsBand({
             return (
               <div key={i} className="stats-band__stat">
                 <dt className="stats-band__label">{s.label}</dt>
-                <dd className="stats-band__value">
+                <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__value">
                   <span className="stats-band__sr">{format(s, s.value)}</span>
-                  <span className="stats-band__number" aria-hidden="true">
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__number" aria-hidden="true">
                     {format(s, s.value * p)}
                   </span>
                   {ticks > 0 && (

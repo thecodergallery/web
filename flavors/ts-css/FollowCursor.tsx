@@ -127,11 +127,11 @@ export default function FollowCursor({
       className={`follow-cursor ${className}`}
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
     >
       {children}
       <div ref={ringRef} className="follow-cursor__ring" aria-hidden="true">
-        <span ref={labelRef} className="follow-cursor__label" />
+        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={labelRef} className="follow-cursor__label" />
       </div>
       <div ref={dotRef} className="follow-cursor__dot" aria-hidden="true" />
     </div>

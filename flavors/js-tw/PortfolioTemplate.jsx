@@ -249,6 +249,7 @@ export default function PortfolioTemplate({
       className={`[container-type:inline-size] relative bg-[var(--fo-bg)] text-[color:var(--fo-fg)] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--fo-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -260,8 +261,15 @@ export default function PortfolioTemplate({
         data-scrolled={scrolled || undefined}
         data-open={menu || undefined}
       >
-        <a data-fo-brand="" className="text-inherit no-underline" href="#top" aria-label={brand}>
+        <a
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          data-fo-brand=""
+          className="text-inherit no-underline"
+          href="#top"
+          aria-label={brand}
+        >
           <span
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-fo-initials=""
             className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--fo-line)] rounded-full [font-family:var(--fo-serif)] [font-size:15px] italic [transition:background_0.3s_ease,color_0.3s_ease]"
           >
@@ -286,6 +294,7 @@ export default function PortfolioTemplate({
         >
           {links.map((l) => (
             <a
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               key={l.href}
               data-fo-link=""
               className="p-[8px_0] text-inherit [font-family:var(--fo-serif)] [font-size:34px] no-underline"
@@ -297,6 +306,7 @@ export default function PortfolioTemplate({
           ))}
         </nav>
         <button
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           data-fo-burger=""
           className="flex flex-col justify-center gap-[6px] w-[40px] h-[40px] ml-[auto] p-[0_10px] [border:1px_solid_var(--fo-line)] rounded-full bg-transparent cursor-pointer [box-sizing:border-box]"
           type="button"
@@ -314,10 +324,14 @@ export default function PortfolioTemplate({
         className="flex flex-col justify-end gap-[18px] mt-[-68px] p-[120px_clamp(16px,4cqi,48px)_clamp(28px,4cqi,56px)] [box-sizing:border-box]"
         style={{ minHeight: height }}
       >
-        <p className="m-0 text-[color:var(--fo-muted)] [font-family:var(--fo-serif)] [font-size:clamp(1.1rem,2.4cqi,1.5rem)] italic [animation:fo-fade_0.8s_ease_both]">
+        <p
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          className="m-0 text-[color:var(--fo-muted)] [font-family:var(--fo-serif)] [font-size:clamp(1.1rem,2.4cqi,1.5rem)] italic [animation:fo-fade_0.8s_ease_both]"
+        >
           Hello, I am
         </p>
         <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
           className="flex flex-col m-0 [font-size:clamp(3.6rem,19cqi,15rem)] font-extrabold leading-[0.84] tracking-[-0.06em]"
           aria-label={brand}
         >
@@ -353,6 +367,7 @@ export default function PortfolioTemplate({
           <p className="max-w-[30em] m-0 text-[color:var(--fo-muted)] [font-size:clamp(1.05rem,2cqi,1.3rem)] leading-[1.55]">
             A{' '}
             <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               className="inline-block text-[color:var(--fo-fg)] [font-family:var(--fo-serif)] italic [animation:fo-swap_0.6s_cubic-bezier(0.2,0.9,0.2,1)_both]"
               key={role}
             >
@@ -376,7 +391,10 @@ export default function PortfolioTemplate({
           <span className="text-[color:var(--fo-accent)] [font-size:12px] tracking-[0.12em] uppercase">
             01 / Selected work
           </span>
-          <h2 className="max-w-[14em] m-0 [font-family:var(--fo-serif)] [font-size:clamp(2rem,6cqi,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="max-w-[14em] m-0 [font-family:var(--fo-serif)] [font-size:clamp(2rem,6cqi,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em]"
+          >
             Things I made with good people.
           </h2>
         </div>
@@ -393,7 +411,12 @@ export default function PortfolioTemplate({
                   <span className="text-[color:var(--fo-accent)]">0{i + 1}</span>
                   <span>{w.year}</span>
                 </div>
-                <h3 className="m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-bold tracking-[-0.04em]">{w.name}</h3>
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-bold tracking-[-0.04em]"
+                >
+                  {w.name}
+                </h3>
                 <p className="m-0 text-[color:var(--fo-muted)] [font-size:14px]">
                   {w.kind} · {w.role}
                 </p>
@@ -451,6 +474,7 @@ export default function PortfolioTemplate({
           >
             {[...SKILLS_A, ...SKILLS_A].map((s, i) => (
               <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={i}
                 data-fo-skill=""
                 className="p-[12px_22px] [border:1px_solid_var(--fo-line)] rounded-full [font-family:var(--fo-serif)] [font-size:clamp(1.1rem,2.6cqi,1.6rem)] whitespace-nowrap"
@@ -468,6 +492,7 @@ export default function PortfolioTemplate({
           >
             {[...SKILLS_B, ...SKILLS_B].map((s, i) => (
               <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={i}
                 data-fo-skill=""
                 className="p-[12px_22px] [border:1px_solid_var(--fo-line)] rounded-full [font-family:var(--fo-serif)] [font-size:clamp(1.1rem,2.6cqi,1.6rem)] whitespace-nowrap"
@@ -486,7 +511,10 @@ export default function PortfolioTemplate({
             <span className="text-[color:var(--fo-accent)] [font-size:12px] tracking-[0.12em] uppercase">
               02 / Experience
             </span>
-            <h2 className="max-w-[14em] m-0 [font-family:var(--fo-serif)] [font-size:clamp(2rem,6cqi,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em]">
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="max-w-[14em] m-0 [font-family:var(--fo-serif)] [font-size:clamp(2rem,6cqi,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em]"
+            >
               Where I have been.
             </h2>
             <p className="m-0 text-[color:var(--fo-muted)] [font-size:15px] leading-[1.6]">
@@ -502,6 +530,7 @@ export default function PortfolioTemplate({
                 data-open={job === i || undefined}
               >
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-fo-job-head=""
                   className="relative grid grid-cols-[1fr_auto] gap-[4px_16px] w-full p-[22px_0] border-0 bg-transparent text-inherit [font:inherit] text-left cursor-pointer"
                   type="button"
@@ -521,6 +550,7 @@ export default function PortfolioTemplate({
                     {j.company}
                   </span>
                   <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-fo-job-role=""
                     className="[grid-column:1] text-[color:var(--fo-muted)] [font-family:var(--fo-serif)] [font-size:16px] italic"
                   >
@@ -554,7 +584,10 @@ export default function PortfolioTemplate({
           <span className="text-[color:var(--fo-accent)] [font-size:12px] tracking-[0.12em] uppercase">
             03 / Writing
           </span>
-          <h2 className="max-w-[14em] m-0 [font-family:var(--fo-serif)] [font-size:clamp(2rem,6cqi,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="max-w-[14em] m-0 [font-family:var(--fo-serif)] [font-size:clamp(2rem,6cqi,3.8rem)] font-normal leading-[1.04] tracking-[-0.02em]"
+          >
             Notes from the work.
           </h2>
         </div>
@@ -566,7 +599,10 @@ export default function PortfolioTemplate({
                 className="relative grid grid-cols-[1fr_auto] gap-[6px_16px] p-[24px_0] [border-bottom:1px_solid_var(--fo-line)] text-inherit no-underline [isolation:isolate]"
                 href="#writing"
               >
-                <span className="[font-family:var(--fo-serif)] [font-size:clamp(1.3rem,3.2cqi,1.9rem)] leading-[1.2]">
+                <span
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="[font-family:var(--fo-serif)] [font-size:clamp(1.3rem,3.2cqi,1.9rem)] leading-[1.2]"
+                >
                   {p.title}
                 </span>
                 <span className="[grid-column:1] text-[color:var(--fo-muted)] [font-size:13px]">
@@ -593,13 +629,20 @@ export default function PortfolioTemplate({
           <span className="text-[color:var(--fo-accent)] [font-size:12px] tracking-[0.12em] uppercase">
             04 / Contact
           </span>
-          <h2 className="m-0 [font-size:clamp(2.6rem,10cqi,7rem)] font-extrabold leading-[0.95] tracking-[-0.05em]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="m-0 [font-size:clamp(2.6rem,10cqi,7rem)] font-extrabold leading-[0.95] tracking-[-0.05em]"
+          >
             Have a project?{' '}
-            <span className="block text-[color:var(--fo-accent)] [font-family:var(--fo-serif)] font-normal italic tracking-[-0.02em]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="block text-[color:var(--fo-accent)] [font-family:var(--fo-serif)] font-normal italic tracking-[-0.02em]"
+            >
               Let us talk.
             </span>
           </h2>
           <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-fo-email=""
             className="inline-flex items-center gap-[14px] max-w-[100%] p-[10px_10px_10px_22px] [border:1px_solid_var(--fo-line)] rounded-full bg-[var(--fo-card)] text-inherit [font:inherit] cursor-pointer [transition:border-color_0.3s_ease] [box-sizing:border-box]"
             type="button"

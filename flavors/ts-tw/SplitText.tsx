@@ -69,7 +69,7 @@ export default function SplitText({
   const words = text.split(' ');
 
   return (
-    <Tag ref={ref} aria-label={text} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`m-0 ${className}`}>
+    <Tag ref={ref} aria-label={text} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`m-0 ${className}`}>
       {words.map((word, w) => (
         <span key={w} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">

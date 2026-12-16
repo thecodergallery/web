@@ -34,7 +34,7 @@ export default function Carousel({
       aria-label={label}
       tabIndex={0}
       className={'cg-carousel ' + className}
-      style={{
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
         background: theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)',
         color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
       }}
@@ -83,18 +83,18 @@ export default function Carousel({
       </div>
       {count > 1 && (
         <div className="cg-track" data-controls="">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous slide">
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" onClick={() => move(-1)} aria-label="Previous slide">
             ←
           </button>
           <span style={{ color: ink }}>
             {current + 1} / {count}
           </span>
           {autoplay && (
-            <button type="button" onClick={() => setPaused((v) => !v)}>
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" onClick={() => setPaused((v) => !v)}>
               {paused ? 'Resume' : 'Pause'}
             </button>
           )}
-          <button type="button" onClick={() => move(1)} aria-label="Next slide">
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" onClick={() => move(1)} aria-label="Next slide">
             →
           </button>
         </div>

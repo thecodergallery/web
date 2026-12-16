@@ -105,14 +105,14 @@ export default function StatsBand({
       data-stats-band=""
       className={`[container-type:inline-size] bg-[var(--sb-bg)] text-[color:var(--sb-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--sb-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--sb-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-sb-head="" className="grid gap-[20px] mb-[clamp(40px,6cqi,80px)]">
           <div>
-            {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sb-muted)]">{eyebrow}</span>}
-            <h2 className="max-w-[14em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sb-muted)]">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[14em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           </div>
           {text && <p className="max-w-[26em] m-0 text-[color:var(--sb-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
@@ -122,7 +122,7 @@ export default function StatsBand({
             return (
               <div key={i} className="flex flex-col-reverse justify-end gap-[14px] pt-[22px] [border-top:1px_solid_var(--sb-line)]">
                 <dt className="text-[color:var(--sb-muted)] [font-size:15px] leading-[1.4]">{s.label}</dt>
-                <dd className="flex flex-col gap-[18px] m-0">
+                <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="flex flex-col gap-[18px] m-0">
                   <span className="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap">{format(s, s.value)}</span>
                   <span
                     className="[font-size:clamp(2.5rem,6.4cqi,5rem)] font-semibold tabular-nums leading-none tracking-[-0.05em] whitespace-nowrap"

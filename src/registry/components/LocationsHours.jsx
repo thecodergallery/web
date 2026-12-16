@@ -114,11 +114,11 @@ export default function LocationsHours({
   const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
 
   return (
-    <section className={`locations-hours ${className}`} data-theme={theme} style={{ '--lh-accent': `var(--cg-accent, ${accent})` }}>
+    <section className={`locations-hours ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lh-accent': `var(--cg-accent, ${accent})` }}>
       <div className="locations-hours__inner">
         <header className="locations-hours__head">
-          {eyebrow && <span className="locations-hours__eyebrow">{eyebrow}</span>}
-          <h2 className="locations-hours__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="locations-hours__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="locations-hours__title">{title}</h2>
           {text && <p className="locations-hours__text">{text}</p>}
         </header>
 
@@ -184,7 +184,7 @@ export default function LocationsHours({
             {locations.length > 1 && (
               <div className="locations-hours__tabs" role="tablist" aria-label="Locations">
                 {locations.map((l, i) => (
-                  <button
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     key={l.name}
                     type="button"
                     role="tab"
@@ -204,7 +204,7 @@ export default function LocationsHours({
                 <span className="locations-hours__led" aria-hidden="true" />
                 {st ? st.text : 'Opening hours'}
               </div>
-              <h3 className="locations-hours__name">{loc.name}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="locations-hours__name">{loc.name}</h3>
               <p className="locations-hours__address">{loc.address}</p>
               {(loc.phone || loc.email) && (
                 <div className="locations-hours__contact">

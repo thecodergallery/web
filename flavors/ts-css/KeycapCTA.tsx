@@ -135,11 +135,11 @@ export default function KeycapCTA({
       ref={rootRef}
       className={`keycap-cta ${className}`}
       data-theme={theme}
-      style={{ '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
     >
       <div className="keycap-cta__inner">
-        {eyebrow && <span className="keycap-cta__eyebrow">{eyebrow}</span>}
-        <h2 className="keycap-cta__keys">
+        {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="keycap-cta__eyebrow">{eyebrow}</span>}
+        <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="keycap-cta__keys">
           <span className="keycap-cta__sr">{word}</span>
           {chars.map((c, i) =>
             c === ' ' ? (
@@ -168,7 +168,7 @@ export default function KeycapCTA({
           </span>
         </a>
         {keyboard && (
-          <p className="keycap-cta__hint" aria-hidden="true">
+          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="keycap-cta__hint" aria-hidden="true">
             {armed ? 'Now press Enter' : `or type ${letters.join(' ')} on your keyboard`}
           </p>
         )}

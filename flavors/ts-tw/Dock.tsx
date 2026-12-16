@@ -64,7 +64,7 @@ export default function Dock({
       className={`inline-flex h-[calc(var(--dock-base)_+_20px)] items-end gap-2.5 rounded-[22px] border border-white/10 bg-[rgba(23,29,36,0.7)] px-3 py-2.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)] backdrop-blur-[16px] ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
     >
       {items.map((item, i) => {
         const content = (
@@ -81,7 +81,7 @@ export default function Dock({
             {content}
           </a>
         ) : (
-          <button key={item.label || i} ref={setRef} type="button" className={ITEM} onClick={item.onClick} aria-label={item.label}>
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={item.label || i} ref={setRef} type="button" className={ITEM} onClick={item.onClick} aria-label={item.label}>
             {content}
           </button>
         );

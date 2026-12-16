@@ -163,6 +163,7 @@ export default function SignInPanel({
       className={`[container-type:inline-size] bg-[var(--si-bg)] text-[color:var(--si-fg)] ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--si-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -178,10 +179,14 @@ export default function SignInPanel({
             className="relative flex flex-col justify-between gap-[28px] min-h-[240px] p-[clamp(24px,4cqi,44px)] bg-[var(--si-accent)] text-[#121210] overflow-hidden"
           >
             <span
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
               data-si-brand=""
               className="relative z-[1] inline-flex items-center gap-[10px] [font-size:18px] font-bold tracking-[-0.03em]"
             >
-              <i aria-hidden="true" />
+              <i
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                aria-hidden="true"
+              />
               {brand}
             </span>
             <span
@@ -233,6 +238,7 @@ export default function SignInPanel({
                   <path d="M15 27l7 7 15-15" />
                 </svg>
                 <h2
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                   data-si-title=""
                   className="m-0 [font-size:clamp(1.8rem,3.6cqi,2.6rem)] font-semibold leading-[1.05] tracking-[-0.04em] [animation:sign-in-panel-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
@@ -244,6 +250,7 @@ export default function SignInPanel({
                     : `Welcome to ${brand}. Check your inbox to confirm your email.`}
                 </p>
                 <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   data-si-text-button=""
                   className="p-0 border-0 bg-transparent text-[color:var(--si-accent)] cursor-pointer"
@@ -267,6 +274,7 @@ export default function SignInPanel({
                     aria-hidden="true"
                   />
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     type="button"
                     data-si-tab=""
                     className="relative z-[1] p-[10px_12px] border-0 rounded-full bg-transparent text-[color:var(--si-muted)] cursor-pointer [transition:color_0.3s]"
@@ -276,6 +284,7 @@ export default function SignInPanel({
                     Sign in
                   </button>
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     type="button"
                     data-si-tab=""
                     className="relative z-[1] p-[10px_12px] border-0 rounded-full bg-transparent text-[color:var(--si-muted)] cursor-pointer [transition:color_0.3s]"
@@ -287,6 +296,7 @@ export default function SignInPanel({
                 </div>
 
                 <h2
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                   data-si-title=""
                   className="m-0 [font-size:clamp(1.8rem,3.6cqi,2.6rem)] font-semibold leading-[1.05] tracking-[-0.04em] [animation:sign-in-panel-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
                   key={mode}
@@ -299,6 +309,7 @@ export default function SignInPanel({
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-[10px]">
                       {providers.map((p) => (
                         <button
+                          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           key={p}
                           type="button"
                           data-si-provider=""
@@ -330,6 +341,7 @@ export default function SignInPanel({
                       <label className="flex flex-col gap-[8px]">
                         <span className="[font-size:14px] font-medium">Name</span>
                         <input
+                          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                           data-si-input=""
                           className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit outline-none [transition:border-color_0.2s,box-shadow_0.2s]"
                           type="text"
@@ -345,6 +357,7 @@ export default function SignInPanel({
                   <label className="flex flex-col gap-[8px]">
                     <span className="[font-size:14px] font-medium">Email</span>
                     <input
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-si-input=""
                       className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit outline-none [transition:border-color_0.2s,box-shadow_0.2s]"
                       type="email"
@@ -365,6 +378,7 @@ export default function SignInPanel({
                     </span>
                     <span data-si-password="" className="relative flex">
                       <input
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         data-si-input=""
                         className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[14px] bg-[var(--si-field)] text-inherit outline-none [transition:border-color_0.2s,box-shadow_0.2s]"
                         type={show ? 'text' : 'password'}
@@ -374,6 +388,7 @@ export default function SignInPanel({
                         onChange={set('password')}
                       />
                       <button
+                        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                         type="button"
                         data-si-eye=""
                         className="absolute top-[50%] right-[8px] grid place-items-center w-[36px] h-[36px] p-0 border-0 rounded-[10px] bg-transparent text-[color:var(--si-muted)] cursor-pointer [transform:translateY(-50%)]"
@@ -401,6 +416,7 @@ export default function SignInPanel({
                   </p>
 
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     data-si-submit=""
                     className="grid place-items-center h-[50px] mt-[4px] border-0 rounded-[14px] bg-[var(--si-accent)] text-[#121210] cursor-pointer [transition:transform_0.2s]"
                     type="submit"

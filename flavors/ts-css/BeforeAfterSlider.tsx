@@ -37,7 +37,7 @@ const clamp = (n: number) => Math.min(100, Math.max(0, n));
 
 function OldPage() {
   return (
-    <div className="before-after__old">
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="before-after__old">
       <div className="before-after__old-banner">WELCOME TO HARBOUR DENTAL!!</div>
       <div className="before-after__old-links">
         <u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Our Staff</u> | <u>Links</u> | <u>Contact</u>
@@ -62,7 +62,7 @@ function OldPage() {
 
 function NewPage() {
   return (
-    <div className="before-after__new">
+    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="before-after__new">
       <div className="before-after__new-nav">
         <b>Harbour</b>
         <span>Care</span>
@@ -171,11 +171,11 @@ export default function BeforeAfterSlider({
   };
 
   return (
-    <section className={`before-after ${className}`} data-theme={theme} style={{ '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`before-after ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="before-after__inner">
         <header className="before-after__head">
-          {eyebrow && <span className="before-after__eyebrow">{eyebrow}</span>}
-          <h2 className="before-after__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="before-after__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="before-after__title">{title}</h2>
           {text && <p className="before-after__text">{text}</p>}
         </header>
 
@@ -193,14 +193,14 @@ export default function BeforeAfterSlider({
           <div className="before-after__layer" data-before="">
             {before ? <img className="before-after__img" src={before} alt={beforeLabel} draggable={false} /> : <OldPage />}
           </div>
-          <span className="before-after__label" data-side="before" data-hide={pos < 14 || undefined}>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="before-after__label" data-side="before" data-hide={pos < 14 || undefined}>
             {beforeLabel}
           </span>
-          <span className="before-after__label" data-side="after" data-hide={pos > 86 || undefined}>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="before-after__label" data-side="after" data-hide={pos > 86 || undefined}>
             {afterLabel}
           </span>
           <div className="before-after__divider">
-            <button
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               className="before-after__handle"
               role="slider"

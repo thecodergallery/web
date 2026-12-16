@@ -68,7 +68,7 @@ export default function FAQStack({
       data-faq-stack=""
       className={`bg-[var(--fs-bg)] text-[color:var(--fs-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ '--fs-accent': `var(--cg-accent, ${accent})` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fs-accent': `var(--cg-accent, ${accent})` }}
     >
       <style>{STYLES}</style>
       <div
@@ -77,11 +77,18 @@ export default function FAQStack({
       >
         <header data-fs-head>
           {eyebrow && (
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--fs-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--fs-muted)]"
+            >
               {eyebrow}
             </span>
           )}
-          <h2 data-fs-title className="mt-[18px] font-semibold leading-none tracking-[-0.04em]">
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            data-fs-title
+            className="mt-[18px] font-semibold leading-none tracking-[-0.04em]"
+          >
             {title}
           </h2>
           {text && (
@@ -106,8 +113,12 @@ export default function FAQStack({
             const on = open.includes(i);
             return (
               <div key={i} data-fs-item className="border-b border-[color:var(--fs-line)]" data-open={on || undefined}>
-                <h3 className="m-0 [font:inherit]">
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="m-0 [font:inherit]"
+                >
                   <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     type="button"
                     className="group flex w-full cursor-pointer items-center gap-[18px] border-0 bg-transparent px-0 py-6 text-left font-[inherit] text-[clamp(1.0625rem,1.8cqi,1.3125rem)] font-medium tracking-[-0.01em] text-inherit focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fs-accent)]"
                     id={`${id}-q${i}`}
@@ -116,6 +127,7 @@ export default function FAQStack({
                     onClick={() => toggle(i)}
                   >
                     <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-fs-num
                       className="w-[2.2em] flex-none font-mono text-[0.7em] tracking-[0.06em] text-[color:var(--fs-muted)] transition-colors duration-300"
                     >

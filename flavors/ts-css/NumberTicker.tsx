@@ -63,7 +63,7 @@ export default function NumberTicker({
   let digitFromEnd = chars.filter((c) => c >= '0' && c <= '9').length;
 
   return (
-    <span ref={ref} style={{ color: 'var(--cg-fg, revert-layer)' }} className={`number-ticker ${className}`} role="img" aria-label={`${sign}${prefix}${text}${suffix}`}>
+    <span ref={ref} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`number-ticker ${className}`} role="img" aria-label={`${sign}${prefix}${text}${suffix}`}>
       <span aria-hidden="true">{sign + prefix}</span>
       {chars.map((ch, i) => {
         const key = chars.length - i; // keyed from the right, so reels survive a change in length

@@ -27,7 +27,7 @@ export interface VideoHeroProps {
   secondaryLabel?: string;
   secondaryHref?: string;
   /** The background video (mp4 or webm), muted and looping. Empty plays the moving light. */
-  images?: string[];
+  images?: (string | { src: string; focus?: string })[];
   slideshow?: boolean;
   interval?: number;
   showControls?: boolean;
@@ -86,6 +86,7 @@ export default function VideoHero({
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
   const count = images.length;
+  const image = images[slide % (count || 1)];
   useEffect(() => {
     if (count < 2 || !slideshow || paused || film) return;
     const timer = setInterval(() => setSlide(i => (i + 1) % count), Math.max(1, interval));
@@ -145,11 +146,12 @@ export default function VideoHero({
       className={`video-hero ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
     >
       <div className="video-hero__media" aria-hidden="true">
         {count ? (
-          <img className="video-hero__video" src={images[slide % count]} alt="" />
+          <img className="video-hero__video" src={typeof image === 'string' ? image : image.src}
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
         ) : src ? (
           <video ref={videoRef} className="video-hero__video" src={src} poster={poster || undefined} autoPlay muted loop playsInline />
         ) : (
@@ -166,10 +168,10 @@ export default function VideoHero({
 
       <div className="video-hero__inner">
         <div className="video-hero__copy">
-          {eyebrow && <span className="video-hero__eyebrow">{eyebrow}</span>}
-          <h1 className="video-hero__title" aria-label={title}>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="video-hero__eyebrow">{eyebrow}</span>}
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__title" aria-label={title}>
             {words.map((w, i) => (
-              <span key={i} className="video-hero__word" aria-hidden="true" style={{ '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined } as CSSProperties}>
+              <span key={i} className="video-hero__word" aria-hidden="true" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined } as CSSProperties}>
                 {w}
               </span>
             ))}
@@ -188,7 +190,7 @@ export default function VideoHero({
               </a>
             )}
             {showControls && full && filmLabel && (
-              <button type="button" className="video-hero__film" onClick={() => setFilm(true)}>
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__film" onClick={() => setFilm(true)}>
                 <span className="video-hero__film-icon" aria-hidden="true">
                   <svg className="video-hero__play" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5z" />
@@ -206,13 +208,13 @@ export default function VideoHero({
               {stats.map((s, i) => (
                 <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i } as CSSProperties}>
                   <dt className="video-hero__stat-label">{s.label}</dt>
-                  <dd className="video-hero__stat-value">{s.value}</dd>
+                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__stat-value">{s.value}</dd>
                 </div>
               ))}
             </dl>
           )}
           {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
-          <button type="button" className="video-hero__toggle" onClick={toggle} aria-label={paused ? 'Play background' : 'Pause background'}>
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__toggle" onClick={toggle} aria-label={paused ? 'Play background' : 'Pause background'}>
             <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
               <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
               <circle ref={ringRef} className="video-hero__ring-fill" data-scene={!!count || !src || undefined} cx="24" cy="24" r="22" pathLength={1} />
@@ -228,7 +230,7 @@ export default function VideoHero({
       {film && full && (
         <div className="video-hero__player" role="dialog" aria-modal="true" aria-label={filmLabel} onClick={() => setFilm(false)}>
           <video ref={filmRef} className="video-hero__player-video" src={full} poster={poster || undefined} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} />
-          <button type="button" className="video-hero__close" onClick={() => setFilm(false)} aria-label="Close the film">
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__close" onClick={() => setFilm(false)} aria-label="Close the film">
             <svg className="video-hero__close-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 6l12 12 M18 6L6 18" />
             </svg>

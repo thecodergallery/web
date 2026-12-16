@@ -47,6 +47,7 @@ export default function Dock({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         background: 'var(--cg-bg, rgba(23,29,36,0.7))',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--dock-base': `${baseSize}px`,
@@ -75,6 +76,7 @@ export default function Dock({
           </a>
         ) : (
           <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             key={item.label || i}
             ref={setRef}
             type="button"

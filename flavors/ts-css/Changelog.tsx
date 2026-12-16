@@ -147,16 +147,16 @@ export default function Changelog({
   }, [releases.length]);
 
   return (
-    <section className={`changelog ${className}`} data-theme={theme} style={{ '--cl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section className={`changelog ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="changelog__inner">
         <header className="changelog__head">
-          {eyebrow && <span className="changelog__eyebrow">{eyebrow}</span>}
-          <h2 className="changelog__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="changelog__title">{title}</h2>
           {text && <p className="changelog__text">{text}</p>}
           {filters && (
             <div className="changelog__filters" role="group" aria-label="Show changes">
               {(['all', 'new', 'improved', 'fixed'] as const).map((k) => (
-                <button key={k} type="button" className="changelog__pill" data-kind={k} aria-pressed={k === kind} onClick={() => setKind(k)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={k} type="button" className="changelog__pill" data-kind={k} aria-pressed={k === kind} onClick={() => setKind(k)}>
                   {k === 'all' ? 'All' : LABEL[k]}
                 </button>
               ))}
@@ -170,7 +170,7 @@ export default function Changelog({
               <ol className="changelog__nav-list">
                 {releases.map((r, i) => (
                   <li key={r.version}>
-                    <button
+                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       type="button"
                       className="changelog__nav-item"
                       aria-current={i === current || undefined}
@@ -179,7 +179,7 @@ export default function Changelog({
                         if (el) scrollToEl(el);
                       }}
                     >
-                      <span className="changelog__nav-version">v{r.version}</span>
+                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__nav-version">v{r.version}</span>
                       <span className="changelog__nav-date">{r.date}</span>
                     </button>
                   </li>
@@ -202,18 +202,18 @@ export default function Changelog({
                   className="changelog__release"
                 >
                   <div className="changelog__release-head">
-                    <span className="changelog__version" data-latest={i === 0 || undefined}>
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__version" data-latest={i === 0 || undefined}>
                       v{r.version}
                     </span>
                     <time className="changelog__date">{r.date}</time>
                   </div>
-                  {r.title && <h3 className="changelog__release-title">{r.title}</h3>}
+                  {r.title && <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="changelog__release-title">{r.title}</h3>}
                   {r.summary && <p className="changelog__summary">{r.summary}</p>}
                   {list.length > 0 ? (
                     <ul className="changelog__changes" key={kind}>
                       {list.map((c, k) => (
                         <li key={k} className="changelog__change" style={{ '--k': k } as CSSProperties}>
-                          <span className="changelog__badge" data-type={c.type}>
+                          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__badge" data-type={c.type}>
                             {LABEL[c.type]}
                           </span>
                           <span>{c.text}</span>

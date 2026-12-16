@@ -86,12 +86,12 @@ export default function TestimonialColumns({
     <section ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}
-      style={{ '--tc-columns': count, '--tc-accent': `var(--cg-accent, ${accent})`, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` }}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--tc-columns': count, '--tc-accent': `var(--cg-accent, ${accent})`, '--tc-turn': `${Math.max(6, duration)}s`, '--tc-wall': `${wallHeight}px` }}
     >
       <div className="testimonial-columns__inner">
         <header className="testimonial-columns__head">
-          {eyebrow && <span className="testimonial-columns__eyebrow">{eyebrow}</span>}
-          <h2 className="testimonial-columns__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="testimonial-columns__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="testimonial-columns__title">{title}</h2>
           {text && <p className="testimonial-columns__text">{text}</p>}
         </header>
         <div className="testimonial-columns__wall">

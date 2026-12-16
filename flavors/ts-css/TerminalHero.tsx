@@ -119,7 +119,7 @@ export default function TerminalHero({
     <section
       className={`terminal-hero ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
     >
       <div className="terminal-hero__inner">
         <div className="terminal-hero__copy">
@@ -129,7 +129,7 @@ export default function TerminalHero({
               {eyebrow}
             </span>
           )}
-          <h1 className="terminal-hero__title">{title}</h1>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="terminal-hero__title">{title}</h1>
           {text && <p className="terminal-hero__text">{text}</p>}
           <div className="terminal-hero__actions">
             {primaryLabel && (
@@ -150,7 +150,7 @@ export default function TerminalHero({
         </div>
 
         <div className="terminal-hero__stage">
-          <div ref={termRef} className="terminal-hero__term">
+          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="terminal-hero__term">
             <div className="terminal-hero__bar">
               <span className="terminal-hero__lights" aria-hidden="true">
                 <i />

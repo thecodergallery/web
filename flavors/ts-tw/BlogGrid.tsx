@@ -170,7 +170,7 @@ export default function BlogGrid({
   const grid = big ? rest : shown;
 
   const meta = (p: Post) => (
-    <span className="flex flex-wrap items-center gap-[6px_14px] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--bl-muted)]">
+    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex flex-wrap items-center gap-[6px_14px] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--bl-muted)]">
       {p.category && (
         <span data-bl-cat="" className="inline-flex items-center gap-[7px] text-[color:var(--bl-fg)]">
           {p.category}
@@ -186,14 +186,14 @@ export default function BlogGrid({
       data-blog-grid=""
       className={`[container-type:inline-size] bg-[var(--bl-bg)] text-[color:var(--bl-fg)] ${className}`}
       data-theme={theme}
-      style={{ '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-wrap items-end justify-between gap-[20px] mb-[28px]">
           <div>
-            {eyebrow && <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bl-muted)]">{eyebrow}</span>}
-            <h2 className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bl-muted)]">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
             {text && <p className="max-w-[28em] m-[16px_0_0] text-[color:var(--bl-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {allLabel && (
@@ -211,7 +211,7 @@ export default function BlogGrid({
         {filters && cats.length > 1 && (
           <div className="flex flex-wrap gap-[8px] mb-[clamp(24px,3cqi,36px)]" role="group" aria-label="Filter by category">
             {['All', ...cats].map((c) => (
-              <button
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c}
                 type="button"
                 data-bl-pill=""
@@ -238,7 +238,7 @@ export default function BlogGrid({
               </div>
               <div className="flex flex-col justify-center gap-[16px] p-[4px_6px_10px]">
                 {meta(big.p)}
-                <h3 className="m-0 [font-size:clamp(1.6rem,3.6cqi,2.6rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{big.p.title}</h3>
+                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.6rem,3.6cqi,2.6rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{big.p.title}</h3>
                 {big.p.excerpt && <p className="max-w-[32em] m-0 text-[color:var(--bl-muted)] [font-size:16px] leading-[1.55]">{big.p.excerpt}</p>}
                 {big.p.author && (
                   <span data-bl-author="" className="flex items-center gap-[10px] [font-size:14px]">
@@ -258,7 +258,7 @@ export default function BlogGrid({
                       <Cover post={p} index={i} />
                     </div>
                     {meta(p)}
-                    <h3
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                       data-bl-card-title=""
                       className="m-0 [font-size:20px] font-semibold leading-[1.25] tracking-[-0.02em] [background-image:var(--cg-decoration, linear-gradient(currentColor,currentColor))] [background-repeat:no-repeat] [background-position:0_100%] [background-size:0_1px] [transition:background-size_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
                     >

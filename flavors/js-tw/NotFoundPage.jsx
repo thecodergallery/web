@@ -86,6 +86,7 @@ export default function NotFoundPage({
       className={`[container-type:inline-size] flex items-center bg-[var(--nf-bg)] text-[color:var(--nf-fg)] overflow-hidden ${className}`}
       data-theme={theme}
       style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--nf-accent': `var(--cg-accent, ${accent})`,
         minHeight: height,
@@ -145,7 +146,10 @@ export default function NotFoundPage({
           </span>
         </p>
 
-        <h1 className="max-w-[14em] m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+        <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="max-w-[14em] m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
+        >
           {title}
         </h1>
         {text && (
@@ -171,6 +175,7 @@ export default function NotFoundPage({
               <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
             </svg>
             <input
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-nf-input=""
               className="flex-1 min-w-[0] p-[10px_6px] border-0 bg-transparent text-inherit outline-none"
               type="search"
@@ -179,6 +184,7 @@ export default function NotFoundPage({
               aria-label={searchPlaceholder}
             />
             <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               data-nf-go=""
               className="flex-none p-[10px_18px] border-0 rounded-full bg-[var(--nf-soft)] text-inherit cursor-pointer"
               type="submit"
@@ -204,7 +210,10 @@ export default function NotFoundPage({
 
         {links.length > 0 && (
           <nav className="flex flex-col items-center gap-[12px] mt-[clamp(36px,6cqi,56px)]" aria-label={linksLabel}>
-            <span className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nf-muted)]">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nf-muted)]"
+            >
               {linksLabel}
             </span>
             <ul className="flex flex-wrap justify-center gap-[4px_20px] m-0 p-0 list-none">
