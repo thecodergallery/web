@@ -165,7 +165,8 @@
         },
         {
           "path": "registry/components/TerminalHero/TerminalHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TerminalHero/TerminalHero.css"
         }
       ]
     },
@@ -187,7 +188,8 @@
         },
         {
           "path": "registry/components/TerminalHero/TerminalHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TerminalHero/TerminalHero.css"
         }
       ]
     },
@@ -245,7 +247,8 @@
         },
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/DepartureBoardHero/DepartureBoardHero.css"
         }
       ]
     },
@@ -267,7 +270,8 @@
         },
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/DepartureBoardHero/DepartureBoardHero.css"
         }
       ]
     },
@@ -325,7 +329,8 @@
         },
         {
           "path": "registry/components/GlyphHero/GlyphHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GlyphHero/GlyphHero.css"
         }
       ]
     },
@@ -347,7 +352,8 @@
         },
         {
           "path": "registry/components/GlyphHero/GlyphHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GlyphHero/GlyphHero.css"
         }
       ]
     },
@@ -405,7 +411,8 @@
         },
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ProductRevealHero/ProductRevealHero.css"
         }
       ]
     },
@@ -427,7 +434,8 @@
         },
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ProductRevealHero/ProductRevealHero.css"
         }
       ]
     },
@@ -485,7 +493,8 @@
         },
         {
           "path": "registry/components/ContourCTA/ContourCTA.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ContourCTA/ContourCTA.css"
         }
       ]
     },
@@ -507,7 +516,8 @@
         },
         {
           "path": "registry/components/ContourCTA/ContourCTA.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ContourCTA/ContourCTA.css"
         }
       ]
     },
@@ -565,7 +575,8 @@
         },
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/KeycapCTA/KeycapCTA.css"
         }
       ]
     },
@@ -587,7 +598,8 @@
         },
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/KeycapCTA/KeycapCTA.css"
         }
       ]
     },
@@ -645,7 +657,8 @@
         },
         {
           "path": "registry/components/OrbitHero/OrbitHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/OrbitHero/OrbitHero.css"
         }
       ]
     },
@@ -667,7 +680,8 @@
         },
         {
           "path": "registry/components/OrbitHero/OrbitHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/OrbitHero/OrbitHero.css"
         }
       ]
     },
@@ -725,7 +739,8 @@
         },
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BentoFeatures/BentoFeatures.css"
         }
       ]
     },
@@ -747,7 +762,8 @@
         },
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BentoFeatures/BentoFeatures.css"
         }
       ]
     },
@@ -805,7 +821,8 @@
         },
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/OdometerPricing/OdometerPricing.css"
         }
       ]
     },
@@ -827,7 +844,8 @@
         },
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/OdometerPricing/OdometerPricing.css"
         }
       ]
     },
@@ -885,7 +903,8 @@
         },
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TestimonialColumns/TestimonialColumns.css"
         }
       ]
     },
@@ -907,7 +926,8 @@
         },
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TestimonialColumns/TestimonialColumns.css"
         }
       ]
     },
@@ -965,7 +985,8 @@
         },
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ScrollTimeline/ScrollTimeline.css"
         }
       ]
     },
@@ -987,7 +1008,8 @@
         },
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ScrollTimeline/ScrollTimeline.css"
         }
       ]
     },
@@ -1045,7 +1067,8 @@
         },
         {
           "path": "registry/components/FAQStack/FAQStack.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/FAQStack/FAQStack.css"
         }
       ]
     },
@@ -1067,7 +1090,8 @@
         },
         {
           "path": "registry/components/FAQStack/FAQStack.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/FAQStack/FAQStack.css"
         }
       ]
     },
@@ -1125,7 +1149,8 @@
         },
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/MorphingNavbar/MorphingNavbar.css"
         }
       ]
     },
@@ -1147,7 +1172,8 @@
         },
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/MorphingNavbar/MorphingNavbar.css"
         }
       ]
     },
@@ -1205,7 +1231,8 @@
         },
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/WordmarkFooter/WordmarkFooter.css"
         }
       ]
     },
@@ -1227,7 +1254,8 @@
         },
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/WordmarkFooter/WordmarkFooter.css"
         }
       ]
     },
@@ -1285,7 +1313,8 @@
         },
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LogoMarquee/LogoMarquee.css"
         }
       ]
     },
@@ -1307,7 +1336,8 @@
         },
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LogoMarquee/LogoMarquee.css"
         }
       ]
     },
@@ -1365,7 +1395,8 @@
         },
         {
           "path": "registry/components/StatsBand/StatsBand.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/StatsBand/StatsBand.css"
         }
       ]
     },
@@ -1387,7 +1418,8 @@
         },
         {
           "path": "registry/components/StatsBand/StatsBand.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/StatsBand/StatsBand.css"
         }
       ]
     },
@@ -1445,7 +1477,8 @@
         },
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/FeatureTabs/FeatureTabs.css"
         }
       ]
     },
@@ -1467,7 +1500,8 @@
         },
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/FeatureTabs/FeatureTabs.css"
         }
       ]
     },
@@ -1525,7 +1559,8 @@
         },
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ComparisonTable/ComparisonTable.css"
         }
       ]
     },
@@ -1547,7 +1582,8 @@
         },
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ComparisonTable/ComparisonTable.css"
         }
       ]
     },
@@ -1605,7 +1641,8 @@
         },
         {
           "path": "registry/components/ContactSection/ContactSection.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ContactSection/ContactSection.css"
         }
       ]
     },
@@ -1627,7 +1664,8 @@
         },
         {
           "path": "registry/components/ContactSection/ContactSection.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ContactSection/ContactSection.css"
         }
       ]
     },
@@ -1685,7 +1723,8 @@
         },
         {
           "path": "registry/components/TeamGrid/TeamGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TeamGrid/TeamGrid.css"
         }
       ]
     },
@@ -1707,7 +1746,8 @@
         },
         {
           "path": "registry/components/TeamGrid/TeamGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TeamGrid/TeamGrid.css"
         }
       ]
     },
@@ -1765,7 +1805,8 @@
         },
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/CaseStudyShowcase/CaseStudyShowcase.css"
         }
       ]
     },
@@ -1787,7 +1828,8 @@
         },
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/CaseStudyShowcase/CaseStudyShowcase.css"
         }
       ]
     },
@@ -1845,7 +1887,8 @@
         },
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BeforeAfterSlider/BeforeAfterSlider.css"
         }
       ]
     },
@@ -1867,7 +1910,8 @@
         },
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BeforeAfterSlider/BeforeAfterSlider.css"
         }
       ]
     },
@@ -1925,7 +1969,8 @@
         },
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/IntegrationsGrid/IntegrationsGrid.css"
         }
       ]
     },
@@ -1947,7 +1992,8 @@
         },
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/IntegrationsGrid/IntegrationsGrid.css"
         }
       ]
     },
@@ -2005,7 +2051,8 @@
         },
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/NewsletterSignup/NewsletterSignup.css"
         }
       ]
     },
@@ -2027,7 +2074,8 @@
         },
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/NewsletterSignup/NewsletterSignup.css"
         }
       ]
     },
@@ -2085,7 +2133,8 @@
         },
         {
           "path": "registry/components/BlogGrid/BlogGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BlogGrid/BlogGrid.css"
         }
       ]
     },
@@ -2107,7 +2156,8 @@
         },
         {
           "path": "registry/components/BlogGrid/BlogGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BlogGrid/BlogGrid.css"
         }
       ]
     },
@@ -2165,7 +2215,8 @@
         },
         {
           "path": "registry/components/Changelog/Changelog.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Changelog/Changelog.css"
         }
       ]
     },
@@ -2187,7 +2238,8 @@
         },
         {
           "path": "registry/components/Changelog/Changelog.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Changelog/Changelog.css"
         }
       ]
     },
@@ -2245,7 +2297,8 @@
         },
         {
           "path": "registry/components/SignInPanel/SignInPanel.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SignInPanel/SignInPanel.css"
         }
       ]
     },
@@ -2267,7 +2320,8 @@
         },
         {
           "path": "registry/components/SignInPanel/SignInPanel.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SignInPanel/SignInPanel.css"
         }
       ]
     },
@@ -2325,7 +2379,8 @@
         },
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.css"
         }
       ]
     },
@@ -2347,7 +2402,8 @@
         },
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.css"
         }
       ]
     },
@@ -2405,7 +2461,8 @@
         },
         {
           "path": "registry/components/BookingWidget/BookingWidget.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BookingWidget/BookingWidget.css"
         }
       ]
     },
@@ -2427,7 +2484,8 @@
         },
         {
           "path": "registry/components/BookingWidget/BookingWidget.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BookingWidget/BookingWidget.css"
         }
       ]
     },
@@ -2485,7 +2543,8 @@
         },
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/RestaurantMenu/RestaurantMenu.css"
         }
       ]
     },
@@ -2507,7 +2566,8 @@
         },
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/RestaurantMenu/RestaurantMenu.css"
         }
       ]
     },
@@ -2565,7 +2625,8 @@
         },
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GalleryMasonry/GalleryMasonry.css"
         }
       ]
     },
@@ -2587,7 +2648,8 @@
         },
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GalleryMasonry/GalleryMasonry.css"
         }
       ]
     },
@@ -2645,7 +2707,8 @@
         },
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/NotFoundPage/NotFoundPage.css"
         }
       ]
     },
@@ -2667,7 +2730,8 @@
         },
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/NotFoundPage/NotFoundPage.css"
         }
       ]
     },
@@ -2725,7 +2789,8 @@
         },
         {
           "path": "registry/components/CookieBanner/CookieBanner.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/CookieBanner/CookieBanner.css"
         }
       ]
     },
@@ -2747,7 +2812,8 @@
         },
         {
           "path": "registry/components/CookieBanner/CookieBanner.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/CookieBanner/CookieBanner.css"
         }
       ]
     },
@@ -2805,7 +2871,8 @@
         },
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ServicesGrid/ServicesGrid.css"
         }
       ]
     },
@@ -2827,7 +2894,8 @@
         },
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ServicesGrid/ServicesGrid.css"
         }
       ]
     },
@@ -2885,7 +2953,8 @@
         },
         {
           "path": "registry/components/LocationsHours/LocationsHours.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LocationsHours/LocationsHours.css"
         }
       ]
     },
@@ -2907,7 +2976,8 @@
         },
         {
           "path": "registry/components/LocationsHours/LocationsHours.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LocationsHours/LocationsHours.css"
         }
       ]
     },
@@ -2965,7 +3035,8 @@
         },
         {
           "path": "registry/components/VideoHero/VideoHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/VideoHero/VideoHero.css"
         }
       ]
     },
@@ -2987,7 +3058,8 @@
         },
         {
           "path": "registry/components/VideoHero/VideoHero.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/VideoHero/VideoHero.css"
         }
       ]
     },
@@ -3045,7 +3117,8 @@
         },
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/AnnouncementBar/AnnouncementBar.css"
         }
       ]
     },
@@ -3067,7 +3140,8 @@
         },
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/AnnouncementBar/AnnouncementBar.css"
         }
       ]
     },
@@ -3125,7 +3199,8 @@
         },
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SaasTemplate/SaasTemplate.css"
         }
       ]
     },
@@ -3147,7 +3222,8 @@
         },
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SaasTemplate/SaasTemplate.css"
         }
       ]
     },
@@ -3166,6 +3242,11 @@
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.jsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SaasTemplate/SaasTemplate.css",
+          "type": "registry:file",
+          "target": "@components/SaasTemplate/SaasTemplate.css"
         }
       ]
     },
@@ -3184,6 +3265,11 @@
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/components/SaasTemplate/SaasTemplate.css",
+          "type": "registry:file",
+          "target": "@components/SaasTemplate/SaasTemplate.css"
         }
       ]
     },
@@ -3205,7 +3291,8 @@
         },
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/AgencyTemplate/AgencyTemplate.css"
         }
       ]
     },
@@ -3227,7 +3314,8 @@
         },
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/AgencyTemplate/AgencyTemplate.css"
         }
       ]
     },
@@ -3285,7 +3373,8 @@
         },
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LocalBusinessTemplate/LocalBusinessTemplate.css"
         }
       ]
     },
@@ -3307,7 +3396,8 @@
         },
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LocalBusinessTemplate/LocalBusinessTemplate.css"
         }
       ]
     },
@@ -3365,7 +3455,8 @@
         },
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LawFirmTemplate/LawFirmTemplate.css"
         }
       ]
     },
@@ -3387,7 +3478,8 @@
         },
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LawFirmTemplate/LawFirmTemplate.css"
         }
       ]
     },
@@ -3445,7 +3537,8 @@
         },
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/DentalClinicTemplate/DentalClinicTemplate.css"
         }
       ]
     },
@@ -3467,7 +3560,8 @@
         },
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/DentalClinicTemplate/DentalClinicTemplate.css"
         }
       ]
     },
@@ -3525,7 +3619,8 @@
         },
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ConstructionTemplate/ConstructionTemplate.css"
         }
       ]
     },
@@ -3547,7 +3642,8 @@
         },
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ConstructionTemplate/ConstructionTemplate.css"
         }
       ]
     },
@@ -3605,7 +3701,8 @@
         },
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/PortfolioTemplate/PortfolioTemplate.css"
         }
       ]
     },
@@ -3627,7 +3724,8 @@
         },
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/PortfolioTemplate/PortfolioTemplate.css"
         }
       ]
     },
@@ -3685,7 +3783,8 @@
         },
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LiquidGradient/LiquidGradient.css"
         }
       ]
     },
@@ -3707,7 +3806,8 @@
         },
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/LiquidGradient/LiquidGradient.css"
         }
       ]
     },
@@ -3765,7 +3865,8 @@
         },
         {
           "path": "registry/components/ParticleField/ParticleField.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ParticleField/ParticleField.css"
         }
       ]
     },
@@ -3787,7 +3888,8 @@
         },
         {
           "path": "registry/components/ParticleField/ParticleField.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ParticleField/ParticleField.css"
         }
       ]
     },
@@ -3845,7 +3947,8 @@
         },
         {
           "path": "registry/components/GridBeams/GridBeams.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GridBeams/GridBeams.css"
         }
       ]
     },
@@ -3867,7 +3970,8 @@
         },
         {
           "path": "registry/components/GridBeams/GridBeams.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GridBeams/GridBeams.css"
         }
       ]
     },
@@ -3925,7 +4029,8 @@
         },
         {
           "path": "registry/components/Aurora/Aurora.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Aurora/Aurora.css"
         }
       ]
     },
@@ -3947,7 +4052,8 @@
         },
         {
           "path": "registry/components/Aurora/Aurora.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Aurora/Aurora.css"
         }
       ]
     },
@@ -4005,7 +4111,8 @@
         },
         {
           "path": "registry/components/DotMatrix/DotMatrix.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/DotMatrix/DotMatrix.css"
         }
       ]
     },
@@ -4027,7 +4134,8 @@
         },
         {
           "path": "registry/components/DotMatrix/DotMatrix.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/DotMatrix/DotMatrix.css"
         }
       ]
     },
@@ -4085,7 +4193,8 @@
         },
         {
           "path": "registry/components/WaveLines/WaveLines.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/WaveLines/WaveLines.css"
         }
       ]
     },
@@ -4107,7 +4216,8 @@
         },
         {
           "path": "registry/components/WaveLines/WaveLines.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/WaveLines/WaveLines.css"
         }
       ]
     },
@@ -4165,7 +4275,8 @@
         },
         {
           "path": "registry/components/GlyphField/GlyphField.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GlyphField/GlyphField.css"
         }
       ]
     },
@@ -4187,7 +4298,8 @@
         },
         {
           "path": "registry/components/GlyphField/GlyphField.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/GlyphField/GlyphField.css"
         }
       ]
     },
@@ -4245,7 +4357,8 @@
         },
         {
           "path": "registry/components/ContourMap/ContourMap.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ContourMap/ContourMap.css"
         }
       ]
     },
@@ -4267,7 +4380,8 @@
         },
         {
           "path": "registry/components/ContourMap/ContourMap.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ContourMap/ContourMap.css"
         }
       ]
     },
@@ -4325,7 +4439,8 @@
         },
         {
           "path": "registry/components/SplitText/SplitText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SplitText/SplitText.css"
         }
       ]
     },
@@ -4347,7 +4462,8 @@
         },
         {
           "path": "registry/components/SplitText/SplitText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SplitText/SplitText.css"
         }
       ]
     },
@@ -4405,7 +4521,8 @@
         },
         {
           "path": "registry/components/ShinyText/ShinyText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ShinyText/ShinyText.css"
         }
       ]
     },
@@ -4427,7 +4544,8 @@
         },
         {
           "path": "registry/components/ShinyText/ShinyText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ShinyText/ShinyText.css"
         }
       ]
     },
@@ -4485,7 +4603,8 @@
         },
         {
           "path": "registry/components/ScrambleText/ScrambleText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ScrambleText/ScrambleText.css"
         }
       ]
     },
@@ -4507,7 +4626,8 @@
         },
         {
           "path": "registry/components/ScrambleText/ScrambleText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ScrambleText/ScrambleText.css"
         }
       ]
     },
@@ -4565,7 +4685,8 @@
         },
         {
           "path": "registry/components/RotatingText/RotatingText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/RotatingText/RotatingText.css"
         }
       ]
     },
@@ -4587,7 +4708,8 @@
         },
         {
           "path": "registry/components/RotatingText/RotatingText.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/RotatingText/RotatingText.css"
         }
       ]
     },
@@ -4645,7 +4767,8 @@
         },
         {
           "path": "registry/components/NumberTicker/NumberTicker.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/NumberTicker/NumberTicker.css"
         }
       ]
     },
@@ -4667,7 +4790,8 @@
         },
         {
           "path": "registry/components/NumberTicker/NumberTicker.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/NumberTicker/NumberTicker.css"
         }
       ]
     },
@@ -4725,7 +4849,8 @@
         },
         {
           "path": "registry/components/Typewriter/Typewriter.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Typewriter/Typewriter.css"
         }
       ]
     },
@@ -4747,7 +4872,8 @@
         },
         {
           "path": "registry/components/Typewriter/Typewriter.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Typewriter/Typewriter.css"
         }
       ]
     },
@@ -4805,7 +4931,8 @@
         },
         {
           "path": "registry/components/SplitFlap/SplitFlap.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SplitFlap/SplitFlap.css"
         }
       ]
     },
@@ -4827,7 +4954,8 @@
         },
         {
           "path": "registry/components/SplitFlap/SplitFlap.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SplitFlap/SplitFlap.css"
         }
       ]
     },
@@ -4885,7 +5013,8 @@
         },
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ElasticLetters/ElasticLetters.css"
         }
       ]
     },
@@ -4907,7 +5036,8 @@
         },
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ElasticLetters/ElasticLetters.css"
         }
       ]
     },
@@ -4965,7 +5095,8 @@
         },
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SpotlightCard/SpotlightCard.css"
         }
       ]
     },
@@ -4987,7 +5118,8 @@
         },
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/SpotlightCard/SpotlightCard.css"
         }
       ]
     },
@@ -5045,7 +5177,8 @@
         },
         {
           "path": "registry/components/TiltCard/TiltCard.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TiltCard/TiltCard.css"
         }
       ]
     },
@@ -5067,7 +5200,8 @@
         },
         {
           "path": "registry/components/TiltCard/TiltCard.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TiltCard/TiltCard.css"
         }
       ]
     },
@@ -5125,7 +5259,8 @@
         },
         {
           "path": "registry/components/BorderBeam/BorderBeam.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BorderBeam/BorderBeam.css"
         }
       ]
     },
@@ -5147,7 +5282,8 @@
         },
         {
           "path": "registry/components/BorderBeam/BorderBeam.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/BorderBeam/BorderBeam.css"
         }
       ]
     },
@@ -5205,7 +5341,8 @@
         },
         {
           "path": "registry/components/Dock/Dock.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Dock/Dock.css"
         }
       ]
     },
@@ -5227,7 +5364,8 @@
         },
         {
           "path": "registry/components/Dock/Dock.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Dock/Dock.css"
         }
       ]
     },
@@ -5285,7 +5423,8 @@
         },
         {
           "path": "registry/components/CardStack/CardStack.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/CardStack/CardStack.css"
         }
       ]
     },
@@ -5307,7 +5446,8 @@
         },
         {
           "path": "registry/components/CardStack/CardStack.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/CardStack/CardStack.css"
         }
       ]
     },
@@ -5365,7 +5505,8 @@
         },
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ExpandingPanels/ExpandingPanels.css"
         }
       ]
     },
@@ -5387,7 +5528,8 @@
         },
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ExpandingPanels/ExpandingPanels.css"
         }
       ]
     },
@@ -5445,7 +5587,8 @@
         },
         {
           "path": "registry/components/TactileKeys/TactileKeys.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TactileKeys/TactileKeys.css"
         }
       ]
     },
@@ -5467,7 +5610,8 @@
         },
         {
           "path": "registry/components/TactileKeys/TactileKeys.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TactileKeys/TactileKeys.css"
         }
       ]
     },
@@ -5525,7 +5669,8 @@
         },
         {
           "path": "registry/components/Terminal/Terminal.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Terminal/Terminal.css"
         }
       ]
     },
@@ -5547,7 +5692,8 @@
         },
         {
           "path": "registry/components/Terminal/Terminal.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Terminal/Terminal.css"
         }
       ]
     },
@@ -5605,7 +5751,8 @@
         },
         {
           "path": "registry/components/Magnet/Magnet.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Magnet/Magnet.css"
         }
       ]
     },
@@ -5627,7 +5774,8 @@
         },
         {
           "path": "registry/components/Magnet/Magnet.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/Magnet/Magnet.css"
         }
       ]
     },
@@ -5685,7 +5833,8 @@
         },
         {
           "path": "registry/components/ClickSpark/ClickSpark.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ClickSpark/ClickSpark.css"
         }
       ]
     },
@@ -5707,7 +5856,8 @@
         },
         {
           "path": "registry/components/ClickSpark/ClickSpark.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ClickSpark/ClickSpark.css"
         }
       ]
     },
@@ -5765,7 +5915,8 @@
         },
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/VelocityMarquee/VelocityMarquee.css"
         }
       ]
     },
@@ -5787,7 +5938,8 @@
         },
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/VelocityMarquee/VelocityMarquee.css"
         }
       ]
     },
@@ -5845,7 +5997,8 @@
         },
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ScrollHighlight/ScrollHighlight.css"
         }
       ]
     },
@@ -5867,7 +6020,8 @@
         },
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ScrollHighlight/ScrollHighlight.css"
         }
       ]
     },
@@ -5925,7 +6079,8 @@
         },
         {
           "path": "registry/components/FollowCursor/FollowCursor.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/FollowCursor/FollowCursor.css"
         }
       ]
     },
@@ -5947,7 +6102,8 @@
         },
         {
           "path": "registry/components/FollowCursor/FollowCursor.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/FollowCursor/FollowCursor.css"
         }
       ]
     },
@@ -6005,7 +6161,8 @@
         },
         {
           "path": "registry/components/StackScroll/StackScroll.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/StackScroll/StackScroll.css"
         }
       ]
     },
@@ -6027,7 +6184,8 @@
         },
         {
           "path": "registry/components/StackScroll/StackScroll.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/StackScroll/StackScroll.css"
         }
       ]
     },
@@ -6085,7 +6243,8 @@
         },
         {
           "path": "registry/components/TileTrail/TileTrail.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TileTrail/TileTrail.css"
         }
       ]
     },
@@ -6107,7 +6266,8 @@
         },
         {
           "path": "registry/components/TileTrail/TileTrail.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/TileTrail/TileTrail.css"
         }
       ]
     },
@@ -6165,7 +6325,8 @@
         },
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ZoomReveal/ZoomReveal.css"
         }
       ]
     },
@@ -6187,7 +6348,8 @@
         },
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.css",
-          "type": "registry:component"
+          "type": "registry:file",
+          "target": "@components/ZoomReveal/ZoomReveal.css"
         }
       ]
     },
