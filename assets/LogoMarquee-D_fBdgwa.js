@@ -1,0 +1,71 @@
+var e=`import type { CSSProperties } from 'react';
+import './LogoMarquee.css';
+
+/**
+ * LogoMarquee — a "trusted by" section. Company wordmarks glide past in one
+ * or two rows that run opposite ways. Point at a row and it stops; point at
+ * a logo and it lights up while the others step back. No image files needed:
+ * each name gets its own lettering and a small mark. Sizes itself to its own
+ * width. Dark or light theme, flat colours. Zero dependencies.
+ */
+export interface LogoMarqueeProps {
+  /** Small label above the heading. */
+  eyebrow?: string;
+  /** The heading. Empty hides it. */
+  title?: string;
+  /** Company names, drawn as wordmarks. */
+  logos?: string[];
+  /** Number of rows. The second row runs the other way. */
+  rows?: 1 | 2;
+  /** Seconds for one full loop. Higher is slower. */
+  speed?: number;
+  /** Colour theme. Both use flat colours. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for the logo you point at. */
+  accent?: string;
+  className?: string;
+}
+
+export default function LogoMarquee({
+  eyebrow = 'Trusted by',
+  title = 'Over 4,000 teams build with us every day.',
+  logos = ['Northwind', 'Lumen', 'Halcyon', 'Kestrel', 'Orbital', 'Fieldnote', 'Quarry', 'Mosaic', 'Tidewater', 'Pinecone', 'Atlas & Co', 'Vela'],
+  rows = 2,
+  speed = 36,
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#B3C7A6',
+  className = '',
+}: LogoMarqueeProps) {
+  const half = Math.ceil(logos.length / 2);
+  const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
+
+  return (
+    <section className={\`logo-marquee \${className}\`} data-theme={theme} style={{ '--lm-accent': accent, '--lm-speed': \`\${speed}s\` } as CSSProperties}>
+      <div className="logo-marquee__inner">
+        {(eyebrow || title) && (
+          <header className="logo-marquee__head">
+            {eyebrow && <span className="logo-marquee__eyebrow">{eyebrow}</span>}
+            {title && <h2 className="logo-marquee__title">{title}</h2>}
+          </header>
+        )}
+        <div className="logo-marquee__rows">
+          {lines.map((line, r) => (
+            <div key={r} className="logo-marquee__row" data-reverse={r % 2 === 1 || undefined}>
+              <ul className="logo-marquee__track">
+                {[0, 1].map((copy) =>
+                  line.map((name, i) => (
+                    <li key={\`\${copy}-\${i}\`} className="logo-marquee__logo" data-look={(i + r * 3) % 6} aria-hidden={copy === 1 || undefined}>
+                      <span className="logo-marquee__mark" />
+                      <span className="logo-marquee__name">{name}</span>
+                    </li>
+                  )),
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+`;export{e as default};

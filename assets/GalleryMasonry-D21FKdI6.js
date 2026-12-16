@@ -1,0 +1,219 @@
+var e=`import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import './GalleryMasonry.css';
+
+export interface GalleryImage {
+  /** Image URL. Without one, a flat colour artwork stands in. */
+  src?: string;
+  alt?: string;
+  title: string;
+  category?: string;
+  /** Height divided by width, such as 1.25 for a tall picture. Used for the stand-in artwork and to hold space while images load. */
+  ratio?: number;
+  /** Background colour of the stand-in artwork. */
+  color?: string;
+}
+
+/**
+ * GalleryMasonry — a portfolio or photo gallery section. Pictures of any
+ * shape fall into a masonry grid, category pills filter them with a soft
+ * staggered fade, and a click opens the picture full size with arrows and
+ * keyboard keys to move through them. Sizes itself to its own width. Dark or
+ * light theme, flat colours. Zero dependencies.
+ */
+export interface GalleryMasonryProps {
+  /** Small label above the heading. */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** The pictures: { src?, alt?, title, category?, ratio?, color? }. */
+  images?: GalleryImage[];
+  /** Shows category pills made from the pictures' categories. */
+  filters?: boolean;
+  /** Label of the pill that shows everything. */
+  allLabel?: string;
+  /** Colour theme. Both use flat colours. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for the pills and focus rings. */
+  accent?: string;
+  className?: string;
+}
+
+const PALETTE = ['#B3C7A6', '#D98E6E', '#ECE8DF', '#8FA3B8', '#D9C27A', '#A99BC4', '#2A2A26'];
+
+/** A flat stand-in artwork, so the gallery looks finished before you add photos. */
+function Art({ i, ratio, color }: { i: number; ratio: number; color?: string }) {
+  const w = 300;
+  const h = Math.round(w * ratio);
+  const bg = color || PALETTE[i % PALETTE.length];
+  const dark = bg === '#2A2A26';
+  const ink = dark ? '#ECE8DF' : '#121210';
+  const alt = PALETTE[(i + 3) % PALETTE.length];
+  const kind = i % 4;
+  return (
+    <svg className="gallery-masonry__art" viewBox={\`0 0 \${w} \${h}\`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width={w} height={h} fill={bg} />
+      {kind === 0 && (
+        <>
+          <circle cx={w * 0.68} cy={h * 0.34} r={w * 0.17} fill={alt === bg ? ink : alt} />
+          <path d={\`M0 \${h * 0.72} Q \${w * 0.3} \${h * 0.55} \${w * 0.55} \${h * 0.7} T \${w} \${h * 0.64} V \${h} H 0 Z\`} fill={ink} opacity="0.85" />
+        </>
+      )}
+      {kind === 1 &&
+        [0, 1, 2].map((k) => (
+          <path
+            key={k}
+            d={\`M\${w * (0.18 + k * 0.24)} \${h} V \${h * 0.5} a \${w * 0.1} \${w * 0.1} 0 0 1 \${w * 0.2} 0 V \${h}\`}
+            fill={k === 1 ? alt : 'none'}
+            stroke={ink}
+            strokeWidth="3"
+            opacity={k === 1 ? 1 : 0.7}
+          />
+        ))}
+      {kind === 2 &&
+        Array.from({ length: 6 }, (_, k) => (
+          <rect key={k} x={0} y={(h / 6) * k} width={w} height={h / 12} fill={k % 2 ? alt : ink} opacity={k % 2 ? 1 : 0.12} />
+        ))}
+      {kind === 2 && <circle cx={w / 2} cy={h / 2} r={w * 0.22} fill={bg} stroke={ink} strokeWidth="3" />}
+      {kind === 3 &&
+        Array.from({ length: 16 }, (_, k) => (
+          <circle key={k} cx={w * (0.2 + (k % 4) * 0.2)} cy={h * 0.5 + (Math.floor(k / 4) - 1.5) * w * 0.2} r={w * 0.06} fill={k === 5 || k === 10 ? alt : ink} opacity={k === 5 || k === 10 ? 1 : 0.75} />
+        ))}
+    </svg>
+  );
+}
+
+export default function GalleryMasonry({
+  eyebrow = 'Our work',
+  title = 'Spaces we have built.',
+  text = 'A few of our favourite projects from the last two years. Click any picture to see it bigger.',
+  images = [
+    { title: 'Oak kitchen with island', category: 'Kitchens', ratio: 1.3 },
+    { title: 'Garden room and deck', category: 'Outdoor', ratio: 0.8 },
+    { title: 'Open-plan living room', category: 'Living', ratio: 1 },
+    { title: 'Two-tone galley kitchen', category: 'Kitchens', ratio: 0.75 },
+    { title: 'Reading nook', category: 'Living', ratio: 1.4 },
+    { title: 'Stone patio and fire pit', category: 'Outdoor', ratio: 1.1 },
+    { title: 'Walk-in pantry', category: 'Kitchens', ratio: 1 },
+    { title: 'Sunroom extension', category: 'Living', ratio: 0.85 },
+    { title: 'Covered porch', category: 'Outdoor', ratio: 1.25 },
+    { title: 'Family kitchen refit', category: 'Kitchens', ratio: 0.9 },
+  ],
+  filters = true,
+  allLabel = 'All',
+  theme = 'light', // 'dark' | 'light'
+  accent = '#DDB7AF',
+  className = '',
+}: GalleryMasonryProps) {
+  const [filter, setFilter] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const cats = Array.from(new Set(images.map((im) => im.category).filter(Boolean))) as string[];
+  const shown = images.map((im, i) => ({ im, i })).filter(({ im }) => !filter || im.category === filter);
+  const pos = open === null ? -1 : shown.findIndex((s) => s.i === open);
+
+  // <dialog> opens in the browser's top layer, above everything on the page
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (open !== null && !d.open) d.showModal();
+    if (open === null && d.open) d.close();
+  }, [open]);
+
+  const step = (by: number) => {
+    if (pos < 0 || !shown.length) return;
+    setOpen(shown[(pos + by + shown.length) % shown.length].i);
+  };
+
+  const current = open !== null ? images[open] : null;
+
+  return (
+    <section className={\`gallery-masonry \${className}\`} data-theme={theme} style={{ '--gm-accent': accent } as CSSProperties}>
+      <div className="gallery-masonry__inner">
+        <header className="gallery-masonry__head">
+          <div className="gallery-masonry__intro">
+            {eyebrow && <span className="gallery-masonry__eyebrow">{eyebrow}</span>}
+            <h2 className="gallery-masonry__title">{title}</h2>
+            {text && <p className="gallery-masonry__text">{text}</p>}
+          </div>
+          {filters && cats.length > 1 && (
+            <div className="gallery-masonry__filters" role="group" aria-label="Filter pictures">
+              {[null, ...cats].map((c) => (
+                <button
+                  key={c ?? 'all'}
+                  type="button"
+                  className="gallery-masonry__filter"
+                  aria-pressed={filter === c}
+                  data-on={filter === c || undefined}
+                  onClick={() => setFilter(c)}
+                >
+                  {c ?? allLabel}
+                  <span className="gallery-masonry__count">{c ? images.filter((im) => im.category === c).length : images.length}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </header>
+
+        <ul className="gallery-masonry__grid" key={filter ?? 'all'}>
+          {shown.map(({ im, i }, k) => (
+            <li key={i} className="gallery-masonry__item" style={{ '--gm-i': k } as CSSProperties}>
+              <button type="button" className="gallery-masonry__tile" aria-label={\`Open \${im.title}\`} onClick={() => setOpen(i)}>
+                <span className="gallery-masonry__frame" style={{ aspectRatio: \`1 / \${im.ratio ?? 1}\` }}>
+                  {im.src ? <img className="gallery-masonry__img" src={im.src} alt={im.alt ?? im.title} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
+                </span>
+                <span className="gallery-masonry__caption">
+                  <span className="gallery-masonry__caption-title">{im.title}</span>
+                  {im.category && <span className="gallery-masonry__caption-cat">{im.category}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className="gallery-masonry__dialog"
+        aria-label={current?.title}
+        onClose={() => setOpen(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') step(1);
+          if (e.key === 'ArrowLeft') step(-1);
+        }}
+      >
+        {current && open !== null && (
+          <div className="gallery-masonry__view" key={open}>
+            <div className="gallery-masonry__big" style={{ aspectRatio: \`1 / \${current.ratio ?? 1}\` }}>
+              {current.src ? <img className="gallery-masonry__img" src={current.src} alt={current.alt ?? current.title} /> : <Art i={open} ratio={current.ratio ?? 1} color={current.color} />}
+            </div>
+            <div className="gallery-masonry__bar">
+              <div>
+                <p className="gallery-masonry__view-title">{current.title}</p>
+                <p className="gallery-masonry__view-meta">
+                  {current.category && \`\${current.category} · \`}
+                  {pos + 1} of {shown.length}
+                </p>
+              </div>
+              <div className="gallery-masonry__controls">
+                <button type="button" className="gallery-masonry__nav" aria-label="Previous picture" onClick={() => step(-1)}>
+                  ←
+                </button>
+                <button type="button" className="gallery-masonry__nav" aria-label="Next picture" onClick={() => step(1)}>
+                  →
+                </button>
+                <button type="button" className="gallery-masonry__nav" aria-label="Close" onClick={() => setOpen(null)}>
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
+}
+`;export{e as default};

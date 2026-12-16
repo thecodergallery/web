@@ -1,0 +1,160 @@
+var e=`import { useEffect, useRef } from 'react';
+import './WordmarkFooter.css';
+
+/**
+ * WordmarkFooter — a site footer that ends in your brand name, set as big
+ * as the page is wide. Move the cursor across it and the letters lift away
+ * from it, one by one, and settle back when you leave. Link columns, a
+ * tagline and the small print sit above. Sizes itself to its own width.
+ * Dark or light theme, flat colours. Zero dependencies.
+ */
+
+export default function WordmarkFooter({
+  word = 'Northwind',
+  tagline = 'Tools for small teams who make big things. Made with care, somewhere between two time zones.',
+  columns = [
+    {
+      title: 'Product',
+      links: [{ label: 'Features' }, { label: 'Pricing' }, { label: 'Changelog' }, { label: 'Roadmap' }],
+    },
+    { title: 'Company', links: [{ label: 'About' }, { label: 'Careers' }, { label: 'Press' }, { label: 'Contact' }] },
+    {
+      title: 'Elsewhere',
+      links: [{ label: 'Instagram' }, { label: 'GitHub' }, { label: 'YouTube' }, { label: 'Newsletter' }],
+    },
+  ],
+  note = \`© \${new Date().getFullYear()} Northwind. All rights reserved.\`,
+  legal = [{ label: 'Privacy' }, { label: 'Terms' }],
+  lift = 0.22,
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF9B45',
+  className = '',
+}) {
+  const rootRef = useRef(null);
+  const wordRef = useRef(null);
+  const letters = Array.from(word);
+  const liftRef = useRef(lift);
+  liftRef.current = lift;
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const wrap = wordRef.current;
+    if (!root || !wrap) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = Array.from(wrap.querySelectorAll('[data-wf-letter]'));
+    const now = els.map(() => 0); // eased lift per letter, 0 to 1
+    const want = els.map(() => 0);
+    let centres = [];
+    let size = 1;
+    let raf = 0;
+
+    const measure = () => {
+      // set the word exactly as wide as the footer
+      wrap.style.fontSize = '100px';
+      const room = wrap.clientWidth;
+      const ink = wrap.firstElementChild?.offsetWidth || 0;
+      if (ink > 0) wrap.style.fontSize = \`\${Math.floor((100 * room) / ink) - 0.5}px\`;
+      const r = wrap.getBoundingClientRect();
+      size = r.height || 1;
+      centres = els.map((el) => {
+        const b = el.getBoundingClientRect();
+        return b.left - r.left + b.width / 2;
+      });
+    };
+    const tick = () => {
+      raf = 0;
+      let moving = false;
+      els.forEach((el, i) => {
+        now[i] += (want[i] - now[i]) * 0.16;
+        if (Math.abs(want[i] - now[i]) > 0.002) moving = true;
+        else now[i] = want[i];
+        el.style.setProperty('--wf-up', now[i].toFixed(3));
+        el.style.setProperty('--wf-t', \`\${Math.round((now[i] / (liftRef.current || 1)) * 100)}%\`);
+      });
+      if (moving) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e) => {
+      if (still) return;
+      const r = wrap.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const reach = size * 1.1; // how far the pull reaches sideways
+      // stronger the nearer the cursor is, and the lower it sits on the word
+      const near = Math.min(1, Math.max(0, 1.2 - Math.abs(y - size * 0.55) / size));
+      centres.forEach((c, i) => {
+        const d = Math.abs(x - c) / reach;
+        want[i] = d < 1 ? (1 - d * d) * (1 - d * d) * near * liftRef.current : 0;
+      });
+      kick();
+    };
+    const onLeave = () => {
+      want.fill(0);
+      kick();
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(root);
+    wrap.addEventListener('pointermove', onMove);
+    wrap.addEventListener('pointerleave', onLeave);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
+    };
+  }, [word]);
+
+  return (
+    <footer
+      ref={rootRef}
+      className={\`wordmark-footer \${className}\`}
+      data-theme={theme}
+      style={{ '--wf-accent': accent, '--wf-n': letters.length }}
+    >
+      <div className="wordmark-footer__inner">
+        <div className="wordmark-footer__top">
+          {tagline && <p className="wordmark-footer__tagline">{tagline}</p>}
+          <nav className="wordmark-footer__cols" aria-label="Footer">
+            {columns.map((c) => (
+              <div key={c.title} className="wordmark-footer__col">
+                <span className="wordmark-footer__col-title">{c.title}</span>
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.label}>
+                      <a href={l.href || '#'}>{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+        <div className="wordmark-footer__bottom">
+          {note && <span>{note}</span>}
+          {legal.length > 0 && (
+            <span className="wordmark-footer__links">
+              {legal.map((l) => (
+                <a key={l.label} href={l.href || '#'}>
+                  {l.label}
+                </a>
+              ))}
+            </span>
+          )}
+        </div>
+      </div>
+      <div ref={wordRef} className="wordmark-footer__word" aria-label={word} role="img">
+        <span className="wordmark-footer__ink">
+          {letters.map((c, i) => (
+            <span key={i} data-wf-letter aria-hidden="true">
+              {c === ' ' ? '\xA0' : c}
+            </span>
+          ))}
+        </span>
+      </div>
+    </footer>
+  );
+}
+`;export{e as default};
