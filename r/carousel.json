@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel",
+  "type": "registry:component",
+  "title": "Carousel",
+  "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+  "author": "CoderGallery <https://codergallery.com>",
+  "homepage": "https://codergallery.com/components/carousel",
+  "categories": [
+    "cards-ui"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/components/Carousel/Carousel.jsx",
+      "type": "registry:component",
+      "target": "@components/Carousel/Carousel.jsx",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState } from 'react';\nimport './Carousel.css';\n\n/** @param {Record<string, any>} props */\nexport default function Carousel({\n  slides = [],\n  autoplay = false,\n  interval = 5000,\n  label = 'Slides',\n  theme = 'dark',\n  accent = '#72e6bd',\n  className = '',\n}) {\n  const [index, setIndex] = useState(0);\n  const [paused, setPaused] = useState(false);\n  const [hover, setHover] = useState(false);\n  const [focus, setFocus] = useState(false);\n  const start = useRef(null);\n  const count = slides.length;\n  const current = count ? index % count : 0;\n  const playing = autoplay && count > 1 && !paused && !hover && !focus;\n  useEffect(() => {\n    if (!playing) return;\n    const timer = setInterval(() => setIndex((i) => (i + 1) % count), Math.max(1, interval));\n    return () => clearInterval(timer);\n  }, [playing, count, interval]);\n  if (!count) return null;\n  const move = (delta) => setIndex((i) => (i + delta + count) % count);\n  const slide = slides[current];\n  const ink = 'var(--cg-accent, ' + accent + ')';\n  return (\n    <section\n      aria-roledescription=\"carousel\"\n      aria-label={label}\n      tabIndex={0}\n      className={'cg-carousel ' + className}\n      style={{\n        background: theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)',\n        color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',\n      }}\n      onFocus={() => setFocus(true)}\n      onBlur={(e) => {\n        if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);\n      }}\n      onMouseEnter={() => setHover(true)}\n      onMouseLeave={() => setHover(false)}\n      onKeyDown={(e) => {\n        if (e.target !== e.currentTarget && !e.target.closest('[data-controls]')) return;\n        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {\n          e.preventDefault();\n          move(e.key === 'ArrowLeft' ? -1 : 1);\n        }\n      }}\n      onTouchStart={(e) => {\n        const t = e.touches[0];\n        start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;\n      }}\n      onTouchEnd={(e) => {\n        if (!start.current) return;\n        const t = e.changedTouches[0],\n          dx = t.clientX - start.current[0],\n          dy = t.clientY - start.current[1];\n        start.current = null;\n        if (Math.abs(dx) > Math.max(42, Math.abs(dy))) move(dx < 0 ? 1 : -1);\n      }}\n    >\n      <div aria-live={playing ? 'off' : 'polite'} aria-atomic=\"true\">\n        <div\n          role=\"group\"\n          aria-roledescription=\"slide\"\n          aria-label={current + 1 + ' of ' + count}\n          key={current}\n          className=\"cg-slide\"\n        >\n          {typeof slide === 'string' ? (\n            <img src={slide} alt=\"\" />\n          ) : slide && typeof slide === 'object' && 'src' in slide ? (\n            <img src={slide.src} alt={slide.alt ?? ''} />\n          ) : (\n            slide\n          )}\n        </div>\n      </div>\n      {count > 1 && (\n        <div className=\"cg-track\" data-controls=\"\">\n          <button type=\"button\" onClick={() => move(-1)} aria-label=\"Previous slide\">\n            ←\n          </button>\n          <span style={{ color: ink }}>\n            {current + 1} / {count}\n          </span>\n          {autoplay && (\n            <button type=\"button\" onClick={() => setPaused((v) => !v)}>\n              {paused ? 'Resume' : 'Pause'}\n            </button>\n          )}\n          <button type=\"button\" onClick={() => move(1)} aria-label=\"Next slide\">\n            →\n          </button>\n        </div>\n      )}\n    </section>\n  );\n}\n"
+    },
+    {
+      "path": "registry/components/Carousel/Carousel.css",
+      "type": "registry:file",
+      "target": "@components/Carousel/Carousel.css",
+      "content": ".cg-track {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 16px;\n  gap: 12px;\n}\n.cg-slide {\n  display: grid;\n  place-items: center;\n}\n.cg-carousel {\n  overflow: hidden;\n  border-radius: 16px;\n  width: 100%;\n  max-width: 36rem;\n  touch-action: pan-y;\n}\n.cg-slide > img {\n  width: 100%;\n  aspect-ratio: 16/9;\n  object-fit: cover;\n}\n.cg-track > button {\n  border: 0;\n  color: inherit;\n  background: none;\n  padding: 8px;\n  cursor: pointer;\n  font: inherit;\n}\n"
+    }
+  ]
+}

@@ -4,6 +4,178 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.jsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.jsx"
+        },
+        {
+          "path": "registry/components/Carousel/Carousel.css",
+          "type": "registry:file",
+          "target": "@components/Carousel/Carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-ts",
+      "type": "registry:component",
+      "title": "Carousel (TypeScript + CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.tsx"
+        },
+        {
+          "path": "registry/components/Carousel/Carousel.css",
+          "type": "registry:file",
+          "target": "@components/Carousel/Carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-tw",
+      "type": "registry:component",
+      "title": "Carousel (JavaScript + Tailwind CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.jsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.jsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-ts-tw",
+      "type": "registry:component",
+      "title": "Carousel (TypeScript + Tailwind CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:component",
+      "title": "Modal",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.jsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.jsx"
+        },
+        {
+          "path": "registry/components/Modal/Modal.css",
+          "type": "registry:file",
+          "target": "@components/Modal/Modal.css"
+        }
+      ]
+    },
+    {
+      "name": "modal-ts",
+      "type": "registry:component",
+      "title": "Modal (TypeScript + CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.tsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.tsx"
+        },
+        {
+          "path": "registry/components/Modal/Modal.css",
+          "type": "registry:file",
+          "target": "@components/Modal/Modal.css"
+        }
+      ]
+    },
+    {
+      "name": "modal-tw",
+      "type": "registry:component",
+      "title": "Modal (JavaScript + Tailwind CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.jsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.jsx"
+        }
+      ]
+    },
+    {
+      "name": "modal-ts-tw",
+      "type": "registry:component",
+      "title": "Modal (TypeScript + Tailwind CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.tsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.tsx"
+        }
+      ]
+    },
+    {
       "name": "kinetic-knot",
       "type": "registry:component",
       "title": "Kinetic Knot",
@@ -17,7 +189,8 @@
       "files": [
         {
           "path": "registry/components/KineticKnot/KineticKnot.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KineticKnot/KineticKnot.jsx"
         }
       ]
     },
@@ -35,7 +208,8 @@
       "files": [
         {
           "path": "registry/components/KineticKnot/KineticKnot.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KineticKnot/KineticKnot.tsx"
         }
       ]
     },
@@ -53,7 +227,8 @@
       "files": [
         {
           "path": "registry/components/KineticKnot/KineticKnot.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KineticKnot/KineticKnot.jsx"
         }
       ]
     },
@@ -71,7 +246,8 @@
       "files": [
         {
           "path": "registry/components/KineticKnot/KineticKnot.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KineticKnot/KineticKnot.tsx"
         }
       ]
     },
@@ -89,7 +265,8 @@
       "files": [
         {
           "path": "registry/components/SilkCurrent/SilkCurrent.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SilkCurrent/SilkCurrent.jsx"
         }
       ]
     },
@@ -107,7 +284,8 @@
       "files": [
         {
           "path": "registry/components/SilkCurrent/SilkCurrent.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SilkCurrent/SilkCurrent.tsx"
         }
       ]
     },
@@ -125,7 +303,8 @@
       "files": [
         {
           "path": "registry/components/SilkCurrent/SilkCurrent.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SilkCurrent/SilkCurrent.jsx"
         }
       ]
     },
@@ -143,7 +322,8 @@
       "files": [
         {
           "path": "registry/components/SilkCurrent/SilkCurrent.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SilkCurrent/SilkCurrent.tsx"
         }
       ]
     },
@@ -161,7 +341,8 @@
       "files": [
         {
           "path": "registry/components/TerminalHero/TerminalHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TerminalHero/TerminalHero.jsx"
         },
         {
           "path": "registry/components/TerminalHero/TerminalHero.css",
@@ -184,7 +365,8 @@
       "files": [
         {
           "path": "registry/components/TerminalHero/TerminalHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TerminalHero/TerminalHero.tsx"
         },
         {
           "path": "registry/components/TerminalHero/TerminalHero.css",
@@ -207,7 +389,8 @@
       "files": [
         {
           "path": "registry/components/TerminalHero/TerminalHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TerminalHero/TerminalHero.jsx"
         }
       ]
     },
@@ -225,7 +408,8 @@
       "files": [
         {
           "path": "registry/components/TerminalHero/TerminalHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TerminalHero/TerminalHero.tsx"
         }
       ]
     },
@@ -243,7 +427,8 @@
       "files": [
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DepartureBoardHero/DepartureBoardHero.jsx"
         },
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.css",
@@ -266,7 +451,8 @@
       "files": [
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DepartureBoardHero/DepartureBoardHero.tsx"
         },
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.css",
@@ -289,7 +475,8 @@
       "files": [
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DepartureBoardHero/DepartureBoardHero.jsx"
         }
       ]
     },
@@ -307,7 +494,8 @@
       "files": [
         {
           "path": "registry/components/DepartureBoardHero/DepartureBoardHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DepartureBoardHero/DepartureBoardHero.tsx"
         }
       ]
     },
@@ -325,7 +513,8 @@
       "files": [
         {
           "path": "registry/components/GlyphHero/GlyphHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphHero/GlyphHero.jsx"
         },
         {
           "path": "registry/components/GlyphHero/GlyphHero.css",
@@ -348,7 +537,8 @@
       "files": [
         {
           "path": "registry/components/GlyphHero/GlyphHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphHero/GlyphHero.tsx"
         },
         {
           "path": "registry/components/GlyphHero/GlyphHero.css",
@@ -371,7 +561,8 @@
       "files": [
         {
           "path": "registry/components/GlyphHero/GlyphHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphHero/GlyphHero.jsx"
         }
       ]
     },
@@ -389,7 +580,8 @@
       "files": [
         {
           "path": "registry/components/GlyphHero/GlyphHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphHero/GlyphHero.tsx"
         }
       ]
     },
@@ -407,7 +599,8 @@
       "files": [
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ProductRevealHero/ProductRevealHero.jsx"
         },
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.css",
@@ -430,7 +623,8 @@
       "files": [
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ProductRevealHero/ProductRevealHero.tsx"
         },
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.css",
@@ -453,7 +647,8 @@
       "files": [
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ProductRevealHero/ProductRevealHero.jsx"
         }
       ]
     },
@@ -471,7 +666,8 @@
       "files": [
         {
           "path": "registry/components/ProductRevealHero/ProductRevealHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ProductRevealHero/ProductRevealHero.tsx"
         }
       ]
     },
@@ -489,7 +685,8 @@
       "files": [
         {
           "path": "registry/components/ContourCTA/ContourCTA.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourCTA/ContourCTA.jsx"
         },
         {
           "path": "registry/components/ContourCTA/ContourCTA.css",
@@ -512,7 +709,8 @@
       "files": [
         {
           "path": "registry/components/ContourCTA/ContourCTA.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourCTA/ContourCTA.tsx"
         },
         {
           "path": "registry/components/ContourCTA/ContourCTA.css",
@@ -535,7 +733,8 @@
       "files": [
         {
           "path": "registry/components/ContourCTA/ContourCTA.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourCTA/ContourCTA.jsx"
         }
       ]
     },
@@ -553,7 +752,8 @@
       "files": [
         {
           "path": "registry/components/ContourCTA/ContourCTA.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourCTA/ContourCTA.tsx"
         }
       ]
     },
@@ -571,7 +771,8 @@
       "files": [
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KeycapCTA/KeycapCTA.jsx"
         },
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.css",
@@ -594,7 +795,8 @@
       "files": [
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KeycapCTA/KeycapCTA.tsx"
         },
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.css",
@@ -617,7 +819,8 @@
       "files": [
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KeycapCTA/KeycapCTA.jsx"
         }
       ]
     },
@@ -635,7 +838,8 @@
       "files": [
         {
           "path": "registry/components/KeycapCTA/KeycapCTA.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/KeycapCTA/KeycapCTA.tsx"
         }
       ]
     },
@@ -653,7 +857,8 @@
       "files": [
         {
           "path": "registry/components/OrbitHero/OrbitHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OrbitHero/OrbitHero.jsx"
         },
         {
           "path": "registry/components/OrbitHero/OrbitHero.css",
@@ -676,7 +881,8 @@
       "files": [
         {
           "path": "registry/components/OrbitHero/OrbitHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OrbitHero/OrbitHero.tsx"
         },
         {
           "path": "registry/components/OrbitHero/OrbitHero.css",
@@ -699,7 +905,8 @@
       "files": [
         {
           "path": "registry/components/OrbitHero/OrbitHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OrbitHero/OrbitHero.jsx"
         }
       ]
     },
@@ -717,7 +924,8 @@
       "files": [
         {
           "path": "registry/components/OrbitHero/OrbitHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OrbitHero/OrbitHero.tsx"
         }
       ]
     },
@@ -735,7 +943,8 @@
       "files": [
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.jsx"
         },
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.css",
@@ -758,7 +967,8 @@
       "files": [
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.tsx"
         },
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.css",
@@ -781,7 +991,8 @@
       "files": [
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.jsx"
         }
       ]
     },
@@ -799,7 +1010,8 @@
       "files": [
         {
           "path": "registry/components/BentoFeatures/BentoFeatures.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.tsx"
         }
       ]
     },
@@ -817,7 +1029,8 @@
       "files": [
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OdometerPricing/OdometerPricing.jsx"
         },
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.css",
@@ -840,7 +1053,8 @@
       "files": [
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OdometerPricing/OdometerPricing.tsx"
         },
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.css",
@@ -863,7 +1077,8 @@
       "files": [
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OdometerPricing/OdometerPricing.jsx"
         }
       ]
     },
@@ -881,7 +1096,8 @@
       "files": [
         {
           "path": "registry/components/OdometerPricing/OdometerPricing.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/OdometerPricing/OdometerPricing.tsx"
         }
       ]
     },
@@ -899,7 +1115,8 @@
       "files": [
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.jsx"
         },
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
@@ -922,7 +1139,8 @@
       "files": [
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.tsx"
         },
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
@@ -945,7 +1163,8 @@
       "files": [
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.jsx"
         }
       ]
     },
@@ -963,7 +1182,8 @@
       "files": [
         {
           "path": "registry/components/TestimonialColumns/TestimonialColumns.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.tsx"
         }
       ]
     },
@@ -981,7 +1201,8 @@
       "files": [
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollTimeline/ScrollTimeline.jsx"
         },
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.css",
@@ -1004,7 +1225,8 @@
       "files": [
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollTimeline/ScrollTimeline.tsx"
         },
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.css",
@@ -1027,7 +1249,8 @@
       "files": [
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollTimeline/ScrollTimeline.jsx"
         }
       ]
     },
@@ -1045,7 +1268,8 @@
       "files": [
         {
           "path": "registry/components/ScrollTimeline/ScrollTimeline.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollTimeline/ScrollTimeline.tsx"
         }
       ]
     },
@@ -1063,7 +1287,8 @@
       "files": [
         {
           "path": "registry/components/FAQStack/FAQStack.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.jsx"
         },
         {
           "path": "registry/components/FAQStack/FAQStack.css",
@@ -1086,7 +1311,8 @@
       "files": [
         {
           "path": "registry/components/FAQStack/FAQStack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.tsx"
         },
         {
           "path": "registry/components/FAQStack/FAQStack.css",
@@ -1109,7 +1335,8 @@
       "files": [
         {
           "path": "registry/components/FAQStack/FAQStack.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.jsx"
         }
       ]
     },
@@ -1127,7 +1354,8 @@
       "files": [
         {
           "path": "registry/components/FAQStack/FAQStack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.tsx"
         }
       ]
     },
@@ -1145,7 +1373,8 @@
       "files": [
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.jsx"
         },
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
@@ -1168,7 +1397,8 @@
       "files": [
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.tsx"
         },
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
@@ -1191,7 +1421,8 @@
       "files": [
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.jsx"
         }
       ]
     },
@@ -1209,7 +1440,8 @@
       "files": [
         {
           "path": "registry/components/MorphingNavbar/MorphingNavbar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.tsx"
         }
       ]
     },
@@ -1227,7 +1459,8 @@
       "files": [
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WordmarkFooter/WordmarkFooter.jsx"
         },
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.css",
@@ -1250,7 +1483,8 @@
       "files": [
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WordmarkFooter/WordmarkFooter.tsx"
         },
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.css",
@@ -1273,7 +1507,8 @@
       "files": [
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WordmarkFooter/WordmarkFooter.jsx"
         }
       ]
     },
@@ -1291,7 +1526,8 @@
       "files": [
         {
           "path": "registry/components/WordmarkFooter/WordmarkFooter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WordmarkFooter/WordmarkFooter.tsx"
         }
       ]
     },
@@ -1309,7 +1545,8 @@
       "files": [
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LogoMarquee/LogoMarquee.jsx"
         },
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.css",
@@ -1332,7 +1569,8 @@
       "files": [
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LogoMarquee/LogoMarquee.tsx"
         },
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.css",
@@ -1355,7 +1593,8 @@
       "files": [
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LogoMarquee/LogoMarquee.jsx"
         }
       ]
     },
@@ -1373,7 +1612,8 @@
       "files": [
         {
           "path": "registry/components/LogoMarquee/LogoMarquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LogoMarquee/LogoMarquee.tsx"
         }
       ]
     },
@@ -1391,7 +1631,8 @@
       "files": [
         {
           "path": "registry/components/StatsBand/StatsBand.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StatsBand/StatsBand.jsx"
         },
         {
           "path": "registry/components/StatsBand/StatsBand.css",
@@ -1414,7 +1655,8 @@
       "files": [
         {
           "path": "registry/components/StatsBand/StatsBand.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StatsBand/StatsBand.tsx"
         },
         {
           "path": "registry/components/StatsBand/StatsBand.css",
@@ -1437,7 +1679,8 @@
       "files": [
         {
           "path": "registry/components/StatsBand/StatsBand.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StatsBand/StatsBand.jsx"
         }
       ]
     },
@@ -1455,7 +1698,8 @@
       "files": [
         {
           "path": "registry/components/StatsBand/StatsBand.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StatsBand/StatsBand.tsx"
         }
       ]
     },
@@ -1473,7 +1717,8 @@
       "files": [
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.jsx"
         },
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.css",
@@ -1496,7 +1741,8 @@
       "files": [
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.tsx"
         },
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.css",
@@ -1519,7 +1765,8 @@
       "files": [
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.jsx"
         }
       ]
     },
@@ -1537,7 +1784,8 @@
       "files": [
         {
           "path": "registry/components/FeatureTabs/FeatureTabs.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.tsx"
         }
       ]
     },
@@ -1555,7 +1803,8 @@
       "files": [
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.jsx"
         },
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.css",
@@ -1578,7 +1827,8 @@
       "files": [
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.tsx"
         },
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.css",
@@ -1601,7 +1851,8 @@
       "files": [
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.jsx"
         }
       ]
     },
@@ -1619,7 +1870,8 @@
       "files": [
         {
           "path": "registry/components/ComparisonTable/ComparisonTable.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.tsx"
         }
       ]
     },
@@ -1637,7 +1889,8 @@
       "files": [
         {
           "path": "registry/components/ContactSection/ContactSection.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.jsx"
         },
         {
           "path": "registry/components/ContactSection/ContactSection.css",
@@ -1660,7 +1913,8 @@
       "files": [
         {
           "path": "registry/components/ContactSection/ContactSection.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.tsx"
         },
         {
           "path": "registry/components/ContactSection/ContactSection.css",
@@ -1683,7 +1937,8 @@
       "files": [
         {
           "path": "registry/components/ContactSection/ContactSection.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.jsx"
         }
       ]
     },
@@ -1701,7 +1956,8 @@
       "files": [
         {
           "path": "registry/components/ContactSection/ContactSection.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.tsx"
         }
       ]
     },
@@ -1719,7 +1975,8 @@
       "files": [
         {
           "path": "registry/components/TeamGrid/TeamGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.jsx"
         },
         {
           "path": "registry/components/TeamGrid/TeamGrid.css",
@@ -1742,7 +1999,8 @@
       "files": [
         {
           "path": "registry/components/TeamGrid/TeamGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.tsx"
         },
         {
           "path": "registry/components/TeamGrid/TeamGrid.css",
@@ -1765,7 +2023,8 @@
       "files": [
         {
           "path": "registry/components/TeamGrid/TeamGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.jsx"
         }
       ]
     },
@@ -1783,7 +2042,8 @@
       "files": [
         {
           "path": "registry/components/TeamGrid/TeamGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.tsx"
         }
       ]
     },
@@ -1801,7 +2061,8 @@
       "files": [
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CaseStudyShowcase/CaseStudyShowcase.jsx"
         },
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.css",
@@ -1824,7 +2085,8 @@
       "files": [
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CaseStudyShowcase/CaseStudyShowcase.tsx"
         },
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.css",
@@ -1847,7 +2109,8 @@
       "files": [
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CaseStudyShowcase/CaseStudyShowcase.jsx"
         }
       ]
     },
@@ -1865,7 +2128,8 @@
       "files": [
         {
           "path": "registry/components/CaseStudyShowcase/CaseStudyShowcase.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CaseStudyShowcase/CaseStudyShowcase.tsx"
         }
       ]
     },
@@ -1883,7 +2147,8 @@
       "files": [
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BeforeAfterSlider/BeforeAfterSlider.jsx"
         },
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.css",
@@ -1906,7 +2171,8 @@
       "files": [
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BeforeAfterSlider/BeforeAfterSlider.tsx"
         },
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.css",
@@ -1929,7 +2195,8 @@
       "files": [
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BeforeAfterSlider/BeforeAfterSlider.jsx"
         }
       ]
     },
@@ -1947,7 +2214,8 @@
       "files": [
         {
           "path": "registry/components/BeforeAfterSlider/BeforeAfterSlider.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BeforeAfterSlider/BeforeAfterSlider.tsx"
         }
       ]
     },
@@ -1965,7 +2233,8 @@
       "files": [
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/IntegrationsGrid/IntegrationsGrid.jsx"
         },
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.css",
@@ -1988,7 +2257,8 @@
       "files": [
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/IntegrationsGrid/IntegrationsGrid.tsx"
         },
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.css",
@@ -2011,7 +2281,8 @@
       "files": [
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/IntegrationsGrid/IntegrationsGrid.jsx"
         }
       ]
     },
@@ -2029,7 +2300,8 @@
       "files": [
         {
           "path": "registry/components/IntegrationsGrid/IntegrationsGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/IntegrationsGrid/IntegrationsGrid.tsx"
         }
       ]
     },
@@ -2047,7 +2319,8 @@
       "files": [
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.jsx"
         },
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
@@ -2070,7 +2343,8 @@
       "files": [
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.tsx"
         },
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
@@ -2093,7 +2367,8 @@
       "files": [
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.jsx"
         }
       ]
     },
@@ -2111,7 +2386,8 @@
       "files": [
         {
           "path": "registry/components/NewsletterSignup/NewsletterSignup.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.tsx"
         }
       ]
     },
@@ -2129,7 +2405,8 @@
       "files": [
         {
           "path": "registry/components/BlogGrid/BlogGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.jsx"
         },
         {
           "path": "registry/components/BlogGrid/BlogGrid.css",
@@ -2152,7 +2429,8 @@
       "files": [
         {
           "path": "registry/components/BlogGrid/BlogGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.tsx"
         },
         {
           "path": "registry/components/BlogGrid/BlogGrid.css",
@@ -2175,7 +2453,8 @@
       "files": [
         {
           "path": "registry/components/BlogGrid/BlogGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.jsx"
         }
       ]
     },
@@ -2193,7 +2472,8 @@
       "files": [
         {
           "path": "registry/components/BlogGrid/BlogGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.tsx"
         }
       ]
     },
@@ -2211,7 +2491,8 @@
       "files": [
         {
           "path": "registry/components/Changelog/Changelog.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.jsx"
         },
         {
           "path": "registry/components/Changelog/Changelog.css",
@@ -2234,7 +2515,8 @@
       "files": [
         {
           "path": "registry/components/Changelog/Changelog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.tsx"
         },
         {
           "path": "registry/components/Changelog/Changelog.css",
@@ -2257,7 +2539,8 @@
       "files": [
         {
           "path": "registry/components/Changelog/Changelog.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.jsx"
         }
       ]
     },
@@ -2275,7 +2558,8 @@
       "files": [
         {
           "path": "registry/components/Changelog/Changelog.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.tsx"
         }
       ]
     },
@@ -2293,7 +2577,8 @@
       "files": [
         {
           "path": "registry/components/SignInPanel/SignInPanel.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.jsx"
         },
         {
           "path": "registry/components/SignInPanel/SignInPanel.css",
@@ -2316,7 +2601,8 @@
       "files": [
         {
           "path": "registry/components/SignInPanel/SignInPanel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.tsx"
         },
         {
           "path": "registry/components/SignInPanel/SignInPanel.css",
@@ -2339,7 +2625,8 @@
       "files": [
         {
           "path": "registry/components/SignInPanel/SignInPanel.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.jsx"
         }
       ]
     },
@@ -2357,7 +2644,8 @@
       "files": [
         {
           "path": "registry/components/SignInPanel/SignInPanel.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.tsx"
         }
       ]
     },
@@ -2375,7 +2663,8 @@
       "files": [
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.jsx"
         },
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
@@ -2398,7 +2687,8 @@
       "files": [
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.tsx"
         },
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
@@ -2421,7 +2711,8 @@
       "files": [
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.jsx"
         }
       ]
     },
@@ -2439,7 +2730,8 @@
       "files": [
         {
           "path": "registry/components/HowItWorksSteps/HowItWorksSteps.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.tsx"
         }
       ]
     },
@@ -2457,7 +2749,8 @@
       "files": [
         {
           "path": "registry/components/BookingWidget/BookingWidget.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.jsx"
         },
         {
           "path": "registry/components/BookingWidget/BookingWidget.css",
@@ -2480,7 +2773,8 @@
       "files": [
         {
           "path": "registry/components/BookingWidget/BookingWidget.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.tsx"
         },
         {
           "path": "registry/components/BookingWidget/BookingWidget.css",
@@ -2503,7 +2797,8 @@
       "files": [
         {
           "path": "registry/components/BookingWidget/BookingWidget.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.jsx"
         }
       ]
     },
@@ -2521,7 +2816,8 @@
       "files": [
         {
           "path": "registry/components/BookingWidget/BookingWidget.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.tsx"
         }
       ]
     },
@@ -2539,7 +2835,8 @@
       "files": [
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RestaurantMenu/RestaurantMenu.jsx"
         },
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.css",
@@ -2562,7 +2859,8 @@
       "files": [
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RestaurantMenu/RestaurantMenu.tsx"
         },
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.css",
@@ -2585,7 +2883,8 @@
       "files": [
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RestaurantMenu/RestaurantMenu.jsx"
         }
       ]
     },
@@ -2603,7 +2902,8 @@
       "files": [
         {
           "path": "registry/components/RestaurantMenu/RestaurantMenu.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RestaurantMenu/RestaurantMenu.tsx"
         }
       ]
     },
@@ -2621,7 +2921,8 @@
       "files": [
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GalleryMasonry/GalleryMasonry.jsx"
         },
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.css",
@@ -2644,7 +2945,8 @@
       "files": [
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GalleryMasonry/GalleryMasonry.tsx"
         },
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.css",
@@ -2667,7 +2969,8 @@
       "files": [
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GalleryMasonry/GalleryMasonry.jsx"
         }
       ]
     },
@@ -2685,7 +2988,8 @@
       "files": [
         {
           "path": "registry/components/GalleryMasonry/GalleryMasonry.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GalleryMasonry/GalleryMasonry.tsx"
         }
       ]
     },
@@ -2703,7 +3007,8 @@
       "files": [
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NotFoundPage/NotFoundPage.jsx"
         },
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.css",
@@ -2726,7 +3031,8 @@
       "files": [
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NotFoundPage/NotFoundPage.tsx"
         },
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.css",
@@ -2749,7 +3055,8 @@
       "files": [
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NotFoundPage/NotFoundPage.jsx"
         }
       ]
     },
@@ -2767,7 +3074,8 @@
       "files": [
         {
           "path": "registry/components/NotFoundPage/NotFoundPage.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NotFoundPage/NotFoundPage.tsx"
         }
       ]
     },
@@ -2785,7 +3093,8 @@
       "files": [
         {
           "path": "registry/components/CookieBanner/CookieBanner.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.jsx"
         },
         {
           "path": "registry/components/CookieBanner/CookieBanner.css",
@@ -2808,7 +3117,8 @@
       "files": [
         {
           "path": "registry/components/CookieBanner/CookieBanner.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.tsx"
         },
         {
           "path": "registry/components/CookieBanner/CookieBanner.css",
@@ -2831,7 +3141,8 @@
       "files": [
         {
           "path": "registry/components/CookieBanner/CookieBanner.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.jsx"
         }
       ]
     },
@@ -2849,7 +3160,8 @@
       "files": [
         {
           "path": "registry/components/CookieBanner/CookieBanner.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.tsx"
         }
       ]
     },
@@ -2867,7 +3179,8 @@
       "files": [
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.jsx"
         },
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.css",
@@ -2890,7 +3203,8 @@
       "files": [
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.tsx"
         },
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.css",
@@ -2913,7 +3227,8 @@
       "files": [
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.jsx"
         }
       ]
     },
@@ -2931,7 +3246,8 @@
       "files": [
         {
           "path": "registry/components/ServicesGrid/ServicesGrid.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.tsx"
         }
       ]
     },
@@ -2949,7 +3265,8 @@
       "files": [
         {
           "path": "registry/components/LocationsHours/LocationsHours.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocationsHours/LocationsHours.jsx"
         },
         {
           "path": "registry/components/LocationsHours/LocationsHours.css",
@@ -2972,7 +3289,8 @@
       "files": [
         {
           "path": "registry/components/LocationsHours/LocationsHours.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocationsHours/LocationsHours.tsx"
         },
         {
           "path": "registry/components/LocationsHours/LocationsHours.css",
@@ -2995,7 +3313,8 @@
       "files": [
         {
           "path": "registry/components/LocationsHours/LocationsHours.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocationsHours/LocationsHours.jsx"
         }
       ]
     },
@@ -3013,7 +3332,8 @@
       "files": [
         {
           "path": "registry/components/LocationsHours/LocationsHours.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocationsHours/LocationsHours.tsx"
         }
       ]
     },
@@ -3031,7 +3351,8 @@
       "files": [
         {
           "path": "registry/components/VideoHero/VideoHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VideoHero/VideoHero.jsx"
         },
         {
           "path": "registry/components/VideoHero/VideoHero.css",
@@ -3054,7 +3375,8 @@
       "files": [
         {
           "path": "registry/components/VideoHero/VideoHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VideoHero/VideoHero.tsx"
         },
         {
           "path": "registry/components/VideoHero/VideoHero.css",
@@ -3077,7 +3399,8 @@
       "files": [
         {
           "path": "registry/components/VideoHero/VideoHero.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VideoHero/VideoHero.jsx"
         }
       ]
     },
@@ -3095,7 +3418,8 @@
       "files": [
         {
           "path": "registry/components/VideoHero/VideoHero.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VideoHero/VideoHero.tsx"
         }
       ]
     },
@@ -3113,7 +3437,8 @@
       "files": [
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.jsx"
         },
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
@@ -3136,7 +3461,8 @@
       "files": [
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.tsx"
         },
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
@@ -3159,7 +3485,8 @@
       "files": [
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.jsx"
         }
       ]
     },
@@ -3177,7 +3504,8 @@
       "files": [
         {
           "path": "registry/components/AnnouncementBar/AnnouncementBar.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.tsx"
         }
       ]
     },
@@ -3195,7 +3523,8 @@
       "files": [
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SaasTemplate/SaasTemplate.jsx"
         },
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.css",
@@ -3218,7 +3547,8 @@
       "files": [
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SaasTemplate/SaasTemplate.tsx"
         },
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.css",
@@ -3241,7 +3571,8 @@
       "files": [
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SaasTemplate/SaasTemplate.jsx"
         },
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.css",
@@ -3264,7 +3595,8 @@
       "files": [
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SaasTemplate/SaasTemplate.tsx"
         },
         {
           "path": "registry/components/SaasTemplate/SaasTemplate.css",
@@ -3287,7 +3619,8 @@
       "files": [
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AgencyTemplate/AgencyTemplate.jsx"
         },
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.css",
@@ -3310,7 +3643,8 @@
       "files": [
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AgencyTemplate/AgencyTemplate.tsx"
         },
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.css",
@@ -3333,7 +3667,8 @@
       "files": [
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AgencyTemplate/AgencyTemplate.jsx"
         }
       ]
     },
@@ -3351,7 +3686,8 @@
       "files": [
         {
           "path": "registry/components/AgencyTemplate/AgencyTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/AgencyTemplate/AgencyTemplate.tsx"
         }
       ]
     },
@@ -3369,7 +3705,8 @@
       "files": [
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocalBusinessTemplate/LocalBusinessTemplate.jsx"
         },
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.css",
@@ -3392,7 +3729,8 @@
       "files": [
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocalBusinessTemplate/LocalBusinessTemplate.tsx"
         },
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.css",
@@ -3415,7 +3753,8 @@
       "files": [
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocalBusinessTemplate/LocalBusinessTemplate.jsx"
         }
       ]
     },
@@ -3433,7 +3772,8 @@
       "files": [
         {
           "path": "registry/components/LocalBusinessTemplate/LocalBusinessTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LocalBusinessTemplate/LocalBusinessTemplate.tsx"
         }
       ]
     },
@@ -3451,7 +3791,8 @@
       "files": [
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LawFirmTemplate/LawFirmTemplate.jsx"
         },
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.css",
@@ -3474,7 +3815,8 @@
       "files": [
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LawFirmTemplate/LawFirmTemplate.tsx"
         },
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.css",
@@ -3497,7 +3839,8 @@
       "files": [
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LawFirmTemplate/LawFirmTemplate.jsx"
         }
       ]
     },
@@ -3515,7 +3858,8 @@
       "files": [
         {
           "path": "registry/components/LawFirmTemplate/LawFirmTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LawFirmTemplate/LawFirmTemplate.tsx"
         }
       ]
     },
@@ -3533,7 +3877,8 @@
       "files": [
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DentalClinicTemplate/DentalClinicTemplate.jsx"
         },
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.css",
@@ -3556,7 +3901,8 @@
       "files": [
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DentalClinicTemplate/DentalClinicTemplate.tsx"
         },
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.css",
@@ -3579,7 +3925,8 @@
       "files": [
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DentalClinicTemplate/DentalClinicTemplate.jsx"
         }
       ]
     },
@@ -3597,7 +3944,8 @@
       "files": [
         {
           "path": "registry/components/DentalClinicTemplate/DentalClinicTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DentalClinicTemplate/DentalClinicTemplate.tsx"
         }
       ]
     },
@@ -3615,7 +3963,8 @@
       "files": [
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ConstructionTemplate/ConstructionTemplate.jsx"
         },
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.css",
@@ -3638,7 +3987,8 @@
       "files": [
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ConstructionTemplate/ConstructionTemplate.tsx"
         },
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.css",
@@ -3661,7 +4011,8 @@
       "files": [
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ConstructionTemplate/ConstructionTemplate.jsx"
         }
       ]
     },
@@ -3679,7 +4030,8 @@
       "files": [
         {
           "path": "registry/components/ConstructionTemplate/ConstructionTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ConstructionTemplate/ConstructionTemplate.tsx"
         }
       ]
     },
@@ -3697,7 +4049,8 @@
       "files": [
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/PortfolioTemplate/PortfolioTemplate.jsx"
         },
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.css",
@@ -3720,7 +4073,8 @@
       "files": [
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/PortfolioTemplate/PortfolioTemplate.tsx"
         },
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.css",
@@ -3743,7 +4097,8 @@
       "files": [
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/PortfolioTemplate/PortfolioTemplate.jsx"
         }
       ]
     },
@@ -3761,7 +4116,8 @@
       "files": [
         {
           "path": "registry/components/PortfolioTemplate/PortfolioTemplate.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/PortfolioTemplate/PortfolioTemplate.tsx"
         }
       ]
     },
@@ -3779,7 +4135,8 @@
       "files": [
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LiquidGradient/LiquidGradient.jsx"
         },
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.css",
@@ -3802,7 +4159,8 @@
       "files": [
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LiquidGradient/LiquidGradient.tsx"
         },
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.css",
@@ -3825,7 +4183,8 @@
       "files": [
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LiquidGradient/LiquidGradient.jsx"
         }
       ]
     },
@@ -3843,7 +4202,8 @@
       "files": [
         {
           "path": "registry/components/LiquidGradient/LiquidGradient.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/LiquidGradient/LiquidGradient.tsx"
         }
       ]
     },
@@ -3861,7 +4221,8 @@
       "files": [
         {
           "path": "registry/components/ParticleField/ParticleField.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ParticleField/ParticleField.jsx"
         },
         {
           "path": "registry/components/ParticleField/ParticleField.css",
@@ -3884,7 +4245,8 @@
       "files": [
         {
           "path": "registry/components/ParticleField/ParticleField.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ParticleField/ParticleField.tsx"
         },
         {
           "path": "registry/components/ParticleField/ParticleField.css",
@@ -3907,7 +4269,8 @@
       "files": [
         {
           "path": "registry/components/ParticleField/ParticleField.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ParticleField/ParticleField.jsx"
         }
       ]
     },
@@ -3925,7 +4288,8 @@
       "files": [
         {
           "path": "registry/components/ParticleField/ParticleField.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ParticleField/ParticleField.tsx"
         }
       ]
     },
@@ -3943,7 +4307,8 @@
       "files": [
         {
           "path": "registry/components/GridBeams/GridBeams.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GridBeams/GridBeams.jsx"
         },
         {
           "path": "registry/components/GridBeams/GridBeams.css",
@@ -3966,7 +4331,8 @@
       "files": [
         {
           "path": "registry/components/GridBeams/GridBeams.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GridBeams/GridBeams.tsx"
         },
         {
           "path": "registry/components/GridBeams/GridBeams.css",
@@ -3989,7 +4355,8 @@
       "files": [
         {
           "path": "registry/components/GridBeams/GridBeams.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GridBeams/GridBeams.jsx"
         }
       ]
     },
@@ -4007,7 +4374,8 @@
       "files": [
         {
           "path": "registry/components/GridBeams/GridBeams.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GridBeams/GridBeams.tsx"
         }
       ]
     },
@@ -4025,7 +4393,8 @@
       "files": [
         {
           "path": "registry/components/Aurora/Aurora.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Aurora/Aurora.jsx"
         },
         {
           "path": "registry/components/Aurora/Aurora.css",
@@ -4048,7 +4417,8 @@
       "files": [
         {
           "path": "registry/components/Aurora/Aurora.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Aurora/Aurora.tsx"
         },
         {
           "path": "registry/components/Aurora/Aurora.css",
@@ -4071,7 +4441,8 @@
       "files": [
         {
           "path": "registry/components/Aurora/Aurora.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Aurora/Aurora.jsx"
         }
       ]
     },
@@ -4089,7 +4460,8 @@
       "files": [
         {
           "path": "registry/components/Aurora/Aurora.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Aurora/Aurora.tsx"
         }
       ]
     },
@@ -4107,7 +4479,8 @@
       "files": [
         {
           "path": "registry/components/DotMatrix/DotMatrix.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DotMatrix/DotMatrix.jsx"
         },
         {
           "path": "registry/components/DotMatrix/DotMatrix.css",
@@ -4130,7 +4503,8 @@
       "files": [
         {
           "path": "registry/components/DotMatrix/DotMatrix.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DotMatrix/DotMatrix.tsx"
         },
         {
           "path": "registry/components/DotMatrix/DotMatrix.css",
@@ -4153,7 +4527,8 @@
       "files": [
         {
           "path": "registry/components/DotMatrix/DotMatrix.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DotMatrix/DotMatrix.jsx"
         }
       ]
     },
@@ -4171,7 +4546,8 @@
       "files": [
         {
           "path": "registry/components/DotMatrix/DotMatrix.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/DotMatrix/DotMatrix.tsx"
         }
       ]
     },
@@ -4189,7 +4565,8 @@
       "files": [
         {
           "path": "registry/components/WaveLines/WaveLines.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WaveLines/WaveLines.jsx"
         },
         {
           "path": "registry/components/WaveLines/WaveLines.css",
@@ -4212,7 +4589,8 @@
       "files": [
         {
           "path": "registry/components/WaveLines/WaveLines.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WaveLines/WaveLines.tsx"
         },
         {
           "path": "registry/components/WaveLines/WaveLines.css",
@@ -4235,7 +4613,8 @@
       "files": [
         {
           "path": "registry/components/WaveLines/WaveLines.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WaveLines/WaveLines.jsx"
         }
       ]
     },
@@ -4253,7 +4632,8 @@
       "files": [
         {
           "path": "registry/components/WaveLines/WaveLines.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/WaveLines/WaveLines.tsx"
         }
       ]
     },
@@ -4271,7 +4651,8 @@
       "files": [
         {
           "path": "registry/components/GlyphField/GlyphField.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphField/GlyphField.jsx"
         },
         {
           "path": "registry/components/GlyphField/GlyphField.css",
@@ -4294,7 +4675,8 @@
       "files": [
         {
           "path": "registry/components/GlyphField/GlyphField.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphField/GlyphField.tsx"
         },
         {
           "path": "registry/components/GlyphField/GlyphField.css",
@@ -4317,7 +4699,8 @@
       "files": [
         {
           "path": "registry/components/GlyphField/GlyphField.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphField/GlyphField.jsx"
         }
       ]
     },
@@ -4335,7 +4718,8 @@
       "files": [
         {
           "path": "registry/components/GlyphField/GlyphField.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/GlyphField/GlyphField.tsx"
         }
       ]
     },
@@ -4353,7 +4737,8 @@
       "files": [
         {
           "path": "registry/components/ContourMap/ContourMap.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourMap/ContourMap.jsx"
         },
         {
           "path": "registry/components/ContourMap/ContourMap.css",
@@ -4376,7 +4761,8 @@
       "files": [
         {
           "path": "registry/components/ContourMap/ContourMap.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourMap/ContourMap.tsx"
         },
         {
           "path": "registry/components/ContourMap/ContourMap.css",
@@ -4399,7 +4785,8 @@
       "files": [
         {
           "path": "registry/components/ContourMap/ContourMap.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourMap/ContourMap.jsx"
         }
       ]
     },
@@ -4417,7 +4804,8 @@
       "files": [
         {
           "path": "registry/components/ContourMap/ContourMap.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ContourMap/ContourMap.tsx"
         }
       ]
     },
@@ -4435,7 +4823,8 @@
       "files": [
         {
           "path": "registry/components/SplitText/SplitText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitText/SplitText.jsx"
         },
         {
           "path": "registry/components/SplitText/SplitText.css",
@@ -4458,7 +4847,8 @@
       "files": [
         {
           "path": "registry/components/SplitText/SplitText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitText/SplitText.tsx"
         },
         {
           "path": "registry/components/SplitText/SplitText.css",
@@ -4481,7 +4871,8 @@
       "files": [
         {
           "path": "registry/components/SplitText/SplitText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitText/SplitText.jsx"
         }
       ]
     },
@@ -4499,7 +4890,8 @@
       "files": [
         {
           "path": "registry/components/SplitText/SplitText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitText/SplitText.tsx"
         }
       ]
     },
@@ -4517,7 +4909,8 @@
       "files": [
         {
           "path": "registry/components/ShinyText/ShinyText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ShinyText/ShinyText.jsx"
         },
         {
           "path": "registry/components/ShinyText/ShinyText.css",
@@ -4540,7 +4933,8 @@
       "files": [
         {
           "path": "registry/components/ShinyText/ShinyText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ShinyText/ShinyText.tsx"
         },
         {
           "path": "registry/components/ShinyText/ShinyText.css",
@@ -4563,7 +4957,8 @@
       "files": [
         {
           "path": "registry/components/ShinyText/ShinyText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ShinyText/ShinyText.jsx"
         }
       ]
     },
@@ -4581,7 +4976,8 @@
       "files": [
         {
           "path": "registry/components/ShinyText/ShinyText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ShinyText/ShinyText.tsx"
         }
       ]
     },
@@ -4599,7 +4995,8 @@
       "files": [
         {
           "path": "registry/components/ScrambleText/ScrambleText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrambleText/ScrambleText.jsx"
         },
         {
           "path": "registry/components/ScrambleText/ScrambleText.css",
@@ -4622,7 +5019,8 @@
       "files": [
         {
           "path": "registry/components/ScrambleText/ScrambleText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrambleText/ScrambleText.tsx"
         },
         {
           "path": "registry/components/ScrambleText/ScrambleText.css",
@@ -4645,7 +5043,8 @@
       "files": [
         {
           "path": "registry/components/ScrambleText/ScrambleText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrambleText/ScrambleText.jsx"
         }
       ]
     },
@@ -4663,7 +5062,8 @@
       "files": [
         {
           "path": "registry/components/ScrambleText/ScrambleText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrambleText/ScrambleText.tsx"
         }
       ]
     },
@@ -4681,7 +5081,8 @@
       "files": [
         {
           "path": "registry/components/RotatingText/RotatingText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RotatingText/RotatingText.jsx"
         },
         {
           "path": "registry/components/RotatingText/RotatingText.css",
@@ -4704,7 +5105,8 @@
       "files": [
         {
           "path": "registry/components/RotatingText/RotatingText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RotatingText/RotatingText.tsx"
         },
         {
           "path": "registry/components/RotatingText/RotatingText.css",
@@ -4727,7 +5129,8 @@
       "files": [
         {
           "path": "registry/components/RotatingText/RotatingText.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RotatingText/RotatingText.jsx"
         }
       ]
     },
@@ -4745,7 +5148,8 @@
       "files": [
         {
           "path": "registry/components/RotatingText/RotatingText.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/RotatingText/RotatingText.tsx"
         }
       ]
     },
@@ -4763,7 +5167,8 @@
       "files": [
         {
           "path": "registry/components/NumberTicker/NumberTicker.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NumberTicker/NumberTicker.jsx"
         },
         {
           "path": "registry/components/NumberTicker/NumberTicker.css",
@@ -4786,7 +5191,8 @@
       "files": [
         {
           "path": "registry/components/NumberTicker/NumberTicker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NumberTicker/NumberTicker.tsx"
         },
         {
           "path": "registry/components/NumberTicker/NumberTicker.css",
@@ -4809,7 +5215,8 @@
       "files": [
         {
           "path": "registry/components/NumberTicker/NumberTicker.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NumberTicker/NumberTicker.jsx"
         }
       ]
     },
@@ -4827,7 +5234,8 @@
       "files": [
         {
           "path": "registry/components/NumberTicker/NumberTicker.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/NumberTicker/NumberTicker.tsx"
         }
       ]
     },
@@ -4845,7 +5253,8 @@
       "files": [
         {
           "path": "registry/components/Typewriter/Typewriter.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Typewriter/Typewriter.jsx"
         },
         {
           "path": "registry/components/Typewriter/Typewriter.css",
@@ -4868,7 +5277,8 @@
       "files": [
         {
           "path": "registry/components/Typewriter/Typewriter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Typewriter/Typewriter.tsx"
         },
         {
           "path": "registry/components/Typewriter/Typewriter.css",
@@ -4891,7 +5301,8 @@
       "files": [
         {
           "path": "registry/components/Typewriter/Typewriter.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Typewriter/Typewriter.jsx"
         }
       ]
     },
@@ -4909,7 +5320,8 @@
       "files": [
         {
           "path": "registry/components/Typewriter/Typewriter.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Typewriter/Typewriter.tsx"
         }
       ]
     },
@@ -4927,7 +5339,8 @@
       "files": [
         {
           "path": "registry/components/SplitFlap/SplitFlap.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitFlap/SplitFlap.jsx"
         },
         {
           "path": "registry/components/SplitFlap/SplitFlap.css",
@@ -4950,7 +5363,8 @@
       "files": [
         {
           "path": "registry/components/SplitFlap/SplitFlap.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitFlap/SplitFlap.tsx"
         },
         {
           "path": "registry/components/SplitFlap/SplitFlap.css",
@@ -4973,7 +5387,8 @@
       "files": [
         {
           "path": "registry/components/SplitFlap/SplitFlap.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitFlap/SplitFlap.jsx"
         }
       ]
     },
@@ -4991,7 +5406,8 @@
       "files": [
         {
           "path": "registry/components/SplitFlap/SplitFlap.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SplitFlap/SplitFlap.tsx"
         }
       ]
     },
@@ -5009,7 +5425,8 @@
       "files": [
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ElasticLetters/ElasticLetters.jsx"
         },
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.css",
@@ -5032,7 +5449,8 @@
       "files": [
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ElasticLetters/ElasticLetters.tsx"
         },
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.css",
@@ -5055,7 +5473,8 @@
       "files": [
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ElasticLetters/ElasticLetters.jsx"
         }
       ]
     },
@@ -5073,7 +5492,8 @@
       "files": [
         {
           "path": "registry/components/ElasticLetters/ElasticLetters.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ElasticLetters/ElasticLetters.tsx"
         }
       ]
     },
@@ -5091,7 +5511,8 @@
       "files": [
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SpotlightCard/SpotlightCard.jsx"
         },
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.css",
@@ -5114,7 +5535,8 @@
       "files": [
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SpotlightCard/SpotlightCard.tsx"
         },
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.css",
@@ -5137,7 +5559,8 @@
       "files": [
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SpotlightCard/SpotlightCard.jsx"
         }
       ]
     },
@@ -5155,7 +5578,8 @@
       "files": [
         {
           "path": "registry/components/SpotlightCard/SpotlightCard.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/SpotlightCard/SpotlightCard.tsx"
         }
       ]
     },
@@ -5173,7 +5597,8 @@
       "files": [
         {
           "path": "registry/components/TiltCard/TiltCard.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TiltCard/TiltCard.jsx"
         },
         {
           "path": "registry/components/TiltCard/TiltCard.css",
@@ -5196,7 +5621,8 @@
       "files": [
         {
           "path": "registry/components/TiltCard/TiltCard.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TiltCard/TiltCard.tsx"
         },
         {
           "path": "registry/components/TiltCard/TiltCard.css",
@@ -5219,7 +5645,8 @@
       "files": [
         {
           "path": "registry/components/TiltCard/TiltCard.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TiltCard/TiltCard.jsx"
         }
       ]
     },
@@ -5237,7 +5664,8 @@
       "files": [
         {
           "path": "registry/components/TiltCard/TiltCard.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TiltCard/TiltCard.tsx"
         }
       ]
     },
@@ -5255,7 +5683,8 @@
       "files": [
         {
           "path": "registry/components/BorderBeam/BorderBeam.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BorderBeam/BorderBeam.jsx"
         },
         {
           "path": "registry/components/BorderBeam/BorderBeam.css",
@@ -5278,7 +5707,8 @@
       "files": [
         {
           "path": "registry/components/BorderBeam/BorderBeam.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BorderBeam/BorderBeam.tsx"
         },
         {
           "path": "registry/components/BorderBeam/BorderBeam.css",
@@ -5301,7 +5731,8 @@
       "files": [
         {
           "path": "registry/components/BorderBeam/BorderBeam.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BorderBeam/BorderBeam.jsx"
         }
       ]
     },
@@ -5319,7 +5750,8 @@
       "files": [
         {
           "path": "registry/components/BorderBeam/BorderBeam.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/BorderBeam/BorderBeam.tsx"
         }
       ]
     },
@@ -5337,7 +5769,8 @@
       "files": [
         {
           "path": "registry/components/Dock/Dock.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.jsx"
         },
         {
           "path": "registry/components/Dock/Dock.css",
@@ -5360,7 +5793,8 @@
       "files": [
         {
           "path": "registry/components/Dock/Dock.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.tsx"
         },
         {
           "path": "registry/components/Dock/Dock.css",
@@ -5383,7 +5817,8 @@
       "files": [
         {
           "path": "registry/components/Dock/Dock.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.jsx"
         }
       ]
     },
@@ -5401,7 +5836,8 @@
       "files": [
         {
           "path": "registry/components/Dock/Dock.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.tsx"
         }
       ]
     },
@@ -5419,7 +5855,8 @@
       "files": [
         {
           "path": "registry/components/CardStack/CardStack.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CardStack/CardStack.jsx"
         },
         {
           "path": "registry/components/CardStack/CardStack.css",
@@ -5442,7 +5879,8 @@
       "files": [
         {
           "path": "registry/components/CardStack/CardStack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CardStack/CardStack.tsx"
         },
         {
           "path": "registry/components/CardStack/CardStack.css",
@@ -5465,7 +5903,8 @@
       "files": [
         {
           "path": "registry/components/CardStack/CardStack.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CardStack/CardStack.jsx"
         }
       ]
     },
@@ -5483,7 +5922,8 @@
       "files": [
         {
           "path": "registry/components/CardStack/CardStack.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/CardStack/CardStack.tsx"
         }
       ]
     },
@@ -5501,7 +5941,8 @@
       "files": [
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ExpandingPanels/ExpandingPanels.jsx"
         },
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.css",
@@ -5524,7 +5965,8 @@
       "files": [
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ExpandingPanels/ExpandingPanels.tsx"
         },
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.css",
@@ -5547,7 +5989,8 @@
       "files": [
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ExpandingPanels/ExpandingPanels.jsx"
         }
       ]
     },
@@ -5565,7 +6008,8 @@
       "files": [
         {
           "path": "registry/components/ExpandingPanels/ExpandingPanels.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ExpandingPanels/ExpandingPanels.tsx"
         }
       ]
     },
@@ -5583,7 +6027,8 @@
       "files": [
         {
           "path": "registry/components/TactileKeys/TactileKeys.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TactileKeys/TactileKeys.jsx"
         },
         {
           "path": "registry/components/TactileKeys/TactileKeys.css",
@@ -5606,7 +6051,8 @@
       "files": [
         {
           "path": "registry/components/TactileKeys/TactileKeys.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TactileKeys/TactileKeys.tsx"
         },
         {
           "path": "registry/components/TactileKeys/TactileKeys.css",
@@ -5629,7 +6075,8 @@
       "files": [
         {
           "path": "registry/components/TactileKeys/TactileKeys.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TactileKeys/TactileKeys.jsx"
         }
       ]
     },
@@ -5647,7 +6094,8 @@
       "files": [
         {
           "path": "registry/components/TactileKeys/TactileKeys.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TactileKeys/TactileKeys.tsx"
         }
       ]
     },
@@ -5665,7 +6113,8 @@
       "files": [
         {
           "path": "registry/components/Terminal/Terminal.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Terminal/Terminal.jsx"
         },
         {
           "path": "registry/components/Terminal/Terminal.css",
@@ -5688,7 +6137,8 @@
       "files": [
         {
           "path": "registry/components/Terminal/Terminal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Terminal/Terminal.tsx"
         },
         {
           "path": "registry/components/Terminal/Terminal.css",
@@ -5711,7 +6161,8 @@
       "files": [
         {
           "path": "registry/components/Terminal/Terminal.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Terminal/Terminal.jsx"
         }
       ]
     },
@@ -5729,7 +6180,8 @@
       "files": [
         {
           "path": "registry/components/Terminal/Terminal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Terminal/Terminal.tsx"
         }
       ]
     },
@@ -5747,7 +6199,8 @@
       "files": [
         {
           "path": "registry/components/Magnet/Magnet.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Magnet/Magnet.jsx"
         },
         {
           "path": "registry/components/Magnet/Magnet.css",
@@ -5770,7 +6223,8 @@
       "files": [
         {
           "path": "registry/components/Magnet/Magnet.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Magnet/Magnet.tsx"
         },
         {
           "path": "registry/components/Magnet/Magnet.css",
@@ -5793,7 +6247,8 @@
       "files": [
         {
           "path": "registry/components/Magnet/Magnet.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Magnet/Magnet.jsx"
         }
       ]
     },
@@ -5811,7 +6266,8 @@
       "files": [
         {
           "path": "registry/components/Magnet/Magnet.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/Magnet/Magnet.tsx"
         }
       ]
     },
@@ -5829,7 +6285,8 @@
       "files": [
         {
           "path": "registry/components/ClickSpark/ClickSpark.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ClickSpark/ClickSpark.jsx"
         },
         {
           "path": "registry/components/ClickSpark/ClickSpark.css",
@@ -5852,7 +6309,8 @@
       "files": [
         {
           "path": "registry/components/ClickSpark/ClickSpark.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ClickSpark/ClickSpark.tsx"
         },
         {
           "path": "registry/components/ClickSpark/ClickSpark.css",
@@ -5875,7 +6333,8 @@
       "files": [
         {
           "path": "registry/components/ClickSpark/ClickSpark.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ClickSpark/ClickSpark.jsx"
         }
       ]
     },
@@ -5893,7 +6352,8 @@
       "files": [
         {
           "path": "registry/components/ClickSpark/ClickSpark.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ClickSpark/ClickSpark.tsx"
         }
       ]
     },
@@ -5911,7 +6371,8 @@
       "files": [
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VelocityMarquee/VelocityMarquee.jsx"
         },
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.css",
@@ -5934,7 +6395,8 @@
       "files": [
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VelocityMarquee/VelocityMarquee.tsx"
         },
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.css",
@@ -5957,7 +6419,8 @@
       "files": [
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VelocityMarquee/VelocityMarquee.jsx"
         }
       ]
     },
@@ -5975,7 +6438,8 @@
       "files": [
         {
           "path": "registry/components/VelocityMarquee/VelocityMarquee.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/VelocityMarquee/VelocityMarquee.tsx"
         }
       ]
     },
@@ -5993,7 +6457,8 @@
       "files": [
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollHighlight/ScrollHighlight.jsx"
         },
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.css",
@@ -6016,7 +6481,8 @@
       "files": [
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollHighlight/ScrollHighlight.tsx"
         },
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.css",
@@ -6039,7 +6505,8 @@
       "files": [
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollHighlight/ScrollHighlight.jsx"
         }
       ]
     },
@@ -6057,7 +6524,8 @@
       "files": [
         {
           "path": "registry/components/ScrollHighlight/ScrollHighlight.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ScrollHighlight/ScrollHighlight.tsx"
         }
       ]
     },
@@ -6075,7 +6543,8 @@
       "files": [
         {
           "path": "registry/components/FollowCursor/FollowCursor.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FollowCursor/FollowCursor.jsx"
         },
         {
           "path": "registry/components/FollowCursor/FollowCursor.css",
@@ -6098,7 +6567,8 @@
       "files": [
         {
           "path": "registry/components/FollowCursor/FollowCursor.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FollowCursor/FollowCursor.tsx"
         },
         {
           "path": "registry/components/FollowCursor/FollowCursor.css",
@@ -6121,7 +6591,8 @@
       "files": [
         {
           "path": "registry/components/FollowCursor/FollowCursor.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FollowCursor/FollowCursor.jsx"
         }
       ]
     },
@@ -6139,7 +6610,8 @@
       "files": [
         {
           "path": "registry/components/FollowCursor/FollowCursor.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/FollowCursor/FollowCursor.tsx"
         }
       ]
     },
@@ -6157,7 +6629,8 @@
       "files": [
         {
           "path": "registry/components/StackScroll/StackScroll.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StackScroll/StackScroll.jsx"
         },
         {
           "path": "registry/components/StackScroll/StackScroll.css",
@@ -6180,7 +6653,8 @@
       "files": [
         {
           "path": "registry/components/StackScroll/StackScroll.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StackScroll/StackScroll.tsx"
         },
         {
           "path": "registry/components/StackScroll/StackScroll.css",
@@ -6203,7 +6677,8 @@
       "files": [
         {
           "path": "registry/components/StackScroll/StackScroll.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StackScroll/StackScroll.jsx"
         }
       ]
     },
@@ -6221,7 +6696,8 @@
       "files": [
         {
           "path": "registry/components/StackScroll/StackScroll.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/StackScroll/StackScroll.tsx"
         }
       ]
     },
@@ -6239,7 +6715,8 @@
       "files": [
         {
           "path": "registry/components/TileTrail/TileTrail.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TileTrail/TileTrail.jsx"
         },
         {
           "path": "registry/components/TileTrail/TileTrail.css",
@@ -6262,7 +6739,8 @@
       "files": [
         {
           "path": "registry/components/TileTrail/TileTrail.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TileTrail/TileTrail.tsx"
         },
         {
           "path": "registry/components/TileTrail/TileTrail.css",
@@ -6285,7 +6763,8 @@
       "files": [
         {
           "path": "registry/components/TileTrail/TileTrail.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TileTrail/TileTrail.jsx"
         }
       ]
     },
@@ -6303,7 +6782,8 @@
       "files": [
         {
           "path": "registry/components/TileTrail/TileTrail.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/TileTrail/TileTrail.tsx"
         }
       ]
     },
@@ -6321,7 +6801,8 @@
       "files": [
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ZoomReveal/ZoomReveal.jsx"
         },
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.css",
@@ -6344,7 +6825,8 @@
       "files": [
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ZoomReveal/ZoomReveal.tsx"
         },
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.css",
@@ -6367,7 +6849,8 @@
       "files": [
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.jsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ZoomReveal/ZoomReveal.jsx"
         }
       ]
     },
@@ -6385,7 +6868,8 @@
       "files": [
         {
           "path": "registry/components/ZoomReveal/ZoomReveal.tsx",
-          "type": "registry:component"
+          "type": "registry:component",
+          "target": "@components/ZoomReveal/ZoomReveal.tsx"
         }
       ]
     }

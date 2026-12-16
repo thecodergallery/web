@@ -1,0 +1,50 @@
+var e=`import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import './RotatingText.css';
+
+/**
+ * RotatingText — cycles through words with a staggered letter roll
+ * and a smooth width change. Zero dependencies.
+ */
+export default function RotatingText({
+  words = ['websites', 'products', 'brands'],
+  interval = 2200, // ms each word stays
+  stagger = 30, // ms between letters
+  className = '',
+}) {
+  const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState('auto');
+  const measureRef = useRef(null);
+
+  useEffect(() => {
+    if (words.length < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
+    return () => clearInterval(id);
+  }, [words.length, interval]);
+
+  useLayoutEffect(() => {
+    if (measureRef.current) setWidth(\`\${measureRef.current.offsetWidth}px\`);
+  }, [index, words]);
+
+  const word = words[index % words.length] || '';
+
+  return (
+    <span className={\`rotating-text \${className}\`} style={{ color: 'var(--cg-fg, revert-layer)', width }} aria-live="polite">
+      <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
+        {word}
+      </span>
+      <span key={index} className="rotating-text__word" aria-label={word}>
+        {Array.from(word).map((ch, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className="rotating-text__char"
+            style={{ animationDelay: \`\${i * stagger}ms\` }}
+          >
+            {ch === ' ' ? '\xA0' : ch}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+`;export{e as default};

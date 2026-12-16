@@ -1,0 +1,58 @@
+var e=`import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+/**
+ * RotatingText — cycles through words with a staggered letter roll
+ * and a smooth width change. Tailwind CSS (v3 or v4). Zero dependencies.
+ */
+const KEYFRAMES = \`@keyframes rotating-text-in{from{transform:translateY(110%);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){[data-rotating-char]{animation:none!important}}\`;
+
+export default function RotatingText({
+  words = ['websites', 'products', 'brands'],
+  interval = 2200,
+  stagger = 30,
+  className = '',
+}) {
+  const [index, setIndex] = useState(0);
+  const [width, setWidth] = useState('auto');
+  const measureRef = useRef(null);
+
+  useEffect(() => {
+    if (words.length < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
+    return () => clearInterval(id);
+  }, [words.length, interval]);
+
+  useLayoutEffect(() => {
+    if (measureRef.current) setWidth(\`\${measureRef.current.offsetWidth}px\`);
+  }, [index, words]);
+
+  const word = words[index % words.length] || '';
+
+  return (
+    <span
+      className={\`relative inline-flex overflow-hidden pb-[0.08em] align-bottom [transition:width_0.5s_cubic-bezier(0.2,0.8,0.2,1)] \${className}\`}
+      style={{ color: 'var(--cg-fg, revert-layer)', width }}
+      aria-live="polite"
+    >
+      <style>{KEYFRAMES}</style>
+      <span ref={measureRef} className="pointer-events-none invisible absolute whitespace-pre" aria-hidden="true">
+        {word}
+      </span>
+      <span key={index} className="inline-flex whitespace-pre" aria-label={word}>
+        {Array.from(word).map((ch, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            data-rotating-char=""
+            className="inline-block"
+            style={{ animation: \`rotating-text-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) \${i * stagger}ms both\` }}
+          >
+            {ch === ' ' ? '\xA0' : ch}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+`;export{e as default};
