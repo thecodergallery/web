@@ -51,6 +51,7 @@ export default function App() {
             <Route index element={<ComponentsIndex />} />
             <Route path="introduction" element={<ComponentGuide page="introduction" />} />
             <Route path="installation" element={<ComponentGuide page="installation" />} />
+            <Route path="theming" element={<ComponentGuide page="theming" />} />
             <Route path=":slug" element={<ComponentPage />} />
           </Route>
           <Route path="/learn" element={<LearnIndex />} />

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, Terminal, Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
+import { BookOpen, Palette, Terminal, Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
 import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
 import { useFavorites } from '@/lib/favorites';
@@ -126,6 +126,7 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
               {[
                 { title: 'Introduction', to: '/components/introduction', icon: BookOpen },
                 { title: 'Installation', to: '/components/installation', icon: Terminal },
+                { title: 'Theming', to: '/components/theming', icon: Palette },
               ].map(({ title, to, icon: Icon }) => (
                 <li key={to}>
                   <Link to={to} onClick={onNavigate} aria-current={pathname === to ? 'page' : undefined}

@@ -15,6 +15,7 @@ export function routes(): string[] {
     '/components',
     '/components/introduction',
     '/components/installation',
+    '/components/theming',
     ...registry.map((r) => `/components/${r.slug}`),
     '/learn',
     ...courseIndex.flatMap((c) => [`/learn/${c.slug}`, ...c.modules.flatMap((m) => m.lessons.map((l) => `/learn/${c.slug}/${l.slug}`))]),

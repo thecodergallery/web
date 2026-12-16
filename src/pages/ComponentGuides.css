@@ -4,10 +4,10 @@
   color: var(--h-ink);
   letter-spacing: -0.015em;
 }
-.component-guide h1 {
+.component-guide h1:not(.guide-theme-preview *) {
   margin: 30px 0 15px;
 }
-.component-guide p {
+.component-guide p:not(.guide-theme-preview *) {
   margin: 14px 0;
   font-size: 16px;
   line-height: 1.7;
@@ -18,25 +18,25 @@
   font-size: clamp(17px, 1.5vw, 20px);
   line-height: 1.55;
 }
-.component-guide p a {
+.component-guide p a:not(.guide-theme-preview *) {
   color: var(--h-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.component-guide section {
+.component-guide section:not(.guide-theme-preview *) {
   margin-top: 36px;
 }
-.component-guide section + section {
+.component-guide section + section:not(.guide-theme-preview *) {
   padding-top: 30px;
   border-top: 1px solid var(--h-line);
 }
-.component-guide h2 {
+.component-guide h2:not(.guide-theme-preview *) {
   font-size: clamp(22px, 2vw, 26px);
   font-weight: 560;
   letter-spacing: -0.04em;
   margin-bottom: 14px;
 }
-.component-guide p code {
+.component-guide p code:not(.guide-theme-preview *) {
   font-size: 0.9em;
   color: var(--h-ink);
 }
@@ -168,5 +168,40 @@
   .component-guide .lib-seg-btn {
     padding-inline: 7px;
     font-size: 13px;
+  }
+}
+
+.guide-theme-preview {
+  overflow: hidden;
+  background: var(--cg-bg);
+  font-family: var(--cg-font-body);
+}
+.guide-demo-bar .lib-seg {
+  flex-wrap: wrap;
+}
+.guide-vars {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--h-line);
+}
+.guide-vars > div {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--h-line);
+}
+.guide-vars dt code {
+  font-size: 13.5px;
+  color: var(--h-ink);
+}
+.guide-vars dd {
+  margin: 0;
+  color: var(--h-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .guide-vars > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

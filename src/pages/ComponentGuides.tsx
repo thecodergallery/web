@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, LayoutList, RotateCcw } from 'lucide-react';
 import { useLibrary } from '@/components/gallery/useLibrary';
@@ -8,6 +8,8 @@ import { useFlavor } from '@/lib/flavor';
 import { useSeo } from '@/lib/useSeo';
 import { installCommand, registry } from '@/registry';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
+import StatsBand from '@/registry/components/StatsBand.jsx';
+import ContourCTA from '@/registry/components/ContourCTA.jsx';
 import './ComponentGuides.css';
 
 const runners = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx --bun' };
@@ -231,6 +233,233 @@ export default function Welcome() {
         <Link to="/components/introduction">
           <ArrowLeft size={16} /> Introduction
         </Link>
+        <Link to="/components/theming">
+          Theming <ArrowRight size={16} />
+        </Link>
+      </nav>
+    </>
+  );
+}
+
+type Palette = { name: string; theme: 'dark' | 'light'; vars: Record<string, string> };
+const PALETTES: Palette[] = [
+  {
+    name: 'Dark editorial',
+    theme: 'dark',
+    vars: {
+      '--cg-bg': '#0c0b0e',
+      '--cg-fg': '#f7f4ef',
+      '--cg-muted': '#bcb8c1',
+      '--cg-card': '#19181d',
+      '--cg-border': '#343139',
+      '--cg-accent': '#cec2f7',
+      '--cg-font-display': '"Instrument Serif", Georgia, serif',
+      '--cg-font-body': '"Inter", Arial, sans-serif',
+    },
+  },
+  {
+    name: 'Warm light',
+    theme: 'light',
+    vars: {
+      '--cg-bg': '#fffaf4',
+      '--cg-fg': '#0f2a44',
+      '--cg-muted': '#4f6478',
+      '--cg-card': '#ffffff',
+      '--cg-card-fg': '#0f2a44',
+      '--cg-border': '#e6ddd2',
+      '--cg-accent': '#14b8a6',
+      '--cg-font-display': '"Fredoka", Arial, sans-serif',
+      '--cg-font-body': '"Nunito Sans", Arial, sans-serif',
+    },
+  },
+  {
+    name: 'Olive studio',
+    theme: 'light',
+    vars: {
+      '--cg-bg': '#f6f3ea',
+      '--cg-fg': '#2f3a2c',
+      '--cg-muted': '#6b7462',
+      '--cg-card': '#596346',
+      '--cg-card-fg': '#f6f3ea',
+      '--cg-border': '#ddd8c8',
+      '--cg-accent': '#c9d4a8',
+      '--cg-ink': '#2f3a2c',
+      '--cg-font-display': 'Georgia, serif',
+      '--cg-font-body': 'system-ui, sans-serif',
+    },
+  },
+];
+
+const VARIABLES: [string, string][] = [
+  ['--cg-bg', 'Section and page background.'],
+  ['--cg-fg', 'Main text.'],
+  ['--cg-muted', 'Secondary text: eyebrows, descriptions, captions.'],
+  ['--cg-card', 'Cards, panels and the call-to-action card.'],
+  ['--cg-card-fg', 'Optional. Text on --cg-card. Falls back to --cg-fg.'],
+  ['--cg-border', 'Lines, borders and dividers.'],
+  ['--cg-accent', 'Buttons, highlights and canvas effects. Use a six-digit hex for canvas and WebGL effects.'],
+  ['--cg-ink', 'Optional. Dark text on accent fills and light panels.'],
+  ['--cg-paper', 'Optional. Light text on dark ink fills.'],
+  ['--cg-font-display', 'Headings, titles, big numbers and wordmarks.'],
+  ['--cg-font-body', 'Everything else. The display font falls back to it.'],
+];
+
+const HERO_VARS: [string, string][] = [
+  ['--cg-hero-title-size', 'Headline size, e.g. clamp(48px, 7vw, 104px).'],
+  ['--cg-hero-title-weight', 'Headline weight, e.g. 400 for a serif.'],
+  ['--cg-hero-copy-width', 'Width of the headline and text block, e.g. 640px.'],
+  ['--cg-hero-shade', 'The readability shading over the image, as a full background value.'],
+];
+
+const rootBlock = (p: Palette) => `:root {\n${Object.entries(p.vars).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`;
+
+const SECTION_OVERRIDE = `/* Light text over the hero photo, an olive call-to-action card */
+.hero-area {
+  --cg-fg: #fbf8f1;
+  --cg-muted: #e9e4d8;
+  --cg-hero-shade: linear-gradient(90deg, rgb(20 24 16 / .75), transparent 75%);
+}
+.closing-cta {
+  --cg-card: #596346;
+  --cg-card-fg: #f6f3ea;
+}`;
+
+const SHADCN = `/* Tailwind + shadcn/ui: point the CoderGallery variables at your existing tokens */
+:root {
+  --cg-bg: var(--background);
+  --cg-fg: var(--foreground);
+  --cg-muted: var(--muted-foreground);
+  --cg-card: var(--card);
+  --cg-card-fg: var(--card-foreground);
+  --cg-border: var(--border);
+  --cg-accent: var(--primary);
+  --cg-ink: var(--primary-foreground);
+  --cg-font-display: var(--font-display, var(--font-sans));
+  --cg-font-body: var(--font-sans);
+}`;
+
+const SECTION_USAGE = `<VideoHero theme="light" accent="#14b8a6" priority />
+<ServicesGrid theme="light" accent="#14b8a6" decoration="none" />
+<FAQStack theme="light" accent="#14b8a6" />`;
+
+function VarTable({ rows }: { rows: [string, string][] }) {
+  return (
+    <dl className="guide-vars">
+      {rows.map(([name, what]) => (
+        <div key={name}>
+          <dt>
+            <code>{name}</code>
+          </dt>
+          <dd>{what}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Theming() {
+  const [i, setI] = useState(0);
+  const p = PALETTES[i]!;
+  return (
+    <>
+      <p className="guide-lede">
+        Every CoderGallery component reads the same set of CSS variables. Set them once on <code>:root</code> and
+        every section shares one palette and one pair of fonts, with no CSS aimed at component class names.
+      </p>
+      <section className="guide-demo">
+        <div className="guide-demo-bar">
+          <div className="lib-seg" role="group" aria-label="Palette">
+            {PALETTES.map((x, n) => (
+              <button className="lib-seg-btn" key={x.name} aria-pressed={i === n} onClick={() => setI(n)}>
+                {x.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="guide-theme-preview" style={p.vars as CSSProperties}>
+          <StatsBand
+            theme={p.theme}
+            eyebrow=""
+            title="One palette, every section"
+            text=""
+            stats={[
+              { value: 80, suffix: '+', label: 'Components', fill: 0.9 },
+              { value: 4, suffix: '', label: 'Flavours', fill: 0.5 },
+              { value: 1, suffix: '', label: 'Set of variables', fill: 0.25 },
+              { value: 0, suffix: '', label: 'Class overrides', fill: 0.05 },
+            ]}
+          />
+          <ContourCTA
+            theme={p.theme}
+            eyebrow=""
+            title="Change the palette above."
+            text="Both sections follow the same variables."
+            primaryLabel="Copy the block"
+            primaryHref="#root-block"
+            secondaryLabel=""
+          />
+        </div>
+      </section>
+      <section id="root-block">
+        <h2>1. Set the variables once</h2>
+        <p>
+          Put this block in your global stylesheet and load the two fonts at page level, for example with
+          Google Fonts or @fontsource. Unset variables keep each component's own look.
+        </p>
+        <Snippet label="global.css" text={rootBlock(p)} />
+      </section>
+      <section>
+        <h2>2. Pass the same theme and accent</h2>
+        <p>
+          Give every section the same <code>theme</code> (<code>'dark'</code> or <code>'light'</code>) and the same{' '}
+          <code>accent</code>, matching <code>--cg-accent</code>. Use <code>decoration="none"</code> to remove
+          decorative gradients and glows. Readability shading stays on.
+        </p>
+        <Snippet label="Page.jsx" text={SECTION_USAGE} />
+      </section>
+      <section>
+        <h2>The variables</h2>
+        <VarTable rows={VARIABLES} />
+      </section>
+      <section>
+        <h2>Change one section</h2>
+        <p>
+          Variables inherit, so you can override them on a wrapper around any section. This is how you put light
+          text over a photo or give one card its own colour.
+        </p>
+        <Snippet label="global.css" text={SECTION_OVERRIDE} />
+      </section>
+      <section>
+        <h2>Video Hero options</h2>
+        <p>
+          <Link to="/components/video-hero">Video Hero</Link> also reads these. Set <code>priority</code> when the
+          hero is the first thing on the page.
+        </p>
+        <VarTable rows={HERO_VARS} />
+      </section>
+      <section>
+        <h2>Tailwind and shadcn/ui projects</h2>
+        <p>
+          If your project already has design tokens, point the CoderGallery variables at them. The components then
+          follow your theme, including dark mode.
+        </p>
+        <Snippet label="globals.css" text={SHADCN} />
+      </section>
+      <section>
+        <h2>With an AI editor</h2>
+        <p>
+          The <Link to="/ai">CoderGallery MCP server</Link> gives your editor this guide through its{' '}
+          <code>get_theming</code> tool, so it can set the variables for you.
+        </p>
+        <Snippet
+          label="Editor prompt"
+          text="Build a landing page with CoderGallery sections. Call get_theming first, set the --cg-* variables once on :root, and style through props and those variables only."
+        />
+      </section>
+      <nav className="guide-next">
+        <Link to="/components/installation">
+          <ArrowLeft size={16} /> Installation
+        </Link>
         <Link to="/components">
           All components <ArrowRight size={16} />
         </Link>
@@ -239,15 +468,16 @@ export default function Welcome() {
   );
 }
 
-export default function ComponentGuide({ page }: { page: 'introduction' | 'installation' }) {
-  const intro = page === 'introduction';
-  const title = intro ? 'Introduction' : 'Installation';
+export default function ComponentGuide({ page }: { page: 'introduction' | 'installation' | 'theming' }) {
+  const title = { introduction: 'Introduction', installation: 'Installation', theming: 'Theming' }[page];
   const { openBrowse } = useLibrary();
   useSeo(
     `${title} · React components | CoderGallery`,
-    intro
-      ? 'Explore free React components and customize your first live example in CoderGallery.'
-      : 'Install CoderGallery React components using the shadcn CLI, manual copy or an AI editor with JavaScript, TypeScript, CSS or Tailwind.',
+    {
+      introduction: 'Explore free React components and customize your first live example in CoderGallery.',
+      installation: 'Install CoderGallery React components using the shadcn CLI, manual copy or an AI editor with JavaScript, TypeScript, CSS or Tailwind.',
+      theming: 'Theme every CoderGallery component at once with shared CSS variables for colours and fonts, in plain CSS, Tailwind or shadcn/ui projects.',
+    }[page],
     `/components/${page}`,
   );
   return (
@@ -261,7 +491,7 @@ export default function ComponentGuide({ page }: { page: 'introduction' | 'insta
         </button>
       </div>
       <h1 className="lib-title">{title}</h1>
-      {intro ? <Introduction /> : <Installation />}
+      {page === 'introduction' ? <Introduction /> : page === 'installation' ? <Installation /> : <Theming />}
     </article>
   );
 }
