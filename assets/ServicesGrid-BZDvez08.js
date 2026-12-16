@@ -136,7 +136,6 @@ var e=`.services-grid {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100%;
   padding: clamp(22px, 3cqi, 30px);
   border: 1px solid var(--sg-line);
   border-radius: 22px;

@@ -1,4 +1,4 @@
-var e=`import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+var e=`import { useEffect, useRef, useState } from 'react';
 
 const STYLES = \`[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(--cg-fg, #ece8df);--sg-muted:var(--cg-muted, rgba(236,232,223,0.62));--sg-line:var(--cg-border, rgba(236,232,223,0.14));--sg-card:var(--cg-card, #1b1b18);--sg-ink:#121210}
 [data-services-grid][data-theme='light']{--sg-bg:var(--cg-bg, #e9f0fb);--sg-fg:var(--cg-fg, #172a45);--sg-muted:var(--cg-muted, rgba(18,18,16,0.62));--sg-line:var(--cg-border, rgba(18,18,16,0.12));--sg-card:var(--cg-card, #ffffff)}
@@ -29,26 +29,6 @@ const STYLES = \`[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(
 @container (min-width:940px){[data-sg-grid]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){[data-sg-card],[data-services-grid][data-in] [data-sg-card]{opacity:1;transform:none;animation:none}}\`;
 
-export interface Service {
-  title: string;
-  text?: string;
-  /** One of: home, kitchen, bath, roof, bolt, paint, tooth, sparkle, shield, smile, scale, briefcase, family, house, document, hammer, ruler, leaf, heart, calendar. */
-  icon?: string;
-  /** Short price line, such as $4,800. Shown after the "from" word. */
-  price?: string;
-  /** Small text beside the price, such as 2 to 3 weeks. */
-  duration?: string;
-  /** Up to three short points with a tick. */
-  includes?: string[];
-  /** Small badge in the corner, such as Most booked. */
-  tag?: string;
-  /** Group name for the filter pills. */
-  category?: string;
-  /** Fills the card with the accent colour. */
-  featured?: boolean;
-  href?: string;
-}
-
 /**
  * ServicesGrid — a services section. Each service is a card with an icon,
  * a short text, what is included and a "from" price. A soft light follows
@@ -58,29 +38,8 @@ export interface Service {
  * colour. Sizes itself to its own width. Dark or light theme, flat colours.
  * Tailwind CSS (v3 or v4). Zero dependencies.
  */
-export interface ServicesGridProps {
-  /** Small label above the heading. */
-  eyebrow?: string;
-  title?: string;
-  text?: string;
-  /** The services: { title, text?, icon?, price?, duration?, includes?, tag?, category?, featured?, href? }. */
-  services?: Service[];
-  /** Word before each price. */
-  priceLabel?: string;
-  /** Label of the first filter pill. Shown only when services have categories. */
-  allLabel?: string;
-  /** Link beside the heading. Empty hides it. */
-  linkLabel?: string;
-  linkHref?: string;
-  /** Colour theme. Both use flat colours. */
-  theme?: 'dark' | 'light';
-  /** Accent colour for the featured card, ticks and arrows. */
-  decoration?: 'default' | 'none';
-  accent?: string;
-  className?: string;
-}
 
-const ICONS: Record<string, string> = {
+const ICONS = {
   home: 'M4 11l8-7 8 7 M6 9.5V20h12V9.5 M10 20v-6h4v6',
   kitchen: 'M5 3h14v18H5z M5 10h14 M9 6.5h2 M9 13.5v3',
   bath: 'M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M6 12V6a2 2 0 0 1 4 0 M7 19l-1 2 M17 19l1 2',
@@ -89,12 +48,14 @@ const ICONS: Record<string, string> = {
   paint: 'M4 4h13v5H4z M17 6.5h3V12h-8.5v3 M10 15h3v6h-3z',
   tooth:
     'M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.5 1 6 2.5 6s1.5-4 2.5-6c.5-1 1.5-1 2 0 1 2 1 6 2.5 6s2.1-3.5 2.5-6c.5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z',
-  sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  sparkle:
+    'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
   shield: 'M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z M8.5 12l2.5 2.5 4.5-5',
   smile: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4 M9 9.5v.5 M15 9.5v.5',
   scale: 'M12 3v18 M8 21h8 M5 7h14 M5 7l-3 7a3.5 3.5 0 0 0 6 0z M19 7l-3 7a3.5 3.5 0 0 0 6 0z',
   briefcase: 'M3 7h18v13H3z M8 7V4h8v3 M3 12.5h18',
-  family: 'M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M16 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M3 21v-6a5 5 0 0 1 10 0 M11 21v-5a5 5 0 0 1 10 0v5',
+  family:
+    'M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M16 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M3 21v-6a5 5 0 0 1 10 0 M11 21v-5a5 5 0 0 1 10 0v5',
   house: 'M3 21h18 M5 21V10l7-5 7 5v11 M9 21v-5h6v5 M9 11.5h.01 M15 11.5h.01',
   document: 'M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6',
   hammer: 'M14 4l6 6-2 2-6-6z M13 7L4 16l3 3 9-9 M17 4l2-1',
@@ -174,12 +135,12 @@ export default function ServicesGrid({
   decoration = 'default',
   accent = '#FFBB58',
   className = '',
-}: ServicesGridProps) {
-  const ref = useRef<HTMLElement>(null);
+}) {
+  const ref = useRef(null);
   const [shown, setShown] = useState(false);
   const [filter, setFilter] = useState(allLabel);
   const [round, setRound] = useState(0); // replays the rise after a filter change
-  const cats = Array.from(new Set(services.map((s) => s.category).filter((c): c is string => !!c)));
+  const cats = Array.from(new Set(services.map((s) => s.category).filter((c) => !!c)));
   const list = services.filter((s) => filter === allLabel || s.category === filter);
 
   useEffect(() => {
@@ -202,14 +163,14 @@ export default function ServicesGrid({
     return () => io.disconnect();
   }, []);
 
-  const pick = (c: string) => {
+  const pick = (c) => {
     if (c === filter) return;
     setFilter(c);
     setRound((r) => r + 1);
   };
 
   // the light follows the pointer inside each card
-  const move = (e: PointerEvent<HTMLAnchorElement>) => {
+  const move = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--sg-x', \`\${e.clientX - r.left}px\`);
     e.currentTarget.style.setProperty('--sg-y', \`\${e.clientY - r.top}px\`);
@@ -222,15 +183,35 @@ export default function ServicesGrid({
       className={\`[container-type:inline-size] bg-[var(--sg-bg)] text-[color:var(--sg-fg)] \${className}\`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--sg-accent': \`var(--cg-accent, \${accent})\`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-sg-head="" className="flex flex-col items-start gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[720px]">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sg-muted)]">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
-            {text && <p className="max-w-[34em] m-0 text-[color:var(--sg-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
+            {eyebrow && (
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sg-muted)]"
+              >
+                {eyebrow}
+              </span>
+            )}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
+            >
+              {title}
+            </h2>
+            {text && (
+              <p className="max-w-[34em] m-0 text-[color:var(--sg-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">
+                {text}
+              </p>
+            )}
           </div>
           {linkLabel && (
             <a
@@ -247,7 +228,8 @@ export default function ServicesGrid({
         {cats.length > 1 && (
           <div className="flex flex-wrap gap-[8px] mb-[24px]" role="group" aria-label="Filter services">
             {[allLabel, ...cats].map((c) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={c}
                 type="button"
                 data-sg-filter=""
@@ -266,11 +248,11 @@ export default function ServicesGrid({
             <a
               key={s.title}
               data-sg-card=""
-              className="relative flex flex-col min-h-[100%] p-[clamp(22px,3cqi,30px)] [border:1px_solid_var(--sg-line)] rounded-[22px] bg-[var(--sg-card)] text-inherit no-underline overflow-hidden [isolation:isolate] opacity-[0] [transform:translateY(28px)] [transition:border-color_0.3s,transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_0.45s]"
+              className="relative flex flex-col p-[clamp(22px,3cqi,30px)] [border:1px_solid_var(--sg-line)] rounded-[22px] bg-[var(--sg-card)] text-inherit no-underline overflow-hidden [isolation:isolate] opacity-[0] [transform:translateY(28px)] [transition:border-color_0.3s,transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_0.45s]"
               href={s.href || '#'}
               data-featured={s.featured || undefined}
               onPointerMove={move}
-              style={{ '--sg-i': i } as CSSProperties}
+              style={{ '--sg-i': i }}
             >
               <span
                 data-sg-glow=""
@@ -291,14 +273,25 @@ export default function ServicesGrid({
                   </svg>
                 </span>
                 {s.tag && (
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[6px_11px] rounded-full bg-[var(--sg-ink)] text-[color:var(--sg-accent)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap">
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    className="p-[6px_11px] rounded-full bg-[var(--sg-ink)] text-[color:var(--sg-accent)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap"
+                  >
                     {s.tag}
                   </span>
                 )}
               </div>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.35rem,2.2cqi,1.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{s.title}</h3>
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="m-0 [font-size:clamp(1.35rem,2.2cqi,1.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]"
+              >
+                {s.title}
+              </h3>
               {s.text && (
-                <p data-sg-desc="" className="m-[10px_0_0] text-[color:var(--sg-muted)] [font-size:15px] leading-[1.55]">
+                <p
+                  data-sg-desc=""
+                  className="m-[10px_0_0] text-[color:var(--sg-muted)] [font-size:15px] leading-[1.55]"
+                >
                   {s.text}
                 </p>
               )}
@@ -323,14 +316,21 @@ export default function ServicesGrid({
                 <div className="flex flex-col gap-[4px] min-w-[0]">
                   {s.price && (
                     <span className="flex items-baseline gap-[6px] [font-size:clamp(1.25rem,2cqi,1.5rem)] font-semibold tracking-[-0.02em] tabular-nums">
-                      <span data-sg-from="" className="text-[color:var(--sg-muted)] [font-size:13px] font-normal tracking-[0]">
+                      <span
+                        data-sg-from=""
+                        className="text-[color:var(--sg-muted)] [font-size:13px] font-normal tracking-[0]"
+                      >
                         {priceLabel}
                       </span>
                       {s.price}
                     </span>
                   )}
                   {s.duration && (
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-sg-duration="" className="text-[color:var(--sg-muted)] font-mono [font-size:12px] tracking-[0.04em]">
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      data-sg-duration=""
+                      className="text-[color:var(--sg-muted)] font-mono [font-size:12px] tracking-[0.04em]"
+                    >
                       {s.duration}
                     </span>
                   )}

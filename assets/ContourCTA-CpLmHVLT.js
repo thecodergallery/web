@@ -133,4 +133,10 @@ var e=`/* dark theme: an accent card with ink lines; light theme: an ink card wi
 .contour-cta__btn:hover .contour-cta__arrow {
   transform: translateX(3px);
 }
+
+/* when the page sets --cg-card, text and lines follow the shared tokens so they stay readable */
+.contour-cta__card[data-cc-shared] {
+  --cc-ink: var(--cg-card-fg, var(--cg-fg, #121210));
+  --cc-lines: var(--cc-accent);
+}
 `;export{e as default};

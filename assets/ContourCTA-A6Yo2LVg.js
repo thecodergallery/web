@@ -35,6 +35,8 @@ export default function ContourCTA({
 
   useEffect(() => {
     const card = cardRef.current;
+    // a shared --cg-card colour replaces the card colour, so the text and lines follow the shared foreground instead
+    card.toggleAttribute('data-cc-shared', getComputedStyle(card).getPropertyValue('--cg-card').trim() !== '');
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

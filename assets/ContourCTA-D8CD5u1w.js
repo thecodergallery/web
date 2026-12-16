@@ -1,11 +1,35 @@
-var e=`import { useEffect, useRef, type CSSProperties } from 'react';
+var e=`import { useEffect, useRef } from 'react';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
-const CASES: [number, number][][] = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
+const CASES = [
+  [],
+  [[3, 2]],
+  [[2, 1]],
+  [[3, 1]],
+  [[0, 1]],
+  [
+    [3, 0],
+    [2, 1],
+  ],
+  [[0, 2]],
+  [[3, 0]],
+  [[3, 0]],
+  [[0, 2]],
+  [
+    [0, 1],
+    [3, 2],
+  ],
+  [[0, 1]],
+  [[3, 1]],
+  [[2, 1]],
+  [[3, 2]],
+  [],
+];
 
 const STYLES = \`[data-contour-cta]{--cc-bg:var(--cg-bg, #151b12);--cc-card:var(--cg-card, var(--cc-accent));--cc-ink:#121210;--cc-lines:#121210}
 [data-contour-cta][data-theme=light]{--cc-bg:var(--cg-bg, #f4f1ea);--cc-card:var(--cg-card, #121210);--cc-ink:#ece8df;--cc-lines:var(--cc-accent)}
-@container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}\`;
+@container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+[data-cc-card][data-cc-shared]{--cc-ink:var(--cg-card-fg, var(--cg-fg, #121210));--cc-lines:var(--cc-accent)}\`;
 
 /**
  * ContourCTA — a full-width call-to-action banner over a slowly shifting
@@ -14,27 +38,6 @@ const STYLES = \`[data-contour-cta]{--cc-bg:var(--cg-bg, #151b12);--cc-card:var(
  * based, pauses off screen. Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero
  * dependencies.
  */
-export interface ContourCTAProps {
-  /** Small label above the heading. */
-  eyebrow?: string;
-  title?: string;
-  text?: string;
-  /** Main button text. Empty hides it. */
-  primaryLabel?: string;
-  primaryHref?: string;
-  /** Second button text. Empty hides it. */
-  secondaryLabel?: string;
-  secondaryHref?: string;
-  /** Number of contour lines. */
-  levels?: number;
-  /** How fast the map shifts. 0 stops it. */
-  speed?: number;
-  /** Dark: an accent card with ink lines. Light: an ink card with accent lines. */
-  theme?: 'dark' | 'light';
-  /** Card colour (dark) or line colour (light). */
-  accent?: string;
-  className?: string;
-}
 
 export default function ContourCTA({
   eyebrow = 'Get started',
@@ -49,17 +52,22 @@ export default function ContourCTA({
   theme = 'dark', // 'dark' | 'light'
   accent = '#CAFA69',
   className = '',
-}: ContourCTAProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+}) {
+  const cardRef = useRef(null);
+  const canvasRef = useRef(null);
   const opts = useRef({ levels, speed });
-  const redraw = useRef<(() => void) | null>(null);
+  const redraw = useRef(null);
   useEffect(() => {
     opts.current = { levels, speed };
   });
 
   useEffect(() => {
     const card = cardRef.current;
+    // a shared --cg-card colour replaces the card colour, so the text and lines follow the shared foreground instead
+    card?.toggleAttribute(
+      'data-cc-shared',
+      !!card && getComputedStyle(card).getPropertyValue('--cg-card').trim() !== '',
+    );
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!card || !canvas || !ctx) return;
@@ -121,7 +129,7 @@ export default function ContourCTA({
             if (k === 0 || k === 15) continue;
             const x0 = i * cell;
             const y0 = j * cell;
-            const edge = (e: number): [number, number] => {
+            const edge = (e) => {
               if (e === 0) return [x0 + ((th - a) / (b - a)) * cell, y0];
               if (e === 1) return [x0 + cell, y0 + ((th - b) / (c - b)) * cell];
               if (e === 2) return [x0 + ((th - d) / (c - d)) * cell, y0 + cell];
@@ -140,7 +148,7 @@ export default function ContourCTA({
       ctx.globalAlpha = 1;
     };
 
-    const tick = (now: number) => {
+    const tick = (now) => {
       raf = 0;
       if (!visible) return;
       if (!still) t += Math.min(64, now - last) / 1000;
@@ -169,7 +177,7 @@ export default function ContourCTA({
     resize();
     redraw.current = draw;
 
-    const onMove = (e: PointerEvent) => {
+    const onMove = (e) => {
       const r = card.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -205,18 +213,50 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-contour-cta="" className={\`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] \${className}\`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}>
+    <section
+      data-contour-cta=""
+      className={\`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] \${className}\`}
+      data-theme={theme}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': \`var(--cg-accent, \${accent})\` }}
+    >
       <style>{STYLES}</style>
-      <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(20px,3cqi,32px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
-        <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
+      <div
+        ref={cardRef}
+        data-cc-card
+        className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(20px,3cqi,32px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]"
+      >
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+          aria-hidden="true"
+        />
         <div className="min-w-0">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">{title}</h2>
-          {text && <p className="mb-0 mt-[22px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] opacity-[0.78]">{text}</p>}
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]"
+          >
+            {title}
+          </h2>
+          {text && (
+            <p className="mb-0 mt-[22px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] opacity-[0.78]">
+              {text}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-3">
           {primaryLabel && (
-            <a className="group inline-flex h-[54px] items-center gap-2.5 rounded-full border border-transparent bg-[var(--cc-ink)] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
+            <a
+              className="group inline-flex h-[54px] items-center gap-2.5 rounded-full border border-transparent bg-[var(--cc-ink)] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]"
+              href={primaryHref}
+            >
               {primaryLabel}
               <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                 →
@@ -224,7 +264,10 @@ export default function ContourCTA({
             </a>
           )}
           {secondaryLabel && (
-            <a className="inline-flex h-[54px] items-center rounded-full border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
+            <a
+              className="inline-flex h-[54px] items-center rounded-full border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]"
+              href={secondaryHref}
+            >
               {secondaryLabel}
             </a>
           )}
