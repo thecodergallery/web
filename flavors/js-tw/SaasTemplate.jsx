@@ -182,11 +182,11 @@ const VIEW = { wide: [960, 440], tall: [400, 550] };
 /* ------------------------------------------------------------------ helpers */
 
 const getTarget = (sc) => sc?.current ?? window;
-const viewH = (t) => (t instanceof Window ? t.innerHeight : t.clientHeight);
-const viewTop = (t) => (t instanceof Window ? 0 : t.getBoundingClientRect().top);
-const scrollY = (t) => (t instanceof Window ? t.scrollY : t.scrollTop);
+const viewH = (t) => (!(t instanceof HTMLElement) ? t.innerHeight : t.clientHeight);
+const viewTop = (t) => (!(t instanceof HTMLElement) ? 0 : t.getBoundingClientRect().top);
+const scrollY = (t) => (!(t instanceof HTMLElement) ? t.scrollY : t.scrollTop);
 const scrollMax = (t) =>
-  t instanceof Window ? document.documentElement.scrollHeight - t.innerHeight : t.scrollHeight - t.clientHeight;
+  !(t instanceof HTMLElement) ? document.documentElement.scrollHeight - t.innerHeight : t.scrollHeight - t.clientHeight;
 
 function onAccent(hex) {
   const m = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(hex.trim());

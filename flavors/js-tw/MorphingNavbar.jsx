@@ -86,7 +86,8 @@ export default function MorphingNavbar({
 
   useEffect(() => {
     const scroller = scrollContainer?.current || window;
-    const read = () => setScrolled((scroller instanceof Window ? window.scrollY : scroller.scrollTop) > threshold);
+    const read = () =>
+      setScrolled((!(scroller instanceof HTMLElement) ? window.scrollY : scroller.scrollTop) > threshold);
     read();
     scroller.addEventListener('scroll', read, { passive: true });
     return () => scroller.removeEventListener('scroll', read);

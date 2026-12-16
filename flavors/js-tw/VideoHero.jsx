@@ -49,6 +49,7 @@ export default function VideoHero({
   slideshow = false,
   interval = 5000,
   showControls = true,
+  priority = false,
   highlightWords = [],
   src = '',
   poster = '',
@@ -146,6 +147,9 @@ export default function VideoHero({
         {count ? (
           <img
             className="absolute inset-0 w-full h-full object-cover"
+            fetchPriority={priority ? 'high' : undefined}
+            loading={priority ? 'eager' : undefined}
+            decoding="async"
             src={typeof image === 'string' ? image : image.src}
             style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }}
             alt=""

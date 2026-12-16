@@ -23,6 +23,7 @@ export default function VideoHero({
   slideshow = false,
   interval = 5000,
   showControls = true,
+  priority = false,
   highlightWords = [],
   src = '',
   poster = '',
@@ -110,7 +111,7 @@ export default function VideoHero({
     >
       <div className="video-hero__media" aria-hidden="true">
         {count ? (
-          <img className="video-hero__video" src={typeof image === 'string' ? image : image.src}
+          <img className="video-hero__video" fetchPriority={priority ? 'high' : undefined} loading={priority ? 'eager' : undefined} decoding="async" src={typeof image === 'string' ? image : image.src}
             style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
         ) : src ? (
           <video

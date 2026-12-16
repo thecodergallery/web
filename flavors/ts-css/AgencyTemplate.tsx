@@ -286,8 +286,8 @@ function useScrollProgress(
     let frame = 0;
     const update = () => {
       frame = 0;
-      const view = target instanceof Window ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
-      onScrolled((target instanceof Window ? window.scrollY : target.scrollTop) > 24);
+      const view = !(target instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
+      onScrolled((!(target instanceof HTMLElement) ? window.scrollY : target.scrollTop) > 24);
       items.forEach((item) => {
         if (still.matches) {
           item.style.setProperty('--ag-p', '0.5');

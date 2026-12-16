@@ -80,8 +80,9 @@ export default function HowItWorksSteps({
     let raf = 0;
     const update = () => {
       raf = 0;
-      const box =
-        scroller instanceof Window ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
+      const box = !(scroller instanceof HTMLElement)
+        ? { top: 0, height: window.innerHeight }
+        : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
       // the line starts when the list's top passes 85% of the view and is full when it reaches 35%
       const start = box.top + box.height * 0.85;

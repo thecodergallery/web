@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.3.0';
+export const VERSION = '1.4.0';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -51,7 +51,7 @@ Rules that keep a page consistent:
 
 // The usual order of a landing page, with the CoderGallery sections that fit each step.
 const PAGE_RECIPE = [
-  ['Announcement bar (optional)', ['announcement-bar']],
+  ['Announcement bar (optional; use it for any thin strip of text above the navbar)', ['announcement-bar']],
   ['Navbar', ['morphing-navbar']],
   ['Hero', ['video-hero', 'orbit-hero', 'product-reveal-hero', 'glyph-hero', 'terminal-hero', 'departure-board-hero']],
   ['Logos / trust (optional)', ['logo-marquee']],

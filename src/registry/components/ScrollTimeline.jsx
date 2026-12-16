@@ -48,7 +48,7 @@ export default function ScrollTimeline({
     const update = () => {
       raf = 0;
       const box =
-        scroller instanceof Window ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
+        !(scroller instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
       // the tip of the line follows a point 60% down the viewport
       const tip = box.top + box.height * 0.6 - r.top;

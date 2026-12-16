@@ -455,7 +455,7 @@ function useScrollFx(root, scrollContainer, onScrolled) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     const view = () =>
-      target instanceof Window ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
+      !(target instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
 
     const measure = () => {
       const v = view();
@@ -481,7 +481,7 @@ function useScrollFx(root, scrollContainer, onScrolled) {
     const update = () => {
       frame = 0;
       const v = view();
-      onScrolled((target instanceof Window ? window.scrollY : target.scrollTop) > 24);
+      onScrolled((!(target instanceof HTMLElement) ? window.scrollY : target.scrollTop) > 24);
       items.forEach((item) => {
         if (still.matches) {
           item.style.setProperty('--lb-p', '0.5');

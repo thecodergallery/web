@@ -1435,6 +1435,7 @@ const defs: Record<string, Def> = {
       ["slideshow","boolean","false","Cycle multiple images."],
       ["interval","number","5000","Milliseconds per image."],
       ["showControls","boolean","true","Show playback and film buttons."],
+      ["priority","boolean","false","Load the background image with high priority. Set it when the hero is at the top of the page."],
       ["highlightWords","string[]","[]","Exact headline words to colour with the accent."],
       ["Hero CSS variables","CSS","component defaults","Optional, on an ancestor: --cg-hero-title-size, --cg-hero-title-weight, --cg-hero-copy-width and --cg-hero-shade (a background, e.g. a left-to-right gradient when the copy sits on the left)."],
       ['eyebrow', 'string', "'Builders since 1998'", 'Small label above the headline.'],

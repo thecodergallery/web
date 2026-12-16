@@ -432,7 +432,7 @@ function useScrollFx(root, scrollContainer, onScrolled, onRise, onElevation) {
     let frame = 0;
     let pinned = false;
     const view = () =>
-      target instanceof Window ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
+      !(target instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
 
     const measure = () => {
       const v = view();
@@ -447,11 +447,10 @@ function useScrollFx(root, scrollContainer, onScrolled, onRise, onElevation) {
     const update = () => {
       frame = 0;
       const v = view();
-      const top = target instanceof Window ? window.scrollY : target.scrollTop;
-      const max =
-        target instanceof Window
-          ? document.documentElement.scrollHeight - window.innerHeight
-          : target.scrollHeight - target.clientHeight;
+      const top = !(target instanceof HTMLElement) ? window.scrollY : target.scrollTop;
+      const max = !(target instanceof HTMLElement)
+        ? document.documentElement.scrollHeight - window.innerHeight
+        : target.scrollHeight - target.clientHeight;
       onScrolled(top > 24);
       const metres = clamp(max > 0 ? top / max : 0) * FLOORS * FLOOR_HEIGHT * 2;
       onElevation(`+${metres.toFixed(2).padStart(5, '0')}`);
