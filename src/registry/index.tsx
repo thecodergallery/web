@@ -1632,14 +1632,14 @@ export default function Home() {
     defaults: { brand: 'Ada Reyes', theme: 'light', accent: '#AA97F6' },
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
-      ['brand', 'string', "'Ada Reyes'", 'Your name: initials in the navbar, the big hero name and the footer.'],
-      ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
-      ['accent', 'string', "'#AA97F6'", 'One accent colour for every section.'],
-      heroHeight,
+      ['brand', 'string', "'Ada Reyes'", 'Your name: the monogram in the navbar, the big hero name you look through, and the footer.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Soft lilac paper, or deep ink.'],
+      ['accent', 'string', "'#AA97F6'", 'One accent colour for the lens ring, the highlight word, the open months and the buttons.'],
+      ['fonts', 'boolean', 'true', 'Load Bricolage Grotesque and IBM Plex Mono from Google Fonts. Set false to use your own.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
-    preview: (v) => <TemplateDemo Page={PortfolioTemplate} {...v} height="620px" />,
+    preview: (v) => <TemplateDemo Page={PortfolioTemplate} {...v} />,
     usage: (v, d) => `import PortfolioTemplate from './PortfolioTemplate';
 
 // The whole page. Change the words inside PortfolioTemplate.jsx to fit your work.

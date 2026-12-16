@@ -320,7 +320,8 @@ function useMonths() {
       list.push(d.toLocaleString('en-US', { month: 'short' }) + (i === 0 || d.getMonth() === 0 ? ` ${d.getFullYear()}` : ''));
       d.setMonth(d.getMonth() + 1);
     }
-    setMonths(list);
+    const id = requestAnimationFrame(() => setMonths(list));
+    return () => cancelAnimationFrame(id);
   }, []);
   return months;
 }
