@@ -38,6 +38,8 @@ export interface ConstructionTemplateProps {
   brand?: string;
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
+  /** Show the drawing grids behind the page, or none for flat backgrounds. */
+  decoration?: 'default' | 'none';
   /** One accent colour for buttons, dimension marks and highlights. Text on it turns dark or light by itself. */
   accent?: string;
   /** Load Archivo and JetBrains Mono from Google Fonts. */
@@ -343,9 +345,12 @@ function useFonts(on: boolean) {
 function useNow() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return now;
 }
@@ -389,7 +394,7 @@ function useScrollFx(
   scrollContainer: RefObject<HTMLElement | null> | undefined,
   onScrolled: (scrolled: boolean) => void,
   onRise: (progress: number, pinned: boolean) => void,
-  elevation: RefObject<HTMLElement | null>,
+  onElevation: (text: string) => void,
 ) {
   useEffect(() => {
     const el = root.current;
@@ -419,10 +424,8 @@ function useScrollFx(
       const max =
         target instanceof Window ? document.documentElement.scrollHeight - window.innerHeight : target.scrollHeight - target.clientHeight;
       onScrolled(top > 24);
-      if (elevation.current) {
-        const metres = clamp(max > 0 ? top / max : 0) * FLOORS * FLOOR_HEIGHT * 2;
-        elevation.current.textContent = `+${metres.toFixed(2).padStart(5, '0')}`;
-      }
+      const metres = clamp(max > 0 ? top / max : 0) * FLOORS * FLOOR_HEIGHT * 2;
+      onElevation(`+${metres.toFixed(2).padStart(5, '0')}`);
       items.forEach((item) => {
         if (still.matches) {
           item.style.setProperty('--ct-p', '0.5');
@@ -461,7 +464,7 @@ function useScrollFx(
       target.removeEventListener('scroll', queue);
       window.removeEventListener('resize', resize);
     };
-  }, [root, scrollContainer, onScrolled, onRise, elevation]);
+  }, [root, scrollContainer, onScrolled, onRise, onElevation]);
 }
 
 /** A number that counts up the first time it scrolls into view. */
@@ -472,11 +475,10 @@ function CountUp({ value, decimals = 0, suffix = '' }: { value: number; decimals
   useEffect(() => {
     const el = ref.current;
     if (done.current || !el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setShown(value);
-      return;
+      const settle = requestAnimationFrame(() => setShown(value));
+      return () => cancelAnimationFrame(settle);
     }
-    setShown(0);
-    let raf = 0;
+    let raf = requestAnimationFrame(() => setShown(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -686,6 +688,7 @@ function Tower({ progress }: { progress: number }) {
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
   theme = 'light',
+  decoration = 'default',
   accent = '#FF5B1F',
   fonts = true,
   scrollContainer,
@@ -706,7 +709,11 @@ export default function ConstructionTemplate({
   const onRise = useCallback((progress: number, pinned: boolean) => {
     setRise((r) => (Math.abs(r.progress - progress) < 0.002 && r.pinned === pinned ? r : { progress, pinned }));
   }, []);
-  useScrollFx(root, scrollContainer, setScrolled, onRise, elevation);
+  // Written straight to the DOM so scrolling never re-renders the page.
+  const onElevation = useCallback((text: string) => {
+    if (elevation.current) elevation.current.textContent = text;
+  }, []);
+  useScrollFx(root, scrollContainer, setScrolled, onRise, onElevation);
   useReveal(root);
 
   // Close the menu with Escape.
@@ -726,7 +733,11 @@ export default function ConstructionTemplate({
     return () => window.clearTimeout(id);
   }, [quote]);
 
-  const style = { '--ct-accent': accent, '--ct-on-accent': inkOn(accent) } as CSSProperties;
+  const style = {
+    '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+    '--ct-accent': `var(--cg-accent, ${accent})`,
+    '--ct-on-accent': inkOn(accent),
+  } as CSSProperties;
   const projects = PROJECTS.filter((p) => kind === 'All' || p.kind === kind);
   const phase = Math.min(PHASES.length - 1, Math.floor(rise.progress * PHASES.length));
   // The week counter follows the stage list, so it reads Wk 9 when Frame starts.

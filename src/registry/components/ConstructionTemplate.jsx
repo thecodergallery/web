@@ -374,9 +374,12 @@ function useFonts(on) {
 function useNow() {
   const [now, setNow] = useState(null);
   useEffect(() => {
-    setNow(new Date());
+    const first = requestAnimationFrame(() => setNow(new Date()));
     const id = window.setInterval(() => setNow(new Date()), 30000);
-    return () => window.clearInterval(id);
+    return () => {
+      cancelAnimationFrame(first);
+      window.clearInterval(id);
+    };
   }, []);
   return now;
 }
@@ -415,7 +418,7 @@ function useReveal(root) {
  * - the elevation readout in the navbar turns how far down the page the reader is into metres.
  * - --ct-vh on the root: the height of the view, for parts that fill it.
  */
-function useScrollFx(root, scrollContainer, onScrolled, onRise, elevation) {
+function useScrollFx(root, scrollContainer, onScrolled, onRise, onElevation) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -447,10 +450,8 @@ function useScrollFx(root, scrollContainer, onScrolled, onRise, elevation) {
           ? document.documentElement.scrollHeight - window.innerHeight
           : target.scrollHeight - target.clientHeight;
       onScrolled(top > 24);
-      if (elevation.current) {
-        const metres = clamp(max > 0 ? top / max : 0) * FLOORS * FLOOR_HEIGHT * 2;
-        elevation.current.textContent = `+${metres.toFixed(2).padStart(5, '0')}`;
-      }
+      const metres = clamp(max > 0 ? top / max : 0) * FLOORS * FLOOR_HEIGHT * 2;
+      onElevation(`+${metres.toFixed(2).padStart(5, '0')}`);
       items.forEach((item) => {
         if (still.matches) {
           item.style.setProperty('--ct-p', '0.5');
@@ -489,7 +490,7 @@ function useScrollFx(root, scrollContainer, onScrolled, onRise, elevation) {
       target.removeEventListener('scroll', queue);
       window.removeEventListener('resize', resize);
     };
-  }, [root, scrollContainer, onScrolled, onRise, elevation]);
+  }, [root, scrollContainer, onScrolled, onRise, onElevation]);
 }
 
 /** A number that counts up the first time it scrolls into view. */
@@ -505,11 +506,10 @@ function CountUp({ value, decimals = 0, suffix = '' }) {
       !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      setShown(value);
-      return;
+      const settle = requestAnimationFrame(() => setShown(value));
+      return () => cancelAnimationFrame(settle);
     }
-    setShown(0);
-    let raf = 0;
+    let raf = requestAnimationFrame(() => setShown(0));
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -745,6 +745,7 @@ function Tower({ progress }) {
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
   theme = 'light',
+  decoration = 'default',
   accent = '#FF5B1F',
   fonts = true,
   scrollContainer,
@@ -765,7 +766,11 @@ export default function ConstructionTemplate({
   const onRise = useCallback((progress, pinned) => {
     setRise((r) => (Math.abs(r.progress - progress) < 0.002 && r.pinned === pinned ? r : { progress, pinned }));
   }, []);
-  useScrollFx(root, scrollContainer, setScrolled, onRise, elevation);
+  // Written straight to the DOM so scrolling never re-renders the page.
+  const onElevation = useCallback((text) => {
+    if (elevation.current) elevation.current.textContent = text;
+  }, []);
+  useScrollFx(root, scrollContainer, setScrolled, onRise, onElevation);
   useReveal(root);
 
   // Close the menu with Escape.
@@ -785,7 +790,11 @@ export default function ConstructionTemplate({
     return () => window.clearTimeout(id);
   }, [quote]);
 
-  const style = { '--ct-accent': accent, '--ct-on-accent': inkOn(accent) };
+  const style = {
+    '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+    '--ct-accent': `var(--cg-accent, ${accent})`,
+    '--ct-on-accent': inkOn(accent),
+  };
   const projects = PROJECTS.filter((p) => kind === 'All' || p.kind === kind);
   const phase = Math.min(PHASES.length - 1, Math.floor(rise.progress * PHASES.length));
   // The week counter follows the stage list, so it reads Wk 9 when Frame starts.

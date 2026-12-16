@@ -1,13 +1,13 @@
 /* ConstructionTemplate: a general contractor's site, drawn like a set of building plans. */
 
 .construction-template {
-  --ct-bg: #e8e5df;
-  --ct-fg: #121212;
-  --ct-panel: #dedad2;
+  --ct-bg: var(--cg-bg, #e8e5df);
+  --ct-fg: var(--cg-fg, #121212);
+  --ct-panel: var(--cg-card, #dedad2);
   --ct-paper: #f3f1ec;
-  --ct-muted: color-mix(in srgb, var(--ct-fg) 62%, var(--ct-bg));
+  --ct-muted: var(--cg-muted, color-mix(in srgb, var(--ct-fg) 62%, var(--ct-bg)));
   --ct-faint: color-mix(in srgb, var(--ct-fg) 34%, var(--ct-bg));
-  --ct-line: color-mix(in srgb, var(--ct-fg) 14%, transparent);
+  --ct-line: var(--cg-border, color-mix(in srgb, var(--ct-fg) 14%, transparent));
   --ct-line-strong: color-mix(in srgb, var(--ct-fg) 32%, transparent);
   --ct-accent-ink: color-mix(in srgb, var(--ct-accent) 82%, #000);
   --ct-photo-ink: #f4f2ee;
@@ -36,11 +36,11 @@
 }
 
 .construction-template[data-theme='dark'] {
-  --ct-bg: #0e0f10;
-  --ct-fg: #e9e6e0;
-  --ct-panel: #16181a;
+  --ct-bg: var(--cg-bg, #0e0f10);
+  --ct-fg: var(--cg-fg, #e9e6e0);
+  --ct-panel: var(--cg-card, #16181a);
   --ct-paper: #121416;
-  --ct-line: color-mix(in srgb, var(--ct-fg) 12%, transparent);
+  --ct-line: var(--cg-border, color-mix(in srgb, var(--ct-fg) 12%, transparent));
   --ct-line-strong: color-mix(in srgb, var(--ct-fg) 28%, transparent);
   --ct-accent-ink: var(--ct-accent);
   color-scheme: dark;
@@ -1227,7 +1227,8 @@
   position: relative;
   background-color: var(--ct-paper);
   background-image:
-    linear-gradient(var(--ct-line) 1px, transparent 1px), linear-gradient(90deg, var(--ct-line) 1px, transparent 1px);
+    var(--cg-decoration, linear-gradient(var(--ct-line) 1px, transparent 1px)),
+    var(--cg-decoration, linear-gradient(90deg, var(--ct-line) 1px, transparent 1px));
   background-size: 32px 32px;
   border-top: 1px solid var(--ct-line);
   border-bottom: 1px solid var(--ct-line);
@@ -1472,8 +1473,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(230 238 255 / 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(230 238 255 / 0.12) 1px, transparent 1px);
+    var(--cg-decoration, linear-gradient(rgb(230 238 255 / 0.12) 1px, transparent 1px)),
+    var(--cg-decoration, linear-gradient(90deg, rgb(230 238 255 / 0.12) 1px, transparent 1px));
   background-size: 32px 32px;
 }
 .construction-template .ct-plan__note {
