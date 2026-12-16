@@ -3953,7 +3953,7 @@
       "name": "construction-template",
       "type": "registry:component",
       "title": "Construction Website",
-      "description": "A whole site for a builder, with its own sections: a hazard-stripe navbar, blueprint or video hero, services, filtered projects, a before and after slider, a build timeline and a three-step quote form.",
+      "description": "A whole site for a general contractor, drawn like a set of building plans: a navbar with a live elevation readout, a hero on a structural grid, services that open up, filtered projects with a drawing title block, a tower that rises floor by floor as you scroll, a drawing-to-built slider, a live safety record and a quote sheet that prices the job as you choose.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/construction-template",
       "categories": [
@@ -3977,7 +3977,7 @@
       "name": "construction-template-ts",
       "type": "registry:component",
       "title": "Construction Website (TypeScript + CSS)",
-      "description": "A whole site for a builder, with its own sections: a hazard-stripe navbar, blueprint or video hero, services, filtered projects, a before and after slider, a build timeline and a three-step quote form.",
+      "description": "A whole site for a general contractor, drawn like a set of building plans: a navbar with a live elevation readout, a hero on a structural grid, services that open up, filtered projects with a drawing title block, a tower that rises floor by floor as you scroll, a drawing-to-built slider, a live safety record and a quote sheet that prices the job as you choose.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/construction-template",
       "categories": [
@@ -4001,7 +4001,7 @@
       "name": "construction-template-tw",
       "type": "registry:component",
       "title": "Construction Website (JavaScript + Tailwind CSS)",
-      "description": "A whole site for a builder, with its own sections: a hazard-stripe navbar, blueprint or video hero, services, filtered projects, a before and after slider, a build timeline and a three-step quote form.",
+      "description": "A whole site for a general contractor, drawn like a set of building plans: a navbar with a live elevation readout, a hero on a structural grid, services that open up, filtered projects with a drawing title block, a tower that rises floor by floor as you scroll, a drawing-to-built slider, a live safety record and a quote sheet that prices the job as you choose.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/construction-template",
       "categories": [
@@ -4020,7 +4020,7 @@
       "name": "construction-template-ts-tw",
       "type": "registry:component",
       "title": "Construction Website (TypeScript + Tailwind CSS)",
-      "description": "A whole site for a builder, with its own sections: a hazard-stripe navbar, blueprint or video hero, services, filtered projects, a before and after slider, a build timeline and a three-step quote form.",
+      "description": "A whole site for a general contractor, drawn like a set of building plans: a navbar with a live elevation readout, a hero on a structural grid, services that open up, filtered projects with a drawing title block, a tower that rises floor by floor as you scroll, a drawing-to-built slider, a live safety record and a quote sheet that prices the job as you choose.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/construction-template",
       "categories": [
