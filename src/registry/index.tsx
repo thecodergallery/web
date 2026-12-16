@@ -2816,7 +2816,7 @@ const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x
 const decorated = new Set(["dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
 export const registry: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
-  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-border --cg-accent, --cg-font-display and --cg-font-body on an ancestor.'];
+  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-font-display and --cg-font-body on an ancestor.'];
   if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
   return {
     ...m, ...def,

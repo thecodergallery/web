@@ -28,7 +28,8 @@ const CASES = [
 
 const STYLES = `[data-contour-cta]{--cc-bg:var(--cg-bg, #151b12);--cc-card:var(--cg-card, var(--cc-accent));--cc-ink:#121210;--cc-lines:#121210}
 [data-contour-cta][data-theme=light]{--cc-bg:var(--cg-bg, #f4f1ea);--cc-card:var(--cg-card, #121210);--cc-ink:#ece8df;--cc-lines:var(--cc-accent)}
-@container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}`;
+@container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+[data-cc-card][data-cc-shared]{--cc-ink:var(--cg-card-fg, var(--cg-fg, #121210));--cc-lines:var(--cc-accent)}`;
 
 /**
  * ContourCTA — a full-width call-to-action banner over a slowly shifting
@@ -62,6 +63,11 @@ export default function ContourCTA({
 
   useEffect(() => {
     const card = cardRef.current;
+    // a shared --cg-card colour replaces the card colour, so the text and lines follow the shared foreground instead
+    card?.toggleAttribute(
+      'data-cc-shared',
+      !!card && getComputedStyle(card).getPropertyValue('--cg-card').trim() !== '',
+    );
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!card || !canvas || !ctx) return;

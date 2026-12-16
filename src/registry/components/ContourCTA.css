@@ -133,3 +133,9 @@
 .contour-cta__btn:hover .contour-cta__arrow {
   transform: translateX(3px);
 }
+
+/* when the page sets --cg-card, text and lines follow the shared tokens so they stay readable */
+.contour-cta__card[data-cc-shared] {
+  --cc-ink: var(--cg-card-fg, var(--cg-fg, #121210));
+  --cc-lines: var(--cc-accent);
+}

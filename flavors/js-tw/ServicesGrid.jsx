@@ -248,7 +248,7 @@ export default function ServicesGrid({
             <a
               key={s.title}
               data-sg-card=""
-              className="relative flex flex-col min-h-[100%] p-[clamp(22px,3cqi,30px)] [border:1px_solid_var(--sg-line)] rounded-[22px] bg-[var(--sg-card)] text-inherit no-underline overflow-hidden [isolation:isolate] opacity-[0] [transform:translateY(28px)] [transition:border-color_0.3s,transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_0.45s]"
+              className="relative flex flex-col p-[clamp(22px,3cqi,30px)] [border:1px_solid_var(--sg-line)] rounded-[22px] bg-[var(--sg-card)] text-inherit no-underline overflow-hidden [isolation:isolate] opacity-[0] [transform:translateY(28px)] [transition:border-color_0.3s,transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_0.45s]"
               href={s.href || '#'}
               data-featured={s.featured || undefined}
               onPointerMove={move}
