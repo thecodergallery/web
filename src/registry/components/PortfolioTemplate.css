@@ -496,8 +496,8 @@
 .portfolio-template__name-line {
   display: flex;
   width: max-content;
-  padding: 0.05em 0.02em 0.16em 0;
-  margin: -0.05em 0 -0.16em;
+  padding: 0.05em 0.02em 0.24em 0;
+  margin: -0.05em 0 -0.06em;
   overflow: hidden;
   white-space: nowrap;
   font-size: var(--pf-name-size, 18cqi);
@@ -538,13 +538,14 @@
 }
 .portfolio-template__lens > img {
   position: absolute;
-  left: 0;
-  top: -40%;
-  width: 100%;
-  height: 180%;
+  left: var(--pf-lx, 66%);
+  top: var(--pf-ly, 50%);
+  width: calc(var(--pf-lr) * 2.3);
+  height: calc(var(--pf-lr) * 2.3);
   max-width: none;
+  translate: -50% -50%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 30%;
   filter: saturate(0.85) contrast(1.05);
 }
 .portfolio-template__lens::after {
@@ -1503,8 +1504,25 @@
   background: var(--pf-fg);
   color: var(--pf-bg);
 }
+.portfolio-template__words {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5cqi, 96px);
+}
+.portfolio-template__words > small {
+  grid-column: 1;
+  grid-row: 1;
+}
 .portfolio-template__quotes {
   display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.portfolio-template__quote-nav {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
 }
 .portfolio-template__quotes figure {
   grid-area: 1 / 1;
@@ -1522,8 +1540,8 @@
   translate: 0 0;
 }
 .portfolio-template__quotes blockquote p {
-  max-width: 26ch;
-  font-size: clamp(28px, 4cqi, 76px);
+  max-width: 24ch;
+  font-size: clamp(28px, 4.2cqi, 80px);
   font-weight: 500;
   font-stretch: 90%;
   line-height: 1.04;
@@ -2013,6 +2031,14 @@
   }
   .portfolio-template__notes {
     grid-template-columns: 1fr;
+  }
+  .portfolio-template__words {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-template__quotes,
+  .portfolio-template__quote-nav {
+    grid-column: 1;
+    grid-row: auto;
   }
   .portfolio-template__contact-grid {
     grid-template-columns: 1fr;

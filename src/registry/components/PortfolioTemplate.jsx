@@ -303,7 +303,8 @@ function textOn(hex) {
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
   const l = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return l > 0.4 ? '#141218' : '#ffffff';
+  // Pick whichever of ink or white reads better on the accent.
+  return (l + 0.05) / 0.057 > 1.05 / (l + 0.05) ? '#141218' : '#ffffff';
 }
 
 /** The time where you live, read after the page loads so server and browser agree. */
@@ -440,10 +441,16 @@ function useFitText(box, line, text) {
       if (size && w && room) el.style.setProperty('--pf-name-size', `${((size * room) / w).toFixed(2)}px`);
     };
     fit();
+    // Fit again once the web font arrives (it is narrower than the fallback), and when either box resizes.
     document.fonts?.ready.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
     const ro = 'ResizeObserver' in window ? new ResizeObserver(fit) : null;
     ro?.observe(el);
-    return () => ro?.disconnect();
+    ro?.observe(m);
+    return () => {
+      ro?.disconnect();
+      document.fonts?.removeEventListener?.('loadingdone', fit);
+    };
   }, [box, line, text]);
 }
 
@@ -560,7 +567,7 @@ export default function PortfolioTemplate({
       if (!inside) {
         const s = (t - begin) / 1000;
         tx = 0.5 + Math.sin(s * 0.38 + 0.4) * 0.38;
-        ty = 0.5 + Math.sin(s * 0.67 + 1) * 0.2;
+        ty = 0.5 + Math.sin(s * 0.67 + 1) * 0.12;
       }
       x += (tx - x) * 0.1;
       y += (ty - y) * 0.1;
@@ -763,9 +770,9 @@ export default function PortfolioTemplate({
           <Name text={brand} as="h1" className="portfolio-template__name" />
           <div ref={lens} className="portfolio-template__lens" aria-hidden="true">
             <img
-              src={photo(PHOTO.portrait, 1600)}
-              srcSet={srcSet(PHOTO.portrait)}
-              sizes="100vw"
+              src={photo(PHOTO.portrait, 640, 640)}
+              srcSet={`${photo(PHOTO.portrait, 640, 640)} 640w, ${photo(PHOTO.portrait, 1000, 1000)} 1000w`}
+              sizes="(max-width: 900px) 320px, 560px"
               alt=""
               loading="eager"
               decoding="async"
