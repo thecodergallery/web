@@ -53,6 +53,9 @@
 .construction-template :where(ul, ol) {
   list-style: none;
 }
+.construction-template :where(p) {
+  text-wrap: pretty;
+}
 .construction-template :where(fieldset) {
   border: 0;
   min-width: 0;
@@ -478,7 +481,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
   grid-template-rows: 1fr auto;
   gap: 24px 40px;
-  height: var(--ct-vh);
+  height: calc(var(--ct-vh) - var(--ct-menu-top, 0px));
   padding: 104px var(--ct-pad) 28px;
   background: var(--ct-panel);
   clip-path: inset(0 0 100% 0);
@@ -2438,6 +2441,14 @@
 
 /* ---------- Phone ---------- */
 
+@container ct (max-width: 599px) {
+  .construction-template .ct-eyebrow span:nth-child(3) {
+    flex-basis: 100%;
+  }
+  .construction-template .ct-eyebrow span:nth-child(3)::before {
+    content: none;
+  }
+}
 @container ct (max-width: 599px) {
   .construction-template .ct-topbar {
     grid-template-columns: 1fr;

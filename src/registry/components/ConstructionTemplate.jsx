@@ -414,7 +414,8 @@ function useReveal(root) {
  * Scroll effects, once per frame:
  * - --ct-p on every [data-scroll]: 0 when its top meets the bottom of the view, 1 when its bottom leaves the top.
  * - the [data-rise] section gets the height it needs to stay pinned while the reader scrolls through it,
- *   and reports how far through it the reader is, from 0 to 1.
+ *   and reports how far through it the reader is, from 0 to 1. On narrow or short screens it stays unpinned
+ *   and reports how far its drawing has crossed the view instead.
  * - the elevation readout in the navbar turns how far down the page the reader is into metres.
  * - --ct-vh on the root: the height of the view, for parts that fill it.
  */
@@ -462,8 +463,11 @@ function useScrollFx(root, scrollContainer, onScrolled, onRise, onElevation) {
         item.style.setProperty('--ct-p', clamp(p).toFixed(4));
       });
       if (rise) {
-        if (!pinned) onRise(1, false);
-        else {
+        if (!pinned) {
+          // Stacked layout: the tower builds while its drawing crosses the screen, done when it is 70% of the way up.
+          const d = (rise.querySelector('.ct-rise__drawing') ?? rise).getBoundingClientRect();
+          onRise(still.matches ? 1 : clamp((v.top + v.height - d.top) / (d.height + v.height * 0.3)), false);
+        } else {
           const r = rise.getBoundingClientRect();
           onRise(clamp((v.top - r.top) / Math.max(1, r.height - v.height)), true);
         }
@@ -755,6 +759,8 @@ export default function ConstructionTemplate({
   const elevation = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  // How far down the screen the navbar sits when the menu opens, so the menu ends at the bottom of the screen.
+  const [menuTop, setMenuTop] = useState(0);
   const [service, setService] = useState(0);
   const [kind, setKind] = useState('All');
   const [rise, setRise] = useState({ progress: 1, pinned: false });
@@ -885,13 +891,16 @@ export default function ConstructionTemplate({
             className="ct-nav__toggle"
             aria-expanded={menu}
             aria-controls="ct-menu"
-            onClick={() => setMenu((m) => !m)}
+            onClick={(e) => {
+              setMenuTop(Math.max(0, Math.round(e.currentTarget.closest('header')?.getBoundingClientRect().top ?? 0)));
+              setMenu((m) => !m);
+            }}
           >
             <span>{menu ? 'Close' : 'Menu'}</span>
             <span className="ct-nav__toggle-icon" aria-hidden="true" />
           </button>
         </div>
-        <div className="ct-menu" id="ct-menu" aria-hidden={!menu}>
+        <div className="ct-menu" id="ct-menu" aria-hidden={!menu} style={{ '--ct-menu-top': `${menuTop}px` }}>
           <nav className="ct-menu__links" aria-label="Menu">
             {[...LINKS, { label: 'Get a price', href: '#ct-quote' }].map((l, i) => (
               <a
