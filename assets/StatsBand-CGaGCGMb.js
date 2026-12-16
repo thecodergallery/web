@@ -1,0 +1,131 @@
+var e=`import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import './StatsBand.css';
+
+export interface Stat {
+  /** The number to count up to. */
+  value: number;
+  /** What the number means. */
+  label: string;
+  prefix?: string;
+  suffix?: string;
+  /** Digits after the decimal point. */
+  decimals?: number;
+  /** How much of the tick bar lights up, 0 to 1. */
+  fill?: number;
+}
+
+/**
+ * StatsBand — a numbers section. Your headline beside four big figures that
+ * count up when the section scrolls into view, each over a row of ticks that
+ * light up as it climbs. Screen readers hear the final numbers straight away.
+ * Sizes itself to its own width (two columns on phones, four on desktop).
+ * Dark or light theme. Zero dependencies.
+ */
+export interface StatsBandProps {
+  /** Small label above the heading. */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** The figures: { value, label, prefix?, suffix?, decimals?, fill? }. */
+  stats?: Stat[];
+  /** Length of the count, in milliseconds. */
+  duration?: number;
+  /** Ticks under each number. 0 hides them. */
+  ticks?: number;
+  /** Colour theme. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for the lit ticks. */
+  accent?: string;
+  className?: string;
+}
+
+const ease = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const format = (s: Stat, v: number) =>
+  \`\${s.prefix ?? ''}\${v.toLocaleString('en-US', { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}\${s.suffix ?? ''}\`;
+
+export default function StatsBand({
+  eyebrow = 'By the numbers',
+  title = 'Small team. Serious results.',
+  text = 'What happens when the tools get out of the way. Figures from our customers over the last twelve months.',
+  stats = [
+    { value: 4200, suffix: '+', label: 'Teams shipping every week', fill: 0.84 },
+    { value: 99.99, decimals: 2, suffix: '%', label: 'Uptime over the last year', fill: 1 },
+    { value: 38, suffix: 'ms', label: 'Median response, worldwide', fill: 0.38 },
+    { value: 2.4, decimals: 1, prefix: '$', suffix: 'M', label: 'Saved by customers in 2026', fill: 0.6 },
+  ],
+  duration = 1800,
+  ticks = 24,
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#F8F966',
+  className = '',
+}: StatsBandProps) {
+  const ref = useRef<HTMLElement>(null);
+  const [p, setP] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const frame = requestAnimationFrame(() => setP(1));
+      return () => cancelAnimationFrame(frame);
+    }
+    let raf = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const step = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - t0) / duration));
+          setP(ease(t));
+          if (t < 1) raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [duration]);
+
+  return (
+    <section ref={ref} className={\`stats-band \${className}\`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--sb-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}>
+      <div className="stats-band__inner">
+        <header className="stats-band__head">
+          <div>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="stats-band__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__title">{title}</h2>
+          </div>
+          {text && <p className="stats-band__text">{text}</p>}
+        </header>
+        <dl className="stats-band__grid">
+          {stats.map((s, i) => {
+            const lit = Math.round(p * Math.min(1, Math.max(0, s.fill ?? 1)) * ticks);
+            return (
+              <div key={i} className="stats-band__stat">
+                <dt className="stats-band__label">{s.label}</dt>
+                <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__value">
+                  <span className="stats-band__sr">{format(s, s.value)}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__number" aria-hidden="true">
+                    {format(s, s.value * p)}
+                  </span>
+                  {ticks > 0 && (
+                    <span className="stats-band__ticks" aria-hidden="true">
+                      {Array.from({ length: ticks }, (_, k) => (
+                        <i key={k} data-on={k < lit || undefined} />
+                      ))}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+    </section>
+  );
+}
+`;export{e as default};

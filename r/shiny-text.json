@@ -15,7 +15,7 @@
       "path": "registry/components/ShinyText/ShinyText.jsx",
       "type": "registry:component",
       "target": "@components/ShinyText/ShinyText.jsx",
-      "content": "'use client';\n\nimport './ShinyText.css';\n\n/**\n * ShinyText — a light sweep that glides across text on a loop.\n * Pure CSS animation. Zero dependencies.\n */\nexport default function ShinyText({\n  text = 'Shiny text',\n  speed = 3, // seconds per sweep\n  baseColor = '#8A93A0',\n  shineColor = '#FFFFFF',\n  disabled = false,\n  className = '',\n}) {\n  return (\n    <span\n      className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}\n      style={{\n        '--shiny-speed': `${speed}s`,\n        '--shiny-base': `var(--cg-fg, ${baseColor})`,\n        '--shiny-shine': `var(--cg-accent, ${shineColor})`,\n      }}\n    >\n      {text}\n    </span>\n  );\n}\n"
+      "content": "'use client';\n\nimport './ShinyText.css';\n\n/**\n * ShinyText — a light sweep that glides across text on a loop.\n * Pure CSS animation. Zero dependencies.\n */\nexport default function ShinyText({\n  text = 'Shiny text',\n  speed = 3, // seconds per sweep\n  baseColor = '#8A93A0',\n  shineColor = '#FFFFFF',\n  disabled = false,\n  className = '',\n}) {\n  return (\n    <span\n      className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}\n      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',\n        '--shiny-speed': `${speed}s`,\n        '--shiny-base': `var(--cg-fg, ${baseColor})`,\n        '--shiny-shine': `var(--cg-accent, ${shineColor})`,\n      }}\n    >\n      {text}\n    </span>\n  );\n}\n"
     },
     {
       "path": "registry/components/ShinyText/ShinyText.css",

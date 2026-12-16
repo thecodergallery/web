@@ -1,0 +1,243 @@
+var e=`import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import './VideoHero.css';
+
+export interface HeroStat {
+  value: string;
+  label: string;
+}
+
+/**
+ * VideoHero — a full-height hero over a muted, looping background video.
+ * The headline rises in word by word, a row of facts sits along the bottom,
+ * and a round button pauses the film while a ring around it shows how far
+ * it has played. "Watch the film" opens the video with sound in a player
+ * over the hero. With no video yet, it plays a soft moving light so the
+ * hero never looks empty. Respects reduced motion. Dark or light theme.
+ * Zero dependencies.
+ */
+export interface VideoHeroProps {
+  /** Small label above the headline. */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** Main button text. Empty hides it. */
+  primaryLabel?: string;
+  primaryHref?: string;
+  /** Second button text. Empty hides it. */
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  /** The background video (mp4 or webm), muted and looping. Empty plays the moving light. */
+  images?: (string | { src: string; focus?: string })[];
+  slideshow?: boolean;
+  interval?: number;
+  showControls?: boolean;
+  highlightWords?: string[];
+  src?: string;
+  /** A still shown before the video loads. */
+  poster?: string;
+  /** Video for the full player, with sound. Uses src when empty. */
+  filmSrc?: string;
+  /** Button that opens the full player. Shown only when there is a video. */
+  filmLabel?: string;
+  /** Facts along the bottom: { value, label }. Empty hides the row. */
+  stats?: HeroStat[];
+  /** Minimum height of the section. */
+  height?: string;
+  /** Colour theme. Light puts dark words over a pale wash. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for the button, the ring and the light. */
+  decoration?: 'default' | 'none';
+  accent?: string;
+  className?: string;
+}
+
+export default function VideoHero({
+  eyebrow = 'Builders since 1998',
+  title = 'We build the places you live in.',
+  text = 'Homes, extensions and full renovations, built by our own crews and finished on the day we promised.',
+  primaryLabel = 'Get a free quote',
+  primaryHref = '#',
+  secondaryLabel = 'See our projects',
+  secondaryHref = '#',
+  images = [],
+  slideshow = false,
+  interval = 5000,
+  showControls = true,
+  highlightWords = [],
+  src = '',
+  poster = '',
+  filmSrc = '',
+  filmLabel = 'Watch the film',
+  stats = [
+    { value: '640+', label: 'Homes finished' },
+    { value: '27 yrs', label: 'On site' },
+    { value: '4.9/5', label: 'From 380 reviews' },
+  ],
+  height = '100svh',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'default',
+  accent = '#E8A13A',
+  className = '',
+}: VideoHeroProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
+  const filmRef = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [film, setFilm] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const count = images.length;
+  const image = images[slide % (count || 1)];
+  useEffect(() => {
+    if (count < 2 || !slideshow || paused || film) return;
+    const timer = setInterval(() => setSlide(i => (i + 1) % count), Math.max(1, interval));
+    return () => clearInterval(timer);
+  }, [count, slideshow, interval, paused, film]);
+
+  const words = title.split(' ');
+  const full = filmSrc || src;
+
+  // start paused for people who prefer less motion
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      videoRef.current?.pause();
+      const frame = requestAnimationFrame(() => setPaused(true));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, []);
+
+  // the ring around the pause button follows the video
+  useEffect(() => {
+    const v = videoRef.current;
+    const ring = ringRef.current;
+    if (!v || !ring) return;
+    const tick = () => {
+      const p = v.duration ? v.currentTime / v.duration : 0;
+      ring.style.strokeDashoffset = String(1 - p);
+    };
+    v.addEventListener('timeupdate', tick);
+    return () => v.removeEventListener('timeupdate', tick);
+  }, [src, count, showControls]);
+
+  // the player closes with Escape and stops the background while it is open
+  useEffect(() => {
+    if (!film) return;
+    const v = videoRef.current;
+    v?.pause();
+    filmRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFilm(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (v && !paused) v.play().catch(() => {});
+    };
+  }, [film, paused]);
+
+  const toggle = () => {
+    const v = videoRef.current;
+    if (v) {
+      if (paused) v.play().catch(() => {});
+      else v.pause();
+    }
+    setPaused(!paused);
+  };
+
+  return (
+    <section
+      className={\`video-hero \${className}\`}
+      data-theme={theme}
+      data-paused={paused || undefined}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': \`var(--cg-accent, \${accent})\`, minHeight: height } as CSSProperties}
+    >
+      <div className="video-hero__media" aria-hidden="true">
+        {count ? (
+          <img className="video-hero__video" src={typeof image === 'string' ? image : image.src}
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
+        ) : src ? (
+          <video ref={videoRef} className="video-hero__video" src={src} poster={poster || undefined} autoPlay muted loop playsInline />
+        ) : (
+          <div className="video-hero__scene" style={{display: 'var(--cg-decoration, block)'}}>
+            <span className="video-hero__blob" />
+            <span className="video-hero__blob" />
+            <span className="video-hero__blob" />
+            <span className="video-hero__sweep" />
+          </div>
+        )}
+        <span className="video-hero__grain" />
+        <span className="video-hero__shade" />
+      </div>
+
+      <div className="video-hero__inner">
+        <div className="video-hero__copy">
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="video-hero__eyebrow">{eyebrow}</span>}
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__title" aria-label={title}>
+            {words.map((w, i) => (
+              <span key={i} className="video-hero__word" aria-hidden="true" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined } as CSSProperties}>
+                {w}
+              </span>
+            ))}
+          </h1>
+          {text && <p className="video-hero__text">{text}</p>}
+          <div className="video-hero__actions">
+            {primaryLabel && (
+              <a className="video-hero__primary" href={primaryHref}>
+                {primaryLabel}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+            {secondaryLabel && (
+              <a className="video-hero__secondary" href={secondaryHref}>
+                {secondaryLabel}
+              </a>
+            )}
+            {showControls && full && filmLabel && (
+              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__film" onClick={() => setFilm(true)}>
+                <span className="video-hero__film-icon" aria-hidden="true">
+                  <svg className="video-hero__play" viewBox="0 0 24 24">
+                    <path d="M8 5.5v13l11-6.5z" />
+                  </svg>
+                </span>
+                {filmLabel}
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="video-hero__bar">
+          {stats.length > 0 && (
+            <dl className="video-hero__stats">
+              {stats.map((s, i) => (
+                <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i } as CSSProperties}>
+                  <dt className="video-hero__stat-label">{s.label}</dt>
+                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__stat-value">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__toggle" onClick={toggle} aria-label={paused ? 'Play background' : 'Pause background'}>
+            <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
+              <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
+              <circle ref={ringRef} className="video-hero__ring-fill" data-scene={!!count || !src || undefined} cx="24" cy="24" r="22" pathLength={1} />
+            </svg>
+            <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
+            </svg>
+          </button>
+          )}
+        </div>
+      </div>
+
+      {film && full && (
+        <div className="video-hero__player" role="dialog" aria-modal="true" aria-label={filmLabel} onClick={() => setFilm(false)}>
+          <video ref={filmRef} className="video-hero__player-video" src={full} poster={poster || undefined} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} />
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__close" onClick={() => setFilm(false)} aria-label="Close the film">
+            <svg className="video-hero__close-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12 M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+`;export{e as default};
