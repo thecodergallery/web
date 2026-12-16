@@ -214,10 +214,6 @@
 .cg-home .side-link.is-on { color: var(--h-ink); border-color: var(--h-accent); font-weight: 500; }
 .cg-home .side-scroll { scrollbar-width: thin; scrollbar-color: var(--h-line-2) transparent; }
 .cg-home .kbd-h { place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--h-line-2); border-radius: 5px; font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--h-dim); text-transform: none; letter-spacing: 0; }
-.cg-home .seg-group-h { display: inline-flex; padding: 3px; border: 1px solid var(--h-line-2); border-radius: 999px; }
-.cg-home .seg-h { padding: .3rem .8rem; border-radius: 999px; font-size: 13px; color: var(--h-muted); transition: color 150ms, background-color 150ms; }
-.cg-home .seg-h:hover { color: var(--h-ink); }
-.cg-home .seg-h.is-on { background: var(--h-btn); color: var(--h-btn-fg); }
 .cg-home .fav-h { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--h-line-2); color: var(--h-muted); transition: color 150ms, border-color 150ms; }
 .cg-home .fav-h:hover { color: var(--h-ink); border-color: var(--h-ink); }
 .cg-home .fav-h.is-on { color: var(--h-clay); border-color: var(--h-clay); }

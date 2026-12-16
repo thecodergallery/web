@@ -4,6 +4,7 @@ import { SiteNav } from '@/components/site/SiteNav';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import Home from '@/pages/Home';
 import ComponentsIndex from '@/pages/ComponentsIndex';
+import ComponentGuide from '@/pages/ComponentGuides';
 import ComponentPage from '@/pages/ComponentPage';
 import { LibraryLayout } from '@/components/gallery/LibraryLayout';
 import LearnIndex from '@/pages/learn/LearnIndex';
@@ -48,6 +49,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/components" element={<LibraryLayout />}>
             <Route index element={<ComponentsIndex />} />
+            <Route path="introduction" element={<ComponentGuide page="introduction" />} />
+            <Route path="installation" element={<ComponentGuide page="installation" />} />
             <Route path=":slug" element={<ComponentPage />} />
           </Route>
           <Route path="/learn" element={<LearnIndex />} />

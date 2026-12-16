@@ -2986,8 +2986,10 @@ Notes:
   const notes = [
     '- It has zero dependencies besides React, and it respects prefers-reduced-motion.',
     f.styling === 'tw'
-      ? '- It is styled with Tailwind CSS (works with v3 and v4). My project must have Tailwind set up; keep the class names as they are. The small <style> block inside holds keyframes Tailwind cannot express.'
-      : "- Keep the CSS file next to the component and don't change the CSS class names.",
+      ? '- Use the Tailwind CSS version. Preserve all utility classes and any embedded styles.'
+      : list.some((file) => file.name.endsWith('.css'))
+        ? "- Keep the CSS file next to the component and don't change the CSS class names."
+        : '- All styles are included in the component. No separate CSS file is needed.',
     f.lang === 'ts' ? '- It is written in TypeScript with typed props; keep the types.' : '- If my project uses TypeScript, ask for the TypeScript version instead of converting it.',
     "- Don't change the animation logic.",
   ].join('\n');

@@ -1367,8 +1367,7 @@ body:has(.quick-search[open]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
+  gap: 10px;
   margin-top: 28px;
 }
 .lib-seg {
@@ -1401,7 +1400,8 @@ body:has(.quick-search[open]) {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  max-width: min(100%, 320px);
+  flex: 1 1 218px;
+  max-width: 100%;
   height: 38px;
   padding: 0 4px 0 12px;
   border: 1px solid var(--h-line);
@@ -1409,6 +1409,9 @@ body:has(.quick-search[open]) {
   background: var(--h-surface);
   color: var(--h-muted);
   font: 12.5px 'Geist Mono', ui-monospace, monospace;
+}
+.lib-actions {
+  margin-left: auto;
 }
 .lib-cmd-copy {
   display: grid;
@@ -1559,6 +1562,9 @@ body:has(.quick-search[open]) {
   .lib-cmd {
     flex: 1 1 100%;
     max-width: 100%;
+  }
+  .lib-actions {
+    margin-left: 0;
   }
   .lib-toolbar {
     margin-top: 22px;

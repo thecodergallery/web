@@ -9,7 +9,7 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 try {
-  const { filesFor, flavorSuffix, getItem, registry } = await server.ssrLoadModule('/src/registry/index.tsx');
+  const { aiPrompt, filesFor, flavorSuffix, getItem, registry } = await server.ssrLoadModule('/src/registry/index.tsx');
   const { searchComponents } = await server.ssrLoadModule('/src/lib/componentSearch.ts');
   const { demoSettings } = await server.ssrLoadModule('/src/lib/demoSettings.ts');
 
@@ -24,6 +24,8 @@ try {
   }
 
   const knot = getItem('kinetic-knot');
+  const prompt = aiPrompt(knot, await filesFor(knot));
+  assert.doesNotMatch(prompt, /Keep the CSS file/);
   const paused = demoSettings(knot, new URLSearchParams('color=%2300BC86&speed=0'));
   assert.equal(paused.color, '#00BC86');
   assert.equal(paused.speed, 0);
@@ -31,6 +33,16 @@ try {
   const flap = demoSettings(getItem('split-flap'), new URLSearchParams('word=HELLO&color=%2366E7BB'));
   assert.deepEqual(flap.words, ['HELLO']);
   assert.equal(flap.textColor, '#66E7BB');
+
+  const library = await readFile('dist/components.html', 'utf8');
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  for (const guide of ['introduction', 'installation']) {
+    const path = `/components/${guide}`;
+    const html = await readFile(`dist${path}.html`, 'utf8');
+    assert.ok(library.includes(`href="${path}"`), `Missing link to ${guide}`);
+    assert.ok(html.includes(`rel="canonical" href="https://codergallery.com${path}"`), `Missing canonical for ${guide}`);
+    assert.ok(sitemap.includes(`<loc>https://codergallery.com${path}</loc>`), `Missing sitemap entry for ${guide}`);
+  }
 
   let count = 0;
   for (const item of registry) {
@@ -49,7 +61,7 @@ try {
       }
     }
   }
-  console.log(`Search, demo settings and ${count} source variants passed.`);
+  console.log(`Guides, search, demo settings and ${count} source variants passed.`);
 } finally {
   await server.close();
 }

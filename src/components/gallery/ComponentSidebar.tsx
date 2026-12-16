@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
+import { BookOpen, Terminal, Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
 import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
 import { useFavorites } from '@/lib/favorites';
@@ -53,7 +53,7 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
     if (top < box.scrollTop + 40 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 40) {
       box.scrollTop = top - box.clientHeight / 2 + el.offsetHeight / 2;
     }
-  }, [current]);
+  }, [current, pathname]);
 
   const match = useMemo(() => {
     const slugs = new Set(searchComponents(registry, q)
@@ -123,6 +123,18 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
           <div className="lib-group">
             <div className="lib-group-title">Start here</div>
             <ul>
+              {[
+                { title: 'Introduction', to: '/components/introduction', icon: BookOpen },
+                { title: 'Installation', to: '/components/installation', icon: Terminal },
+              ].map(({ title, to, icon: Icon }) => (
+                <li key={to}>
+                  <Link to={to} onClick={onNavigate} aria-current={pathname === to ? 'page' : undefined}
+                    className={`lib-link ${pathname === to ? 'is-on' : ''}`}>
+                    <Icon size={14} className="lib-link-icon" />
+                    <span>{title}</span>
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link to="/components" onClick={onNavigate} aria-current={allOn ? 'page' : undefined} className={`lib-link ${allOn ? 'is-on' : ''}`}>
                   <Boxes size={14} className="lib-link-icon" />

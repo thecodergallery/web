@@ -1,5 +1,5 @@
-import { useSearchParams } from 'react-router-dom';
-import { ArrowDownAZ, Heart, LayoutList, Search, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { BookOpen, Terminal, ArrowDownAZ, Heart, LayoutList, Search, X } from 'lucide-react';
 import { useLibrary } from '@/components/gallery/LibraryLayout';
 import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
@@ -69,6 +69,10 @@ export default function ComponentsIndex() {
           <p className="muted mt-3 max-w-xl text-[15.5px] leading-relaxed">
             {registry.length} animated React components, sections and full page templates. Customise them live, then copy the code or install with one command.
           </p>
+        </div>
+        <div className="flex flex-wrap gap-2 lg:hidden">
+          <Link className="lib-pill" to="/components/introduction"><BookOpen size={15} /> Introduction</Link>
+          <Link className="lib-pill" to="/components/installation"><Terminal size={15} /> Installation</Link>
         </div>
       </div>
       <div className="library-bar">

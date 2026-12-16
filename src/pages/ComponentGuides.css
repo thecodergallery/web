@@ -1,0 +1,172 @@
+.component-guide {
+  max-width: 830px;
+  margin-inline: auto;
+  color: var(--h-ink);
+  letter-spacing: -0.015em;
+}
+.component-guide h1 {
+  margin: 30px 0 15px;
+}
+.component-guide p {
+  margin: 14px 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--h-muted);
+  overflow-wrap: anywhere;
+}
+.component-guide .guide-lede {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+}
+.component-guide p a {
+  color: var(--h-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.component-guide section {
+  margin-top: 36px;
+}
+.component-guide section + section {
+  padding-top: 30px;
+  border-top: 1px solid var(--h-line);
+}
+.component-guide h2 {
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  margin-bottom: 14px;
+}
+.component-guide p code {
+  font-size: 0.9em;
+  color: var(--h-ink);
+}
+.guide-demo {
+  border: 1px solid var(--h-line-2);
+  border-radius: 19px;
+  overflow: hidden;
+}
+.guide-example {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(170px, 18vw, 245px);
+  container-type: inline-size;
+  background-color: #ffbb38;
+  background-image: radial-gradient(#5e35002e 0.85px, transparent 1px);
+  background-size: 14px 14px;
+  border-radius: 17px;
+}
+.guide-demo .guide-example {
+  border-radius: 0;
+}
+.guide-example .split-flap {
+  font-size: min(11cqw, 74px);
+}
+.guide-example button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.guide-demo-bar,
+.guide-demo-bar label,
+.guide-snippet > div,
+.guide-next,
+.guide-next a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guide-demo-bar,
+.guide-snippet > div,
+.guide-next {
+  justify-content: space-between;
+}
+.guide-demo-bar {
+  padding: 15px 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+.guide-demo-bar input {
+  width: 128px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--h-line-2);
+  font:
+    16px 'Geist Mono',
+    monospace;
+  background: var(--h-surface);
+}
+.guide-demo-bar .main-action {
+  height: 42px;
+  font-size: 14px;
+}
+.guide-entry {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--h-line);
+}
+.guide-entry strong {
+  font-weight: 550;
+}
+.guide-entry span {
+  font-size: 15px;
+  color: var(--h-muted);
+}
+.guide-entry:hover,
+.guide-next a:hover {
+  color: var(--h-accent);
+}
+.guide-snippet {
+  background: var(--h-surface);
+  border: 1px solid var(--h-line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.guide-snippet > div {
+  padding: 6px 9px 6px 16px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.guide-snippet pre {
+  border-top: 1px solid var(--h-line);
+  padding: 17px;
+  font:
+    13px/1.75 'Geist Mono',
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guide-next {
+  margin-top: 42px;
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 560px) {
+  .guide-entry {
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+  }
+  .guide-entry span {
+    grid-column: 1;
+  }
+  .guide-entry svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+  .guide-demo-bar > * {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .guide-next a {
+    gap: 4px;
+  }
+  .component-guide .lib-seg-btn {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}

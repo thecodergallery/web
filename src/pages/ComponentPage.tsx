@@ -236,26 +236,25 @@ function ComponentDetail({ slug }: { slug: string }) {
 
       {/* Toolbar */}
       <div className="lib-toolbar">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <div className="lib-seg" role="tablist" aria-label="View">
-            {(
-              [
-                ['preview', 'Preview', Eye],
-                ['code', 'Code', Code2],
-              ] as const
-            ).map(([key, label, Icon]) => (
-              <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className="lib-seg-btn !px-3.5">
-                <Icon size={15} /> {label}
-              </button>
-            ))}
-          </div>
-          <div className="lib-cmd">
-            <Terminal size={14} className="shrink-0 opacity-60" />
-            <code className="truncate">{installCommand(item.slug, flavor)}</code>
-            <CopyButton text={installCommand(item.slug, flavor)} srLabel="Copy install command" className="lib-cmd-copy" />
-          </div>
+        <div className="lib-seg" role="tablist" aria-label="View">
+          {(
+            [
+              ['preview', 'Preview', Eye],
+              ['code', 'Code', Code2],
+            ] as const
+          ).map(([key, label, Icon]) => (
+            <button key={key} role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className="lib-seg-btn !px-3.5">
+              <Icon size={15} /> {label}
+            </button>
+          ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <FlavorSwitch value={flavor} onChange={setFlavor} />
+        <div className="lib-cmd">
+          <Terminal size={14} className="shrink-0 opacity-60" />
+          <code className="truncate">{installCommand(item.slug, flavor)}</code>
+          <CopyButton text={installCommand(item.slug, flavor)} srLabel="Copy install command" className="lib-cmd-copy" />
+        </div>
+        <div className="lib-actions flex flex-wrap items-center gap-2">
           {source ? (
             <CopyButton text={aiPrompt(item, source, flavor, values)} label="Copy for AI" icon={<Bot size={15} />} className="lib-pill" />
           ) : failed ? (
@@ -305,7 +304,7 @@ function ComponentDetail({ slug }: { slug: string }) {
                   With the shadcn CLI in any React project{flavor.styling === 'tw' ? ' that uses Tailwind CSS (v3 or v4)' : ''}:
                 </p>
               </div>
-              <FlavorSwitch value={flavor} onChange={setFlavor} />
+              <Link className="h-link text-sm" to="/components/installation">Installation guide <ArrowRight size={15} /></Link>
             </div>
             <div className="mt-3">
               <CodeBlock code={installCommand(item.slug, flavor)} />

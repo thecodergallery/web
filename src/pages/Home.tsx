@@ -30,8 +30,10 @@ import SplitFlap from '@/registry/components/SplitFlap.jsx';
 import { LivePreview, pad } from '@/components/gallery/ComponentCard';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { CopyButton } from '@/components/gallery/CopyButton';
+import { AgentSetup } from '@/components/site/AgentSetup';
 import { LatestPosts } from '@/components/site/LatestPosts';
 import { INSTAGRAM } from '@/components/site/SiteNav';
+import { useFlavor } from '@/lib/flavor';
 import { useComponentSource } from '@/lib/useComponentSource';
 import { useSeo } from '@/lib/useSeo';
 import { courseIndex, lessonCount } from '@/lib/learn';
@@ -94,6 +96,7 @@ function Sculpture({ color, speed, onColor, onPause }: {
 }
 
 function Featured() {
+  const [flavor] = useFlavor();
   const [page, setPage] = useState(0);
   const turn = (step: number) => setPage((p) => (p + step + selections.length) % selections.length);
   return (
@@ -139,7 +142,7 @@ function Featured() {
               <h3>{item.name}</h3>
               <p>{item.category}</p>
               <Link to={'/components/' + slug} className="tile-link" aria-label={item.name} />
-              <CopyButton text={installCommand(slug)} srLabel={`Copy install command for ${item.name}`} className="quick-install" />
+              <CopyButton text={installCommand(slug, flavor)} srLabel={`Copy install command for ${item.name}`} className="quick-install" />
             </article>
           );
         })}
@@ -357,11 +360,12 @@ export default function Home() {
     '/',
   );
   const knot = getItem('kinetic-knot')!;
-  const command = installCommand(knot.slug);
+  const [flavor] = useFlavor();
+  const command = installCommand(knot.slug, flavor);
   const [color, setColor] = useState(materials[0][1]);
   const [paused, setPaused] = useState(false);
   const speed = paused ? 0 : 0.85;
-  const { source, failed, retry } = useComponentSource(knot);
+  const { source, failed, retry } = useComponentSource(knot, flavor);
   const lessons = courseIndex.reduce((n, c) => n + lessonCount(c), 0);
   return (
     <div className="gallery-home" id="top">
@@ -392,6 +396,7 @@ export default function Home() {
       <RecentlyAdded />
       <Templates />
       <Collection />
+      <AgentSetup />
       <FlapStudio />
 
       <section className="gallery-width studio-row">
@@ -408,7 +413,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-5">
             {source && (
               <CopyButton
-                text={aiPrompt(knot, source, undefined, { ...knot.defaults, color, speed })}
+                text={aiPrompt(knot, source, flavor, { ...knot.defaults, color, speed })}
                 label="Copy prompt for AI"
                 icon={<WandSparkles size={16} />}
                 className="h-link text-sm"

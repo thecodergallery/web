@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Bot, Check, MessageSquareText, Plug, Terminal } from 'lucide-react';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Reveal } from '@/components/site/Reveal';
 import { registry } from '@/registry';
+import { agentSetup, MCP_URL } from '@/lib/agentSetup';
 import { useSeo } from '@/lib/useSeo';
 
-const MCP_URL = 'https://mcp.codergallery.com/mcp';
 const REGISTRY_URL = 'https://codergallery.com/r/{name}.json';
 
 const COMPONENTS_JSON = `{
@@ -20,9 +20,7 @@ type Client = { id: string; name: string; command?: string; file?: string; confi
 
 const CLIENTS: Client[] = [
   {
-    id: 'claude',
-    name: 'Claude Code',
-    command: `claude mcp add --transport http codergallery ${MCP_URL}`,
+    ...agentSetup.claude,
     after: (
       <>
         Run <code className="ic">/mcp</code> in Claude Code. You should see <b>codergallery</b> marked as connected.
@@ -30,16 +28,7 @@ const CLIENTS: Client[] = [
     ),
   },
   {
-    id: 'cursor',
-    name: 'Cursor',
-    file: '.cursor/mcp.json',
-    config: `{
-  "mcpServers": {
-    "codergallery": {
-      "url": "${MCP_URL}"
-    }
-  }
-}`,
+    ...agentSetup.cursor,
     after: (
       <>
         Put it in <code className="ic">~/.cursor/mcp.json</code> instead to use it in every project. Then open <b>Cursor Settings</b>, find <b>MCP</b> and switch on <b>codergallery</b>.
@@ -47,12 +36,11 @@ const CLIENTS: Client[] = [
     ),
   },
   {
-    id: 'codex',
-    name: 'Codex',
+    ...agentSetup.codex,
     file: '~/.codex/config.toml',
     config: `[mcp_servers.codergallery]
 url = "${MCP_URL}"`,
-    after: <>Codex reads this file when it starts, so restart Codex after you save it.</>,
+    after: <>Use either the command or the configuration file. Restart Codex to load the server.</>,
   },
   {
     id: 'vscode',
@@ -158,7 +146,8 @@ export default function UseWithAI() {
     `Connect Cursor, Claude Code, Codex, VS Code or Lovable to the free CoderGallery MCP server. Your AI can search ${registry.length} animated React components and page sections, read their props and install them. No account, no API key.`,
     '/ai',
   );
-  const [client, setClient] = useState(CLIENTS[0].id);
+  const [params] = useSearchParams();
+  const [client, setClient] = useState(() => CLIENTS.find((x) => x.id === params.get('editor'))?.id ?? CLIENTS[0].id);
   const c = CLIENTS.find((x) => x.id === client) ?? CLIENTS[0];
 
   return (
@@ -206,7 +195,7 @@ export default function UseWithAI() {
           </div>
           <div className="mt-6 max-w-2xl space-y-4" role="tabpanel" aria-label={c.name}>
             {c.command && <Snippet code={c.command} label="Run in your terminal" prompt />}
-            {c.config && <Snippet code={c.config} label={c.file ?? 'Config'} />}
+            {c.config && <Snippet code={c.config} label={c.command ? `Or add to ${c.file}` : c.file ?? 'Config'} />}
             {c.steps && (
               <ol className="panel-h divide-y divide-[color:var(--h-line)]">
                 {c.steps.map((step, i) => (
