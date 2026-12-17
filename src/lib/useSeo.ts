@@ -26,6 +26,12 @@ export function useSeo(title: string, description: string, path: string, noindex
       el.setAttribute(attr, value);
     };
     set('meta[name="description"]', 'content', description, () => Object.assign(document.createElement('meta'), { name: 'description' }));
+    if (noindex) {
+      set('meta[name="robots"]', 'content', 'noindex', () => Object.assign(document.createElement('meta'), { name: 'robots' }));
+      document.head.querySelector('link[rel="canonical"]')?.remove();
+      return;
+    }
+    document.head.querySelector('meta[name="robots"]')?.remove();
     set('link[rel="canonical"]', 'href', SITE + path, () => Object.assign(document.createElement('link'), { rel: 'canonical' }));
-  }, [title, description, path]);
+  }, [title, description, path, noindex]);
 }

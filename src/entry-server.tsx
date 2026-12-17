@@ -7,7 +7,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 import { ssrHead, type Head } from '@/lib/useSeo';
 import { courseIndex, preloadAllCourses } from '@/lib/learn';
-import { filesFor, registry, SITE_URL } from '@/registry';
+import { allComponents, filesFor, registry, SITE_URL } from '@/registry';
 
 export function routes(): string[] {
   return [
@@ -16,7 +16,7 @@ export function routes(): string[] {
     '/components/introduction',
     '/components/installation',
     '/components/theming',
-    ...registry.map((r) => `/components/${r.slug}`),
+    ...allComponents.map((r) => `/components/${r.slug}`),
     '/learn',
     ...courseIndex.flatMap((c) => [`/learn/${c.slug}`, ...c.modules.flatMap((m) => m.lessons.map((l) => `/learn/${c.slug}/${l.slug}`))]),
     '/playground',
@@ -25,7 +25,7 @@ export function routes(): string[] {
   ];
 }
 
-/** Machine-readable list of every component, with props and a usage example. Written to /r/catalog.json for the MCP server. */
+/** Machine-readable list of published components, with props and a usage example. Written to /r/catalog.json for the MCP server. */
 export async function catalog() {
   const sources = await Promise.all(registry.map((item) => filesFor(item)));
   return {

@@ -8,6 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/registry/components');
 const OUT = path.join(ROOT, 'public/r');
 const SITE = 'https://codergallery.com';
+const published = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/registry/published.json'), 'utf8')));
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/registry/meta.json'), 'utf8'));
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -85,7 +86,7 @@ fs.writeFileSync(
       $schema: 'https://ui.shadcn.com/schema/registry.json',
       name: 'codergallery',
       homepage: SITE,
-      items: items.map(({ $schema: _s, files, ...rest }) => ({ ...rest, files: files.map(({ content: _c, ...f }) => f) })),
+      items: items.filter(({ homepage }) => published.has(homepage.split("/").pop())).map(({ $schema: _s, files, ...rest }) => ({ ...rest, files: files.map(({ content: _c, ...f }) => f) })),
     },
     null,
     2,

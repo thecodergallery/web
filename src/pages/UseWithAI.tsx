@@ -79,11 +79,12 @@ url = "${MCP_URL}"`,
   },
 ];
 
+const example = registry[0];
 const PROMPTS = [
-  'Find a hero section on CoderGallery for my SaaS landing page',
-  "Add CoderGallery's Orbit Hero to my home page with our own headline",
-  "Build a pricing page with CoderGallery's Odometer Pricing and FAQ Stack",
-  "What props does CoderGallery's Glyph Hero take?",
+  'Find a SaaS template on CoderGallery',
+  "List the available CoderGallery templates",
+  `Install CoderGallery's ${example.name} in my project`,
+  `What props does CoderGallery's ${example.name} take?`,
 ];
 
 const TOOLS = [
@@ -157,7 +158,7 @@ export default function UseWithAI() {
         aside="MCP server · Free · No API key"
         title={
           <>
-            Ask your AI for <em>a hero.</em>
+            Ask your AI for <em>a template.</em>
           </>
         }
         lede={`Connect your AI editor to the CoderGallery MCP server with one link. It can then search all ${registry.length} components, read their props and install the one you describe, straight into your project.`}
@@ -258,7 +259,7 @@ export default function UseWithAI() {
             </p>
             <div className="mt-auto space-y-3 pt-6">
               <Snippet code={COMPONENTS_JSON} label="components.json" />
-              <Snippet code="npx shadcn@latest add @codergallery/orbit-hero" label="Terminal" prompt />
+              <Snippet code={`npx shadcn@latest add @codergallery/${example.slug}`} label="Terminal" prompt />
             </div>
           </div>
         </Reveal>

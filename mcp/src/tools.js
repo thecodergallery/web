@@ -217,7 +217,7 @@ export function createServer() {
     {
       title: 'Search components',
       description:
-        'Find CoderGallery components that fit what the user wants, for example "hero for a SaaS landing page", "animated pricing", "text reveal" or "cursor effect". A whole-page request such as "landing page for a yoga studio" returns a section-by-section plan. Full-page templates appear only when the query asks for a template. Leave query empty to browse everything. The maximum limit is 100.',
+        'Find CoderGallery components that fit what the user wants, for example "hero for a SaaS landing page", "animated pricing", "text reveal" or "cursor effect". A whole-page request such as "landing page for a yoga studio" returns a section-by-section plan. Ask for templates to include them in a mixed catalog. Leave query empty to browse everything. The maximum limit is 100.',
       inputSchema: {
         query: z.string().optional().describe('What the user is looking for, in plain words.'),
         category: z.string().optional().describe('Only this category, e.g. Sections, Backgrounds, Text Animations, Cards & UI, Scroll & Cursor.'),
@@ -228,8 +228,8 @@ export function createServer() {
     async ({ query, category, limit }) => {
       const { components } = await catalog();
       const q = String(query ?? '').toLowerCase();
-      const templatesOk = wantsTemplate(q) || /^templates$/i.test(category ?? '');
-      if (!category && isPageQuery(q)) return text(PAGE_GUIDE(components));
+      const templatesOk = !q.trim() || components.every((c) => c.category === 'Templates') || wantsTemplate(q) || /^templates$/i.test(category ?? '');
+      if (!category && isPageQuery(q) && recipe(components).length) return text(PAGE_GUIDE(components));
       const pool = templatesOk ? components : components.filter((c) => c.category !== 'Templates');
       const hits = rank(pool, query, category).slice(0, limit);
       if (!hits.length) return text(`No components match "${query ?? ''}". Try other words, or call list_categories.`);

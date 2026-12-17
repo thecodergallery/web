@@ -6,7 +6,7 @@ import { CopyButton } from '@/components/gallery/CopyButton';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
 import { useFlavor } from '@/lib/flavor';
 import { useSeo } from '@/lib/useSeo';
-import { installCommand, registry } from '@/registry';
+import { installCommand, isVisible, registry } from '@/registry';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
 import StatsBand from '@/registry/components/StatsBand.jsx';
 import ContourCTA from '@/registry/components/ContourCTA.jsx';
@@ -93,7 +93,7 @@ function Introduction() {
           ['/components?category=Sections', 'Sections', 'Add a navbar, pricing table or FAQ to a page.'],
           ['/components?category=Templates', 'Templates', 'Start with a complete site and preview it full screen.'],
           ['/ai', 'Use with AI', 'Connect your editor and ask it to add a component.'],
-        ].map(([to, name, description]) => (
+        ].filter(([to, name]) => to === '/ai' || registry.some((item) => item.category === name)).map(([to, name, description]) => (
           <Link key={to} className="guide-entry" to={to}>
             <strong>{name}</strong>
             <span>{description}</span>
@@ -366,7 +366,7 @@ function Theming() {
         Every CoderGallery component reads the same set of CSS variables. Set them once on <code>:root</code> and
         every section shares one palette and one pair of fonts, with no CSS aimed at component class names.
       </p>
-      <section className="guide-demo">
+      {isVisible('stats-band') && isVisible('contour-cta') && <section className="guide-demo">
         <div className="guide-demo-bar">
           <div className="lib-seg" role="group" aria-label="Palette">
             {PALETTES.map((x, n) => (
@@ -383,7 +383,7 @@ function Theming() {
             title="One palette, every section"
             text=""
             stats={[
-              { value: 80, suffix: '+', label: 'Components', fill: 0.9 },
+              { value: registry.length, suffix: '', label: 'Components', fill: 0.9 },
               { value: 4, suffix: '', label: 'Flavours', fill: 0.5 },
               { value: 1, suffix: '', label: 'Set of variables', fill: 0.25 },
               { value: 0, suffix: '', label: 'Class overrides', fill: 0.05 },
@@ -399,7 +399,7 @@ function Theming() {
             secondaryLabel=""
           />
         </div>
-      </section>
+      </section>}
       <section id="root-block">
         <h2>1. Set the variables once</h2>
         <p>
@@ -415,7 +415,7 @@ function Theming() {
           <code>accent</code>, matching <code>--cg-accent</code>. Use <code>decoration="none"</code> to remove
           decorative gradients and glows. Readability shading stays on.
         </p>
-        <Snippet label="Page.jsx" text={SECTION_USAGE} />
+        <Snippet label="Page.jsx" text={['video-hero', 'services-grid', 'faq-stack'].every(isVisible) ? SECTION_USAGE : `<${registry[0].file} theme="light" accent="#14b8a6" />`} />
       </section>
       <section>
         <h2>The variables</h2>
@@ -429,14 +429,14 @@ function Theming() {
         </p>
         <Snippet label="global.css" text={SECTION_OVERRIDE} />
       </section>
-      <section>
+      {isVisible('video-hero') && <section>
         <h2>Video Hero options</h2>
         <p>
           <Link to="/components/video-hero">Video Hero</Link> also reads these. Set <code>priority</code> when the
           hero is the first thing on the page.
         </p>
         <VarTable rows={HERO_VARS} />
-      </section>
+      </section>}
       <section>
         <h2>Tailwind and shadcn/ui projects</h2>
         <p>
@@ -468,6 +468,34 @@ function Theming() {
   );
 }
 
+function PublishedGuide({ installation }: { installation: boolean }) {
+  const [flavor, setFlavor] = useFlavor();
+  const item = registry[0];
+  return (
+    <>
+      <p className="guide-lede">
+        Browse <Link to="/components">{registry.length} React components</Link>.
+        Open a preview to try its settings, then switch to Code for the matching source and usage example.
+      </p>
+      <section>
+        <h2>Try {item.name}</h2>
+        <p>{item.tagline}</p>
+        <Link className="main-action" to={'/components/' + item.slug}>Open preview</Link>
+      </section>
+      {installation && <section>
+        <h2>Install with shadcn</h2>
+        <p>Choose your language and styling, then run the command in your project. It includes any required sections.</p>
+        <FlavorSwitch value={flavor} onChange={setFlavor} />
+        <Snippet label="Terminal" text={installCommand(item.slug, flavor)} />
+        <p>For manual setup, open <Link to={'/components/' + item.slug + '?tab=code'}>Code</Link> and follow the source and usage instructions.</p>
+      </section>}
+      <nav className="guide-next">
+        <Link to={installation ? '/components/theming' : '/components/installation'}>{installation ? 'Theming' : 'Installation'}</Link>
+      </nav>
+    </>
+  );
+}
+
 export default function ComponentGuide({ page }: { page: 'introduction' | 'installation' | 'theming' }) {
   const title = { introduction: 'Introduction', installation: 'Installation', theming: 'Theming' }[page];
   const { openBrowse } = useLibrary();
@@ -491,7 +519,9 @@ export default function ComponentGuide({ page }: { page: 'introduction' | 'insta
         </button>
       </div>
       <h1 className="lib-title">{title}</h1>
-      {page === 'introduction' ? <Introduction /> : page === 'installation' ? <Installation /> : <Theming />}
+      {page !== 'theming' && !isVisible('split-flap') ? (
+        <PublishedGuide installation={page === 'installation'} />
+      ) : page === 'introduction' ? <Introduction /> : page === 'installation' ? <Installation /> : <Theming />}
     </article>
   );
 }

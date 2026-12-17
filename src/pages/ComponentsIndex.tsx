@@ -27,7 +27,8 @@ const collection = [...highlights, ...registry.filter((r) => !picks.includes(r.s
 
 export default function ComponentsIndex() {
   const [params, setParams] = useSearchParams();
-  const category = params.get('category') ?? 'All';
+  const requested = params.get('category') ?? '';
+  const category = categories.includes(requested) ? requested : 'All';
   const q = params.get('q') ?? '';
   const saved = params.get('saved') === '1';
   const sort = params.get('sort') ?? 'featured';
