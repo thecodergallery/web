@@ -304,7 +304,10 @@ export default function UploadDropzone({
   };
 
   const cancel = (it: UploadItem) => {
-    drop(it.id);
+    // Stop the upload but keep the preview: the row stays on screen.
+    controllers.current.get(it.id)?.abort();
+    controllers.current.delete(it.id);
+    lastPct.current.delete(it.id);
     patch(it.id, { status: 'canceled' });
     say('Upload of ' + it.file.name + ' canceled.');
   };

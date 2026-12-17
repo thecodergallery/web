@@ -3,6 +3,13 @@ import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductR
 import Carousel from './components/Carousel.jsx';
 import Modal from './components/Modal.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
+import StatusBoard from './components/StatusBoard.jsx';
+import UsagePricing from './components/UsagePricing.jsx';
+import WaitlistHero from './components/WaitlistHero.jsx';
+import PromptHero from './components/PromptHero.jsx';
+import VideoTestimonials from './components/VideoTestimonials.jsx';
+import HorizontalShowcase from './components/HorizontalShowcase.jsx';
+import GlobeReach from './components/GlobeReach.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
 import LensReveal from './components/LensReveal.jsx';
 import LightRays from './components/LightRays.jsx';
@@ -659,6 +666,329 @@ export function Board() {
   items={[
     { title: 'Spring campaign', meta: 'Branding · 2026', href: '/work/spring', image: '/work/spring.jpg' },
     { title: 'Booking flow', meta: 'Product · 2025', href: '/work/booking', image: '/work/booking.jpg' },
+  ]}
+/>`,
+  },
+  'globe-reach': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#E66BFF' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'autoRotate', type: 'toggle', label: 'Turn by itself' },
+      { prop: 'rotateSpeed', type: 'range', label: 'Turn speed (°/s)', min: 0, max: 30, step: 1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample network'", 'Small line above the headline.'],
+      ['title', 'string', "'Close to every customer, wherever they are.'", 'The headline (h2). Also names the section.'],
+      ['text', 'string', '—', 'Paragraph under the headline.'],
+      ['cities', 'GlobeCity[]', 'sample set', 'Cities: { id, name, lat, lon, note? }. The built-in ten are sample data.'],
+      ['routes', 'GlobeRoute[]', 'sample set', 'Arcs by city id: { from, to, label? }. Unknown ids and loops are skipped.'],
+      ['listTitle', 'string', "'Cities'", 'Heading of the city list.'],
+      ['routesTitle', 'string', "'Routes'", 'Heading of the route list.'],
+      ['dataNote', 'string', "'Sample cities and routes, for illustration only.'", 'Small note under the lists. Empty hides it.'],
+      ['emptyText', 'string', "'No cities yet.'", 'Shown when there are no cities.'],
+      ['autoRotate', 'boolean', 'true', 'Turn slowly by itself. Stops while the globe has focus, while a city is highlighted and for a moment after a drag or key press.'],
+      ['rotateSpeed', 'number', '6', 'Degrees per second of the slow turn.'],
+      ['defaultPaused', 'boolean', 'false', 'Start with the turn and the travelling arcs paused.'],
+      ['initialLon', 'number', '20', 'Longitude facing the viewer at first.'],
+      ['initialLat', 'number', '18', 'Latitude facing the viewer at first (-60 to 60).'],
+      ['globeLabel', 'string', "'Globe'", 'Accessible name of the globe (a slider whose value text says where it is centred).'],
+      ['hint', 'string', "'Drag the globe or use the arrow keys to turn it. Home resets the view.'", 'Visible instructions under the globe, also its description.'],
+      ['pauseLabel', 'string', "'Pause globe animation'", 'Accessible name of the pause button.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#E66BFF', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <GlobeReach {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import GlobeReach from './GlobeReach';
+
+<GlobeReach${changed(v, d)}
+  cities={[
+    { id: 'ber', name: 'Berlin', lat: 52.52, lon: 13.4, note: 'Office' },
+    { id: 'tor', name: 'Toronto', lat: 43.65, lon: -79.38 },
+  ]}
+  routes={[{ from: 'ber', to: 'tor', label: '42 ms' }]}
+  dataNote=""
+/>`,
+  },
+  'horizontal-showcase': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Projects we are proud to put our name on.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#EAD2A4' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'allLabel', type: 'text', label: 'Link to all work' },
+      { prop: 'scrollHint', type: 'text', label: 'Scroll cue' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Selected work (sample)'", 'Small line above the headline.'],
+      ['title', 'string', "'Projects we are proud to put our name on.'", 'The headline (h2). Also names the section.'],
+      ['text', 'string', '—', 'Paragraph next to the headline.'],
+      ['projects', 'ShowcaseProject[]', 'sample set', 'Cards: { title, tag?, year?, image?, imageAlt?, href? }. Without an image a card shows a numbered gradient; with href the whole card is a link. The built-in six are sample data.'],
+      ['allLabel', 'string', "'All projects'", 'Text of the link to all work. Empty hides it.'],
+      ['allHref', 'string', "'#'", 'Where that link goes.'],
+      ['scrollHint', 'string', "'Scroll'", 'Small cue next to the progress bar while the reel is pinned.'],
+      ['emptyText', 'string', "'No projects yet.'", 'Shown when there are no projects.'],
+      ['height', 'string', "'100svh'", "Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height."],
+      ['scrollContainer', 'RefObject<HTMLElement>', 'found by itself', 'The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used.'],
+      ...themeRowsWith('#EAD2A4', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <HorizontalShowcase {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import HorizontalShowcase from './HorizontalShowcase';
+
+{/* Sticky needs every ancestor up to the scrolling element to have overflow visible:
+    overflow: hidden on a wrapper stops the reel from pinning (use overflow: clip instead). */}
+<HorizontalShowcase${changed(v, d)}
+  projects={[
+    { title: 'Your project', tag: 'Brand identity', year: 2026, image: '/work/one.jpg', href: '/work/one' },
+    { title: 'Another project', tag: 'Website', year: 2025, href: '/work/two' },
+  ]}
+/>`,
+  },
+  'video-testimonials': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#F26BE8' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample video testimonials'", 'Small line above the heading.'],
+      ['title', 'string', "'Heard it from them, not from us.'", 'The heading (h2). Also names the section landmark.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['items', 'VideoTestimonial[]', 'sample set', 'Each { name, role?, quote, transcript?, poster?, src?, captions?: { src, lang?, label? }, duration?, sample? }. With src the frame is a "Play testimonial from …" button; without it the frame is a quote card with no play button. The quote is always shown under the frame and the transcript under "Read transcript", so the wall works without video. The built-in items are invented people with no video, tagged Sample.'],
+      ['emptyText', 'string', "'No testimonials yet.'", 'Shown when items is empty.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#F26BE8', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <VideoTestimonials {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import VideoTestimonials from './VideoTestimonials';
+
+<VideoTestimonials${changed(v, d)}
+  items={[
+    {
+      name: 'Your customer',
+      role: 'What they do',
+      quote: 'The line that sums up their video.',
+      transcript: 'Every word they say in the video.',
+      poster: '/films/customer.jpg',
+      src: '/films/customer.mp4',
+      captions: { src: '/films/customer.vtt', lang: 'en' },
+      duration: '1:12',
+    },
+  ]}
+/>`,
+  },
+  'prompt-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Ask for the thing you actually need.', submitLabel: 'Send', typeSpeed: 38, chipCount: 4, autoType: true, theme: 'dark', accent: '#FF4D5E' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'submitLabel', type: 'text', label: 'Button' },
+      { prop: 'autoType', type: 'toggle', label: 'Type examples by themselves' },
+      { prop: 'typeSpeed', type: 'range', label: 'Typing (ms per letter)', min: 15, max: 120, step: 1 },
+      { prop: 'chipCount', type: 'range', label: 'Example chips', min: 0, max: 6, step: 1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample AI assistant'", 'Small line above the headline.'],
+      ['title', 'string', "'Ask for the thing you actually need.'", 'The headline (h1).'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ['label', 'string', "'Your prompt'", 'Visible label of the prompt box.'],
+      ['placeholder', 'string', "'Describe what you need…'", 'Shown once the visitor has taken over the box.'],
+      ['submitLabel', 'string', "'Send'", 'Submit button text.'],
+      ['onSubmit', '(prompt: string) => void', '—', 'Called with the trimmed prompt on Send or Enter (Shift + Enter adds a line). Without it the panel says nothing was sent.'],
+      ['suggestions', 'PromptSuggestion[]', 'sample set', 'Examples: { prompt, label?, reply? }. The demo types each prompt and shows its reply. The built-in ones are sample data, and the panel is labelled "Sample reply".'],
+      ['chipCount', 'number', '4', 'How many suggestions show as clickable chips (the demo cycles through all).'],
+      ['chipsLabel', 'string', "'Try an example'", 'Heading of the chip list.'],
+      ['previewLabel', 'string', "'Sample reply'", 'Badge on the reply panel.'],
+      ['previewNote', 'string', "'Written in advance to show the idea, not generated.'", 'Line next to the badge.'],
+      ['sentText', 'string', 'depends on onSubmit', 'Line shown with the sent prompt.'],
+      ['autoType', 'boolean', 'true', 'Type the examples by themselves while the box is idle. Stops for good on focus; has a pause button; off with reduced motion (the first example shows fully typed).'],
+      ['typeSpeed', 'number', '38', 'Ms per typed letter.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#FF4D5E', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <PromptHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import PromptHero from './PromptHero';
+
+<PromptHero${changed(v, d)}
+  suggestions={[
+    { prompt: 'Summarise this contract in five bullet points', label: 'Summarise', reply: 'Your own sample reply…' },
+    { prompt: 'Write a reply to this customer email', label: 'Reply to email' },
+  ]}
+  onSubmit={(prompt) => sendToYourModel(prompt)}
+/>`,
+  },
+  'waitlist-hero': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Get in before the doors open.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success', theme: 'dark', accent: '#C9D3DF' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      { prop: 'samplePosition', type: 'range', label: 'Sample number', min: 1, max: 99999, step: 1 },
+      { prop: 'sampleResult', type: 'select', label: 'Sample join', options: ['success', 'error'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample waitlist'", 'Small line above the headline.'],
+      ['title', 'string', "'Get in before the doors open.'", 'The headline (h1).'],
+      ['text', 'string', '—', 'The paragraph under the headline.'],
+      ['points', 'string[]', 'three promises', 'Short lines under the text. [] hides them.'],
+      ['label', 'string', "'Email address'", 'Visible label of the email field.'],
+      ['placeholder', 'string', "'you@example.com'", 'Field placeholder.'],
+      ['buttonLabel', 'string', "'Join the waitlist'", 'Submit button text.'],
+      ['loadingLabel', 'string', "'Saving your place…'", 'Button text while onJoin runs (button aria-disabled, form aria-busy, no double submit).'],
+      ['retryLabel', 'string', "'Try again'", 'Button text after an error.'],
+      ['note', 'string', '—', 'Quiet line under the field (replaced by the error or validation message).'],
+      ['invalidText', 'string', "'Enter an email address like name@example.com.'", 'Client-side validation message, linked with aria-describedby.'],
+      ['errorText', 'string', '—', 'Shown when onJoin throws.'],
+      ['onJoin', '(email: string) => Promise<{ position: number } | void>', '—', 'Save the email. Resolve with { position } to print that number; resolve with nothing to show the ticket without a number; throw for the error state. Without it the demo prints samplePosition, labelled "Sample number".'],
+      ['status', "'idle' | 'loading' | 'error' | 'success'", '—', 'Controlled state, e.g. render the ticket on the server for a returning visitor.'],
+      ['position', 'number', '—', 'Controlled place in line. The component never invents a number.'],
+      ['email', 'string', '—', 'Email shown on the ticket when status is controlled.'],
+      ['samplePosition', 'number', '1284', 'Demo only (no onJoin): the number to print.'],
+      ['sampleResult', "'success' | 'error'", "'success'", 'Demo only (no onJoin): make the join succeed or fail.'],
+      ['ticketTitle', 'string', "'Early access'", 'Printed on the ticket.'],
+      ['ticketText', 'string', '—', 'Line under the number.'],
+      ['noNumberText', 'string', "'Your number will arrive by email.'", 'Ticket line when no position came back.'],
+      ['stubLabel', 'string', "'Admit one'", 'Text on the stub.'],
+      ['locale', 'string', "'en-US'", 'Number format locale (fixed so server and browser agree).'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#C9D3DF', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <WaitlistHero {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import WaitlistHero from './WaitlistHero';
+
+<WaitlistHero${changed(v, d, ['samplePosition', 'sampleResult'])}
+  onJoin={async (email) => {
+    const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) });
+    if (!res.ok) throw new Error('Could not join');
+    return res.json(); // { position: 12840 }
+  }}
+/>`,
+  },
+  'usage-pricing': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#FF4F8B', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
+      { prop: 'locale', type: 'select', label: 'Number format', options: ['en-US', 'en-GB', 'de-DE', 'en-IN', 'fr-CA'] },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
+      ['title', 'string', '—', 'The heading (also names the section landmark).'],
+      ['text', 'string', '—', 'Paragraph under the heading.'],
+      ['note', 'string', "'Sample pricing' with the sample plans", 'Pill next to the eyebrow. Empty hides it.'],
+      ['meters', 'UsageMeter[]', 'sample seats, API calls, storage', '1–4 sliders: { id, label, unit?, unitOne?, min?, max?, step?, stops?, defaultValue? }. stops snaps to fixed values (10K, 100K, 1M…). Native <input type="range"> with a visible label and output.'],
+      ['plans', 'UsagePlan[]', '4 sample plans', '{ id, name, base, description?, included?, rates?, limits?, maxPrice?, custom?, cta?, href? }. rates[meter] = { per?, price? } or { per?, tiers: [{ upTo?, price }] } (graduated). limits rule a plan out; maxPrice caps the bill; custom = price on request. The built-in plans are sample prices.'],
+      ['currency', 'string', "'USD'", 'ISO 4217 code.'],
+      ['locale', 'string', "'en-US'", 'Fixed locale for every number, so server and client print the same text.'],
+      ['defaultUsage', 'Record<string, number>', '—', 'Starting value per meter id.'],
+      ['onUsageChange', '(usage, result) => void', '—', 'Called on every slider change with the usage and priceFor() result.'],
+      ['onChoose', '(planId, usage) => void', '—', "Called by the recommended plan's button when that plan has no href."],
+      ...themeRowsWith('#FF4F8B'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <UsagePricing {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import UsagePricing, { priceFor } from './UsagePricing';
+
+<UsagePricing${changed(v, d)}
+  meters={[
+    { id: 'seats', label: 'Seats', unit: 'seats', unitOne: 'seat', min: 1, max: 100, defaultValue: 5 },
+    { id: 'calls', label: 'API calls', unit: 'calls', stops: [0, 10000, 100000, 1000000] },
+  ]}
+  plans={[
+    { id: 'free', name: 'Free', base: 0, included: { seats: 1, calls: 10000 }, limits: { seats: 1, calls: 10000 } },
+    { id: 'team', name: 'Team', base: 29, included: { seats: 3, calls: 100000 },
+      rates: { seats: { price: 10 }, calls: { per: 1000, tiers: [{ upTo: 400000, price: 0.6 }, { price: 0.4 }] } } },
+    { id: 'enterprise', name: 'Enterprise', base: 0, custom: true, cta: 'Talk to sales', href: '/contact' },
+  ]}
+/>
+
+// The same maths without the UI:
+// priceFor({ seats: 5, calls: 250000 }, plans) -> { quotes: [...], recommended: 'team' }`,
+  },
+  'status-board': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'System status', days: 90, theme: 'dark', accent: '#A9C1D9', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'days', type: 'range', label: 'Days shown', min: 7, max: 90, step: 1 },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['title', 'string', "'System status'", 'The heading (also names the section landmark).'],
+      ['description', 'string', 'mentions the number of days', 'Line under the heading.'],
+      ['note', 'string', "'Sample data' with the sample services", 'Pill next to the eyebrow. Empty hides it.'],
+      ['services', 'StatusService[]', '6 sample services', "{ id, name, description?, status?, history? }. history is oldest first: { date?: 'YYYY-MM-DD', status, uptime?, note? } or a bare status. Without dates, days line up from the end. status defaults to the last day's."],
+      ['incidents', 'StatusIncident[]', '5 sample incidents', "{ id, title, impact, start, end?, services?, state?, summary? }. start/end are ISO date-times; no end = ongoing. Shown newest first."],
+      ['days', 'number', '90', 'Days of history. Containers under 640 px draw the last 30.'],
+      ['endDate', 'string', 'newest date in the data', "Last day shown, 'YYYY-MM-DD'. The component never reads the clock."],
+      ['locale', 'string', "'en-US'", 'Fixed locale for dates and percentages (same text on server and client).'],
+      ['timeZone', 'string', "'UTC'", 'Time zone for incident times.'],
+      ['statusLabels', 'Partial<Record<ServiceStatus, string>>', '—', "Rename 'operational' | 'degraded' | 'partial' | 'major' | 'maintenance', e.g. for another language."],
+      ['incidentLimit', 'number', '10', 'How many incidents to list.'],
+      ...themeRowsWith('#A9C1D9'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and scan lines.'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <StatusBoard key={String(v.days)} {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import StatusBoard from './StatusBoard';
+
+<StatusBoard${changed(v, d)}
+  endDate="2026-12-16"
+  services={[
+    { id: 'api', name: 'API', history: [{ date: '2026-12-15', status: 'operational', uptime: 100 }, { date: '2026-12-16', status: 'degraded', uptime: 99.8 }] },
+    { id: 'web', name: 'Website', status: 'operational' },
+  ]}
+  incidents={[
+    { id: 'i1', title: 'Slow API responses', impact: 'degraded', start: '2026-12-16T08:12:00Z', services: ['api'], state: 'Monitoring' },
   ]}
 />`,
   },
@@ -3342,7 +3672,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
+const decorated = new Set(["status-board","usage-pricing","waitlist-hero","prompt-hero","video-testimonials","horizontal-showcase","globe-reach","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
 export const registry: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];

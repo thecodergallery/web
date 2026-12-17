@@ -17,7 +17,7 @@ const C = {
   hint: "basis-full m-0 text-[color:var(--kb-muted)] text-[13px] leading-[1.45] [overflow-wrap:anywhere] data-[on]:text-[color:var(--kb-fg)] data-[on]:font-semibold data-[on]:before:content-[''] data-[on]:before:inline-block data-[on]:before:w-2 data-[on]:before:h-2 data-[on]:before:mr-2 data-[on]:before:rounded-full data-[on]:before:bg-[color:var(--kb-accent)] data-[on]:before:align-[0.05em]",
   board:
     '[contain:inline-size] flex items-start gap-3 min-w-0 pt-0.5 px-0.5 pb-2.5 overflow-x-auto [overscroll-behavior-x:contain] [scrollbar-width:thin]',
-  col: 'flex-[0_0_min(288px,86%)] flex flex-col box-border min-w-0 pt-2.5 px-1.5 pb-1.5 border border-[color:var(--kb-border)] rounded-[14px] bg-[color:var(--kb-col)]',
+  col: 'relative flex-[0_0_min(288px,86%)] flex flex-col box-border min-w-0 pt-2.5 px-1.5 pb-1.5 border border-[color:var(--kb-border)] rounded-[14px] bg-[color:var(--kb-col)]',
   colHead: 'flex items-center justify-between gap-2.5 px-2 pt-0 pb-2',
   colTitle: 'min-w-0 text-[14px] font-bold tracking-[0.01em] [overflow-wrap:anywhere]',
   count:
