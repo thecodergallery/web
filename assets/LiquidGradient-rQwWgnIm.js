@@ -1,0 +1,158 @@
+var e=`import { useEffect, useRef } from 'react';
+import './LiquidGradient.css';
+
+/**
+ * LiquidGradient — a flowing, film-grain gradient rendered on the GPU
+ * with a tiny WebGL shader. Reacts softly to the cursor. Zero dependencies.
+ */
+const VERT = \`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}\`;
+const FRAG = \`precision highp float;
+uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uGrain;
+uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uC3;uniform vec3 uBg;
+void main(){
+  vec2 p=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);
+  p+=(uMouse-.5)*.25;
+  float t=uTime;
+  for(int i=1;i<6;i++){
+    float f=float(i);
+    p.x+=.35/f*sin(f*2.2*p.y+t+.4*f);
+    p.y+=.35/f*cos(f*1.8*p.x+t*.8+.6*f);
+  }
+  float a=.5+.5*sin(p.x*1.6+t*.7);
+  float b=.5+.5*cos(p.y*1.4-t*.9);
+  vec3 col=mix(uBg,uC1,smoothstep(.15,.95,a));
+  col=mix(col,uC2,smoothstep(.35,1.,b)*.85);
+  col=mix(col,uC3,smoothstep(.55,1.,a*b)*.9);
+  float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+  col+=(g-.5)*uGrain;
+  gl_FragColor=vec4(col,1.);
+}\`;
+
+const hexToRgb = (hex) => {
+  const h = hex.replace('#', '');
+  const n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+};
+
+export default function LiquidGradient({
+  colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
+  background = '#0C1014',
+  speed = 1,
+  grain = 0.08, // 0 = clean, 0.15 = heavy film grain
+  interactive = true,
+  className = '',
+  children,
+}) {
+  const wrapRef = useRef(null);
+  const canvasRef = useRef(null);
+  const opts = useRef({});
+  useEffect(() => {
+    opts.current = { colors, background, speed, grain, interactive };
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) return; // very old browser: the CSS fallback background stays visible
+
+    const compile = (type, src) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const u = (name) => gl.getUniformLocation(prog, name);
+    const U = {
+      res: u('uRes'), time: u('uTime'), mouse: u('uMouse'), grain: u('uGrain'),
+      c1: u('uC1'), c2: u('uC2'), c3: u('uC3'), bg: u('uBg'),
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const { width, height } = wrap.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+    resize();
+
+    const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+    const onMove = (e) => {
+      const r = wrap.getBoundingClientRect();
+      mouse.tx = (e.clientX - r.left) / r.width;
+      mouse.ty = 1 - (e.clientY - r.top) / r.height;
+    };
+    window.addEventListener('pointermove', onMove);
+
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    io.observe(wrap);
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    let t = 0;
+    let last = performance.now();
+    const frame = (now) => {
+      const o = opts.current;
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (visible) {
+        t += dt * 0.35 * o.speed;
+        if (o.interactive) {
+          mouse.x += (mouse.tx - mouse.x) * 0.04;
+          mouse.y += (mouse.ty - mouse.y) * 0.04;
+        }
+        const tokens = getComputedStyle(canvas);
+      const accent = tokens.getPropertyValue('--cg-accent').trim();
+      const [c1, c2, c3] = (accent ? [accent, accent, accent] : o.colors).map(hexToRgb);
+        gl.uniform2f(U.res, canvas.width, canvas.height);
+        gl.uniform1f(U.time, t);
+        gl.uniform2f(U.mouse, o.interactive ? mouse.x : 0.5, o.interactive ? mouse.y : 0.5);
+        gl.uniform1f(U.grain, o.grain);
+        gl.uniform3fv(U.c1, c1);
+        gl.uniform3fv(U.c2, c2 || c1);
+        gl.uniform3fv(U.c3, c3 || c1);
+        gl.uniform3fv(U.bg, hexToRgb(tokens.getPropertyValue('--cg-bg').trim() || o.background));
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      if (!still) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      window.removeEventListener('pointermove', onMove);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={wrapRef}
+      className={\`liquid-gradient \${className}\`}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lg-fallback': \`var(--cg-accent, linear-gradient(135deg, \${colors.join(', ')}))\` }}
+    >
+      <canvas ref={canvasRef} className="liquid-gradient__canvas" aria-hidden="true" />
+      {children && <div className="liquid-gradient__content">{children}</div>}
+    </div>
+  );
+}
+`;export{e as default};
