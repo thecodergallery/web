@@ -4,6 +4,1726 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command Palette",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.jsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.jsx"
+        },
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.css",
+          "type": "registry:file",
+          "target": "@components/CommandPalette/CommandPalette.css"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-ts",
+      "type": "registry:component",
+      "title": "Command Palette (TypeScript + CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.tsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.tsx"
+        },
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.css",
+          "type": "registry:file",
+          "target": "@components/CommandPalette/CommandPalette.css"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-tw",
+      "type": "registry:component",
+      "title": "Command Palette (JavaScript + Tailwind CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.jsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.jsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-ts-tw",
+      "type": "registry:component",
+      "title": "Command Palette (TypeScript + Tailwind CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.tsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-board",
+      "type": "registry:component",
+      "title": "Status Board",
+      "description": "A status page section: overall banner, a daily uptime skyline per service with keyboard, hover and tap details, and the incident history, every status shown by icon and text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/status-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatusBoard/StatusBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/StatusBoard/StatusBoard.jsx"
+        },
+        {
+          "path": "registry/components/StatusBoard/StatusBoard.css",
+          "type": "registry:file",
+          "target": "@components/StatusBoard/StatusBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "status-board-ts",
+      "type": "registry:component",
+      "title": "Status Board (TypeScript + CSS)",
+      "description": "A status page section: overall banner, a daily uptime skyline per service with keyboard, hover and tap details, and the incident history, every status shown by icon and text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/status-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatusBoard/StatusBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/StatusBoard/StatusBoard.tsx"
+        },
+        {
+          "path": "registry/components/StatusBoard/StatusBoard.css",
+          "type": "registry:file",
+          "target": "@components/StatusBoard/StatusBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "status-board-tw",
+      "type": "registry:component",
+      "title": "Status Board (JavaScript + Tailwind CSS)",
+      "description": "A status page section: overall banner, a daily uptime skyline per service with keyboard, hover and tap details, and the incident history, every status shown by icon and text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/status-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatusBoard/StatusBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/StatusBoard/StatusBoard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "status-board-ts-tw",
+      "type": "registry:component",
+      "title": "Status Board (TypeScript + Tailwind CSS)",
+      "description": "A status page section: overall banner, a daily uptime skyline per service with keyboard, hover and tap details, and the incident history, every status shown by icon and text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/status-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StatusBoard/StatusBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/StatusBoard/StatusBoard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing",
+      "type": "registry:component",
+      "title": "Usage Pricing",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.jsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.jsx"
+        },
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.css",
+          "type": "registry:file",
+          "target": "@components/UsagePricing/UsagePricing.css"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-ts",
+      "type": "registry:component",
+      "title": "Usage Pricing (TypeScript + CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.tsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.tsx"
+        },
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.css",
+          "type": "registry:file",
+          "target": "@components/UsagePricing/UsagePricing.css"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-tw",
+      "type": "registry:component",
+      "title": "Usage Pricing (JavaScript + Tailwind CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.jsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.jsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-ts-tw",
+      "type": "registry:component",
+      "title": "Usage Pricing (TypeScript + Tailwind CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.tsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero",
+      "type": "registry:component",
+      "title": "Waitlist Hero",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.jsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.jsx"
+        },
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.css",
+          "type": "registry:file",
+          "target": "@components/WaitlistHero/WaitlistHero.css"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero-ts",
+      "type": "registry:component",
+      "title": "Waitlist Hero (TypeScript + CSS)",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.tsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.tsx"
+        },
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.css",
+          "type": "registry:file",
+          "target": "@components/WaitlistHero/WaitlistHero.css"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero-tw",
+      "type": "registry:component",
+      "title": "Waitlist Hero (JavaScript + Tailwind CSS)",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.jsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.jsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Waitlist Hero (TypeScript + Tailwind CSS)",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.tsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-hero",
+      "type": "registry:component",
+      "title": "Prompt Hero",
+      "description": "A hero with a big AI prompt box: sample prompts type themselves in and a sample reply answers below, until the visitor starts typing.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/prompt-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PromptHero/PromptHero.jsx",
+          "type": "registry:component",
+          "target": "@components/PromptHero/PromptHero.jsx"
+        },
+        {
+          "path": "registry/components/PromptHero/PromptHero.css",
+          "type": "registry:file",
+          "target": "@components/PromptHero/PromptHero.css"
+        }
+      ]
+    },
+    {
+      "name": "prompt-hero-ts",
+      "type": "registry:component",
+      "title": "Prompt Hero (TypeScript + CSS)",
+      "description": "A hero with a big AI prompt box: sample prompts type themselves in and a sample reply answers below, until the visitor starts typing.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/prompt-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PromptHero/PromptHero.tsx",
+          "type": "registry:component",
+          "target": "@components/PromptHero/PromptHero.tsx"
+        },
+        {
+          "path": "registry/components/PromptHero/PromptHero.css",
+          "type": "registry:file",
+          "target": "@components/PromptHero/PromptHero.css"
+        }
+      ]
+    },
+    {
+      "name": "prompt-hero-tw",
+      "type": "registry:component",
+      "title": "Prompt Hero (JavaScript + Tailwind CSS)",
+      "description": "A hero with a big AI prompt box: sample prompts type themselves in and a sample reply answers below, until the visitor starts typing.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/prompt-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PromptHero/PromptHero.jsx",
+          "type": "registry:component",
+          "target": "@components/PromptHero/PromptHero.jsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Prompt Hero (TypeScript + Tailwind CSS)",
+      "description": "A hero with a big AI prompt box: sample prompts type themselves in and a sample reply answers below, until the visitor starts typing.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/prompt-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PromptHero/PromptHero.tsx",
+          "type": "registry:component",
+          "target": "@components/PromptHero/PromptHero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials",
+      "type": "registry:component",
+      "title": "Video Testimonials",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.jsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.jsx"
+        },
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.css",
+          "type": "registry:file",
+          "target": "@components/VideoTestimonials/VideoTestimonials.css"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials-ts",
+      "type": "registry:component",
+      "title": "Video Testimonials (TypeScript + CSS)",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.tsx"
+        },
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.css",
+          "type": "registry:file",
+          "target": "@components/VideoTestimonials/VideoTestimonials.css"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials-tw",
+      "type": "registry:component",
+      "title": "Video Testimonials (JavaScript + Tailwind CSS)",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.jsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.jsx"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials-ts-tw",
+      "type": "registry:component",
+      "title": "Video Testimonials (TypeScript + Tailwind CSS)",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase",
+      "type": "registry:component",
+      "title": "Horizontal Showcase",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.jsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.jsx"
+        },
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.css",
+          "type": "registry:file",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.css"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase-ts",
+      "type": "registry:component",
+      "title": "Horizontal Showcase (TypeScript + CSS)",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.tsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.tsx"
+        },
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.css",
+          "type": "registry:file",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.css"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase-tw",
+      "type": "registry:component",
+      "title": "Horizontal Showcase (JavaScript + Tailwind CSS)",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.jsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.jsx"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase-ts-tw",
+      "type": "registry:component",
+      "title": "Horizontal Showcase (TypeScript + Tailwind CSS)",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.tsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach",
+      "type": "registry:component",
+      "title": "Globe Reach",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.jsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.jsx"
+        },
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.css",
+          "type": "registry:file",
+          "target": "@components/GlobeReach/GlobeReach.css"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-ts",
+      "type": "registry:component",
+      "title": "Globe Reach (TypeScript + CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.tsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.tsx"
+        },
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.css",
+          "type": "registry:file",
+          "target": "@components/GlobeReach/GlobeReach.css"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-tw",
+      "type": "registry:component",
+      "title": "Globe Reach (JavaScript + Tailwind CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.jsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.jsx"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-ts-tw",
+      "type": "registry:component",
+      "title": "Globe Reach (TypeScript + Tailwind CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.tsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-preview-list",
+      "type": "registry:component",
+      "title": "Hover Preview List",
+      "description": "A big typographic list of projects where pointing at a row floats its image beside the cursor, keyboard focus shows it too, and touch screens get the images inline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hover-preview-list",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HoverPreviewList/HoverPreviewList.jsx",
+          "type": "registry:component",
+          "target": "@components/HoverPreviewList/HoverPreviewList.jsx"
+        },
+        {
+          "path": "registry/components/HoverPreviewList/HoverPreviewList.css",
+          "type": "registry:file",
+          "target": "@components/HoverPreviewList/HoverPreviewList.css"
+        }
+      ]
+    },
+    {
+      "name": "hover-preview-list-ts",
+      "type": "registry:component",
+      "title": "Hover Preview List (TypeScript + CSS)",
+      "description": "A big typographic list of projects where pointing at a row floats its image beside the cursor, keyboard focus shows it too, and touch screens get the images inline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hover-preview-list",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HoverPreviewList/HoverPreviewList.tsx",
+          "type": "registry:component",
+          "target": "@components/HoverPreviewList/HoverPreviewList.tsx"
+        },
+        {
+          "path": "registry/components/HoverPreviewList/HoverPreviewList.css",
+          "type": "registry:file",
+          "target": "@components/HoverPreviewList/HoverPreviewList.css"
+        }
+      ]
+    },
+    {
+      "name": "hover-preview-list-tw",
+      "type": "registry:component",
+      "title": "Hover Preview List (JavaScript + Tailwind CSS)",
+      "description": "A big typographic list of projects where pointing at a row floats its image beside the cursor, keyboard focus shows it too, and touch screens get the images inline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hover-preview-list",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HoverPreviewList/HoverPreviewList.jsx",
+          "type": "registry:component",
+          "target": "@components/HoverPreviewList/HoverPreviewList.jsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-preview-list-ts-tw",
+      "type": "registry:component",
+      "title": "Hover Preview List (TypeScript + Tailwind CSS)",
+      "description": "A big typographic list of projects where pointing at a row floats its image beside the cursor, keyboard focus shows it too, and touch screens get the images inline.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hover-preview-list",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HoverPreviewList/HoverPreviewList.tsx",
+          "type": "registry:component",
+          "target": "@components/HoverPreviewList/HoverPreviewList.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lens-reveal",
+      "type": "registry:component",
+      "title": "Lens Reveal",
+      "description": "A round lens that follows your cursor, finger or arrow keys over one picture and shows a second one underneath, with optional zoom.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensReveal/LensReveal.jsx",
+          "type": "registry:component",
+          "target": "@components/LensReveal/LensReveal.jsx"
+        },
+        {
+          "path": "registry/components/LensReveal/LensReveal.css",
+          "type": "registry:file",
+          "target": "@components/LensReveal/LensReveal.css"
+        }
+      ]
+    },
+    {
+      "name": "lens-reveal-ts",
+      "type": "registry:component",
+      "title": "Lens Reveal (TypeScript + CSS)",
+      "description": "A round lens that follows your cursor, finger or arrow keys over one picture and shows a second one underneath, with optional zoom.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensReveal/LensReveal.tsx",
+          "type": "registry:component",
+          "target": "@components/LensReveal/LensReveal.tsx"
+        },
+        {
+          "path": "registry/components/LensReveal/LensReveal.css",
+          "type": "registry:file",
+          "target": "@components/LensReveal/LensReveal.css"
+        }
+      ]
+    },
+    {
+      "name": "lens-reveal-tw",
+      "type": "registry:component",
+      "title": "Lens Reveal (JavaScript + Tailwind CSS)",
+      "description": "A round lens that follows your cursor, finger or arrow keys over one picture and shows a second one underneath, with optional zoom.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensReveal/LensReveal.jsx",
+          "type": "registry:component",
+          "target": "@components/LensReveal/LensReveal.jsx"
+        }
+      ]
+    },
+    {
+      "name": "lens-reveal-ts-tw",
+      "type": "registry:component",
+      "title": "Lens Reveal (TypeScript + Tailwind CSS)",
+      "description": "A round lens that follows your cursor, finger or arrow keys over one picture and shows a second one underneath, with optional zoom.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-reveal",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensReveal/LensReveal.tsx",
+          "type": "registry:component",
+          "target": "@components/LensReveal/LensReveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "light-rays",
+      "type": "registry:component",
+      "title": "Light Rays",
+      "description": "Soft volumetric shafts of light that sway slowly from a source while dust drifts through the beams, built from gradients with no WebGL.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/light-rays",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LightRays/LightRays.jsx",
+          "type": "registry:component",
+          "target": "@components/LightRays/LightRays.jsx"
+        },
+        {
+          "path": "registry/components/LightRays/LightRays.css",
+          "type": "registry:file",
+          "target": "@components/LightRays/LightRays.css"
+        }
+      ]
+    },
+    {
+      "name": "light-rays-ts",
+      "type": "registry:component",
+      "title": "Light Rays (TypeScript + CSS)",
+      "description": "Soft volumetric shafts of light that sway slowly from a source while dust drifts through the beams, built from gradients with no WebGL.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/light-rays",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LightRays/LightRays.tsx",
+          "type": "registry:component",
+          "target": "@components/LightRays/LightRays.tsx"
+        },
+        {
+          "path": "registry/components/LightRays/LightRays.css",
+          "type": "registry:file",
+          "target": "@components/LightRays/LightRays.css"
+        }
+      ]
+    },
+    {
+      "name": "light-rays-tw",
+      "type": "registry:component",
+      "title": "Light Rays (JavaScript + Tailwind CSS)",
+      "description": "Soft volumetric shafts of light that sway slowly from a source while dust drifts through the beams, built from gradients with no WebGL.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/light-rays",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LightRays/LightRays.jsx",
+          "type": "registry:component",
+          "target": "@components/LightRays/LightRays.jsx"
+        }
+      ]
+    },
+    {
+      "name": "light-rays-ts-tw",
+      "type": "registry:component",
+      "title": "Light Rays (TypeScript + Tailwind CSS)",
+      "description": "Soft volumetric shafts of light that sway slowly from a source while dust drifts through the beams, built from gradients with no WebGL.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/light-rays",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LightRays/LightRays.tsx",
+          "type": "registry:component",
+          "target": "@components/LightRays/LightRays.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow-field",
+      "type": "registry:component",
+      "title": "Flow Field",
+      "description": "Thousands of fine streaks drifting along a smooth curl-noise current, leaving soft trails and parting around your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flow-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlowField/FlowField.jsx",
+          "type": "registry:component",
+          "target": "@components/FlowField/FlowField.jsx"
+        },
+        {
+          "path": "registry/components/FlowField/FlowField.css",
+          "type": "registry:file",
+          "target": "@components/FlowField/FlowField.css"
+        }
+      ]
+    },
+    {
+      "name": "flow-field-ts",
+      "type": "registry:component",
+      "title": "Flow Field (TypeScript + CSS)",
+      "description": "Thousands of fine streaks drifting along a smooth curl-noise current, leaving soft trails and parting around your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flow-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlowField/FlowField.tsx",
+          "type": "registry:component",
+          "target": "@components/FlowField/FlowField.tsx"
+        },
+        {
+          "path": "registry/components/FlowField/FlowField.css",
+          "type": "registry:file",
+          "target": "@components/FlowField/FlowField.css"
+        }
+      ]
+    },
+    {
+      "name": "flow-field-tw",
+      "type": "registry:component",
+      "title": "Flow Field (JavaScript + Tailwind CSS)",
+      "description": "Thousands of fine streaks drifting along a smooth curl-noise current, leaving soft trails and parting around your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flow-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlowField/FlowField.jsx",
+          "type": "registry:component",
+          "target": "@components/FlowField/FlowField.jsx"
+        }
+      ]
+    },
+    {
+      "name": "flow-field-ts-tw",
+      "type": "registry:component",
+      "title": "Flow Field (TypeScript + Tailwind CSS)",
+      "description": "Thousands of fine streaks drifting along a smooth curl-noise current, leaving soft trails and parting around your pointer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flow-field",
+      "categories": [
+        "backgrounds"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlowField/FlowField.tsx",
+          "type": "registry:component",
+          "target": "@components/FlowField/FlowField.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mask-reveal-text",
+      "type": "registry:component",
+      "title": "Mask Reveal Text",
+      "description": "Large text that surfaces through a sweeping band of light as it scrolls into view, readable at every moment and in every theme.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/mask-reveal-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MaskRevealText/MaskRevealText.jsx",
+          "type": "registry:component",
+          "target": "@components/MaskRevealText/MaskRevealText.jsx"
+        },
+        {
+          "path": "registry/components/MaskRevealText/MaskRevealText.css",
+          "type": "registry:file",
+          "target": "@components/MaskRevealText/MaskRevealText.css"
+        }
+      ]
+    },
+    {
+      "name": "mask-reveal-text-ts",
+      "type": "registry:component",
+      "title": "Mask Reveal Text (TypeScript + CSS)",
+      "description": "Large text that surfaces through a sweeping band of light as it scrolls into view, readable at every moment and in every theme.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/mask-reveal-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MaskRevealText/MaskRevealText.tsx",
+          "type": "registry:component",
+          "target": "@components/MaskRevealText/MaskRevealText.tsx"
+        },
+        {
+          "path": "registry/components/MaskRevealText/MaskRevealText.css",
+          "type": "registry:file",
+          "target": "@components/MaskRevealText/MaskRevealText.css"
+        }
+      ]
+    },
+    {
+      "name": "mask-reveal-text-tw",
+      "type": "registry:component",
+      "title": "Mask Reveal Text (JavaScript + Tailwind CSS)",
+      "description": "Large text that surfaces through a sweeping band of light as it scrolls into view, readable at every moment and in every theme.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/mask-reveal-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MaskRevealText/MaskRevealText.jsx",
+          "type": "registry:component",
+          "target": "@components/MaskRevealText/MaskRevealText.jsx"
+        }
+      ]
+    },
+    {
+      "name": "mask-reveal-text-ts-tw",
+      "type": "registry:component",
+      "title": "Mask Reveal Text (TypeScript + Tailwind CSS)",
+      "description": "Large text that surfaces through a sweeping band of light as it scrolls into view, readable at every moment and in every theme.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/mask-reveal-text",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MaskRevealText/MaskRevealText.tsx",
+          "type": "registry:component",
+          "target": "@components/MaskRevealText/MaskRevealText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "proximity-type",
+      "type": "registry:component",
+      "title": "Proximity Type",
+      "description": "A big heading whose letters gain weight and width as your cursor or finger comes near, on variable fonts, with a graceful fallback and no reflow.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/proximity-type",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProximityType/ProximityType.jsx",
+          "type": "registry:component",
+          "target": "@components/ProximityType/ProximityType.jsx"
+        },
+        {
+          "path": "registry/components/ProximityType/ProximityType.css",
+          "type": "registry:file",
+          "target": "@components/ProximityType/ProximityType.css"
+        }
+      ]
+    },
+    {
+      "name": "proximity-type-ts",
+      "type": "registry:component",
+      "title": "Proximity Type (TypeScript + CSS)",
+      "description": "A big heading whose letters gain weight and width as your cursor or finger comes near, on variable fonts, with a graceful fallback and no reflow.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/proximity-type",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProximityType/ProximityType.tsx",
+          "type": "registry:component",
+          "target": "@components/ProximityType/ProximityType.tsx"
+        },
+        {
+          "path": "registry/components/ProximityType/ProximityType.css",
+          "type": "registry:file",
+          "target": "@components/ProximityType/ProximityType.css"
+        }
+      ]
+    },
+    {
+      "name": "proximity-type-tw",
+      "type": "registry:component",
+      "title": "Proximity Type (JavaScript + Tailwind CSS)",
+      "description": "A big heading whose letters gain weight and width as your cursor or finger comes near, on variable fonts, with a graceful fallback and no reflow.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/proximity-type",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProximityType/ProximityType.jsx",
+          "type": "registry:component",
+          "target": "@components/ProximityType/ProximityType.jsx"
+        }
+      ]
+    },
+    {
+      "name": "proximity-type-ts-tw",
+      "type": "registry:component",
+      "title": "Proximity Type (TypeScript + Tailwind CSS)",
+      "description": "A big heading whose letters gain weight and width as your cursor or finger comes near, on variable fonts, with a graceful fallback and no reflow.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/proximity-type",
+      "categories": [
+        "text-animations"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProximityType/ProximityType.tsx",
+          "type": "registry:component",
+          "target": "@components/ProximityType/ProximityType.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:component",
+      "title": "Kanban Board",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.jsx"
+        },
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.css",
+          "type": "registry:file",
+          "target": "@components/KanbanBoard/KanbanBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board-ts",
+      "type": "registry:component",
+      "title": "Kanban Board (TypeScript + CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.tsx"
+        },
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.css",
+          "type": "registry:file",
+          "target": "@components/KanbanBoard/KanbanBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board-tw",
+      "type": "registry:component",
+      "title": "Kanban Board (JavaScript + Tailwind CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board-ts-tw",
+      "type": "registry:component",
+      "title": "Kanban Board (TypeScript + Tailwind CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-reveal",
+      "type": "registry:component",
+      "title": "Chart Reveal",
+      "description": "An SVG area, line or bar chart that draws itself in when it scrolls into view, with a scrub cursor for mouse, touch and keyboard and a hidden data table for screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/chart-reveal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ChartReveal/ChartReveal.jsx",
+          "type": "registry:component",
+          "target": "@components/ChartReveal/ChartReveal.jsx"
+        },
+        {
+          "path": "registry/components/ChartReveal/ChartReveal.css",
+          "type": "registry:file",
+          "target": "@components/ChartReveal/ChartReveal.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-reveal-ts",
+      "type": "registry:component",
+      "title": "Chart Reveal (TypeScript + CSS)",
+      "description": "An SVG area, line or bar chart that draws itself in when it scrolls into view, with a scrub cursor for mouse, touch and keyboard and a hidden data table for screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/chart-reveal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ChartReveal/ChartReveal.tsx",
+          "type": "registry:component",
+          "target": "@components/ChartReveal/ChartReveal.tsx"
+        },
+        {
+          "path": "registry/components/ChartReveal/ChartReveal.css",
+          "type": "registry:file",
+          "target": "@components/ChartReveal/ChartReveal.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-reveal-tw",
+      "type": "registry:component",
+      "title": "Chart Reveal (JavaScript + Tailwind CSS)",
+      "description": "An SVG area, line or bar chart that draws itself in when it scrolls into view, with a scrub cursor for mouse, touch and keyboard and a hidden data table for screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/chart-reveal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ChartReveal/ChartReveal.jsx",
+          "type": "registry:component",
+          "target": "@components/ChartReveal/ChartReveal.jsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-reveal-ts-tw",
+      "type": "registry:component",
+      "title": "Chart Reveal (TypeScript + Tailwind CSS)",
+      "description": "An SVG area, line or bar chart that draws itself in when it scrolls into view, with a scrub cursor for mouse, touch and keyboard and a hidden data table for screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/chart-reveal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ChartReveal/ChartReveal.tsx",
+          "type": "registry:component",
+          "target": "@components/ChartReveal/ChartReveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-form",
+      "type": "registry:component",
+      "title": "Step Form",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.jsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.jsx"
+        },
+        {
+          "path": "registry/components/StepForm/StepForm.css",
+          "type": "registry:file",
+          "target": "@components/StepForm/StepForm.css"
+        }
+      ]
+    },
+    {
+      "name": "step-form-ts",
+      "type": "registry:component",
+      "title": "Step Form (TypeScript + CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.tsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.tsx"
+        },
+        {
+          "path": "registry/components/StepForm/StepForm.css",
+          "type": "registry:file",
+          "target": "@components/StepForm/StepForm.css"
+        }
+      ]
+    },
+    {
+      "name": "step-form-tw",
+      "type": "registry:component",
+      "title": "Step Form (JavaScript + Tailwind CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.jsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.jsx"
+        }
+      ]
+    },
+    {
+      "name": "step-form-ts-tw",
+      "type": "registry:component",
+      "title": "Step Form (TypeScript + Tailwind CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.tsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone",
+      "type": "registry:component",
+      "title": "Upload Dropzone",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.jsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.jsx"
+        },
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.css",
+          "type": "registry:file",
+          "target": "@components/UploadDropzone/UploadDropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-ts",
+      "type": "registry:component",
+      "title": "Upload Dropzone (TypeScript + CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.tsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.tsx"
+        },
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.css",
+          "type": "registry:file",
+          "target": "@components/UploadDropzone/UploadDropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-tw",
+      "type": "registry:component",
+      "title": "Upload Dropzone (JavaScript + Tailwind CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.jsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.jsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-ts-tw",
+      "type": "registry:component",
+      "title": "Upload Dropzone (TypeScript + Tailwind CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.tsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:component",
+      "title": "Toast Stack",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.jsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.jsx"
+        },
+        {
+          "path": "registry/components/ToastStack/ToastStack.css",
+          "type": "registry:file",
+          "target": "@components/ToastStack/ToastStack.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-ts",
+      "type": "registry:component",
+      "title": "Toast Stack (TypeScript + CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.tsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.tsx"
+        },
+        {
+          "path": "registry/components/ToastStack/ToastStack.css",
+          "type": "registry:file",
+          "target": "@components/ToastStack/ToastStack.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-tw",
+      "type": "registry:component",
+      "title": "Toast Stack (JavaScript + Tailwind CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.jsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.jsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-ts-tw",
+      "type": "registry:component",
+      "title": "Toast Stack (TypeScript + Tailwind CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.tsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs",
+      "type": "registry:component",
+      "title": "Code Tabs",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.jsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.jsx"
+        },
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.css",
+          "type": "registry:file",
+          "target": "@components/CodeTabs/CodeTabs.css"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs-ts",
+      "type": "registry:component",
+      "title": "Code Tabs (TypeScript + CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.tsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.tsx"
+        },
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.css",
+          "type": "registry:file",
+          "target": "@components/CodeTabs/CodeTabs.css"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs-tw",
+      "type": "registry:component",
+      "title": "Code Tabs (JavaScript + Tailwind CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.jsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.jsx"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs-ts-tw",
+      "type": "registry:component",
+      "title": "Code Tabs (TypeScript + Tailwind CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.tsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.tsx"
+        }
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:component",
       "title": "Carousel",
