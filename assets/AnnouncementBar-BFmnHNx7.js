@@ -1,0 +1,159 @@
+var e=`import { useEffect, useState } from 'react';\r
+import './AnnouncementBar.css';\r
+\r
+/**\r
+ * AnnouncementBar — a slim bar for the top of a page. Several messages\r
+ * take turns, sliding up one after another, and pause while someone points\r
+ * at the bar. Give it an end date and a live countdown ticks beside the\r
+ * message. A close button hides it, and with a storage key it stays hidden\r
+ * on the next visit. Sizes itself to its own width. Dark or light theme,\r
+ * flat colours. Zero dependencies.\r
+ */\r
+\r
+const pad = (n) => String(n).padStart(2, '0');\r
+\r
+export default function AnnouncementBar({\r
+  messages = [\r
+    { tag: 'New', text: 'Evening appointments now on Wednesdays until 8pm.', linkLabel: 'Book a time', href: '#' },\r
+    {\r
+      tag: 'Offer',\r
+      text: 'New patients get a check-up and clean for $59 this month.',\r
+      linkLabel: 'Claim it',\r
+      href: '#',\r
+    },\r
+    { text: 'Rated 4.9 out of 5 from 1,200 Google reviews.', linkLabel: 'Read them', href: '#' },\r
+  ],\r
+  interval = 4500,\r
+  endsAt = '',\r
+  endsLabel = 'Ends in',\r
+  dismissible = true,\r
+  storageKey = '',\r
+  theme = 'dark', // 'dark' | 'light'\r
+  background = undefined,\r
+  foreground = undefined,\r
+  accent = '#8CC7B5',\r
+  className = '',\r
+}) {\r
+  const [i, setI] = useState(0);\r
+  const [hold, setHold] = useState(false);\r
+  const [closed, setClosed] = useState(false);\r
+  const [left, setLeft] = useState(null); // ms to the end date, after mount\r
+\r
+  // stays closed on the next visit when a key is given\r
+  useEffect(() => {\r
+    if (!storageKey) return;\r
+    try {\r
+      if (localStorage.getItem(storageKey) === 'closed') {\r
+        const frame = requestAnimationFrame(() => setClosed(true));\r
+        return () => cancelAnimationFrame(frame);\r
+      }\r
+    } catch {\r
+      /* storage blocked */\r
+    }\r
+  }, [storageKey]);\r
+\r
+  useEffect(() => {\r
+    if (messages.length < 2 || hold || closed) return;\r
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\r
+    const t = setTimeout(() => setI((n) => (n + 1) % messages.length), interval);\r
+    return () => clearTimeout(t);\r
+  }, [i, hold, closed, interval, messages.length]);\r
+\r
+  useEffect(() => {\r
+    const end = endsAt ? new Date(endsAt).getTime() : NaN;\r
+    if (Number.isNaN(end)) {\r
+      const frame = requestAnimationFrame(() => setLeft(null));\r
+      return () => cancelAnimationFrame(frame);\r
+    }\r
+    const tick = () => setLeft(Math.max(0, end - Date.now()));\r
+    const first = requestAnimationFrame(tick);\r
+    const t = setInterval(tick, 1000);\r
+    return () => {\r
+      cancelAnimationFrame(first);\r
+      clearInterval(t);\r
+    };\r
+  }, [endsAt]);\r
+\r
+  const close = () => {\r
+    setClosed(true);\r
+    if (!storageKey) return;\r
+    try {\r
+      localStorage.setItem(storageKey, 'closed');\r
+    } catch {\r
+      /* storage blocked */\r
+    }\r
+  };\r
+\r
+  const s = left === null ? 0 : Math.floor(left / 1000);\r
+  const clock = [\r
+    { v: Math.floor(s / 86400), u: 'd' },\r
+    { v: Math.floor((s % 86400) / 3600), u: 'h' },\r
+    { v: Math.floor((s % 3600) / 60), u: 'm' },\r
+    { v: s % 60, u: 's' },\r
+  ];\r
+\r
+  return (\r
+    <div\r
+      className={\`announcement-bar \${className}\`}\r
+      data-theme={theme}\r
+      data-closed={closed || undefined}\r
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': \`var(--cg-accent, \${accent})\` }}\r
+    >\r
+      <div className="announcement-bar__clip">\r
+        <div\r
+          className="announcement-bar__inner"\r
+          onPointerEnter={() => setHold(true)}\r
+          onPointerLeave={() => setHold(false)}\r
+          onFocus={() => setHold(true)}\r
+          onBlur={() => setHold(false)}\r
+        >\r
+          <div className="announcement-bar__track" aria-live="polite">\r
+            {messages.map((m, n) => (\r
+              <p\r
+                key={n}\r
+                className="announcement-bar__message"\r
+                data-state={n === i ? 'on' : n === (i - 1 + messages.length) % messages.length ? 'out' : 'in'}\r
+                aria-hidden={n !== i}\r
+              >\r
+                {m.tag && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="announcement-bar__tag">{m.tag}</span>}\r
+                <span className="announcement-bar__text">{m.text}</span>\r
+                {m.linkLabel && (\r
+                  <a className="announcement-bar__link" href={m.href || '#'} tabIndex={n === i ? 0 : -1}>\r
+                    {m.linkLabel}\r
+                    <span className="announcement-bar__arrow" aria-hidden="true">\r
+                      →\r
+                    </span>\r
+                  </a>\r
+                )}\r
+              </p>\r
+            ))}\r
+          </div>\r
+\r
+          {left !== null && (\r
+            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}\r
+              className="announcement-bar__count"\r
+              aria-label={\`\${endsLabel} \${clock.map((c) => \`\${c.v}\${c.u}\`).join(' ')}\`}\r
+            >\r
+              <span className="announcement-bar__count-label">{endsLabel}</span>\r
+              {clock.map((c) => (\r
+                <span key={c.u} className="announcement-bar__unit">\r
+                  {pad(c.v)}\r
+                  <span className="announcement-bar__unit-name">{c.u}</span>\r
+                </span>\r
+              ))}\r
+            </div>\r
+          )}\r
+\r
+          {dismissible && (\r
+            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="announcement-bar__close" onClick={close} aria-label="Close announcement">\r
+              <svg className="announcement-bar__close-icon" viewBox="0 0 24 24" aria-hidden="true">\r
+                <path d="M6 6l12 12 M18 6L6 18" />\r
+              </svg>\r
+            </button>\r
+          )}\r
+        </div>\r
+      </div>\r
+    </div>\r
+  );\r
+}\r
+`;export{e as default};

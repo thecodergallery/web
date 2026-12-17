@@ -1,0 +1,139 @@
+var e=`import { useId, useState, type CSSProperties } from 'react';
+import './FAQStack.css';
+
+export type FAQItem = { question: string; answer: string };
+
+export interface FAQStackProps {
+  /** Section label. */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** Link text under the heading. Empty hides it. */
+  contactLabel?: string;
+  contactHref?: string;
+  /** The questions: { question, answer }. */
+  items?: FAQItem[];
+  /** Let more than one answer stay open. */
+  multiple?: boolean;
+  /** Which question starts open (-1 for none). */
+  defaultOpen?: number;
+  /** Colour theme. Both use flat colours. */
+  theme?: 'dark' | 'light';
+  /** Section accent. */
+  accent?: string;
+  className?: string;
+}
+
+// A reference drawer of staggered catalogue slips.
+export default function FAQStack({
+  eyebrow = 'The Bindery',
+  title = 'Ask the bindery.',
+  text = 'Notes on the repair and care of well-loved books, from our workshop in Bath.',
+  contactLabel = 'Write to the workshop',
+  contactHref = '#',
+  items = [
+    {
+      question: 'Can you save the original spine?',
+      answer:
+        'Usually, yes. We lift the old spine, sew the loose sections back in and fit a new linen hinge. The original title and tooling go back on top, down to the last fleck of gold.',
+    },
+    {
+      question: 'What should I send for an estimate?',
+      answer:
+        'Send three photographs in daylight. Show us the cover, the open book and the damaged area beside a ruler. We’ll reply within two working days.',
+    },
+    {
+      question: 'How do I choose a bookcloth?',
+      answer:
+        'We post a strip of six swatches with your estimate. Hold each against the endpapers in daylight to find a match.',
+    },
+    {
+      question: 'Will you keep the handwritten notes?',
+      answer:
+        'Always. We record inscriptions, pressed flowers and loose notes on arrival. Anything we can’t safely reattach goes into an acid-free envelope.',
+    },
+    {
+      question: 'How long does a repair take?',
+      answer:
+        'Allow four to six weeks for a reback. A full leather binding takes around twelve weeks, including time in the press.',
+    },
+    {
+      question: 'How should I pack my book?',
+      answer:
+        'Wrap the closed book in clean paper. Place it flat in a rigid box with 5 cm of padding on every side and send it by tracked post.',
+    },
+  ],
+  multiple = false,
+  defaultOpen = 0,
+  theme = 'light',
+  accent = '#a33d32',
+  className = '',
+}: FAQStackProps) {
+  const id = useId();
+  const [open, setOpen] = useState<number[]>(defaultOpen >= 0 ? [defaultOpen] : []);
+  return (
+    <section
+      className={\`faq-stack \${className}\`}
+      data-theme={theme}
+      style={{ '--fs-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}
+    >
+      <div className="fs-desk">
+        <header>
+          {eyebrow && <div className="fs-imprint">{eyebrow}</div>}
+          <h2>{title}</h2>
+          <figure>
+            <img alt="" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85" />
+            <span aria-hidden="true">
+              REFERENCE
+              <br />✳<br />
+              DESK
+            </span>
+          </figure>
+          {text && <p>{text}</p>}
+          {contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
+        </header>
+        <div className="fs-drawer">
+          <div className="fs-index" aria-hidden="true">
+            Subject index <span>1 — {String(items.length).padStart(2, '0')}</span>
+          </div>
+          {items.map((item, i) => {
+            const on = open.includes(i);
+            return (
+              <article key={i} data-open={on} style={{ '--tab': i % 4 } as CSSProperties}>
+                <h3>
+                  <button
+                    type="button"
+                    id={id + 'q' + i}
+                    aria-expanded={on}
+                    aria-controls={id + 'a' + i}
+                    onClick={() =>
+                      setOpen((old) => (on ? old.filter((n) => n !== i) : multiple ? [...old, i] : [i]))
+                    }
+                  >
+                    <span className="fs-tab">№ {String(i + 1).padStart(2, '0')}</span>
+                    {item.question}
+                    <span aria-hidden="true" className="fs-mark">
+                      {on ? '−' : '+'}
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  className="fs-answer"
+                  role="region"
+                  inert={!on || undefined}
+                  aria-labelledby={id + 'q' + i}
+                  id={id + 'a' + i}
+                >
+                  <div>
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}\r
+`;export{e as default};
