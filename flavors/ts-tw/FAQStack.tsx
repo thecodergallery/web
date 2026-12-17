@@ -1,32 +1,175 @@
 import { useId, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-faq-stack]{--fs-bg:var(--cg-bg, #121210);--fs-fg:var(--cg-fg, #ece8df);--fs-muted:var(--cg-muted, rgba(236,232,223,.62));--fs-line:var(--cg-border, rgba(236,232,223,.14))}
-[data-faq-stack][data-theme=light]{--fs-bg:var(--cg-bg, #f1f6ef);--fs-fg:var(--cg-fg, #172b1a);--fs-muted:var(--cg-muted, rgba(18,18,16,.62));--fs-line:var(--cg-border, rgba(18,18,16,.12))}
-[data-fs-title]{font-size:clamp(1.75rem,9cqi,2.6rem);text-wrap:balance}
-@container (min-width:720px){[data-fs-inner]{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}[data-fs-head]{position:sticky;top:40px}[data-fs-title]{font-size:clamp(2.2rem,5.2cqi,3.75rem)}}
-[data-fs-item][data-open] [data-fs-num]{color:var(--cg-accent-text,color-mix(in srgb,var(--fs-fg) 68%,var(--fs-accent)))}
-[data-fs-icon]{transition:background-color .3s,border-color .3s,transform .4s cubic-bezier(.3,.7,.2,1)}
-[data-fs-icon] i{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
-[data-fs-icon] i+i{transform:rotate(90deg)}
-[data-fs-item][data-open] [data-fs-icon]{border-color:var(--fs-accent);background:var(--fs-accent);color:var(--cg-ink, #121210);transform:rotate(180deg)}
-[data-fs-item][data-open] [data-fs-icon] i+i{transform:rotate(0deg)}
-[data-fs-a]{grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.7,.2,1)}
-[data-fs-item][data-open] [data-fs-a]{grid-template-rows:1fr}
-[data-fs-a] p{padding:0 54px 26px calc(clamp(1.0625rem,1.8cqi,1.3125rem) * 1.54 + 18px);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .45s cubic-bezier(.3,.7,.2,1)}
-[data-fs-item][data-open] [data-fs-a] p{opacity:1;transform:none;transition-delay:.08s}
-@media (prefers-reduced-motion:reduce){[data-fs-a],[data-fs-a] p,[data-fs-icon],[data-fs-icon] i,[data-fs-question]{transition:none}}`;
+// Scoped theme, container queries and motion.
+const styles = `@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,450;1,6..72,450&display=swap');
+.faq-stack-tw {
+  --desk: var(--cg-bg, #e9d9b5);
+  --sheet: var(--cg-card, #faf5e8);
+  --ink: var(--cg-fg, #253b51);
+  --display: var(--cg-font-display, var(--cg-font-body, 'Newsreader', serif));
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--cg-font-body, 'Courier Prime', monospace);
+  &[data-theme='dark'] {
+    --desk: var(--cg-bg, #1b2835);
+    --sheet: var(--cg-card, #2c3b48);
+    --ink: var(--cg-fg, #fff0cd);
+    --stamp: color-mix(in srgb, var(--fs-accent), white 50%);
+  }
+  & * {
+    box-sizing: border-box;
+  }
+  & :is(h2, h3, p, figure) {
+    margin: 0;
+  }
+  & :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -3px;
+  }
+  & .fs-imprint:after {
+    content: '';
+    height: 4px;
+    border-block: 1px solid;
+    flex: 1;
+  }
+  & h2 {
+    font: italic 450 9.5cqi/0.88 var(--display);
+    letter-spacing: -0.064em;
+    margin: 0.35em 0;
+  }
+  & figure {
+    transform: rotate(-4deg);
+    background: var(--sheet);
+    box-shadow: 0 3px 9px #32230d38;
+    margin: 2.7em 0 2.5em 1em;
+  }
+  & img {
+    filter: grayscale(1) sepia(0.42);
+  }
+  & figure span {
+    position: absolute;
+    bottom: -0.7em;
+    right: -2em;
+    transform: rotate(18deg);
+    color: var(--stamp, var(--fs-accent));
+    background: var(--desk);
+    font-weight: bold;
+    font-size: 0.82em;
+    border: 4px double;
+    border-radius: 50%;
+    width: 7em;
+    height: 7em;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    line-height: 1.35;
+  }
+  & header p {
+    line-height: 1.5;
+    max-width: 34ch;
+    color: var(--cg-muted, inherit);
+  }
+  & .fs-index {
+    border-bottom: 1px solid;
+  }
+  & article {
+    background: var(--sheet);
+    box-shadow:
+      0 -1px 0 #573d1940,
+      0 -5px 14px #573d191a;
+    transition:
+      transform 0.4s,
+      box-shadow 0.4s;
+  }
+  & article[data-open='true'] {
+    transform: translateX(-1.5em);
+    box-shadow: 0 9px 18px #3b2a1230;
+  }
+  & article:last-child {
+    padding-bottom: 0;
+    box-shadow:
+      0 4px 9px #573d1922,
+      0 -1px 1px #573d1940;
+  }
+  & .fs-tab {
+    font: bold clamp(13px, 1cqi, 19px)/1.65 var(--cg-font-body, 'Courier Prime', monospace);
+    background: var(--sheet);
+    border-radius: 0.55em 0.55em 0 0;
+    box-shadow: 0 -1px 1px #573d1938;
+  }
+  & [data-open='true'] .fs-tab {
+    color: var(--sheet);
+    background: var(--stamp, var(--fs-accent));
+  }
+  & button {
+    background: none;
+    border: 0;
+    font: 450 clamp(24px, 2.3cqi, 44px)/1.1 var(--display);
+    letter-spacing: -0.035em;
+  }
+  & .fs-answer {
+    transition: grid-template-rows 0.42s ease;
+  }
+  & .fs-answer > div {
+    overflow: hidden;
+  }
+  & [data-open='true'] .fs-answer {
+    grid-template-rows: 1fr;
+  }
+  & .fs-answer p {
+    line-height: 1.65;
+    padding-bottom: 1.35em;
+    background: repeating-linear-gradient(
+      transparent 0 calc(1.65em - 1px),
+      var(--cg-border, color-mix(in srgb, var(--ink) 18%, transparent)) 0 1.65em
+    );
+    background-clip: content-box;
+  }
+  @container (max-width:800px) {
+    & .fs-desk {
+      display: block;
+      padding: 8cqi 6cqi;
+    }
+    & h2 {
+      font-size: 13.4cqi;
+      margin: 0.65em 0 0.35em;
+    }
+    & figure {
+      width: 33%;
+      float: right;
+      margin: 0.3em 0.5em 1em 1.4em;
+    }
+    & figure span {
+      font-size: 9px;
+      right: -1em;
+      bottom: -2em;
+    }
+    & img {
+      aspect-ratio: 1;
+    }
+    & .fs-drawer {
+      clear: both;
+      margin-top: 3em;
+    }
+    & article {
+      padding-inline: 1em;
+    }
+    & article[data-open='true'] {
+      transform: translateX(-0.55em);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & article,
+    & .fs-answer {
+      transition: none;
+    }
+  }
+}`;
 
 export type FAQItem = { question: string; answer: string };
 
-/**
- * FAQStack — a questions section. Heading and a contact line on one side,
- * numbered questions on the other. Each answer slides open smoothly while
- * its plus turns into a minus. One open at a time, or as many as you like.
- * Keyboard and screen reader friendly, sizes itself to its own width.
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
- */
 export interface FAQStackProps {
-  /** Small label above the heading. */
+  /** Section label. */
   eyebrow?: string;
   title?: string;
   text?: string;
@@ -41,104 +184,137 @@ export interface FAQStackProps {
   defaultOpen?: number;
   /** Colour theme. Both use flat colours. */
   theme?: 'dark' | 'light';
-  /** Accent colour for dots, highlights and buttons. */
+  /** Section accent. */
   accent?: string;
   className?: string;
 }
 
+// A reference drawer of staggered catalogue slips.
 export default function FAQStack({
-  eyebrow = 'FAQ',
-  title = 'Questions, answered.',
-  text = 'Everything people usually ask before they sign up. Still curious? We reply within a day.',
-  contactLabel = 'Ask us anything',
+  eyebrow = 'The Bindery',
+  title = 'Ask the bindery.',
+  text = 'Notes on the repair and care of well-loved books, from our workshop in Bath.',
+  contactLabel = 'Write to the workshop',
   contactHref = '#',
   items = [
-    { question: 'Is there really a free plan?', answer: 'Yes. The Starter plan is free forever for up to three projects. No card needed to sign up.' },
-    { question: 'Can I cancel at any time?', answer: 'Any time, from your settings, in two clicks. You keep access until the end of the period you paid for.' },
     {
-      question: 'Do you offer discounts for students?',
-      answer: 'Students and teachers get Pro at half price. Sign up with your school email and it applies on its own.',
+      question: 'Can you save the original spine?',
+      answer:
+        'Usually, yes. We lift the old spine, sew the loose sections back in and fit a new linen hinge. The original title and tooling go back on top, down to the last fleck of gold.',
     },
     {
-      question: 'Where is my data stored?',
-      answer: 'In data centres in the EU and the US. You choose the region when you create a workspace, and you can move it later.',
+      question: 'What should I send for an estimate?',
+      answer:
+        'Send three photographs in daylight. Show us the cover, the open book and the damaged area beside a ruler. We’ll reply within two working days.',
     },
-    { question: 'Can I bring my own domain?', answer: 'On Pro and above. Point your domain at us and we handle the certificates and renewals for you.' },
+    {
+      question: 'How do I choose a bookcloth?',
+      answer:
+        'We post a strip of six swatches with your estimate. Hold each against the endpapers in daylight to find a match.',
+    },
+    {
+      question: 'Will you keep the handwritten notes?',
+      answer:
+        'Always. We record inscriptions, pressed flowers and loose notes on arrival. Anything we can’t safely reattach goes into an acid-free envelope.',
+    },
+    {
+      question: 'How long does a repair take?',
+      answer:
+        'Allow four to six weeks for a reback. A full leather binding takes around twelve weeks, including time in the press.',
+    },
+    {
+      question: 'How should I pack my book?',
+      answer:
+        'Wrap the closed book in clean paper. Place it flat in a rigid box with 5 cm of padding on every side and send it by tracked post.',
+    },
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#91DAAC',
+  theme = 'light',
+  accent = '#a33d32',
   className = '',
 }: FAQStackProps) {
   const id = useId();
   const [open, setOpen] = useState<number[]>(defaultOpen >= 0 ? [defaultOpen] : []);
-  const toggle = (i: number) => setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : multiple ? [...o, i] : [i]));
-
   return (
     <section
-      data-faq-stack=""
-      className={`bg-[var(--fs-bg)] text-[color:var(--fs-fg)] [container-type:inline-size] ${className}`}
+      className={`faq-stack-tw [container-type:inline-size] leading-[normal] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
-      <style>{STYLES}</style>
-      <div data-fs-inner className="mx-auto grid max-w-[1240px] gap-[clamp(36px,5cqi,64px)] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
-        <header data-fs-head>
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--fs-muted)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} data-fs-title className="mt-[18px] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
-          {text && <p className="mt-[18px] max-w-[26em] text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--fs-muted)]">{text}</p>}
+      <style>{styles}</style>
+      <div className="fs-desk grid [grid-template-columns:36%_57%] justify-between [padding:4.5cqi_6cqi] [font-size:clamp(15px,_1.22cqi,_21px)] [overflow-wrap:anywhere]">
+        <header>
+          {eyebrow && <div className="fs-imprint flex [gap:1em] items-center font-bold">{eyebrow}</div>}
+          <h2>{title}</h2>
+          <figure className="relative [width:84%] [padding:0.55em]">
+            <img
+              className="block w-full [aspect-ratio:1.95] object-cover"
+              alt=""
+              src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85"
+            />
+            <span aria-hidden="true">
+              REFERENCE
+              <br />✳<br />
+              DESK
+            </span>
+          </figure>
+          {text && <p>{text}</p>}
           {contactLabel && (
             <a
-              className="group mt-7 inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[var(--fs-fg)] px-[22px] text-[15px] font-medium text-[color:var(--fs-bg)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--fs-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--fs-fg))]"
+              className="[text-decoration:underline] [color:var(--stamp,_var(--fs-accent))] inline-block [margin-top:1.4em] font-bold [text-underline-offset:0.3em]"
               href={contactHref}
             >
-              {contactLabel}
-              <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
-                →
-              </span>
+              {contactLabel} ↗
             </a>
           )}
         </header>
-        <div className="border-t border-[color:var(--fs-line)]">
-          {items.map((it, i) => {
+        <div className="fs-drawer">
+          <div
+            className="fs-index flex justify-between [padding-bottom:0.5em] [margin-bottom:2.8em]"
+            aria-hidden="true"
+          >
+            Subject index <span>1 — {String(items.length).padStart(2, '0')}</span>
+          </div>
+          {items.map((item, i) => {
             const on = open.includes(i);
             return (
-              <div key={i} data-fs-item className="border-b border-[color:var(--fs-line)]" data-open={on || undefined}>
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font:inherit]">
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <article
+                className="relative [padding:0_2em_1.2em]"
+                key={i}
+                data-open={on}
+                style={{ '--tab': i % 4 } as CSSProperties}
+              >
+                <h3>
+                  <button
+                    className="cursor-pointer text-inherit flex w-full justify-between items-center text-left [gap:0.55em] [padding:0.83em_0]"
                     type="button"
-                    className="group flex w-full cursor-pointer items-center gap-[18px] border-0 bg-transparent px-0 py-6 text-left font-[inherit] text-[clamp(1.0625rem,1.8cqi,1.3125rem)] font-medium tracking-[-0.01em] text-inherit focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--cg-focus,var(--fs-fg))]"
-                    id={`${id}-q${i}`}
+                    id={id + 'q' + i}
                     aria-expanded={on}
-                    aria-controls={`${id}-a${i}`}
-                    onClick={() => toggle(i)}
+                    aria-controls={id + 'a' + i}
+                    onClick={() => setOpen((old) => (on ? old.filter((n) => n !== i) : multiple ? [...old, i] : [i]))}
                   >
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                      data-fs-num
-                      className="w-[2.2em] flex-none font-mono text-[0.7em] tracking-[0.06em] text-[color:var(--fs-muted)] transition-colors duration-300"
-                    >
-                      {String(i + 1).padStart(2, '0')}
+                    <span className="fs-tab absolute [left:calc(4%_+_23%_*_var(--tab))] [top:-1.58em] [width:20%] text-center">
+                      № {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span data-fs-question className="flex-1 transition-transform duration-[400ms] ease-[cubic-bezier(.3,.7,.2,1)] group-hover:translate-x-1">
-                      {it.question}
-                    </span>
-                    <span
-                      data-fs-icon
-                      className="relative h-9 w-9 flex-none rounded-full border border-[color:var(--fs-line)] [&>i]:absolute [&>i]:left-1/2 [&>i]:top-1/2 [&>i]:-ml-1.5 [&>i]:-mt-[0.75px] [&>i]:h-[1.5px] [&>i]:w-3 [&>i]:rounded-[1px] [&>i]:bg-current"
-                      aria-hidden="true"
-                    >
-                      <i />
-                      <i />
+                    {item.question}
+                    <span aria-hidden="true" className="fs-mark [color:var(--stamp,_var(--fs-accent))]">
+                      {on ? '−' : '+'}
                     </span>
                   </button>
                 </h3>
-                <div data-fs-a className="grid" id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-q${i}`} inert={!on || undefined}>
-                  <div className="min-h-0 overflow-hidden">
-                    <p className="m-0 max-w-[38em] text-base leading-[1.6] text-[color:var(--fs-muted)]">{it.answer}</p>
+                <div
+                  className="fs-answer grid [grid-template-rows:0fr]"
+                  role="region"
+                  inert={!on || undefined}
+                  aria-labelledby={id + 'q' + i}
+                  id={id + 'a' + i}
+                >
+                  <div>
+                    <p>{item.answer}</p>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

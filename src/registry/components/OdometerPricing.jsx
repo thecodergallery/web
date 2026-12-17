@@ -7,7 +7,7 @@ const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 function Odometer({ value, width }) {
   const text = String(Math.max(0, Math.round(value))).padStart(width, ' ');
   return (
-    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="odometer-pricing__number" aria-hidden="true">
+    <span className="odometer-pricing__number" aria-hidden="true">
       {Array.from(text).map((c, i) => (
         <span key={i} className="odometer-pricing__col" data-blank={c === ' ' || undefined} style={{ '--op-i': i }}>
           <span className="odometer-pricing__wheel" style={{ '--op-d': c === ' ' ? 0 : Number(c) }}>
@@ -21,124 +21,119 @@ function Odometer({ value, width }) {
   );
 }
 
-/**
- * OdometerPricing — a pricing section with three plans and a Monthly /
- * Yearly switch. Flip it and every price rolls to the new number like a
- * car's mileage counter, digit by digit. The featured plan stands out in
- * solid colour. Sizes itself to its own width (cards stack on phones).
- * Dark or light theme. Zero dependencies.
- */
-
+// Swiss railway fare board with rolling mechanical counters.
 export default function OdometerPricing({
-  eyebrow = 'Pricing',
-  title = 'Simple plans that grow with you.',
-  text = 'Start free. Upgrade when your team does. Cancel any time.',
+  eyebrow = 'Berner Oberland Rail',
+  title = 'Summit Pass',
+  text = 'Interlaken Ost — Grindelwald — Jungfraujoch',
   plans = [
     {
-      name: 'Starter',
-      monthly: 0,
-      yearly: 0,
-      description: 'For side projects and trying things out.',
-      features: ['3 projects', '1 GB storage', 'Community support'],
-      cta: 'Start for free',
-      href: '#',
+      name: 'Valley',
+      monthly: 45,
+      yearly: 36,
+      description: 'Interlaken to Lauterbrunnen',
+      features: ['8 return journeys', 'Local buses included'],
+      cta: 'Choose Valley',
     },
     {
-      name: 'Pro',
-      monthly: 24,
-      yearly: 19,
-      description: 'For freelancers and small teams who ship often.',
-      features: ['Unlimited projects', '100 GB storage', 'Custom domains', 'Priority support'],
-      cta: 'Start a free trial',
-      href: '#',
+      name: 'Alpine',
+      monthly: 85,
+      yearly: 68,
+      description: 'All valley lines + Grindelwald',
+      features: ['Unlimited rail travel', 'Eiger Express gondola'],
+      cta: 'Choose Alpine',
       featured: true,
     },
     {
-      name: 'Business',
-      monthly: 119,
-      yearly: 95,
-      description: 'For companies that need more control.',
-      features: ['Everything in Pro', 'Single sign-on', 'Audit log', 'A named contact'],
-      cta: 'Talk to us',
-      href: '#',
+      name: 'Expedition',
+      monthly: 145,
+      yearly: 116,
+      description: 'Entire network to Jungfraujoch',
+      features: ['All Alpine benefits', '2 summit trips per month'],
+      cta: 'Choose Expedition',
     },
   ],
   currency = '$',
   yearlyNote = 'Save 20%',
-  defaultPeriod = 'monthly', // 'monthly' | 'yearly'
-  theme = 'light', // 'dark' | 'light'
+  defaultPeriod = 'monthly',
+  theme = 'light',
   decoration = 'default',
-  accent = '#BFA0FF',
+  accent = '#d63822',
   className = '',
 }) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
-
   return (
-    <section className={`odometer-pricing ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--op-accent': `var(--cg-accent, ${accent})` }}>
-      <div className="odometer-pricing__inner">
-        <header className="odometer-pricing__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="odometer-pricing__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="odometer-pricing__title">{title}</h2>
-          {text && <p className="odometer-pricing__text">{text}</p>}
-          <div
-            className="odometer-pricing__switch"
-            role="group"
-            aria-label="Billing period"
-            data-yearly={yearly || undefined}
-          >
-            <span className="odometer-pricing__thumb" aria-hidden="true" />
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>
-              Monthly
-            </button>
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
-              Yearly
-              {yearlyNote && <small>{yearlyNote}</small>}
-            </button>
+    <section
+      className={`odometer-pricing ${className}`}
+      data-theme={theme}
+      style={{
+        '--op-accent': `var(--cg-accent, ${accent})`,
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+      }}
+    >
+      <div className="op-board">
+        <header>
+          <div className="op-brand">
+            <svg aria-hidden="true" viewBox="0 0 82 40">
+              <path fill="currentColor" d="M0 40 23 0h12L12 40zm18 0L41 0h12L30 40zm18 0L59 0l23 40H69L59 22 49 40Z" />
+            </svg>
+            {eyebrow}
           </div>
+          <span aria-hidden="true">46° 41′ N &nbsp; 07° 52′ E</span>
         </header>
-
-        <div className="odometer-pricing__plans">
-          {plans.map((p) => {
+        <div className="op-mast">
+          <h2>{title}</h2>
+          <div className="op-switch" role="group" aria-label="Billing period">
+            {['Monthly', 'Yearly'].map((period, i) => (
+              <button key={period} type="button" aria-pressed={yearly === !!i} onClick={() => setYearly(!!i)}>
+                {period}
+                {i === 1 && yearlyNote && <small>{yearlyNote}</small>}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="op-view" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=85" alt="" />
+          <span>Jungfraujoch &nbsp; 3,454 m</span>
+        </div>
+        {text && <p className="op-route">{text}</p>}
+        <div aria-live="polite">
+          {plans.map((p, i) => {
             const price = yearly ? p.yearly : p.monthly;
-            const width = String(Math.max(Math.round(p.monthly), Math.round(p.yearly), 0)).length;
             return (
-              <article key={p.name} className="odometer-pricing__plan" data-featured={p.featured || undefined}>
-                <div className="odometer-pricing__plan-head">
-                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{p.name}</h3>
-                  {p.featured && <span className="odometer-pricing__badge">Most popular</span>}
+              <article key={p.name} data-featured={p.featured || undefined}>
+                <span className="op-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="op-name">
+                  <h3>{p.name}</h3>
+                  {p.description && <p>{p.description}</p>}
                 </div>
-                {p.description && <p className="odometer-pricing__desc">{p.description}</p>}
-                <div style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="odometer-pricing__price">
-                  <span className="odometer-pricing__sr">
-                    {currency}
-                    {price} per month{yearly ? ', billed yearly' : ''}
-                  </span>
-                  <span className="odometer-pricing__currency" aria-hidden="true">
-                    {currency}
-                  </span>
-                  <Odometer value={price} width={width} />
-                  <span className="odometer-pricing__per" aria-hidden="true">
-                    /mo
-                    <small>{price === 0 ? 'free forever' : yearly ? 'billed yearly' : 'billed monthly'}</small>
-                  </span>
+                <ul>
+                  {p.features?.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <div
+                  className="op-price"
+                  aria-label={currency + price + ' per month billed ' + (yearly ? 'yearly' : 'monthly')}
+                  role="img"
+                >
+                  <b>{currency}</b>
+                  <Odometer
+                    value={price}
+                    width={String(Math.max(0, Math.round(p.monthly), Math.round(p.yearly))).length}
+                  />
+                  <small>/mo</small>
                 </div>
-                {p.cta && (
-                  <a className="odometer-pricing__cta" href={p.href || '#'}>
-                    {p.cta}
-                  </a>
-                )}
-                {p.features && p.features.length > 0 && (
-                  <ul className="odometer-pricing__features">
-                    {p.features.map((f) => (
-                      <li key={f}>
-                        <svg viewBox="0 0 16 16" aria-hidden="true">
-                          <path d="M3.5 8.5l3 3 6-7" />
-                        </svg>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <div className="op-stub">
+                  {p.cta && (
+                    <a href={p.href || '#'}>
+                      {p.cta}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </article>
             );
           })}

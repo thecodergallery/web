@@ -1,17 +1,10 @@
 import { useId, useState, type CSSProperties } from 'react';
 import './FAQStack.css';
 
-export type FAQItem = { question: string, answer: string };
+export type FAQItem = { question: string; answer: string };
 
-/**
- * FAQStack — a questions section. Heading and a contact line on one side,
- * numbered questions on the other. Each answer slides open smoothly while
- * its plus turns into a minus. One open at a time, or as many as you like.
- * Keyboard and screen reader friendly, sizes itself to its own width.
- * Dark or light theme, flat colours. Zero dependencies.
- */
 export interface FAQStackProps {
-  /** Small label above the heading. */
+  /** Section label. */
   eyebrow?: string;
   title?: string;
   text?: string;
@@ -26,70 +19,116 @@ export interface FAQStackProps {
   defaultOpen?: number;
   /** Colour theme. Both use flat colours. */
   theme?: 'dark' | 'light';
-  /** Accent colour for dots, highlights and buttons. */
+  /** Section accent. */
   accent?: string;
   className?: string;
 }
 
+// A reference drawer of staggered catalogue slips.
 export default function FAQStack({
-  eyebrow = 'FAQ',
-  title = 'Questions, answered.',
-  text = 'Everything people usually ask before they sign up. Still curious? We reply within a day.',
-  contactLabel = 'Ask us anything',
+  eyebrow = 'The Bindery',
+  title = 'Ask the bindery.',
+  text = 'Notes on the repair and care of well-loved books, from our workshop in Bath.',
+  contactLabel = 'Write to the workshop',
   contactHref = '#',
   items = [
-    { question: 'Is there really a free plan?', answer: 'Yes. The Starter plan is free forever for up to three projects. No card needed to sign up.' },
-    { question: 'Can I cancel at any time?', answer: 'Any time, from your settings, in two clicks. You keep access until the end of the period you paid for.' },
-    { question: 'Do you offer discounts for students?', answer: 'Students and teachers get Pro at half price. Sign up with your school email and it applies on its own.' },
-    { question: 'Where is my data stored?', answer: 'In data centres in the EU and the US. You choose the region when you create a workspace, and you can move it later.' },
-    { question: 'Can I bring my own domain?', answer: 'On Pro and above. Point your domain at us and we handle the certificates and renewals for you.' },
+    {
+      question: 'Can you save the original spine?',
+      answer:
+        'Usually, yes. We lift the old spine, sew the loose sections back in and fit a new linen hinge. The original title and tooling go back on top, down to the last fleck of gold.',
+    },
+    {
+      question: 'What should I send for an estimate?',
+      answer:
+        'Send three photographs in daylight. Show us the cover, the open book and the damaged area beside a ruler. We’ll reply within two working days.',
+    },
+    {
+      question: 'How do I choose a bookcloth?',
+      answer:
+        'We post a strip of six swatches with your estimate. Hold each against the endpapers in daylight to find a match.',
+    },
+    {
+      question: 'Will you keep the handwritten notes?',
+      answer:
+        'Always. We record inscriptions, pressed flowers and loose notes on arrival. Anything we can’t safely reattach goes into an acid-free envelope.',
+    },
+    {
+      question: 'How long does a repair take?',
+      answer:
+        'Allow four to six weeks for a reback. A full leather binding takes around twelve weeks, including time in the press.',
+    },
+    {
+      question: 'How should I pack my book?',
+      answer:
+        'Wrap the closed book in clean paper. Place it flat in a rigid box with 5 cm of padding on every side and send it by tracked post.',
+    },
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#91DAAC',
+  theme = 'light',
+  accent = '#a33d32',
   className = '',
 }: FAQStackProps) {
   const id = useId();
   const [open, setOpen] = useState<number[]>(defaultOpen >= 0 ? [defaultOpen] : []);
-  const toggle = (i: number) =>
-    setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : multiple ? [...o, i] : [i]));
-
   return (
-    <section className={`faq-stack ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
-      <div className="faq-stack__inner">
-        <header className="faq-stack__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="faq-stack__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="faq-stack__title">{title}</h2>
-          {text && <p className="faq-stack__text">{text}</p>}
-          {contactLabel && (
-            <a className="faq-stack__contact" href={contactHref}>
-              {contactLabel}
-              <span aria-hidden="true">→</span>
-            </a>
-          )}
+    <section
+      className={`faq-stack ${className}`}
+      data-theme={theme}
+      style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+    >
+      <div className="fs-desk">
+        <header>
+          {eyebrow && <div className="fs-imprint">{eyebrow}</div>}
+          <h2>{title}</h2>
+          <figure>
+            <img alt="" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85" />
+            <span aria-hidden="true">
+              REFERENCE
+              <br />✳<br />
+              DESK
+            </span>
+          </figure>
+          {text && <p>{text}</p>}
+          {contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
         </header>
-        <div className="faq-stack__list">
-          {items.map((it, i) => {
+        <div className="fs-drawer">
+          <div className="fs-index" aria-hidden="true">
+            Subject index <span>1 — {String(items.length).padStart(2, '0')}</span>
+          </div>
+          {items.map((item, i) => {
             const on = open.includes(i);
             return (
-              <div key={i} className="faq-stack__item" data-open={on || undefined}>
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="faq-stack__q">
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" id={`${id}-q${i}`} aria-expanded={on} aria-controls={`${id}-a${i}`} onClick={() => toggle(i)}>
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="faq-stack__num">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="faq-stack__question">{it.question}</span>
-                    <span className="faq-stack__icon" aria-hidden="true">
-                      <i />
-                      <i />
+              <article key={i} data-open={on} style={{ '--tab': i % 4 } as CSSProperties}>
+                <h3>
+                  <button
+                    type="button"
+                    id={id + 'q' + i}
+                    aria-expanded={on}
+                    aria-controls={id + 'a' + i}
+                    onClick={() =>
+                      setOpen((old) => (on ? old.filter((n) => n !== i) : multiple ? [...old, i] : [i]))
+                    }
+                  >
+                    <span className="fs-tab">№ {String(i + 1).padStart(2, '0')}</span>
+                    {item.question}
+                    <span aria-hidden="true" className="fs-mark">
+                      {on ? '−' : '+'}
                     </span>
                   </button>
                 </h3>
-                <div className="faq-stack__a" id={`${id}-a${i}`} role="region" aria-labelledby={`${id}-q${i}`} inert={!on || undefined}>
+                <div
+                  className="fs-answer"
+                  role="region"
+                  inert={!on || undefined}
+                  aria-labelledby={id + 'q' + i}
+                  id={id + 'a' + i}
+                >
                   <div>
-                    <p>{it.answer}</p>
+                    <p>{item.answer}</p>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
