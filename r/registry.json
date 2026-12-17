@@ -90,6 +90,1124 @@
       ]
     },
     {
+      "name": "poll-card",
+      "type": "registry:component",
+      "title": "Poll Card",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.jsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.jsx"
+        },
+        {
+          "path": "registry/components/PollCard/PollCard.css",
+          "type": "registry:file",
+          "target": "@components/PollCard/PollCard.css"
+        }
+      ]
+    },
+    {
+      "name": "poll-card-ts",
+      "type": "registry:component",
+      "title": "Poll Card (TypeScript + CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.tsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.tsx"
+        },
+        {
+          "path": "registry/components/PollCard/PollCard.css",
+          "type": "registry:file",
+          "target": "@components/PollCard/PollCard.css"
+        }
+      ]
+    },
+    {
+      "name": "poll-card-tw",
+      "type": "registry:component",
+      "title": "Poll Card (JavaScript + Tailwind CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.jsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "poll-card-ts-tw",
+      "type": "registry:component",
+      "title": "Poll Card (TypeScript + Tailwind CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.tsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-tour",
+      "type": "registry:component",
+      "title": "Product Tour",
+      "description": "A guided tour over an app screen: a rose-gold spotlight cut-out glides between steps while a non-modal popover explains each one, with Next, Back, Skip, a step counter and Esc to leave.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-tour",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductTour/ProductTour.jsx",
+          "type": "registry:component",
+          "target": "@components/ProductTour/ProductTour.jsx"
+        },
+        {
+          "path": "registry/components/ProductTour/ProductTour.css",
+          "type": "registry:file",
+          "target": "@components/ProductTour/ProductTour.css"
+        }
+      ]
+    },
+    {
+      "name": "product-tour-ts",
+      "type": "registry:component",
+      "title": "Product Tour (TypeScript + CSS)",
+      "description": "A guided tour over an app screen: a rose-gold spotlight cut-out glides between steps while a non-modal popover explains each one, with Next, Back, Skip, a step counter and Esc to leave.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-tour",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductTour/ProductTour.tsx",
+          "type": "registry:component",
+          "target": "@components/ProductTour/ProductTour.tsx"
+        },
+        {
+          "path": "registry/components/ProductTour/ProductTour.css",
+          "type": "registry:file",
+          "target": "@components/ProductTour/ProductTour.css"
+        }
+      ]
+    },
+    {
+      "name": "product-tour-tw",
+      "type": "registry:component",
+      "title": "Product Tour (JavaScript + Tailwind CSS)",
+      "description": "A guided tour over an app screen: a rose-gold spotlight cut-out glides between steps while a non-modal popover explains each one, with Next, Back, Skip, a step counter and Esc to leave.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-tour",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductTour/ProductTour.jsx",
+          "type": "registry:component",
+          "target": "@components/ProductTour/ProductTour.jsx"
+        }
+      ]
+    },
+    {
+      "name": "product-tour-ts-tw",
+      "type": "registry:component",
+      "title": "Product Tour (TypeScript + Tailwind CSS)",
+      "description": "A guided tour over an app screen: a rose-gold spotlight cut-out glides between steps while a non-modal popover explains each one, with Next, Back, Skip, a step counter and Esc to leave.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-tour",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductTour/ProductTour.tsx",
+          "type": "registry:component",
+          "target": "@components/ProductTour/ProductTour.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:component",
+      "title": "Code Diff",
+      "description": "A before/after code viewer with unified and side-by-side views, folded unchanged lines, + and − markers that never rely on colour, and a copy-the-new-version button.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-diff",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeDiff/CodeDiff.jsx",
+          "type": "registry:component",
+          "target": "@components/CodeDiff/CodeDiff.jsx"
+        },
+        {
+          "path": "registry/components/CodeDiff/CodeDiff.css",
+          "type": "registry:file",
+          "target": "@components/CodeDiff/CodeDiff.css"
+        }
+      ]
+    },
+    {
+      "name": "code-diff-ts",
+      "type": "registry:component",
+      "title": "Code Diff (TypeScript + CSS)",
+      "description": "A before/after code viewer with unified and side-by-side views, folded unchanged lines, + and − markers that never rely on colour, and a copy-the-new-version button.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-diff",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeDiff/CodeDiff.tsx",
+          "type": "registry:component",
+          "target": "@components/CodeDiff/CodeDiff.tsx"
+        },
+        {
+          "path": "registry/components/CodeDiff/CodeDiff.css",
+          "type": "registry:file",
+          "target": "@components/CodeDiff/CodeDiff.css"
+        }
+      ]
+    },
+    {
+      "name": "code-diff-tw",
+      "type": "registry:component",
+      "title": "Code Diff (JavaScript + Tailwind CSS)",
+      "description": "A before/after code viewer with unified and side-by-side views, folded unchanged lines, + and − markers that never rely on colour, and a copy-the-new-version button.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-diff",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeDiff/CodeDiff.jsx",
+          "type": "registry:component",
+          "target": "@components/CodeDiff/CodeDiff.jsx"
+        }
+      ]
+    },
+    {
+      "name": "code-diff-ts-tw",
+      "type": "registry:component",
+      "title": "Code Diff (TypeScript + Tailwind CSS)",
+      "description": "A before/after code viewer with unified and side-by-side views, folded unchanged lines, + and − markers that never rely on colour, and a copy-the-new-version button.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-diff",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeDiff/CodeDiff.tsx",
+          "type": "registry:component",
+          "target": "@components/CodeDiff/CodeDiff.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:component",
+      "title": "Onboarding Checklist",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.jsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.jsx"
+        },
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.css",
+          "type": "registry:file",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.css"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-ts",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (TypeScript + CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.tsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.tsx"
+        },
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.css",
+          "type": "registry:file",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.css"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-tw",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (JavaScript + Tailwind CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.jsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.jsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-ts-tw",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (TypeScript + Tailwind CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.tsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "moodboard-canvas",
+      "type": "registry:component",
+      "title": "Moodboard Canvas",
+      "description": "A big board of pinned art, notes, swatches and type you pan by dragging or with the arrow keys, with zoom buttons and a mini-map, and it never takes over the mouse wheel.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/moodboard-canvas",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MoodboardCanvas/MoodboardCanvas.jsx",
+          "type": "registry:component",
+          "target": "@components/MoodboardCanvas/MoodboardCanvas.jsx"
+        },
+        {
+          "path": "registry/components/MoodboardCanvas/MoodboardCanvas.css",
+          "type": "registry:file",
+          "target": "@components/MoodboardCanvas/MoodboardCanvas.css"
+        }
+      ]
+    },
+    {
+      "name": "moodboard-canvas-ts",
+      "type": "registry:component",
+      "title": "Moodboard Canvas (TypeScript + CSS)",
+      "description": "A big board of pinned art, notes, swatches and type you pan by dragging or with the arrow keys, with zoom buttons and a mini-map, and it never takes over the mouse wheel.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/moodboard-canvas",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MoodboardCanvas/MoodboardCanvas.tsx",
+          "type": "registry:component",
+          "target": "@components/MoodboardCanvas/MoodboardCanvas.tsx"
+        },
+        {
+          "path": "registry/components/MoodboardCanvas/MoodboardCanvas.css",
+          "type": "registry:file",
+          "target": "@components/MoodboardCanvas/MoodboardCanvas.css"
+        }
+      ]
+    },
+    {
+      "name": "moodboard-canvas-tw",
+      "type": "registry:component",
+      "title": "Moodboard Canvas (JavaScript + Tailwind CSS)",
+      "description": "A big board of pinned art, notes, swatches and type you pan by dragging or with the arrow keys, with zoom buttons and a mini-map, and it never takes over the mouse wheel.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/moodboard-canvas",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MoodboardCanvas/MoodboardCanvas.jsx",
+          "type": "registry:component",
+          "target": "@components/MoodboardCanvas/MoodboardCanvas.jsx"
+        }
+      ]
+    },
+    {
+      "name": "moodboard-canvas-ts-tw",
+      "type": "registry:component",
+      "title": "Moodboard Canvas (TypeScript + Tailwind CSS)",
+      "description": "A big board of pinned art, notes, swatches and type you pan by dragging or with the arrow keys, with zoom buttons and a mini-map, and it never takes over the mouse wheel.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/moodboard-canvas",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MoodboardCanvas/MoodboardCanvas.tsx",
+          "type": "registry:component",
+          "target": "@components/MoodboardCanvas/MoodboardCanvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reading-progress-toc",
+      "type": "registry:component",
+      "title": "Reading Progress TOC",
+      "description": "An article layout with a sticky table of contents that highlights the section you are reading, ticks off the ones you passed and fills a progress ring as you go.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/reading-progress-toc",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ReadingProgressToc/ReadingProgressToc.jsx",
+          "type": "registry:component",
+          "target": "@components/ReadingProgressToc/ReadingProgressToc.jsx"
+        },
+        {
+          "path": "registry/components/ReadingProgressToc/ReadingProgressToc.css",
+          "type": "registry:file",
+          "target": "@components/ReadingProgressToc/ReadingProgressToc.css"
+        }
+      ]
+    },
+    {
+      "name": "reading-progress-toc-ts",
+      "type": "registry:component",
+      "title": "Reading Progress TOC (TypeScript + CSS)",
+      "description": "An article layout with a sticky table of contents that highlights the section you are reading, ticks off the ones you passed and fills a progress ring as you go.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/reading-progress-toc",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ReadingProgressToc/ReadingProgressToc.tsx",
+          "type": "registry:component",
+          "target": "@components/ReadingProgressToc/ReadingProgressToc.tsx"
+        },
+        {
+          "path": "registry/components/ReadingProgressToc/ReadingProgressToc.css",
+          "type": "registry:file",
+          "target": "@components/ReadingProgressToc/ReadingProgressToc.css"
+        }
+      ]
+    },
+    {
+      "name": "reading-progress-toc-tw",
+      "type": "registry:component",
+      "title": "Reading Progress TOC (JavaScript + Tailwind CSS)",
+      "description": "An article layout with a sticky table of contents that highlights the section you are reading, ticks off the ones you passed and fills a progress ring as you go.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/reading-progress-toc",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ReadingProgressToc/ReadingProgressToc.jsx",
+          "type": "registry:component",
+          "target": "@components/ReadingProgressToc/ReadingProgressToc.jsx"
+        }
+      ]
+    },
+    {
+      "name": "reading-progress-toc-ts-tw",
+      "type": "registry:component",
+      "title": "Reading Progress TOC (TypeScript + Tailwind CSS)",
+      "description": "An article layout with a sticky table of contents that highlights the section you are reading, ticks off the ones you passed and fills a progress ring as you go.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/reading-progress-toc",
+      "categories": [
+        "scroll-cursor"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ReadingProgressToc/ReadingProgressToc.tsx",
+          "type": "registry:component",
+          "target": "@components/ReadingProgressToc/ReadingProgressToc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-configurator",
+      "type": "registry:component",
+      "title": "Product Configurator",
+      "description": "Pick colour, material and size in native radio groups: a drawn product preview recolours and resizes while the price and summary update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-configurator",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductConfigurator/ProductConfigurator.jsx",
+          "type": "registry:component",
+          "target": "@components/ProductConfigurator/ProductConfigurator.jsx"
+        },
+        {
+          "path": "registry/components/ProductConfigurator/ProductConfigurator.css",
+          "type": "registry:file",
+          "target": "@components/ProductConfigurator/ProductConfigurator.css"
+        }
+      ]
+    },
+    {
+      "name": "product-configurator-ts",
+      "type": "registry:component",
+      "title": "Product Configurator (TypeScript + CSS)",
+      "description": "Pick colour, material and size in native radio groups: a drawn product preview recolours and resizes while the price and summary update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-configurator",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductConfigurator/ProductConfigurator.tsx",
+          "type": "registry:component",
+          "target": "@components/ProductConfigurator/ProductConfigurator.tsx"
+        },
+        {
+          "path": "registry/components/ProductConfigurator/ProductConfigurator.css",
+          "type": "registry:file",
+          "target": "@components/ProductConfigurator/ProductConfigurator.css"
+        }
+      ]
+    },
+    {
+      "name": "product-configurator-tw",
+      "type": "registry:component",
+      "title": "Product Configurator (JavaScript + Tailwind CSS)",
+      "description": "Pick colour, material and size in native radio groups: a drawn product preview recolours and resizes while the price and summary update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-configurator",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductConfigurator/ProductConfigurator.jsx",
+          "type": "registry:component",
+          "target": "@components/ProductConfigurator/ProductConfigurator.jsx"
+        }
+      ]
+    },
+    {
+      "name": "product-configurator-ts-tw",
+      "type": "registry:component",
+      "title": "Product Configurator (TypeScript + Tailwind CSS)",
+      "description": "Pick colour, material and size in native radio groups: a drawn product preview recolours and resizes while the price and summary update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/product-configurator",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ProductConfigurator/ProductConfigurator.tsx",
+          "type": "registry:component",
+          "target": "@components/ProductConfigurator/ProductConfigurator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "podcast-player",
+      "type": "registry:component",
+      "title": "Podcast Player",
+      "description": "An episode section: a big waveform player over native audio, chapters, playback speed and a transcript that follows along line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/podcast-player",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PodcastPlayer/PodcastPlayer.jsx",
+          "type": "registry:component",
+          "target": "@components/PodcastPlayer/PodcastPlayer.jsx"
+        },
+        {
+          "path": "registry/components/PodcastPlayer/PodcastPlayer.css",
+          "type": "registry:file",
+          "target": "@components/PodcastPlayer/PodcastPlayer.css"
+        }
+      ]
+    },
+    {
+      "name": "podcast-player-ts",
+      "type": "registry:component",
+      "title": "Podcast Player (TypeScript + CSS)",
+      "description": "An episode section: a big waveform player over native audio, chapters, playback speed and a transcript that follows along line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/podcast-player",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PodcastPlayer/PodcastPlayer.tsx",
+          "type": "registry:component",
+          "target": "@components/PodcastPlayer/PodcastPlayer.tsx"
+        },
+        {
+          "path": "registry/components/PodcastPlayer/PodcastPlayer.css",
+          "type": "registry:file",
+          "target": "@components/PodcastPlayer/PodcastPlayer.css"
+        }
+      ]
+    },
+    {
+      "name": "podcast-player-tw",
+      "type": "registry:component",
+      "title": "Podcast Player (JavaScript + Tailwind CSS)",
+      "description": "An episode section: a big waveform player over native audio, chapters, playback speed and a transcript that follows along line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/podcast-player",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PodcastPlayer/PodcastPlayer.jsx",
+          "type": "registry:component",
+          "target": "@components/PodcastPlayer/PodcastPlayer.jsx"
+        }
+      ]
+    },
+    {
+      "name": "podcast-player-ts-tw",
+      "type": "registry:component",
+      "title": "Podcast Player (TypeScript + Tailwind CSS)",
+      "description": "An episode section: a big waveform player over native audio, chapters, playback speed and a transcript that follows along line by line.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/podcast-player",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PodcastPlayer/PodcastPlayer.tsx",
+          "type": "registry:component",
+          "target": "@components/PodcastPlayer/PodcastPlayer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "careers-board",
+      "type": "registry:component",
+      "title": "Careers Board",
+      "description": "An open-roles section: search with highlighter matches, team and location chips, a remote-only switch, roles grouped by team with native expandable details and an apply link.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/careers-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CareersBoard/CareersBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/CareersBoard/CareersBoard.jsx"
+        },
+        {
+          "path": "registry/components/CareersBoard/CareersBoard.css",
+          "type": "registry:file",
+          "target": "@components/CareersBoard/CareersBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "careers-board-ts",
+      "type": "registry:component",
+      "title": "Careers Board (TypeScript + CSS)",
+      "description": "An open-roles section: search with highlighter matches, team and location chips, a remote-only switch, roles grouped by team with native expandable details and an apply link.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/careers-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CareersBoard/CareersBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/CareersBoard/CareersBoard.tsx"
+        },
+        {
+          "path": "registry/components/CareersBoard/CareersBoard.css",
+          "type": "registry:file",
+          "target": "@components/CareersBoard/CareersBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "careers-board-tw",
+      "type": "registry:component",
+      "title": "Careers Board (JavaScript + Tailwind CSS)",
+      "description": "An open-roles section: search with highlighter matches, team and location chips, a remote-only switch, roles grouped by team with native expandable details and an apply link.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/careers-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CareersBoard/CareersBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/CareersBoard/CareersBoard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "careers-board-ts-tw",
+      "type": "registry:component",
+      "title": "Careers Board (TypeScript + Tailwind CSS)",
+      "description": "An open-roles section: search with highlighter matches, team and location chips, a remote-only switch, roles grouped by team with native expandable details and an apply link.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/careers-board",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CareersBoard/CareersBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/CareersBoard/CareersBoard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-schedule",
+      "type": "registry:component",
+      "title": "Event Schedule",
+      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-schedule",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventSchedule/EventSchedule.jsx",
+          "type": "registry:component",
+          "target": "@components/EventSchedule/EventSchedule.jsx"
+        },
+        {
+          "path": "registry/components/EventSchedule/EventSchedule.css",
+          "type": "registry:file",
+          "target": "@components/EventSchedule/EventSchedule.css"
+        }
+      ]
+    },
+    {
+      "name": "event-schedule-ts",
+      "type": "registry:component",
+      "title": "Event Schedule (TypeScript + CSS)",
+      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-schedule",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventSchedule/EventSchedule.tsx",
+          "type": "registry:component",
+          "target": "@components/EventSchedule/EventSchedule.tsx"
+        },
+        {
+          "path": "registry/components/EventSchedule/EventSchedule.css",
+          "type": "registry:file",
+          "target": "@components/EventSchedule/EventSchedule.css"
+        }
+      ]
+    },
+    {
+      "name": "event-schedule-tw",
+      "type": "registry:component",
+      "title": "Event Schedule (JavaScript + Tailwind CSS)",
+      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-schedule",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventSchedule/EventSchedule.jsx",
+          "type": "registry:component",
+          "target": "@components/EventSchedule/EventSchedule.jsx"
+        }
+      ]
+    },
+    {
+      "name": "event-schedule-ts-tw",
+      "type": "registry:component",
+      "title": "Event Schedule (TypeScript + Tailwind CSS)",
+      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-schedule",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventSchedule/EventSchedule.tsx",
+          "type": "registry:component",
+          "target": "@components/EventSchedule/EventSchedule.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials",
+      "type": "registry:component",
+      "title": "Video Testimonials",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.jsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.jsx"
+        },
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.css",
+          "type": "registry:file",
+          "target": "@components/VideoTestimonials/VideoTestimonials.css"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials-ts",
+      "type": "registry:component",
+      "title": "Video Testimonials (TypeScript + CSS)",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.tsx"
+        },
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.css",
+          "type": "registry:file",
+          "target": "@components/VideoTestimonials/VideoTestimonials.css"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials-tw",
+      "type": "registry:component",
+      "title": "Video Testimonials (JavaScript + Tailwind CSS)",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.jsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.jsx"
+        }
+      ]
+    },
+    {
+      "name": "video-testimonials-ts-tw",
+      "type": "registry:component",
+      "title": "Video Testimonials (TypeScript + Tailwind CSS)",
+      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/video-testimonials",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/VideoTestimonials/VideoTestimonials.tsx",
+          "type": "registry:component",
+          "target": "@components/VideoTestimonials/VideoTestimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase",
+      "type": "registry:component",
+      "title": "Horizontal Showcase",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.jsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.jsx"
+        },
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.css",
+          "type": "registry:file",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.css"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase-ts",
+      "type": "registry:component",
+      "title": "Horizontal Showcase (TypeScript + CSS)",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.tsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.tsx"
+        },
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.css",
+          "type": "registry:file",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.css"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase-tw",
+      "type": "registry:component",
+      "title": "Horizontal Showcase (JavaScript + Tailwind CSS)",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.jsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.jsx"
+        }
+      ]
+    },
+    {
+      "name": "horizontal-showcase-ts-tw",
+      "type": "registry:component",
+      "title": "Horizontal Showcase (TypeScript + Tailwind CSS)",
+      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/horizontal-showcase",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.tsx",
+          "type": "registry:component",
+          "target": "@components/HorizontalShowcase/HorizontalShowcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach",
+      "type": "registry:component",
+      "title": "Globe Reach",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.jsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.jsx"
+        },
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.css",
+          "type": "registry:file",
+          "target": "@components/GlobeReach/GlobeReach.css"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-ts",
+      "type": "registry:component",
+      "title": "Globe Reach (TypeScript + CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.tsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.tsx"
+        },
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.css",
+          "type": "registry:file",
+          "target": "@components/GlobeReach/GlobeReach.css"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-tw",
+      "type": "registry:component",
+      "title": "Globe Reach (JavaScript + Tailwind CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.jsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.jsx"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-ts-tw",
+      "type": "registry:component",
+      "title": "Globe Reach (TypeScript + Tailwind CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.tsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-board",
       "type": "registry:component",
       "title": "Status Board",
@@ -430,264 +1548,6 @@
           "path": "registry/components/PromptHero/PromptHero.tsx",
           "type": "registry:component",
           "target": "@components/PromptHero/PromptHero.tsx"
-        }
-      ]
-    },
-    {
-      "name": "video-testimonials",
-      "type": "registry:component",
-      "title": "Video Testimonials",
-      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/video-testimonials",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/VideoTestimonials/VideoTestimonials.jsx",
-          "type": "registry:component",
-          "target": "@components/VideoTestimonials/VideoTestimonials.jsx"
-        },
-        {
-          "path": "registry/components/VideoTestimonials/VideoTestimonials.css",
-          "type": "registry:file",
-          "target": "@components/VideoTestimonials/VideoTestimonials.css"
-        }
-      ]
-    },
-    {
-      "name": "video-testimonials-ts",
-      "type": "registry:component",
-      "title": "Video Testimonials (TypeScript + CSS)",
-      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/video-testimonials",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/VideoTestimonials/VideoTestimonials.tsx",
-          "type": "registry:component",
-          "target": "@components/VideoTestimonials/VideoTestimonials.tsx"
-        },
-        {
-          "path": "registry/components/VideoTestimonials/VideoTestimonials.css",
-          "type": "registry:file",
-          "target": "@components/VideoTestimonials/VideoTestimonials.css"
-        }
-      ]
-    },
-    {
-      "name": "video-testimonials-tw",
-      "type": "registry:component",
-      "title": "Video Testimonials (JavaScript + Tailwind CSS)",
-      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/video-testimonials",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/VideoTestimonials/VideoTestimonials.jsx",
-          "type": "registry:component",
-          "target": "@components/VideoTestimonials/VideoTestimonials.jsx"
-        }
-      ]
-    },
-    {
-      "name": "video-testimonials-ts-tw",
-      "type": "registry:component",
-      "title": "Video Testimonials (TypeScript + Tailwind CSS)",
-      "description": "A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/video-testimonials",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/VideoTestimonials/VideoTestimonials.tsx",
-          "type": "registry:component",
-          "target": "@components/VideoTestimonials/VideoTestimonials.tsx"
-        }
-      ]
-    },
-    {
-      "name": "horizontal-showcase",
-      "type": "registry:component",
-      "title": "Horizontal Showcase",
-      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/horizontal-showcase",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.jsx",
-          "type": "registry:component",
-          "target": "@components/HorizontalShowcase/HorizontalShowcase.jsx"
-        },
-        {
-          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.css",
-          "type": "registry:file",
-          "target": "@components/HorizontalShowcase/HorizontalShowcase.css"
-        }
-      ]
-    },
-    {
-      "name": "horizontal-showcase-ts",
-      "type": "registry:component",
-      "title": "Horizontal Showcase (TypeScript + CSS)",
-      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/horizontal-showcase",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.tsx",
-          "type": "registry:component",
-          "target": "@components/HorizontalShowcase/HorizontalShowcase.tsx"
-        },
-        {
-          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.css",
-          "type": "registry:file",
-          "target": "@components/HorizontalShowcase/HorizontalShowcase.css"
-        }
-      ]
-    },
-    {
-      "name": "horizontal-showcase-tw",
-      "type": "registry:component",
-      "title": "Horizontal Showcase (JavaScript + Tailwind CSS)",
-      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/horizontal-showcase",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.jsx",
-          "type": "registry:component",
-          "target": "@components/HorizontalShowcase/HorizontalShowcase.jsx"
-        }
-      ]
-    },
-    {
-      "name": "horizontal-showcase-ts-tw",
-      "type": "registry:component",
-      "title": "Horizontal Showcase (TypeScript + Tailwind CSS)",
-      "description": "Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/horizontal-showcase",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/HorizontalShowcase/HorizontalShowcase.tsx",
-          "type": "registry:component",
-          "target": "@components/HorizontalShowcase/HorizontalShowcase.tsx"
-        }
-      ]
-    },
-    {
-      "name": "globe-reach",
-      "type": "registry:component",
-      "title": "Globe Reach",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/globe-reach",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/GlobeReach/GlobeReach.jsx",
-          "type": "registry:component",
-          "target": "@components/GlobeReach/GlobeReach.jsx"
-        },
-        {
-          "path": "registry/components/GlobeReach/GlobeReach.css",
-          "type": "registry:file",
-          "target": "@components/GlobeReach/GlobeReach.css"
-        }
-      ]
-    },
-    {
-      "name": "globe-reach-ts",
-      "type": "registry:component",
-      "title": "Globe Reach (TypeScript + CSS)",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/globe-reach",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/GlobeReach/GlobeReach.tsx",
-          "type": "registry:component",
-          "target": "@components/GlobeReach/GlobeReach.tsx"
-        },
-        {
-          "path": "registry/components/GlobeReach/GlobeReach.css",
-          "type": "registry:file",
-          "target": "@components/GlobeReach/GlobeReach.css"
-        }
-      ]
-    },
-    {
-      "name": "globe-reach-tw",
-      "type": "registry:component",
-      "title": "Globe Reach (JavaScript + Tailwind CSS)",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/globe-reach",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/GlobeReach/GlobeReach.jsx",
-          "type": "registry:component",
-          "target": "@components/GlobeReach/GlobeReach.jsx"
-        }
-      ]
-    },
-    {
-      "name": "globe-reach-ts-tw",
-      "type": "registry:component",
-      "title": "Globe Reach (TypeScript + Tailwind CSS)",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
-      "author": "CoderGallery <https://codergallery.com>",
-      "homepage": "https://codergallery.com/components/globe-reach",
-      "categories": [
-        "sections"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/GlobeReach/GlobeReach.tsx",
-          "type": "registry:component",
-          "target": "@components/GlobeReach/GlobeReach.tsx"
         }
       ]
     },
