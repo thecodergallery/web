@@ -1,18 +1,5 @@
-var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
+var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './PodcastPlayer.css';
-
-export interface PodcastChapter {
-  /** Start time in seconds. */
-  start: number;
-  title: string;
-}
-
-export interface PodcastTranscriptLine {
-  /** Start time in seconds. */
-  start: number;
-  speaker?: string;
-  text: string;
-}
 
 /**
  * PodcastPlayer — an episode section around a native <audio>: a big copper
@@ -22,51 +9,15 @@ export interface PodcastTranscriptLine {
  * transcript stay readable and seekable. One player plays at a time across the
  * page. Zero dependencies besides React.
  */
-export interface PodcastPlayerProps {
-  /** Small label above the show name. */
-  eyebrow?: string;
-  /** Name of the show. */
-  show?: string;
-  /** Episode label, e.g. 'Episode 18'. Also printed on the drawn cover. */
-  episode?: string;
-  /** Episode title (names the section landmark). */
-  title?: string;
-  /** Hosts and guests line. */
-  people?: string;
-  /** Short episode description. */
-  description?: string;
-  /** Display date, e.g. 'March 4, 2026' (plain text, so server and client match). */
-  date?: string;
-  /** Cover image. Without one the cover is drawn with CSS. */
-  cover?: string;
-  /** Audio file. Without one the player says so and the rest still works. */
-  src?: string;
-  /** Length in seconds, used until the audio's own length is known (and when there is no audio). */
-  duration?: number;
-  /** Waveform peaks, 0–1, any length (downsampled to bars). Defaults to sample peaks. */
-  peaks?: number[];
-  chapters?: PodcastChapter[];
-  transcript?: PodcastTranscriptLine[];
-  /** Playback speeds offered. */
-  speeds?: number[];
-  /** Shown in place of the player controls when there is no src. */
-  unavailableText?: string;
-  /** Minimum height of the section, e.g. '100svh'. */
-  height?: string;
-  theme?: 'dark' | 'light';
-  accent?: string;
-  decoration?: 'default' | 'none';
-  className?: string;
-}
 
 /** Deterministic, speech-like sample peaks (no Math.random), computed once. */
-function samplePeaks(n: number, seed: number): number[] {
+function samplePeaks(n, seed) {
   let s = seed >>> 0;
   const rnd = () => {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 4294967296;
   };
-  const out: number[] = [];
+  const out = [];
   for (let i = 0; i < n; i++) {
     const phrase = 0.55 + 0.45 * Math.sin(i / 9.5) * Math.sin(i / 23 + 1.3);
     const pause = i % 37 < 3 ? 0.18 : 1;
@@ -78,7 +29,7 @@ function samplePeaks(n: number, seed: number): number[] {
 const SAMPLE_PEAKS = samplePeaks(640, 18);
 
 /** Sample chapters: an invented episode. */
-const SAMPLE_CHAPTERS: PodcastChapter[] = [
+const SAMPLE_CHAPTERS = [
   { start: 0, title: 'Cold open: the kettle test' },
   { start: 185, title: 'Why mornings decide the day' },
   { start: 640, title: 'Designing a shop for slow browsing' },
@@ -88,21 +39,69 @@ const SAMPLE_CHAPTERS: PodcastChapter[] = [
 ];
 
 /** Sample transcript: invented people and words. */
-const SAMPLE_TRANSCRIPT: PodcastTranscriptLine[] = [
-  { start: 0, speaker: 'Mara', text: 'Welcome back to Field Notes on Making. Before we start, I have to tell you about the kettle test.' },
-  { start: 42, speaker: 'Oren', text: 'Is this the one where you time how long people stay in the shop while the kettle boils?' },
-  { start: 96, speaker: 'Mara', text: 'Exactly that. If they are still looking around when it clicks off, the shop is working.' },
-  { start: 185, speaker: 'Mara', text: 'So, mornings. Most of our customers come in before nine, and they are in no hurry at all.' },
-  { start: 318, speaker: 'Oren', text: 'Which changes everything about the layout. You are designing for wandering, not for finding.' },
-  { start: 470, speaker: 'Mara', text: 'Right. The first shelf is the one with no prices on it, just things to pick up and hold.' },
-  { start: 640, speaker: 'Oren', text: 'Let us talk about the website, because it does the same job before anyone walks through the door.' },
-  { start: 812, speaker: 'Mara', text: 'The site has one long page, slow photos, and the opening hours in big type at the very top.' },
-  { start: 1010, speaker: 'Oren', text: 'And it loads in under a second on the bus, which is where people actually look at it.' },
-  { start: 1210, speaker: 'Mara', text: 'What did we get wrong? We opened at ten for a whole year because that is what shops do.' },
+const SAMPLE_TRANSCRIPT = [
+  {
+    start: 0,
+    speaker: 'Mara',
+    text: 'Welcome back to Field Notes on Making. Before we start, I have to tell you about the kettle test.',
+  },
+  {
+    start: 42,
+    speaker: 'Oren',
+    text: 'Is this the one where you time how long people stay in the shop while the kettle boils?',
+  },
+  {
+    start: 96,
+    speaker: 'Mara',
+    text: 'Exactly that. If they are still looking around when it clicks off, the shop is working.',
+  },
+  {
+    start: 185,
+    speaker: 'Mara',
+    text: 'So, mornings. Most of our customers come in before nine, and they are in no hurry at all.',
+  },
+  {
+    start: 318,
+    speaker: 'Oren',
+    text: 'Which changes everything about the layout. You are designing for wandering, not for finding.',
+  },
+  {
+    start: 470,
+    speaker: 'Mara',
+    text: 'Right. The first shelf is the one with no prices on it, just things to pick up and hold.',
+  },
+  {
+    start: 640,
+    speaker: 'Oren',
+    text: 'Let us talk about the website, because it does the same job before anyone walks through the door.',
+  },
+  {
+    start: 812,
+    speaker: 'Mara',
+    text: 'The site has one long page, slow photos, and the opening hours in big type at the very top.',
+  },
+  {
+    start: 1010,
+    speaker: 'Oren',
+    text: 'And it loads in under a second on the bus, which is where people actually look at it.',
+  },
+  {
+    start: 1210,
+    speaker: 'Mara',
+    text: 'What did we get wrong? We opened at ten for a whole year because that is what shops do.',
+  },
   { start: 1460, speaker: 'Oren', text: 'Meanwhile the street was full of people at eight with nowhere to go.' },
-  { start: 1795, speaker: 'Mara', text: 'A listener asks how to price the small repair jobs. My answer: never below the time it takes to say yes.' },
+  {
+    start: 1795,
+    speaker: 'Mara',
+    text: 'A listener asks how to price the small repair jobs. My answer: never below the time it takes to say yes.',
+  },
   { start: 2040, speaker: 'Oren', text: 'Put a floor on it and say so on the page. People respect a clear number.' },
-  { start: 2290, speaker: 'Mara', text: 'One thing to try this week: open thirty minutes earlier and count who comes in.' },
+  {
+    start: 2290,
+    speaker: 'Mara',
+    text: 'One thing to try this week: open thirty minutes earlier and count who comes in.',
+  },
   { start: 2410, speaker: 'Oren', text: 'And tell us what happens. That is it from us, see you next week.' },
 ];
 
@@ -110,26 +109,26 @@ const PLAY_EVENT = 'cg-podcast-player:play';
 const MOTION = '(prefers-reduced-motion: reduce)';
 const MAX_BARS = 112;
 
-const clock = (sec: number) => {
+const clock = (sec) => {
   const t = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
   const h = Math.floor(t / 3600);
   const m = Math.floor((t % 3600) / 60);
   const s = t % 60;
   return (h > 0 ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
 };
-const spoken = (sec: number) => {
+const spoken = (sec) => {
   const t = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
   const h = Math.floor(t / 3600);
   const m = Math.floor((t % 3600) / 60);
   const s = t % 60;
-  const parts: string[] = [];
+  const parts = [];
   if (h) parts.push(h + (h === 1 ? ' hour' : ' hours'));
   if (m) parts.push(m + (m === 1 ? ' minute' : ' minutes'));
   if (s || parts.length === 0) parts.push(s + (s === 1 ? ' second' : ' seconds'));
   return parts.join(' ');
 };
 /** Index of the last item that starts at or before t (items sorted by start), -1 if none. */
-const activeIndex = (items: { start: number }[], t: number) => {
+const activeIndex = (items, t) => {
   let at = -1;
   for (let i = 0; i < items.length; i++) {
     if ((items[i]?.start ?? Infinity) <= t + 0.001) at = i;
@@ -138,10 +137,10 @@ const activeIndex = (items: { start: number }[], t: number) => {
   return at;
 };
 /** Downsample to at most \`max\` bars by taking each bucket's peak, then normalise to 0–1. */
-const toBars = (peaks: number[], max: number) => {
+const toBars = (peaks, max) => {
   const clean = peaks.map((p) => (Number.isFinite(p) ? Math.max(0, Math.abs(p)) : 0));
   const n = Math.min(clean.length, max);
-  const out: number[] = [];
+  const out = [];
   for (let i = 0; i < n; i++) {
     const a = Math.floor((i * clean.length) / n);
     const b = Math.max(a + 1, Math.floor(((i + 1) * clean.length) / n));
@@ -153,8 +152,19 @@ const toBars = (peaks: number[], max: number) => {
   return top > 0 ? out.map((v) => v / top) : out;
 };
 
-const ICON = { viewBox: '0 0 24 24', width: 20, height: 20, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
+const ICON = {
+  viewBox: '0 0 24 24',
+  width: 20,
+  height: 20,
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+};
 
+/** @param {Record<string, any>} props */
 export default function PodcastPlayer({
   eyebrow = 'Sample episode',
   show = 'Field Notes on Making',
@@ -176,7 +186,7 @@ export default function PodcastPlayer({
   accent = '#F08A50',
   decoration = 'default',
   className = '',
-}: PodcastPlayerProps) {
+}) {
   const uid = useId();
   const titleId = uid + '-title';
   const seekId = uid + '-seek';
@@ -184,28 +194,42 @@ export default function PodcastPlayer({
   const noteId = uid + '-note';
   const trId = uid + '-tr';
 
-  const lines = useMemo(() => transcript.filter((l) => l.text.trim() !== '').slice().sort((a, b) => a.start - b.start), [transcript]);
-  const chaps = useMemo(() => chapters.filter((c) => c.title.trim() !== '').slice().sort((a, b) => a.start - b.start), [chapters]);
+  const lines = useMemo(
+    () =>
+      transcript
+        .filter((l) => l.text.trim() !== '')
+        .slice()
+        .sort((a, b) => a.start - b.start),
+    [transcript],
+  );
+  const chaps = useMemo(
+    () =>
+      chapters
+        .filter((c) => c.title.trim() !== '')
+        .slice()
+        .sort((a, b) => a.start - b.start),
+    [chapters],
+  );
   const bars = useMemo(() => toBars(peaks, MAX_BARS), [peaks]);
   const speedList = speeds.length ? speeds : [1];
 
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [rate, setRate] = useState(speedList.includes(1) ? 1 : speedList[0] ?? 1);
+  const [rate, setRate] = useState(speedList.includes(1) ? 1 : (speedList[0] ?? 1));
   // Media facts are stored with the src they belong to, so a new src starts clean without an effect.
-  const [media, setMedia] = useState<{ src: string; dur: number } | null>(null);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [media, setMedia] = useState(null);
+  const [failedSrc, setFailedSrc] = useState(null);
   const [follow, setFollow] = useState(true);
   const [rover, setRover] = useState(0);
   const [reduced, setReduced] = useState(false);
 
-  const rootRef = useRef<HTMLElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const waveRef = useRef<HTMLDivElement>(null);
-  const ghostTextRef = useRef<HTMLSpanElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLOListElement>(null);
-  const lineRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const rootRef = useRef(null);
+  const audioRef = useRef(null);
+  const waveRef = useRef(null);
+  const ghostTextRef = useRef(null);
+  const boxRef = useRef(null);
+  const listRef = useRef(null);
+  const lineRefs = useRef([]);
   const engaged = useRef(false);
 
   const hasSrc = !!src;
@@ -223,7 +247,7 @@ export default function PodcastPlayer({
     const a = audioRef.current;
     return a && hasAudio && Number.isFinite(a.currentTime) ? a.currentTime : time;
   };
-  const paint = (t: number) => {
+  const paint = (t) => {
     rootRef.current?.style.setProperty('--pp-p', String(dur > 0 ? Math.min(1, Math.max(0, t / dur)) : 0));
   };
 
@@ -238,8 +262,8 @@ export default function PodcastPlayer({
 
   // One player at a time across every instance on the page.
   useEffect(() => {
-    const onOther = (e: Event) => {
-      const other: unknown = e instanceof CustomEvent ? e.detail : null;
+    const onOther = (e) => {
+      const other = e instanceof CustomEvent ? e.detail : null;
       const own = audioRef.current;
       if (own && other !== own && !own.paused) own.pause();
     };
@@ -319,7 +343,7 @@ export default function PodcastPlayer({
     return () => a?.pause();
   }, []);
 
-  const seek = (to: number) => {
+  const seek = (to) => {
     const t = Math.max(0, dur > 0 ? Math.min(dur, to) : to);
     engaged.current = true;
     const a = audioRef.current;
@@ -344,24 +368,24 @@ export default function PodcastPlayer({
     } else a.pause();
   };
 
-  const onTimeUpdate = (e: SyntheticEvent<HTMLAudioElement>) => {
+  const onTimeUpdate = (e) => {
     const t = e.currentTarget.currentTime;
     // The label and the transcript need whole seconds: render at most once a second.
     if (Math.floor(t) !== Math.floor(time)) setTime(t);
     if (reduced || !playing) paint(t);
   };
-  const onMeta = (e: SyntheticEvent<HTMLAudioElement>) => {
+  const onMeta = (e) => {
     const d = e.currentTarget.duration;
     if (src && Number.isFinite(d) && d > 0) setMedia({ src, dur: d });
   };
-  const onPlay = (e: SyntheticEvent<HTMLAudioElement>) => {
+  const onPlay = (e) => {
     setPlaying(true);
     window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: e.currentTarget }));
   };
 
-  const onSeekKey = (e: KeyboardEvent<HTMLInputElement>) => {
-    const steps: Record<string, number> = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -30, PageUp: 30 };
-    let to: number | null = null;
+  const onSeekKey = (e) => {
+    const steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -30, PageUp: 30 };
+    let to = null;
     const step = steps[e.key];
     if (step !== undefined) to = exactTime() + step;
     else if (e.key === 'Home') to = 0;
@@ -372,7 +396,7 @@ export default function PodcastPlayer({
   };
 
   // Hover preview on the waveform (mouse and pen): CSS variable and text through refs, no re-render.
-  const onWaveMove = (e: PointerEvent<HTMLDivElement>) => {
+  const onWaveMove = (e) => {
     const w = waveRef.current;
     if (!w || e.pointerType === 'touch' || dur <= 0) return;
     const r = w.getBoundingClientRect();
@@ -388,13 +412,14 @@ export default function PodcastPlayer({
   const stopFollowing = () => {
     if (follow) setFollow(false);
   };
-  const reveal = (el: HTMLElement | null | undefined) => {
+  const reveal = (el) => {
     const box = boxRef.current;
     if (!box || !el) return;
     if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop - 8;
-    else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight + 8;
+    else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight)
+      box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight + 8;
   };
-  const onLinesKey = (e: KeyboardEvent<HTMLOListElement>) => {
+  const onLinesKey = (e) => {
     const n = lines.length;
     if (!n) return;
     const di = e.target instanceof HTMLElement ? e.target.getAttribute('data-i') : null;
@@ -412,39 +437,60 @@ export default function PodcastPlayer({
     b?.focus({ preventScroll: true });
     reveal(b?.parentElement);
   };
-  const pickLine = (i: number) => {
+  const pickLine = (i) => {
     const l = lines[i];
     if (!l) return;
     setRover(i);
     setFollow(true);
     seek(l.start);
   };
-  const pickChapter = (c: PodcastChapter) => {
+  const pickChapter = (c) => {
     setFollow(true);
     seek(c.start);
   };
 
-  const vars = { '--pp-accent-prop': accent, minHeight: height } as CSSProperties;
+  const vars = { '--pp-accent-prop': accent, minHeight: height };
   const nowChapter = chapAt >= 0 ? chaps[chapAt] : undefined;
   const W = Math.max(1, bars.length) * 4;
   const barRects = bars.map((v, i) => {
     const h = 6 + v * 88;
-    return <rect key={i} x={i * 4 + 0.7} y={50 - h / 2} width={2.6} height={h} />;
+    return <rect key={i} x={i * 4 + 0.7} y={50 - h / 2} width={2.6} height={h} rx={1.3} />;
   });
   const wave = (
-    <svg className="cg-pp__svg" viewBox={'0 0 ' + W + ' 100'} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg
+      className="cg-pp__svg"
+      viewBox={'0 0 ' + W + ' 100'}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
       {bars.length ? barRects : <rect x={0} y={49} width={W} height={2} />}
     </svg>
   );
 
   return (
-    <section ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-decoration={decoration} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
+    <section
+      ref={rootRef}
+      className={'cg-pp ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      data-playing={playing || undefined}
+      style={vars}
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : show || 'Podcast episode'}
+    >
       <div className="cg-pp__glow" aria-hidden="true" />
       <div className="cg-pp__inner">
         <header className="cg-pp__head">
           <div className="cg-pp__cover" aria-hidden={cover ? undefined : true}>
             {cover ? (
-              <img className="cg-pp__img" src={cover} alt={show ? 'Cover of ' + show : ''} loading="lazy" decoding="async" />
+              <img
+                className="cg-pp__img"
+                src={cover}
+                alt={show ? 'Cover of ' + show : ''}
+                loading="lazy"
+                decoding="async"
+              />
             ) : (
               <span className="cg-pp__art">
                 <span className="cg-pp__rings" />
@@ -496,7 +542,13 @@ export default function PodcastPlayer({
             />
           )}
           <div className="cg-pp__top">
-            <button type="button" className="cg-pp__play" onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
+            <button
+              type="button"
+              className="cg-pp__play"
+              onClick={toggle}
+              disabled={!hasAudio}
+              aria-describedby={hasAudio ? undefined : noteId}
+            >
               {playing ? (
                 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
                   <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
@@ -531,7 +583,14 @@ export default function PodcastPlayer({
             <div className="cg-pp__layer cg-pp__layer--played">{wave}</div>
             {dur > 0 &&
               chaps.map((c, i) =>
-                c.start > 0 && c.start < dur ? <span key={i} className="cg-pp__tick" style={{ left: (c.start / dur) * 100 + '%' }} aria-hidden="true" /> : null,
+                c.start > 0 && c.start < dur ? (
+                  <span
+                    key={i}
+                    className="cg-pp__tick"
+                    style={{ left: (c.start / dur) * 100 + '%' }}
+                    aria-hidden="true"
+                  />
+                ) : null,
               )}
             <span className="cg-pp__head-line" aria-hidden="true" />
             <span className="cg-pp__ghost" aria-hidden="true">
@@ -556,14 +615,26 @@ export default function PodcastPlayer({
           </div>
 
           <div className="cg-pp__controls">
-            <button type="button" className="cg-pp__btn" onClick={() => seek(exactTime() - 15)} disabled={dur <= 0} aria-label="Back 15 seconds">
+            <button
+              type="button"
+              className="cg-pp__btn"
+              onClick={() => seek(exactTime() - 15)}
+              disabled={dur <= 0}
+              aria-label="Back 15 seconds"
+            >
               <svg {...ICON}>
                 <path d="M4 12a8 8 0 1 0 2.6-5.9" />
                 <path d="M4 3.5V8h4.5" />
               </svg>
               <span aria-hidden="true">15</span>
             </button>
-            <button type="button" className="cg-pp__btn" onClick={() => seek(exactTime() + 30)} disabled={dur <= 0} aria-label="Forward 30 seconds">
+            <button
+              type="button"
+              className="cg-pp__btn"
+              onClick={() => seek(exactTime() + 30)}
+              disabled={dur <= 0}
+              aria-label="Forward 30 seconds"
+            >
               <span aria-hidden="true">30</span>
               <svg {...ICON}>
                 <path d="M20 12a8 8 0 1 1-2.6-5.9" />
@@ -574,7 +645,13 @@ export default function PodcastPlayer({
               <label htmlFor={speedId} className="cg-pp__speed-label">
                 Speed
               </label>
-              <select id={speedId} className="cg-pp__select" value={rate} onChange={(e) => setRate(Number(e.target.value))} disabled={!hasAudio}>
+              <select
+                id={speedId}
+                className="cg-pp__select"
+                value={rate}
+                onChange={(e) => setRate(Number(e.target.value))}
+                disabled={!hasAudio}
+              >
                 {speedList.map((s) => (
                   <option key={s} value={s}>
                     {s + '×'}
@@ -604,7 +681,12 @@ export default function PodcastPlayer({
               <ol className="cg-pp__chap-list">
                 {chaps.map((c, i) => (
                   <li key={i}>
-                    <button type="button" className="cg-pp__chap" aria-current={i === chapAt ? 'true' : undefined} onClick={() => pickChapter(c)}>
+                    <button
+                      type="button"
+                      className="cg-pp__chap"
+                      aria-current={i === chapAt ? 'true' : undefined}
+                      onClick={() => pickChapter(c)}
+                    >
                       <span className="cg-pp__chap-n" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
@@ -623,7 +705,12 @@ export default function PodcastPlayer({
                 Transcript
               </h3>
               {lines.length > 0 && (
-                <button type="button" className="cg-pp__follow" aria-pressed={follow} onClick={() => setFollow((f) => !f)}>
+                <button
+                  type="button"
+                  className="cg-pp__follow"
+                  aria-pressed={follow}
+                  onClick={() => setFollow((f) => !f)}
+                >
                   <span className="cg-pp__follow-box" aria-hidden="true" />
                   Follow playback
                 </button>
@@ -643,7 +730,11 @@ export default function PodcastPlayer({
               >
                 <ol ref={listRef} className="cg-pp__lines" aria-labelledby={trId} onKeyDown={onLinesKey}>
                   {lines.map((l, i) => (
-                    <li key={i} className="cg-pp__line" data-state={i === lineAt ? 'now' : i < lineAt ? 'past' : undefined}>
+                    <li
+                      key={i}
+                      className="cg-pp__line"
+                      data-state={i === lineAt ? 'now' : i < lineAt ? 'past' : undefined}
+                    >
                       <button
                         type="button"
                         ref={(el) => {
@@ -666,7 +757,9 @@ export default function PodcastPlayer({
                 </ol>
               </div>
             )}
-            {lines.length > 0 && <p className="cg-pp__hint">Up and Down arrows move through the lines. Enter jumps there.</p>}
+            {lines.length > 0 && (
+              <p className="cg-pp__hint">Up and Down arrows move through the lines. Enter jumps there.</p>
+            )}
           </div>
         </div>
       </div>

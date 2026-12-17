@@ -90,6 +90,10 @@ var e=`.cg-pp {
   border-radius: 22px;
   background: var(--pp-art);
   container-type: inline-size;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.35),
+    0 30px 54px -26px rgb(0 0 0 / 0.65),
+    0 12px 24px -16px color-mix(in oklab, var(--pp-accent) 45%, transparent);
 }
 @container (min-width: 640px) {
   .cg-pp__cover {
@@ -115,6 +119,21 @@ var e=`.cg-pp {
 }
 .cg-pp[data-decoration='none'] .cg-pp__art {
   background: color-mix(in oklab, var(--pp-accent) 22%, var(--pp-art));
+}
+.cg-pp__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, color-mix(in oklab, white 22%, transparent) 0%, transparent 36%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.cg-pp__art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, white 10%, transparent), inset 0 -40px 50px -30px rgb(0 0 0 / 0.55);
+  pointer-events: none;
 }
 .cg-pp__rings {
   position: absolute;
@@ -213,6 +232,7 @@ var e=`.cg-pp {
 
 /* The deck */
 .cg-pp__deck {
+  position: relative;
   display: grid;
   gap: 18px;
   padding: clamp(18px, 3cqi, 32px);
@@ -220,7 +240,10 @@ var e=`.cg-pp {
   border-radius: 28px;
   background: var(--pp-card);
   color: var(--pp-card-fg);
-  box-shadow: 0 40px 100px -60px rgb(0 0 0 / 0.7);
+  box-shadow:
+    0 2px 5px rgb(0 0 0 / 0.3),
+    0 50px 110px -56px rgb(0 0 0 / 0.78),
+    inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
 }
 .cg-pp__top {
   display: flex;
@@ -237,17 +260,25 @@ var e=`.cg-pp {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--pp-accent);
+  background: radial-gradient(circle at 32% 26%, color-mix(in oklab, white 32%, var(--pp-accent)), var(--pp-accent) 68%);
   color: var(--pp-on-accent);
   cursor: pointer;
-  box-shadow: 0 0 0 0 color-mix(in oklab, var(--pp-accent) 30%, transparent);
+  box-shadow:
+    0 0 0 0 color-mix(in oklab, var(--pp-accent) 30%, transparent),
+    0 2px 4px rgb(0 0 0 / 0.3),
+    0 16px 30px -14px color-mix(in oklab, var(--pp-accent) 65%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 30%, transparent);
   transition: transform 0.25s var(--pp-ease), box-shadow 0.4s ease;
 }
 .cg-pp__play:hover:not(:disabled) {
-  transform: scale(1.05);
+  transform: scale(1.06) translateY(-1px);
 }
 .cg-pp[data-playing] .cg-pp__play {
-  box-shadow: 0 0 0 9px color-mix(in oklab, var(--pp-accent) 24%, transparent);
+  box-shadow:
+    0 0 0 9px color-mix(in oklab, var(--pp-accent) 24%, transparent),
+    0 2px 4px rgb(0 0 0 / 0.3),
+    0 16px 30px -14px color-mix(in oklab, var(--pp-accent) 65%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 30%, transparent);
 }
 .cg-pp__play:focus-visible {
   outline: 3px solid var(--pp-focus);
@@ -311,7 +342,11 @@ var e=`.cg-pp {
   margin-top: 26px;
   overflow-x: clip;
   overflow-clip-margin: 12px;
-  border-radius: 6px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--pp-card-fg) 7%, var(--pp-card)), color-mix(in oklab, var(--pp-card-fg) 2.5%, var(--pp-card)));
+  box-shadow:
+    inset 0 2px 10px rgb(0 0 0 / 0.3),
+    inset 0 -1px 0 color-mix(in oklab, white 7%, transparent);
   touch-action: pan-y;
 }
 .cg-pp__wave:has(.cg-pp__seek:focus-visible) {
@@ -329,6 +364,7 @@ var e=`.cg-pp {
 .cg-pp__layer--played {
   fill: var(--pp-played);
   clip-path: inset(0 calc((1 - var(--pp-p, 0)) * 100%) 0 0);
+  filter: drop-shadow(0 0 7px color-mix(in oklab, var(--pp-played) 65%, transparent));
 }
 .cg-pp__svg {
   display: block;
@@ -374,7 +410,10 @@ var e=`.cg-pp {
   height: 14px;
   border-radius: 50%;
   background: var(--pp-card-fg);
-  box-shadow: 0 0 0 3px var(--pp-card);
+  box-shadow:
+    0 0 0 3px var(--pp-card),
+    0 3px 8px rgb(0 0 0 / 0.4),
+    0 0 0 6px color-mix(in oklab, var(--pp-accent) 30%, transparent);
 }
 .cg-pp__ghost {
   transform: translateX(calc(var(--pp-h, 0) * 100%));
@@ -445,12 +484,15 @@ var e=`.cg-pp {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 .cg-pp__btn:hover:not(:disabled),
 .cg-pp__follow:hover,
 .cg-pp__select:hover:not(:disabled) {
   background: color-mix(in oklab, var(--pp-card-fg) 8%, var(--pp-card));
+  box-shadow: 0 8px 18px -12px rgb(0 0 0 / 0.5);
+  transform: translateY(-1px);
 }
 .cg-pp__btn:focus-visible,
 .cg-pp__select:focus-visible,
@@ -564,6 +606,9 @@ var e=`.cg-pp {
 .cg-pp__chap[aria-current='true']::before {
   transform: scaleY(1);
 }
+.cg-pp__chap[aria-current='true'] {
+  background: color-mix(in oklab, var(--pp-accent) 9%, transparent);
+}
 .cg-pp__chap:hover {
   background: color-mix(in oklab, var(--pp-fg) 5%, transparent);
 }
@@ -572,8 +617,20 @@ var e=`.cg-pp {
   outline-offset: -3px;
 }
 .cg-pp__chap-n {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--pp-card-fg) 8%, var(--pp-card));
   color: var(--pp-muted);
   font: 600 12px/1.3 var(--pp-mono);
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.cg-pp__chap[aria-current='true'] .cg-pp__chap-n {
+  background: var(--pp-accent);
+  color: var(--pp-on-accent);
+  box-shadow: 0 6px 14px -8px color-mix(in oklab, var(--pp-accent) 70%, transparent);
 }
 .cg-pp__chap-title {
   font-size: 15px;
@@ -633,6 +690,9 @@ var e=`.cg-pp {
   border-radius: 20px;
   background: var(--pp-card);
   color: var(--pp-card-fg);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.22),
+    0 30px 60px -36px rgb(0 0 0 / 0.6);
 }
 .cg-pp__lines {
   margin: 0;
@@ -699,7 +759,12 @@ var e=`.cg-pp {
   min-width: 0;
 }
 .cg-pp__speaker {
-  font-size: 13px;
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--pp-accent) 16%, transparent);
+  color: var(--pp-mark);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
@@ -744,17 +809,25 @@ var e=`.cg-pp {
   .cg-pp__follow,
   .cg-pp__chap,
   .cg-pp__chap::before,
+  .cg-pp__chap-n,
   .cg-pp__line-btn {
     transition: none;
   }
   .cg-pp__play:hover:not(:disabled) {
     transform: none;
   }
+  .cg-pp__btn:hover:not(:disabled),
+  .cg-pp__follow:hover,
+  .cg-pp__select:hover:not(:disabled) {
+    transform: none;
+  }
 }
 
 @media (forced-colors: active) {
   .cg-pp__glow,
-  .cg-pp__rings {
+  .cg-pp__rings,
+  .cg-pp__art::after,
+  .cg-pp__art::before {
     display: none;
   }
   .cg-pp__deck,
@@ -766,6 +839,25 @@ var e=`.cg-pp {
   }
   .cg-pp__cover {
     border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .cg-pp__wave {
+    background: Canvas;
+    box-shadow: none;
+    border: 1px solid CanvasText;
+  }
+  .cg-pp__chap-n {
+    border: 1px solid ButtonText;
+    background: Canvas;
+  }
+  .cg-pp__chap[aria-current='true'] .cg-pp__chap-n {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .cg-pp__speaker {
+    border: 1px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
   }
   .cg-pp__play {
     border: 2px solid ButtonText;
@@ -789,6 +881,7 @@ var e=`.cg-pp {
   }
   .cg-pp__layer--played {
     fill: Highlight;
+    filter: none;
   }
   .cg-pp__tick,
   .cg-pp__head-line::before,
