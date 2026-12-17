@@ -26,7 +26,7 @@ function page(html, head, route) {
     `<meta property="og:image" content="${SITE}/codergallery-social.png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="CoderGallery React components with the blue Kinetic Knot" />`,
+    `<meta property="og:image:alt" content="CoderGallery React components" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:image" content="${SITE}/codergallery-social.png" />`,
   ].filter(Boolean).join('\n    ');
@@ -41,12 +41,14 @@ function page(html, head, route) {
 const fileFor = (route) => (route === '/' ? 'index.html' : `${route.slice(1)}.html`);
 
 const list = routes();
+const indexed = [];
 let failures = 0;
 for (const route of list) {
   try {
     const { html, head } = await render(route);
     if (!head) throw new Error('page did not call useSeo');
     if (head.path !== route) throw new Error(`canonical ${head.path} != route ${route}`);
+    if (!head.noindex) indexed.push(route);
     const out = path.join(DIST, fileFor(route));
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, page(html, head, route));
@@ -103,7 +105,7 @@ fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(await catalog
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(
   path.join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed
     .map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`,
 );

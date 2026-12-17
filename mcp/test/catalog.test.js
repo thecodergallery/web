@@ -9,6 +9,8 @@ import { createServer } from '../src/tools.js';
 const json = name => JSON.parse(fs.readFileSync(new URL('../../dist/r/' + name + '.json', import.meta.url), 'utf8'));
 
 test('every variant installs all local files next to its entry point', () => {
+  const published = JSON.parse(fs.readFileSync(new URL('../../src/registry/published.json', import.meta.url)));
+  assert.deepEqual(json('catalog').components.map(c => c.slug).sort(), published.sort());
   const { items } = json('registry');
   assert.equal(items.length, json('catalog').components.length * 4);
   for (const { name } of items) {
@@ -39,7 +41,7 @@ test('the built catalog serves search aliases, limits and component props', asyn
   assert.match(search.description, /100/);
   for (const [query, slug] of Object.entries({ carousel: 'carousel', slider: 'carousel', modal: 'modal', dialog: 'modal' })) {
     const result = await client.callTool({ name: 'search_components', arguments: { query } });
-    assert.ok(result.content[0].text.includes('slug: ' + slug + ','), query);
+    assert.equal(result.content[0].text.includes('slug: ' + slug + ','), catalog.components.some(c => c.slug === slug), query);
   }
   for (const { slug, props } of catalog.components) {
     const result = await client.callTool({ name: 'get_component', arguments: { slug } });
@@ -62,17 +64,20 @@ test('page requests get a section plan, templates only on request, and theming i
   assert.match(client.getInstructions(), /--cg-font-display/);
   const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
 
+  const visible = slug => catalog.components.some(c => c.slug === slug);
+  const browse = await call('search_components', { limit: 100 });
+  for (const { slug } of catalog.components.slice(0, 100)) assert.ok(browse.includes('slug: ' + slug + ','), slug);
   const page = await call('search_components', { query: 'landing page for a yoga studio' });
-  for (const slug of ['morphing-navbar', 'video-hero', 'faq-stack', 'wordmark-footer']) assert.ok(page.includes(slug), slug);
-  assert.ok(!page.includes('-template'), 'no templates in a page plan');
+  for (const slug of ['morphing-navbar', 'video-hero', 'faq-stack', 'wordmark-footer']) assert.equal(page.includes(slug), visible(slug), slug);
+  if (page.includes('Build the page from')) assert.ok(!page.includes('-template'), 'no templates in a page plan');
   assert.ok(!page.includes('not-found-page'));
 
   const hero = await call('search_components', { query: 'hero' });
-  assert.ok(!hero.includes('Templates'), 'templates hidden by default');
+  if (catalog.components.some(c => c.category !== 'Templates')) assert.ok(!hero.includes('Templates'), 'templates hidden by default');
   const tpl = await call('search_components', { query: 'dental template' });
   assert.ok(tpl.includes('dental-clinic-template'));
 
   const theming = await call('get_theming');
   for (const v of ['--cg-bg', '--cg-fg', '--cg-card-fg', '--cg-accent', '--cg-ink', '--cg-paper', '--cg-hero-shade', '--cg-font-display', '--cg-font-body']) assert.ok(theming.includes(v), v);
-  assert.match(await call('get_component', { slug: 'stats-band' }), /## Theming[\s\S]*:root/);
+  assert.match(await call('get_component', { slug: catalog.components.find(c => c.props.some(p => p.name === 'CSS variables')).slug }), /## Theming[\s\S]*:root/);
 });

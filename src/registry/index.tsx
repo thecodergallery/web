@@ -1,3 +1,4 @@
+import publishedSlugs from './published.json';
 import { BONE, SAGE, AMBER, MINT, panels } from './demoData';
 import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductRevealDemo, TimelineDemo, NavbarDemo, HowItWorksDemo, TemplateDemo, CookieDemo, AnnouncementDemo } from './Demos';
 import Carousel from './components/Carousel.jsx';
@@ -4142,8 +4143,6 @@ ${v.lines.map((l: string) => `    ${JSON.stringify(l)},`).join('\n')}
   },
 };
 
-export const categories: string[] = meta.categories;
-
 /* A page template imports its sections as './Name'. Installed with shadcn, every component gets its own
    folder (components/Name/Name.jsx), so the code people copy points one folder up: '../Name/Name'. */
 const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
@@ -4152,7 +4151,7 @@ export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
 const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
-export const registry: RegistryItem[] = meta.items.map((m) => {
+export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
   if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
@@ -4164,7 +4163,14 @@ export const registry: RegistryItem[] = meta.items.map((m) => {
   };
 });
 
-export const getItem = (slug: string) => registry.find((r) => r.slug === slug);
+// Discovery is curated. Direct routes and template dependencies need the full inventory.
+const published = new Set(publishedSlugs);
+const showAll = import.meta.env.DEV && import.meta.env.VITE_SHOW_ALL === '1';
+export const registry = allComponents.filter(({ slug }) => showAll || published.has(slug));
+export const categories = meta.categories.filter((name) => registry.some((item) => item.category === name));
+export const isVisible = (slug: string) => registry.some((item) => item.slug === slug);
+
+export const getItem = (slug: string) => allComponents.find((r) => r.slug === slug);
 
 export const SITE_URL = 'https://codergallery.com';
 
@@ -4188,7 +4194,7 @@ export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
   // Tailwind flavours have no stylesheet, unless the file still imports one (the SaaS template does).
   const needsCss = f.styling === 'css' || code.includes(`'./${css}'`);
   const styles = needsCss ? await raw[`/src/registry/components/${css}`]?.() : undefined;
-  const uses = sectionFiles(code).map((file) => registry.find((r) => r.file === file)?.slug)
+  const uses = sectionFiles(code).map((file) => allComponents.find((r) => r.file === file)?.slug)
     .filter((slug): slug is string => Boolean(slug));
   // Next.js (App Router) needs 'use client' for anything with hooks; Vite and others ignore it. Matches scripts/build-registry.mjs.
   const files = [{ name, code: withUseClient(linkSections(code)) }];
@@ -4204,7 +4210,7 @@ export function aiPrompt(item: RegistryItem, { files: list, uses }: ComponentSou
   const files = list.map((x) => `--- ${x.name} ---\n${x.code.trim()}`).join('\n\n');
   const where = list.length > 1 ? `these ${list.length} files exactly as written, next to each other` : 'this file exactly as written';
   if (uses.length) {
-    const sections = uses.map((slug) => registry.find((r) => r.slug === slug)).filter((r): r is RegistryItem => Boolean(r));
+    const sections = uses.map((slug) => allComponents.find((r) => r.slug === slug)).filter((r): r is RegistryItem => Boolean(r));
     return `Add the "${item.name}" page from CoderGallery (${SITE_URL}/components/${item.slug}) to my project.
 
 What it is: ${item.tagline}

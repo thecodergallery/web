@@ -125,11 +125,12 @@ function ComponentDetail({ slug }: { slug: string }) {
     item ? `${item.name}: free animated React component | CoderGallery` : 'Component not found | CoderGallery',
     item ? `${item.tagline} Copy-paste React code, live controls and one-command install.` : '',
     `/components/${slug}`,
+    !item || !registry.includes(item),
   );
 
   const index = registry.findIndex((r) => r.slug === slug);
   const next = registry[(index + 1) % registry.length];
-  const prev = registry[(index - 1 + registry.length) % registry.length];
+  const prev = registry[(Math.max(0, index) - 1 + registry.length) % registry.length];
   const usage = useMemo(() => (item ? item.usage(values, item.defaults) : ''), [item, values]);
   const { source, failed, retry } = useComponentSource(item, flavor);
   const files = source?.files ?? [];
@@ -212,7 +213,7 @@ function ComponentDetail({ slug }: { slug: string }) {
             <button type="button" onClick={openBrowse} className="lib-browse lg:!hidden">
               <LayoutList size={14} /> All {registry.length}
             </button>
-            <span className="meta mr-1 hidden sm:inline">No. {pad(index + 1)}</span>
+            <span className="meta mr-1 hidden sm:inline">{index < 0 ? 'Unpublished' : 'No. ' + pad(index + 1)}</span>
             <Link to={`/components/${prev.slug}`} className="lib-icon-btn" title={`Previous: ${prev.name}`} aria-label={`Previous: ${prev.name}`}>
               <ChevronLeft size={16} />
             </Link>

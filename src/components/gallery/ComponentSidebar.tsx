@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BookOpen, Palette, Terminal, Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
 import { searchComponents } from '@/lib/componentSearch';
-import { categories, registry } from '@/registry';
+import { categories, isVisible, registry } from '@/registry';
 import { useFavorites } from '@/lib/favorites';
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -26,7 +26,7 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
   const [room, setRoom] = useState('All');
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const { favs } = useFavorites();
+  const favs = useFavorites().favs.filter(isVisible);
   const { pathname, search } = useLocation();
 
   useEffect(() => {

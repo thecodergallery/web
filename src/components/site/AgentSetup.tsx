@@ -46,7 +46,8 @@ export function AgentSetup() {
   const [flavor] = useFlavor();
   const language = flavor.lang === 'ts' ? 'TypeScript' : 'JavaScript';
   const styling = flavor.styling === 'tw' ? 'Tailwind' : 'CSS';
-  const prompt = `Add CoderGallery’s Odometer Pricing to my page using ${language} and ${styling}.`;
+  const example = registry.find((item) => item.slug === 'odometer-pricing') ?? registry[0];
+  const prompt = `Add CoderGallery’s ${example.name} to my page using ${language} and ${styling}.`;
 
   return (
     <section className="agent-setup gallery-width" aria-labelledby="agent-heading" id="use-with-ai">
@@ -154,8 +155,8 @@ export function AgentSetup() {
                 <code>{prompt}</code>
                 <CopyButton className="agent-copy" text={prompt} srLabel="Copy example prompt" />
               </div>
-              <Link to="/components/odometer-pricing?tab=code" className="agent-result">
-                <FileCode2 size={15} /> OdometerPricing.{flavor.lang === 'ts' ? 'tsx' : 'jsx'}{' '}
+              <Link to={`/components/${example.slug}?tab=code`} className="agent-result">
+                <FileCode2 size={15} /> {example.file}.{flavor.lang === 'ts' ? 'tsx' : 'jsx'}{' '}
                 <ArrowUpRight size={14} />
               </Link>
             </div>

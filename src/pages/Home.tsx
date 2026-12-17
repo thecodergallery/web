@@ -24,7 +24,7 @@ import {
   Terminal,
   WandSparkles,
 } from 'lucide-react';
-import { aiPrompt, getItem, installCommand, registry } from '@/registry';
+import { aiPrompt, getItem, isVisible, installCommand, registry } from '@/registry';
 import KineticKnot from '@/registry/components/KineticKnot.jsx';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
 import { pad } from '@/components/gallery/cardUtils';
@@ -49,7 +49,7 @@ const selections = [
   ['silk-current', 'elastic-letters', 'card-stack', 'tactile-keys'],
   ['split-flap', 'wave-lines', 'tilt-card', 'scramble-text'],
   ['kinetic-knot', 'terminal', 'liquid-gradient', 'dock'],
-];
+].map((group) => group.filter(isVisible)).filter((group) => group.length);
 const rooms = [
   { name: 'Backgrounds', slug: 'aurora', icon: Palette },
   { name: 'Text Animations', slug: 'rotating-text', icon: Type },
@@ -57,7 +57,10 @@ const rooms = [
   { name: 'Scroll & Cursor', slug: 'velocity-marquee', icon: MousePointer2 },
   { name: 'Sections', slug: 'departure-board-hero', icon: Layers },
   { name: 'Templates', slug: 'dental-clinic-template', icon: LayoutTemplate },
-];
+].flatMap((room) => {
+  const sample = registry.find((item) => item.category === room.name);
+  return sample ? [{ ...room, slug: isVisible(room.slug) ? room.slug : sample.slug }] : [];
+});
 
 function Sculpture({ color, speed, onColor, onPause }: {
   color: string;
@@ -99,6 +102,7 @@ function Sculpture({ color, speed, onColor, onPause }: {
 function Featured() {
   const [flavor] = useFlavor();
   const [page, setPage] = useState(0);
+  if (!selections.length) return null;
   const turn = (step: number) => setPage((p) => (p + step + selections.length) % selections.length);
   return (
     <section className="featured gallery-width" aria-labelledby="featured-heading">
@@ -157,9 +161,10 @@ const recent = [
   { slug: 'silk-current', icon: Waves },
   { slug: 'announcement-bar', icon: Megaphone },
   { slug: 'video-hero', icon: Video },
-];
+].filter(({ slug }) => isVisible(slug));
 
 function RecentlyAdded() {
+  if (!recent.length) return null;
   return (
     <section className="recent gallery-width" aria-labelledby="recent-heading">
       <h2 id="recent-heading"><Sparkles size={18} /> Recently added</h2>
@@ -176,6 +181,7 @@ function RecentlyAdded() {
 
 function Collection() {
   const [selected, select] = useState(0);
+  if (rooms.length < 2) return null;
   const room = rooms[selected];
   const sample = getItem(room.slug)!;
   return (
@@ -216,9 +222,10 @@ const templates = [
   ['agency-template', 'Showcase selected work, services and your team.'],
   ['saas-template', 'Show your product in action with interactive pricing.'],
   ['portfolio-template', 'Share selected work, experience and writing in one place.'],
-];
+].filter(([slug]) => isVisible(slug));
 
 function Templates() {
+  if (!templates.length) return null;
   const count = registry.filter((item) => item.category === 'Templates').length;
   return (
     <section className="gallery-width template-showcase" aria-labelledby="templates-heading">
@@ -362,13 +369,14 @@ export default function Home() {
     `Explore ${registry.length} free React components, sections and templates. Customise live previews, copy the code or install with the shadcn CLI.`,
     '/',
   );
-  const knot = getItem('kinetic-knot')!;
+  const showKnot = isVisible('kinetic-knot');
+  const spotlight = showKnot ? getItem('kinetic-knot')! : registry[0];
   const [flavor] = useFlavor();
-  const command = installCommand(knot.slug, flavor);
+  const command = installCommand(spotlight.slug, flavor);
   const [color, setColor] = useState(materials[0][1]);
   const [paused, setPaused] = useState(false);
   const speed = paused ? 0 : 0.85;
-  const { source, failed, retry } = useComponentSource(knot, flavor);
+  const { source, failed, retry } = useComponentSource(spotlight, flavor);
   const lessons = courseIndex.reduce((n, c) => n + lessonCount(c), 0);
   return (
     <div className="gallery-home" id="top">
@@ -392,7 +400,14 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <Sculpture color={color} speed={speed} onColor={setColor} onPause={() => setPaused(!paused)} />
+        {showKnot ? (
+          <Sculpture color={color} speed={speed} onColor={setColor} onPause={() => setPaused(!paused)} />
+        ) : (
+          <Link className="showpiece" to={'/components/' + spotlight.slug}>
+            <div className="tile"><CardPreview item={spotlight} /></div>
+            <h3>{spotlight.name} <ArrowUpRight className="inline" size={18} /></h3>
+          </Link>
+        )}
       </section>
 
       <Featured />
@@ -400,15 +415,15 @@ export default function Home() {
       <Templates />
       <Collection />
       <AgentSetup />
-      <FlapStudio />
+      {isVisible('split-flap') && <FlapStudio />}
 
       <section className="gallery-width studio-row">
         <div>
           <div className="studio-icon">
             <Terminal size={22} />
           </div>
-          <h2 className="gallery-title">Install Kinetic Knot.</h2>
-          <p>Bring the sculpture at the top of this page into your app with one command or an AI prompt.</p>
+          <h2 className="gallery-title">Install {spotlight.name}.</h2>
+          <p>Add {spotlight.name} to your app with one command or an AI prompt.</p>
           <div className="command-box">
             <code>{command}</code>
             <CopyButton text={command} srLabel="Copy install command" className="nav-icon" />
@@ -416,7 +431,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-5">
             {source && (
               <CopyButton
-                text={aiPrompt(knot, source, flavor, { ...knot.defaults, color, speed })}
+                text={aiPrompt(spotlight, source, flavor, showKnot ? { ...spotlight.defaults, color, speed } : spotlight.defaults)}
                 label="Copy prompt for AI"
                 icon={<WandSparkles size={16} />}
                 className="h-link text-sm"
