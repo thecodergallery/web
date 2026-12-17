@@ -3,13 +3,23 @@ import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductR
 import Carousel from './components/Carousel.jsx';
 import Modal from './components/Modal.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
+import PollCard from './components/PollCard.jsx';
+import ProductTour from './components/ProductTour.jsx';
+import CodeDiff from './components/CodeDiff.jsx';
+import OnboardingChecklist from './components/OnboardingChecklist.jsx';
+import MoodboardCanvas from './components/MoodboardCanvas.jsx';
+import ReadingProgressToc from './components/ReadingProgressToc.jsx';
+import ProductConfigurator from './components/ProductConfigurator.jsx';
+import PodcastPlayer from './components/PodcastPlayer.jsx';
+import CareersBoard from './components/CareersBoard.jsx';
+import EventSchedule from './components/EventSchedule.jsx';
+import VideoTestimonials from './components/VideoTestimonials.jsx';
+import HorizontalShowcase from './components/HorizontalShowcase.jsx';
+import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
 import UsagePricing from './components/UsagePricing.jsx';
 import WaitlistHero from './components/WaitlistHero.jsx';
 import PromptHero from './components/PromptHero.jsx';
-import VideoTestimonials from './components/VideoTestimonials.jsx';
-import HorizontalShowcase from './components/HorizontalShowcase.jsx';
-import GlobeReach from './components/GlobeReach.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
 import LensReveal from './components/LensReveal.jsx';
 import LightRays from './components/LightRays.jsx';
@@ -669,134 +679,6 @@ export function Board() {
   ]}
 />`,
   },
-  'globe-reach': {
-    section: true,
-    fullBleed: true,
-    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#E66BFF' },
-    controls: [
-      { prop: 'title', type: 'text', label: 'Headline' },
-      { prop: 'autoRotate', type: 'toggle', label: 'Turn by itself' },
-      { prop: 'rotateSpeed', type: 'range', label: 'Turn speed (°/s)', min: 0, max: 30, step: 1 },
-      ...sectionCommon,
-    ],
-    props: [
-      ['eyebrow', 'string', "'Sample network'", 'Small line above the headline.'],
-      ['title', 'string', "'Close to every customer, wherever they are.'", 'The headline (h2). Also names the section.'],
-      ['text', 'string', '—', 'Paragraph under the headline.'],
-      ['cities', 'GlobeCity[]', 'sample set', 'Cities: { id, name, lat, lon, note? }. The built-in ten are sample data.'],
-      ['routes', 'GlobeRoute[]', 'sample set', 'Arcs by city id: { from, to, label? }. Unknown ids and loops are skipped.'],
-      ['listTitle', 'string', "'Cities'", 'Heading of the city list.'],
-      ['routesTitle', 'string', "'Routes'", 'Heading of the route list.'],
-      ['dataNote', 'string', "'Sample cities and routes, for illustration only.'", 'Small note under the lists. Empty hides it.'],
-      ['emptyText', 'string', "'No cities yet.'", 'Shown when there are no cities.'],
-      ['autoRotate', 'boolean', 'true', 'Turn slowly by itself. Stops while the globe has focus, while a city is highlighted and for a moment after a drag or key press.'],
-      ['rotateSpeed', 'number', '6', 'Degrees per second of the slow turn.'],
-      ['defaultPaused', 'boolean', 'false', 'Start with the turn and the travelling arcs paused.'],
-      ['initialLon', 'number', '20', 'Longitude facing the viewer at first.'],
-      ['initialLat', 'number', '18', 'Latitude facing the viewer at first (-60 to 60).'],
-      ['globeLabel', 'string', "'Globe'", 'Accessible name of the globe (a slider whose value text says where it is centred).'],
-      ['hint', 'string', "'Drag the globe or use the arrow keys to turn it. Home resets the view.'", 'Visible instructions under the globe, also its description.'],
-      ['pauseLabel', 'string', "'Pause globe animation'", 'Accessible name of the pause button.'],
-      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#E66BFF', 'dark'),
-      common,
-    ],
-    preview: (v) => (
-      <SectionDemo v={v}>
-        <GlobeReach {...v} height="100%" />
-      </SectionDemo>
-    ),
-    usage: (v, d) => `import GlobeReach from './GlobeReach';
-
-<GlobeReach${changed(v, d)}
-  cities={[
-    { id: 'ber', name: 'Berlin', lat: 52.52, lon: 13.4, note: 'Office' },
-    { id: 'tor', name: 'Toronto', lat: 43.65, lon: -79.38 },
-  ]}
-  routes={[{ from: 'ber', to: 'tor', label: '42 ms' }]}
-  dataNote=""
-/>`,
-  },
-  'horizontal-showcase': {
-    section: true,
-    fullBleed: true,
-    defaults: { title: 'Projects we are proud to put our name on.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#EAD2A4' },
-    controls: [
-      { prop: 'title', type: 'text', label: 'Headline' },
-      { prop: 'allLabel', type: 'text', label: 'Link to all work' },
-      { prop: 'scrollHint', type: 'text', label: 'Scroll cue' },
-      ...sectionCommon,
-    ],
-    props: [
-      ['eyebrow', 'string', "'Selected work (sample)'", 'Small line above the headline.'],
-      ['title', 'string', "'Projects we are proud to put our name on.'", 'The headline (h2). Also names the section.'],
-      ['text', 'string', '—', 'Paragraph next to the headline.'],
-      ['projects', 'ShowcaseProject[]', 'sample set', 'Cards: { title, tag?, year?, image?, imageAlt?, href? }. Without an image a card shows a numbered gradient; with href the whole card is a link. The built-in six are sample data.'],
-      ['allLabel', 'string', "'All projects'", 'Text of the link to all work. Empty hides it.'],
-      ['allHref', 'string', "'#'", 'Where that link goes.'],
-      ['scrollHint', 'string', "'Scroll'", 'Small cue next to the progress bar while the reel is pinned.'],
-      ['emptyText', 'string', "'No projects yet.'", 'Shown when there are no projects.'],
-      ['height', 'string', "'100svh'", "Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height."],
-      ['scrollContainer', 'RefObject<HTMLElement>', 'found by itself', 'The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used.'],
-      ...themeRowsWith('#EAD2A4', 'dark'),
-      common,
-    ],
-    preview: (v) => (
-      <SectionDemo v={v}>
-        <HorizontalShowcase {...v} />
-      </SectionDemo>
-    ),
-    usage: (v, d) => `import HorizontalShowcase from './HorizontalShowcase';
-
-{/* Sticky needs every ancestor up to the scrolling element to have overflow visible:
-    overflow: hidden on a wrapper stops the reel from pinning (use overflow: clip instead). */}
-<HorizontalShowcase${changed(v, d)}
-  projects={[
-    { title: 'Your project', tag: 'Brand identity', year: 2026, image: '/work/one.jpg', href: '/work/one' },
-    { title: 'Another project', tag: 'Website', year: 2025, href: '/work/two' },
-  ]}
-/>`,
-  },
-  'video-testimonials': {
-    section: true,
-    fullBleed: true,
-    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#F26BE8' },
-    controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      ...sectionCommon,
-    ],
-    props: [
-      ['eyebrow', 'string', "'Sample video testimonials'", 'Small line above the heading.'],
-      ['title', 'string', "'Heard it from them, not from us.'", 'The heading (h2). Also names the section landmark.'],
-      ['text', 'string', '—', 'The paragraph under the heading.'],
-      ['items', 'VideoTestimonial[]', 'sample set', 'Each { name, role?, quote, transcript?, poster?, src?, captions?: { src, lang?, label? }, duration?, sample? }. With src the frame is a "Play testimonial from …" button; without it the frame is a quote card with no play button. The quote is always shown under the frame and the transcript under "Read transcript", so the wall works without video. The built-in items are invented people with no video, tagged Sample.'],
-      ['emptyText', 'string', "'No testimonials yet.'", 'Shown when items is empty.'],
-      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#F26BE8', 'dark'),
-      common,
-    ],
-    preview: (v) => (
-      <SectionDemo v={v}>
-        <VideoTestimonials {...v} height="100%" />
-      </SectionDemo>
-    ),
-    usage: (v, d) => `import VideoTestimonials from './VideoTestimonials';
-
-<VideoTestimonials${changed(v, d)}
-  items={[
-    {
-      name: 'Your customer',
-      role: 'What they do',
-      quote: 'The line that sums up their video.',
-      transcript: 'Every word they say in the video.',
-      poster: '/films/customer.jpg',
-      src: '/films/customer.mp4',
-      captions: { src: '/films/customer.vtt', lang: 'en' },
-      duration: '1:12',
-    },
-  ]}
-/>`,
-  },
   'prompt-hero': {
     section: true,
     fullBleed: true,
@@ -990,6 +872,603 @@ export function Board() {
   incidents={[
     { id: 'i1', title: 'Slow API responses', impact: 'degraded', start: '2026-12-16T08:12:00Z', services: ['api'], state: 'Monitoring' },
   ]}
+/>`,
+  },
+  'globe-reach': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#E66BFF' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'autoRotate', type: 'toggle', label: 'Turn by itself' },
+      { prop: 'rotateSpeed', type: 'range', label: 'Turn speed (°/s)', min: 0, max: 30, step: 1 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample network'", 'Small line above the headline.'],
+      ['title', 'string', "'Close to every customer, wherever they are.'", 'The headline (h2). Also names the section.'],
+      ['text', 'string', '—', 'Paragraph under the headline.'],
+      ['cities', 'GlobeCity[]', 'sample set', 'Cities: { id, name, lat, lon, note? }. The built-in ten are sample data.'],
+      ['routes', 'GlobeRoute[]', 'sample set', 'Arcs by city id: { from, to, label? }. Unknown ids and loops are skipped.'],
+      ['listTitle', 'string', "'Cities'", 'Heading of the city list.'],
+      ['routesTitle', 'string', "'Routes'", 'Heading of the route list.'],
+      ['dataNote', 'string', "'Sample cities and routes, for illustration only.'", 'Small note under the lists. Empty hides it.'],
+      ['emptyText', 'string', "'No cities yet.'", 'Shown when there are no cities.'],
+      ['autoRotate', 'boolean', 'true', 'Turn slowly by itself. Stops while the globe has focus, while a city is highlighted and for a moment after a drag or key press.'],
+      ['rotateSpeed', 'number', '6', 'Degrees per second of the slow turn.'],
+      ['defaultPaused', 'boolean', 'false', 'Start with the turn and the travelling arcs paused.'],
+      ['initialLon', 'number', '20', 'Longitude facing the viewer at first.'],
+      ['initialLat', 'number', '18', 'Latitude facing the viewer at first (-60 to 60).'],
+      ['globeLabel', 'string', "'Globe'", 'Accessible name of the globe (a slider whose value text says where it is centred).'],
+      ['hint', 'string', "'Drag the globe or use the arrow keys to turn it. Home resets the view.'", 'Visible instructions under the globe, also its description.'],
+      ['pauseLabel', 'string', "'Pause globe animation'", 'Accessible name of the pause button.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#E66BFF', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <GlobeReach {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import GlobeReach from './GlobeReach';
+
+<GlobeReach${changed(v, d)}
+  cities={[
+    { id: 'ber', name: 'Berlin', lat: 52.52, lon: 13.4, note: 'Office' },
+    { id: 'tor', name: 'Toronto', lat: 43.65, lon: -79.38 },
+  ]}
+  routes={[{ from: 'ber', to: 'tor', label: '42 ms' }]}
+  dataNote=""
+/>`,
+  },
+  'horizontal-showcase': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Projects we are proud to put our name on.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#EAD2A4' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Headline' },
+      { prop: 'allLabel', type: 'text', label: 'Link to all work' },
+      { prop: 'scrollHint', type: 'text', label: 'Scroll cue' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Selected work (sample)'", 'Small line above the headline.'],
+      ['title', 'string', "'Projects we are proud to put our name on.'", 'The headline (h2). Also names the section.'],
+      ['text', 'string', '—', 'Paragraph next to the headline.'],
+      ['projects', 'ShowcaseProject[]', 'sample set', 'Cards: { title, tag?, year?, image?, imageAlt?, href? }. Without an image a card shows a numbered gradient; with href the whole card is a link. The built-in six are sample data.'],
+      ['allLabel', 'string', "'All projects'", 'Text of the link to all work. Empty hides it.'],
+      ['allHref', 'string', "'#'", 'Where that link goes.'],
+      ['scrollHint', 'string', "'Scroll'", 'Small cue next to the progress bar while the reel is pinned.'],
+      ['emptyText', 'string', "'No projects yet.'", 'Shown when there are no projects.'],
+      ['height', 'string', "'100svh'", "Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height."],
+      ['scrollContainer', 'RefObject<HTMLElement>', 'found by itself', 'The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used.'],
+      ...themeRowsWith('#EAD2A4', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <HorizontalShowcase {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import HorizontalShowcase from './HorizontalShowcase';
+
+{/* Sticky needs every ancestor up to the scrolling element to have overflow visible:
+    overflow: hidden on a wrapper stops the reel from pinning (use overflow: clip instead). */}
+<HorizontalShowcase${changed(v, d)}
+  projects={[
+    { title: 'Your project', tag: 'Brand identity', year: 2026, image: '/work/one.jpg', href: '/work/one' },
+    { title: 'Another project', tag: 'Website', year: 2025, href: '/work/two' },
+  ]}
+/>`,
+  },
+  'video-testimonials': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#F26BE8' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample video testimonials'", 'Small line above the heading.'],
+      ['title', 'string', "'Heard it from them, not from us.'", 'The heading (h2). Also names the section landmark.'],
+      ['text', 'string', '—', 'The paragraph under the heading.'],
+      ['items', 'VideoTestimonial[]', 'sample set', 'Each { name, role?, quote, transcript?, poster?, src?, captions?: { src, lang?, label? }, duration?, sample? }. With src the frame is a "Play testimonial from …" button; without it the frame is a quote card with no play button. The quote is always shown under the frame and the transcript under "Read transcript", so the wall works without video. The built-in items are invented people with no video, tagged Sample.'],
+      ['emptyText', 'string', "'No testimonials yet.'", 'Shown when items is empty.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#F26BE8', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <VideoTestimonials {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import VideoTestimonials from './VideoTestimonials';
+
+<VideoTestimonials${changed(v, d)}
+  items={[
+    {
+      name: 'Your customer',
+      role: 'What they do',
+      quote: 'The line that sums up their video.',
+      transcript: 'Every word they say in the video.',
+      poster: '/films/customer.jpg',
+      src: '/films/customer.mp4',
+      captions: { src: '/films/customer.vtt', lang: 'en' },
+      duration: '1:12',
+    },
+  ]}
+/>`,
+  },
+  'event-schedule': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#7C86FF', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
+      { prop: 'timeZone', type: 'select', label: 'Time zone', options: ['UTC', 'Europe/Lisbon', 'America/New_York', 'Asia/Kolkata'] },
+      { prop: 'locale', type: 'select', label: 'Locale', options: ['en-GB', 'en-US', 'de-DE'] },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['title', 'string', "'Programme'", 'The heading (also names the section landmark and the day tabs).'],
+      ['eyebrow', 'string', "sample event name, else 'Schedule'", 'Small label above the heading. Empty string hides it.'],
+      ['description', 'string', 'a sample line with the sample sessions', 'Line under the heading.'],
+      ['note', 'string', "'Sample data' with the sample sessions", 'Pill next to the eyebrow. Empty hides it.'],
+      ['sessions', 'ScheduleSession[]', '20 sample sessions over 3 days', "{ id, title, start, end?, track?, room?, speakers?: { name, role? }[], description?, kind?: 'session' | 'break' }. start/end are ISO date-times with an offset. Breaks can't be starred and hide while a filter is on."],
+      ['tracks', 'ScheduleTrack[]', '4 sample tracks', '{ id, name } in display order. Each track gets its own shape and colour; unknown ids used by sessions are added by id.'],
+      ['days', 'ScheduleDay[]', 'the days that have sessions', "{ date: 'YYYY-MM-DD', label? } in order, e.g. to show an empty day or name a day 'Workshops'."],
+      ['timeZone', 'string', "'UTC'", 'Time zone for printing times and splitting sessions into days. Fixed, so server and client print the same text.'],
+      ['locale', 'string', "'en-GB'", 'Fixed locale for dates and times.'],
+      ['now', 'string', '—', 'ISO date-time treated as now: draws the Now line and marks sessions on now / ended. The component never reads the clock.'],
+      ['starred', 'string[]', '—', 'Starred session ids (controlled).'],
+      ['defaultStarred', 'string[]', '[]', 'Starred ids at first render (uncontrolled).'],
+      ['onStarChange', '(starred: string[], change: { id, starred }) => void', '—', 'Called on every star toggle with the new list.'],
+      ['defaultDay', 'string', "day of now, else the first day", "'YYYY-MM-DD' of the tab to open first."],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#7C86FF'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glows.'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <EventSchedule {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import EventSchedule from './EventSchedule';
+
+<EventSchedule${changed(v, d)}
+  timeZone="Europe/Lisbon"
+  tracks={[{ id: 'main', name: 'Main stage' }, { id: 'lab', name: 'Lab' }]}
+  sessions={[
+    { id: 'key', title: 'Opening keynote', start: '2027-06-08T09:15:00+01:00', end: '2027-06-08T10:00:00+01:00', track: 'main', room: 'Hall A', speakers: [{ name: 'Ada Okonkwo' }] },
+    { id: 'lunch', title: 'Lunch', start: '2027-06-08T12:00:00+01:00', end: '2027-06-08T13:00:00+01:00', kind: 'break' },
+  ]}
+  onStarChange={(ids) => localStorage.setItem('my-schedule', JSON.stringify(ids))}
+/>`,
+  },
+  'careers-board': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Come build with us', applyLabel: 'Apply for this role', theme: 'dark', accent: '#22B07D', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
+      { prop: 'applyLabel', type: 'text', label: 'Apply link text' },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['title', 'string', "'Come build with us'", 'The heading (also names the section landmark).'],
+      ['eyebrow', 'string', "sample company, else 'Careers'", 'Small label above the heading. Empty string hides it.'],
+      ['description', 'string', 'a sample line with the sample roles', 'Line under the heading.'],
+      ['note', 'string', "'Sample data' with the sample roles", 'Pill next to the eyebrow. Empty hides it.'],
+      ['roles', 'CareersRole[]', '8 sample roles', "{ id, title, team, location, workplace?: 'remote' | 'hybrid' | 'onsite', type?, salary?, summary?, responsibilities?: string[], href? }. Without href the role says applications open soon."],
+      ['teams', 'CareersTeam[]', '4 sample teams', '{ name, blurb? } for team order and the line beside each team. Teams used by roles but not listed are added after.'],
+      ['openApplicationHref', 'string', '—', 'Link for people who see no fitting role (shown under the list, in the no-results state and when there are no roles).'],
+      ['applyLabel', 'string', "'Apply for this role'", "Text of each role's apply link (the role title is added for screen readers)."],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#22B07D'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and lines.'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <CareersBoard {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import CareersBoard from './CareersBoard';
+
+<CareersBoard${changed(v, d)}
+  teams={[{ name: 'Engineering', blurb: 'Builds the product.' }]}
+  roles={[
+    { id: 'fe', title: 'Frontend Engineer', team: 'Engineering', location: 'Berlin', workplace: 'hybrid', type: 'Full-time', summary: 'Own the web app.', responsibilities: ['Build features in React'], href: '/jobs/frontend' },
+    { id: 'pd', title: 'Product Designer', team: 'Design', location: 'Remote', workplace: 'remote', href: '/jobs/designer' },
+  ]}
+  openApplicationHref="/jobs/open"
+/>`,
+  },
+  'podcast-player': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Designing for slow mornings', theme: 'dark', accent: '#F08A50', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Episode title' },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample episode'", 'Small pill above the show name. Empty hides it.'],
+      ['show', 'string', "'Field Notes on Making'", 'Show name (also printed on the drawn cover).'],
+      ['episode', 'string', "'Episode 18'", 'Episode label.'],
+      ['title', 'string', '—', 'Episode title (also names the section landmark).'],
+      ['people', 'string', '—', 'Hosts and guests line.'],
+      ['description', 'string', '—', 'Short episode description.'],
+      ['date', 'string', '—', "Display date as plain text, e.g. 'March 4, 2026', so server and client print the same."],
+      ['cover', 'string', '—', 'Cover image URL. Without one the cover is drawn with CSS.'],
+      ['src', 'string', '—', 'Audio file. Plays only when the visitor presses play (no autoplay). Without one the player says "Audio not available" and chapters and transcript still work.'],
+      ['duration', 'number', 'last chapter or line + 60 s', 'Length in seconds, used until the audio reports its own (and when there is no audio).'],
+      ['peaks', 'number[]', 'sample peaks', 'Waveform peaks 0–1, any length; downsampled to at most 112 bars and normalised.'],
+      ['chapters', '{ start, title }[]', '6 sample chapters', 'Start in seconds. Clickable to seek; the current one is marked and shown as ticks on the waveform.'],
+      ['transcript', '{ start, speaker?, text }[]', '15 sample lines', 'Start in seconds. The current line lights up and follows playback inside its own scroll box; scrolling the box stops following until "Follow playback" is pressed.'],
+      ['speeds', 'number[]', '[0.75, 1, 1.25, 1.5, 1.75, 2]', 'Choices in the native speed select.'],
+      ['unavailableText', 'string', "'Audio not available in this sample…'", 'Message shown when there is no src.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#F08A50'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and the cover rings.'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <PodcastPlayer {...v} height="100%" />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import PodcastPlayer from './PodcastPlayer';
+
+<PodcastPlayer${changed(v, d)}
+  show="The Workshop"
+  episode="Episode 7"
+  title="How we price small jobs"
+  src="/audio/episode-7.mp3"
+  duration={2460}
+  peaks={peaks} // e.g. from audiowaveform or wavesurfer's exported peaks
+  chapters={[
+    { start: 0, title: 'Intro' },
+    { start: 312, title: 'The minimum charge' },
+  ]}
+  transcript={[
+    { start: 0, speaker: 'Mara', text: 'Welcome back to the workshop.' },
+    { start: 14, speaker: 'Oren', text: 'Today: pricing the small jobs.' },
+  ]}
+/>`,
+  },
+  'product-configurator': {
+    section: true,
+    fullBleed: true,
+    defaults: { name: 'Halden table lamp', basePrice: 189, currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#D99BC6', decoration: 'default' },
+    controls: [
+      { prop: 'name', type: 'text', label: 'Product name' },
+      { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
+      { prop: 'locale', type: 'select', label: 'Number format', options: ['en-US', 'en-GB', 'de-DE', 'en-IN', 'fr-CA'] },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample product' with the sample groups", 'Pill above the name. Empty hides it.'],
+      ['name', 'string', "'Halden table lamp'", 'Product name (also names the section landmark).'],
+      ['text', 'string', '—', 'Paragraph under the name.'],
+      ['basePrice', 'number', '189', 'Price before options.'],
+      ['groups', 'ConfigGroup[]', 'sample shade, material, size', "{ id, label, display?: 'swatch' | 'tile' | 'size', options: { id, name, price?, swatch?, detail?, soldOut?, reason?, look? }[] }. Each group is a native fieldset/legend radio group; names are always shown, never colour alone. soldOut options stay visible, disabled, with the reason linked by aria-describedby. look = { shade?, base?, trim?, finish?: 'matte' | 'wood' | 'metal' | 'stone', scale? } drives the drawn lamp. The built-in groups are sample prices."],
+      ['defaultSelection', 'Record<string, string>', 'middle size with the sample', 'Starting option id per group; sold-out or unknown ids fall back to the first in-stock option.'],
+      ['currency', 'string', "'USD'", 'ISO 4217 code.'],
+      ['locale', 'string', "'en-US'", 'Fixed locale for prices, so server and client print the same text.'],
+      ['note', 'string', 'sample-prices note with the sample', 'Small print under the button. Empty hides it.'],
+      ['addLabel', 'string', "'Add to cart'", 'Button text (the total is appended).'],
+      ['onChange', '(selection, price) => void', '—', 'Called on every change with the selection and the priceFor() result.'],
+      ['onAddToCart', '(selection, price) => void | Promise', '—', 'Called by the button. Return a promise for an "Adding…" state; a rejection shows an error. Without it the demo says no cart is connected.'],
+      ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
+      ...themeRowsWith('#D99BC6'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner wash and the wall glow.'],
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <ProductConfigurator {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import ProductConfigurator, { priceFor } from './ProductConfigurator';
+
+<ProductConfigurator${changed(v, d)}
+  name="Field lamp"
+  basePrice={149}
+  groups={[
+    { id: 'shade', label: 'Shade colour', display: 'swatch', options: [
+      { id: 'moss', name: 'Moss', swatch: '#6f7f5a', look: { shade: '#6f7f5a' } },
+      { id: 'sand', name: 'Sand', swatch: '#d9c7a3', price: 10, look: { shade: '#d9c7a3' } },
+    ] },
+    { id: 'size', label: 'Size', display: 'size', options: [
+      { id: 'm', name: 'Medium', detail: '42 cm tall', look: { scale: 0.87 } },
+      { id: 'l', name: 'Large', detail: '55 cm tall', price: 60, soldOut: true, reason: 'Back in April', look: { scale: 1 } },
+    ] },
+  ]}
+  onAddToCart={(selection, price) => cart.add({ sku: 'field-lamp', selection, total: price.total })}
+/>
+
+// The same maths without the UI:
+// priceFor({ shade: 'sand', size: 'm' }, groups, 149) -> { total: 159, lines: [...], complete: true, missing: [], unavailable: [] }`,
+  },
+  'reading-progress-toc': {
+    section: true,
+    fullBleed: true,
+    defaults: { title: 'Designing pages people finish reading', tocTitle: 'On this page', progress: 'ring', theme: 'dark', accent: '#D6A33A' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Article title' },
+      { prop: 'tocTitle', type: 'text', label: 'Contents heading' },
+      { prop: 'progress', type: 'select', label: 'Progress', options: ['ring', 'bar'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['eyebrow', 'string', "'Sample text'", 'Small line above the title.'],
+      ['title', 'string', "'Designing pages people finish reading'", 'Article title (h2). Also names the article and the contents navigation.'],
+      ['intro', 'string', 'sample line', 'Lead paragraph under the title. Empty hides it.'],
+      ['sections', 'TocSection[]', 'sample article', 'Each { heading, key?, label?, paragraphs?: string[], content?: ReactNode }. key (or the heading) becomes the anchor, prefixed with an id from useId so two articles never clash; duplicates get -2, -3. label is a shorter name for the contents. The built-in six sections are sample text.'],
+      ['tocTitle', 'string', "'On this page'", 'Heading of the contents, and the label of the folded bar on narrow layouts.'],
+      ['progress', "'ring' | 'bar'", "'ring'", 'How reading progress shows beside the contents on wide layouts. Narrow layouts always show a thin bar under the folded contents.'],
+      ['stickyTop', 'number', '16', 'Gap in px between the top of the screen (or scrolling box) and the sticky contents. Raise it under a fixed header.'],
+      ['emptyText', 'string', "'Nothing to read here yet.'", 'Shown when sections is empty (the contents are hidden then).'],
+      ...themeRowsWith('#D6A33A', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <SectionDemo v={v}>
+        <ReadingProgressToc {...v} />
+      </SectionDemo>
+    ),
+    usage: (v, d) => `import ReadingProgressToc from './ReadingProgressToc';
+
+{/* Sticky needs every ancestor up to the scrolling element to have overflow visible
+    (overflow: hidden on a wrapper stops the contents from sticking; use overflow: clip). */}
+<ReadingProgressToc${changed(v, d)}
+  sections={[
+    { heading: 'Getting started', paragraphs: ['First paragraph…', 'Second paragraph…'] },
+    { heading: 'Configuration in depth', label: 'Configuration', paragraphs: ['…'] },
+    { key: 'faq', heading: 'Frequently asked questions', content: <MyFaq /> },
+  ]}
+/>`,
+  },
+  'moodboard-canvas': {
+    defaults: { title: 'Spring campaign moodboard', note: 'Sample board', height: 520, theme: 'dark', accent: '#B7BE6A' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Board name' },
+      { prop: 'note', type: 'text', label: 'Pill' },
+      { prop: 'height', type: 'range', label: 'Board height', min: 320, max: 760, step: 20 },
+      ...sectionCommon,
+    ],
+    props: [
+      ['title', 'string', "'Spring campaign moodboard'", 'Board name (h2). Also names the section and the board.'],
+      ['note', 'string', "'Sample board'", 'Small pill next to the title. Empty hides it.'],
+      ['cards', 'MoodboardCard[]', 'sample board', "Each { title, kind?: 'art' | 'note' | 'swatch' | 'type', text?, art?: 'arches' | 'waves' | 'sun' | 'dots' | 'bloom' | 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. Art is drawn with SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board."],
+      ['height', 'number', '520', 'Height of the board view in px (capped at 80svh).'],
+      ['minZoom', 'number', '0.25', 'Smallest zoom.'],
+      ['maxZoom', 'number', '2.5', 'Largest zoom.'],
+      ['emptyText', 'string', "'This board is empty. Pin some cards to get started.'", 'Shown when cards is empty.'],
+      ['help', 'string', 'how-to line', 'Line under the board explaining the controls. Empty hides it visually; it still describes the board to screen readers.'],
+      ...themeRowsWith('#B7BE6A', 'dark'),
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[620px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#ECEBE2' : '#0b0c0a' }}>
+        <div className="w-full max-w-[1100px]"><MoodboardCanvas {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import MoodboardCanvas from './MoodboardCanvas';
+
+<MoodboardCanvas${changed(v, d)}
+  cards={[
+    { kind: 'art', art: 'waves', tone: '#4F8A9A', title: 'Tidal lines', text: 'Calm rhythm' },
+    { kind: 'note', title: 'Brief', text: 'Warm, tactile, sunlit.' },
+    { kind: 'swatch', title: 'Clay', text: '#C8643B', tone: '#C8643B' },
+    { kind: 'type', title: 'Display type', x: 560, y: 80 },
+  ]}
+/>`,
+  },
+  'onboarding-checklist': {
+    defaults: { title: 'Set up your workspace', dismissible: 'complete', completeOnAction: true, theme: 'dark', accent: '#FFDD33', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'dismissible', type: 'select', label: 'Dismiss button', options: ['complete', 'always', 'never'] },
+      { prop: 'completeOnAction', type: 'toggle', label: 'Action marks step done' },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['steps', 'OnboardingStep[]', '5 sample steps', '{ id, title, description?, action?, href?, meta? }. description is the how-to shown when the step is open; action is the button text (a link when href is set); meta is a quiet label such as "2 min". The built-in steps are sample data.'],
+      ['completed', 'string[]', '—', 'Controlled list of done step ids. Use with onChange.'],
+      ['defaultCompleted', 'string[]', "[] (['workspace'] with the sample)", 'Done step ids at the start (uncontrolled).'],
+      ['onChange', '(ids: string[]) => void', '—', 'Called with the new list of done ids when a checkbox or an action changes it.'],
+      ['onAction', '(id: string) => void', '—', "Called when a step's action button is used. Optional: without it the button just marks the step done."],
+      ['completeOnAction', 'boolean', 'true', 'Mark a step done when its action is used.'],
+      ['autoAdvance', 'boolean', 'true', 'After ticking the open step, open the next step that is not done.'],
+      ['defaultOpen', 'string | null', 'first step not done', 'Step expanded at the start. null opens none.'],
+      ['dismissible', "'complete' | 'always' | 'never'", "'complete'", 'When the Dismiss button shows. Its space is kept, so nothing moves when it appears.'],
+      ['onDismiss', '() => void', '—', 'Called after the card fades out and hides.'],
+      ['eyebrow', 'string', "'Getting started'", 'Small label above the heading.'],
+      ['title', 'string', "'Set up your workspace'", 'Heading; also names the card landmark.'],
+      ['text', 'string', '—', 'Line under the heading.'],
+      ['completeTitle', 'string', "'You are all set'", 'Heading once every step is done.'],
+      ['completeText', 'string', '—', 'Line under the heading once every step is done.'],
+      ['note', 'string', "'Sample steps' with the sample", 'Pill next to the eyebrow. Empty hides it.'],
+      ['emptyText', 'string', "'No steps yet.'", 'Shown when steps is empty.'],
+      ...themeRowsWith('#FFDD33'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow, hairline and finish burst.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F6F3EA' : '#0d0c09' }}>
+        <OnboardingChecklist key={String(v.dismissible) + String(v.completeOnAction)} {...v} />
+      </div>
+    ),
+    usage: (v, d) => `import { useState } from 'react';
+import OnboardingChecklist from './OnboardingChecklist';
+
+const steps = [
+  { id: 'profile', title: 'Complete your profile', meta: '1 min', description: 'Add a photo and your role.', action: 'Edit profile', href: '/settings/profile' },
+  { id: 'invite', title: 'Invite your team', description: 'They get an email with a link.', action: 'Invite people' },
+  { id: 'project', title: 'Create a project', description: 'Start blank or from a template.', action: 'New project' },
+];
+
+export function GettingStarted() {
+  const [done, setDone] = useState([]);
+  return (
+    <OnboardingChecklist${changed(v, d)}
+      steps={steps}
+      completed={done}
+      onChange={setDone}
+      onAction={(id) => console.log('run', id)}
+      onDismiss={() => localStorage.setItem('onboarding-hidden', '1')}
+    />
+  );
+}`,
+  },
+  'code-diff': {
+    defaults: { defaultView: 'unified', context: 3, theme: 'dark', accent: '#3366FF', decoration: 'default' },
+    controls: [
+      { prop: 'defaultView', type: 'select', label: 'View', options: ['unified', 'split'] },
+      { prop: 'context', type: 'range', label: 'Context lines', min: 0, max: 6, step: 1 },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['before', 'string', 'sample code', 'The old version. With neither before nor after given, a labelled sample is shown.'],
+      ['after', 'string', 'sample code', 'The new version (what "Copy new version" copies).'],
+      ['filename', 'string', "'src/cart.js' with the sample", 'Shown in the header and used in the accessible names.'],
+      ['defaultView', "'unified' | 'split'", "'unified'", 'View shown first. Split falls back to one column when the component itself is narrower than 640 px.'],
+      ['onViewChange', "(view: 'unified' | 'split') => void", '—', 'Called when the view switch changes.'],
+      ['context', 'number', '3', 'Unchanged lines kept around each change; longer unchanged runs fold behind a "Show N unchanged lines" button.'],
+      ['maxHeight', 'number', '—', 'Height limit in px; longer diffs scroll inside.'],
+      ['beforeLabel', 'string', "'Before'", 'Column heading in split view.'],
+      ['afterLabel', 'string', "'After'", 'Column heading in split view.'],
+      ['note', 'string', "'Sample code' with the sample", 'Pill in the header. Empty hides it.'],
+      ['label', 'string', "'Changes to <filename>'", 'Accessible name of the code regions.'],
+      ...themeRowsWith('#3366FF'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and hairline.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F3F5F9' : '#07080b' }}>
+        <div className="w-full max-w-[860px]"><CodeDiff key={String(v.defaultView)} {...v} /></div>
+      </div>
+    ),
+    usage: (v, d) => `import CodeDiff, { diffLines } from './CodeDiff';
+
+<CodeDiff${changed(v, d)}
+  filename="src/price.ts"
+  before={oldSource}
+  after={newSource}
+/>
+
+// The same diff without the UI:
+// diffLines('a\\nb', 'a\\nc') -> [{ kind: 'same', text: 'a', oldNo: 1, newNo: 1 }, { kind: 'del', text: 'b', oldNo: 2, newNo: null }, { kind: 'add', text: 'c', oldNo: null, newNo: 2 }]`,
+  },
+  'product-tour': {
+    defaults: { title: 'Take the two-minute tour', startLabel: 'Start tour', theme: 'dark', accent: '#E8A598', decoration: 'default' },
+    controls: [
+      { prop: 'title', type: 'text', label: 'Heading' },
+      { prop: 'startLabel', type: 'text', label: 'Start button' },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['steps', 'TourStep[]', '5 sample steps', '{ target, title, body, placement? }. target is a key that matches a data-tour="…" attribute inside the tour\'s screen (looked up inside the component only). placement: auto | top | bottom | left | right, used on containers 560 px and wider; narrower ones place the popover below (or above). A key with no match centres the popover. The built-in steps are sample data.'],
+      ['children', 'ReactNode', 'sample dashboard', 'Your own screen. Mark the spots with data-tour="key". The built-in screen is a made-up dashboard labelled as sample.'],
+      ['autoStart', 'boolean', 'false', 'Start the tour after the first paint. Focus stays where the visitor is; Esc still ends it.'],
+      ['onStepChange', '(index: number, step: TourStep) => void', '—', 'Called each time a step opens.'],
+      ['onFinish', '(completed: boolean) => void', '—', 'Called when the tour ends: true after Finish on the last step, false after Skip or Esc.'],
+      ['eyebrow', 'string', "'Product tour'", 'Small label above the heading.'],
+      ['title', 'string', "'Take the two-minute tour'", 'Heading; also names the region.'],
+      ['text', 'string', "'A few quick stops around the screen below.'", 'Line under the heading.'],
+      ['note', 'string', "'Sample app'", 'Pill next to the eyebrow. Empty hides it.'],
+      ['startLabel', 'string', "'Start tour'", 'Text of the button that starts the tour.'],
+      ['emptyText', 'string', "'No tour steps yet.'", 'Shown instead of the Start button when steps is empty.'],
+      ...themeRowsWith('#E8A598'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glow and the spotlight halo.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[620px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F6F2F0' : '#0d0b0c' }}>
+        <div className="w-full max-w-[900px]">
+          <ProductTour {...v} />
+        </div>
+      </div>
+    ),
+    usage: (v, d) => `import ProductTour from './ProductTour';
+
+const steps = [
+  { target: 'search', title: 'Find anything', body: 'Search reports, people and settings.' },
+  { target: 'create', title: 'Start a report', body: 'Blank or from a template.', placement: 'left' },
+  { target: 'chart', title: 'Spot the trend', body: 'Weekly sign-ups for the range you pick.' },
+];
+
+<ProductTour${changed(v, d)}
+  steps={steps}
+  onFinish={(completed) => localStorage.setItem('tour-done', String(completed))}
+>
+  {/* your screen: any elements with matching data-tour keys */}
+  <AppScreen />
+</ProductTour>`,
+  },
+  'poll-card': {
+    defaults: { demoState: 'idle', closed: false, locale: 'en-US', theme: 'dark', accent: '#9B4DCA', decoration: 'default' },
+    controls: [
+      { prop: 'demoState', type: 'select', label: 'State', options: ['idle', 'loading', 'error', 'voted'] },
+      { prop: 'closed', type: 'toggle', label: 'Closed (results only)' },
+      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
+      ...sectionCommon,
+    ],
+    props: [
+      ['question', 'string', 'sample question', 'The question. It is the fieldset legend while voting, a heading on the results, and names the card.'],
+      ['options', 'PollOption[]', '4 sample options', '{ id, label }. 2 to 10 options; only the first 10 are used. The built-in poll is sample data.'],
+      ['counts', 'Record<string, number>', 'sample counts', 'Votes so far per option id. Missing ids count as 0.'],
+      ['onVote', '(optionId: string) => Promise<Record<string, number>>', '—', 'Send the vote and resolve with the new counts. While it runs the button is busy; if it rejects, an error message shows and the button reads Try again. Without it the vote is added to the counts locally.'],
+      ['defaultChoice', 'string', '—', 'Option picked at the start, and the marked vote with demoState="voted".'],
+      ['closed', 'boolean', 'false', 'Show the results only, with no voting.'],
+      ['locale', 'string', "'en-US'", 'Locale for numbers and percentages. Fixed, so server and client print the same text.'],
+      ['units', '[string, string]', "['vote', 'votes']", 'Singular and plural word after the counts.'],
+      ['demoState', "'idle' | 'loading' | 'error' | 'voted'", "'idle'", 'Start in a given state, for demos and docs (scenario pages cannot pass onVote).'],
+      ['eyebrow', 'string', "'Community poll'", 'Small label above the question. Empty hides it.'],
+      ['note', 'string', "'Sample data' with the sample", 'Pill next to the eyebrow. Empty hides it.'],
+      ['voteLabel', 'string', "'Vote'", 'Button text.'],
+      ['errorText', 'string', 'a short retry message', 'Shown when onVote rejects.'],
+      ['emptyText', 'string', "'This poll has no options yet.'", 'Shown when options is empty.'],
+      ...themeRowsWith('#9B4DCA'),
+      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow.'],
+      common,
+    ],
+    preview: (v) => (
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F5F2F7' : '#0d0b10' }}>
+        <PollCard key={String(v.demoState) + String(v.closed)} {...v} />
+      </div>
+    ),
+    usage: (v, d) => `import PollCard from './PollCard';
+
+const options = [
+  { id: 'tabs', label: 'Tabs' },
+  { id: 'spaces', label: 'Spaces' },
+];
+
+<PollCard${changed(v, d, ['demoState'])}
+  question="Tabs or spaces?"
+  options={options}
+  counts={{ tabs: 120, spaces: 98 }}
+  onVote={async (id) => {
+    const res = await fetch('/api/poll', { method: 'POST', body: JSON.stringify({ id }) });
+    if (!res.ok) throw new Error('Vote failed');
+    return res.json(); // { tabs: 121, spaces: 98 }
+  }}
 />`,
   },
   'command-palette': {
@@ -3672,7 +4151,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["status-board","usage-pricing","waitlist-hero","prompt-hero","video-testimonials","horizontal-showcase","globe-reach","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
 export const registry: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
