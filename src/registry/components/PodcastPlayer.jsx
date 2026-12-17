@@ -454,7 +454,7 @@ export default function PodcastPlayer({
   const W = Math.max(1, bars.length) * 4;
   const barRects = bars.map((v, i) => {
     const h = 6 + v * 88;
-    return <rect key={i} x={i * 4 + 0.7} y={50 - h / 2} width={2.6} height={h} />;
+    return <rect key={i} x={i * 4 + 0.7} y={50 - h / 2} width={2.6} height={h} rx={1.3} />;
   });
   const wave = (
     <svg
