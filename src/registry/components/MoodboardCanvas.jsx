@@ -64,7 +64,7 @@ function layoutCards(cards) {
     let key = card.id ?? 'c' + i;
     while (used.has(key)) key += '-' + i;
     used.add(key);
-    return { card, kind, key, x, y, w, h, r: card.rotate ?? (((i * 5) % 7) - 3) * 0.7 };
+    return { card, kind, key, x, y, w, h, r: card.rotate ?? (((i * 5) % 7) - 3) * 1.7 };
   });
   return { items, width: Math.ceil(width), height: Math.ceil(height) };
 }
