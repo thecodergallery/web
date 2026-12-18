@@ -15,7 +15,7 @@ export interface ShowcaseProject {
   tag?: string;
   /** Year or date shown next to the tag. */
   year?: string | number;
-  /** Image URL. Without it the card shows a numbered gradient. */
+  /** Image URL. Without it the card shows a layered illustration. */
   image?: string;
   /** Alt text of the image. Leave empty when the title already says it all. */
   imageAlt?: string;
@@ -47,6 +47,14 @@ export interface HorizontalShowcaseProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  mode?: 'wide' | 'portrait';
+  secondary?: string;
+  split?: number;
+  speed?: number;
+  intensity?: number;
+  response?: number;
+  glow?: number;
+  grain?: number;
   className?: string;
 }
 
@@ -66,7 +74,8 @@ function findScroller(el: HTMLElement): HTMLElement | null {
   while (node && node !== document.body && node !== document.documentElement) {
     const oy = getComputedStyle(node).overflowY;
     // overflow-x: hidden alone also computes overflow-y to auto: only count boxes that really scroll.
-    if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 1) return node;
+    if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 1)
+      return node;
     node = node.parentElement;
   }
   return null;
@@ -74,8 +83,8 @@ function findScroller(el: HTMLElement): HTMLElement | null {
 
 export default function HorizontalShowcase({
   eyebrow = 'Selected work (sample)',
-  title = 'Projects we are proud to put our name on.',
-  text = 'Keep scrolling: the reel slides sideways while the page scrolls down. Every card opens its case study.',
+  title = 'Selected work.',
+  text = 'Scroll to explore the collection.',
   projects = SAMPLE_PROJECTS,
   allLabel = 'All projects',
   allHref = '#',
@@ -84,11 +93,20 @@ export default function HorizontalShowcase({
   height,
   scrollContainer,
   theme = 'dark',
-  accent = '#EAD2A4',
+  accent = '#ff643c',
   decoration = 'default',
+  mode = 'wide',
+  secondary = '#23ccef',
+  split = 9,
+  speed = 1,
+  intensity = 1,
+  response = 1,
+  glow = 0.6,
+  grain = 0.25,
   className = '',
 }: HorizontalShowcaseProps) {
   const uid = useId();
+  const filterId = 'bend' + uid.replace(/[^a-z0-9]/gi, '');
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -112,6 +130,40 @@ export default function HorizontalShowcase({
     let onScreen = true;
     let shownIndex = -1;
 
+    const map = root.querySelector('feImage');
+    const bend = root.querySelector('feDisplacementMap');
+    const offsets = root.querySelectorAll('feOffset');
+    // A narrow red-channel parabola bends the middle more than the edges.
+    const strip = document.createElement('canvas');
+    strip.width = 1;
+    strip.height = 128;
+    const pen = strip.getContext('2d')!;
+    for (let k = 0; k < 128; k++) {
+      pen.fillStyle = 'rgb(' + Math.round(255 * (1 - (k / 64 - 1) ** 2)) + ',128,0)';
+      pen.fillRect(0, k, 1, 1);
+    }
+    map?.setAttribute('href', strip.toDataURL());
+    strip.width = 128;
+    for (let j = 0; j < 16384; j++) {
+      pen.fillStyle = Math.random() < 0.5 ? 'white' : 'black';
+      pen.fillRect(j % 128, Math.floor(j / 128), 1, 1);
+    }
+    root.style.setProperty('--noise', 'url(' + strip.toDataURL() + ')');
+    let last = performance.now(),
+      prev = box?.scrollTop ?? window.scrollY,
+      velocity = 0,
+      impulse = 0,
+      pointer = 0;
+    const aim = (e: PointerEvent) => {
+      pointer = (e.clientX / window.innerWidth - 0.5) * response * 0.52;
+      queue();
+    };
+    const leave = () => {
+      pointer = 0;
+      queue();
+    };
+    root.addEventListener('pointermove', aim);
+    root.addEventListener('pointerleave', leave);
     const viewTop = () => (box ? box.getBoundingClientRect().top : 0);
     const update = () => {
       raf = 0;
@@ -120,6 +172,28 @@ export default function HorizontalShowcase({
         const top = track.getBoundingClientRect().top - viewTop();
         p = Math.min(1, Math.max(0, -top / run));
       }
+
+      const now = performance.now(),
+        elapsed = Math.min(2, Math.max(0.25, (now - last) * 0.06));
+      last = now;
+      const scroll = box?.scrollTop ?? window.scrollY;
+      const goal = motion.matches ? 0 : Math.tanh((scroll - prev) / (34 * elapsed) + pointer);
+      const scrollChanged = prev !== scroll;
+      prev = scroll;
+      const step = Math.min(1.5, elapsed * speed);
+      impulse = (impulse + (goal - velocity) * 0.14 * step) * Math.pow(0.55, step);
+      velocity += impulse * step;
+      if (motion.matches || Math.abs(goal - velocity) + Math.abs(impulse) < 0.001) {
+        velocity = goal;
+        impulse = 0;
+      } else queue();
+      if (scrollChanged && !motion.matches) queue();
+      const strength = velocity * intensity;
+      root.style.setProperty('--slant', -5 * strength + 'deg');
+      root.style.setProperty('--zoom', String(1 + 0.08 * Math.abs(strength)));
+      root.style.setProperty('--bend', Math.abs(strength) > 0.002 ? 'url(#' + filterId + ')' : 'none');
+      bend?.setAttribute('scale', String(strength * 48));
+      offsets.forEach((o, j) => o.setAttribute('dx', String((j ? 1 : -1) * strength * split)));
       root.style.setProperty('--hs-p', p.toFixed(4));
       const i = n > 1 ? Math.round(p * (n - 1)) : 0;
       if (i !== shownIndex && countRef.current) {
@@ -142,7 +216,7 @@ export default function HorizontalShowcase({
         track.style.removeProperty('--hs-run');
       }
       root.setAttribute('data-mode', reelMode ? 'reel' : 'stack');
-      update();
+      queue();
     };
 
     // Tab onto a card that is off to the side: scroll the page to where the reel shows it.
@@ -188,6 +262,8 @@ export default function HorizontalShowcase({
     return () => {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      root.removeEventListener('pointermove', aim);
+      root.removeEventListener('pointerleave', leave);
       ro.disconnect();
       io.disconnect();
       target.removeEventListener('scroll', queue);
@@ -200,10 +276,17 @@ export default function HorizontalShowcase({
       root.style.removeProperty('--hs-vh-js');
       track.style.removeProperty('--hs-run');
     };
-  }, [scrollContainer, n]);
+  }, [scrollContainer, n, intensity, speed, response, split, filterId, mode]);
 
   const titleId = uid + '-title';
-  const vars = { '--hs-accent-prop': accent, '--hs-n': n, '--hs-vh-prop': height } as CSSProperties;
+  const vars = {
+    '--texture': grain,
+    '--strength': glow,
+    '--second': secondary,
+    '--hs-accent-prop': accent,
+    '--hs-n': n,
+    '--hs-vh-prop': height,
+  } as CSSProperties;
 
   const head = (
     <header className="cg-hs__head">
@@ -218,7 +301,19 @@ export default function HorizontalShowcase({
         {allLabel ? (
           <a className="cg-hs__all" href={allHref}>
             <span>{allLabel}</span>
-            <svg className="cg-hs__arrow" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <svg
+              className="cg-hs__arrow"
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
               <path d="M4 10h12M11 5l5 5-5 5" />
             </svg>
           </a>
@@ -239,7 +334,34 @@ export default function HorizontalShowcase({
   );
 
   return (
-    <section ref={rootRef} className={'cg-hs ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section data-format={mode}
+      ref={rootRef}
+      className={'cg-hs ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+      aria-labelledby={titleId}
+    >
+      <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          <filter id={filterId} colorInterpolationFilters="sRGB">
+            <feImage preserveAspectRatio="none" result="map" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="map"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              scale="0"
+              result="curved"
+            />
+            <feColorMatrix in="curved" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+            <feOffset result="red" />
+            <feColorMatrix in="curved" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+            <feOffset result="cyan" />
+            <feBlend in="red" in2="cyan" mode="screen" />
+          </filter>
+        </defs>
+      </svg>
       {n === 0 ? (
         <div className="cg-hs__static">
           {head}
@@ -257,11 +379,50 @@ export default function HorizontalShowcase({
                     <div className="cg-hs__media">
                       <div className="cg-hs__shift">
                         {p.image ? (
-                          <img className="cg-hs__img" src={p.image} alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
+                          <img
+                            className="cg-hs__img"
+                            src={p.image}
+                            alt={p.imageAlt ?? ''}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         ) : (
-                          <span className="cg-hs__ph" aria-hidden="true">
-                            <span className="cg-hs__num">{pad2(i + 1)}</span>
-                          </span>
+                          <svg
+                            viewBox="0 0 800 520"
+                            preserveAspectRatio="xMidYMid slice"
+                            className="cg-hs__img"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <linearGradient id={filterId + 'foil' + i} x2="100%" y2="35%">
+                                <stop stopColor="#100f12" />
+                                <stop offset=".24" stopColor={i % 2 ? 'var(--second)' : 'var(--hs-accent)'} />
+                                <stop offset=".49" stopColor="#fff1df" />
+                                <stop offset=".59" stopColor={i % 2 ? 'var(--second)' : 'var(--hs-accent)'} />
+                                <stop offset="1" stopColor="#121014" />
+                              </linearGradient>
+                            </defs>
+                            <rect width="800" height="520" fill={i % 2 ? 'var(--second)' : 'var(--hs-accent)'} />
+                            <g transform={'translate(400 260) rotate(' + (-32 + i * 29) + ')'}>
+                              {Array.from({ length: 74 }, (_, k) => {
+                                const t = k / 73,
+                                  rad = 92 + 65 * Math.sin(t * 6.28 + i) + 40 * Math.cos(t * 9 + i);
+                                return (
+                                  <ellipse
+                                    key={k}
+                                    cx={Math.sin(t * 6.28 + i) * 62}
+                                    cy={210 - t * 420}
+                                    rx={Math.max(42, rad + 44)}
+                                    ry={45 + i * 6}
+                                    transform={'rotate(' + i * 35 * t + ')'}
+                                    stroke="#161316"
+                                    strokeWidth="2"
+                                    fill={'url(#' + filterId + 'foil' + i + ')'}
+                                  />
+                                );
+                              })}
+                            </g>
+                          </svg>
                         )}
                       </div>
                     </div>
@@ -269,7 +430,19 @@ export default function HorizontalShowcase({
                       {meta ? <span className="cg-hs__meta">{meta}</span> : null}
                       <h3 className="cg-hs__name">{p.title}</h3>
                       {p.href ? (
-                        <svg className="cg-hs__go" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                        <svg
+                          className="cg-hs__go"
+                          viewBox="0 0 20 20"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
                           <path d="M6 14 14 6M7 6h7v7" />
                         </svg>
                       ) : null}
@@ -296,3 +469,4 @@ export default function HorizontalShowcase({
     </section>
   );
 }
+

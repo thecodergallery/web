@@ -15,7 +15,7 @@ import PodcastPlayer from './components/PodcastPlayer.jsx';
 import CareersBoard from './components/CareersBoard.jsx';
 import EventSchedule from './components/EventSchedule.jsx';
 import VideoTestimonials from './components/VideoTestimonials.jsx';
-import HorizontalShowcase from './components/HorizontalShowcase.jsx';
+import HorizontalShowcase from '../../flavors/ts-css/HorizontalShowcase';
 import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
 import UsagePricing from './components/UsagePricing.jsx';
@@ -129,6 +129,7 @@ export interface RegistryItem {
   /** A whole page section: previewed full width, with a phone view. */
   section?: boolean;
   defaults: Values;
+  presets?: {label:string; values:Values}[];
   controls: Control[];
   props: PropRow[];
   preview: (v: Values) => ReactNode;
@@ -926,16 +927,31 @@ export function Board() {
   'horizontal-showcase': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Projects we are proud to put our name on.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#EAD2A4' },
+    presets: [{"label":"Offset","values":{"mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff643c"}},{"label":"Chrome","values":{"mode":"portrait","secondary":"#327bfd","split":24,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Print","values":{"mode":"wide","secondary":"#ff4281","split":6,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Selected work.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#ff643c' },
     controls: [
+      {"prop":"mode","label":"Mode","type":"select","options":["wide","portrait"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"split","label":"Split","type":"range","min":0,"max":24,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'title', type: 'text', label: 'Headline' },
-      { prop: 'allLabel', type: 'text', label: 'Link to all work' },
-      { prop: 'scrollHint', type: 'text', label: 'Scroll cue' },
       ...sectionCommon,
     ],
     props: [
+      ["mode","wide | portrait","wide","Visual arrangement."],
+      ["secondary","string","#23ccef","Second effect colour (hex)."],
+      ["split","number","9","Maximum colour separation in pixels."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Scroll distortion."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Selected work (sample)'", 'Small line above the headline.'],
-      ['title', 'string', "'Projects we are proud to put our name on.'", 'The headline (h2). Also names the section.'],
+      ['title', 'string', "'Selected work.'", 'The headline (h2). Also names the section.'],
       ['text', 'string', '—', 'Paragraph next to the headline.'],
       ['projects', 'ShowcaseProject[]', 'sample set', 'Cards: { title, tag?, year?, image?, imageAlt?, href? }. Without an image a card shows a numbered gradient; with href the whole card is a link. The built-in six are sample data.'],
       ['allLabel', 'string', "'All projects'", 'Text of the link to all work. Empty hides it.'],
@@ -944,7 +960,7 @@ export function Board() {
       ['emptyText', 'string', "'No projects yet.'", 'Shown when there are no projects.'],
       ['height', 'string', "'100svh'", "Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height."],
       ['scrollContainer', 'RefObject<HTMLElement>', 'found by itself', 'The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used.'],
-      ...themeRowsWith('#EAD2A4', 'dark'),
+      ...themeRowsWith('#ff643c', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -956,7 +972,7 @@ export function Board() {
 
 {/* Sticky needs every ancestor up to the scrolling element to have overflow visible:
     overflow: hidden on a wrapper stops the reel from pinning (use overflow: clip instead). */}
-<HorizontalShowcase${changed(v, d)}
+<HorizontalShowcase${changed(v, { ...d, mode: undefined, secondary: undefined })}
   projects={[
     { title: 'Your project', tag: 'Brand identity', year: 2026, image: '/work/one.jpg', href: '/work/one' },
     { title: 'Another project', tag: 'Website', year: 2025, href: '/work/two' },
