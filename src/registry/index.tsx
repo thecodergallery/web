@@ -19,7 +19,7 @@ import HorizontalShowcase from './components/HorizontalShowcase.jsx';
 import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
 import UsagePricing from './components/UsagePricing.jsx';
-import WaitlistHero from './components/WaitlistHero.jsx';
+import WaitlistHero from '../../flavors/ts-css/WaitlistHero';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
 import LensReveal from './components/LensReveal.jsx';
@@ -129,6 +129,7 @@ export interface RegistryItem {
   /** A whole page section: previewed full width, with a phone view. */
   section?: boolean;
   defaults: Values;
+  presets?: {label:string; values:Values}[];
   controls: Control[];
   props: PropRow[];
   preview: (v: Values) => ReactNode;
@@ -730,8 +731,17 @@ export function Board() {
   'waitlist-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Get in before the doors open.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success', theme: 'dark', accent: '#C9D3DF' },
+    presets: [{"label":"Aurora","values":{"mode":"tide","secondary":"#7174ff","particles":3000,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#91fbe0"}},{"label":"Solar","values":{"mode":"orbit","secondary":"#327bfd","particles":5000,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Frost","values":{"mode":"tide","secondary":"#ff4281","particles":1950,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"tide","secondary":"#7174ff","particles":3000,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Get in early.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success', theme: 'dark', accent: '#91fbe0' },
     controls: [
+      {"prop":"mode","label":"Mode","type":"select","options":["tide","orbit"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"particles","label":"Particles","type":"range","min":600,"max":5000,"step":100},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
       { prop: 'samplePosition', type: 'range', label: 'Sample number', min: 1, max: 99999, step: 1 },
@@ -739,8 +749,16 @@ export function Board() {
       ...sectionCommon,
     ],
     props: [
+      ["mode","tide | orbit","tide","Visual arrangement."],
+      ["secondary","string","#7174ff","Second effect colour (hex)."],
+      ["particles","number","3000","Particle count."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Flow amplitude."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Sample waitlist'", 'Small line above the headline.'],
-      ['title', 'string', "'Get in before the doors open.'", 'The headline (h1).'],
+      ['title', 'string', "'Get in early.'", 'The headline (h1).'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
       ['points', 'string[]', 'three promises', 'Short lines under the text. [] hides them.'],
       ['label', 'string', "'Email address'", 'Visible label of the email field.'],
@@ -763,7 +781,7 @@ export function Board() {
       ['stubLabel', 'string', "'Admit one'", 'Text on the stub.'],
       ['locale', 'string', "'en-US'", 'Number format locale (fixed so server and browser agree).'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#C9D3DF', 'dark'),
+      ...themeRowsWith('#91fbe0', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -773,7 +791,7 @@ export function Board() {
     ),
     usage: (v, d) => `import WaitlistHero from './WaitlistHero';
 
-<WaitlistHero${changed(v, d, ['samplePosition', 'sampleResult'])}
+<WaitlistHero${changed(v, { ...d, mode: undefined, secondary: undefined }, ['samplePosition', 'sampleResult'])}
   onJoin={async (email) => {
     const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) });
     if (!res.ok) throw new Error('Could not join');
