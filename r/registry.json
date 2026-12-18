@@ -90,6 +90,92 @@
       ]
     },
     {
+      "name": "morphing-modal-cards",
+      "type": "registry:component",
+      "title": "Morphing Modal Cards",
+      "description": "Open a landscape print in a spring-animated dialog, then watch it fold back into the grid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-modal-cards",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingModalCards/MorphingModalCards.jsx",
+          "type": "registry:component",
+          "target": "@components/MorphingModalCards/MorphingModalCards.jsx"
+        },
+        {
+          "path": "registry/components/MorphingModalCards/MorphingModalCards.css",
+          "type": "registry:file",
+          "target": "@components/MorphingModalCards/MorphingModalCards.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-modal-cards-ts",
+      "type": "registry:component",
+      "title": "Morphing Modal Cards (TypeScript + CSS)",
+      "description": "Open a landscape print in a spring-animated dialog, then watch it fold back into the grid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-modal-cards",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingModalCards/MorphingModalCards.tsx",
+          "type": "registry:component",
+          "target": "@components/MorphingModalCards/MorphingModalCards.tsx"
+        },
+        {
+          "path": "registry/components/MorphingModalCards/MorphingModalCards.css",
+          "type": "registry:file",
+          "target": "@components/MorphingModalCards/MorphingModalCards.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-modal-cards-tw",
+      "type": "registry:component",
+      "title": "Morphing Modal Cards (JavaScript + Tailwind CSS)",
+      "description": "Open a landscape print in a spring-animated dialog, then watch it fold back into the grid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-modal-cards",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingModalCards/MorphingModalCards.jsx",
+          "type": "registry:component",
+          "target": "@components/MorphingModalCards/MorphingModalCards.jsx"
+        }
+      ]
+    },
+    {
+      "name": "morphing-modal-cards-ts-tw",
+      "type": "registry:component",
+      "title": "Morphing Modal Cards (TypeScript + Tailwind CSS)",
+      "description": "Open a landscape print in a spring-animated dialog, then watch it fold back into the grid.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-modal-cards",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingModalCards/MorphingModalCards.tsx",
+          "type": "registry:component",
+          "target": "@components/MorphingModalCards/MorphingModalCards.tsx"
+        }
+      ]
+    },
+    {
       "name": "poll-card",
       "type": "registry:component",
       "title": "Poll Card",
