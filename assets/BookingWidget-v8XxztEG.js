@@ -551,4 +551,18 @@ var e=`.booking-widget {\r
 \r
 .booking-widget[data-theme='light'] {background-image: var(--cg-decoration, radial-gradient(ellipse at 30% 0%,#f6fffc,transparent 75%));}\r
 .booking-widget h2 {letter-spacing: -.06em; font-weight: 550;}\r
+\r
+.booking-widget:has(canvas){font-family:var(--cg-font-body,system-ui,sans-serif)!important}\r
+.booking-widget__inner:has(canvas){max-width:1500px;align-items:center;padding:clamp(20px,4cqi,60px);gap:24px;grid-template-columns:minmax(0,1fr)}\r
+.booking-widget__dial{width:100%;max-width:560px;margin:auto;text-align:center;min-width:0}\r
+.booking-widget__dial canvas{display:block;width:100%;aspect-ratio:1;color:var(--bk-accent);cursor:pointer;mask-image:radial-gradient(closest-side,#000 94%,transparent 100%)}\r
+.booking-widget__dial figcaption{font-size:13px;color:var(--bk-muted)}\r
+.booking-widget__inner:has(canvas) button{transition:transform .42s cubic-bezier(.2,1.55,.35,1),background-color .25s ease-out}\r
+.booking-widget__inner:has(canvas) .booking-widget__service{padding:14px 10px;gap:8px}\r
+.booking-widget__inner:has(canvas) .booking-widget__card{min-width:0;padding:clamp(14px,2cqi,28px)}\r
+@container(min-width:940px){.booking-widget__inner:has(canvas){grid-template-columns:minmax(235px,.9fr) minmax(0,1.32fr) minmax(325px,1.08fr);gap:12px}}\r
+@media(prefers-reduced-motion:no-preference){.booking-widget__inner:has(canvas) button:enabled:hover{transform:translateY(-2px) scale(1.025)}\r
+.booking-widget__inner:has(canvas) button:enabled:active{transform:scale(.96)}}\r
+@media(prefers-reduced-motion:reduce){.booking-widget__inner:has(canvas) button{transition:none}}\r
+.booking-widget__inner:has(canvas) .booking-widget__day:disabled{color:var(--bk-muted);opacity:.7}.booking-widget__inner:has(canvas) .booking-widget__book:disabled{opacity:.65}.booking-widget__inner:has(canvas) .booking-widget__service-meta{font-size:13px}\r
 `;export{e as default};

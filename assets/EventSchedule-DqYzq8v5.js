@@ -823,4 +823,36 @@ var e=`.cg-evs {\r
     background: CanvasText;\r
   }\r
 }\r
+\r
+.cg-evs:has(canvas){--evs-t0:var(--evs-strong);--evs-t1:color-mix(in srgb,var(--evs-secondary),var(--evs-fg) 36%);--evs-t2:var(--evs-strong);--evs-t3:var(--evs-t1)}\r
+.cg-evs[data-theme=dark]:has(canvas){--evs-bg:var(--cg-bg,#101115);--evs-card:var(--cg-card,#1a1b21);--evs-border:var(--cg-border,#35363e);--evs-muted:var(--cg-muted,#bcbcc7)}\r
+.cg-evs:has(canvas) .cg-evs__head{max-width:none;gap:9px;margin-bottom:6px}\r
+.cg-evs:has(canvas) .cg-evs__title{font-size:clamp(42px,7cqi,100px);letter-spacing:-.065em;font-weight:550}\r
+.cg-evs__signal{position:relative;overflow-x:auto;scrollbar-width:thin}\r
+.cg-evs__art{display:block;width:100%;height:clamp(145px,19cqi,260px);color:var(--evs-strong)}\r
+.cg-evs__stops{position:absolute;inset:0;display:flex}\r
+.cg-evs__stops button{flex:1;min-width:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4px;color:var(--evs-fg);cursor:pointer}\r
+.cg-evs__stops button span{background:var(--evs-bg);font:500 clamp(10px,1.2cqi,15px) var(--evs-mono);padding:3px;border-radius:4px}\r
+.cg-evs__stops button:is(:hover,[data-current]) span,.cg-evs__readout strong{color:var(--evs-strong)}\r
+.cg-evs__readout{margin:12px 0 22px;font-size:14px;min-height:1.6em;color:var(--evs-muted);overflow-wrap:anywhere}\r
+.cg-evs__readout strong{margin-right:10px}\r
+.cg-evs:has(canvas) .cg-evs__ticket{mask:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:none;padding:12px;border-radius:8px}\r
+.cg-evs:has(canvas) .cg-evs__dn{font-size:22px}\r
+.cg-evs:has(canvas) .cg-evs__day{flex:1;min-width:94px}\r
+.cg-evs__expand{cursor:pointer;text-align:left;background:none;border:none;padding:8px 0;color:var(--evs-muted);font-size:14px;overflow-wrap:anywhere}\r
+.cg-evs__more{display:grid;grid-template-rows:0fr}\r
+.cg-evs__more>div{overflow:hidden;min-height:0}\r
+.cg-evs__more[aria-hidden=false]{grid-template-rows:1fr}\r
+.cg-evs:has(canvas) .cg-evs__slot-wrap{position:relative;padding-left:22px;border-left:1px solid var(--evs-border)}\r
+.cg-evs:has(canvas) .cg-evs__slot-wrap:before{content:'';position:absolute;top:30px;left:-5px;border-radius:50%;width:9px;height:9px;background:var(--evs-strong);box-shadow:0 0 14px var(--evs-glow)}\r
+.cg-evs:has(canvas) .cg-evs__slot-wrap:focus{outline:2px solid var(--evs-strong);outline-offset:3px}\r
+@container(max-width:560px){.cg-evs__stops button:nth-child(even):not([data-current]) span{visibility:hidden}.cg-evs__stops button span{font-size:10px}.cg-evs:has(canvas) .cg-evs__ticket{gap:4px;padding:8px}.cg-evs:has(canvas) .cg-evs__slot-wrap{padding-left:12px}}\r
+@media(prefers-reduced-motion:no-preference){\r
+.cg-evs:has(canvas) button{transition:transform .42s cubic-bezier(.19,1.55,.32,1)}\r
+.cg-evs:has(canvas) button:hover{transform:translateY(-2px)}\r
+.cg-evs:has(canvas) button:active{transform:scale(.95)}\r
+.cg-evs__more{transition:grid-template-rows .46s cubic-bezier(.18,1.12,.4,1)}\r
+.cg-evs:has(canvas) .cg-evs__session{animation:evs-arrive .45s cubic-bezier(.2,1.35,.35,1)}\r
+@keyframes evs-arrive{from{opacity:0;transform:translateY(10px)}}}\r
+.cg-evs:has(canvas) .cg-evs__list{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.cg-evs__art{mask-image:linear-gradient(transparent,#000 14% 86%,transparent)}.cg-evs__signal .cg-evs__stops button span{visibility:visible}.cg-evs__stops button:focus-visible{outline-offset:-3px}.cg-evs__signal .cg-evs__stops button{overflow:hidden}\r
 `;export{e as default};
