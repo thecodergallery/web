@@ -4,5 +4,5 @@ import path from 'node:path';
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: [{find:'@',replacement:path.resolve(import.meta.dirname,'src')},{find:/^\.\/HorizontalShowcase\.css$/,replacement:path.resolve(import.meta.dirname,'src/registry/components/HorizontalShowcase.css')}] },
+  resolve: { alias: [{find:'@',replacement:path.resolve(import.meta.dirname,'src')},{find:/^\.\/(HorizontalShowcase|WaitlistHero|UsagePricing)\.css$/,replacement:path.resolve(import.meta.dirname,'src/registry/components/$1.css')}] },
 });

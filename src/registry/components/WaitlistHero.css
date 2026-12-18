@@ -213,7 +213,7 @@
 .cg-wl__face {
   grid-area: 1 / 1;
   min-width: 0;
-  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0s linear 0s;
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0s ease-in-out 0s;
 }
 .cg-wl__ticket[data-state='success'] .cg-wl__face--form,
 .cg-wl__ticket:not([data-state='success']) .cg-wl__face--done {
@@ -348,7 +348,7 @@
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
-  animation: cg-wl-spin 0.9s linear infinite;
+  animation: cg-wl-spin 0.9s ease-in-out infinite;
 }
 .cg-wl__button[data-busy] .cg-wl__spin {
   display: block;
@@ -564,3 +564,12 @@
     background: repeating-linear-gradient(90deg, CanvasText 0 2px, transparent 2px 5px);
   }
 }
+
+.cg-wl:has(canvas){padding-top:0;align-content:center}
+.cg-wl__art{width:calc(100% + 2 * clamp(16px,5vw,64px));margin-inline:calc(-1 * clamp(16px,5vw,64px));height:clamp(240px,34vw,460px);color:var(--wl-accent);mask-image:linear-gradient(transparent,#000 12% 84%,transparent)}
+.cg-wl[data-theme='light'] .cg-wl__art{color:color-mix(in srgb,var(--wl-accent),#002344 55%)}
+.cg-wl:has(canvas) .cg-wl__glow{display:none}
+.cg-wl:has(canvas) .cg-wl__title{letter-spacing:-.065em}
+.cg-wl:has(canvas) .cg-wl__button{transition:transform .4s cubic-bezier(.2,1.65,.4,1)}
+@media(prefers-reduced-motion:no-preference){.cg-wl:has(canvas) .cg-wl__button:hover{transform:scale(1.04)}}
+

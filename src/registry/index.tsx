@@ -18,8 +18,8 @@ import VideoTestimonials from './components/VideoTestimonials.jsx';
 import HorizontalShowcase from '../../flavors/ts-css/HorizontalShowcase';
 import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
-import UsagePricing from './components/UsagePricing.jsx';
-import WaitlistHero from './components/WaitlistHero.jsx';
+import UsagePricing from '../../flavors/ts-css/UsagePricing';
+import WaitlistHero from '../../flavors/ts-css/WaitlistHero';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
 import LensReveal from './components/LensReveal.jsx';
@@ -731,17 +731,31 @@ export function Board() {
   'waitlist-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Get in before the doors open.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success', theme: 'dark', accent: '#C9D3DF' },
+    presets: [{"label":"Aurora","values":{"mode":"tide","secondary":"#7174ff","particles":3000,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#91fbe0"}},{"label":"Solar","values":{"mode":"orbit","secondary":"#327bfd","particles":5000,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Frost","values":{"mode":"tide","secondary":"#ff4281","particles":1950,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"tide","secondary":"#7174ff","particles":3000,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Get in early.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success', theme: 'dark', accent: '#91fbe0' },
     controls: [
-      { prop: 'title', type: 'text', label: 'Headline' },
-      { prop: 'buttonLabel', type: 'text', label: 'Button' },
+      {"prop":"mode","label":"Mode","type":"select","options":["tide","orbit"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"particles","label":"Particles","type":"range","min":600,"max":5000,"step":100},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'samplePosition', type: 'range', label: 'Sample number', min: 1, max: 99999, step: 1 },
-      { prop: 'sampleResult', type: 'select', label: 'Sample join', options: ['success', 'error'] },
       ...sectionCommon,
     ],
     props: [
+      ["mode","tide | orbit","tide","Visual arrangement."],
+      ["secondary","string","#7174ff","Second effect colour (hex)."],
+      ["particles","number","3000","Particle count."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Flow amplitude."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Sample waitlist'", 'Small line above the headline.'],
-      ['title', 'string', "'Get in before the doors open.'", 'The headline (h1).'],
+      ['title', 'string', "'Get in early.'", 'The headline (h1).'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
       ['points', 'string[]', 'three promises', 'Short lines under the text. [] hides them.'],
       ['label', 'string', "'Email address'", 'Visible label of the email field.'],
@@ -764,7 +778,7 @@ export function Board() {
       ['stubLabel', 'string', "'Admit one'", 'Text on the stub.'],
       ['locale', 'string', "'en-US'", 'Number format locale (fixed so server and browser agree).'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#C9D3DF', 'dark'),
+      ...themeRowsWith('#91fbe0', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -774,7 +788,7 @@ export function Board() {
     ),
     usage: (v, d) => `import WaitlistHero from './WaitlistHero';
 
-<WaitlistHero${changed(v, d, ['samplePosition', 'sampleResult'])}
+<WaitlistHero${changed(v, { ...d, mode: undefined, secondary: undefined }, ['samplePosition', 'sampleResult'])}
   onJoin={async (email) => {
     const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) });
     if (!res.ok) throw new Error('Could not join');
@@ -785,15 +799,29 @@ export function Board() {
   'usage-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#FF4F8B', decoration: 'default' },
+    presets: [{"label":"Nectar","values":{"mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff688c"}},{"label":"Lagoon","values":{"mode":"tank","secondary":"#327bfd","bubbles":140,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Iris","values":{"mode":"orb","secondary":"#ff4281","bubbles":42,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Price your usage.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#ff688c', decoration: 'default' },
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
+      {"prop":"mode","label":"Mode","type":"select","options":["orb","tank"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"bubbles","label":"Bubbles","type":"range","min":0,"max":140,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
-      { prop: 'locale', type: 'select', label: 'Number format', options: ['en-US', 'en-GB', 'de-DE', 'en-IN', 'fr-CA'] },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
+      ["mode","orb | tank","orb","Visual arrangement."],
+      ["secondary","string","#ffac42","Second effect colour (hex)."],
+      ["bubbles","number","64","Bubble count."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Wave height."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading (also names the section landmark).'],
       ['text', 'string', '—', 'Paragraph under the heading.'],
@@ -805,7 +833,7 @@ export function Board() {
       ['defaultUsage', 'Record<string, number>', '—', 'Starting value per meter id.'],
       ['onUsageChange', '(usage, result) => void', '—', 'Called on every slider change with the usage and priceFor() result.'],
       ['onChoose', '(planId, usage) => void', '—', "Called by the recommended plan's button when that plan has no href."],
-      ...themeRowsWith('#FF4F8B'),
+      ...themeRowsWith('#ff688c'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
       common,
     ],
@@ -816,7 +844,7 @@ export function Board() {
     ),
     usage: (v, d) => `import UsagePricing, { priceFor } from './UsagePricing';
 
-<UsagePricing${changed(v, d)}
+<UsagePricing${changed(v, { ...d, mode: undefined, secondary: undefined })}
   meters={[
     { id: 'seats', label: 'Seats', unit: 'seats', unitOne: 'seat', min: 1, max: 100, defaultValue: 5 },
     { id: 'calls', label: 'API calls', unit: 'calls', stops: [0, 10000, 100000, 1000000] },

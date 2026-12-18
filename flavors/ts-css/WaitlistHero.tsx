@@ -54,6 +54,14 @@ export interface WaitlistHeroProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  mode?: 'tide' | 'orbit';
+  secondary?: string;
+  particles?: number;
+  speed?: number;
+  intensity?: number;
+  response?: number;
+  glow?: number;
+  grain?: number;
   className?: string;
 }
 
@@ -61,8 +69,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function WaitlistHero({
   eyebrow = 'Sample waitlist',
-  title = 'Get in before the doors open.',
-  text = 'Leave your email and we will hold your place in line. One message when it is your turn, nothing in between.',
+  title = 'Get in early.',
+  text = 'Reserve your place in the first release.',
   points = ['One email when your turn comes', 'No card needed to join', 'Leave the list with one click'],
   label = 'Email address',
   placeholder = 'you@example.com',
@@ -85,8 +93,16 @@ export default function WaitlistHero({
   locale = 'en-US',
   height,
   theme = 'dark',
-  accent = '#C9D3DF',
+  accent = '#91fbe0',
   decoration = 'default',
+  mode = 'tide',
+  secondary = '#7174ff',
+  particles = 3000,
+  speed = 1,
+  intensity = 1,
+  response = 1,
+  glow = 0.6,
+  grain = 0.25,
   className = '',
 }: WaitlistHeroProps) {
   const uid = useId();
@@ -165,7 +181,11 @@ export default function WaitlistHero({
       setJoined(addr);
       setLocal('success');
       focusAfter.current = 'ticket';
-      say(n !== undefined ? 'You are on the list. Your number is ' + format(Math.max(0, Math.round(n))) + '.' : 'You are on the list. ' + noNumberText);
+      say(
+        n !== undefined
+          ? 'You are on the list. Your number is ' + format(Math.max(0, Math.round(n))) + '.'
+          : 'You are on the list. ' + noNumberText,
+      );
     } catch {
       if (!mounted.current) return;
       setLocal('error');
@@ -186,10 +206,177 @@ export default function WaitlistHero({
 
   const message = invalid ? invalidText : state === 'error' ? errorText : note;
   const problem = invalid || state === 'error';
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const dots = useRef<{ a: number; b: number; v: number; u: number }[]>([]);
+  const glyph = done && shownPos !== undefined ? String(shownPos) : '';
+  const targets = useRef<number[]>([]);
+  useEffect(() => {
+    const points: number[] = [];
+    if (glyph) {
+      const mask = document.createElement('canvas');
+      mask.width = 90 * glyph.length;
+      mask.height = 120;
+      const c = mask.getContext('2d')!;
+      c.font = '900 144px Arial';
+      c.textAlign = 'center';
+      c.fillText(glyph, mask.width / 2, 110);
+      const data = c.getImageData(0, 0, mask.width, 120).data;
+      for (let j = 0; j < data.length; j += 4) if (data[j + 3]! > 120) points.push(j / 4);
+    }
+    targets.current = points;
+  }, [glyph]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current,
+      ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let hover = false,
+      visible = false,
+      frame = 0,
+      last = 0,
+      time = 0,
+      x = 0,
+      y = 0,
+      px = 0,
+      py = 0;
+    const host = canvas.parentElement!;
+    const noise = document.createElement('canvas');
+    noise.width = noise.height = 128;
+    const nc = noise.getContext('2d')!;
+    for (let j = 0; j < 6000; j++) {
+      nc.fillStyle = j % 2 ? 'white' : 'black';
+      nc.fillRect(Math.random() * 128, Math.random() * 128, 1, 1);
+    }
+    const pattern = ctx.createPattern(noise, 'repeat');
+    const paint = (now: number) => {
+      frame = 0;
+      if (!visible) return;
+      const still = motion.matches,
+        dt = Math.min(2, (now - last) * 0.06);
+      last = now;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight,
+        d = Math.min(2, devicePixelRatio);
+      if (w && h) {
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        time = still ? 0 : time + dt * 0.016 * speed;
+        x = still ? 0 : x + (px - x) * 0.09 * dt;
+        y = still ? 0 : y + (py - y) * 0.09 * dt;
+        const tint = getComputedStyle(canvas).color;
+
+        const count = Math.min(7000, particles),
+          points = targets.current;
+        const scale = Math.min((w * 0.85) / (90 * glyph.length), (h * 0.78) / 120);
+        const light = theme === 'light';
+        const haze = ctx.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, w * 0.56);
+        haze.addColorStop(0, secondary);
+        haze.addColorStop(1, 'transparent');
+        ctx.globalAlpha = decoration === 'none' ? 0 : glow * 0.52;
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+        const radius = Math.min(w, h) * 0.38;
+        for (let j = 0; j < count; j++) {
+          const seed = (j * 0.61803398875) % 1,
+            band = j % 7,
+            t = (seed + time * 0.028) % 1,
+            phase = t * 6.28 + band * 0.31 + time * 0.64;
+          let a = t * w,
+            b =
+              h *
+              (0.5 +
+                intensity * (0.19 * Math.sin(phase) + 0.105 * Math.cos(phase * 2 + band * 0.22)) +
+                0.14 * Math.sin(j * 77 + time) * Math.cos(phase) +
+                0.12 * Math.sin(j * 13) * Math.sin(j * 59));
+          if (mode === 'orbit') {
+            a = w * (0.5 + 0.36 * Math.cos(phase) * (0.54 + seed));
+            b = h * (0.5 + 0.26 * Math.sin(phase + seed) * intensity + 0.13 * Math.cos(j * 13));
+          }
+          if (points.length && j % 12) {
+            const p = points[Math.floor(seed * points.length)]!,
+              mw = 90 * glyph.length;
+            a = w / 2 + ((p % mw) - mw / 2) * scale;
+            b = h / 2 + (Math.floor(p / mw) - 60) * scale;
+          }
+          const dx = a - (x + 0.5) * w,
+            dy = b - (y + 0.5) * h;
+          const force =
+            still || !hover ? 0 : response * 2.6 * Math.exp(-(dx * dx + dy * dy) / (radius * radius * 0.39));
+          const dot = (dots.current[j] ??= { a, b, v: 0, u: 0 });
+          const step = Math.min(1.4, dt * Math.sqrt(speed));
+          dot.v = (dot.v + (a + force * dx - dot.a) * 0.035 * step) * Math.pow(0.77, step);
+          dot.u = (dot.u + (b + force * dy - dot.b) * 0.035 * step) * Math.pow(0.77, step);
+          dot.a = still ? a : dot.a + dot.v * step;
+          dot.b = still ? b : dot.b + dot.u * step;
+          if (!points.length && mode === 'tide' && Math.abs(dot.a - a) > w * 0.65) dot.a = a;
+          ctx.globalAlpha = 0.45 + 0.5 * Math.abs(Math.sin(j * 9 + time));
+          ctx.fillStyle = j % 3 ? secondary : tint;
+          const size = (w < 600 ? 0.64 : 1) * (1.3 + 2.25 * Math.pow(Math.cos(j * 89), 8) + glow);
+          ctx.beginPath();
+          ctx.arc(dot.a, dot.b, size / 2, 0, 7);
+          ctx.fill();
+        }
+
+        ctx.restore();
+        if (pattern && grain) {
+          ctx.globalAlpha = grain * 0.15;
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = 1;
+        }
+      }
+      if (!still) wake();
+    };
+    function wake() {
+      if (visible && !frame) frame = requestAnimationFrame(paint);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      wake();
+    });
+    observer.observe(canvas);
+    const resize = new ResizeObserver(wake);
+    resize.observe(canvas);
+    function move(e: PointerEvent) {
+      hover = true;
+      const rect = canvas!.getBoundingClientRect();
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+    }
+    function leave() {
+      hover = false;
+      px = py = 0;
+    }
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
+    motion.addEventListener('change', wake);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', leave);
+      motion.removeEventListener('change', wake);
+    };
+  }, [theme, accent, decoration, mode, secondary, particles, speed, intensity, response, glow, grain, glyph]);
   const vars = { '--wl-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section className={'cg-wl ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section
+      className={'cg-wl ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+      aria-labelledby={titleId}
+    >
+      <canvas aria-hidden="true" ref={canvasRef} className="cg-wl__art" />
       <div className="cg-wl__glow" aria-hidden="true" />
       <div className="cg-wl__inner">
         <div className="cg-wl__grid">
@@ -212,7 +399,13 @@ export default function WaitlistHero({
             <div className="cg-wl__ticket" data-state={state}>
               <div className="cg-wl__main">
                 <div className="cg-wl__faces">
-                  <form className="cg-wl__face cg-wl__face--form" onSubmit={submit} noValidate aria-busy={loading} inert={done}>
+                  <form
+                    className="cg-wl__face cg-wl__face--form"
+                    onSubmit={submit}
+                    noValidate
+                    aria-busy={loading}
+                    inert={done}
+                  >
                     <p className="cg-wl__kicker">{stubLabel + ' · ' + ticketTitle}</p>
                     <p className="cg-wl__no" aria-hidden="true">
                       <span className="cg-wl__no-mark">No.</span>
@@ -242,7 +435,12 @@ export default function WaitlistHero({
                           if (local === 'error') setLocal('idle');
                         }}
                       />
-                      <button type="submit" className="cg-wl__button" aria-disabled={loading || undefined} data-busy={loading || undefined}>
+                      <button
+                        type="submit"
+                        className="cg-wl__button"
+                        aria-disabled={loading || undefined}
+                        data-busy={loading || undefined}
+                      >
                         <span className="cg-wl__spin" aria-hidden="true" />
                         <span>{loading ? loadingLabel : state === 'error' ? retryLabel : buttonLabel}</span>
                       </button>
@@ -302,3 +500,4 @@ export default function WaitlistHero({
     </section>
   );
 }
+
