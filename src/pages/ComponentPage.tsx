@@ -183,6 +183,7 @@ function ComponentDetail({ slug }: { slug: string }) {
       </button>
     </>
   );
+  const presetValues = (name: unknown) => item.presets?.find((p) => p.name === name)?.values;
   const controls = (
     <>
       <div className="flex items-center justify-between">
@@ -191,10 +192,26 @@ function ComponentDetail({ slug }: { slug: string }) {
           <RotateCcw size={13} /> Reset
         </button>
       </div>
+      {item.presets && (
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Presets">
+          <span className="text-xs text-fg-2">Presets</span>
+          {item.presets.map((p) => (
+            <button
+              key={p.name}
+              type="button"
+              aria-pressed={values.preset === p.name}
+              onClick={() => setValues((s: Record<string, unknown>) => ({ ...s, ...p.values }))}
+              className={`rounded-full border px-3 py-1 text-xs transition-colors ${values.preset === p.name ? 'border-line-strong text-foreground' : 'border-line-subtle text-fg-2 hover:text-foreground'}`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className={`mt-5 grid gap-x-8 gap-y-5 ${item.section ? 'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4' : 'sm:grid-cols-2 xl:grid-cols-1'}`}>
         <ControlField c={{ prop: 'sharedPalette', type: 'toggle', label: 'Preview page palette' }} value={sharedPalette} onChange={(v) => setSharedPalette(Boolean(v))} />
         {item.controls.map((c) => (
-          <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
+          <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => (c.prop === 'preset' && presetValues(v) ? { ...s, ...presetValues(v) } : { ...s, [c.prop]: v }))} />
         ))}
       </div>
     </>
