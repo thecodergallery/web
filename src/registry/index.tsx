@@ -13,7 +13,7 @@ import ReadingProgressToc from './components/ReadingProgressToc.jsx';
 import ProductConfigurator from './components/ProductConfigurator.jsx';
 import PodcastPlayer from './components/PodcastPlayer.jsx';
 import CareersBoard from './components/CareersBoard.jsx';
-import EventSchedule from './components/EventSchedule.jsx';
+import EventSchedule from '../../flavors/ts-css/EventSchedule';
 import VideoTestimonials from './components/VideoTestimonials.jsx';
 import HorizontalShowcase from './components/HorizontalShowcase.jsx';
 import GlobeReach from './components/GlobeReach.jsx';
@@ -129,6 +129,7 @@ export interface RegistryItem {
   /** A whole page section: previewed full width, with a phone view. */
   section?: boolean;
   defaults: Values;
+  presets?: {label:string; values:Values}[];
   controls: Control[];
   props: PropRow[];
   preview: (v: Values) => ReactNode;
@@ -1006,16 +1007,29 @@ export function Board() {
   'event-schedule': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#7C86FF', decoration: 'default' },
+    presets: [{"label":"Festival","values":{"mode":"wave","secondary":"#8b77ff","strands":12,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"theme":"dark","accent":"#c1fb53"}},{"label":"Conference","values":{"mode":"pulse","secondary":"#327bfd","strands":26,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"theme":"light","accent":"#57efcf"}},{"label":"Monochrome","values":{"mode":"wave","secondary":"#888888","strands":8,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"theme":"dark","accent":"#eeeeee"}}],
+    defaults: { "mode":"wave","secondary":"#8b77ff","strands":12,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#c1fb53', decoration: 'default' },
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
+      {"prop":"mode","label":"Mode","type":"select","options":["wave","pulse"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"strands","label":"Strands","type":"range","min":2,"max":26,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'timeZone', type: 'select', label: 'Time zone', options: ['UTC', 'Europe/Lisbon', 'America/New_York', 'Asia/Kolkata'] },
-      { prop: 'locale', type: 'select', label: 'Locale', options: ['en-GB', 'en-US', 'de-DE'] },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
+      ["mode","wave | pulse","wave","Visual arrangement."],
+      ["secondary","string","#8b77ff","Second effect colour (hex)."],
+      ["strands","number","12","Number of timeline curves."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Timeline wave amplitude."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['title', 'string', "'Programme'", 'The heading (also names the section landmark and the day tabs).'],
       ['eyebrow', 'string', "sample event name, else 'Schedule'", 'Small label above the heading. Empty string hides it.'],
       ['description', 'string', 'a sample line with the sample sessions', 'Line under the heading.'],
@@ -1025,14 +1039,13 @@ export function Board() {
       ['days', 'ScheduleDay[]', 'the days that have sessions', "{ date: 'YYYY-MM-DD', label? } in order, e.g. to show an empty day or name a day 'Workshops'."],
       ['timeZone', 'string', "'UTC'", 'Time zone for printing times and splitting sessions into days. Fixed, so server and client print the same text.'],
       ['locale', 'string', "'en-GB'", 'Fixed locale for dates and times.'],
-      ['now', 'string', '—', 'ISO date-time treated as now: draws the Now line and marks sessions on now / ended. The component never reads the clock.'],
+      ['now', 'string', '—', 'Sample uses 09:35 UTC on day one. For custom sessions, pass an ISO date-time to draw the Now line and mark sessions on now / ended. The component never reads the clock.'],
       ['starred', 'string[]', '—', 'Starred session ids (controlled).'],
       ['defaultStarred', 'string[]', '[]', 'Starred ids at first render (uncontrolled).'],
       ['onStarChange', '(starred: string[], change: { id, starred }) => void', '—', 'Called on every star toggle with the new list.'],
       ['defaultDay', 'string', "day of now, else the first day", "'YYYY-MM-DD' of the tab to open first."],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#7C86FF'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glows.'],
+      ...themeRowsWith('#c1fb53'),
       common,
     ],
     preview: (v) => (
@@ -1042,8 +1055,8 @@ export function Board() {
     ),
     usage: (v, d) => `import EventSchedule from './EventSchedule';
 
-<EventSchedule${changed(v, d)}
-  timeZone="Europe/Lisbon"
+<EventSchedule${changed(v, { ...d, mode: undefined, secondary: undefined })}
+
   tracks={[{ id: 'main', name: 'Main stage' }, { id: 'lab', name: 'Lab' }]}
   sessions={[
     { id: 'key', title: 'Opening keynote', start: '2027-06-08T09:15:00+01:00', end: '2027-06-08T10:00:00+01:00', track: 'main', room: 'Hall A', speakers: [{ name: 'Ada Okonkwo' }] },
@@ -4258,3 +4271,4 @@ ${item.usage(values, item.defaults)}
 Notes:
 ${notes}`;
 }
+
