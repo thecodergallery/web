@@ -31,6 +31,7 @@ var e=`.cg-upr {
   --upr-rail: color-mix(in oklab, var(--upr-fg) 48%, var(--upr-bg));
   --upr-btn: var(--upr-accent);
   --upr-btn-text: var(--upr-ink);
+  --upr-stage-bg: #0b0710;
 }
 .cg-upr[data-theme='light'] {
   --upr-bg: var(--cg-card, #ffffff);
@@ -42,6 +43,7 @@ var e=`.cg-upr {
   --upr-rail: color-mix(in oklab, var(--upr-fg) 45%, var(--upr-bg));
   --upr-btn: var(--upr-strong);
   --upr-btn-text: var(--cg-paper, #ffffff);
+  --upr-stage-bg: #f3eef1;
 }
 .cg-upr::before {
   content: '';
@@ -100,6 +102,49 @@ var e=`.cg-upr {
   font-size: 16px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+/* Cost-curve centrepiece */
+.cg-upr__graph {
+  position: relative;
+  width: 100%;
+  height: clamp(170px, 19vw, 236px);
+  margin-bottom: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--upr-border);
+  border-radius: 22px;
+  background: var(--upr-stage-bg);
+}
+.cg-upr__graph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--upr-border) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+.cg-upr__graph[data-ready]::after {
+  opacity: 0;
+}
+.cg-upr__graph-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cg-upr__graph-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  z-index: 1;
+  color: var(--upr-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 /* Layout */
@@ -547,13 +592,17 @@ var e=`.cg-upr {
     transition: none;
   }
   .cg-upr__cta svg,
-  .cg-upr__plan::before {
+  .cg-upr__plan::before,
+  .cg-upr__graph::after {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
   .cg-upr::before {
+    display: none;
+  }
+  .cg-upr__graph {
     display: none;
   }
   .cg-upr__range::-webkit-slider-thumb {

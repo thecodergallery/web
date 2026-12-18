@@ -4,6 +4,92 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "globe-reach",
+      "type": "registry:component",
+      "title": "Globe Reach",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.jsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.jsx"
+        },
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.css",
+          "type": "registry:file",
+          "target": "@components/GlobeReach/GlobeReach.css"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-ts",
+      "type": "registry:component",
+      "title": "Globe Reach (TypeScript + CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.tsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.tsx"
+        },
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.css",
+          "type": "registry:file",
+          "target": "@components/GlobeReach/GlobeReach.css"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-tw",
+      "type": "registry:component",
+      "title": "Globe Reach (JavaScript + Tailwind CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.jsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.jsx"
+        }
+      ]
+    },
+    {
+      "name": "globe-reach-ts-tw",
+      "type": "registry:component",
+      "title": "Globe Reach (TypeScript + Tailwind CSS)",
+      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/globe-reach",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/GlobeReach/GlobeReach.tsx",
+          "type": "registry:component",
+          "target": "@components/GlobeReach/GlobeReach.tsx"
+        }
+      ]
+    },
+    {
       "name": "saas-template",
       "type": "registry:component",
       "title": "SaaS Landing Page",
