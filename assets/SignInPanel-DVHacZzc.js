@@ -1,0 +1,290 @@
+var e=`import { useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
+import './SignInPanel.css';
+
+export interface Quote {
+  text: string;
+  name: string;
+  role?: string;
+}
+
+export interface SignInValues {
+  mode: 'signin' | 'signup';
+  name: string;
+  email: string;
+  password: string;
+}
+
+/**
+ * SignInPanel — a split-screen sign-in section. A flat colour panel with
+ * your brand and rotating customer quotes beside a form that switches
+ * between signing in and creating an account (the name field slides in).
+ * Social buttons, a show-password toggle, inline errors, a spinner while it
+ * works and a drawn tick when it's done. Sizes itself to its own width.
+ * Dark or light theme. Zero dependencies.
+ */
+export interface SignInPanelProps {
+  /** Your product's name, on the colour panel. */
+  brand?: string;
+  /** Quotes that take turns on the colour panel. Empty hides them. */
+  quotes?: Quote[];
+  /** Seconds each quote stays. */
+  interval?: number;
+  /** Which form shows first. */
+  mode?: 'signin' | 'signup';
+  signInTitle?: string;
+  signUpTitle?: string;
+  /** Social sign-in buttons, such as Google and GitHub. Empty hides them. */
+  providers?: string[];
+  forgotHref?: string;
+  termsHref?: string;
+  /** Gets { mode, name, email, password }. Throw an Error to show its message. Without it the form only pretends. */
+  onSubmit?: (values: SignInValues) => void | Promise<void>;
+  /** Called with the provider's name when a social button is pressed. */
+  onProvider?: (provider: string) => void;
+  /** Colour theme. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for the panel and the button. */
+  decoration?: 'default' | 'none';
+  accent?: string;
+  className?: string;
+}
+
+const emailOk = (s: string) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(s.trim());
+
+function ProviderIcon({ name }: { name: string }) {
+  const n = name.toLowerCase();
+  if (n.includes('git'))
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+      </svg>
+    );
+  if (n.includes('apple'))
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 7c0-2 1.5-4 3.5-4M8 8c-3 0-4.5 2.5-4.5 5.5S6 21 8.5 21c1.5 0 2-1 3.5-1s2 1 3.5 1c2.5 0 5-4.5 5-7.5S19 8 16 8c-1.6 0-2.6 1-4 1s-2.4-1-4-1z" />
+      </svg>
+    );
+  return <span className="sign-in-panel__provider-letter">{name.charAt(0)}</span>;
+}
+
+export default function SignInPanel({
+  brand = 'Northwind',
+  quotes = [
+    { text: 'We moved our whole studio over in an afternoon. Nobody has asked to go back.', name: 'Maya Okafor', role: 'Founder, Okafor Studio' },
+    { text: 'The first project tool our clients actually open without being reminded.', name: 'Theo Lindqvist', role: 'Head of delivery, Fieldnote' },
+    { text: 'It feels fast in a way that makes you want to keep things tidy.', name: 'Priya Raman', role: 'Product designer, Lumen' },
+  ],
+  interval = 5,
+  mode: initialMode = 'signin',
+  signInTitle = 'Welcome back.',
+  signUpTitle = 'Create your account.',
+  providers = ['Google', 'GitHub'],
+  forgotHref = '#',
+  termsHref = '#',
+  onSubmit,
+  onProvider,
+  theme = 'light', // 'dark' | 'light'
+  decoration = 'default',
+  accent = '#B69AFF',
+  className = '',
+}: SignInPanelProps) {
+  const id = useId();
+  const [mode, setMode] = useState(initialMode);
+  const [values, setValues] = useState({ name: '', email: '', password: '' });
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [q, setQ] = useState(0);
+
+  const [previous, remember] = useState(initialMode);
+  if (previous !== initialMode) {
+    remember(initialMode);
+    setMode(initialMode);
+  }
+
+  useEffect(() => {
+    if (quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setQ((n) => (n + 1) % quotes.length), interval * 1000);
+    return () => clearInterval(t);
+  }, [quotes.length, interval]);
+
+  const set = (k: keyof typeof values) => (e: { target: { value: string } }) => {
+    setValues((v) => ({ ...v, [k]: e.target.value }));
+    setError('');
+  };
+  const switchTo = (m: 'signin' | 'signup') => {
+    setMode(m);
+    setError('');
+    setStatus('idle');
+  };
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    if (mode === 'signup' && !values.name.trim()) return setError('Please add your name.');
+    if (!emailOk(values.email)) return setError('That email address doesn’t look right.');
+    if (values.password.length < 8) return setError('Passwords are at least 8 characters.');
+    setStatus('sending');
+    try {
+      if (onSubmit) await onSubmit({ mode, ...values, email: values.email.trim() });
+      else await new Promise((r) => setTimeout(r, 1100));
+      setStatus('done');
+    } catch (err) {
+      setStatus('idle');
+      setError(err instanceof Error && err.message ? err.message : 'Something went wrong. Please try again.');
+    }
+  };
+
+  const quote = quotes[q % Math.max(1, quotes.length)];
+
+  return (
+    <section className={\`sign-in-panel \${className}\`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}>
+      <div className="sign-in-panel__inner">
+        <div className="sign-in-panel__card">
+          <aside className="sign-in-panel__art">
+            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="sign-in-panel__brand">
+              <i style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} aria-hidden="true" />
+              {brand}
+            </span>
+            <span className="sign-in-panel__shape" data-n="1" aria-hidden="true" />
+            <span className="sign-in-panel__shape" data-n="2" aria-hidden="true" />
+            {quote && (
+              <figure className="sign-in-panel__quote" key={q}>
+                <blockquote className="sign-in-panel__quote-text">“{quote.text}”</blockquote>
+                <figcaption className="sign-in-panel__quote-by">
+                  <strong>{quote.name}</strong>
+                  {quote.role && <span>{quote.role}</span>}
+                </figcaption>
+              </figure>
+            )}
+            {quotes.length > 1 && (
+              <div className="sign-in-panel__dots" aria-hidden="true">
+                {quotes.map((_, i) => (
+                  <i key={i} data-on={i === q % quotes.length || undefined} />
+                ))}
+              </div>
+            )}
+          </aside>
+
+          <div className="sign-in-panel__panel">
+            {status === 'done' ? (
+              <div className="sign-in-panel__done" role="status">
+                <svg className="sign-in-panel__done-icon" viewBox="0 0 52 52" aria-hidden="true">
+                  <circle cx="26" cy="26" r="24" />
+                  <path d="M15 27l7 7 15-15" />
+                </svg>
+                <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="sign-in-panel__title">{mode === 'signin' ? 'You’re signed in.' : 'Account created.'}</h2>
+                <p className="sign-in-panel__sub">{mode === 'signin' ? 'Taking you to your workspace.' : \`Welcome to \${brand}. Check your inbox to confirm your email.\`}</p>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__text-button" onClick={() => switchTo(mode)}>
+                  Back to the form
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="sign-in-panel__switch" role="group" aria-label="Sign in or create an account" data-mode={mode}>
+                  <span className="sign-in-panel__thumb" aria-hidden="true" />
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__tab" aria-pressed={mode === 'signin'} onClick={() => switchTo('signin')}>
+                    Sign in
+                  </button>
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__tab" aria-pressed={mode === 'signup'} onClick={() => switchTo('signup')}>
+                    Create account
+                  </button>
+                </div>
+
+                <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="sign-in-panel__title" key={mode}>
+                  {mode === 'signin' ? signInTitle : signUpTitle}
+                </h2>
+
+                {providers.length > 0 && (
+                  <>
+                    <div className="sign-in-panel__providers">
+                      {providers.map((p) => (
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
+                          <ProviderIcon name={p} />
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="sign-in-panel__or">
+                      <span>or with email</span>
+                    </div>
+                  </>
+                )}
+
+                <form className="sign-in-panel__form" onSubmit={submit} noValidate>
+                  <div className="sign-in-panel__collapse" data-open={mode === 'signup' || undefined} aria-hidden={mode !== 'signup'}>
+                    <div className="sign-in-panel__collapse-inner">
+                      <label className="sign-in-panel__field">
+                        <span className="sign-in-panel__label">Name</span>
+                        <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                          className="sign-in-panel__input"
+                          type="text"
+                          autoComplete="name"
+                          placeholder="Ada Lovelace"
+                          value={values.name}
+                          onChange={set('name')}
+                          tabIndex={mode === 'signup' ? 0 : -1}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <label className="sign-in-panel__field">
+                    <span className="sign-in-panel__label">Email</span>
+                    <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} />
+                  </label>
+                  <label className="sign-in-panel__field">
+                    <span className="sign-in-panel__label-row">
+                      <span className="sign-in-panel__label">Password</span>
+                      {mode === 'signin' && (
+                        <a className="sign-in-panel__forgot" href={forgotHref}>
+                          Forgot it?
+                        </a>
+                      )}
+                    </span>
+                    <span className="sign-in-panel__password">
+                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                        className="sign-in-panel__input"
+                        type={show ? 'text' : 'password'}
+                        autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                        placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
+                        value={values.password}
+                        onChange={set('password')}
+                      />
+                      <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="sign-in-panel__eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow((s) => !s)}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                          <circle cx="12" cy="12" r="3" />
+                          {show && <path d="M4 20L20 4" />}
+                        </svg>
+                      </button>
+                    </span>
+                  </label>
+
+                  <p id={\`\${id}-error\`} className="sign-in-panel__error" role="alert" data-on={error ? true : undefined}>
+                    {error}
+                  </p>
+
+                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="sign-in-panel__submit" type="submit" data-sending={status === 'sending' || undefined}>
+                    {status === 'sending' ? <span className="sign-in-panel__spinner" aria-label="Working" /> : mode === 'signin' ? 'Sign in' : 'Create account'}
+                  </button>
+
+                  {mode === 'signup' && (
+                    <p className="sign-in-panel__fine">
+                      By creating an account you agree to the{' '}
+                      <a className="sign-in-panel__fine-link" href={termsHref}>
+                        terms
+                      </a>
+                      .
+                    </p>
+                  )}
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+`;export{e as default};
