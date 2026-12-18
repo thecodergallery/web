@@ -742,10 +742,7 @@ export function Board() {
       {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
       {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
       {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
-      { prop: 'title', type: 'text', label: 'Headline' },
-      { prop: 'buttonLabel', type: 'text', label: 'Button' },
       { prop: 'samplePosition', type: 'range', label: 'Sample number', min: 1, max: 99999, step: 1 },
-      { prop: 'sampleResult', type: 'select', label: 'Sample join', options: ['success', 'error'] },
       ...sectionCommon,
     ],
     props: [

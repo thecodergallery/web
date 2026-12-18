@@ -281,7 +281,7 @@ export default function WaitlistHero({
         ctx.globalAlpha = decoration === 'none' ? 0 : glow * 0.52;
         ctx.fillStyle = haze;
         ctx.fillRect(0, 0, w, h);
-        ctx.globalCompositeOperation = light ? 'multiply' : 'lighter';
+        ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
         const radius = Math.min(w, h) * 0.38;
         for (let j = 0; j < count; j++) {
           const seed = (j * 0.61803398875) % 1,
