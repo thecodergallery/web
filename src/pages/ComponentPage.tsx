@@ -193,6 +193,7 @@ function ComponentDetail({ slug }: { slug: string }) {
       </div>
       <div className={`mt-5 grid gap-x-8 gap-y-5 ${item.section ? 'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4' : 'sm:grid-cols-2 xl:grid-cols-1'}`}>
         <ControlField c={{ prop: 'sharedPalette', type: 'toggle', label: 'Preview page palette' }} value={sharedPalette} onChange={(v) => setSharedPalette(Boolean(v))} />
+        {item.presets && <div className="flex flex-wrap gap-2">{item.presets.map(p => <button type="button" className="tab-h px-3 py-1 text-sm" key={p.label} onClick={() => setValues(s => ({...s,...p.values}))}>{p.label}</button>)}</div>}
         {item.controls.map((c) => (
           <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => ({ ...s, [c.prop]: v }))} />
         ))}

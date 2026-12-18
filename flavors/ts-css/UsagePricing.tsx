@@ -148,7 +148,8 @@ export function priceFor(usage: Record<string, number>, plans: UsagePlan[]): Pri
     };
   });
   let best: PlanQuote | null = null;
-  for (const q of quotes) if (q.fits && q.total !== null && (best === null || best.total === null || q.total < best.total)) best = q;
+  for (const q of quotes)
+    if (q.fits && q.total !== null && (best === null || best.total === null || q.total < best.total)) best = q;
   if (!best) best = quotes.find((q) => q.fits && q.custom) ?? null;
   return { quotes, recommended: best ? best.id : null };
 }
@@ -182,42 +183,94 @@ export interface UsagePricingProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  mode?: 'orb' | 'tank';
+  secondary?: string;
+  bubbles?: number;
+  speed?: number;
+  intensity?: number;
+  response?: number;
+  glow?: number;
+  grain?: number;
   className?: string;
 }
 
 /** Sample meters: replace them with your own. */
 const SAMPLE_METERS: UsageMeter[] = [
   { id: 'seats', label: 'Team seats', unit: 'seats', unitOne: 'seat', min: 1, max: 50, step: 1, defaultValue: 5 },
-  { id: 'calls', label: 'API calls per month', unit: 'calls', stops: [0, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 2_500_000, 5_000_000, 10_000_000], defaultValue: 100_000 },
+  {
+    id: 'calls',
+    label: 'API calls per month',
+    unit: 'calls',
+    stops: [0, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 2_500_000, 5_000_000, 10_000_000],
+    defaultValue: 100_000,
+  },
   { id: 'storage', label: 'Storage', unit: 'GB', stops: [1, 5, 10, 25, 50, 100, 250, 500, 1000], defaultValue: 25 },
 ];
 
 /** Sample plans and prices, not real ones: replace them with your own. */
 const SAMPLE_PLANS: UsagePlan[] = [
   {
-    id: 'starter', name: 'Starter', base: 0, description: 'One person, small projects.',
+    id: 'starter',
+    name: 'Starter',
+    base: 0,
+    description: 'One person, small projects.',
     included: { seats: 1, calls: 10_000, storage: 1 },
     rates: { calls: { per: 1000, price: 1 }, storage: { price: 0.5 } },
     limits: { seats: 1, calls: 250_000, storage: 25 },
-    cta: 'Start for free', href: '#',
+    cta: 'Start for free',
+    href: '#',
   },
   {
-    id: 'team', name: 'Team', base: 29, description: 'Small teams shipping every week.',
+    id: 'team',
+    name: 'Team',
+    base: 29,
+    description: 'Small teams shipping every week.',
     included: { seats: 3, calls: 100_000, storage: 25 },
-    rates: { seats: { price: 10 }, calls: { per: 1000, tiers: [{ upTo: 400_000, price: 0.6 }, { price: 0.4 }] }, storage: { price: 0.25 } },
+    rates: {
+      seats: { price: 10 },
+      calls: { per: 1000, tiers: [{ upTo: 400_000, price: 0.6 }, { price: 0.4 }] },
+      storage: { price: 0.25 },
+    },
     limits: { seats: 25 },
-    cta: 'Start with Team', href: '#',
+    cta: 'Start with Team',
+    href: '#',
   },
   {
-    id: 'scale', name: 'Scale', base: 199, description: 'Heavy traffic and bigger teams.',
+    id: 'scale',
+    name: 'Scale',
+    base: 199,
+    description: 'Heavy traffic and bigger teams.',
     included: { seats: 10, calls: 1_000_000, storage: 250 },
-    rates: { seats: { price: 8 }, calls: { per: 1000, tiers: [{ upTo: 4_000_000, price: 0.3 }, { price: 0.2 }] }, storage: { price: 0.15 } },
-    cta: 'Start with Scale', href: '#',
+    rates: {
+      seats: { price: 8 },
+      calls: { per: 1000, tiers: [{ upTo: 4_000_000, price: 0.3 }, { price: 0.2 }] },
+      storage: { price: 0.15 },
+    },
+    cta: 'Start with Scale',
+    href: '#',
   },
-  { id: 'enterprise', name: 'Enterprise', base: 0, custom: true, description: 'Contracts, SSO and a named contact.', cta: 'Talk to sales', href: '#' },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    base: 0,
+    custom: true,
+    description: 'Contracts, SSO and a named contact.',
+    cta: 'Talk to sales',
+    href: '#',
+  },
 ];
 
-const SVG = { viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
+const SVG = {
+  viewBox: '0 0 24 24',
+  width: 18,
+  height: 18,
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': true,
+} as const;
 
 function nearestIndex(stops: number[], v: number) {
   let best = 0;
@@ -241,7 +294,8 @@ function rangeOf(m: UsageMeter): Range {
   return { min, max, step: m.step && m.step > 0 ? m.step : 1, stops: null };
 }
 
-const clampTo = (r: Range, v: number) => (r.stops ? (r.stops[nearestIndex(r.stops, v)] ?? 0) : Math.min(r.max, Math.max(r.min, v)));
+const clampTo = (r: Range, v: number) =>
+  r.stops ? (r.stops[nearestIndex(r.stops, v)] ?? 0) : Math.min(r.max, Math.max(r.min, v));
 const position = (r: Range, v: number) => (r.stops ? nearestIndex(r.stops, v) : v);
 /** 0–1 position of a value on the track (stops are evenly spaced). */
 function fraction(r: Range, v: number) {
@@ -260,8 +314,8 @@ function fraction(r: Range, v: number) {
 
 export default function UsagePricing({
   eyebrow = 'Pricing',
-  title = 'Pay for what you use, nothing more.',
-  text = 'Move the sliders to your expected usage. The estimate and the plan that fits best update as you go.',
+  title = 'Price your usage.',
+  text = 'Adjust your monthly usage to find the best plan.',
   note,
   meters = SAMPLE_METERS,
   plans = SAMPLE_PLANS,
@@ -271,8 +325,16 @@ export default function UsagePricing({
   onUsageChange,
   onChoose,
   theme = 'dark',
-  accent = '#FF4F8B',
+  accent = '#ff688c',
   decoration = 'default',
+  mode = 'orb',
+  secondary = '#ffac42',
+  bubbles = 64,
+  speed = 1,
+  intensity = 1,
+  response = 1,
+  glow = 0.6,
+  grain = 0.25,
   className = '',
 }: UsagePricingProps) {
   const uid = useId();
@@ -289,8 +351,18 @@ export default function UsagePricing({
   const shownNote = note ?? (plans === SAMPLE_PLANS ? 'Sample pricing' : '');
 
   const fmt = useMemo(() => {
-    const whole = new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
-    const exact = new Intl.NumberFormat(locale, { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const whole = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+    const exact = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
     const plain = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
     const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
     return {
@@ -338,8 +410,20 @@ export default function UsagePricing({
     for (const a of [...num.getAnimations(), ...ghost.getAnimations()]) a.cancel();
     ghost.textContent = before.text;
     const ease = 'cubic-bezier(.2,.9,.2,1)';
-    ghost.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(' + -dir * 55 + '%)', opacity: 0 }], { duration: 360, easing: ease });
-    num.animate([{ transform: 'translateY(' + dir * 55 + '%)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 420, easing: ease });
+    ghost.animate(
+      [
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: 'translateY(' + -dir * 55 + '%)', opacity: 0 },
+      ],
+      { duration: 360, easing: ease },
+    );
+    num.animate(
+      [
+        { transform: 'translateY(' + dir * 55 + '%)', opacity: 0 },
+        { transform: 'translateY(0)', opacity: 1 },
+      ],
+      { duration: 420, easing: ease },
+    );
   }, [figure, total]);
   useEffect(() => {
     const num = numRef.current;
@@ -359,14 +443,209 @@ export default function UsagePricing({
     onUsageChange?.(next, priceFor(next, plans));
   };
 
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rank = Math.max(
+    0,
+    plans.findIndex((p) => p.id === rec?.id),
+  );
+  const fill =
+    0.16 +
+    (0.66 * (rank + list.reduce((a, m) => a + fraction(rangeOf(m), value(m)), 0) / Math.max(1, list.length))) /
+      Math.max(1, plans.length);
+  const fluid = useRef({ level: fill, v: 0, tilt: 0, kick: 0, target: fill });
+  useLayoutEffect(() => {
+    const f = fluid.current;
+    f.kick += Math.sign(fill - f.target) * 0.052;
+    f.target = fill;
+  }, [fill]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current,
+      ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false,
+      frame = 0,
+      last = 0,
+      time = 0,
+      x = 0,
+      y = 0,
+      px = 0,
+      py = 0;
+    const host = canvas.parentElement!;
+    const noise = document.createElement('canvas');
+    noise.width = noise.height = 128;
+    const nc = noise.getContext('2d')!;
+    for (let j = 0; j < 6000; j++) {
+      nc.fillStyle = j % 2 ? 'white' : 'black';
+      nc.fillRect(Math.random() * 128, Math.random() * 128, 1, 1);
+    }
+    const pattern = ctx.createPattern(noise, 'repeat');
+    const paint = (now: number) => {
+      frame = 0;
+      if (!visible) return;
+      const still = motion.matches,
+        dt = Math.min(2, (now - last) * 0.06);
+      last = now;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight,
+        d = Math.min(2, devicePixelRatio);
+      if (w && h) {
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        time = still ? 0 : time + dt * 0.016 * speed;
+        x = still ? 0 : x + (px - x) * 0.09 * dt;
+        y = still ? 0 : y + (py - y) * 0.09 * dt;
+        const tint = getComputedStyle(canvas).color;
+
+        const f = fluid.current;
+        f.v = (f.v + (f.target - f.level) * 0.038 * dt) * Math.pow(0.82, dt);
+        f.level = still ? f.target : f.level + f.v * dt;
+        f.kick = (f.kick + (0.11 * x * response - f.tilt) * 0.046 * dt) * Math.pow(0.92, dt);
+        f.tilt = still ? 0 : f.tilt + f.kick * dt;
+        const r = Math.min(w, h) * 0.433,
+          ink = rank % 2 ? tint : secondary;
+        ctx.translate(w / 2, h / 2);
+        const aura = ctx.createRadialGradient(0, r * 0.32, 0, 0, r * 0.32, r * 1.45);
+        aura.addColorStop(0, ink);
+        aura.addColorStop(1, 'transparent');
+        ctx.globalAlpha = decoration === 'none' ? 0 : glow * 0.72;
+        ctx.fillStyle = aura;
+        ctx.fillRect(-w, -h, w * 2, h * 2);
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.roundRect(-r, -r, r * 2, r * 2, mode === 'orb' ? r : r * 0.24);
+        ctx.strokeStyle = '#ffffff90';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.clip();
+        ctx.fillStyle = '#23203855';
+        ctx.fillRect(-r, -r, 2 * r, 2 * r);
+        for (let layer = 0; layer < 3; layer++) {
+          const liquid = ctx.createLinearGradient(0, -r, 0, r);
+          liquid.addColorStop(0, secondary);
+          liquid.addColorStop(0.54, ink);
+          liquid.addColorStop(1, layer === 2 ? '#530d39' : secondary);
+          ctx.beginPath();
+          ctx.moveTo(-r, r);
+          for (let u = -1; u <= 1.01; u += 0.01)
+            ctx.lineTo(
+              u * r,
+              r *
+                (1 -
+                  2 * f.level +
+                  0.044 * (layer - 1) +
+                  intensity *
+                    (Math.min(0.48, Math.max(-0.48, f.tilt)) * u +
+                      0.077 * Math.sin(4 * u + time * 1.7 + layer * 2) +
+                      0.031 * Math.sin(7 * u - time * 2 + layer))),
+            );
+          ctx.lineTo(r, r);
+          ctx.fillStyle = layer === 0 ? secondary : liquid;
+          ctx.globalAlpha = layer === 0 ? 0.63 : 0.87;
+          ctx.fill();
+          ctx.strokeStyle = '#fff9';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+        for (let j = 0; j < Math.min(400, bubbles); j++) {
+          ctx.beginPath();
+          ctx.arc(
+            r * (Math.sin(j * 76) * 0.93 + 0.018 * Math.sin(time + j)),
+            r * (1 - ((j * 0.618 + time * 0.08) % 1) * f.level * 1.82),
+            r * (0.003 + (j % 6) * 0.002),
+            0,
+            7,
+          );
+          ctx.strokeStyle = '#ffffff77';
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+        const glass = ctx.createRadialGradient(0, 0, r * 0.55, 0, 0, r * 1.03);
+        for (const [stop, color] of [
+          [0, 'transparent'],
+          [0.7, '#fff1'],
+          [0.9, '#13092077'],
+          [0.96, '#fffb'],
+          [1, 'transparent'],
+        ] as const)
+          glass.addColorStop(stop, color);
+        if (mode === 'orb') {
+          ctx.fillStyle = glass;
+          ctx.fillRect(-r, -r, r * 2, r * 2);
+        }
+        ctx.strokeStyle = '#fffc';
+        ctx.lineCap = 'round';
+        for (let j = 0; j < 3; j++) {
+          ctx.beginPath();
+          ctx.lineWidth = r * [0.045, 0.012, 0.022][j]!;
+          ctx.arc(0, 0, r * (0.89 + j * 0.03), 3.53 + j * 0.18 + x * 0.04, 4.27 + j * 0.1 + x * 0.04);
+          ctx.stroke();
+        }
+        for (let j = -8; j <= 8; j++) {
+          ctx.fillStyle = '#fffb';
+          ctx.fillRect(r * 0.61, j * r * 0.063, j % 4 ? 5 : 16, 1.4);
+        }
+
+        ctx.restore();
+        if (pattern && grain) {
+          ctx.globalAlpha = grain * 0.15;
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = 1;
+        }
+      }
+      if (!still) wake();
+    };
+    function wake() {
+      if (visible && !frame) frame = requestAnimationFrame(paint);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      wake();
+    });
+    observer.observe(canvas);
+    const resize = new ResizeObserver(wake);
+    resize.observe(canvas);
+    function move(e: PointerEvent) {
+      const rect = canvas!.getBoundingClientRect();
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+    }
+    function leave() {
+      px = py = 0;
+    }
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
+    motion.addEventListener('change', wake);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', leave);
+      motion.removeEventListener('change', wake);
+    };
+  }, [theme, accent, decoration, mode, secondary, bubbles, speed, intensity, response, glow, grain, rank, fill]);
   const vars = { '--upr-accent-prop': accent } as CSSProperties;
   const titleId = uid + '-t';
   const parts = total === null ? null : fmt.parts(total);
   const recHref = recPlan?.href;
-  const ctaText = recPlan ? recPlan.cta ?? 'Choose ' + recPlan.name : '';
+  const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
-    <section className={'cg-upr ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section
+      className={'cg-upr ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+      aria-labelledby={titleId}
+    >
       <header className="cg-upr__head">
         <div className="cg-upr__kicker">
           {eyebrow && <span className="cg-upr__eyebrow">{eyebrow}</span>}
@@ -380,7 +659,9 @@ export default function UsagePricing({
 
       <div className="cg-upr__grid">
         <div className="cg-upr__meters" role="group" aria-label="Your usage">
-          {list.length === 0 && <p className="cg-upr__empty">No usage to set: the plans below are priced at their base.</p>}
+          {list.length === 0 && (
+            <p className="cg-upr__empty">No usage to set: the plans below are priced at their base.</p>
+          )}
           {list.map((m) => {
             const r = rangeOf(m);
             const v = value(m);
@@ -428,6 +709,7 @@ export default function UsagePricing({
           })}
         </div>
 
+        <canvas aria-hidden="true" ref={canvasRef} className="cg-upr__art" />
         <div className="cg-upr__quote">
           <p className="cg-upr__quote-label">Your monthly estimate</p>
           <p className="cg-upr__figure">
@@ -456,7 +738,9 @@ export default function UsagePricing({
               <span className="cg-upr__rec-name">{rec.name}</span>
             </p>
           ) : (
-            <p className="cg-upr__rec cg-upr__rec--none">{plans.length ? 'No plan fits this usage. Try lower numbers or contact us.' : 'No plans to show yet.'}</p>
+            <p className="cg-upr__rec cg-upr__rec--none">
+              {plans.length ? 'No plan fits this usage. Try lower numbers or contact us.' : 'No plans to show yet.'}
+            </p>
           )}
 
           {rec && !rec.custom && (
@@ -471,7 +755,11 @@ export default function UsagePricing({
                   <div key={l.meter} className="cg-upr__line">
                     <dt>
                       {labelOf(l.meter)}
-                      <small>{l.billable > 0 ? amount(m, l.billable) + ' over ' + amount(m, l.included) + ' included' : 'within ' + amount(m, l.included) + ' included'}</small>
+                      <small>
+                        {l.billable > 0
+                          ? amount(m, l.billable) + ' over ' + amount(m, l.included) + ' included'
+                          : 'within ' + amount(m, l.included) + ' included'}
+                      </small>
                     </dt>
                     <dd>{fmt.money(l.amount)}</dd>
                   </div>
@@ -485,7 +773,9 @@ export default function UsagePricing({
               )}
             </dl>
           )}
-          {rec?.custom && <p className="cg-upr__custom">This much usage needs a custom contract. We will price it with you.</p>}
+          {rec?.custom && (
+            <p className="cg-upr__custom">This much usage needs a custom contract. We will price it with you.</p>
+          )}
 
           {recPlan &&
             (recHref ? (

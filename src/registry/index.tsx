@@ -18,7 +18,7 @@ import VideoTestimonials from './components/VideoTestimonials.jsx';
 import HorizontalShowcase from './components/HorizontalShowcase.jsx';
 import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
-import UsagePricing from './components/UsagePricing.jsx';
+import UsagePricing from '../../flavors/ts-css/UsagePricing';
 import WaitlistHero from './components/WaitlistHero.jsx';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
@@ -129,6 +129,7 @@ export interface RegistryItem {
   /** A whole page section: previewed full width, with a phone view. */
   section?: boolean;
   defaults: Values;
+  presets?: {label:string; values:Values}[];
   controls: Control[];
   props: PropRow[];
   preview: (v: Values) => ReactNode;
@@ -784,8 +785,17 @@ export function Board() {
   'usage-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#FF4F8B', decoration: 'default' },
+    presets: [{"label":"Nectar","values":{"mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff688c"}},{"label":"Lagoon","values":{"mode":"tank","secondary":"#327bfd","bubbles":140,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Iris","values":{"mode":"orb","secondary":"#ff4281","bubbles":42,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Price your usage.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#ff688c', decoration: 'default' },
     controls: [
+      {"prop":"mode","label":"Mode","type":"select","options":["orb","tank"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"bubbles","label":"Bubbles","type":"range","min":0,"max":140,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
       { prop: 'locale', type: 'select', label: 'Number format', options: ['en-US', 'en-GB', 'de-DE', 'en-IN', 'fr-CA'] },
@@ -793,6 +803,14 @@ export function Board() {
       ...sectionCommon,
     ],
     props: [
+      ["mode","orb | tank","orb","Visual arrangement."],
+      ["secondary","string","#ffac42","Second effect colour (hex)."],
+      ["bubbles","number","64","Bubble count."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Wave height."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading (also names the section landmark).'],
       ['text', 'string', '—', 'Paragraph under the heading.'],
@@ -804,7 +822,7 @@ export function Board() {
       ['defaultUsage', 'Record<string, number>', '—', 'Starting value per meter id.'],
       ['onUsageChange', '(usage, result) => void', '—', 'Called on every slider change with the usage and priceFor() result.'],
       ['onChoose', '(planId, usage) => void', '—', "Called by the recommended plan's button when that plan has no href."],
-      ...themeRowsWith('#FF4F8B'),
+      ...themeRowsWith('#ff688c'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
       common,
     ],
@@ -815,7 +833,7 @@ export function Board() {
     ),
     usage: (v, d) => `import UsagePricing, { priceFor } from './UsagePricing';
 
-<UsagePricing${changed(v, d)}
+<UsagePricing${changed(v, { ...d, mode: undefined, secondary: undefined })}
   meters={[
     { id: 'seats', label: 'Seats', unit: 'seats', unitOne: 'seat', min: 1, max: 100, defaultValue: 5 },
     { id: 'calls', label: 'API calls', unit: 'calls', stops: [0, 10000, 100000, 1000000] },
