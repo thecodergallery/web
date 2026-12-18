@@ -90,6 +90,92 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "Drag a workspace sidebar into an icon rail, search nested pages or swipe the mobile drawer closed.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sidebar",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Sidebar/Sidebar.jsx",
+          "type": "registry:component",
+          "target": "@components/Sidebar/Sidebar.jsx"
+        },
+        {
+          "path": "registry/components/Sidebar/Sidebar.css",
+          "type": "registry:file",
+          "target": "@components/Sidebar/Sidebar.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-ts",
+      "type": "registry:component",
+      "title": "Sidebar (TypeScript + CSS)",
+      "description": "Drag a workspace sidebar into an icon rail, search nested pages or swipe the mobile drawer closed.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sidebar",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Sidebar/Sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/Sidebar/Sidebar.tsx"
+        },
+        {
+          "path": "registry/components/Sidebar/Sidebar.css",
+          "type": "registry:file",
+          "target": "@components/Sidebar/Sidebar.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-tw",
+      "type": "registry:component",
+      "title": "Sidebar (JavaScript + Tailwind CSS)",
+      "description": "Drag a workspace sidebar into an icon rail, search nested pages or swipe the mobile drawer closed.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sidebar",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Sidebar/Sidebar.jsx",
+          "type": "registry:component",
+          "target": "@components/Sidebar/Sidebar.jsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-ts-tw",
+      "type": "registry:component",
+      "title": "Sidebar (TypeScript + Tailwind CSS)",
+      "description": "Drag a workspace sidebar into an icon rail, search nested pages or swipe the mobile drawer closed.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sidebar",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Sidebar/Sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/Sidebar/Sidebar.tsx"
+        }
+      ]
+    },
+    {
       "name": "signal-map",
       "type": "registry:component",
       "title": "Signal Map",
