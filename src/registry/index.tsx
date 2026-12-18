@@ -554,7 +554,7 @@ export function Board() {
       ['height', 'number | string', '520', 'Minimum height (px or any CSS length).'],
       ['pauseLabel', 'string', "'Pause background animation'", 'Accessible name of the pause button.'],
       ...themeRowsWith('#9BF26B'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
+      
       kids('Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone.'),
       common,
     ],
@@ -796,10 +796,7 @@ export function Board() {
       {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
       {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
       {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
-      { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
-      { prop: 'locale', type: 'select', label: 'Number format', options: ['en-US', 'en-GB', 'de-DE', 'en-IN', 'fr-CA'] },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
