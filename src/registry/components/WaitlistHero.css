@@ -425,7 +425,10 @@
   text-transform: uppercase;
 }
 .cg-wl__again {
-  padding: 0.35em 0.2em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2em;
   border: 0;
   background: none;
   color: var(--wl-fg);
@@ -469,15 +472,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cg-wl__face,
-  .cg-wl__still,
-  .cg-wl__button,
-  .cg-wl__pill {
-    transition-duration: 0.01s !important;
-    transition-delay: 0s !important;
+  /* Reduced motion: the particles render one still frame and the page changes state without movement. */
+  .cg-wl,
+  .cg-wl *,
+  .cg-wl *::before,
+  .cg-wl *::after {
+    transition: none !important;
   }
   .cg-wl__spin {
-    animation-duration: 2.4s;
+    animation: none;
+    border-style: dotted;
+    border-right-color: currentColor;
   }
 }
 @media (forced-colors: active) {
