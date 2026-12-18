@@ -90,6 +90,92 @@
       ]
     },
     {
+      "name": "signal-map",
+      "type": "registry:component",
+      "title": "Signal Map",
+      "description": "Send animated signals between cities on a dotted world map. Select a city to launch a burst.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/signal-map",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignalMap/SignalMap.jsx",
+          "type": "registry:component",
+          "target": "@components/SignalMap/SignalMap.jsx"
+        },
+        {
+          "path": "registry/components/SignalMap/SignalMap.css",
+          "type": "registry:file",
+          "target": "@components/SignalMap/SignalMap.css"
+        }
+      ]
+    },
+    {
+      "name": "signal-map-ts",
+      "type": "registry:component",
+      "title": "Signal Map (TypeScript + CSS)",
+      "description": "Send animated signals between cities on a dotted world map. Select a city to launch a burst.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/signal-map",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignalMap/SignalMap.tsx",
+          "type": "registry:component",
+          "target": "@components/SignalMap/SignalMap.tsx"
+        },
+        {
+          "path": "registry/components/SignalMap/SignalMap.css",
+          "type": "registry:file",
+          "target": "@components/SignalMap/SignalMap.css"
+        }
+      ]
+    },
+    {
+      "name": "signal-map-tw",
+      "type": "registry:component",
+      "title": "Signal Map (JavaScript + Tailwind CSS)",
+      "description": "Send animated signals between cities on a dotted world map. Select a city to launch a burst.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/signal-map",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignalMap/SignalMap.jsx",
+          "type": "registry:component",
+          "target": "@components/SignalMap/SignalMap.jsx"
+        }
+      ]
+    },
+    {
+      "name": "signal-map-ts-tw",
+      "type": "registry:component",
+      "title": "Signal Map (TypeScript + Tailwind CSS)",
+      "description": "Send animated signals between cities on a dotted world map. Select a city to launch a burst.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/signal-map",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignalMap/SignalMap.tsx",
+          "type": "registry:component",
+          "target": "@components/SignalMap/SignalMap.tsx"
+        }
+      ]
+    },
+    {
       "name": "morphing-dock",
       "type": "registry:component",
       "title": "Morphing Dock",
