@@ -93,7 +93,7 @@
       "name": "morphing-dock",
       "type": "registry:component",
       "title": "Morphing Dock",
-      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "description": "Switch between a focus timer, tasks, reminders, notes and colors in a dock that resizes around each tool.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/morphing-dock",
       "categories": [
@@ -117,7 +117,7 @@
       "name": "morphing-dock-ts",
       "type": "registry:component",
       "title": "Morphing Dock (TypeScript + CSS)",
-      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "description": "Switch between a focus timer, tasks, reminders, notes and colors in a dock that resizes around each tool.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/morphing-dock",
       "categories": [
@@ -141,7 +141,7 @@
       "name": "morphing-dock-tw",
       "type": "registry:component",
       "title": "Morphing Dock (JavaScript + Tailwind CSS)",
-      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "description": "Switch between a focus timer, tasks, reminders, notes and colors in a dock that resizes around each tool.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/morphing-dock",
       "categories": [
@@ -160,7 +160,7 @@
       "name": "morphing-dock-ts-tw",
       "type": "registry:component",
       "title": "Morphing Dock (TypeScript + Tailwind CSS)",
-      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "description": "Switch between a focus timer, tasks, reminders, notes and colors in a dock that resizes around each tool.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/morphing-dock",
       "categories": [
