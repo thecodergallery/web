@@ -2,12 +2,14 @@
 # Build the site and add the output as a new commit on the 'deploy' branch.
 # Staging (Hostinger) pulls that branch into the /web folder of the site.
 set -e
+# CI sets DEPLOY_REMOTE to a URL that carries a token; locally it falls back to the public URL (uses your git credentials).
+REMOTE="${DEPLOY_REMOTE:-https://github.com/thecodergallery/web}"
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 npm run build >/dev/null
 npm run build:theme >/dev/null
 rm -rf /tmp/cg-deploy
-git clone -q --depth 1 --branch deploy https://github.com/thecodergallery/web /tmp/cg-deploy
+git clone -q --depth 1 --branch deploy "$REMOTE" /tmp/cg-deploy
 cd /tmp/cg-deploy
 find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -r "$ROOT/dist/." .
