@@ -90,6 +90,178 @@
       ]
     },
     {
+      "name": "morphing-dock",
+      "type": "registry:component",
+      "title": "Morphing Dock",
+      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingDock/MorphingDock.jsx",
+          "type": "registry:component",
+          "target": "@components/MorphingDock/MorphingDock.jsx"
+        },
+        {
+          "path": "registry/components/MorphingDock/MorphingDock.css",
+          "type": "registry:file",
+          "target": "@components/MorphingDock/MorphingDock.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-dock-ts",
+      "type": "registry:component",
+      "title": "Morphing Dock (TypeScript + CSS)",
+      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingDock/MorphingDock.tsx",
+          "type": "registry:component",
+          "target": "@components/MorphingDock/MorphingDock.tsx"
+        },
+        {
+          "path": "registry/components/MorphingDock/MorphingDock.css",
+          "type": "registry:file",
+          "target": "@components/MorphingDock/MorphingDock.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-dock-tw",
+      "type": "registry:component",
+      "title": "Morphing Dock (JavaScript + Tailwind CSS)",
+      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingDock/MorphingDock.jsx",
+          "type": "registry:component",
+          "target": "@components/MorphingDock/MorphingDock.jsx"
+        }
+      ]
+    },
+    {
+      "name": "morphing-dock-ts-tw",
+      "type": "registry:component",
+      "title": "Morphing Dock (TypeScript + Tailwind CSS)",
+      "description": "A compact tool strip expands into a checklist, note editor or palette. Switch panels without losing your edits.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingDock/MorphingDock.tsx",
+          "type": "registry:component",
+          "target": "@components/MorphingDock/MorphingDock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lens-bars",
+      "type": "registry:component",
+      "title": "Lens Bars",
+      "description": "Explore daily values through a moving lens. Scrub the chart, step through dates with arrow keys or jump to the peak.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensBars/LensBars.jsx",
+          "type": "registry:component",
+          "target": "@components/LensBars/LensBars.jsx"
+        },
+        {
+          "path": "registry/components/LensBars/LensBars.css",
+          "type": "registry:file",
+          "target": "@components/LensBars/LensBars.css"
+        }
+      ]
+    },
+    {
+      "name": "lens-bars-ts",
+      "type": "registry:component",
+      "title": "Lens Bars (TypeScript + CSS)",
+      "description": "Explore daily values through a moving lens. Scrub the chart, step through dates with arrow keys or jump to the peak.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensBars/LensBars.tsx",
+          "type": "registry:component",
+          "target": "@components/LensBars/LensBars.tsx"
+        },
+        {
+          "path": "registry/components/LensBars/LensBars.css",
+          "type": "registry:file",
+          "target": "@components/LensBars/LensBars.css"
+        }
+      ]
+    },
+    {
+      "name": "lens-bars-tw",
+      "type": "registry:component",
+      "title": "Lens Bars (JavaScript + Tailwind CSS)",
+      "description": "Explore daily values through a moving lens. Scrub the chart, step through dates with arrow keys or jump to the peak.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensBars/LensBars.jsx",
+          "type": "registry:component",
+          "target": "@components/LensBars/LensBars.jsx"
+        }
+      ]
+    },
+    {
+      "name": "lens-bars-ts-tw",
+      "type": "registry:component",
+      "title": "Lens Bars (TypeScript + Tailwind CSS)",
+      "description": "Explore daily values through a moving lens. Scrub the chart, step through dates with arrow keys or jump to the peak.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/lens-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/LensBars/LensBars.tsx",
+          "type": "registry:component",
+          "target": "@components/LensBars/LensBars.tsx"
+        }
+      ]
+    },
+    {
       "name": "morphing-modal-cards",
       "type": "registry:component",
       "title": "Morphing Modal Cards",
