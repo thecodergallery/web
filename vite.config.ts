@@ -4,5 +4,5 @@ import path from 'node:path';
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
+  resolve: { alias: [{find:'@',replacement:path.resolve(import.meta.dirname,'src')},{find:/^\.\/BookingWidget\.css$/,replacement:path.resolve(import.meta.dirname,'src/registry/components/BookingWidget.css')}] },
 });

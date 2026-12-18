@@ -73,7 +73,7 @@ import NewsletterSignup from './components/NewsletterSignup.jsx';
 import BlogGrid from './components/BlogGrid.jsx';
 import Changelog from './components/Changelog.jsx';
 import SignInPanel from './components/SignInPanel.jsx';
-import BookingWidget from './components/BookingWidget.jsx';
+import BookingWidget from '../../flavors/ts-css/BookingWidget';
 import RestaurantMenu from './components/RestaurantMenu.jsx';
 import GalleryMasonry from './components/GalleryMasonry.jsx';
 import NotFoundPage from './components/NotFoundPage.jsx';
@@ -129,6 +129,7 @@ export interface RegistryItem {
   /** A whole page section: previewed full width, with a phone view. */
   section?: boolean;
   defaults: Values;
+  presets?: {label:string; values:Values}[];
   controls: Control[];
   props: PropRow[];
   preview: (v: Values) => ReactNode;
@@ -2467,13 +2468,29 @@ const commands = [
   'booking-widget': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pick a time that suits you.', buttonLabel: 'Book appointment', theme: 'light', accent: '#7ADAC9' },
+    presets: [{"label":"Midnight","values":{"mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"theme":"dark","accent":"#65dac5"}},{"label":"Porcelain","values":{"mode":"ring","secondary":"#327bfd","ticks":120,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"theme":"light","accent":"#57efcf"}},{"label":"Sunset","values":{"mode":"arc","secondary":"#ff5986","ticks":47,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"theme":"dark","accent":"#ffae79"}}],
+    defaults: { "mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Book a visit.', buttonLabel: 'Book appointment', theme: 'light', accent: '#65dac5' },
     controls: [
+      {"prop":"mode","label":"Mode","type":"select","options":["arc","ring"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"ticks","label":"Ticks","type":"range","min":12,"max":120,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'buttonLabel', type: 'text', label: 'Button' },
       ...sectionCommon,
     ],
     props: [
+      ["mode","arc | ring","arc","Visual arrangement."],
+      ["secondary","string","#ffb37a","Second effect colour (hex)."],
+      ["ticks","number","72","Dial graduations."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Dial pulse amplitude."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Book online'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2486,7 +2503,7 @@ const commands = [
       ['buttonLabel', 'string', "'Book appointment'", 'Button text.'],
       ['onBook', '(booking) => void | Promise', '—', 'Gets { service, date, time }. Throw to show an error. Without it the form only pretends.'],
       ['locale', 'string', "'en-US'", 'Locale for month and day names.'],
-      ...themeRowsWith('#7ADAC9', 'light'),
+      ...themeRowsWith('#65dac5', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2496,7 +2513,7 @@ const commands = [
     ),
     usage: (v, d) => `import BookingWidget from './BookingWidget';
 
-<BookingWidget${changed(v, d)}
+<BookingWidget${changed(v, { ...d, mode: undefined, secondary: undefined })}
   services={[{ name: 'Check-up and clean', duration: '45 min', price: '$120' }]}
   closedDays={[0, 6]}
   isTaken={(date, time) => bookedTimes.has(\`\${date.toDateString()} \${time}\`)}
