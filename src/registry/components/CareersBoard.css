@@ -139,9 +139,8 @@
 .cg-crb__panel {
   display: grid;
   gap: 18px;
-  padding: 24px 0;
+  padding: 24px 0 8px;
   border-top: 1px solid var(--crb-border);
-  border-bottom: 1px solid var(--crb-border);
 }
 .cg-crb__search {
   display: grid;
@@ -380,7 +379,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--crb-border);
 }
 .cg-crb__item {
   min-width: 0;

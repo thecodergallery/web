@@ -30,8 +30,7 @@ const C = {
   noneTitle: 'm-0 [font-family:var(--crb-display)] text-[20px] font-semibold leading-[1.3] [overflow-wrap:anywhere]',
   noneText: 'm-0 text-[color:var(--crb-muted)] text-[15px] leading-[1.5]',
   noneActions: 'flex flex-wrap items-center gap-x-5 gap-y-1',
-  panel:
-    'grid gap-[18px] py-6 px-0 border-t border-t-[color:var(--crb-border)] border-b border-b-[color:var(--crb-border)]',
+  panel: 'grid gap-[18px] pt-6 pb-2 px-0 border-t border-[color:var(--crb-border)]',
   search: 'grid gap-2',
   label: 'text-[color:var(--crb-muted)] text-[13px] font-medium leading-[1.3]',
   field:
@@ -59,7 +58,7 @@ const C = {
     'm-0 [font-family:var(--crb-display)] text-[18px] font-semibold leading-[1.3] tracking-[-0.015em] [overflow-wrap:anywhere]',
   teamN: 'm-0 text-[color:var(--crb-muted)] text-[13px] leading-[1.4]',
   teamBlurb: 'm-0 text-[color:var(--crb-muted)] text-[14px] leading-[1.55] [overflow-wrap:anywhere]',
-  roles: 'grid gap-0 min-w-0 m-0 p-0 list-none border-t border-[color:var(--crb-border)]',
+  roles: 'grid gap-0 min-w-0 m-0 p-0 list-none',
   item: 'min-w-0 border-b border-[color:var(--crb-border)]',
   role: "group/role relative text-[color:var(--crb-fg)] transition-[background-color] duration-150 motion-reduce:[transition:none] hover:bg-[color:var(--crb-hover)] before:content-[''] before:absolute before:-top-px before:-bottom-px before:left-0 before:w-0.5 before:bg-[color:var(--crb-accent)] before:[transform:scaleY(0)] before:origin-top before:[transition:transform_calc(var(--crb-motion,1)*.3s)_cubic-bezier(0.2,0.8,0.2,1)] open:before:[transform:scaleY(1)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText] [&::details-content]:[block-size:0] [&::details-content]:[overflow-y:clip] [&::details-content]:[transition:block-size_calc(var(--crb-motion,1)*.3s)_cubic-bezier(0.2,0.8,0.2,1),content-visibility_calc(var(--crb-motion,1)*.3s)_allow-discrete] open:[&::details-content]:[block-size:auto]",
   sum: 'group/sum grid grid-cols-[minmax(0,1fr)_36px] items-center gap-4 min-h-11 pt-5 pb-5 pr-2 pl-[18px] list-none cursor-pointer [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] @max-[560px]:pt-4 @max-[560px]:pb-4 @max-[560px]:pr-1 @max-[560px]:pl-3.5 @max-[560px]:gap-2.5',

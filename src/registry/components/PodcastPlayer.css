@@ -99,14 +99,15 @@
 .cg-pp__art::before {
   content: '';
   position: absolute;
-  left: 10cqi;
-  bottom: 10cqi;
+  top: 10cqi;
+  right: 10cqi;
   width: 7cqi;
   height: 7cqi;
   background: var(--pp-accent);
 }
 .cg-pp__art-show {
   position: relative;
+  padding-right: 12cqi;
   color: var(--pp-muted);
   font-size: 7.5cqi;
   font-weight: 500;

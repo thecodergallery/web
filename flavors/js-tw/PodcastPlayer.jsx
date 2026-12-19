@@ -112,9 +112,9 @@ const C = {
   cover:
     'relative w-[min(100%,200px)] aspect-square overflow-clip border border-solid border-[color:var(--pp-border)] rounded-xl bg-[color:var(--pp-art)] @container @min-[640px]:w-full forced-colors:border-[CanvasText]',
   img: 'absolute inset-0 w-full h-full object-cover',
-  art: "absolute inset-0 flex flex-col justify-between p-[10cqi] text-[color:var(--pp-fg)] before:content-[''] before:absolute before:left-[10cqi] before:bottom-[10cqi] before:w-[7cqi] before:h-[7cqi] before:bg-[color:var(--pp-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
+  art: "absolute inset-0 flex flex-col justify-between p-[10cqi] text-[color:var(--pp-fg)] before:content-[''] before:absolute before:top-[10cqi] before:right-[10cqi] before:w-[7cqi] before:h-[7cqi] before:bg-[color:var(--pp-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   artShow:
-    'relative text-[color:var(--pp-muted)] text-[length:7.5cqi] font-medium leading-[1.25] [overflow-wrap:anywhere]',
+    'relative pr-[12cqi] text-[color:var(--pp-muted)] text-[length:7.5cqi] font-medium leading-[1.25] [overflow-wrap:anywhere]',
   artEp:
     'relative self-end max-w-full [font-family:var(--pp-display)] text-[length:15cqi] font-semibold leading-[0.95] tracking-[-0.04em] text-right [overflow-wrap:anywhere]',
   intro: 'min-w-0',
