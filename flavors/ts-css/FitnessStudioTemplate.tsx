@@ -47,20 +47,23 @@ export interface FitnessStudioTemplateProps {
 
 const PHOTO = {
   hero: '1534438327276-14e5300c3a48',
-  strength: '1517836357463-d25dfeac3438',
-  hiit: '1571019613454-1cb2f99b2d8b',
-  boxing: '1549060279-7e168fcee0c2',
-  ride: '1534258936925-c58bed479fcb',
+  strength: '1541534741688-6078c6bfb5c5',
+  hiit: '1599058917765-a780eda07a3e',
+  boxing: '1517438322307-e67111335449',
+  ring: '1495555687398-3f50d6e79e1e',
+  ride: '1520877880798-5ee004e3f11e',
   flow: '1544367567-0f2fcb009e0b',
   recovery: '1518611012118-696072aa579a',
-  kettlebell: '1574680096145-d05b474e2155',
-  dumbbells: '1540497077202-7c8a3999166f',
+  pushup: '1594737625785-a6cbdabd333c',
+  squat: '1574680096145-d05b474e2155',
+  dumbbell: '1532384748853-8f54a8f476e2',
+  dumbbells: '1576678927484-cc907957088c',
   floor: '1593079831268-3381b0db4a77',
-  rope: '1599058945522-28d584b6f0ff',
-  maya: '1594381898411-846e7d193883',
+  studio: '1518310383802-640c2de311b2',
+  maya: '1548690312-e3b507d8c110',
   leo: '1567013127542-490d757e51fc',
-  priya: '1518310383802-640c2de311b2',
-  diego: '1583454110551-21f2fa2afe61',
+  priya: '1550345332-09e3ac987658',
+  diego: '1611672585731-fa10603fb9e0',
 };
 
 const WIDTHS = [480, 800, 1200, 1800, 2400];
@@ -116,7 +119,7 @@ const PROGRAMS: { key: Kind; name: string; line: string; text: string; level: nu
     length: '55 min',
     burn: '450 kcal',
     photo: PHOTO.strength,
-    alt: 'A man lifting a loaded barbell in a dark gym',
+    alt: 'A woman gripping a loaded barbell in the rack',
   },
   {
     key: 'hiit',
@@ -127,7 +130,7 @@ const PROGRAMS: { key: Kind; name: string; line: string; text: string; level: nu
     length: '40 min',
     burn: '620 kcal',
     photo: PHOTO.hiit,
-    alt: 'A woman training hard on the gym floor',
+    alt: 'A man swinging heavy battle ropes on the gym floor',
   },
   {
     key: 'boxing',
@@ -138,18 +141,18 @@ const PROGRAMS: { key: Kind; name: string; line: string; text: string; level: nu
     length: '50 min',
     burn: '580 kcal',
     photo: PHOTO.boxing,
-    alt: 'A boxer in red gloves training on a heavy bag',
+    alt: 'A coach holding pads for a boxer in white gloves',
   },
   {
     key: 'ride',
     name: 'Ride',
     line: 'Lights down, legs up',
-    text: 'Forty-five minutes on the bikes in the dark room, a live leaderboard and a playlist built for every climb.',
+    text: 'Forty-five minutes on the bikes with the lights down, a live leaderboard and a playlist built for every climb.',
     level: 3,
     length: '45 min',
     burn: '520 kcal',
     photo: PHOTO.ride,
-    alt: 'A row of indoor bikes in a studio with coloured lights',
+    alt: 'A row of riders on indoor bikes in a class',
   },
   {
     key: 'flow',
@@ -160,7 +163,7 @@ const PROGRAMS: { key: Kind; name: string; line: string; text: string; level: nu
     length: '60 min',
     burn: '300 kcal',
     photo: PHOTO.flow,
-    alt: 'A woman holding a yoga pose on a mat',
+    alt: 'A woman holding a low lunge yoga pose at sunset',
   },
   {
     key: 'recovery',
@@ -171,7 +174,7 @@ const PROGRAMS: { key: Kind; name: string; line: string; text: string; level: nu
     length: '35 min',
     burn: '150 kcal',
     photo: PHOTO.recovery,
-    alt: 'A woman stretching on a mat in a bright room',
+    alt: 'A class stretching on mats in a bright room',
   },
 ];
 
@@ -181,7 +184,7 @@ const COACHES = [
     name: 'Maya Okafor',
     role: 'Head of strength',
     photo: PHOTO.maya,
-    alt: 'Portrait of coach Maya in training clothes',
+    alt: 'Coach Maya with battle ropes over her shoulders',
     quote: 'Lift with good form, then lift a little more.',
     tags: ['Powerlifting', 'Women’s strength', 'Return from injury'],
     since: 'Coaching since 2014',
@@ -191,7 +194,7 @@ const COACHES = [
     name: 'Leo Brandt',
     role: 'Boxing lead',
     photo: PHOTO.leo,
-    alt: 'Portrait of coach Leo in the gym',
+    alt: 'Coach Leo training in the gym',
     quote: 'Fast hands come from slow practice.',
     tags: ['Amateur champion', 'Pad work', 'Conditioning'],
     since: '42 amateur fights',
@@ -201,7 +204,7 @@ const COACHES = [
     name: 'Priya Nair',
     role: 'Flow and recovery',
     photo: PHOTO.priya,
-    alt: 'Portrait of coach Priya on a mat',
+    alt: 'Coach Priya in black and white, mid workout',
     quote: 'Strong is also knowing when to rest.',
     tags: ['500h yoga teacher', 'Mobility', 'Breath work'],
     since: 'Teaching since 2016',
@@ -211,7 +214,7 @@ const COACHES = [
     name: 'Diego Santos',
     role: 'Ride and HIIT',
     photo: PHOTO.diego,
-    alt: 'Portrait of coach Diego in the gym',
+    alt: 'Coach Diego between sets in the gym',
     quote: 'The last minute is where you change.',
     tags: ['Endurance', 'Cycling', 'Interval design'],
     since: 'Ex pro cyclist',
@@ -221,7 +224,7 @@ type CoachKey = (typeof COACHES)[number]['key'];
 
 /** The base week: each row is [start minutes, class, coach, length, room, places]. */
 const BASE: [number, Kind, CoachKey, number, string, number][] = [
-  [360, 'ride', 'diego', 45, 'Dark room', 24],
+  [360, 'ride', 'diego', 45, 'Ride room', 24],
   [420, 'strength', 'maya', 55, 'Platforms', 12],
   [720, 'hiit', 'diego', 40, 'The floor', 20],
   [1050, 'boxing', 'leo', 50, 'Ring room', 16],
@@ -230,7 +233,7 @@ const BASE: [number, Kind, CoachKey, number, string, number][] = [
   [1215, 'recovery', 'priya', 35, 'Studio two', 18],
 ];
 const WEEKEND: [number, Kind, CoachKey, number, string, number][] = [
-  [480, 'ride', 'diego', 45, 'Dark room', 24],
+  [480, 'ride', 'diego', 45, 'Ride room', 24],
   [540, 'hiit', 'diego', 40, 'The floor', 20],
   [600, 'boxing', 'leo', 50, 'Ring room', 16],
   [660, 'strength', 'maya', 55, 'Platforms', 12],
@@ -261,9 +264,9 @@ function sessionsFor(day: number): Session[] {
 }
 
 const STORIES = [
-  { name: 'Hannah, 34', what: 'Deadlift', from: 55, to: 120, unit: 'kg', time: 'in 9 months', photo: PHOTO.kettlebell, alt: 'A woman lifting a kettlebell' },
-  { name: 'Marcus, 41', what: '5 km row', from: 24, to: 19, unit: 'min', time: 'in 14 weeks', photo: PHOTO.rope, alt: 'A man working with battle ropes' },
-  { name: 'Ana, 28', what: 'Classes a month', from: 4, to: 18, unit: '', time: 'since joining', photo: PHOTO.dumbbells, alt: 'A rack of dumbbells in the gym' },
+  { name: 'Hannah, 34', what: 'Deadlift', from: 55, to: 120, unit: 'kg', time: 'in 9 months', photo: PHOTO.squat, alt: 'A woman lifting a barbell, in black and white' },
+  { name: 'Marcus, 41', what: '5 km row', from: 24, to: 19, unit: 'min', time: 'in 14 weeks', photo: PHOTO.pushup, alt: 'A man doing push-ups on a pair of dumbbells' },
+  { name: 'Ana, 28', what: 'Classes a month', from: 4, to: 18, unit: '', time: 'since joining', photo: PHOTO.dumbbell, alt: 'A woman training with a dumbbell' },
 ];
 
 const NUMBERS = [
@@ -307,11 +310,11 @@ const PLANS = [
 ];
 
 const GALLERY = [
-  { photo: PHOTO.floor, alt: 'The main training floor with racks and benches', caption: 'The floor', size: 'wide' },
-  { photo: PHOTO.boxing, alt: 'A heavy bag hanging in the ring room', caption: 'Ring room', size: 'tall' },
-  { photo: PHOTO.ride, alt: 'Bikes lined up in the dark room', caption: 'Dark room', size: 'base' },
-  { photo: PHOTO.flow, alt: 'A calm studio with mats laid out', caption: 'Studio two', size: 'base' },
-  { photo: PHOTO.dumbbells, alt: 'Dumbbells racked from light to heavy', caption: 'Free weights', size: 'wide' },
+  { photo: PHOTO.floor, alt: 'The main training floor with rows of machines', caption: 'The floor', size: 'wide' },
+  { photo: PHOTO.ride, alt: 'Riders on the bikes in the ride room', caption: 'Ride room', size: 'base' },
+  { photo: PHOTO.ring, alt: 'Two boxers sparring in the ring room', caption: 'Ring room', size: 'tall' },
+  { photo: PHOTO.studio, alt: 'A dumbbell class in the bright brick studio', caption: 'Studio two', size: 'base' },
+  { photo: PHOTO.dumbbells, alt: 'Dumbbells racked in a long row', caption: 'Free weights', size: 'wide' },
 ];
 
 const QUOTES = [
@@ -525,7 +528,7 @@ function Count({
         io.disconnect();
         const begin = performance.now();
         const tick = (t: number) => {
-          const k = Math.min(1, (t - begin) / 1400);
+          const k = Math.min(1, Math.max(0, (t - begin) / 1400));
           setShown(value * (1 - Math.pow(1 - k, 3)));
           if (k < 1) frame = requestAnimationFrame(tick);
         };
@@ -581,6 +584,9 @@ function Wordmark({ text }: { text: string }) {
     };
     fit();
     document.fonts?.ready.then(fit);
+    // The display font can arrive after the first fit, so measure again when it does.
+    document.fonts?.addEventListener('loadingdone', fit);
+    return () => document.fonts?.removeEventListener('loadingdone', fit);
   }, [text]);
   return (
     <svg className="fitness-template__wordmark" viewBox={box} aria-hidden="true">
