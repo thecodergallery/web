@@ -1,5 +1,4 @@
 var e=`import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import './StatusBoard.css';
 
 /**
  * StatusBoard — a status page section: an overall banner, one row per service
@@ -9,6 +8,67 @@ import './StatusBoard.css';
  * panel. Dates come from props, never the clock. Steel accent, zero
  * dependencies besides React.
  */
+
+/** Every class is written out in full so Tailwind finds it. */
+const C = {
+  root: 'relative box-border w-full max-w-full min-w-0 @container isolate p-[clamp(20px,4.5vw,64px)] bg-[color:var(--stb-bg)] text-[color:var(--stb-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--stb-accent:var(--cg-accent,var(--stb-accent-prop,#2563eb))] [--stb-focus:var(--cg-focus,var(--stb-fg))] [--stb-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--stb-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--stb-c:var(--stb-muted)] [--stb-h:1] data-[theme=dark]:[--stb-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--stb-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--stb-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--stb-border:var(--cg-border,#262626)] data-[theme=dark]:[--stb-raised:#141414] data-[theme=dark]:[--stb-tint:rgb(255_255_255/0.04)] data-[theme=dark]:[--stb-shadow:0_8px_24px_-12px_rgb(0_0_0/0.7)] data-[theme=dark]:[--stb-ok:#5a5a5a] data-[theme=dark]:[--stb-deg:#d4a72c] data-[theme=dark]:[--stb-part:#e07b39] data-[theme=dark]:[--stb-major:#e5484d] data-[theme=dark]:[--stb-maint:var(--stb-accent)] data-[theme=light]:[--stb-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--stb-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--stb-muted:var(--cg-muted,#525252)] data-[theme=light]:[--stb-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--stb-raised:#ffffff] data-[theme=light]:[--stb-tint:rgb(0_0_0/0.035)] data-[theme=light]:[--stb-shadow:0_8px_24px_-12px_rgb(0_0_0/0.18)] data-[theme=light]:[--stb-ok:#b0b0b0] data-[theme=light]:[--stb-deg:#946800] data-[theme=light]:[--stb-part:#b35309] data-[theme=light]:[--stb-major:#c5282d] data-[theme=light]:[--stb-maint:var(--stb-accent)] [&_[role=slider]>span]:flex-[1_1_0] [&_[role=slider]>span]:min-w-0 [&_[role=slider]>span]:box-border [&_[role=slider]>span]:h-[calc(var(--stb-h)*100%)] [&_[role=slider]>span]:rounded-[1px] [&_[role=slider]>span]:bg-[color:var(--stb-c)] [&_[role=slider]>span]:[transition:transform_.18s_cubic-bezier(.2,.9,.2,1)] motion-reduce:[&_[role=slider]>span]:[transition:none] [&_[role=slider]>[data-status=maintenance]]:[background:repeating-linear-gradient(135deg,var(--stb-c)_0_2px,transparent_2px_4px)] [&_[role=slider]>[data-status=maintenance]]:[box-shadow:inset_0_0_0_1px_var(--stb-c)] [&_[role=slider]>[data-status=none]]:bg-transparent [&_[role=slider]>[data-status=none]]:border [&_[role=slider]>[data-status=none]]:border-dashed [&_[role=slider]>[data-status=none]]:border-[color:var(--stb-muted)] [&_[role=slider]>[data-active]]:outline-2 [&_[role=slider]>[data-active]]:outline-offset-1 [&_[role=slider]>[data-active]]:outline-[color:var(--stb-fg)] [&_[role=slider]>[data-active]]:[transform:translateY(-3px)] @max-[640px]:[&_[role=slider]>span:nth-last-child(n+31)]:hidden forced-colors:[&_[role=slider]>span]:[forced-color-adjust:none] forced-colors:[&_[role=slider]>span]:bg-[CanvasText] forced-colors:[&_[role=slider]>[data-status=maintenance]]:[background:repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_4px)] forced-colors:[&_[role=slider]>[data-status=maintenance]]:[box-shadow:inset_0_0_0_1px_CanvasText] forced-colors:[&_[role=slider]>[data-status=none]]:bg-transparent forced-colors:[&_[role=slider]>[data-status=none]]:border-[GrayText] forced-colors:[&_[role=slider]>[data-active]]:outline-[Highlight] [&_[data-status=operational]]:[--stb-c:var(--stb-ok)] [&_[data-status=operational]]:[--stb-h:1] [&_[data-status=degraded]]:[--stb-c:var(--stb-deg)] [&_[data-status=degraded]]:[--stb-h:0.72] [&_[data-status=partial]]:[--stb-c:var(--stb-part)] [&_[data-status=partial]]:[--stb-h:0.5] [&_[data-status=major]]:[--stb-c:var(--stb-major)] [&_[data-status=major]]:[--stb-h:0.28] [&_[data-status=maintenance]]:[--stb-c:var(--stb-maint)] [&_[data-status=maintenance]]:[--stb-h:1]',
+  head: 'grid gap-2.5 max-w-[680px] mb-6',
+  kicker: 'flex flex-wrap items-center gap-x-3 gap-y-2',
+  eyebrow:
+    "inline-flex items-center gap-2.5 text-[color:var(--stb-muted)] text-[14px] font-medium leading-[1.3] before:content-[''] before:flex-none before:size-1.5 before:rounded-full before:bg-[color:var(--stb-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
+  note: 'py-0.5 px-2 border border-[color:var(--stb-border)] rounded-md text-[color:var(--stb-muted)] text-[12px] font-medium leading-[1.5]',
+  title:
+    'm-0 [font-family:var(--stb-display)] text-[length:clamp(30px,4.6cqi,48px)] font-semibold leading-[1.08] tracking-[-0.03em] [overflow-wrap:anywhere]',
+  text: 'm-0 max-w-[60ch] text-[color:var(--stb-muted)] text-[15.5px] leading-[1.6] [overflow-wrap:anywhere]',
+  banner:
+    'group/bn flex flex-wrap items-center gap-x-4 gap-y-3 mb-8 py-4 px-[18px] border border-[color:var(--stb-border)] rounded-xl',
+  bannerIcon:
+    'grid place-items-center flex-none size-9 border border-[color:var(--stb-border)] rounded-full bg-[color:var(--stb-bg)] text-[color:var(--stb-c)] group-data-[status=operational]/bn:text-[color:var(--stb-fg)] [&>svg]:size-5',
+  bannerText: 'grid gap-0.5 flex-[1_1_14em] min-w-0 m-0 [overflow-wrap:anywhere]',
+  bannerStrong: '[font-family:var(--stb-display)] text-[17px] font-semibold leading-[1.3]',
+  bannerSub: 'text-[color:var(--stb-muted)] text-[13.5px] leading-[1.4]',
+  asof: 'm-0 text-[color:var(--stb-muted)] text-[13.5px] leading-[1.4] tabular-nums',
+  axis: 'flex items-center gap-2.5 mb-1 text-[color:var(--stb-muted)] text-[12px] leading-[1.3] tabular-nums',
+  axisWide: '@max-[640px]:hidden',
+  axisNarrow: 'hidden @max-[640px]:inline',
+  axisLine: 'flex-1 min-w-3 border-t border-solid border-[color:var(--stb-border)] forced-colors:border-[CanvasText]',
+  services: 'm-0 p-0 list-none',
+  row: 'grid gap-2 min-w-0 pt-4 pb-3.5 border-b border-[color:var(--stb-border)]',
+  rowHead: 'flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0',
+  name: 'flex-[1_1_12ch] min-w-0 m-0 text-[15.5px] font-[550] leading-[1.35] [overflow-wrap:anywhere]',
+  pill: 'inline-flex items-center gap-1.5 py-[3px] pr-[9px] pl-[7px] border border-[color:var(--stb-border)] rounded-md text-[color:var(--stb-fg)] text-[12.5px] font-medium leading-[1.25] [&_svg]:flex-none [&_svg]:text-[color:var(--stb-c)] data-[status=operational]:[&_svg]:text-[color:var(--stb-muted)]',
+  uptime: 'text-[color:var(--stb-muted)] text-[13px] leading-[1.4] tabular-nums',
+  desc: '-mt-1 mb-0 text-[color:var(--stb-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]',
+  stripWrap: 'relative min-w-0',
+  strip:
+    'flex items-end gap-0.5 box-border h-11 pt-1.5 pb-1 rounded-md cursor-default touch-pan-y [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--stb-focus)] @max-[640px]:gap-[1.5px]',
+  tip: "absolute bottom-[calc(100%+10px)] left-0 z-[5] grid gap-1 box-border w-max max-w-[min(280px,100%)] py-2.5 px-3 border border-[color:var(--stb-border)] rounded-lg bg-[color:var(--stb-raised)] [box-shadow:var(--stb-shadow)] pointer-events-none after:content-[''] after:absolute after:-bottom-1.5 after:left-[var(--stb-arrow,50%)] after:size-2.5 after:border-r after:border-b after:border-[color:var(--stb-border)] after:bg-[color:var(--stb-raised)] after:[transform:translateX(-50%)_rotate(45deg)]",
+  tipDate: 'text-[color:var(--stb-muted)] text-[12px] leading-[1.3] tabular-nums',
+  tipStatus:
+    'inline-flex items-center gap-1.5 text-[14px] font-[550] leading-[1.3] [&_svg]:flex-none [&_svg]:text-[color:var(--stb-c)] data-[status=operational]:[&_svg]:text-[color:var(--stb-muted)]',
+  tipUptime: 'text-[color:var(--stb-muted)] text-[13px] tabular-nums',
+  tipNote: 'max-w-[34ch] text-[13px] leading-[1.4] [overflow-wrap:anywhere]',
+  help: 'mt-3 mb-0 text-[color:var(--stb-muted)] text-[12.5px] leading-[1.4]',
+  legend: 'flex flex-wrap gap-x-[18px] gap-y-2 mt-2.5 mb-0 p-0 list-none',
+  legendItem:
+    'inline-flex items-center gap-1.5 text-[color:var(--stb-muted)] text-[13px] leading-[1.3] [&_svg]:flex-none [&_svg]:text-[color:var(--stb-c)]',
+  legendBar:
+    'flex-none box-border w-1.5 h-[calc(var(--stb-h)*18px)] self-end mb-px rounded-[1px] bg-[color:var(--stb-c)] data-[status=maintenance]:[background:repeating-linear-gradient(135deg,var(--stb-c)_0_2px,transparent_2px_4px)] data-[status=maintenance]:[box-shadow:inset_0_0_0_1px_var(--stb-c)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[CanvasText] forced-colors:data-[status=maintenance]:[background:repeating-linear-gradient(135deg,CanvasText_0_2px,transparent_2px_4px)] forced-colors:data-[status=maintenance]:[box-shadow:inset_0_0_0_1px_CanvasText]',
+  empty: 'm-0 py-[18px] text-[color:var(--stb-muted)] text-[14.5px] leading-[1.5]',
+  incidents: 'mt-9',
+  incTitle: 'm-0 mb-1.5 text-[color:var(--stb-fg)] text-[14px] font-semibold leading-[1.3]',
+  incList: 'm-0 p-0 list-none',
+  inc: "group relative grid grid-cols-[30px_minmax(0,1fr)] gap-3.5 py-3.5 before:content-[''] before:absolute before:top-0 before:bottom-0 before:left-[14.5px] before:border-l before:border-[color:var(--stb-border)] first:before:top-[22px] last:before:bottom-[calc(100%-22px)] only:before:hidden forced-colors:before:border-[CanvasText]",
+  incNode:
+    'relative grid place-items-center box-border size-[30px] border border-solid border-[color:var(--stb-border)] rounded-full bg-[color:var(--stb-bg)] text-[color:var(--stb-c)] group-data-[ongoing]:border-[color:var(--stb-c)]',
+  incBody: 'grid gap-1.5 min-w-0',
+  incName: 'mt-1 mb-0 text-[15.5px] font-[550] leading-[1.35] [overflow-wrap:anywhere]',
+  incMeta: 'flex flex-wrap items-center gap-x-2.5 gap-y-1.5 m-0',
+  incState: 'text-[color:var(--stb-muted)] text-[13px] font-medium',
+  incWhen: 'm-0 text-[color:var(--stb-muted)] text-[13.5px] leading-[1.45] tabular-nums [overflow-wrap:anywhere]',
+  incDur: 'tabular-nums',
+  incSummary: 'm-0 max-w-[70ch] text-[14.5px] leading-[1.55] [overflow-wrap:anywhere]',
+};
 
 const LABELS = {
   operational: 'Operational',
@@ -179,7 +239,6 @@ const SAMPLE_SERVICES = [
   { id: 'email', name: 'Email delivery' },
 ].map((s) => ({ ...s, history: sampleHistory(s.id) }));
 
-/** @param {Record<string, any>} props */
 export default function StatusBoard({
   title = 'System status',
   description,
@@ -193,8 +252,7 @@ export default function StatusBoard({
   statusLabels,
   incidentLimit = 10,
   theme = 'dark',
-  accent = '#A9C1D9',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -394,32 +452,26 @@ export default function StatusBoard({
   };
 
   return (
-    <section
-      className={'cg-stb ' + className}
-      data-theme={theme}
-      data-decoration={decoration}
-      style={vars}
-      aria-labelledby={titleId}
-    >
-      <header className="cg-stb__head">
-        <div className="cg-stb__kicker">
-          <span className="cg-stb__eyebrow">Status</span>
-          {shownNote && <span className="cg-stb__note">{shownNote}</span>}
+    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+      <header className={C.head}>
+        <div className={C.kicker}>
+          <span className={C.eyebrow}>Status</span>
+          {shownNote && <span className={C.note}>{shownNote}</span>}
         </div>
-        <h2 id={titleId} className="cg-stb__title">
+        <h2 id={titleId} className={C.title}>
           {title}
         </h2>
-        {desc && <p className="cg-stb__text">{desc}</p>}
+        {desc && <p className={C.text}>{desc}</p>}
       </header>
 
-      <div className="cg-stb__banner" data-status={worst ?? undefined}>
-        <span className="cg-stb__banner-icon">
+      <div className={C.banner} data-status={worst ?? undefined}>
+        <span className={C.bannerIcon}>
           <Icon status={worst} />
         </span>
-        <p className="cg-stb__banner-text">
-          <strong>{worst ? BANNER[worst] : 'No services to show'}</strong>
+        <p className={C.bannerText}>
+          <strong className={C.bannerStrong}>{worst ? BANNER[worst] : 'No services to show'}</strong>
           {rows.length > 0 && (
-            <span>
+            <span className={C.bannerSub}>
               {affected === 0
                 ? rows.length + (rows.length === 1 ? ' service' : ' services') + ' running normally'
                 : affected + ' of ' + rows.length + (rows.length === 1 ? ' service' : ' services') + ' affected'}
@@ -427,7 +479,7 @@ export default function StatusBoard({
           )}
         </p>
         {end !== null && (
-          <p className="cg-stb__asof">
+          <p className={C.asof}>
             Data up to <time dateTime={dayKey(end)}>{fmt.day(dayKey(end))}</time>
           </p>
         )}
@@ -435,17 +487,17 @@ export default function StatusBoard({
 
       {rows.length > 0 && (
         <>
-          <div className="cg-stb__axis" aria-hidden="true">
-            <span className={n > NARROW ? 'cg-stb__axis-wide' : undefined}>
+          <div className={C.axis} aria-hidden="true">
+            <span className={n > NARROW ? C.axisWide : undefined}>
               {startKey ? fmt.day(startKey) : n + ' days ago'}
             </span>
             {n > NARROW && (
-              <span className="cg-stb__axis-narrow">{narrowKey ? fmt.day(narrowKey) : NARROW + ' days ago'}</span>
+              <span className={C.axisNarrow}>{narrowKey ? fmt.day(narrowKey) : NARROW + ' days ago'}</span>
             )}
-            <span className="cg-stb__axis-line" />
+            <span className={C.axisLine} />
             <span>{end !== null ? fmt.day(dayKey(end)) : 'Latest'}</span>
           </div>
-          <ul className="cg-stb__services" aria-label="Services">
+          <ul className={C.services} aria-label="Services">
             {rows.map((r, ri) => {
               const sel = dayOf(ri);
               const shown = active?.row === ri;
@@ -454,25 +506,25 @@ export default function StatusBoard({
                 ? (byDay.get(cell.date) ?? []).filter((i) => !i.services || i.services.includes(r.service.id))
                 : [];
               return (
-                <li key={r.service.id + '-' + ri} className="cg-stb__row">
-                  <div className="cg-stb__row-head">
-                    <h3 className="cg-stb__name">{r.service.name}</h3>
-                    <span className="cg-stb__pill" data-status={r.now}>
+                <li key={r.service.id + '-' + ri} className={C.row}>
+                  <div className={C.rowHead}>
+                    <h3 className={C.name}>{r.service.name}</h3>
+                    <span className={C.pill} data-status={r.now}>
                       <Icon status={r.now} />
                       {label(r.now)}
                     </span>
-                    <span className="cg-stb__uptime">
+                    <span className={C.uptime}>
                       {r.avg === null ? 'No uptime data' : fmt.pct(r.avg) + ' uptime, ' + n + ' days'}
                     </span>
                   </div>
-                  {r.service.description && <p className="cg-stb__desc">{r.service.description}</p>}
-                  <div className="cg-stb__strip-wrap">
+                  {r.service.description && <p className={C.desc}>{r.service.description}</p>}
+                  <div className={C.stripWrap}>
                     <div
                       ref={(el) => {
                         if (el) stripRefs.current.set(ri, el);
                         else stripRefs.current.delete(ri);
                       }}
-                      className="cg-stb__strip"
+                      className={C.strip}
                       tabIndex={0}
                       role="slider"
                       aria-label={r.service.name + ', daily status'}
@@ -511,19 +563,19 @@ export default function StatusBoard({
                       ))}
                     </div>
                     {shown && cell && (
-                      <div ref={tipRef} className="cg-stb__tip" aria-hidden="true">
-                        <span className="cg-stb__tip-date">
+                      <div ref={tipRef} className={C.tip} aria-hidden="true">
+                        <span className={C.tipDate}>
                           {cell.date ? fmt.day(cell.date) : cellText(cell, sel).split(':')[0]}
                         </span>
-                        <span className="cg-stb__tip-status" data-status={cell.status ?? 'none'}>
+                        <span className={C.tipStatus} data-status={cell.status ?? 'none'}>
                           <Icon status={cell.status} />
                           {cell.status ? label(cell.status) : 'No data'}
                         </span>
-                        <span className="cg-stb__tip-uptime">
+                        <span className={C.tipUptime}>
                           {cell.uptime !== null ? fmt.pct(cell.uptime) + ' uptime' : 'Uptime not recorded'}
                         </span>
                         {(cell.note || dayIncidents.length > 0) && (
-                          <span className="cg-stb__tip-note">
+                          <span className={C.tipNote}>
                             {dayIncidents.length ? dayIncidents.map((i) => i.title).join(' · ') : cell.note}
                           </span>
                         )}
@@ -534,13 +586,13 @@ export default function StatusBoard({
               );
             })}
           </ul>
-          <p id={uid + '-help'} className="cg-stb__help">
+          <p id={uid + '-help'} className={C.help}>
             Arrow keys move between days. Home and End jump to the first and last day.
           </p>
-          <ul className="cg-stb__legend" aria-label="Legend">
+          <ul className={C.legend} aria-label="Legend">
             {STATUSES.map((s) => (
-              <li key={s} data-status={s}>
-                <span className="cg-stb__legend-bar" data-status={s} aria-hidden="true" />
+              <li key={s} data-status={s} className={C.legendItem}>
+                <span className={C.legendBar} data-status={s} aria-hidden="true" />
                 <Icon status={s} />
                 {label(s)}
               </li>
@@ -548,16 +600,16 @@ export default function StatusBoard({
           </ul>
         </>
       )}
-      {rows.length === 0 && <p className="cg-stb__empty">No services have been added yet.</p>}
+      {rows.length === 0 && <p className={C.empty}>No services have been added yet.</p>}
 
-      <div className="cg-stb__incidents">
-        <h3 id={incId} className="cg-stb__inc-title">
+      <div className={C.incidents}>
+        <h3 id={incId} className={C.incTitle}>
           Incident history
         </h3>
         {list.length === 0 ? (
-          <p className="cg-stb__empty">{'No incidents in the last ' + n + (n === 1 ? ' day.' : ' days.')}</p>
+          <p className={C.empty}>{'No incidents in the last ' + n + (n === 1 ? ' day.' : ' days.')}</p>
         ) : (
-          <ol className="cg-stb__inc-list" aria-labelledby={incId}>
+          <ol className={C.incList} aria-labelledby={incId}>
             {list.map((i) => {
               const s = parseTime(i.start);
               const e = parseTime(i.end);
@@ -570,35 +622,35 @@ export default function StatusBoard({
                     : Math.floor(mins / 60) + ' h' + (mins % 60 ? ' ' + (mins % 60) + ' min' : '');
               const impact = isStatus(i.impact) ? i.impact : 'degraded';
               return (
-                <li key={i.id} className="cg-stb__inc" data-status={impact} data-ongoing={!i.end || undefined}>
-                  <span className="cg-stb__inc-node" aria-hidden="true">
+                <li key={i.id} className={C.inc} data-status={impact} data-ongoing={!i.end || undefined}>
+                  <span className={C.incNode} aria-hidden="true">
                     <Icon status={impact} />
                   </span>
-                  <div className="cg-stb__inc-body">
-                    <h4 className="cg-stb__inc-name">{i.title}</h4>
-                    <p className="cg-stb__inc-meta">
-                      <span className="cg-stb__pill" data-status={impact}>
+                  <div className={C.incBody}>
+                    <h4 className={C.incName}>{i.title}</h4>
+                    <p className={C.incMeta}>
+                      <span className={C.pill} data-status={impact}>
                         <Icon status={impact} />
                         {label(impact)}
                       </span>
-                      <span className="cg-stb__inc-state">{i.state ?? (i.end ? 'Resolved' : 'Ongoing')}</span>
+                      <span className={C.incState}>{i.state ?? (i.end ? 'Resolved' : 'Ongoing')}</span>
                     </p>
-                    <p className="cg-stb__inc-when">
+                    <p className={C.incWhen}>
                       <time dateTime={i.start}>{fmt.time(i.start)}</time>
                       {i.end ? (
                         <>
                           {' to '}
                           <time dateTime={i.end}>{fmt.time(i.end)}</time>
-                          {dur && <span className="cg-stb__inc-dur">{' (' + dur + ')'}</span>}
+                          {dur && <span className={C.incDur}>{' (' + dur + ')'}</span>}
                         </>
                       ) : (
-                        <span className="cg-stb__inc-dur"> · ongoing</span>
+                        <span className={C.incDur}> · ongoing</span>
                       )}
                     </p>
                     {i.services && i.services.length > 0 && (
-                      <p className="cg-stb__inc-affects">{'Affected: ' + i.services.map(nameOf).join(', ')}</p>
+                      <p className={C.incWhen}>{'Affected: ' + i.services.map(nameOf).join(', ')}</p>
                     )}
-                    {i.summary && <p className="cg-stb__inc-summary">{i.summary}</p>}
+                    {i.summary && <p className={C.incSummary}>{i.summary}</p>}
                   </div>
                 </li>
               );
