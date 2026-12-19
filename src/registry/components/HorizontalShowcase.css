@@ -390,3 +390,14 @@ a.cg-hs__card:focus-visible .cg-hs__go {
     border-top-color: CanvasText;
   }
 }
+
+.cg-hs[data-format] .cg-hs__pin{--hs-card:min(68cqi,940px)}
+.cg-hs[data-format=portrait] .cg-hs__pin{--hs-card:min(35cqi,500px)}
+.cg-hs[data-format] .cg-hs__media{isolation:isolate;box-shadow:0 0 50px color-mix(in srgb,var(--hs-accent) calc(var(--strength)*40%),transparent)}
+.cg-hs[data-format] .cg-hs__shift{inset:-6% -10%;transform:skewX(var(--slant,0deg)) scale(var(--zoom,1));filter:var(--bend,none)}
+.cg-hs[data-format] .cg-hs__media:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--noise);opacity:calc(.48 * var(--texture));mix-blend-mode:overlay}
+.cg-hs[data-format] .cg-hs__card{border-radius:0}
+.cg-hs[data-format] .cg-hs__title{font-weight:500;letter-spacing:-.07em}
+.cg-hs[data-format] .cg-hs__img{transition:transform .85s cubic-bezier(.18,1.32,.28,1)}
+@container hs (max-width:767px){.cg-hs[data-format=portrait] .cg-hs__media{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.cg-hs[data-format] .cg-hs__img{transform:none!important;transition:none}}

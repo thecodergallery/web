@@ -29,7 +29,6 @@
   --pt-strong: var(--pt-accent);
   --pt-on-strong: var(--pt-ink);
   --pt-dim: rgb(5 4 6 / 0.66);
-  --pt-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.8);
 }
 .cg-tour[data-theme='light'] {
   --pt-bg: var(--cg-card, #ffffff);
@@ -42,21 +41,8 @@
   --pt-strong: color-mix(in oklab, var(--pt-accent) 48%, #1f0d12);
   --pt-on-strong: #ffffff;
   --pt-dim: rgb(27 20 24 / 0.5);
-  --pt-shadow: 0 24px 60px -22px rgb(40 20 25 / 0.45);
 }
-.cg-tour::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto auto;
-  z-index: -1;
-  width: 70%;
-  height: 220px;
-  background: radial-gradient(60% 90% at 85% 0%, color-mix(in oklab, var(--pt-accent) 20%, transparent), transparent 70%);
-  pointer-events: none;
-}
-.cg-tour[data-decoration='none']::before {
-  display: none;
-}
+
 
 /* Intro bar */
 .cg-tour__bar {
@@ -166,8 +152,8 @@
   opacity: 0;
   transition: opacity 0.3s ease, transform 0.55s cubic-bezier(0.22, 0.9, 0.24, 1);
 }
-.cg-tour[data-decoration='default'] .cg-tour__spot {
-  box-shadow: 0 0 0 9999px var(--pt-dim), 0 0 0 6px color-mix(in oklab, var(--pt-accent) 22%, transparent), 0 0 34px 4px color-mix(in oklab, var(--pt-accent) 30%, transparent);
+.cg-tour[data-decoration='none'] .cg-tour__spot {
+  border-color: transparent;
 }
 .cg-tour[data-active] .cg-tour__spot {
   opacity: 1;
@@ -199,7 +185,6 @@
   border-radius: 16px;
   background: var(--pt-pop);
   color: var(--pt-fg);
-  box-shadow: var(--pt-shadow);
   overflow-y: auto;
   contain: inline-size;
   transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.22, 0.9, 0.24, 1);
@@ -348,7 +333,7 @@
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--pt-strong), color-mix(in oklab, var(--pt-strong) 40%, var(--pt-app)));
+  background: var(--pt-strong);
 }
 .cg-tour__search {
   display: inline-flex;
@@ -631,9 +616,7 @@
 }
 
 @media (forced-colors: active) {
-  .cg-tour::before {
-    display: none;
-  }
+
   .cg-tour__spot {
     border-width: 3px;
   }

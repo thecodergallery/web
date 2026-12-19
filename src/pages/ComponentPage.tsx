@@ -197,11 +197,11 @@ function ComponentDetail({ slug }: { slug: string }) {
           <span className="text-xs text-fg-2">Presets</span>
           {item.presets.map((p) => (
             <button
-              key={p.name}
+              key={p.label}
               type="button"
-              aria-pressed={values.preset === p.name}
+              aria-pressed={p.name ? values.preset === p.name : undefined}
               onClick={() => setValues((s: Record<string, unknown>) => ({ ...s, ...p.values }))}
-              className={`rounded-full border px-3 py-1 text-xs transition-colors ${values.preset === p.name ? 'border-line-strong text-foreground' : 'border-line-subtle text-fg-2 hover:text-foreground'}`}
+              className={`rounded-full border px-3 py-1 text-xs transition-colors ${p.name && values.preset === p.name ? 'border-line-strong text-foreground' : 'border-line-subtle text-fg-2 hover:text-foreground'}`}
             >
               {p.label}
             </button>

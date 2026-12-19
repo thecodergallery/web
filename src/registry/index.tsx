@@ -13,13 +13,18 @@ import ReadingProgressToc from './components/ReadingProgressToc.jsx';
 import ProductConfigurator from './components/ProductConfigurator.jsx';
 import PodcastPlayer from './components/PodcastPlayer.jsx';
 import CareersBoard from './components/CareersBoard.jsx';
-import EventSchedule from './components/EventSchedule.jsx';
+import EventSchedule from '../../flavors/ts-css/EventSchedule';
 import VideoTestimonials from './components/VideoTestimonials.jsx';
-import HorizontalShowcase from './components/HorizontalShowcase.jsx';
+import HorizontalShowcase from '../../flavors/ts-css/HorizontalShowcase';
 import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
-import UsagePricing from './components/UsagePricing.jsx';
+import UsagePricing from '../../flavors/ts-css/UsagePricing';
 import WaitlistHero, { WAITLIST_PRESETS } from './components/WaitlistHero.jsx';
+import Sidebar from './components/Sidebar.jsx';
+import SignalMap from './components/SignalMap.jsx';
+import MorphingDock from './components/MorphingDock.jsx';
+import LensBars from './components/LensBars.jsx';
+import MorphingModalCards from './components/MorphingModalCards.jsx';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
 import LensReveal from './components/LensReveal.jsx';
@@ -73,7 +78,7 @@ import NewsletterSignup from './components/NewsletterSignup.jsx';
 import BlogGrid from './components/BlogGrid.jsx';
 import Changelog from './components/Changelog.jsx';
 import SignInPanel from './components/SignInPanel.jsx';
-import BookingWidget from './components/BookingWidget.jsx';
+import BookingWidget from '../../flavors/ts-css/BookingWidget';
 import RestaurantMenu from './components/RestaurantMenu.jsx';
 import GalleryMasonry from './components/GalleryMasonry.jsx';
 import NotFoundPage from './components/NotFoundPage.jsx';
@@ -134,7 +139,7 @@ export interface RegistryItem {
   preview: (v: Values) => ReactNode;
   usage: (v: Values, d: Values) => string;
   /** Named looks shown as chips above the controls; picking one sets these values. */
-  presets?: { name: string; label: string; values: Values }[];
+  presets?: { name?: string; label: string; values: Values }[];
 }
 
 // Keep the downloadable source out of the initial bundle. Vite loads only the
@@ -793,7 +798,7 @@ export function Board() {
       ['accent2', 'string', 'from preset', 'Second colour: rim light, highlights and the glow behind the cloud.'],
       ['background', 'string', 'from preset', 'Background colour. --cg-bg overrides the preset, this prop overrides both.'],
       ['eyebrow', 'string', "'Sample waitlist'", 'Small line above the headline.'],
-      ['title', 'string', "'Get in before the doors open.'", 'The headline (h1).'],
+      ['title', 'string', "'Get in early.'", 'The headline (h1).'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
       ['points', 'string[]', 'three promises', 'Short lines under the form. [] hides them.'],
       ['label', 'string', "'Email address'", 'Visible label of the email field.'],
@@ -842,15 +847,29 @@ export function Board() {
   'usage-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#FF4F8B', decoration: 'default' },
+    presets: [{"label":"Nectar","values":{"mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff688c"}},{"label":"Lagoon","values":{"mode":"tank","secondary":"#327bfd","bubbles":140,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Iris","values":{"mode":"orb","secondary":"#ff4281","bubbles":42,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Price your usage.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#ff688c', decoration: 'default' },
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
+      {"prop":"mode","label":"Mode","type":"select","options":["orb","tank"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"bubbles","label":"Bubbles","type":"range","min":0,"max":140,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
-      { prop: 'locale', type: 'select', label: 'Number format', options: ['en-US', 'en-GB', 'de-DE', 'en-IN', 'fr-CA'] },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
+      ["mode","orb | tank","orb","Visual arrangement."],
+      ["secondary","string","#ffac42","Second effect colour (hex)."],
+      ["bubbles","number","64","Bubble count."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Wave height."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading (also names the section landmark).'],
       ['text', 'string', '—', 'Paragraph under the heading.'],
@@ -862,7 +881,7 @@ export function Board() {
       ['defaultUsage', 'Record<string, number>', '—', 'Starting value per meter id.'],
       ['onUsageChange', '(usage, result) => void', '—', 'Called on every slider change with the usage and priceFor() result.'],
       ['onChoose', '(planId, usage) => void', '—', "Called by the recommended plan's button when that plan has no href."],
-      ...themeRowsWith('#FF4F8B'),
+      ...themeRowsWith('#ff688c'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
       common,
     ],
@@ -873,7 +892,7 @@ export function Board() {
     ),
     usage: (v, d) => `import UsagePricing, { priceFor } from './UsagePricing';
 
-<UsagePricing${changed(v, d)}
+<UsagePricing${changed(v, { ...d, mode: undefined, secondary: undefined })}
   meters={[
     { id: 'seats', label: 'Seats', unit: 'seats', unitOne: 'seat', min: 1, max: 100, defaultValue: 5 },
     { id: 'calls', label: 'API calls', unit: 'calls', stops: [0, 10000, 100000, 1000000] },
@@ -984,16 +1003,31 @@ export function Board() {
   'horizontal-showcase': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Projects we are proud to put our name on.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#EAD2A4' },
+    presets: [{"label":"Offset","values":{"mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff643c"}},{"label":"Chrome","values":{"mode":"portrait","secondary":"#327bfd","split":24,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Print","values":{"mode":"wide","secondary":"#ff4281","split":6,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
+    defaults: { "mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Selected work.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#ff643c' },
     controls: [
+      {"prop":"mode","label":"Mode","type":"select","options":["wide","portrait"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"split","label":"Split","type":"range","min":0,"max":24,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'title', type: 'text', label: 'Headline' },
-      { prop: 'allLabel', type: 'text', label: 'Link to all work' },
-      { prop: 'scrollHint', type: 'text', label: 'Scroll cue' },
       ...sectionCommon,
     ],
     props: [
+      ["mode","wide | portrait","wide","Visual arrangement."],
+      ["secondary","string","#23ccef","Second effect colour (hex)."],
+      ["split","number","9","Maximum colour separation in pixels."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Scroll distortion."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Selected work (sample)'", 'Small line above the headline.'],
-      ['title', 'string', "'Projects we are proud to put our name on.'", 'The headline (h2). Also names the section.'],
+      ['title', 'string', "'Selected work.'", 'The headline (h2). Also names the section.'],
       ['text', 'string', '—', 'Paragraph next to the headline.'],
       ['projects', 'ShowcaseProject[]', 'sample set', 'Cards: { title, tag?, year?, image?, imageAlt?, href? }. Without an image a card shows a numbered gradient; with href the whole card is a link. The built-in six are sample data.'],
       ['allLabel', 'string', "'All projects'", 'Text of the link to all work. Empty hides it.'],
@@ -1002,7 +1036,7 @@ export function Board() {
       ['emptyText', 'string', "'No projects yet.'", 'Shown when there are no projects.'],
       ['height', 'string', "'100svh'", "Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height."],
       ['scrollContainer', 'RefObject<HTMLElement>', 'found by itself', 'The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used.'],
-      ...themeRowsWith('#EAD2A4', 'dark'),
+      ...themeRowsWith('#ff643c', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -1014,7 +1048,7 @@ export function Board() {
 
 {/* Sticky needs every ancestor up to the scrolling element to have overflow visible:
     overflow: hidden on a wrapper stops the reel from pinning (use overflow: clip instead). */}
-<HorizontalShowcase${changed(v, d)}
+<HorizontalShowcase${changed(v, { ...d, mode: undefined, secondary: undefined })}
   projects={[
     { title: 'Your project', tag: 'Brand identity', year: 2026, image: '/work/one.jpg', href: '/work/one' },
     { title: 'Another project', tag: 'Website', year: 2025, href: '/work/two' },
@@ -1064,16 +1098,29 @@ export function Board() {
   'event-schedule': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#7C86FF', decoration: 'default' },
+    presets: [{"label":"Festival","values":{"mode":"wave","secondary":"#8b77ff","strands":12,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"theme":"dark","accent":"#c1fb53"}},{"label":"Conference","values":{"mode":"pulse","secondary":"#327bfd","strands":26,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"theme":"light","accent":"#57efcf"}},{"label":"Monochrome","values":{"mode":"wave","secondary":"#888888","strands":8,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"theme":"dark","accent":"#eeeeee"}}],
+    defaults: { "mode":"wave","secondary":"#8b77ff","strands":12,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#c1fb53', decoration: 'default' },
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
+      {"prop":"mode","label":"Mode","type":"select","options":["wave","pulse"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"strands","label":"Strands","type":"range","min":2,"max":26,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'timeZone', type: 'select', label: 'Time zone', options: ['UTC', 'Europe/Lisbon', 'America/New_York', 'Asia/Kolkata'] },
-      { prop: 'locale', type: 'select', label: 'Locale', options: ['en-GB', 'en-US', 'de-DE'] },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
+      ["mode","wave | pulse","wave","Visual arrangement."],
+      ["secondary","string","#8b77ff","Second effect colour (hex)."],
+      ["strands","number","12","Number of timeline curves."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Timeline wave amplitude."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['title', 'string', "'Programme'", 'The heading (also names the section landmark and the day tabs).'],
       ['eyebrow', 'string', "sample event name, else 'Schedule'", 'Small label above the heading. Empty string hides it.'],
       ['description', 'string', 'a sample line with the sample sessions', 'Line under the heading.'],
@@ -1083,14 +1130,13 @@ export function Board() {
       ['days', 'ScheduleDay[]', 'the days that have sessions', "{ date: 'YYYY-MM-DD', label? } in order, e.g. to show an empty day or name a day 'Workshops'."],
       ['timeZone', 'string', "'UTC'", 'Time zone for printing times and splitting sessions into days. Fixed, so server and client print the same text.'],
       ['locale', 'string', "'en-GB'", 'Fixed locale for dates and times.'],
-      ['now', 'string', '—', 'ISO date-time treated as now: draws the Now line and marks sessions on now / ended. The component never reads the clock.'],
+      ['now', 'string', '—', 'Sample uses 09:35 UTC on day one. For custom sessions, pass an ISO date-time to draw the Now line and mark sessions on now / ended. The component never reads the clock.'],
       ['starred', 'string[]', '—', 'Starred session ids (controlled).'],
       ['defaultStarred', 'string[]', '[]', 'Starred ids at first render (uncontrolled).'],
       ['onStarChange', '(starred: string[], change: { id, starred }) => void', '—', 'Called on every star toggle with the new list.'],
       ['defaultDay', 'string', "day of now, else the first day", "'YYYY-MM-DD' of the tab to open first."],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#7C86FF'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glows.'],
+      ...themeRowsWith('#c1fb53'),
       common,
     ],
     preview: (v) => (
@@ -1100,8 +1146,8 @@ export function Board() {
     ),
     usage: (v, d) => `import EventSchedule from './EventSchedule';
 
-<EventSchedule${changed(v, d)}
-  timeZone="Europe/Lisbon"
+<EventSchedule${changed(v, { ...d, mode: undefined, secondary: undefined })}
+
   tracks={[{ id: 'main', name: 'Main stage' }, { id: 'lab', name: 'Lab' }]}
   sessions={[
     { id: 'key', title: 'Opening keynote', start: '2027-06-08T09:15:00+01:00', end: '2027-06-08T10:00:00+01:00', track: 'main', room: 'Hall A', speakers: [{ name: 'Ada Okonkwo' }] },
@@ -1454,7 +1500,7 @@ export function GettingStarted() {
       ['startLabel', 'string', "'Start tour'", 'Text of the button that starts the tour.'],
       ['emptyText', 'string', "'No tour steps yet.'", 'Shown instead of the Start button when steps is empty.'],
       ...themeRowsWith('#E8A598'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glow and the spotlight halo.'],
+      ['decoration', "'default' | 'none'", "'default'", 'Set to none to hide the accent outline around the highlighted step.'],
       common,
     ],
     preview: (v) => (
@@ -1529,6 +1575,200 @@ const options = [
     return res.json(); // { tabs: 121, spaces: 98 }
   }}
 />`,
+  },
+  sidebar: {
+    defaults: { theme: `dark`, mode: `open`, width: 272, accent: `#6584f7`, account: `Alex Morgan` },
+    controls: [
+      { prop: `mode`, type: `select`, label: `View`, options: [`open`, `rail`, `phone`, `auto`] },
+      { prop: `width`, type: `range`, label: `Width`, min: 222, max: 372, step: 2 },
+      { prop: `account`, type: `text`, label: `Account` },
+      ...sectionCommon,
+    ],
+    props: [
+      [`mode`, `'auto' | 'open' | 'rail' | 'phone'`, `'auto'`, `Auto uses a drawer in containers narrower than 768px.`],
+      [`width`, `number`, `272`, `Expanded width in pixels, between 222 and 372.`],
+      [`account`, `string`, `Alex Morgan`, `Name shown in the account menu.`],
+      [`workspaces`, `string[]`, `3 workspaces`, `Available workspace names.`],
+      [`items`, `SidebarItem[]`, `Sample pages`, `Each entry has a label and optional icon, count and pages.`],
+      [`defaultPage`, `string`, `Inbox`, `Initial page label.`],
+      [`onNavigate`, `(page, workspace) => void`, `—`, `Called when a page is selected.`],
+      [`onWorkspaceChange`, `(workspace) => void`, `—`, `Called when a workspace is selected.`],
+      ...themeRowsWith(`#6584f7`),
+      common,
+    ],
+    preview: (e) => (
+      <div className="w-full min-h-[640px] py-6" style={{ paddingLeft: 'max(0px, calc(50% - 160px))' }}>
+        <Sidebar {...e} />
+      </div>
+    ),
+    usage: (e, t) => `import Sidebar from './Sidebar';
+
+<Sidebar${changed(e, { ...t, mode: `auto` })} />`,
+  },
+  'signal-map': {
+    defaults: {
+      theme: `dark`,
+      projection: `miller`,
+      grid: `hex`,
+      dotShape: `circle`,
+      labels: `hover`,
+      accentColor: `#947bff`,
+      density: 150,
+      dotSize: 0.5,
+      rate: 1.2,
+      travel: 1600,
+      arcHeight: 0.3,
+      trail: 0.32,
+      rippleSize: 1,
+      ocean: false,
+      trace: true,
+      ripple: true,
+      markers: true,
+      autoplay: true,
+      interactive: true,
+    },
+    controls: [
+      { prop: `theme`, label: `Theme`, type: `select`, options: [`dark`, `light`] },
+      { prop: `projection`, label: `Projection`, type: `select`, options: [`miller`, `natural`, `equirectangular`] },
+      { prop: `grid`, label: `Grid`, type: `select`, options: [`hex`, `square`] },
+      { prop: `dotShape`, label: `Dot shape`, type: `select`, options: [`circle`, `square`] },
+      { prop: `labels`, label: `Labels`, type: `select`, options: [`hover`, `always`, `none`] },
+      { prop: `accentColor`, label: `Accent color`, type: `color` },
+      { prop: `density`, label: `Density`, type: `range`, min: 50, max: 250, step: 5 },
+      { prop: `dotSize`, label: `Dot size`, type: `range`, min: 0.2, max: 1, step: 0.05 },
+      { prop: `rate`, label: `Rate`, type: `range`, min: 0, max: 5, step: 0.1 },
+      { prop: `travel`, label: `Travel`, type: `range`, min: 400, max: 4e3, step: 100 },
+      { prop: `arcHeight`, label: `Arc height`, type: `range`, min: 0, max: 0.6, step: 0.05 },
+      { prop: `trail`, label: `Trail`, type: `range`, min: 0, max: 1, step: 0.02 },
+      { prop: `rippleSize`, label: `Ripple size`, type: `range`, min: 0.2, max: 2, step: 0.1 },
+      { prop: `ocean`, label: `Ocean`, type: `toggle` },
+      { prop: `trace`, label: `Trace`, type: `toggle` },
+      { prop: `ripple`, label: `Ripple`, type: `toggle` },
+      { prop: `markers`, label: `Markers`, type: `toggle` },
+      { prop: `autoplay`, label: `Autoplay`, type: `toggle` },
+      { prop: `interactive`, label: `Interactive`, type: `toggle` },
+    ],
+    props: [
+      [`points`, `SignalPoint[]`, `16 cities`, `Each point has id, label, lat, lng and optional value.`],
+      [`routes`, `[string,string][]`, `all pairs`, `Allowed origin and destination IDs.`],
+      [`theme`, `string`, `auto`, `Map palette. Auto follows the system preference.`],
+      [`projection`, `string`, `miller`, `Miller, Equal Earth (natural) or equirectangular.`],
+      [`grid`, `string`, `hex`, `Staggered or aligned dots.`],
+      [`dotShape`, `string`, `circle`, `Shape of each land dot.`],
+      [`labels`, `string`, `hover`, `Display city names on hover, always or never.`],
+      [`accentColor`, `string`, `theme violet`, `Signal and marker color.`],
+      [`density`, `number`, `150`, `Dots across the map, with at least 3px spacing.`],
+      [`dotSize`, `number`, `0.5`, `Dot diameter relative to spacing.`],
+      [`rate`, `number`, `1.2`, `Signals per second.`],
+      [`travel`, `number`, `1600`, `Base travel time in milliseconds.`],
+      [`arcHeight`, `number`, `0.3`, `Arc rise relative to distance.`],
+      [`trail`, `number`, `0.32`, `Fraction of a route behind the signal.`],
+      [`rippleSize`, `number`, `1`, `Scale of the arrival ripple.`],
+      [`ocean`, `boolean`, `false`, `Draw faint ocean dots.`],
+      [`trace`, `boolean`, `true`, `Keep a fading route line.`],
+      [`ripple`, `boolean`, `true`, `Animate arrivals.`],
+      [`markers`, `boolean`, `true`, `Mark cities.`],
+      [`autoplay`, `boolean`, `true`, `Send signals while visible.`],
+      [`interactive`, `boolean`, `true`, `Enable pointer and keyboard controls.`],
+      [`height`, `number`, `auto`, `Fixed map height in pixels.`],
+      [`dotColor`, `string`, `theme`, `Land color.`],
+      [`textColor`, `string`, `theme`, `Label color.`],
+      [`ref`, `SignalMapHandle`, `—`, `Call send(from,to) or burst(from) with city IDs.`],
+      [`style`, `CSSProperties`, `—`, `Canvas styles.`],
+      common,
+    ],
+    preview: (e) => (
+      <div className="grid w-full min-h-[360px] place-items-center p-3">
+        <SignalMap {...({ ...e, accentColor: e.theme === 'light' && e.accentColor === '#947bff' ? '#5227ff' : e.accentColor } as Values)} />
+      </div>
+    ),
+    usage: (e, t) => `import SignalMap from './SignalMap';
+
+<SignalMap${changed(e, { ...t, theme: `auto` })} />`,
+  },
+  'morphing-dock': {
+    defaults: { theme: `dark`, accent: `#3478f6`, duration: 360, closeOutside: true },
+    controls: [
+      { prop: `theme`, type: `select`, label: `Theme`, options: [`dark`, `light`] },
+      { prop: `accent`, type: `color`, label: `Accent` },
+      { prop: `duration`, type: `range`, label: `Duration (ms)`, min: 100, max: 700, step: 20 },
+      { prop: `closeOutside`, type: `toggle`, label: `Close on outside press` },
+    ],
+    props: [
+      [`theme`, `'dark' | 'light'`, `'dark'`, `Color scheme for the component.`],
+      [`items`, `DockTool[]`, `Five demo tools`, `Each tool has a label, icon, panel and optional width in pixels.`],
+      [`accent`, `string`, `#3478f6`, `Notification dot and checklist color.`],
+      [`duration`, `number`, `360`, `Panel transition in milliseconds.`],
+      [`closeOutside`, `boolean`, `true`, `Dismiss on outside press. Escape always closes.`],
+      common,
+    ],
+    preview: (e) => (
+      <div className="flex min-h-[520px] w-full justify-center p-5 items-end pb-20">
+        <MorphingDock {...e} />
+      </div>
+    ),
+    usage: (e, t) => `import MorphingDock from './MorphingDock';
+
+<MorphingDock${changed(e, t)} />`,
+  },
+  'lens-bars': {
+    defaults: { theme: `dark`, accent: `#7397e8`, strength: 9, height: 184, title: `Signups` },
+    controls: [
+      { prop: `theme`, type: `select`, label: `Theme`, options: [`dark`, `light`] },
+      { prop: `accent`, type: `color`, label: `Accent` },
+      { prop: `strength`, type: `range`, label: `Magnification`, min: 1, max: 16, step: 1 },
+      { prop: `height`, type: `range`, label: `Chart height`, min: 120, max: 320, step: 10 },
+      { prop: `title`, type: `text`, label: `Title` },
+    ],
+    props: [
+      [`theme`, `'dark' | 'light'`, `'dark'`, `Color scheme for the component.`],
+      [`values`, `number[]`, `365 sample days`, `Nonnegative values in daily order.`],
+      [`startDate`, `string`, `2025-01-01`, `First date in YYYY-MM-DD format.`],
+      [`title`, `string`, `Signups`, `Chart title.`],
+      [`accent`, `string`, `#7397e8`, `Bar color.`],
+      [`strength`, `number`, `9`, `Lens magnification. Set to 1 for a flat view.`],
+      [`height`, `number`, `184`, `Plot height in pixels.`],
+      common,
+    ],
+    preview: (e) => (
+      <div
+        className="flex min-h-[520px] w-full justify-center p-5 items-center"
+        style={{ background: e.theme === 'light' ? '#f5f6f8' : '#202020' }}
+      >
+        <LensBars {...e} />
+      </div>
+    ),
+    usage: (e, t) => `import LensBars from './LensBars';
+
+<LensBars${changed(e, t)} />`,
+  },
+  'morphing-modal-cards': {
+    defaults: { radius: 22, blur: 10, duration: 460 },
+    controls: [
+      { prop: `radius`, label: `Corner radius`, type: `range`, min: 0, max: 40, step: 1 },
+      { prop: `blur`, label: `Backdrop blur`, type: `range`, min: 0, max: 24, step: 1 },
+      { prop: `duration`, label: `Duration (ms)`, type: `range`, min: 0, max: 900, step: 20 },
+    ],
+    props: [
+      [
+        `items`,
+        `ModalCard[]`,
+        `Three prints`,
+        `Each card takes a title, image URL, label and description. The description accepts React content.`,
+      ],
+      [`radius`, `number`, `22`, `Corner radius in pixels.`],
+      [`blur`, `number`, `10`, `Backdrop blur in pixels.`],
+      [`duration`, `number`, `460`, `Animation time in milliseconds. Respects reduced motion.`],
+      common,
+    ],
+    preview: (e) => (
+      <div className="grid min-h-[520px] w-full place-items-center p-6">
+        <MorphingModalCards {...e} />
+      </div>
+    ),
+    usage: (e, t) => `import MorphingModalCards from './MorphingModalCards';
+
+<MorphingModalCards${changed(e, t)} />`,
   },
   'command-palette': {
     defaults: { inline: true, theme: 'dark', accent: '#E8552F', placeholder: 'Type a command or search…' },
@@ -2525,13 +2765,29 @@ const commands = [
   'booking-widget': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pick a time that suits you.', buttonLabel: 'Book appointment', theme: 'light', accent: '#7ADAC9' },
+    presets: [{"label":"Midnight","values":{"mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"theme":"dark","accent":"#65dac5"}},{"label":"Porcelain","values":{"mode":"ring","secondary":"#327bfd","ticks":120,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"theme":"light","accent":"#57efcf"}},{"label":"Sunset","values":{"mode":"arc","secondary":"#ff5986","ticks":47,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"theme":"dark","accent":"#ffae79"}}],
+    defaults: { "mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Book a visit.', buttonLabel: 'Book appointment', theme: 'light', accent: '#65dac5' },
     controls: [
+      {"prop":"mode","label":"Mode","type":"select","options":["arc","ring"]},
+      {"prop":"secondary","label":"Secondary","type":"color"},
+      {"prop":"ticks","label":"Ticks","type":"range","min":12,"max":120,"step":1},
+      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
+      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
+      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
+      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'buttonLabel', type: 'text', label: 'Button' },
       ...sectionCommon,
     ],
     props: [
+      ["mode","arc | ring","arc","Visual arrangement."],
+      ["secondary","string","#ffb37a","Second effect colour (hex)."],
+      ["ticks","number","72","Dial graduations."],
+      ["speed","number","1","Motion speed."],
+      ["intensity","number","1","Dial pulse amplitude."],
+      ["response","number","1","Pointer influence."],
+      ["glow","number","0.6","Light strength."],
+      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Book online'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2544,7 +2800,7 @@ const commands = [
       ['buttonLabel', 'string', "'Book appointment'", 'Button text.'],
       ['onBook', '(booking) => void | Promise', '—', 'Gets { service, date, time }. Throw to show an error. Without it the form only pretends.'],
       ['locale', 'string', "'en-US'", 'Locale for month and day names.'],
-      ...themeRowsWith('#7ADAC9', 'light'),
+      ...themeRowsWith('#65dac5', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2554,7 +2810,7 @@ const commands = [
     ),
     usage: (v, d) => `import BookingWidget from './BookingWidget';
 
-<BookingWidget${changed(v, d)}
+<BookingWidget${changed(v, { ...d, mode: undefined, secondary: undefined })}
   services={[{ name: 'Check-up and clean', duration: '45 min', price: '$120' }]}
   closedDays={[0, 6]}
   isTaken={(date, time) => bookedTimes.has(\`\${date.toDateString()} \${time}\`)}
