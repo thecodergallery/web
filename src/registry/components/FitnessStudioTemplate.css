@@ -39,13 +39,13 @@
   --kn-panel: var(--cg-card, #e6e4dc);
   --kn-card: var(--cg-card, #fbfaf5);
   --kn-fg: var(--cg-fg, #0e0e10);
-  --kn-warn: #c2410c;
+  --kn-warn: #a3360b;
   --kn-signal: color-mix(in srgb, var(--kn-accent) 28%, #0e0e10);
 }
 /* Colours worked out from the text colour. */
 .fitness-template {
   --kn-muted: var(--cg-muted, color-mix(in srgb, var(--kn-fg) 66%, transparent));
-  --kn-faint: color-mix(in srgb, var(--kn-fg) 42%, transparent);
+  --kn-faint: color-mix(in srgb, var(--kn-fg) 66%, transparent);
   --kn-line: var(--cg-border, color-mix(in srgb, var(--kn-fg) 13%, transparent));
   --kn-line-strong: color-mix(in srgb, var(--kn-fg) 28%, transparent);
 }
@@ -1635,7 +1635,11 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
-  opacity: 0.75;
+  opacity: 0.8;
+}
+.fitness-template__plan[data-featured] .fitness-template__plan-price small,
+.fitness-template__plan[data-featured] .fitness-template__plan-bill {
+  opacity: 1;
 }
 .fitness-template__plan-bill {
   font-size: 14px;
@@ -1966,9 +1970,9 @@
 .fitness-template__form input::placeholder {
   color: rgb(243 242 236 / 0.42);
 }
-.fitness-template__form input:not([type='radio']):focus {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--kn-accent);
+.fitness-template__form input:not([type='radio']):focus-visible {
+  outline: 2px solid var(--kn-accent);
+  outline-offset: 2px;
 }
 .fitness-template__form legend {
   margin-bottom: 10px;
@@ -2108,10 +2112,7 @@
   box-shadow: inset 0 0 0 1px var(--kn-line);
   font-size: 15px;
 }
-.fitness-template__news input:focus {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--kn-signal);
-}
+
 .fitness-template__news button {
   display: grid;
   place-items: center;
@@ -2369,10 +2370,6 @@
   }
   .fitness-template__hero-media img:not(:first-child) {
     display: none;
-  }
-  .fitness-template__band-row {
-    overflow-x: auto;
-    scrollbar-width: none;
   }
   .fitness-template__coach-card,
   .fitness-template__coach[data-flipped] .fitness-template__coach-card,

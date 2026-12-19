@@ -401,7 +401,8 @@ function textOn(hex) {
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
   const l = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return l > 0.3 ? '#0b0b0c' : '#ffffff';
+  // Pick whichever of near-black and white reads better on the accent.
+  return (l + 0.05) / 0.0535 >= 1.05 / (l + 0.05) ? '#0b0b0c' : '#ffffff';
 }
 
 function clock(m) {
