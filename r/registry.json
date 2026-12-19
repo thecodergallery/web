@@ -4,6 +4,92 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "waitlist-hero",
+      "type": "registry:component",
+      "title": "Waitlist Hero",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.jsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.jsx"
+        },
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.css",
+          "type": "registry:file",
+          "target": "@components/WaitlistHero/WaitlistHero.css"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero-ts",
+      "type": "registry:component",
+      "title": "Waitlist Hero (TypeScript + CSS)",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.tsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.tsx"
+        },
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.css",
+          "type": "registry:file",
+          "target": "@components/WaitlistHero/WaitlistHero.css"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero-tw",
+      "type": "registry:component",
+      "title": "Waitlist Hero (JavaScript + Tailwind CSS)",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.jsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.jsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-hero-ts-tw",
+      "type": "registry:component",
+      "title": "Waitlist Hero (TypeScript + Tailwind CSS)",
+      "description": "A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/waitlist-hero",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/WaitlistHero/WaitlistHero.tsx",
+          "type": "registry:component",
+          "target": "@components/WaitlistHero/WaitlistHero.tsx"
+        }
+      ]
+    },
+    {
       "name": "saas-template",
       "type": "registry:component",
       "title": "SaaS Landing Page",
