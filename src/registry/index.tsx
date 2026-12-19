@@ -1161,12 +1161,11 @@ export function Board() {
   'careers-board': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Come build with us', applyLabel: 'Apply for this role', theme: 'dark', accent: '#22B07D', decoration: 'default' },
+    defaults: { title: 'Come build with us', applyLabel: 'Apply for this role', theme: 'dark', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
       { prop: 'applyLabel', type: 'text', label: 'Apply link text' },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
@@ -1179,8 +1178,7 @@ export function Board() {
       ['openApplicationHref', 'string', '—', 'Link for people who see no fitting role (shown under the list, in the no-results state and when there are no roles).'],
       ['applyLabel', 'string', "'Apply for this role'", "Text of each role's apply link (the role title is added for screen readers)."],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#22B07D'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and lines.'],
+      ...themeRowsWith('#2563EB'),
       common,
     ],
     preview: (v) => (
@@ -1202,10 +1200,9 @@ export function Board() {
   'podcast-player': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Designing for slow mornings', theme: 'dark', accent: '#F08A50', decoration: 'default' },
+    defaults: { title: 'Designing for slow mornings', theme: 'dark', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Episode title' },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
@@ -1225,8 +1222,7 @@ export function Board() {
       ['speeds', 'number[]', '[0.75, 1, 1.25, 1.5, 1.75, 2]', 'Choices in the native speed select.'],
       ['unavailableText', 'string', "'Audio not available in this sample…'", 'Message shown when there is no src.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#F08A50'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and the cover rings.'],
+      ...themeRowsWith('#2563EB'),
       common,
     ],
     preview: (v) => (
@@ -4514,7 +4510,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];

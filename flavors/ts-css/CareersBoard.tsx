@@ -33,7 +33,7 @@ export interface CareersTeam {
  * chips and a remote-only switch, roles grouped under a team spine, and
  * native disclosure rows with the details and an apply link. Search
  * matches are swiped with a highlighter; the result count is announced
- * politely after you stop typing. Jade accent, zero dependencies
+ * politely after you stop typing. Flat black and white with one accent, zero dependencies
  * besides React.
  */
 export interface CareersBoardProps {
@@ -54,6 +54,7 @@ export interface CareersBoardProps {
   height?: string;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated Has no effect: the board no longer draws a decorative background. */
   decoration?: 'default' | 'none';
   className?: string;
 }
@@ -187,8 +188,7 @@ export default function CareersBoard({
   applyLabel = 'Apply for this role',
   height,
   theme = 'dark',
-  accent = '#22B07D',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }: CareersBoardProps) {
   const uid = useId();
@@ -268,7 +268,7 @@ export default function CareersBoard({
   const groups = teamList.map((t) => ({ team: t, list: matches.filter((r) => r.team === t.name) })).filter((g) => g.list.length > 0);
 
   return (
-    <section className={'cg-crb ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section className={'cg-crb ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className="cg-crb__head">
         <div className="cg-crb__intro">
           <div className="cg-crb__kicker">

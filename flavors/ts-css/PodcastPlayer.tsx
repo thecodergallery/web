@@ -15,7 +15,7 @@ export interface PodcastTranscriptLine {
 }
 
 /**
- * PodcastPlayer — an episode section around a native <audio>: a big copper
+ * PodcastPlayer — an episode section around a native <audio>: a big
  * waveform drawn from peak data that fills as it plays, skip back 15 / forward
  * 30, playback speed, chapters, and a transcript that lights up line by line
  * and follows along inside its own box. Works without audio: chapters and
@@ -55,6 +55,7 @@ export interface PodcastPlayerProps {
   height?: string;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated Has no effect: the player no longer draws a glow or cover rings. */
   decoration?: 'default' | 'none';
   className?: string;
 }
@@ -173,8 +174,7 @@ export default function PodcastPlayer({
   unavailableText = 'Audio not available in this sample. Chapters and transcript still work: pick one to move through the episode.',
   height,
   theme = 'dark',
-  accent = '#F08A50',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }: PodcastPlayerProps) {
   const uid = useId();
@@ -438,8 +438,7 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-decoration={decoration} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
-      <div className="cg-pp__glow" aria-hidden="true" />
+    <section ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
       <div className="cg-pp__inner">
         <header className="cg-pp__head">
           <div className="cg-pp__cover" aria-hidden={cover ? undefined : true}>
@@ -447,7 +446,6 @@ export default function PodcastPlayer({
               <img className="cg-pp__img" src={cover} alt={show ? 'Cover of ' + show : ''} loading="lazy" decoding="async" />
             ) : (
               <span className="cg-pp__art">
-                <span className="cg-pp__rings" />
                 <span className="cg-pp__art-show">{show}</span>
                 <span className="cg-pp__art-ep">{episode}</span>
               </span>

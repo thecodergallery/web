@@ -6,7 +6,7 @@ import './CareersBoard.css';
  * chips and a remote-only switch, roles grouped under a team spine, and
  * native disclosure rows with the details and an apply link. Search
  * matches are swiped with a highlighter; the result count is announced
- * politely after you stop typing. Jade accent, zero dependencies
+ * politely after you stop typing. Flat black and white with one accent, zero dependencies
  * besides React.
  */
 
@@ -241,8 +241,7 @@ export default function CareersBoard({
   applyLabel = 'Apply for this role',
   height,
   theme = 'dark',
-  accent = '#22B07D',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -334,7 +333,6 @@ export default function CareersBoard({
     <section
       className={'cg-crb ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={titleId}
     >
