@@ -28,6 +28,8 @@ const facts = (p, s) => p.evaluate((s) => {
 
 export default {
   async reduced(p) {
+    // Give the page time to apply the media change (slow software GPU in the test browser).
+    await p.waitForTimeout(1500);
     return p.evaluate(() => {
       const all = [...document.querySelectorAll('[data-s="dark"] *')];
       const moving = all.filter((e) => { const cs = getComputedStyle(e); return parseFloat(cs.transitionDuration) > 0 || (cs.animationName !== 'none' && parseFloat(cs.animationDuration) > 0); }).length;

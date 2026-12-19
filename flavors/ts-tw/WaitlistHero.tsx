@@ -119,8 +119,7 @@ interface PresetDef {
 
 // Tailwind class map for WaitlistHero (same design as the plain CSS version).
 // Colours: your props, then --cg-* theme variables, then the preset.
-const EASE = 'cubic-bezier(.22,1,.36,1)';
-const SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+// Class names are written out in full so Tailwind can find them.
 const C = {
   root:
     "group/wl relative isolate overflow-clip @container grid box-border w-full min-h-[clamp(620px,100svh,940px)] bg-[color:var(--wl-bg)] text-[color:var(--wl-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [touch-action:pan-y] [-webkit-tap-highlight-color:transparent] " +
@@ -131,7 +130,7 @@ const C = {
   canvas: 'absolute inset-0 block w-full h-full [&[hidden]]:hidden',
   still:
     'absolute inset-0 [background:radial-gradient(ellipse_36%_42%_at_60%_50%,color-mix(in_oklab,var(--wl-c2)_16%,transparent),transparent_70%),radial-gradient(circle,color-mix(in_oklab,var(--wl-c1)_75%,transparent)_0_1px,transparent_1.6px)_0_0/12px_12px] [mask:radial-gradient(ellipse_34%_40%_at_60%_50%,#000_15%,transparent_78%)] ' +
-    `[transition:opacity_.9s_${EASE}] group-data-[renderer=webgl]/wl:opacity-0 group-data-[renderer=canvas]/wl:opacity-0 motion-reduce:[transition:none]!`,
+    `[transition:opacity_.9s_cubic-bezier(.22,1,.36,1)] group-data-[renderer=webgl]/wl:opacity-0 group-data-[renderer=canvas]/wl:opacity-0 motion-reduce:[transition:none]!`,
   frame:
     'relative z-[1] grid [grid-area:1/1] grid-rows-[auto_1fr_auto] gap-6 [padding:clamp(28px,5cqi,64px)_clamp(20px,5.5cqi,80px)_clamp(24px,4cqi,52px)] @max-[640px]:gap-4',
   copy:
@@ -141,32 +140,32 @@ const C = {
     "inline-flex items-center gap-[0.6em] m-0 text-[color:var(--wl-muted)] text-[0.75rem] font-medium tracking-[0.16em] uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[color:var(--wl-c2)] before:[box-shadow:0_0_12px_var(--wl-c2)]",
   title:
     'mt-[0.45em] mx-0 mb-0 max-w-[12ch] [font-family:var(--cg-font-display,inherit)] text-[length:clamp(2.05rem,1.1rem+4.3cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.042em] [text-wrap:balance] [overflow-wrap:normal] break-normal [hyphens:manual] ' +
-    `[transition:opacity_.7s_${EASE},transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-[.38] @max-[640px]:max-w-[14ch] motion-reduce:[transition:none]!`,
+    `[transition:opacity_.7s_cubic-bezier(.22,1,.36,1),transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-[.38] @max-[640px]:max-w-[14ch] motion-reduce:[transition:none]!`,
   text:
     'mt-[1.1em] mx-0 mb-0 max-w-[34ch] text-[color:var(--wl-muted)] text-[length:clamp(0.95rem,0.88rem+0.3cqi,1.08rem)] leading-[1.55] [text-wrap:pretty] ' +
-    `[transition:opacity_.7s_${EASE},transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:[transform:translateY(-8px)] @max-[640px]:text-[0.95rem] motion-reduce:[transition:none]!`,
+    `[transition:opacity_.7s_cubic-bezier(.22,1,.36,1),transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:[transform:translateY(-8px)] @max-[640px]:text-[0.95rem] motion-reduce:[transition:none]!`,
   dock:
     "relative self-end justify-self-center w-[min(100%,31rem)] text-center before:content-[''] before:absolute before:[inset:-34%_-14%_-26%] before:-z-[1] before:pointer-events-none before:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--wl-bg)_86%,transparent)_55%,transparent)]",
   faces: 'grid',
   faceForm:
-    `[grid-area:1/1] min-w-0 [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] ` +
+    `[grid-area:1/1] min-w-0 [transition:opacity_.55s_cubic-bezier(.22,1,.36,1),transform_.8s_cubic-bezier(.34,1.56,.64,1),filter_.55s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_0s] ` +
     'group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:invisible group-data-[state=success]/wl:[transform:translateY(-10px)_scale(.96)] group-data-[state=success]/wl:blur-[8px] group-data-[state=success]/wl:[transition-delay:0s,0s,0s,.55s] ' +
     'motion-reduce:[transition:none]!',
   faceDone:
-    `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] ` +
+    `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_cubic-bezier(.22,1,.36,1),transform_.8s_cubic-bezier(.34,1.56,.64,1),filter_.55s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_0s] ` +
     'group-data-[state=success]/wl:opacity-100 group-data-[state=success]/wl:visible group-data-[state=success]/wl:[transform:none] group-data-[state=success]/wl:[filter:none] group-data-[state=success]/wl:[transition-delay:.9s,.9s,.9s,0s] ' +
     'motion-reduce:[transition:none]!',
   label:
     'block mt-0 mr-0 mb-[0.55rem] ml-5 text-[color:var(--wl-muted)] text-[0.72rem] font-medium tracking-[0.14em] text-left uppercase @max-[400px]:ml-0 @max-[400px]:text-center',
   pill:
     'flex items-center gap-1.5 p-1.5 border border-solid border-[color:var(--wl-line)] rounded-full bg-[color:var(--wl-glass)] backdrop-blur-[18px] backdrop-saturate-150 [box-shadow:inset_0_1px_0_color-mix(in_oklab,var(--wl-fg)_9%,transparent),var(--wl-shade)] ' +
-    `[transition:border-color_.3s_${EASE},box-shadow_.3s_${EASE}] focus-within:border-[color:color-mix(in_oklab,var(--wl-focus)_70%,transparent)] focus-within:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--wl-focus)_22%,transparent),var(--wl-shade)] data-[problem]:border-[color:var(--wl-error)] ` +
+    `[transition:border-color_.3s_cubic-bezier(.22,1,.36,1),box-shadow_.3s_cubic-bezier(.22,1,.36,1)] focus-within:border-[color:color-mix(in_oklab,var(--wl-focus)_70%,transparent)] focus-within:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--wl-focus)_22%,transparent),var(--wl-shade)] data-[problem]:border-[color:var(--wl-error)] ` +
     '@max-[400px]:flex-col @max-[400px]:items-stretch @max-[400px]:rounded-[22px] motion-reduce:[transition:none]! forced-colors:border-[CanvasText]',
   input:
     'flex-[1_1_auto] min-w-0 py-[0.78rem] pr-[0.4rem] pl-[1.15rem] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-base outline-none placeholder:text-[color:color-mix(in_oklab,var(--wl-muted)_85%,transparent)] @max-[400px]:py-3 @max-[400px]:px-[0.9rem] @max-[400px]:text-center',
   button:
     'group/b relative inline-flex flex-none items-center justify-center gap-[0.5em] py-[0.82rem] px-[1.3rem] border-0 rounded-full bg-[color:var(--wl-c1)] text-[color:var(--wl-on)] [font:inherit] text-[0.95rem] font-semibold whitespace-nowrap cursor-pointer ' +
-    `[box-shadow:0_10px_34px_-12px_color-mix(in_oklab,var(--wl-c1)_70%,transparent)] [transition:transform_.5s_${SPRING},box-shadow_.4s_${EASE}] hover:[transform:translateY(-1px)] hover:[box-shadow:0_14px_44px_-12px_color-mix(in_oklab,var(--wl-c1)_90%,transparent)] active:[transform:scale(.97)] active:[transition-duration:.12s] ` +
+    `[box-shadow:0_10px_34px_-12px_color-mix(in_oklab,var(--wl-c1)_70%,transparent)] [transition:transform_.5s_cubic-bezier(.34,1.56,.64,1),box-shadow_.4s_cubic-bezier(.22,1,.36,1)] hover:[transform:translateY(-1px)] hover:[box-shadow:0_14px_44px_-12px_color-mix(in_oklab,var(--wl-c1)_90%,transparent)] active:[transform:scale(.97)] active:[transition-duration:.12s] ` +
     'focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)] data-[busy]:cursor-progress @max-[400px]:rounded-2xl motion-reduce:[transition:none]! forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
   spin: 'hidden size-3.5 border-2 border-solid border-current border-r-transparent rounded-full animate-spin [animation-duration:.8s] group-data-[busy]/b:block motion-reduce:animate-none motion-reduce:border-dotted motion-reduce:border-r-current',
   msg: 'flex justify-center items-center gap-[0.45em] min-h-[1.4em] mt-3 mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.84rem] leading-[1.4] data-[problem]:text-[color:var(--wl-error)]',
