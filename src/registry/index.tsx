@@ -87,6 +87,7 @@ import AgencyTemplate from './components/AgencyTemplate.jsx';
 import LocalBusinessTemplate from './components/LocalBusinessTemplate.jsx';
 import LawFirmTemplate from './components/LawFirmTemplate.jsx';
 import DentalClinicTemplate from './components/DentalClinicTemplate.jsx';
+import FitnessStudioTemplate from './components/FitnessStudioTemplate.jsx';
 import ConstructionTemplate from './components/ConstructionTemplate.jsx';
 import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
@@ -3300,6 +3301,28 @@ export default function Home() {
   return <PortfolioTemplate${changed(v, d)} />;
 }`,
   },
+  'fitness-studio-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Kinetik', theme: 'dark', accent: '#D4FF3F' },
+    controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
+    props: [
+      ['brand', 'string', "'Kinetik'", 'Studio name in the navbar, the top plan, the copy and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'dark'", 'Near-black, or chalk white. The hero, results and sign-up keep their own colours.'],
+      ['accent', 'string', "'#D4FF3F'", 'One accent colour for buttons, meters, the band and the featured plan. Text on it turns dark or light by itself.'],
+      ['videoSrc', 'string', '—', 'Optional video file for the hero background and the film. Without it both play a photo reel.'],
+      ['fonts', 'boolean', 'true', 'Load Big Shoulders Display and Manrope from Google Fonts. Set false to use your own.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={FitnessStudioTemplate} {...v} />,
+    usage: (v, d) => `import FitnessStudioTemplate from './FitnessStudioTemplate';
+
+// The whole page. Change the words inside FitnessStudioTemplate.jsx to fit your studio.
+export default function Home() {
+  return <FitnessStudioTemplate${changed(v, d)} />;
+}`,
+  },
   'faq-stack': {
     section: true,
     fullBleed: true,
@@ -4464,7 +4487,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template"]);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
