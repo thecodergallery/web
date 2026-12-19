@@ -151,11 +151,11 @@ const C = {
   faceForm:
     `[grid-area:1/1] min-w-0 [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] ` +
     'group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:invisible group-data-[state=success]/wl:[transform:translateY(-10px)_scale(.96)] group-data-[state=success]/wl:blur-[8px] group-data-[state=success]/wl:[transition-delay:0s,0s,0s,.55s] ' +
-    'motion-reduce:[transition-duration:.01s]! motion-reduce:[transition-delay:0s]!',
+    'motion-reduce:[transition:none]!',
   faceDone:
     `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] ` +
-    'group-data-[state=success]/wl:opacity-100 group-data-[state=success]/wl:visible group-data-[state=success]/wl:[transform:none] group-data-[state=success]/wl:[filter:none] group-data-[state=success]/wl:[transition-delay:.9s] ' +
-    'motion-reduce:[transition-duration:.01s]! motion-reduce:[transition-delay:0s]!',
+    'group-data-[state=success]/wl:opacity-100 group-data-[state=success]/wl:visible group-data-[state=success]/wl:[transform:none] group-data-[state=success]/wl:[filter:none] group-data-[state=success]/wl:[transition-delay:.9s,.9s,.9s,0s] ' +
+    'motion-reduce:[transition:none]!',
   label:
     'block mt-0 mr-0 mb-[0.55rem] ml-5 text-[color:var(--wl-muted)] text-[0.72rem] font-medium tracking-[0.14em] text-left uppercase @max-[400px]:ml-0 @max-[400px]:text-center',
   pill:
@@ -1032,6 +1032,11 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
       }
       drawCount = Math.min(total, Math.floor(p.count * (p.quality === 'low' ? 0.5 : 1) * countScale));
       resize();
+      // A still frame must stay still: drop any frame already queued.
+      if ((p.reduced || p.paused) && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
       if (p.reduced) settle(fresh ? 260 : 40);
       else if (p.paused) {
         if (fresh) settle(200);

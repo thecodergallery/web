@@ -921,6 +921,11 @@ function createEngine(canvas) {
       }
       drawCount = Math.min(total, Math.floor(p.count * (p.quality === 'low' ? 0.5 : 1) * countScale));
       resize();
+      // A still frame must stay still: drop any frame already queued.
+      if ((p.reduced || p.paused) && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
       if (p.reduced) settle(fresh ? 260 : 40);
       else if (p.paused) {
         if (fresh) settle(200);
