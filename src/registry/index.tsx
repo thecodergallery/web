@@ -19,7 +19,7 @@ import HorizontalShowcase from './components/HorizontalShowcase.jsx';
 import GlobeReach from './components/GlobeReach.jsx';
 import StatusBoard from './components/StatusBoard.jsx';
 import UsagePricing from './components/UsagePricing.jsx';
-import WaitlistHero from './components/WaitlistHero.jsx';
+import WaitlistHero, { WAITLIST_PRESETS } from './components/WaitlistHero.jsx';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
 import LensReveal from './components/LensReveal.jsx';
@@ -133,6 +133,8 @@ export interface RegistryItem {
   props: PropRow[];
   preview: (v: Values) => ReactNode;
   usage: (v: Values, d: Values) => string;
+  /** Named looks shown as chips above the controls; picking one sets these values. */
+  presets?: { name: string; label: string; values: Values }[];
 }
 
 // Keep the downloadable source out of the initial bundle. Vite loads only the
@@ -167,6 +169,17 @@ const dockItems = [
 ];
 const techWords = ['React', 'TypeScript', 'Next.js', 'Tailwind', 'Vite', 'Node.js', 'GraphQL', 'Framer'];
 
+// Waitlist Hero: the flat values a preset stands for, so the controls and usage code can show them.
+const wlValues = (name: string, extra: Values = {}): Values => {
+  const p = (WAITLIST_PRESETS as Record<string, any>)[name] ?? WAITLIST_PRESETS.stardust;
+  const pal = p[p.theme];
+  return {
+    ...extra,
+    preset: name, shape: p.shape, count: p.count, particleSize: p.particleSize, depth: p.depth, glow: p.glow, grain: p.grain,
+    speed: p.speed, turbulence: p.turbulence, pointerForce: p.pointerForce, pointerRadius: p.pointerRadius, inertia: p.inertia,
+    formSpeed: p.formSpeed, quality: 'auto', paused: false, theme: p.theme, accent: pal.accent, accent2: pal.accent2, background: pal.background,
+  };
+};
 const sectionCommon: Control[] = [
   { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
   { prop: 'accent', type: 'color', label: 'Accent' },
@@ -730,19 +743,59 @@ export function Board() {
   'waitlist-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Get in before the doors open.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success', theme: 'dark', accent: '#C9D3DF' },
+    defaults: wlValues('stardust', { title: 'Get in before the doors open.', buttonLabel: 'Join the waitlist', samplePosition: 1284, sampleResult: 'success' }),
+    presets: (['stardust', 'aurora', 'signal', 'ink'] as const).map((name) => ({
+      name,
+      label: name[0].toUpperCase() + name.slice(1),
+      values: wlValues(name),
+    })),
     controls: [
+      { prop: 'preset', type: 'select', label: 'Preset', options: ['stardust', 'aurora', 'signal', 'ink'] },
+      { prop: 'shape', type: 'select', label: 'Resting shape', options: ['nebula', 'ring', 'wave', 'vortex'] },
+      { prop: 'count', type: 'range', label: 'Particles', min: 10000, max: 120000, step: 2000 },
+      { prop: 'particleSize', type: 'range', label: 'Particle size', min: 0.4, max: 3, step: 0.05 },
+      { prop: 'depth', type: 'range', label: 'Depth of field', min: 0, max: 1, step: 0.05 },
+      { prop: 'glow', type: 'range', label: 'Glow', min: 0, max: 2, step: 0.05 },
+      { prop: 'grain', type: 'range', label: 'Film grain', min: 0, max: 1, step: 0.05 },
+      { prop: 'speed', type: 'range', label: 'Drift speed', min: 0, max: 3, step: 0.05 },
+      { prop: 'turbulence', type: 'range', label: 'Turbulence', min: 0, max: 2, step: 0.05 },
+      { prop: 'pointerForce', type: 'range', label: 'Pointer force (minus pulls)', min: -2, max: 2, step: 0.05 },
+      { prop: 'pointerRadius', type: 'range', label: 'Pointer reach', min: 0.3, max: 3, step: 0.05 },
+      { prop: 'inertia', type: 'range', label: 'Inertia', min: 0, max: 1, step: 0.05 },
+      { prop: 'formSpeed', type: 'range', label: 'Number forms in', min: 0.25, max: 3, step: 0.05 },
+      { prop: 'quality', type: 'select', label: 'Quality', options: ['auto', 'low', 'high'] },
+      { prop: 'paused', type: 'toggle', label: 'Pause motion' },
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
       { prop: 'samplePosition', type: 'range', label: 'Sample number', min: 1, max: 99999, step: 1 },
       { prop: 'sampleResult', type: 'select', label: 'Sample join', options: ['success', 'error'] },
-      ...sectionCommon,
+      { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
+      { prop: 'accent', type: 'color', label: 'Particles and button' },
+      { prop: 'accent2', type: 'color', label: 'Rim light and highlights' },
+      { prop: 'background', type: 'color', label: 'Background' },
     ],
     props: [
+      ['preset', "'stardust' | 'aurora' | 'signal' | 'ink'", "'stardust'", 'Named look. Every setting below starts from the preset, and any prop you pass wins.'],
+      ['shape', "'nebula' | 'ring' | 'wave' | 'vortex'", 'from preset', 'What the particles settle into while nobody has joined.'],
+      ['count', 'number', '60000', 'Particles on the GPU (10,000 to 120,000). Quality auto lowers it on slow devices.'],
+      ['particleSize', 'number', '1', 'Size of each lit particle (0.4 to 3).'],
+      ['depth', 'number', '0.6', 'Depth of field: near and far particles soften (0 to 1).'],
+      ['glow', 'number', '1', 'Soft bloom around bright areas (0 to 2).'],
+      ['grain', 'number', '0.35', 'Film grain that also stops colour banding (0 to 1).'],
+      ['speed', 'number', '1', 'Drift speed of the resting shape (0 to 3).'],
+      ['turbulence', 'number', '0.6', 'Strength of the flow that stirs the particles (0 to 2).'],
+      ['pointerForce', 'number', '1', 'How hard the pointer pushes. Below zero it pulls (-2 to 2).'],
+      ['pointerRadius', 'number', '1', 'How far the pointer reaches (0.3 to 3).'],
+      ['inertia', 'number', '0.5', 'Spring feel: low snaps back, high swings and overshoots (0 to 1).'],
+      ['formSpeed', 'number', '1', 'How fast the particles gather into the place number after joining (0.25 to 3).'],
+      ['quality', "'auto' | 'low' | 'high'", "'auto'", 'Pixel ratio cap and particle budget. Auto adapts to the frame rate.'],
+      ['paused', 'boolean', 'false', 'Freeze the motion on one rendered frame. Reduced-motion visitors always get a still frame.'],
+      ['accent2', 'string', 'from preset', 'Second colour: rim light, highlights and the glow behind the cloud.'],
+      ['background', 'string', 'from preset', 'Background colour. --cg-bg overrides the preset, this prop overrides both.'],
       ['eyebrow', 'string', "'Sample waitlist'", 'Small line above the headline.'],
       ['title', 'string', "'Get in before the doors open.'", 'The headline (h1).'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
-      ['points', 'string[]', 'three promises', 'Short lines under the text. [] hides them.'],
+      ['points', 'string[]', 'three promises', 'Short lines under the form. [] hides them.'],
       ['label', 'string', "'Email address'", 'Visible label of the email field.'],
       ['placeholder', 'string', "'you@example.com'", 'Field placeholder.'],
       ['buttonLabel', 'string', "'Join the waitlist'", 'Submit button text.'],
@@ -751,19 +804,20 @@ export function Board() {
       ['note', 'string', '—', 'Quiet line under the field (replaced by the error or validation message).'],
       ['invalidText', 'string', "'Enter an email address like name@example.com.'", 'Client-side validation message, linked with aria-describedby.'],
       ['errorText', 'string', '—', 'Shown when onJoin throws.'],
-      ['onJoin', '(email: string) => Promise<{ position: number } | void>', '—', 'Save the email. Resolve with { position } to print that number; resolve with nothing to show the ticket without a number; throw for the error state. Without it the demo prints samplePosition, labelled "Sample number".'],
-      ['status', "'idle' | 'loading' | 'error' | 'success'", '—', 'Controlled state, e.g. render the ticket on the server for a returning visitor.'],
+      ['onJoin', '(email: string) => Promise<{ position: number } | void>', '—', 'Save the email. Resolve with { position } and the particles gather into that number; resolve with nothing and they form a tick; throw for the error state. Without it the demo prints samplePosition, labelled "Sample number".'],
+      ['status', "'idle' | 'loading' | 'error' | 'success'", '—', 'Controlled state, e.g. render the success view on the server for a returning visitor.'],
       ['position', 'number', '—', 'Controlled place in line. The component never invents a number.'],
-      ['email', 'string', '—', 'Email shown on the ticket when status is controlled.'],
+      ['email', 'string', '—', 'Email shown after joining when status is controlled.'],
       ['samplePosition', 'number', '1284', 'Demo only (no onJoin): the number to print.'],
       ['sampleResult', "'success' | 'error'", "'success'", 'Demo only (no onJoin): make the join succeed or fail.'],
-      ['ticketTitle', 'string', "'Early access'", 'Printed on the ticket.'],
-      ['ticketText', 'string', '—', 'Line under the number.'],
-      ['noNumberText', 'string', "'Your number will arrive by email.'", 'Ticket line when no position came back.'],
-      ['stubLabel', 'string', "'Admit one'", 'Text on the stub.'],
+      ['ticketTitle', 'string', "'Early access'", 'Small line above "Your place in line".'],
+      ['ticketText', 'string', '—', 'Line under the email after joining.'],
+      ['noNumberText', 'string', "'Your number will arrive by email.'", 'Shown when no position came back.'],
+      ['stubLabel', 'string', "'Admit one'", 'First word of the small line after joining.'],
       ['locale', 'string', "'en-US'", 'Number format locale (fixed so server and browser agree).'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#C9D3DF', 'dark'),
+      ['theme', "'dark' | 'light'", 'from preset', 'Colour theme. Ink starts light, the others dark.'],
+      ['accent', 'string', 'from preset', 'Particle and button colour. --cg-accent overrides the preset, this prop overrides both.'],
       common,
     ],
     preview: (v) => (
@@ -771,15 +825,19 @@ export function Board() {
         <WaitlistHero {...v} height="100%" />
       </SectionDemo>
     ),
-    usage: (v, d) => `import WaitlistHero from './WaitlistHero';
+    usage: (v, d) => {
+      // Print the preset, then only what differs from it.
+      const base = { ...d, ...wlValues(String(v.preset ?? 'stardust')), preset: 'stardust' };
+      return `import WaitlistHero from './WaitlistHero';
 
-<WaitlistHero${changed(v, d, ['samplePosition', 'sampleResult'])}
+<WaitlistHero${changed(v, base, ['samplePosition', 'sampleResult'])}
   onJoin={async (email) => {
     const res = await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) });
     if (!res.ok) throw new Error('Could not join');
     return res.json(); // { position: 12840 }
   }}
-/>`,
+/>`;
+    },
   },
   'usage-pricing': {
     section: true,

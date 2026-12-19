@@ -1,4 +1,4 @@
-// Keyboard and behaviour checks for WaitlistHero. Facts only.
+// Keyboard, behaviour and renderer checks for WaitlistHero (particle version). Facts only.
 const act = (p) => p.evaluate(() => {
   const a = document.activeElement;
   if (!a) return 'none';
@@ -21,17 +21,25 @@ const facts = (p, s) => p.evaluate((s) => {
     ticketVisible: done ? getComputedStyle(done).visibility : null,
     ariaBusy: form?.getAttribute('aria-busy'),
     button: btn ? btn.textContent.trim() + '|aria-disabled=' + btn.getAttribute('aria-disabled') : null,
-    number: done?.querySelector('h2 + p')?.textContent.trim() ?? null,
+    number: done?.querySelector('h2 span')?.textContent.trim() ?? null,
     live: root.querySelector('[role="status"]')?.textContent.trim(),
   };
 }, s);
 
 export default {
   async reduced(p) {
+    // Give the page time to apply the media change (slow software GPU in the test browser).
+    await p.waitForTimeout(1500);
     return p.evaluate(() => {
       const all = [...document.querySelectorAll('[data-s="dark"] *')];
       const moving = all.filter((e) => { const cs = getComputedStyle(e); return parseFloat(cs.transitionDuration) > 0 || (cs.animationName !== 'none' && parseFloat(cs.animationDuration) > 0); }).length;
-      return { elementsStillAnimating: moving };
+      const c = document.querySelector('[data-s="dark"] canvas:not([hidden])');
+      return { elementsStillAnimating: moving, renderer: document.querySelector('[data-s="dark"] section')?.dataset.renderer, framesNow: c?.dataset.frames ?? null };
+    }).then(async (r) => {
+      // A still frame: the frame counter must not move.
+      await p.waitForTimeout(1200);
+      const later = await p.evaluate(() => document.querySelector('[data-s="dark"] canvas:not([hidden])')?.dataset.frames ?? null);
+      return { ...r, framesStill: r.framesNow === later };
     });
   },
   async exercise(p) {
@@ -54,6 +62,12 @@ export default {
     out.landmark = await p.evaluate(() => { const s = document.querySelector('[data-s="dark"] section'); return s ? document.getElementById(s.getAttribute('aria-labelledby'))?.textContent.trim() : 'missing'; });
     out.labelFor = await p.evaluate(() => { const i = document.querySelector('[data-s="dark"] input[type="email"]'); return document.querySelector(`label[for="${i.id}"]`)?.textContent.trim(); });
     out.idle = await facts(p, 'dark');
+    // The particle renderer runs (WebGL2, or the Canvas2D fallback) and keeps drawing.
+    out.renderer = await p.evaluate(() => document.querySelector('[data-s="dark"] section')?.dataset.renderer);
+    const f0 = await p.evaluate(() => +(document.querySelector('[data-s="dark"] canvas:not([hidden])')?.dataset.frames || 0));
+    await p.waitForTimeout(800);
+    out.framesAdvance = (await p.evaluate(() => +(document.querySelector('[data-s="dark"] canvas:not([hidden])')?.dataset.frames || 0))) > f0;
+    out.canvasHidden = await p.evaluate(() => document.querySelector('[data-s="dark"] [aria-hidden="true"] canvas') !== null);
 
     // 1. Invalid email: accessible message, focus stays in the field.
     await p.locator(input('dark')).focus();
@@ -108,13 +122,20 @@ export default {
     out.ssrSuccess = await facts(p, 'success');
     out.ssrSuccessEmail = await p.evaluate(() => document.querySelector('[data-s="success"] strong')?.textContent);
     out.ssrHuge = (await facts(p, 'huge')).number;
-    out.ssrNoNumber = await p.evaluate(() => document.querySelector('[data-s="nonumber"] h2')?.textContent.trim() + ' | number shown: ' + !!document.querySelector('[data-s="nonumber"] h2 + p span + span'));
+    out.ssrNoNumber = await p.evaluate(() => document.querySelector('[data-s="nonumber"] h2')?.textContent.trim() + ' | number shown: ' + !!document.querySelector('[data-s="nonumber"] h2 span'));
     out.ssrLoading = await facts(p, 'loading');
-    out.ssrError = await p.evaluate(() => document.querySelector('[data-s="cerror"] form p:last-child')?.textContent.trim());
+    out.ssrError = await p.evaluate(() => document.querySelector('[data-s="cerror"] form p[id]')?.textContent.trim());
     await p.locator('[data-s="success"]').screenshot({ path: `${SHOT}/${fl}-ssr-success.jpg`, type: 'jpeg', quality: 70 });
 
     out.horizontalOverflow = await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     out.duplicateIds = await p.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); return ids.filter((x, i) => ids.indexOf(x) !== i).length; });
+    // Off screen the renderer pauses: scroll the first demo away and the counter stops.
+    await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await p.waitForTimeout(500);
+    const off0 = await p.evaluate(() => document.querySelector('[data-s="dark"] canvas:not([hidden])')?.dataset.frames);
+    await p.waitForTimeout(800);
+    out.pausedOffScreen = off0 === (await p.evaluate(() => document.querySelector('[data-s="dark"] canvas:not([hidden])')?.dataset.frames));
+    await p.evaluate(() => window.scrollTo(0, 0));
     out.smallTargets = await p.evaluate(() => [...document.querySelectorAll('#cg-test button, #cg-test input')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height < 44 && getComputedStyle(e.closest('form, div')).visibility !== 'hidden'; }).map((e) => e.textContent.trim().slice(0, 20) + ':' + Math.round(e.getBoundingClientRect().height)).slice(0, 8));
     return out;
   },
