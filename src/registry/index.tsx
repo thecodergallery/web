@@ -88,6 +88,7 @@ import LocalBusinessTemplate from './components/LocalBusinessTemplate.jsx';
 import LawFirmTemplate from './components/LawFirmTemplate.jsx';
 import DentalClinicTemplate from './components/DentalClinicTemplate.jsx';
 import FitnessStudioTemplate from './components/FitnessStudioTemplate.jsx';
+import BeautySalonTemplate from './components/BeautySalonTemplate.jsx';
 import ConstructionTemplate from './components/ConstructionTemplate.jsx';
 import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
@@ -3323,6 +3324,32 @@ export default function Home() {
   return <FitnessStudioTemplate${changed(v, d)} />;
 }`,
   },
+  'beauty-salon-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Aurelle', theme: 'light', accent: '#C98B7E', currency: '$' },
+    controls: [
+      { prop: 'brand', type: 'text', label: 'Name' },
+      { prop: 'currency', type: 'text', label: 'Currency sign' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['brand', 'string', "'Aurelle'", 'Salon name in the navbar, the hero ring, the gift card, the map and the big footer wordmark.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Warm ivory, or deep espresso. The booking summary, featured ritual and footer keep their dark panels.'],
+      ['accent', 'string', "'#C98B7E'", 'One accent colour for buttons, the slider handle, highlights and the gift card glow. Text on it turns dark or light by itself.'],
+      ['currency', 'string', "'$'", 'Currency sign shown before every price.'],
+      ['fonts', 'boolean', 'true', 'Load Cormorant Garamond and Jost from Google Fonts. Set false to use your own.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={BeautySalonTemplate} {...v} />,
+    usage: (v, d) => `import BeautySalonTemplate from './BeautySalonTemplate';
+
+// The whole page. Change the words, prices and photos inside BeautySalonTemplate.jsx to fit your salon.
+export default function Home() {
+  return <BeautySalonTemplate${changed(v, d)} />;
+}`,
+  },
   'faq-stack': {
     section: true,
     fullBleed: true,
@@ -4487,7 +4514,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","podcast-player","careers-board","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
