@@ -193,8 +193,7 @@ export default function StatusBoard({
   statusLabels,
   incidentLimit = 10,
   theme = 'dark',
-  accent = '#A9C1D9',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -397,7 +396,6 @@ export default function StatusBoard({
     <section
       className={'cg-stb ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={titleId}
     >

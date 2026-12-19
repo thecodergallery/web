@@ -913,11 +913,10 @@ export function Board() {
   'status-board': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'System status', days: 90, theme: 'dark', accent: '#A9C1D9', decoration: 'default' },
+    defaults: { title: 'System status', days: 90, theme: 'dark', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'days', type: 'range', label: 'Days shown', min: 7, max: 90, step: 1 },
-      { prop: 'decoration', type: 'select', label: 'Decoration', options: ['default', 'none'] },
       ...sectionCommon,
     ],
     props: [
@@ -932,8 +931,7 @@ export function Board() {
       ['timeZone', 'string', "'UTC'", 'Time zone for incident times.'],
       ['statusLabels', 'Partial<Record<ServiceStatus, string>>', '—', "Rename 'operational' | 'degraded' | 'partial' | 'major' | 'maintenance', e.g. for another language."],
       ['incidentLimit', 'number', '10', 'How many incidents to list.'],
-      ...themeRowsWith('#A9C1D9'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and scan lines.'],
+      ...themeRowsWith('#2563EB'),
       common,
     ],
     preview: (v) => (
@@ -1060,7 +1058,7 @@ export function Board() {
   'video-testimonials': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#F26BE8' },
+    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       ...sectionCommon,
@@ -1072,7 +1070,7 @@ export function Board() {
       ['items', 'VideoTestimonial[]', 'sample set', 'Each { name, role?, quote, transcript?, poster?, src?, captions?: { src, lang?, label? }, duration?, sample? }. With src the frame is a "Play testimonial from …" button; without it the frame is a quote card with no play button. The quote is always shown under the frame and the transcript under "Read transcript", so the wall works without video. The built-in items are invented people with no video, tagged Sample.'],
       ['emptyText', 'string', "'No testimonials yet.'", 'Shown when items is empty.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#F26BE8', 'dark'),
+      ...themeRowsWith('#2563EB', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -4510,7 +4508,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","event-schedule","video-testimonials","horizontal-showcase","globe-reach","status-board","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","event-schedule","horizontal-showcase","globe-reach","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];

@@ -69,6 +69,7 @@ export interface StatusBoardProps {
   incidentLimit?: number;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated Has no effect: the board no longer draws a glow or scan lines. */
   decoration?: 'default' | 'none';
   className?: string;
 }
@@ -209,8 +210,7 @@ export default function StatusBoard({
   statusLabels,
   incidentLimit = 10,
   theme = 'dark',
-  accent = '#A9C1D9',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }: StatusBoardProps) {
   const uid = useId();
@@ -393,7 +393,7 @@ export default function StatusBoard({
   };
 
   return (
-    <section className={'cg-stb ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section className={'cg-stb ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className="cg-stb__head">
         <div className="cg-stb__kicker">
           <span className="cg-stb__eyebrow">Status</span>
