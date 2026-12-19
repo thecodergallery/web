@@ -5,83 +5,82 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
  * chips and a remote-only switch, roles grouped under a team spine, and
  * native disclosure rows with the details and an apply link. Search
  * matches are swiped with a highlighter; the result count is announced
- * politely after you stop typing. Jade accent, zero dependencies
+ * politely after you stop typing. Flat black and white with one accent, zero dependencies
  * besides React.
  */
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,56px)] border border-[color:var(--crb-border)] rounded-[28px] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--crb-accent:var(--cg-accent,var(--crb-accent-prop,#22b07d))] [--crb-focus:var(--cg-focus,var(--crb-strong))] [--crb-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--crb-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--crb-motion:1] motion-reduce:[--crb-motion:0] data-[theme=dark]:[--crb-bg:var(--cg-bg,#0f1412)] data-[theme=dark]:[--crb-fg:var(--cg-fg,#e9f3ee)] data-[theme=dark]:[--crb-card:var(--cg-card,#161d1a)] data-[theme=dark]:[--crb-card-fg:var(--cg-card-fg,var(--cg-fg,#e9f3ee))] data-[theme=dark]:[--crb-muted:var(--cg-muted,#9fb2a9)] data-[theme=dark]:[--crb-border:var(--cg-border,#26322d)] data-[theme=dark]:[--crb-control:#7a968a] data-[theme=dark]:[--crb-strong:var(--cg-accent-text,var(--crb-accent))] data-[theme=dark]:[--crb-fill:var(--crb-accent)] data-[theme=dark]:[--crb-on-fill:var(--cg-ink,#0f1412)] data-[theme=dark]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_35%,var(--crb-card))] data-[theme=dark]:[--crb-shadow:0_24px_50px_-28px_rgb(0_0_0/0.75)] data-[theme=dark]:[--crb-shadow-lift:0_20px_40px_-18px_rgb(0_0_0/0.55),0_0_0_1px_color-mix(in_oklab,var(--crb-accent)_30%,transparent)] data-[theme=light]:[--crb-bg:var(--cg-bg,#f5f8f6)] data-[theme=light]:[--crb-fg:var(--cg-fg,#12201a)] data-[theme=light]:[--crb-card:var(--cg-card,#ffffff)] data-[theme=light]:[--crb-card-fg:var(--cg-card-fg,var(--cg-fg,#12201a))] data-[theme=light]:[--crb-muted:var(--cg-muted,#4f625a)] data-[theme=light]:[--crb-border:var(--cg-border,#d8e3dd)] data-[theme=light]:[--crb-control:#7b9187] data-[theme=light]:[--crb-strong:var(--cg-accent-text,color-mix(in_oklab,var(--crb-accent)_55%,#2a0f26))] data-[theme=light]:[--crb-fill:var(--crb-strong)] data-[theme=light]:[--crb-on-fill:var(--cg-paper,#ffffff)] data-[theme=light]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_28%,var(--crb-card))] data-[theme=light]:[--crb-shadow:0_20px_44px_-26px_rgb(20_40_30/0.3)] data-[theme=light]:[--crb-shadow-lift:0_18px_36px_-16px_rgb(20_40_30/0.22),0_0_0_1px_color-mix(in_oklab,var(--crb-accent)_24%,transparent)] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(60%_380px_at_0%_0%,color-mix(in_oklab,var(--crb-accent)_20%,transparent),transparent_72%),repeating-linear-gradient(115deg,color-mix(in_oklab,var(--crb-accent)_7%,transparent)_0_1px,transparent_1px_16px)] before:[-webkit-mask-image:linear-gradient(to_bottom,#000,transparent_420px)] before:[mask-image:linear-gradient(to_bottom,#000,transparent_420px)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
-  head: 'grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-10 gap-y-5 mb-8 @max-[560px]:grid-cols-[minmax(0,1fr)]',
-  intro: 'grid gap-3 min-w-0 max-w-[720px]',
-  kicker: 'flex flex-wrap items-center gap-x-3 gap-y-2',
+  root: 'relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--crb-accent:var(--cg-accent,var(--crb-accent-prop,#2563eb))] [--crb-strong:var(--cg-accent-text,color-mix(in_oklab,var(--crb-accent)_78%,var(--crb-fg)))] [--crb-focus:var(--cg-focus,var(--crb-fg))] [--crb-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--crb-motion:1] motion-reduce:[--crb-motion:0] data-[theme=dark]:[--crb-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--crb-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--crb-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--crb-border:var(--cg-border,#262626)] data-[theme=dark]:[--crb-control:#5e5e5e] data-[theme=dark]:[--crb-hover:rgb(255_255_255/0.03)] data-[theme=dark]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_34%,transparent)] data-[theme=light]:[--crb-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--crb-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--crb-muted:var(--cg-muted,#525252)] data-[theme=light]:[--crb-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--crb-control:#8f8f8f] data-[theme=light]:[--crb-hover:rgb(0_0_0/0.025)] data-[theme=light]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_22%,transparent)]',
+  head: 'grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-5 mb-10 @max-[560px]:grid-cols-[minmax(0,1fr)]',
+  intro: 'grid gap-3.5 min-w-0 max-w-[720px]',
+  kicker: 'flex flex-wrap items-center gap-x-3.5 gap-y-2',
   eyebrow:
-    'text-[color:var(--crb-strong)] [font:600_12px/1.3_var(--crb-mono)] tracking-[0.16em] uppercase [overflow-wrap:anywhere]',
-  note: 'py-[3px] px-2.5 border border-[color:var(--crb-border)] rounded-full text-[color:var(--crb-muted)] text-[12px] leading-[1.4]',
+    "inline-flex items-center gap-2.5 text-[color:var(--crb-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-1.5 before:rounded-full before:bg-[color:var(--crb-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
+  note: 'py-0.5 px-2 border border-[color:var(--crb-border)] rounded-md text-[color:var(--crb-muted)] text-[12px] font-medium leading-[1.5]',
   title:
-    'm-0 [font-family:var(--crb-display)] text-[length:clamp(34px,6.4cqi,68px)] font-bold leading-none tracking-[-0.035em] [overflow-wrap:anywhere]',
-  text: 'm-0 max-w-[60ch] text-[color:var(--crb-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
+    'm-0 [font-family:var(--crb-display)] text-[length:clamp(30px,4.6cqi,48px)] font-semibold leading-[1.08] tracking-[-0.03em] [overflow-wrap:anywhere]',
+  text: 'm-0 max-w-[58ch] text-[color:var(--crb-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
   total:
-    'grid justify-items-end gap-0.5 m-0 text-right @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:text-left',
+    'grid justify-items-end gap-1 m-0 text-right @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:text-left',
   totalNum:
-    'text-[color:var(--crb-strong)] [font-family:var(--crb-display)] text-[length:clamp(48px,9cqi,88px)] font-bold leading-[0.95] tracking-[-0.04em] tabular-nums',
-  totalText: 'text-[color:var(--crb-muted)] text-[14px]',
-  none: 'grid justify-items-start gap-2.5 mt-4 p-[clamp(20px,4cqi,32px)] border border-dashed border-[color:var(--crb-control)] rounded-[20px]',
-  noneTitle: 'm-0 [font-family:var(--crb-display)] text-[20px] font-[650] leading-[1.3] [overflow-wrap:anywhere]',
+    'text-[color:var(--crb-fg)] [font-family:var(--crb-display)] text-[length:clamp(40px,6cqi,60px)] font-semibold leading-none tracking-[-0.04em] tabular-nums',
+  totalText: 'text-[color:var(--crb-muted)] text-[13px] leading-[1.4]',
+  none: 'grid justify-items-start gap-2.5 mt-4 p-[clamp(20px,4cqi,32px)] border border-dashed border-[color:var(--crb-control)] rounded-lg',
+  noneTitle: 'm-0 [font-family:var(--crb-display)] text-[20px] font-semibold leading-[1.3] [overflow-wrap:anywhere]',
   noneText: 'm-0 text-[color:var(--crb-muted)] text-[15px] leading-[1.5]',
   noneActions: 'flex flex-wrap items-center gap-x-5 gap-y-1',
-  panel:
-    'grid gap-[18px] p-[clamp(16px,2.6cqi,24px)] border border-[color:var(--crb-border)] rounded-[22px] bg-[color:var(--crb-card)] text-[color:var(--crb-card-fg)] [box-shadow:var(--crb-shadow)]',
+  panel: 'grid gap-[18px] pt-6 pb-2 px-0 border-t border-[color:var(--crb-border)]',
   search: 'grid gap-2',
-  label: 'text-[color:var(--crb-muted)] [font:600_12px/1.3_var(--crb-mono)] tracking-[0.12em] uppercase',
+  label: 'text-[color:var(--crb-muted)] text-[13px] font-medium leading-[1.3]',
   field:
-    'relative flex items-center [&>svg]:absolute [&>svg]:left-3.5 [&>svg]:text-[color:var(--crb-muted)] [&>svg]:pointer-events-none',
+    'relative flex items-center [&>svg]:absolute [&>svg]:left-[13px] [&>svg]:text-[color:var(--crb-muted)] [&>svg]:pointer-events-none',
   input:
-    'box-border w-full min-w-0 min-h-[50px] py-0 pr-4 pl-11 border border-[color:var(--crb-control)] rounded-[14px] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] [font-family:inherit] text-[16px] placeholder:text-[color:var(--crb-muted)] placeholder:opacity-100 transition-[border-color,box-shadow] duration-200 motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] focus-visible:border-[color:var(--crb-accent)] focus-visible:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--crb-accent)_22%,transparent)]',
+    'box-border w-full min-w-0 min-h-11 py-0 pr-3.5 pl-10 border border-[color:var(--crb-control)] rounded-lg bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[16px] placeholder:text-[color:var(--crb-muted)] placeholder:opacity-100 transition-[border-color] duration-150 motion-reduce:[transition:none] hover:border-[color:var(--crb-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] focus-visible:border-[color:var(--crb-fg)]',
   group: 'grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 @max-[560px]:grid-cols-[minmax(0,1fr)]',
   chips: 'flex flex-wrap gap-2 min-w-0',
-  chip: "inline-flex items-center gap-2 box-border min-h-11 max-w-full py-0 px-3.5 border border-[color:var(--crb-control)] rounded-xl bg-transparent text-[color:var(--crb-card-fg)] [font-family:inherit] text-[14px] font-semibold leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-200 motion-reduce:[transition:none] [&>svg]:flex-none [&>svg]:text-[color:var(--crb-strong)] hover:border-[color:var(--crb-strong)] aria-pressed:border-[color:var(--crb-fill)] aria-pressed:bg-[color:var(--crb-fill)] aria-pressed:text-[color:var(--crb-on-fill)] aria-pressed:[box-shadow:0_10px_22px_-12px_color-mix(in_oklab,var(--crb-accent)_70%,transparent)] aria-pressed:before:content-['✓'] aria-pressed:before:font-extrabold aria-pressed:[&>svg]:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]",
+  chip: "group/chip inline-flex items-center gap-2 box-border min-h-11 max-w-full py-0 px-3.5 border border-[color:var(--crb-control)] rounded-lg bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[13.5px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:[transition:none] [&>svg]:flex-none [&>svg]:text-[color:var(--crb-muted)] hover:border-[color:var(--crb-fg)] aria-pressed:border-[color:var(--crb-fg)] aria-pressed:bg-[color:var(--crb-fg)] aria-pressed:text-[color:var(--crb-bg)] aria-pressed:before:content-['✓'] aria-pressed:before:font-bold aria-pressed:[&>svg]:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]",
   chipN:
-    'py-px px-[7px] rounded-full bg-[color:color-mix(in_oklab,currentColor_14%,transparent)] [font:600_12px/1.4_var(--crb-mono)] tabular-nums',
-  switch: 'inline-flex items-center gap-3 justify-self-start min-h-11 text-[14px] font-semibold cursor-pointer',
+    'text-[color:var(--crb-muted)] text-[12px] tabular-nums group-aria-pressed/chip:text-current group-aria-pressed/chip:opacity-70',
+  switch: 'inline-flex items-center gap-3 justify-self-start min-h-11 text-[14px] font-medium cursor-pointer',
   check: 'peer sr-only',
   track:
-    'relative flex-none box-border w-[46px] h-7 border-[1.5px] border-solid border-[color:var(--crb-control)] rounded-full bg-[color:var(--crb-bg)] transition-[background-color,border-color] duration-[250ms] motion-reduce:[transition:none] [&>span]:[transition:transform_calc(var(--crb-motion,1)*.25s)_cubic-bezier(0.3,1.4,0.5,1),background-color_calc(var(--crb-motion,1)*.25s)] peer-checked:border-[color:var(--crb-fill)] peer-checked:bg-[color:var(--crb-fill)] peer-checked:[&>span]:bg-[color:var(--crb-on-fill)] peer-checked:[&>span]:[transform:translateX(18px)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[color:var(--crb-focus)] forced-colors:[&>span]:[forced-color-adjust:none] forced-colors:[&>span]:bg-[CanvasText] forced-colors:peer-checked:[forced-color-adjust:none] forced-colors:peer-checked:border-[Highlight] forced-colors:peer-checked:bg-[Highlight] forced-colors:peer-checked:[&>span]:bg-[HighlightText]',
-  thumb: 'absolute top-[3.5px] left-[3.5px] size-[18px] rounded-full bg-[color:var(--crb-muted)]',
-  status: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mt-[22px] mb-1.5',
-  count: 'm-0 text-[color:var(--crb-muted)] [font:500_13px/1.4_var(--crb-mono)]',
+    'relative flex-none box-border w-10 h-6 border border-solid border-[color:var(--crb-control)] rounded-full bg-transparent transition-[background-color,border-color] duration-200 motion-reduce:[transition:none] [&>span]:[transition:transform_calc(var(--crb-motion,1)*.2s)_cubic-bezier(0.2,0.8,0.2,1),background-color_calc(var(--crb-motion,1)*.2s)] peer-checked:border-[color:var(--crb-accent)] peer-checked:bg-[color:var(--crb-accent)] peer-checked:[&>span]:bg-white peer-checked:[&>span]:[transform:translateX(16px)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[color:var(--crb-focus)] forced-colors:[&>span]:[forced-color-adjust:none] forced-colors:[&>span]:bg-[CanvasText] forced-colors:peer-checked:[forced-color-adjust:none] forced-colors:peer-checked:border-[Highlight] forced-colors:peer-checked:bg-[Highlight] forced-colors:peer-checked:[&>span]:bg-[HighlightText]',
+  thumb: 'absolute top-[3px] left-[3px] size-4 rounded-full bg-[color:var(--crb-muted)]',
+  status: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mt-4 mb-2',
+  count: 'm-0 text-[color:var(--crb-muted)] text-[13px] leading-[1.4] tabular-nums',
   clear:
-    'min-h-11 py-0 px-1 border-0 bg-transparent text-[color:var(--crb-strong)] [font-family:inherit] text-[14px] font-[650] underline underline-offset-[3px] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
+    'min-h-11 py-0 px-1 border-0 bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[14px] font-medium underline decoration-[color:var(--crb-control)] underline-offset-4 hover:decoration-[color:var(--crb-fg)] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
   groups: '',
-  team: 'grid grid-cols-[minmax(170px,250px)_minmax(0,1fr)] gap-x-10 gap-y-3.5 py-7 px-0 border-t border-[color:var(--crb-border)] @max-[720px]:grid-cols-[minmax(0,1fr)] @max-[720px]:py-[22px]',
+  team: 'grid grid-cols-[minmax(170px,250px)_minmax(0,1fr)] gap-x-12 gap-y-3.5 py-8 px-0 border-t border-[color:var(--crb-border)] @max-[720px]:grid-cols-[minmax(0,1fr)] @max-[720px]:py-6',
   spine: 'sticky top-4 grid self-start gap-1.5 min-w-0 @max-[720px]:static',
   teamName:
-    'm-0 [font-family:var(--crb-display)] text-[26px] font-[650] leading-[1.15] tracking-[-0.02em] [overflow-wrap:anywhere]',
-  teamN: 'm-0 text-[color:var(--crb-strong)] [font:600_12.5px/1.4_var(--crb-mono)]',
-  teamBlurb: 'm-0 text-[color:var(--crb-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere]',
-  roles: 'grid gap-2.5 min-w-0 m-0 p-0 list-none',
-  item: 'min-w-0',
-  role: 'group/role border border-[color:var(--crb-border)] rounded-[18px] bg-[color:var(--crb-card)] text-[color:var(--crb-card-fg)] [box-shadow:var(--crb-shadow)] transition-[border-color,box-shadow,transform] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:[transition:none] hover:[box-shadow:var(--crb-shadow-lift)] hover:-translate-y-[2px] motion-reduce:hover:translate-y-0 open:border-[color:color-mix(in_oklab,var(--crb-accent)_55%,var(--crb-border))] open:[box-shadow:var(--crb-shadow-lift)] [&::details-content]:[block-size:0] [&::details-content]:[overflow-y:clip] [&::details-content]:[transition:block-size_calc(var(--crb-motion,1)*.35s)_cubic-bezier(0.2,0.8,0.2,1),content-visibility_calc(var(--crb-motion,1)*.35s)_allow-discrete] open:[&::details-content]:[block-size:auto]',
-  sum: 'group/sum grid grid-cols-[minmax(0,1fr)_44px] items-center gap-4 min-h-11 pt-[18px] pb-[18px] pr-[18px] pl-[22px] rounded-[17px] list-none cursor-pointer [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] @max-[560px]:pt-4 @max-[560px]:pb-4 @max-[560px]:pr-3.5 @max-[560px]:pl-4 @max-[560px]:gap-2.5',
-  sumMain: 'grid gap-2.5 min-w-0',
+    'm-0 [font-family:var(--crb-display)] text-[18px] font-semibold leading-[1.3] tracking-[-0.015em] [overflow-wrap:anywhere]',
+  teamN: 'm-0 text-[color:var(--crb-muted)] text-[13px] leading-[1.4]',
+  teamBlurb: 'm-0 text-[color:var(--crb-muted)] text-[14px] leading-[1.55] [overflow-wrap:anywhere]',
+  roles: 'grid gap-0 min-w-0 m-0 p-0 list-none',
+  item: 'min-w-0 border-b border-[color:var(--crb-border)]',
+  role: "group/role relative text-[color:var(--crb-fg)] transition-[background-color] duration-150 motion-reduce:[transition:none] hover:bg-[color:var(--crb-hover)] before:content-[''] before:absolute before:-top-px before:-bottom-px before:left-0 before:w-0.5 before:bg-[color:var(--crb-accent)] before:[transform:scaleY(0)] before:origin-top before:[transition:transform_calc(var(--crb-motion,1)*.3s)_cubic-bezier(0.2,0.8,0.2,1)] open:before:[transform:scaleY(1)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText] [&::details-content]:[block-size:0] [&::details-content]:[overflow-y:clip] [&::details-content]:[transition:block-size_calc(var(--crb-motion,1)*.3s)_cubic-bezier(0.2,0.8,0.2,1),content-visibility_calc(var(--crb-motion,1)*.3s)_allow-discrete] open:[&::details-content]:[block-size:auto]",
+  sum: 'group/sum grid grid-cols-[minmax(0,1fr)_36px] items-center gap-4 min-h-11 pt-5 pb-5 pr-2 pl-[18px] list-none cursor-pointer [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] @max-[560px]:pt-4 @max-[560px]:pb-4 @max-[560px]:pr-1 @max-[560px]:pl-3.5 @max-[560px]:gap-2.5',
+  sumMain: 'grid gap-2 min-w-0',
   roleTitle:
-    '[font-family:var(--crb-display)] text-[19px] font-[640] leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere]',
-  facts: 'flex flex-wrap gap-x-2 gap-y-1.5',
-  fact: 'inline-flex items-center gap-1.5 max-w-full py-1 px-2.5 rounded-full bg-[color:color-mix(in_oklab,var(--crb-card-fg)_6%,var(--crb-card))] text-[color:var(--crb-muted)] text-[13px] leading-[1.35] [overflow-wrap:anywhere] [&>svg]:flex-none [&>svg]:text-[color:var(--crb-strong)] data-[workplace=remote]:bg-[color:color-mix(in_oklab,var(--crb-accent)_18%,var(--crb-card))] data-[workplace=remote]:text-[color:var(--crb-card-fg)] forced-colors:border forced-colors:border-[CanvasText]',
-  plus: "relative block box-border size-11 border border-[color:var(--crb-control)] rounded-full transition-[transform,background-color,color,border-color] duration-[350ms] ease-[cubic-bezier(0.3,1.4,0.5,1)] motion-reduce:[transition:none] before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:w-3.5 before:h-0.5 before:-mt-px before:-ml-[7px] before:rounded-[2px] before:bg-current after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:w-3.5 after:h-0.5 after:-mt-px after:-ml-[7px] after:rounded-[2px] after:bg-current after:[transform:rotate(90deg)] group-hover/sum:border-[color:var(--crb-strong)] group-open/role:border-[color:var(--crb-fill)] group-open/role:bg-[color:var(--crb-fill)] group-open/role:text-[color:var(--crb-on-fill)] group-open/role:[transform:rotate(135deg)] forced-colors:group-open/role:[forced-color-adjust:none] forced-colors:group-open/role:border-[Highlight] forced-colors:group-open/role:bg-[Highlight] forced-colors:group-open/role:text-[HighlightText]",
+    '[font-family:var(--crb-display)] text-[16px] font-[550] leading-[1.35] tracking-[-0.01em] [overflow-wrap:anywhere]',
+  facts: 'flex flex-wrap gap-x-[18px] gap-y-1',
+  fact: 'inline-flex items-center gap-1.5 max-w-full text-[color:var(--crb-muted)] text-[13px] leading-[1.35] [overflow-wrap:anywhere] [&>svg]:flex-none [&>svg]:text-[color:var(--crb-muted)] data-[workplace=remote]:text-[color:var(--crb-fg)] data-[workplace=remote]:[&>svg]:text-[color:var(--crb-accent)]',
+  plus: "relative block box-border size-9 border border-[color:var(--crb-control)] rounded-full transition-[transform,background-color,color,border-color] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:[transition:none] before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:w-3 before:h-[1.5px] before:-mt-[0.75px] before:-ml-1.5 before:bg-current after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:w-3 after:h-[1.5px] after:-mt-[0.75px] after:-ml-1.5 after:bg-current after:[transform:rotate(90deg)] group-hover/sum:border-[color:var(--crb-fg)] group-open/role:border-[color:var(--crb-fg)] group-open/role:bg-[color:var(--crb-fg)] group-open/role:text-[color:var(--crb-bg)] group-open/role:[transform:rotate(45deg)] forced-colors:group-open/role:[forced-color-adjust:none] forced-colors:group-open/role:border-[Highlight] forced-colors:group-open/role:bg-[Highlight] forced-colors:group-open/role:text-[HighlightText]",
   detail:
-    'grid justify-items-start gap-3 my-0 mx-[22px] pt-[18px] pb-[22px] px-0 border-t border-dashed border-[color:var(--crb-border)] @max-[560px]:mx-4',
-  summary: 'm-0 max-w-[65ch] text-[15px] leading-[1.6] [overflow-wrap:anywhere]',
-  sub: 'mt-1 mb-0 text-[color:var(--crb-muted)] [font:600_12px/1.3_var(--crb-mono)] tracking-[0.12em] uppercase',
+    'grid justify-items-start gap-3 mt-0 mb-0 ml-[18px] mr-2 pt-1 pb-[26px] px-0 @max-[560px]:ml-3.5 @max-[560px]:mr-1',
+  summary: 'm-0 max-w-[65ch] text-[15px] leading-[1.65] [overflow-wrap:anywhere]',
+  sub: 'mt-1.5 mb-0 text-[color:var(--crb-muted)] text-[13px] font-medium leading-[1.3]',
   duties:
-    'grid gap-1.5 m-0 pl-5 text-[14.5px] leading-[1.5] [overflow-wrap:anywhere] list-disc marker:text-[color:var(--crb-strong)]',
+    'grid gap-1.5 m-0 pl-[18px] text-[14.5px] leading-[1.55] [overflow-wrap:anywhere] [list-style:square] marker:text-[color:var(--crb-accent)]',
   apply:
-    'inline-flex items-center gap-2.5 box-border max-w-full min-h-[46px] mt-1.5 py-2.5 px-5 rounded-xl bg-[color:var(--crb-fill)] text-[color:var(--crb-on-fill)] text-[15px] font-[650] leading-[1.25] no-underline [overflow-wrap:anywhere] transition-[transform,box-shadow] duration-200 motion-reduce:[transition:none] hover:-translate-y-px hover:[box-shadow:0_14px_28px_-14px_color-mix(in_oklab,var(--crb-accent)_60%,transparent)] motion-reduce:hover:translate-y-0 [&>svg]:flex-none [&>svg]:[transition:transform_calc(var(--crb-motion,1)*.25s)] hover:[&>svg]:[transform:translateX(3px)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
-  soon: 'm-0 text-[color:var(--crb-muted)] text-[14px] italic',
-  link: 'text-[color:var(--crb-strong)] font-[650] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
+    'inline-flex items-center gap-2.5 box-border max-w-full min-h-11 mt-2 py-2.5 px-[18px] rounded-lg bg-[color:var(--crb-fg)] text-[color:var(--crb-bg)] text-[14.5px] font-semibold leading-[1.25] no-underline [overflow-wrap:anywhere] transition-opacity duration-150 motion-reduce:[transition:none] hover:opacity-[0.86] [&>svg]:flex-none [&>svg]:[transition:transform_calc(var(--crb-motion,1)*.2s)] hover:[&>svg]:[transform:translateX(calc(var(--crb-motion,1)*3px))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+  soon: 'm-0 text-[color:var(--crb-muted)] text-[14px]',
+  link: 'text-[color:var(--crb-fg)] font-medium underline decoration-[color:var(--crb-control)] underline-offset-4 hover:decoration-[color:var(--crb-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
   linkAction:
-    'inline-flex items-center min-h-11 text-[color:var(--crb-strong)] font-[650] underline underline-offset-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
-  mark: 'm-0 py-0 px-px rounded-[4px] [background:linear-gradient(var(--crb-mark),var(--crb-mark))_no-repeat_0_0/100%_100%] text-inherit [-webkit-box-decoration-break:clone] [box-decoration-break:clone] transition-[background-size] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:[transition:none] starting:[background-size:0%_100%] forced-colors:[forced-color-adjust:none] forced-colors:[background:Mark] forced-colors:text-[MarkText]',
+    'inline-flex items-center min-h-11 text-[color:var(--crb-fg)] font-medium underline decoration-[color:var(--crb-control)] underline-offset-4 hover:decoration-[color:var(--crb-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
+  mark: 'm-0 py-0 px-px rounded-[2px] [background:linear-gradient(var(--crb-mark),var(--crb-mark))_no-repeat_0_0/100%_100%] text-inherit [-webkit-box-decoration-break:clone] [box-decoration-break:clone] transition-[background-size] duration-[400ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:[transition:none] starting:[background-size:0%_100%] forced-colors:[forced-color-adjust:none] forced-colors:[background:Mark] forced-colors:text-[MarkText]',
   open: 'mt-7 mb-0 text-[color:var(--crb-muted)] text-[15px] leading-[1.6]',
   sr: 'sr-only',
 };
@@ -316,8 +315,7 @@ export default function CareersBoard({
   applyLabel = 'Apply for this role',
   height,
   theme = 'dark',
-  accent = '#22B07D',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -406,13 +404,7 @@ export default function CareersBoard({
     .filter((g) => g.list.length > 0);
 
   return (
-    <section
-      className={C.root + ' ' + className}
-      data-theme={theme}
-      data-decoration={decoration}
-      style={vars}
-      aria-labelledby={titleId}
-    >
+    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className={C.head}>
         <div className={C.intro}>
           <div className={C.kicker}>
