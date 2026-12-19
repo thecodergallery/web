@@ -12,7 +12,7 @@
   --au-panel: var(--cg-card, #f1e7dc);
   --au-card: var(--cg-card, #fffaf5);
   --au-fg: var(--cg-fg, #2a1d18);
-  --au-gold: #8c6630;
+  --au-gold: #74521f;
   --au-blush: #edd5ca;
   --au-ink: #2a1d18;
   --au-cream: #fbf5ee;
@@ -667,8 +667,8 @@
 }
 .beauty-template__hero-ring text {
   font-family: var(--au-sans);
-  font-size: 15.5px;
-  letter-spacing: 0.3em;
+  font-size: 14px;
+  font-weight: 500;
   text-transform: uppercase;
   fill: var(--au-gold);
 }
@@ -1376,6 +1376,7 @@
 .beauty-template__fields input::placeholder,
 .beauty-template__inline input::placeholder {
   color: var(--au-muted);
+  opacity: 0.62;
 }
 .beauty-template__fields input:focus-visible,
 .beauty-template__inline input:focus-visible {
@@ -1504,7 +1505,6 @@
   --au-line-strong: color-mix(in srgb, var(--au-cream) 34%, transparent);
   --au-gold: #e2c38b;
   --au-signal: color-mix(in srgb, var(--au-accent) 72%, #ffffff);
-  transform: translateY(-14px);
   box-shadow: 0 40px 80px -40px rgb(42 29 24 / 0.6);
 }
 .beauty-template[data-theme='dark'] .beauty-template__plan[data-featured] {
@@ -2349,9 +2349,6 @@
     grid-template-columns: minmax(0, 1fr);
     max-width: 520px;
     margin: 0 auto;
-  }
-  .beauty-template__plan[data-featured] {
-    transform: none;
   }
   .beauty-template__faq-list {
     grid-template-columns: minmax(0, 1fr);

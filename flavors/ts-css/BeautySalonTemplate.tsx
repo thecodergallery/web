@@ -49,31 +49,30 @@ export interface BeautySalonTemplateProps {
 }
 
 const PHOTO = {
-  hero: '1522337360788-8b13dee7a37e',
-  heroSmall: '1570172619644-dfd03ed5d881',
-  interior: '1560066984-138dadb4c035',
+  hero: '1519699047748-de8e457a634e',
+  heroSmall: '1610992015732-2449b76344bc',
   hair: '1562322140-8baeececf3df',
   skin: '1570172619644-dfd03ed5d881',
-  nails: '1604654894610-df63bc536371',
+  nails: '1607779097040-26e80aa78e66',
   spa: '1544161515-4ab6ce6db874',
-  stones: '1540555700478-4be289fbecef',
-  products: '1556228578-8c89e6adf883',
-  balayage: '1519699047748-de8e457a634e',
-  glow: '1487412947147-5cebf100ffc2',
+  balayage: '1522337360788-8b13dee7a37e',
+  glow: '1552693673-1bf958298935',
   brows: '1531746020798-e6953c6e8e04',
-  styling: '1595476108010-b4d1f102b1b1',
-  chair: '1521590832167-7bcbfaa6381f',
+  wash: '1595476108010-b4d1f102b1b1',
   polish: '1519014816548-bf5fe059798b',
-  serum: '1512290923902-8a9f81dc236c',
+  floor: '1633681926035-ec1ac984418a',
+  chair: '1521590832167-7bcbfaa6381f',
+  glam: '1487412947147-5cebf100ffc2',
+  oils: '1556760544-74068565f05c',
   mira: '1580489944761-15a19d654956',
   jonah: '1500648767791-00dcc994a43e',
   ines: '1531123897727-8f129e1688ce',
   lena: '1534528741775-53994a69daeb',
 };
 
-/** One Unsplash photo at a given width (and an optional height for a fixed crop). */
-function photo(id: string, w: number, h?: number) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=78&w=${w}${h ? `&h=${h}` : ''}`;
+/** One Unsplash photo at a given width (and an optional height for a fixed crop, centred on faces if asked). */
+function photo(id: string, w: number, h?: number, faces = false) {
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop${faces ? '&crop=faces' : ''}&q=78&w=${w}${h ? `&h=${h}` : ''}`;
 }
 
 const PHONE = '+1 (604) 555-0142';
@@ -125,7 +124,7 @@ const CATS: { key: Cat; name: string; line: string; text: string; photo: string;
     line: 'Colour, cut and care',
     text: 'Hand-painted colour, precise cuts and slow treatments that leave hair glossy for weeks, not days.',
     photo: PHOTO.hair,
-    alt: 'A stylist shaping a client’s long, glossy hair',
+    alt: 'A stylist blow-drying a client’s hair in front of the mirror',
   },
   {
     key: 'skin',
@@ -141,7 +140,7 @@ const CATS: { key: Cat; name: string; line: string; text: string; photo: string;
     line: 'Hands and feet',
     text: 'Clean, careful manicures and pedicures with long-wear colour and a hand massage that nobody rushes.',
     photo: PHOTO.nails,
-    alt: 'Freshly painted nude nails resting on a linen towel',
+    alt: 'Pastel and silver nails resting on a cream knit',
   },
   {
     key: 'spa',
@@ -149,7 +148,7 @@ const CATS: { key: Cat; name: string; line: string; text: string; photo: string;
     line: 'Massage and rituals',
     text: 'Warm stones, oils and a quiet room. Come in tired, leave an hour later feeling like yourself again.',
     photo: PHOTO.spa,
-    alt: 'A guest lying face down during a calm back massage',
+    alt: 'Warm oil poured into a therapist’s hand above a guest’s back',
   },
 ];
 
@@ -311,7 +310,7 @@ const ARTISTS: {
     skills: ['Balayage', 'Blonding', 'Gloss'],
     quote: 'Colour should look like you came back from a long holiday.',
     photo: PHOTO.mira,
-    alt: 'Portrait of Mira, smiling, with dark curly hair',
+    alt: 'Portrait of Mira, smiling, with her dark hair up in a bun',
   },
   {
     key: 'jonah',
@@ -333,7 +332,7 @@ const ARTISTS: {
     skills: ['Facials', 'Brows', 'Hot stones'],
     quote: 'Most skin just needs patience, water and a gentle hand.',
     photo: PHOTO.ines,
-    alt: 'Portrait of Inès with braided hair and a warm smile',
+    alt: 'Portrait of Inès with short natural hair',
   },
   {
     key: 'lena',
@@ -344,7 +343,7 @@ const ARTISTS: {
     skills: ['Gel', 'Fine nail art', 'Pedicure'],
     quote: 'The best part of a manicure is the ten minutes of quiet.',
     photo: PHOTO.lena,
-    alt: 'Portrait of Lena with long dark hair',
+    alt: 'Portrait of Lena in soft blue light',
   },
 ];
 
@@ -354,14 +353,14 @@ const RESULTS = [
     name: 'Balayage',
     note: 'Flat box dye to a soft, hand-painted honey blonde. Three hours with Mira.',
     photo: PHOTO.balayage,
-    alt: 'Long, wavy hair with a soft honey balayage',
+    alt: 'A woman running her hands through long, honey-toned waves',
   },
   {
     key: 'glow',
     name: 'Skin glow',
     note: 'Dull, dry winter skin after one glow facial with Inès.',
     photo: PHOTO.glow,
-    alt: 'A woman with clear, glowing skin and a calm expression',
+    alt: 'A guest with calm, glowing skin during a facial',
   },
   {
     key: 'brows',
@@ -415,39 +414,45 @@ const RITUALS = [
 
 const LOOKBOOK = [
   {
-    id: PHOTO.styling,
-    title: 'Soft waves, set to last',
+    id: PHOTO.wash,
+    title: 'Wash and scalp massage',
     by: 'Jonah',
-    alt: 'A stylist curling long brown hair into soft waves',
-    tall: true,
-  },
-  { id: PHOTO.polish, title: 'Milk-bath gel nails', by: 'Lena', alt: 'Close view of pale pink gel nails', tall: false },
-  {
-    id: PHOTO.interior,
-    title: 'The salon floor',
-    by: 'Aurelle',
-    alt: 'A bright salon with mirrors, chairs and warm lights',
+    alt: 'A stylist washing a relaxed guest’s hair at the basin',
     tall: true,
   },
   {
-    id: PHOTO.stones,
-    title: 'Warm stone ritual',
-    by: 'Inès',
-    alt: 'Smooth black stones laid along a guest’s back',
+    id: PHOTO.polish,
+    title: 'Hand-lettered nail art',
+    by: 'Lena',
+    alt: 'Red nails with hand-painted lettering',
     tall: false,
   },
   {
-    id: PHOTO.serum,
-    title: 'What we use at home',
+    id: PHOTO.floor,
+    title: 'The salon floor',
+    by: 'Aurelle',
+    alt: 'A bright salon with round mirrors and black chairs',
+    tall: true,
+  },
+  {
+    id: PHOTO.glam,
+    title: 'Soft glam for evening',
     by: 'Inès',
-    alt: 'Glass bottles of serum and oil on a light table',
+    alt: 'Close view of lipstick being applied with a brush',
+    tall: false,
+  },
+  {
+    id: PHOTO.oils,
+    title: 'Oils we blend in-house',
+    by: 'Inès',
+    alt: 'Small glass bottles of oil on a wooden table',
     tall: true,
   },
   {
     id: PHOTO.chair,
     title: 'Quiet chairs, no rush',
     by: 'Aurelle',
-    alt: 'A salon chair in front of a round mirror',
+    alt: 'A rose-coloured salon chair in front of a long mirror',
     tall: false,
   },
 ];
@@ -903,13 +908,12 @@ export default function BeautySalonTemplate({
       return;
     }
     const data = new FormData(e.currentTarget);
-    const name =
-      String(data.get('name') ?? '')
-        .trim()
-        .split(' ')[0] || 'there';
+    const name = String(data.get('name') ?? '')
+      .trim()
+      .split(' ')[0];
     const who = artist === 'any' ? 'the first free artist' : ARTISTS.find((a) => a.key === artist)!.name.split(' ')[0];
     setBooked(
-      `Thank you, ${name}. ${service.name} with ${who} is held for ${DAY_NAMES[day.weekday]} ${day.label} at ${clock(SLOTS[slot]!)}. We will send a confirmation shortly.`,
+      `Thank you${name ? `, ${name}` : ''}. ${service.name} with ${who} is held for ${DAY_NAMES[day.weekday]} ${day.label} at ${clock(SLOTS[slot]!)}. We will send a confirmation shortly.`,
     );
   };
 
@@ -1062,12 +1066,12 @@ export default function BeautySalonTemplate({
               src={photo(PHOTO.hero, 1400, 1800)}
               srcSet={`${photo(PHOTO.hero, 640, 823)} 640w, ${photo(PHOTO.hero, 1000, 1286)} 1000w, ${photo(PHOTO.hero, 1400, 1800)} 1400w`}
               sizes="(max-width: 900px) 80vw, 38vw"
-              alt="A stylist gently brushing out a client’s long, glossy hair"
+              alt="A woman with soft natural curls against a blush pink wall"
               fetchPriority="high"
             />
           </figure>
           <figure className="beauty-template__hero-round">
-            <img src={photo(PHOTO.heroSmall, 520, 520)} alt="A guest resting under a soft facial mask" loading="lazy" />
+            <img src={photo(PHOTO.heroSmall, 520, 520)} alt="Soft nude nails resting on a white throw" loading="lazy" />
           </figure>
           <div className="beauty-template__hero-chair" aria-live="polite">
             <span>Next free chair</span>
@@ -1081,7 +1085,9 @@ export default function BeautySalonTemplate({
               <path id="au-ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" />
             </defs>
             <text>
-              <textPath href="#au-ring">{`${brand} · salon & spa · ${brand} · salon & spa · `}</textPath>
+              <textPath href="#au-ring" textLength="486" lengthAdjust="spacing">
+                {`${brand} · salon & spa · since 2014 · `}
+              </textPath>
             </text>
           </svg>
         </div>
@@ -1198,7 +1204,9 @@ export default function BeautySalonTemplate({
           <h2 id="au-results-title">
             Drag to see the <em>difference.</em>
           </h2>
-          <p>Shared with our guests’ permission, with no filters and no retouching after the chair.</p>
+          <p>
+            Shared with our guests’ permission. Every after photo is taken in the salon, in daylight, before they leave.
+          </p>
           <div className="beauty-template__chips" role="group" aria-label="Choose a result">
             {RESULTS.map((x, i) => (
               <button key={x.key} type="button" aria-pressed={result === i} onClick={() => setResult(i)}>
@@ -1296,7 +1304,7 @@ export default function BeautySalonTemplate({
                       }}
                     />
                     <span className="beauty-template__pick">
-                      <img src={photo(a.photo, 120, 120)} alt="" loading="lazy" />
+                      <img src={photo(a.photo, 120, 120, true)} alt="" loading="lazy" />
                       <b>{a.name.split(' ')[0]}</b>
                       <small>{a.role.split(',')[0]}</small>
                     </span>
@@ -1453,8 +1461,8 @@ export default function BeautySalonTemplate({
               <figure>
                 <div className="beauty-template__arch">
                   <img
-                    src={photo(a.photo, 700, 900)}
-                    srcSet={`${photo(a.photo, 420, 540)} 420w, ${photo(a.photo, 700, 900)} 700w`}
+                    src={photo(a.photo, 700, 900, true)}
+                    srcSet={`${photo(a.photo, 420, 540, true)} 420w, ${photo(a.photo, 700, 900, true)} 700w`}
                     sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 22vw"
                     alt={a.alt}
                     loading="lazy"
@@ -1591,7 +1599,9 @@ export default function BeautySalonTemplate({
           <ul className="beauty-template__bars" aria-label="Rating breakdown">
             {RATING.split.map((p, i) => (
               <li key={i}>
-                <span>{5 - i} stars</span>
+                <span>
+                  {5 - i} star{i < 4 ? 's' : ''}
+                </span>
                 <i aria-hidden="true">
                   <b style={{ width: `${p}%` }} />
                 </i>
@@ -1770,7 +1780,7 @@ export default function BeautySalonTemplate({
               <path d="M0 470 600 150" data-main />
             </g>
             <g className="beauty-template__map-labels">
-              <text x="300" y="182">
+              <text x="140" y="178">
                 Marlowe St
               </text>
               <text x="478" y="268" transform="rotate(90 478 268)">
@@ -1779,7 +1789,10 @@ export default function BeautySalonTemplate({
               <text x="70" y="410">
                 Linden Park
               </text>
-              <text x="430" y="40">
+              <text x="312" y="336">
+                Harbour Stn
+              </text>
+              <text x="230" y="54">
                 The Inlet
               </text>
             </g>
