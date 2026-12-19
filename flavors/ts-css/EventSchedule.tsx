@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import './EventSchedule.css';
 
 export interface ScheduleTrack {
@@ -74,6 +74,14 @@ export interface EventScheduleProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  mode?: 'wave' | 'pulse';
+  secondary?: string;
+  strands?: number;
+  speed?: number;
+  intensity?: number;
+  response?: number;
+  glow?: number;
+  grain?: number;
   className?: string;
 }
 
@@ -106,7 +114,8 @@ function lang(l: string) {
     return 'en-GB';
   }
 }
-const duration = (mins: number) => (mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h' + (mins % 60 ? ' ' + (mins % 60) + ' min' : ''));
+const duration = (mins: number) =>
+  mins < 60 ? mins + ' min' : Math.floor(mins / 60) + ' h' + (mins % 60 ? ' ' + (mins % 60) + ' min' : '');
 
 /** A small shape per track, so tracks never rely on colour alone. */
 function Glyph({ tone }: { tone: number }) {
@@ -176,26 +185,175 @@ const D1 = '2027-06-08';
 const D2 = '2027-06-09';
 const D3 = '2027-06-10';
 const SAMPLE_SESSIONS: ScheduleSession[] = [
-  { id: 'd1-doors', title: 'Doors open and coffee', start: at(D1, '08:30'), end: at(D1, '09:15'), room: 'Foyer', kind: 'break' },
-  { id: 'd1-key', title: 'Opening keynote: the next ten years of the web platform', start: at(D1, '09:15'), end: at(D1, '10:00'), track: 'main', room: 'Hall A', speakers: [{ name: 'Ada Okonkwo', role: 'Sample speaker' }], description: 'Where browsers, tooling and teams are heading, and what to learn first.' },
-  { id: 'd1-rsc', title: 'Server components without the mystery', start: at(D1, '10:15'), end: at(D1, '11:00'), track: 'build', room: 'Room 2', speakers: [{ name: 'Mateo Lindqvist', role: 'Sample speaker' }] },
-  { id: 'd1-type', title: 'Type that holds a page together', start: at(D1, '10:15'), end: at(D1, '11:00'), track: 'design', room: 'Room 3', speakers: [{ name: 'Hana Sato', role: 'Sample speaker' }] },
-  { id: 'd1-lab-a11y', title: 'Lab: test a form with a screen reader', start: at(D1, '10:15'), end: at(D1, '11:45'), track: 'lab', room: 'Lab', speakers: [{ name: 'Kwame Asante', role: 'Sample speaker' }] },
-  { id: 'd1-perf', title: 'Fast by default: budgets that teams keep', start: at(D1, '11:15'), end: at(D1, '12:00'), track: 'main', room: 'Hall A', speakers: [{ name: 'Priya Raman', role: 'Sample speaker' }] },
-  { id: 'd1-motion', title: 'Motion with manners', start: at(D1, '11:15'), end: at(D1, '12:00'), track: 'design', room: 'Room 3', speakers: [{ name: 'Leo Martins', role: 'Sample speaker' }], description: 'Animation that helps, and how to switch it off for people who need it off.' },
+  {
+    id: 'd1-doors',
+    title: 'Doors open and coffee',
+    start: at(D1, '08:30'),
+    end: at(D1, '09:15'),
+    room: 'Foyer',
+    kind: 'break',
+  },
+  {
+    id: 'd1-key',
+    title: 'Opening keynote: the next ten years of the web platform',
+    start: at(D1, '09:15'),
+    end: at(D1, '10:00'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [{ name: 'Ada Okonkwo', role: 'Sample speaker' }],
+    description: 'Where browsers, tooling and teams are heading, and what to learn first.',
+  },
+  {
+    id: 'd1-rsc',
+    title: 'Server components without the mystery',
+    start: at(D1, '10:15'),
+    end: at(D1, '11:00'),
+    track: 'build',
+    room: 'Room 2',
+    speakers: [{ name: 'Mateo Lindqvist', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd1-type',
+    title: 'Type that holds a page together',
+    start: at(D1, '10:15'),
+    end: at(D1, '11:00'),
+    track: 'design',
+    room: 'Room 3',
+    speakers: [{ name: 'Hana Sato', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd1-lab-a11y',
+    title: 'Lab: test a form with a screen reader',
+    start: at(D1, '10:15'),
+    end: at(D1, '11:45'),
+    track: 'lab',
+    room: 'Lab',
+    speakers: [{ name: 'Kwame Asante', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd1-perf',
+    title: 'Fast by default: budgets that teams keep',
+    start: at(D1, '11:15'),
+    end: at(D1, '12:00'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [{ name: 'Priya Raman', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd1-motion',
+    title: 'Motion with manners',
+    start: at(D1, '11:15'),
+    end: at(D1, '12:00'),
+    track: 'design',
+    room: 'Room 3',
+    speakers: [{ name: 'Leo Martins', role: 'Sample speaker' }],
+    description: 'Animation that helps, and how to switch it off for people who need it off.',
+  },
   { id: 'd1-lunch', title: 'Lunch', start: at(D1, '12:00'), end: at(D1, '13:00'), room: 'Terrace', kind: 'break' },
-  { id: 'd1-edge', title: 'Edge functions in practice', start: at(D1, '13:00'), end: at(D1, '13:45'), track: 'build', room: 'Room 2', speakers: [{ name: 'Sofia Brandt', role: 'Sample speaker' }] },
-  { id: 'd1-panel', title: 'Panel: shipping design systems in small teams', start: at(D1, '13:00'), end: at(D1, '14:00'), track: 'main', room: 'Hall A', speakers: [{ name: 'Ines Duarte', role: 'Sample speaker' }, { name: 'Tomás Rey', role: 'Sample speaker' }, { name: 'Mira Kovač', role: 'Sample speaker' }] },
-  { id: 'd1-close', title: 'Lightning talks', start: at(D1, '14:15'), end: at(D1, '15:00'), track: 'main', room: 'Hall A', speakers: [{ name: 'Open call', role: 'Five-minute talks' }] },
-  { id: 'd2-key', title: 'Morning keynote: building for slow networks', start: at(D2, '09:15'), end: at(D2, '10:00'), track: 'main', room: 'Hall A', speakers: [{ name: 'Yusuf Demir', role: 'Sample speaker' }] },
-  { id: 'd2-css', title: 'Modern CSS: container queries in real layouts', start: at(D2, '10:15'), end: at(D2, '11:00'), track: 'build', room: 'Room 2', speakers: [{ name: 'Hana Sato', role: 'Sample speaker' }] },
-  { id: 'd2-research', title: 'Research on a shoestring', start: at(D2, '10:15'), end: at(D2, '11:00'), track: 'design', room: 'Room 3', speakers: [{ name: 'Jonas Feld', role: 'Sample speaker' }] },
+  {
+    id: 'd1-edge',
+    title: 'Edge functions in practice',
+    start: at(D1, '13:00'),
+    end: at(D1, '13:45'),
+    track: 'build',
+    room: 'Room 2',
+    speakers: [{ name: 'Sofia Brandt', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd1-panel',
+    title: 'Panel: shipping design systems in small teams',
+    start: at(D1, '13:00'),
+    end: at(D1, '14:00'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [
+      { name: 'Ines Duarte', role: 'Sample speaker' },
+      { name: 'Tomás Rey', role: 'Sample speaker' },
+      { name: 'Mira Kovač', role: 'Sample speaker' },
+    ],
+  },
+  {
+    id: 'd1-close',
+    title: 'Lightning talks',
+    start: at(D1, '14:15'),
+    end: at(D1, '15:00'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [{ name: 'Open call', role: 'Five-minute talks' }],
+  },
+  {
+    id: 'd2-key',
+    title: 'Morning keynote: building for slow networks',
+    start: at(D2, '09:15'),
+    end: at(D2, '10:00'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [{ name: 'Yusuf Demir', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd2-css',
+    title: 'Modern CSS: container queries in real layouts',
+    start: at(D2, '10:15'),
+    end: at(D2, '11:00'),
+    track: 'build',
+    room: 'Room 2',
+    speakers: [{ name: 'Hana Sato', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd2-research',
+    title: 'Research on a shoestring',
+    start: at(D2, '10:15'),
+    end: at(D2, '11:00'),
+    track: 'design',
+    room: 'Room 3',
+    speakers: [{ name: 'Jonas Feld', role: 'Sample speaker' }],
+  },
   { id: 'd2-break', title: 'Coffee break', start: at(D2, '11:00'), end: at(D2, '11:30'), room: 'Foyer', kind: 'break' },
-  { id: 'd2-ai', title: 'Pairing with AI without losing the plot', start: at(D2, '11:30'), end: at(D2, '12:15'), track: 'main', room: 'Hall A', speakers: [{ name: 'Mateo Lindqvist', role: 'Sample speaker' }] },
-  { id: 'd2-lab', title: 'Lab: build an accessible date picker', start: at(D2, '11:30'), end: at(D2, '13:00'), track: 'lab', room: 'Lab', speakers: [{ name: 'Kwame Asante', role: 'Sample speaker' }] },
-  { id: 'd2-close', title: 'Closing talk and thanks', start: at(D2, '15:00'), end: at(D2, '15:45'), track: 'main', room: 'Hall A', speakers: [{ name: 'Ada Okonkwo', role: 'Sample speaker' }] },
-  { id: 'd3-ws1', title: 'Workshop: design tokens from scratch', start: at(D3, '09:30'), end: at(D3, '12:30'), track: 'lab', room: 'Studio 1', speakers: [{ name: 'Ines Duarte', role: 'Sample speaker' }] },
-  { id: 'd3-ws2', title: 'Workshop: testing React apps the useful way', start: at(D3, '09:30'), end: at(D3, '12:30'), track: 'lab', room: 'Studio 2', speakers: [{ name: 'Sofia Brandt', role: 'Sample speaker' }] },
+  {
+    id: 'd2-ai',
+    title: 'Pairing with AI without losing the plot',
+    start: at(D2, '11:30'),
+    end: at(D2, '12:15'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [{ name: 'Mateo Lindqvist', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd2-lab',
+    title: 'Lab: build an accessible date picker',
+    start: at(D2, '11:30'),
+    end: at(D2, '13:00'),
+    track: 'lab',
+    room: 'Lab',
+    speakers: [{ name: 'Kwame Asante', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd2-close',
+    title: 'Closing talk and thanks',
+    start: at(D2, '15:00'),
+    end: at(D2, '15:45'),
+    track: 'main',
+    room: 'Hall A',
+    speakers: [{ name: 'Ada Okonkwo', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd3-ws1',
+    title: 'Workshop: design tokens from scratch',
+    start: at(D3, '09:30'),
+    end: at(D3, '12:30'),
+    track: 'lab',
+    room: 'Studio 1',
+    speakers: [{ name: 'Ines Duarte', role: 'Sample speaker' }],
+  },
+  {
+    id: 'd3-ws2',
+    title: 'Workshop: testing React apps the useful way',
+    start: at(D3, '09:30'),
+    end: at(D3, '12:30'),
+    track: 'lab',
+    room: 'Studio 2',
+    speakers: [{ name: 'Sofia Brandt', role: 'Sample speaker' }],
+  },
 ];
 
 const NO_TRACKS: ScheduleTrack[] = [];
@@ -227,15 +385,23 @@ export default function EventSchedule({
   defaultDay,
   height,
   theme = 'dark',
-  accent = '#7C86FF',
+  accent = '#c1fb53',
   decoration = 'default',
+  mode = 'wave',
+  secondary = '#8b77ff',
+  strands = 12,
+  speed = 1,
+  intensity = 1,
+  response = 1,
+  glow = 0.6,
+  grain = 0.25,
   className = '',
 }: EventScheduleProps) {
   const uid = useId();
   const sample = sessions === SAMPLE_SESSIONS;
   const shownNote = note ?? (sample ? 'Sample data' : '');
   const kicker = eyebrow ?? (sample ? 'Northlight Dev Summit' : 'Schedule');
-  const desc = description ?? (sample ? 'Three days of talks and workshops. Names, talks and times are invented for this demo.' : '');
+  const desc = description ?? (sample ? 'Explore the lineup. Star talks to build your day.' : '');
   const trackDefs = tracks ?? (sample ? SAMPLE_TRACKS : NO_TRACKS);
   const dayDefs = days ?? (sample ? SAMPLE_DAYS : undefined);
 
@@ -243,7 +409,12 @@ export default function EventSchedule({
     const tz = zone(timeZone);
     const loc = lang(locale);
     const time = new Intl.DateTimeFormat(loc, { timeZone: tz, hour: '2-digit', minute: '2-digit' });
-    const keyParts = new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+    const keyParts = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
     const wd = new Intl.DateTimeFormat(loc, { timeZone: 'UTC', weekday: 'short' });
     const dn = new Intl.DateTimeFormat(loc, { timeZone: 'UTC', day: 'numeric' });
     const mo = new Intl.DateTimeFormat(loc, { timeZone: 'UTC', month: 'short' });
@@ -269,7 +440,8 @@ export default function EventSchedule({
   // Tracks: listed ones first, then any id a session uses that isn't listed.
   const trackList = useMemo(() => {
     const list: ScheduleTrack[] = trackDefs.filter((t, i, a) => a.findIndex((x) => x.id === t.id) === i);
-    for (const s of sessions) if (s.track && !list.some((t) => t.id === s.track)) list.push({ id: s.track, name: s.track });
+    for (const s of sessions)
+      if (s.track && !list.some((t) => t.id === s.track)) list.push({ id: s.track, name: s.track });
     return list;
   }, [trackDefs, sessions]);
 
@@ -280,22 +452,39 @@ export default function EventSchedule({
       if (t0 === null) return;
       const e = parseTime(s.end);
       const ti = s.track ? trackList.findIndex((t) => t.id === s.track) : -1;
-      out.push({ s, t0, t1: e !== null && e > t0 ? e : null, day: fmt.key(t0), tone: Math.max(0, ti) % TONES, track: ti >= 0 ? (trackList[ti]?.name ?? '') : '', isBreak: s.kind === 'break' });
+      out.push({
+        s,
+        t0,
+        t1: e !== null && e > t0 ? e : null,
+        day: fmt.key(t0),
+        tone: Math.max(0, ti) % TONES,
+        track: ti >= 0 ? (trackList[ti]?.name ?? '') : '',
+        isBreak: s.kind === 'break',
+      });
     });
     return out.sort((a, b) => a.t0 - b.t0 || (a.isBreak ? 1 : 0) - (b.isBreak ? 1 : 0));
   }, [sessions, trackList, fmt]);
 
   const dayList = useMemo<ScheduleDay[]>(() => {
-    if (dayDefs) return dayDefs.filter((d, i, a) => parseDay(d.date) !== null && a.findIndex((x) => x.date === d.date) === i);
+    if (dayDefs)
+      return dayDefs.filter((d, i, a) => parseDay(d.date) !== null && a.findIndex((x) => x.date === d.date) === i);
     return [...new Set(items.map((i) => i.day))].sort().map((date) => ({ date }));
   }, [dayDefs, items]);
 
-  const nowT = parseTime(now);
+  const displayNow = now ?? (sample ? at(D1, '09:35') : undefined);
+  const nowT = parseTime(displayNow);
   const nowDay = nowT === null ? null : fmt.key(nowT);
-  const firstDay = dayList.find((d) => d.date === defaultDay)?.date ?? dayList.find((d) => d.date === nowDay)?.date ?? dayList[0]?.date ?? '';
+  const firstDay =
+    dayList.find((d) => d.date === defaultDay)?.date ??
+    dayList.find((d) => d.date === nowDay)?.date ??
+    dayList[0]?.date ??
+    '';
   const [picked, setPicked] = useState<string | null>(null);
   const active = picked !== null && dayList.some((d) => d.date === picked) ? picked : firstDay;
-  const activeIndex = Math.max(0, dayList.findIndex((d) => d.date === active));
+  const activeIndex = Math.max(
+    0,
+    dayList.findIndex((d) => d.date === active),
+  );
 
   const [inner, setInner] = useState<string[]>(() => defaultStarred ?? []);
   const starList = starred ?? inner;
@@ -320,7 +509,15 @@ export default function EventSchedule({
     if (starred === undefined) setInner(next);
     onStarChange?.(next, { id: i.s.id, starred: on });
     const count = items.filter((x) => starrable(x) && next.includes(x.s.id)).length;
-    say((on ? 'Added ' : 'Removed ') + i.s.title + (on ? ' to' : ' from') + ' My schedule. ' + count + (count === 1 ? ' session' : ' sessions') + ' starred.');
+    say(
+      (on ? 'Added ' : 'Removed ') +
+        i.s.title +
+        (on ? ' to' : ' from') +
+        ' My schedule. ' +
+        count +
+        (count === 1 ? ' session' : ' sessions') +
+        ' starred.',
+    );
   };
 
   const visible = (i: Item) => {
@@ -380,7 +577,192 @@ export default function EventSchedule({
     pickDay(next, true);
   };
 
-  const vars = { '--evs-accent-prop': accent, minHeight: height } as CSSProperties;
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const [inspect, setInspect] = useState<number | null>(null);
+  const current = slots.findIndex((slot) =>
+    slot.list.some((item) => nowT !== null && item.t0 <= nowT && item.t1 !== null && item.t1 > nowT),
+  );
+  const highlight = inspect === null ? current : slots.findIndex((slot) => slot.t0 === inspect);
+  const summary = slots[highlight];
+  const size = slots.length;
+  const density = slots.map((slot) => Math.min(5, slot.list.length)).join('');
+  const spring = useRef({ position: 0.5, v: 0 });
+  const jump = (index: number) => {
+    const el = document.getElementById(uid + '-slot-' + index);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current,
+      ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let hover = false,
+      visible = false,
+      frame = 0,
+      last = 0,
+      clock = 0,
+      x = 0,
+      y = 0,
+      px = 0,
+      py = 0;
+    const host = canvas.parentElement!;
+    const noise = document.createElement('canvas');
+    noise.width = noise.height = 128;
+    const nc = noise.getContext('2d')!;
+    for (let j = 0; j < 6000; j++) {
+      nc.fillStyle = j % 2 ? 'white' : 'black';
+      nc.fillRect(Math.random() * 128, Math.random() * 128, 1, 1);
+    }
+    const pattern = ctx.createPattern(noise, 'repeat');
+    const paint = (now: number) => {
+      frame = 0;
+      if (!visible) return;
+      const still = motion.matches,
+        dt = Math.min(2, (now - last) * 0.06);
+      last = now;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight,
+        d = Math.min(2, devicePixelRatio);
+      if (w && h) {
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        clock = still ? 0 : clock + dt * 0.016 * speed;
+        x = still ? 0 : x + (px - x) * 0.09 * dt;
+        y = still ? 0 : y + (py - y) * 0.09 * dt;
+        const tint = getComputedStyle(canvas).color;
+
+        const count = Math.min(40, Math.max(1, strands));
+        const point = spring.current;
+        const target = highlight < 0 ? 0.5 : (highlight + 0.5) / size;
+        const k = Math.min(1.45, dt * speed);
+        point.v = (point.v + (target - point.position) * 0.09 * k) * Math.pow(0.65, k);
+        point.position = still ? target : point.position + point.v * k;
+        const gradient = ctx.createLinearGradient(0, 0, w, 0);
+        gradient.addColorStop(0, secondary);
+        gradient.addColorStop(0.5, tint);
+        gradient.addColorStop(1, secondary);
+        if (decoration !== 'none') {
+          const halo = ctx.createRadialGradient(point.position * w, h * 0.5, 0, point.position * w, h * 0.5, h * 1.6);
+          halo.addColorStop(0, tint);
+          halo.addColorStop(1, 'transparent');
+          ctx.fillStyle = halo;
+          ctx.globalAlpha = glow * 0.32;
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.strokeStyle = gradient;
+        for (let j = 0; j < count; j++) {
+          ctx.globalAlpha = 0.29 + (0.65 * j) / count;
+          ctx.lineWidth = 1 + j / count;
+          ctx.beginPath();
+          for (let pixel = 0; pixel <= w + 3; pixel += 3) {
+            const t = pixel / w,
+              phase = t * Math.max(1, size) * Math.PI,
+              band = j / count;
+            const u = Math.max(0, t * size - 0.5),
+              left = Math.floor(u),
+              blend = (1 - Math.cos(Math.PI * (u - left))) / 2;
+            const a = Number(density[left] ?? 1),
+              b = Number(density[left + 1] ?? a);
+            const amp = 0.13 + 0.08 * (a + (b - a) * blend);
+            const influence = hover && !still ? response * Math.exp(-65 * (t - 0.5 - x) ** 2) * y * 0.6 : 0;
+            const carrier =
+              mode === 'pulse'
+                ? Math.sin(phase * 3 - clock * 2 + band * 2) * Math.pow(Math.sin(phase * 2), 4)
+                : Math.cos(phase);
+            const flow =
+              carrier *
+              (amp * Math.sin(clock * 1.3 + band * 3.9 + t * 8) + influence + 0.09 * Math.cos(t * 19 - clock + band));
+            ctx.lineTo(pixel, h * (0.5 + Math.tanh(flow * intensity * 2) * 0.46));
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        for (let j = 0; j < size; j++) {
+          const cx = ((j + 0.5) * w) / size;
+          ctx.beginPath();
+          ctx.arc(cx, h * 0.5, j === highlight ? 7 : 4, 0, 7);
+          ctx.fillStyle = j === current ? tint : '#14151a';
+          ctx.strokeStyle = tint;
+          ctx.lineWidth = 2;
+          ctx.fill();
+          ctx.stroke();
+          if (j === current) {
+            ctx.globalAlpha = 0.52;
+            ctx.beginPath();
+            ctx.arc(cx, h * 0.5, 13 + 3 * Math.sin(clock * 3), 0, 7);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+
+        ctx.restore();
+        if (pattern && grain) {
+          ctx.globalAlpha = grain * 0.15;
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = 1;
+        }
+      }
+      if (!still) wake();
+    };
+    function wake() {
+      if (visible && !frame) frame = requestAnimationFrame(paint);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      wake();
+    });
+    observer.observe(canvas);
+    const resize = new ResizeObserver(wake);
+    resize.observe(canvas);
+    function move(e: PointerEvent) {
+      hover = true;
+      const rect = canvas!.getBoundingClientRect();
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+    }
+    function leave() {
+      hover = false;
+      px = py = 0;
+    }
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
+    motion.addEventListener('change', wake);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', leave);
+      motion.removeEventListener('change', wake);
+    };
+  }, [
+    theme,
+    accent,
+    decoration,
+    mode,
+    secondary,
+    strands,
+    speed,
+    intensity,
+    response,
+    glow,
+    grain,
+    size,
+    current,
+    highlight,
+    density,
+  ]);
+  const vars = { '--evs-secondary': secondary, '--evs-accent-prop': accent, minHeight: height } as CSSProperties;
   const titleId = uid + '-t';
   const usedTracks = trackList.filter((t) => items.some((i) => i.s.track === t.id));
   const realCount = dayItems.filter((i) => !i.isBreak).length;
@@ -408,7 +790,14 @@ export default function EventSchedule({
       );
     const clash = clashes.get(i.s.id);
     return (
-      <li key={i.s.id} className="cg-evs__session" data-tone={i.tone} data-starred={on || undefined} data-live={live || undefined} data-past={past || undefined}>
+      <li
+        key={i.s.id}
+        className="cg-evs__session"
+        data-tone={i.tone}
+        data-starred={on || undefined}
+        data-live={live || undefined}
+        data-past={past || undefined}
+      >
         <div className="cg-evs__body">
           <p className="cg-evs__meta">
             {i.track && (
@@ -427,26 +816,45 @@ export default function EventSchedule({
           <h4 id={hId} className="cg-evs__name">
             {i.s.title}
           </h4>
-          {i.s.speakers && i.s.speakers.length > 0 && (
-            <ul className="cg-evs__people" aria-label="Speakers">
-              {i.s.speakers.map((p, k) => (
-                <li key={k}>
-                  <span className="cg-evs__avatar" aria-hidden="true">
-                    {p.name
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((w) => w.charAt(0))
-                      .join('')}
-                  </span>
-                  <span>
-                    <strong>{p.name}</strong>
-                    {p.role && <span className="cg-evs__role">{p.role}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          {(i.s.description || !!i.s.speakers?.length) && (
+            <button
+              type="button"
+              className="cg-evs__expand"
+              aria-expanded={expanded.includes(i.s.id)}
+              aria-controls={hId + '-details'}
+              onClick={() =>
+                setExpanded((old) => (old.includes(i.s.id) ? old.filter((id) => id !== i.s.id) : [...old, i.s.id]))
+              }
+            >
+              {expanded.includes(i.s.id)
+                ? 'Hide details −'
+                : (i.s.speakers?.map((p) => p.name).join(', ') || 'Session details') + ' +'}
+            </button>
           )}
-          {i.s.description && <p className="cg-evs__desc">{i.s.description}</p>}
+          <div className="cg-evs__more" id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
+            <div>
+              {i.s.speakers && i.s.speakers.length > 0 && (
+                <ul className="cg-evs__people" aria-label="Speakers">
+                  {i.s.speakers.map((p, k) => (
+                    <li key={k}>
+                      <span className="cg-evs__avatar" aria-hidden="true">
+                        {p.name
+                          .split(/\s+/)
+                          .slice(0, 2)
+                          .map((w) => w.charAt(0))
+                          .join('')}
+                      </span>
+                      <span>
+                        <strong>{p.name}</strong>
+                        {p.role && <span className="cg-evs__role">{p.role}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i.s.description && <p className="cg-evs__desc">{i.s.description}</p>}
+            </div>
+          </div>
           {clash && on && (
             <p className="cg-evs__clash">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
@@ -476,7 +884,13 @@ export default function EventSchedule({
   };
 
   return (
-    <section className={'cg-evs ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section
+      className={'cg-evs ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+      aria-labelledby={titleId}
+    >
       <header className="cg-evs__head">
         <div className="cg-evs__kicker">
           {kicker && <span className="cg-evs__eyebrow">{kicker}</span>}
@@ -487,7 +901,42 @@ export default function EventSchedule({
         </h2>
         {desc && <p className="cg-evs__text">{desc}</p>}
       </header>
-
+      <div className="cg-evs__signal" hidden={!size}>
+        <div style={{ position: 'relative', minWidth: Math.min(size * 50, 3600) }}>
+          <canvas ref={canvasRef} className="cg-evs__art" aria-hidden="true" />
+          <div className="cg-evs__stops" role="group" aria-label="Jump to a time">
+            {slots.map((slot, index) => (
+              <button
+                type="button"
+                key={slot.t0}
+                aria-label={fmt.time(slot.t0) + ' ' + slot.list.map((x) => x.s.title).join(', ')}
+                data-current={index === current || undefined}
+                onFocus={() => setInspect(slot.t0)}
+                onBlur={() => setInspect(null)}
+                onPointerEnter={() => setInspect(slot.t0)}
+                onPointerLeave={() => setInspect(null)}
+                onClick={() => jump(index)}
+              >
+                <span>{fmt.time(slot.t0)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>{' '}
+      {size > 0 && (
+        <p className="cg-evs__readout">
+          {summary ? (
+            <>
+              <strong>
+                {highlight === current ? 'On now' : 'Jump to'} · {fmt.time(summary.t0)}
+              </strong>{' '}
+              {summary.list.map((x) => x.s.title).join(' / ')}
+            </>
+          ) : (
+            'Choose a time to jump to a session'
+          )}
+        </p>
+      )}
       {dayList.length === 0 ? (
         <p className="cg-evs__empty">The programme will be announced soon.</p>
       ) : (
@@ -526,14 +975,26 @@ export default function EventSchedule({
           <div className="cg-evs__tools">
             {usedTracks.length > 0 && (
               <div className="cg-evs__chips" role="group" aria-label="Filter by track">
-                <button type="button" className="cg-evs__chip" aria-pressed={filter.length === 0} onClick={() => setFilterTo([])}>
+                <button
+                  type="button"
+                  className="cg-evs__chip"
+                  aria-pressed={filter.length === 0}
+                  onClick={() => setFilterTo([])}
+                >
                   All tracks
                 </button>
                 {usedTracks.map((t) => {
                   const tone = trackList.indexOf(t) % TONES;
                   const on = filter.includes(t.id);
                   return (
-                    <button key={t.id} type="button" className="cg-evs__chip" data-tone={tone} aria-pressed={on} onClick={() => setFilterTo(on ? filter.filter((x) => x !== t.id) : [...filter, t.id])}>
+                    <button
+                      key={t.id}
+                      type="button"
+                      className="cg-evs__chip"
+                      data-tone={tone}
+                      aria-pressed={on}
+                      onClick={() => setFilterTo(on ? filter.filter((x) => x !== t.id) : [...filter, t.id])}
+                    >
                       <Glyph tone={tone} />
                       {t.name}
                     </button>
@@ -546,6 +1007,10 @@ export default function EventSchedule({
               className="cg-evs__mine"
               aria-pressed={mine}
               onClick={() => {
+                if (!mine && !dayItems.some((x) => starSet.has(x.s.id))) {
+                  const first = items.find((x) => starSet.has(x.s.id));
+                  if (first) setPicked(first.day);
+                }
                 setMine(!mine);
                 setFilterTo(filter, !mine);
               }}
@@ -557,16 +1022,34 @@ export default function EventSchedule({
           </div>
 
           {dayList.map((d, i) => (
-            <div key={d.date} id={uid + '-panel' + i} role="tabpanel" aria-labelledby={uid + '-tab' + i} className="cg-evs__panel" hidden={d.date !== active} tabIndex={d.date === active && shown.every((x) => x.isBreak) ? 0 : undefined}>
+            <div
+              key={d.date}
+              id={uid + '-panel' + i}
+              role="tabpanel"
+              aria-labelledby={uid + '-tab' + i}
+              className="cg-evs__panel"
+              hidden={d.date !== active}
+              tabIndex={d.date === active && shown.every((x) => x.isBreak) ? 0 : undefined}
+            >
               {d.date === active && (
                 <>
                   <h3 className="cg-evs__dayhead">
                     {fmt.long(d.date)}
-                    <span>{(mine || filter.length ? shown.filter((x) => !x.isBreak).length + ' of ' : '') + realCount + (realCount === 1 ? ' session' : ' sessions')}</span>
+                    <span>
+                      {(mine || filter.length ? shown.filter((x) => !x.isBreak).length + ' of ' : '') +
+                        realCount +
+                        (realCount === 1 ? ' session' : ' sessions')}
+                    </span>
                   </h3>
                   {slots.length === 0 ? (
                     <div className="cg-evs__none">
-                      <p>{realCount === 0 ? 'No sessions on this day yet.' : mine ? 'Nothing starred on this day yet. Use Save on a session to add it to My schedule.' : 'No sessions in the chosen tracks on this day.'}</p>
+                      <p>
+                        {realCount === 0
+                          ? 'No sessions on this day yet.'
+                          : mine
+                            ? 'Nothing starred on this day yet. Use Save on a session to add it to My schedule.'
+                            : 'No sessions in the chosen tracks on this day.'}
+                      </p>
                       {realCount > 0 && (mine || filter.length > 0) && (
                         <button
                           type="button"
@@ -583,12 +1066,14 @@ export default function EventSchedule({
                   ) : (
                     <ol className="cg-evs__slots">
                       {slots.map((slot, k) => (
-                        <li key={slot.t0} className="cg-evs__slot-wrap">
-                          {k === nowIndex && nowT !== null && <NowLine time={fmt.time(nowT)} iso={now ?? ''} />}
+                        <li id={uid + '-slot-' + k} tabIndex={-1} key={slot.t0} className="cg-evs__slot-wrap">
+                          {k === nowIndex && nowT !== null && <NowLine time={fmt.time(nowT)} iso={displayNow ?? ''} />}
                           <div className="cg-evs__slot">
                             <p className="cg-evs__at">
                               <time dateTime={slot.list[0]?.s.start}>{fmt.time(slot.t0)}</time>
-                              {slot.list.filter((x) => !x.isBreak).length > 1 && <span>{slot.list.filter((x) => !x.isBreak).length + ' at once'}</span>}
+                              {slot.list.filter((x) => !x.isBreak).length > 1 && (
+                                <span>{slot.list.filter((x) => !x.isBreak).length + ' at once'}</span>
+                              )}
                             </p>
                             <ul className="cg-evs__list">{slot.list.map(sessionRow)}</ul>
                           </div>
@@ -596,7 +1081,7 @@ export default function EventSchedule({
                       ))}
                       {nowIndex === slots.length && nowT !== null && (
                         <li className="cg-evs__slot-wrap">
-                          <NowLine time={fmt.time(nowT)} iso={now ?? ''} />
+                          <NowLine time={fmt.time(nowT)} iso={displayNow ?? ''} />
                         </li>
                       )}
                     </ol>

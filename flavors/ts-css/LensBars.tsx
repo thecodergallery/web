@@ -1,0 +1,240 @@
+import { useRef, useState, useEffect } from 'react';
+import './LensBars.css';
+
+export interface LensBarsProps {
+  values?: number[];
+  startDate?: string;
+  title?: string;
+  accent?: string;
+  strength?: number;
+  height?: number;
+  theme?: 'light' | 'dark';
+  className?: string;
+}
+const sample = Array.from({ length: 365 }, (_, i) =>
+  Math.round(
+    38 +
+      i * 0.4 +
+      Math.abs(Math.sin(i * 71)) * i * 0.28 +
+      480 * Math.exp(-((i - 113) ** 2) / 10) +
+      165 * Math.exp(-((i - 276) ** 2) / 7),
+  ),
+);
+const format = new Intl.NumberFormat('en-US');
+const calendar = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+export default function LensBars({
+  values = sample,
+  startDate = '2025-01-01',
+  title = 'Signups',
+  accent = '#7397e8',
+  strength = 9,
+  height = 184,
+  theme = 'dark',
+  className = '',
+}: LensBarsProps) {
+  const light = theme === 'light';
+  const surface = light ? { background: '#fff', color: '#181a1e', borderColor: '#dfe1e5' } : undefined;
+  const muted = light ? '#565c66' : '#b9b9b9';
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [selected, set] = useState<number | null>(null);
+  const lens = useRef({ center: 0, power: 0 });
+  const count = values.length;
+  const data = values.map((v) => (Number.isFinite(v) ? Math.max(0, v) : 0));
+  const best = data.reduce((a, b, i) => (b > (data[a] ?? 0) ? i : a), 0);
+  const max = data[best] || 1;
+  const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
+  const total = sum(data),
+    previous = sum(data.slice(-60, -30)),
+    change = count >= 60 && previous ? Math.round(100 * (sum(data.slice(-30)) / previous - 1)) : null;
+  const day = (i: number) => {
+    const date = Date.parse(startDate);
+    return Number.isFinite(date) ? calendar.format(date + 86400000 * i) : 'Day ' + (i + 1);
+  };
+  const current = selected === null ? null : Math.min(count - 1, selected);
+  useEffect(() => {
+    const el = canvas.current,
+      ctx = el?.getContext('2d');
+    if (!el || !ctx || !count) return;
+    const state = lens.current,
+      reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+    const goal = current === null ? 0 : Math.max(0, strength - 1);
+    if (current !== null) state.center = (current + 0.5) / count;
+    const draw = () => {
+      const w = el.clientWidth,
+        h = el.clientHeight,
+        dpr = window.devicePixelRatio || 1;
+      if (!w || !h) return;
+      if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) {
+        el.width = Math.round(w * dpr);
+        el.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      state.power += reduce ? goal - state.power : (goal - state.power) * 0.24;
+      const c = state.center;
+      const project = (x: number) => {
+        const d = x - c,
+          span = d < 0 ? c : 1 - c;
+        if (!span) return x * w;
+        const u = Math.abs(d) / span;
+        return w * (x + (d * state.power * (1 - u)) / (1 + Math.abs(d) * 55 + state.power * u));
+      };
+      ctx.fillStyle = light ? '#edf0f4' : '#ffffff09';
+      for (let y = h - 2; y >= 0; y -= 4) ctx.fillRect(0, y, w, 2);
+      for (let i = 0; i < count; i++) {
+        const x = project(i / count),
+          end = project((i + 1) / count),
+          width = end - x;
+        const size = ((data[i] ?? 0) / max) * (h - 6);
+        ctx.fillStyle = i === current ? (light ? '#163577' : '#c6d9ff') : accent;
+        ctx.globalAlpha =
+          current === null
+            ? light
+              ? 0.94
+              : 0.66
+            : i === current
+              ? 1
+              : 0.32 + 0.65 * Math.exp(-Math.abs(i - current) / 8);
+        const gap = width > 3 ? Math.min(2, width * 0.22) : 0;
+        for (let y = 2; y <= size; y += 4)
+          ctx.fillRect(
+            Math.round((x + gap / 2) * dpr) / dpr,
+            h - y,
+            Math.max(1, Math.round((end - gap / 2) * dpr) - Math.round((x + gap / 2) * dpr)) / dpr,
+            2,
+          );
+      }
+      ctx.globalAlpha = 1;
+      if (Math.abs(goal - state.power) > 0.01) frame = requestAnimationFrame(draw);
+    };
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      draw();
+    });
+    observer.observe(el);
+    draw();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [values, current, strength, height, accent, count, light]);
+  if (!count)
+    return (
+      <div className={'lbr-card ' + className} style={surface}>
+        No daily values
+      </div>
+    );
+  function point(x: number) {
+    const rect = canvas.current!.getBoundingClientRect();
+    set(Math.max(0, Math.min(count - 1, Math.floor(((x - rect.left) * count) / rect.width))));
+  }
+  const value = current ?? count - 1;
+  return (
+    <div className={'lbr-card ' + className} style={surface}>
+      <div style={{ fontSize: 13, color: muted }}>{title}</div>
+      <div className="lbr-total">{format.format(total)}</div>
+      <div style={{ fontSize: 12, color: muted }}>Last {count} days</div>
+      <div style={{ height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
+        {current !== null && (
+          <span>
+            {day(value)} · <b>{format.format(data[value] ?? 0)}</b>
+          </span>
+        )}
+      </div>
+      <canvas
+        ref={canvas}
+        className="lbr-plot"
+        style={{ height }}
+        role="slider"
+        tabIndex={0}
+        aria-label={title}
+        aria-valuemin={1}
+        aria-valuemax={count}
+        aria-valuenow={value + 1}
+        aria-valuetext={day(value) + ', ' + format.format(data[value] ?? 0)}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          point(e.clientX);
+        }}
+        onPointerMove={(e) => point(e.clientX)}
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') set(null);
+        }}
+        onPointerCancel={() => set(null)}
+        onBlur={() => set(null)}
+        onFocus={() => set((v) => v ?? count - 1)}
+        onKeyDown={(e) => {
+          const moves: Record<string, number> = {
+            ArrowLeft: value - 1,
+            ArrowRight: value + 1,
+            ArrowUp: value + 1,
+            ArrowDown: value - 1,
+            Home: 0,
+            End: count - 1,
+            PageUp: value + 7,
+            PageDown: value - 7,
+          };
+          const next = moves[e.key];
+          if (next !== undefined) {
+            e.preventDefault();
+            set(Math.min(count - 1, Math.max(0, next)));
+          } else if (e.key === 'Escape') set(null);
+        }}
+      />
+      <div className="lbr-dates" style={{ color: muted }}>
+        {count >= 330 && count <= 366 && Number.isFinite(Date.parse(startDate)) ? (
+          Array.from({ length: 12 }, (_, i) => (
+            <span key={i}>{day(Math.floor(((i + 0.5) * count) / 12)).slice(0, 3)}</span>
+          ))
+        ) : (
+          <>
+            <span>{day(0)}</span>
+            <span>{day(count - 1)}</span>
+          </>
+        )}
+      </div>
+      <div className="lbr-stats" style={{ color: muted, borderColor: light ? '#e1e4ea' : undefined }}>
+        <div>
+          Daily average
+          <strong style={{ display: 'block', color: light ? '#1d2229' : '#dedede', fontSize: 18, fontWeight: 550 }}>
+            {format.format(Math.round(total / count))}
+          </strong>
+        </div>
+        <button
+          type="button"
+          className="lbr-best"
+          onPointerEnter={() => set(best)}
+          onPointerLeave={() => set(null)}
+          onFocus={() => set(best)}
+          onBlur={() => set(null)}
+          onClick={() => {
+            canvas.current?.focus();
+            set(best);
+          }}
+        >
+          Best day · {day(best).split(',')[0]}
+          <strong style={{ display: 'block', color: light ? '#1d2229' : '#dedede', fontSize: 18, fontWeight: 550 }}>
+            {format.format(data[best] ?? 0)}
+          </strong>
+        </button>
+        <div title="Compared with the preceding 30 days">
+          Last 30 days
+          <strong style={{ display: 'block', color: light ? '#1d2229' : '#dedede', fontSize: 18, fontWeight: 550 }}>
+            {format.format(sum(data.slice(-30)))}{' '}
+            {change !== null && (
+              <small
+                style={{
+                  color: change >= 0 ? (light ? '#067451' : '#40d9a4') : light ? '#ad312a' : '#ff918e',
+                  fontSize: 11,
+                }}
+              >
+                {change >= 0 ? '↑' : '↓'} {Math.abs(change)}%
+              </small>
+            )}
+          </strong>
+        </div>
+      </div>
+    </div>
+  );
+}
