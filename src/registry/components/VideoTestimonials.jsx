@@ -92,8 +92,7 @@ export default function VideoTestimonials({
   emptyText = 'No testimonials yet.',
   height,
   theme = 'dark',
-  accent = '#F26BE8',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -318,12 +317,10 @@ export default function VideoTestimonials({
     <section
       className={'cg-vt ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={title ? titleId : undefined}
       aria-label={title ? undefined : eyebrow || 'Video testimonials'}
     >
-      <div className="cg-vt__glow" aria-hidden="true" />
       <div className="cg-vt__inner">
         <header className="cg-vt__head">
           <div className="cg-vt__intro">
@@ -382,7 +379,6 @@ export default function VideoTestimonials({
                             <span className="cg-vt__mono cg-vt__pt" data-t={initials(it.name)} />
                           )}
                         </span>
-                        <span className="cg-vt__perf" aria-hidden="true" />
                         <span className="cg-vt__tags" aria-hidden="true">
                           {tags}
                         </span>
@@ -397,7 +393,6 @@ export default function VideoTestimonials({
                       </button>
                     ) : (
                       <div className="cg-vt__poster cg-vt__card" data-tone={tone}>
-                        <span className="cg-vt__perf" aria-hidden="true" />
                         <span className="cg-vt__tags" aria-hidden="true">
                           {tags}
                         </span>

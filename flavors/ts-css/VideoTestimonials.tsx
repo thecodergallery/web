@@ -49,6 +49,7 @@ export interface VideoTestimonialsProps {
   height?: string;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated Has no effect: the section no longer draws a glow or film marks. */
   decoration?: 'default' | 'none';
   className?: string;
 }
@@ -132,8 +133,7 @@ export default function VideoTestimonials({
   emptyText = 'No testimonials yet.',
   height,
   theme = 'dark',
-  accent = '#F26BE8',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }: VideoTestimonialsProps) {
   const uid = useId();
@@ -320,8 +320,7 @@ export default function VideoTestimonials({
   const prevName = active !== null && playable.length > 1 ? list[playable[(playable.indexOf(active) - 1 + playable.length) % playable.length] ?? -1]?.name : undefined;
 
   return (
-    <section className={'cg-vt ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : eyebrow || 'Video testimonials'}>
-      <div className="cg-vt__glow" aria-hidden="true" />
+    <section className={'cg-vt ' + className} data-theme={theme} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : eyebrow || 'Video testimonials'}>
       <div className="cg-vt__inner">
         <header className="cg-vt__head">
           <div className="cg-vt__intro">
@@ -372,7 +371,6 @@ export default function VideoTestimonials({
                         <span className="cg-vt__art" data-tone={tone} aria-hidden="true">
                           {it.poster ? <img className="cg-vt__img" src={it.poster} alt="" loading="lazy" decoding="async" /> : <span className="cg-vt__mono cg-vt__pt" data-t={initials(it.name)} />}
                         </span>
-                        <span className="cg-vt__perf" aria-hidden="true" />
                         <span className="cg-vt__tags" aria-hidden="true">
                           {tags}
                         </span>
@@ -387,7 +385,6 @@ export default function VideoTestimonials({
                       </button>
                     ) : (
                       <div className="cg-vt__poster cg-vt__card" data-tone={tone}>
-                        <span className="cg-vt__perf" aria-hidden="true" />
                         <span className="cg-vt__tags" aria-hidden="true">
                           {tags}
                         </span>
