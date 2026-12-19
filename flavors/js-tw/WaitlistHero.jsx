@@ -1,45 +1,87 @@
-// JavaScript + Tailwind flavour of WaitlistHero (types removed from the TypeScript source).
-import { useEffect, useId, useRef, useState } from "react";
-const EASE = "cubic-bezier(.22,1,.36,1)";
-const SPRING = "cubic-bezier(.34,1.56,.64,1)";
+import { useEffect, useId, useRef, useState } from 'react';
+
+/**
+ * WaitlistHero — a full hero filled with a living cloud of GPU particles.
+ * The pointer scatters them, a click sends a shockwave through them, and when
+ * someone joins they stream into the visitor's place in line. The number
+ * always comes from onJoin or the position prop, never from the component.
+ */
+
+// Tailwind class map for WaitlistHero (same design as the plain CSS version).
+// Colours: your props, then --cg-* theme variables, then the preset.
+const EASE = 'cubic-bezier(.22,1,.36,1)';
+const SPRING = 'cubic-bezier(.34,1.56,.64,1)';
 const C = {
-  root: "group/wl relative isolate overflow-clip @container grid box-border w-full min-h-[clamp(620px,100svh,940px)] bg-[color:var(--wl-bg)] text-[color:var(--wl-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [touch-action:pan-y] [-webkit-tap-highlight-color:transparent] [--wl-c1:var(--wl-c1-prop,var(--cg-accent,var(--wl-c1-preset,#d8e0ea)))] [--wl-c2:var(--wl-c2-prop,var(--wl-c2-preset,#4fd2ff))] [--wl-bg:var(--wl-bg-prop,var(--cg-bg,var(--wl-bg-preset,#05060a)))] [--wl-on:var(--cg-accent-text,var(--wl-bg))] [--wl-focus:var(--cg-focus,var(--wl-c1))] data-[theme=dark]:[--wl-fg:var(--cg-fg,#eef1f5)] data-[theme=dark]:[--wl-muted:var(--cg-muted,#9aa3ae)] data-[theme=dark]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_16%,transparent)] data-[theme=dark]:[--wl-error:#ff8f85] data-[theme=dark]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_55%,transparent)] data-[theme=dark]:[--wl-shade:0_22px_60px_-26px_rgb(0_0_0/0.85)] data-[theme=light]:[--wl-fg:var(--cg-fg,#15171c)] data-[theme=light]:[--wl-muted:var(--cg-muted,#545b66)] data-[theme=light]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_18%,transparent)] data-[theme=light]:[--wl-error:#b3261e] data-[theme=light]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_62%,transparent)] data-[theme=light]:[--wl-shade:0_22px_60px_-30px_rgb(30_30_40/0.35)]",
-  stage: "absolute inset-0 z-0",
-  canvas: "absolute inset-0 block w-full h-full [&[hidden]]:hidden",
-  still: `absolute inset-0 [background:radial-gradient(ellipse_36%_42%_at_60%_50%,color-mix(in_oklab,var(--wl-c2)_16%,transparent),transparent_70%),radial-gradient(circle,color-mix(in_oklab,var(--wl-c1)_75%,transparent)_0_1px,transparent_1.6px)_0_0/12px_12px] [mask:radial-gradient(ellipse_34%_40%_at_60%_50%,#000_15%,transparent_78%)] [transition:opacity_.9s_${EASE}] group-data-[renderer=webgl]/wl:opacity-0 group-data-[renderer=canvas]/wl:opacity-0 motion-reduce:[transition:none]!`,
-  frame: "relative z-[1] grid [grid-area:1/1] grid-rows-[auto_1fr_auto] gap-6 [padding:clamp(28px,5cqi,64px)_clamp(20px,5.5cqi,80px)_clamp(24px,4cqi,52px)] @max-[640px]:gap-4",
-  copy: "relative self-start max-w-[min(36rem,100%)] before:content-[''] before:absolute before:[inset:-18%_-22%_-22%_-30%] before:-z-[1] before:pointer-events-none before:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--wl-bg)_72%,transparent),transparent)] group-data-[theme=dark]/wl:group-data-[decoration=default]/wl:[text-shadow:0_1px_28px_var(--wl-bg),0_0_2px_var(--wl-bg)]",
-  eyebrow: "inline-flex items-center gap-[0.6em] m-0 text-[color:var(--wl-muted)] text-[0.75rem] font-medium tracking-[0.16em] uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[color:var(--wl-c2)] before:[box-shadow:0_0_12px_var(--wl-c2)]",
-  title: `mt-[0.45em] mx-0 mb-0 max-w-[12ch] [font-family:var(--cg-font-display,inherit)] text-[length:clamp(2.05rem,1.1rem+4.3cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.042em] [text-wrap:balance] [overflow-wrap:normal] break-normal [hyphens:manual] [transition:opacity_.7s_${EASE},transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-[.38] @max-[640px]:max-w-[14ch] motion-reduce:[transition:none]!`,
-  text: `mt-[1.1em] mx-0 mb-0 max-w-[34ch] text-[color:var(--wl-muted)] text-[length:clamp(0.95rem,0.88rem+0.3cqi,1.08rem)] leading-[1.55] [text-wrap:pretty] [transition:opacity_.7s_${EASE},transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:[transform:translateY(-8px)] @max-[640px]:text-[0.95rem] motion-reduce:[transition:none]!`,
+  root:
+    'group/wl relative isolate overflow-clip @container grid box-border w-full min-h-[clamp(620px,100svh,940px)] bg-[color:var(--wl-bg)] text-[color:var(--wl-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [touch-action:pan-y] [-webkit-tap-highlight-color:transparent] ' +
+    '[--wl-c1:var(--wl-c1-prop,var(--cg-accent,var(--wl-c1-preset,#d8e0ea)))] [--wl-c2:var(--wl-c2-prop,var(--wl-c2-preset,#4fd2ff))] [--wl-bg:var(--wl-bg-prop,var(--cg-bg,var(--wl-bg-preset,#05060a)))] [--wl-on:var(--cg-accent-text,var(--wl-bg))] [--wl-focus:var(--cg-focus,var(--wl-c1))] ' +
+    'data-[theme=dark]:[--wl-fg:var(--cg-fg,#eef1f5)] data-[theme=dark]:[--wl-muted:var(--cg-muted,#9aa3ae)] data-[theme=dark]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_16%,transparent)] data-[theme=dark]:[--wl-error:#ff8f85] data-[theme=dark]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_55%,transparent)] data-[theme=dark]:[--wl-shade:0_22px_60px_-26px_rgb(0_0_0/0.85)] ' +
+    'data-[theme=light]:[--wl-fg:var(--cg-fg,#15171c)] data-[theme=light]:[--wl-muted:var(--cg-muted,#545b66)] data-[theme=light]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_18%,transparent)] data-[theme=light]:[--wl-error:#b3261e] data-[theme=light]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_62%,transparent)] data-[theme=light]:[--wl-shade:0_22px_60px_-30px_rgb(30_30_40/0.35)]',
+  stage: 'absolute inset-0 z-0',
+  canvas: 'absolute inset-0 block w-full h-full [&[hidden]]:hidden',
+  still:
+    'absolute inset-0 [background:radial-gradient(ellipse_36%_42%_at_60%_50%,color-mix(in_oklab,var(--wl-c2)_16%,transparent),transparent_70%),radial-gradient(circle,color-mix(in_oklab,var(--wl-c1)_75%,transparent)_0_1px,transparent_1.6px)_0_0/12px_12px] [mask:radial-gradient(ellipse_34%_40%_at_60%_50%,#000_15%,transparent_78%)] ' +
+    `[transition:opacity_.9s_${EASE}] group-data-[renderer=webgl]/wl:opacity-0 group-data-[renderer=canvas]/wl:opacity-0 motion-reduce:[transition:none]!`,
+  frame:
+    'relative z-[1] grid [grid-area:1/1] grid-rows-[auto_1fr_auto] gap-6 [padding:clamp(28px,5cqi,64px)_clamp(20px,5.5cqi,80px)_clamp(24px,4cqi,52px)] @max-[640px]:gap-4',
+  copy:
+    "relative self-start max-w-[min(36rem,100%)] before:content-[''] before:absolute before:[inset:-18%_-22%_-22%_-30%] before:-z-[1] before:pointer-events-none before:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--wl-bg)_72%,transparent),transparent)] " +
+    'group-data-[theme=dark]/wl:group-data-[decoration=default]/wl:[text-shadow:0_1px_28px_var(--wl-bg),0_0_2px_var(--wl-bg)]',
+  eyebrow:
+    "inline-flex items-center gap-[0.6em] m-0 text-[color:var(--wl-muted)] text-[0.75rem] font-medium tracking-[0.16em] uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[color:var(--wl-c2)] before:[box-shadow:0_0_12px_var(--wl-c2)]",
+  title:
+    'mt-[0.45em] mx-0 mb-0 max-w-[12ch] [font-family:var(--cg-font-display,inherit)] text-[length:clamp(2.05rem,1.1rem+4.3cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.042em] [text-wrap:balance] [overflow-wrap:normal] break-normal [hyphens:manual] ' +
+    `[transition:opacity_.7s_${EASE},transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-[.38] @max-[640px]:max-w-[14ch] motion-reduce:[transition:none]!`,
+  text:
+    'mt-[1.1em] mx-0 mb-0 max-w-[34ch] text-[color:var(--wl-muted)] text-[length:clamp(0.95rem,0.88rem+0.3cqi,1.08rem)] leading-[1.55] [text-wrap:pretty] ' +
+    `[transition:opacity_.7s_${EASE},transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:[transform:translateY(-8px)] @max-[640px]:text-[0.95rem] motion-reduce:[transition:none]!`,
   dock: "relative self-end justify-self-center w-[min(100%,31rem)] text-center before:content-[''] before:absolute before:[inset:-34%_-14%_-26%] before:-z-[1] before:pointer-events-none before:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--wl-bg)_86%,transparent)_55%,transparent)]",
-  faces: "grid",
-  faceForm: `[grid-area:1/1] min-w-0 [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:invisible group-data-[state=success]/wl:[transform:translateY(-10px)_scale(.96)] group-data-[state=success]/wl:blur-[8px] group-data-[state=success]/wl:[transition-delay:0s,0s,0s,.55s] motion-reduce:[transition-duration:.01s]! motion-reduce:[transition-delay:0s]!`,
-  faceDone: `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] group-data-[state=success]/wl:opacity-100 group-data-[state=success]/wl:visible group-data-[state=success]/wl:[transform:none] group-data-[state=success]/wl:[filter:none] group-data-[state=success]/wl:[transition-delay:.9s] motion-reduce:[transition-duration:.01s]! motion-reduce:[transition-delay:0s]!`,
-  label: "block mt-0 mr-0 mb-[0.55rem] ml-5 text-[color:var(--wl-muted)] text-[0.72rem] font-medium tracking-[0.14em] text-left uppercase @max-[400px]:ml-0 @max-[400px]:text-center",
-  pill: `flex items-center gap-1.5 p-1.5 border border-solid border-[color:var(--wl-line)] rounded-full bg-[color:var(--wl-glass)] backdrop-blur-[18px] backdrop-saturate-150 [box-shadow:inset_0_1px_0_color-mix(in_oklab,var(--wl-fg)_9%,transparent),var(--wl-shade)] [transition:border-color_.3s_${EASE},box-shadow_.3s_${EASE}] focus-within:border-[color:color-mix(in_oklab,var(--wl-focus)_70%,transparent)] focus-within:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--wl-focus)_22%,transparent),var(--wl-shade)] data-[problem]:border-[color:var(--wl-error)] @max-[400px]:flex-col @max-[400px]:items-stretch @max-[400px]:rounded-[22px] motion-reduce:[transition:none]! forced-colors:border-[CanvasText]`,
-  input: "flex-[1_1_auto] min-w-0 py-[0.78rem] pr-[0.4rem] pl-[1.15rem] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-base outline-none placeholder:text-[color:color-mix(in_oklab,var(--wl-muted)_85%,transparent)] @max-[400px]:py-3 @max-[400px]:px-[0.9rem] @max-[400px]:text-center",
-  button: `group/b relative inline-flex flex-none items-center justify-center gap-[0.5em] py-[0.82rem] px-[1.3rem] border-0 rounded-full bg-[color:var(--wl-c1)] text-[color:var(--wl-on)] [font:inherit] text-[0.95rem] font-semibold whitespace-nowrap cursor-pointer [box-shadow:0_10px_34px_-12px_color-mix(in_oklab,var(--wl-c1)_70%,transparent)] [transition:transform_.5s_${SPRING},box-shadow_.4s_${EASE}] hover:[transform:translateY(-1px)] hover:[box-shadow:0_14px_44px_-12px_color-mix(in_oklab,var(--wl-c1)_90%,transparent)] active:[transform:scale(.97)] active:[transition-duration:.12s] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)] data-[busy]:cursor-progress @max-[400px]:rounded-2xl motion-reduce:[transition:none]! forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]`,
-  spin: "hidden size-3.5 border-2 border-solid border-current border-r-transparent rounded-full animate-spin [animation-duration:.8s] group-data-[busy]/b:block motion-reduce:animate-none motion-reduce:border-dotted motion-reduce:border-r-current",
-  msg: "flex justify-center items-center gap-[0.45em] min-h-[1.4em] mt-3 mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.84rem] leading-[1.4] data-[problem]:text-[color:var(--wl-error)]",
-  bang: "inline-grid flex-none place-items-center w-[1.15em] h-[1.15em] border-[1.5px] border-solid border-current rounded-full text-[0.8em] font-bold",
-  points: "flex flex-wrap justify-center gap-x-5 gap-y-[0.35rem] mt-[1.1rem] mx-0 mb-0 p-0 list-none text-[color:var(--wl-muted)] text-[0.78rem] [&>li]:inline-flex [&>li]:items-center [&>li]:gap-[0.5em] [&>li]:before:content-[''] [&>li]:before:w-1 [&>li]:before:h-1 [&>li]:before:rounded-full [&>li]:before:bg-[color:var(--wl-c2)]",
-  kicker: "m-0 text-[color:var(--wl-c2)] text-[0.72rem] font-semibold tracking-[0.16em] uppercase",
-  doneTitle: "mt-[0.45rem] mx-0 mb-0 [font-family:var(--cg-font-display,inherit)] text-[1.3rem] font-semibold tracking-[-0.02em] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]",
-  sr: "sr-only",
-  for: "mt-[0.4rem] mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.9rem] [overflow-wrap:anywhere] [&_strong]:text-[color:var(--wl-fg)] [&_strong]:font-medium",
-  ticketText: "max-w-[36ch] mt-[0.35rem] mx-auto mb-0 text-[color:var(--wl-muted)] text-[0.88rem] leading-[1.5]",
-  after: "flex flex-wrap justify-center items-center gap-x-4 gap-y-[0.6rem] mt-4",
-  sample: "py-[0.3em] px-[0.75em] border border-solid border-[color:var(--wl-line)] rounded-full text-[color:var(--wl-muted)] text-[0.7rem] tracking-[0.08em] uppercase",
-  again: "inline-flex items-center min-h-11 py-0 px-[0.2em] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-[0.88rem] underline [text-decoration-color:color-mix(in_oklab,var(--wl-fg)_40%,transparent)] underline-offset-[0.25em] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]"
+  faces: 'grid',
+  faceForm:
+    `[grid-area:1/1] min-w-0 [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] ` +
+    'group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:invisible group-data-[state=success]/wl:[transform:translateY(-10px)_scale(.96)] group-data-[state=success]/wl:blur-[8px] group-data-[state=success]/wl:[transition-delay:0s,0s,0s,.55s] ' +
+    'motion-reduce:[transition-duration:.01s]! motion-reduce:[transition-delay:0s]!',
+  faceDone:
+    `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_${EASE},transform_.8s_${SPRING},filter_.55s_${EASE},visibility_0s_linear_0s] ` +
+    'group-data-[state=success]/wl:opacity-100 group-data-[state=success]/wl:visible group-data-[state=success]/wl:[transform:none] group-data-[state=success]/wl:[filter:none] group-data-[state=success]/wl:[transition-delay:.9s] ' +
+    'motion-reduce:[transition-duration:.01s]! motion-reduce:[transition-delay:0s]!',
+  label:
+    'block mt-0 mr-0 mb-[0.55rem] ml-5 text-[color:var(--wl-muted)] text-[0.72rem] font-medium tracking-[0.14em] text-left uppercase @max-[400px]:ml-0 @max-[400px]:text-center',
+  pill:
+    'flex items-center gap-1.5 p-1.5 border border-solid border-[color:var(--wl-line)] rounded-full bg-[color:var(--wl-glass)] backdrop-blur-[18px] backdrop-saturate-150 [box-shadow:inset_0_1px_0_color-mix(in_oklab,var(--wl-fg)_9%,transparent),var(--wl-shade)] ' +
+    `[transition:border-color_.3s_${EASE},box-shadow_.3s_${EASE}] focus-within:border-[color:color-mix(in_oklab,var(--wl-focus)_70%,transparent)] focus-within:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--wl-focus)_22%,transparent),var(--wl-shade)] data-[problem]:border-[color:var(--wl-error)] ` +
+    '@max-[400px]:flex-col @max-[400px]:items-stretch @max-[400px]:rounded-[22px] motion-reduce:[transition:none]! forced-colors:border-[CanvasText]',
+  input:
+    'flex-[1_1_auto] min-w-0 py-[0.78rem] pr-[0.4rem] pl-[1.15rem] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-base outline-none placeholder:text-[color:color-mix(in_oklab,var(--wl-muted)_85%,transparent)] @max-[400px]:py-3 @max-[400px]:px-[0.9rem] @max-[400px]:text-center',
+  button:
+    'group/b relative inline-flex flex-none items-center justify-center gap-[0.5em] py-[0.82rem] px-[1.3rem] border-0 rounded-full bg-[color:var(--wl-c1)] text-[color:var(--wl-on)] [font:inherit] text-[0.95rem] font-semibold whitespace-nowrap cursor-pointer ' +
+    `[box-shadow:0_10px_34px_-12px_color-mix(in_oklab,var(--wl-c1)_70%,transparent)] [transition:transform_.5s_${SPRING},box-shadow_.4s_${EASE}] hover:[transform:translateY(-1px)] hover:[box-shadow:0_14px_44px_-12px_color-mix(in_oklab,var(--wl-c1)_90%,transparent)] active:[transform:scale(.97)] active:[transition-duration:.12s] ` +
+    'focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)] data-[busy]:cursor-progress @max-[400px]:rounded-2xl motion-reduce:[transition:none]! forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
+  spin: 'hidden size-3.5 border-2 border-solid border-current border-r-transparent rounded-full animate-spin [animation-duration:.8s] group-data-[busy]/b:block motion-reduce:animate-none motion-reduce:border-dotted motion-reduce:border-r-current',
+  msg: 'flex justify-center items-center gap-[0.45em] min-h-[1.4em] mt-3 mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.84rem] leading-[1.4] data-[problem]:text-[color:var(--wl-error)]',
+  bang: 'inline-grid flex-none place-items-center w-[1.15em] h-[1.15em] border-[1.5px] border-solid border-current rounded-full text-[0.8em] font-bold',
+  points:
+    "flex flex-wrap justify-center gap-x-5 gap-y-[0.35rem] mt-[1.1rem] mx-0 mb-0 p-0 list-none text-[color:var(--wl-muted)] text-[0.78rem] [&>li]:inline-flex [&>li]:items-center [&>li]:gap-[0.5em] [&>li]:before:content-[''] [&>li]:before:w-1 [&>li]:before:h-1 [&>li]:before:rounded-full [&>li]:before:bg-[color:var(--wl-c2)]",
+  kicker: 'm-0 text-[color:var(--wl-c2)] text-[0.72rem] font-semibold tracking-[0.16em] uppercase',
+  doneTitle:
+    'mt-[0.45rem] mx-0 mb-0 [font-family:var(--cg-font-display,inherit)] text-[1.3rem] font-semibold tracking-[-0.02em] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]',
+  sr: 'sr-only',
+  for: 'mt-[0.4rem] mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.9rem] [overflow-wrap:anywhere] [&_strong]:text-[color:var(--wl-fg)] [&_strong]:font-medium',
+  ticketText: 'max-w-[36ch] mt-[0.35rem] mx-auto mb-0 text-[color:var(--wl-muted)] text-[0.88rem] leading-[1.5]',
+  after: 'flex flex-wrap justify-center items-center gap-x-4 gap-y-[0.6rem] mt-4',
+  sample:
+    'py-[0.3em] px-[0.75em] border border-solid border-[color:var(--wl-line)] rounded-full text-[color:var(--wl-muted)] text-[0.7rem] tracking-[0.08em] uppercase',
+  again:
+    'inline-flex items-center min-h-11 py-0 px-[0.2em] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-[0.88rem] underline [text-decoration-color:color-mix(in_oklab,var(--wl-fg)_40%,transparent)] underline-offset-[0.25em] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]',
 };
-const WAITLIST_PRESETS = {
+
+export const WAITLIST_PRESETS = {
   stardust: {
-    shape: "nebula",
-    theme: "dark",
-    dark: { accent: "#D8E0EA", accent2: "#4FD2FF", background: "#05060A" },
-    light: { accent: "#1B1F27", accent2: "#0079B8", background: "#EEF0F3" },
-    count: 6e4,
+    shape: 'nebula',
+    theme: 'dark',
+    dark: { accent: '#D8E0EA', accent2: '#4FD2FF', background: '#05060A' },
+    light: { accent: '#1B1F27', accent2: '#0079B8', background: '#EEF0F3' },
+    count: 60000,
     particleSize: 1,
     depth: 0.6,
     speed: 1,
@@ -49,14 +91,14 @@ const WAITLIST_PRESETS = {
     inertia: 0.5,
     formSpeed: 1,
     glow: 1,
-    grain: 0.35
+    grain: 0.35,
   },
   aurora: {
-    shape: "wave",
-    theme: "dark",
-    dark: { accent: "#3FF0C6", accent2: "#9C7CFF", background: "#03080A" },
-    light: { accent: "#0A6B57", accent2: "#5A3ED4", background: "#ECF3F0" },
-    count: 72e3,
+    shape: 'wave',
+    theme: 'dark',
+    dark: { accent: '#3FF0C6', accent2: '#9C7CFF', background: '#03080A' },
+    light: { accent: '#0A6B57', accent2: '#5A3ED4', background: '#ECF3F0' },
+    count: 72000,
     particleSize: 0.9,
     depth: 0.45,
     speed: 0.8,
@@ -66,14 +108,14 @@ const WAITLIST_PRESETS = {
     inertia: 0.65,
     formSpeed: 0.9,
     glow: 1.25,
-    grain: 0.3
+    grain: 0.3,
   },
   signal: {
-    shape: "ring",
-    theme: "dark",
-    dark: { accent: "#EAF6FF", accent2: "#2EC4FF", background: "#02040A" },
-    light: { accent: "#0B1A2A", accent2: "#0A7CFF", background: "#F0F3F7" },
-    count: 5e4,
+    shape: 'ring',
+    theme: 'dark',
+    dark: { accent: '#EAF6FF', accent2: '#2EC4FF', background: '#02040A' },
+    light: { accent: '#0B1A2A', accent2: '#0A7CFF', background: '#F0F3F7' },
+    count: 50000,
     particleSize: 1.1,
     depth: 0.7,
     speed: 1.2,
@@ -83,14 +125,14 @@ const WAITLIST_PRESETS = {
     inertia: 0.35,
     formSpeed: 1.3,
     glow: 1.5,
-    grain: 0.25
+    grain: 0.25,
   },
   ink: {
-    shape: "vortex",
-    theme: "light",
-    dark: { accent: "#EEE8DE", accent2: "#FF6A3D", background: "#0E0D0C" },
-    light: { accent: "#17140F", accent2: "#DD4A1C", background: "#F2EEE6" },
-    count: 45e3,
+    shape: 'vortex',
+    theme: 'light',
+    dark: { accent: '#EEE8DE', accent2: '#FF6A3D', background: '#0E0D0C' },
+    light: { accent: '#17140F', accent2: '#DD4A1C', background: '#F2EEE6' },
+    count: 45000,
     particleSize: 1.25,
     depth: 0.5,
     speed: 0.9,
@@ -100,13 +142,19 @@ const WAITLIST_PRESETS = {
     inertia: 0.55,
     formSpeed: 1,
     glow: 0.6,
-    grain: 0.5
-  }
+    grain: 0.5,
+  },
 };
-const SHAPES = ["nebula", "ring", "wave", "vortex"];
+
+const SHAPES = ['nebula', 'ring', 'wave', 'vortex'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-const num = (v, fallback, lo, hi) => typeof v === "number" && Number.isFinite(v) ? clamp(v, lo, hi) : fallback;
+const num = (v, fallback, lo, hi) => (typeof v === 'number' && Number.isFinite(v) ? clamp(v, lo, hi) : fallback);
+
+/* ------------------------------------------------------------------ */
+/* Shaders                                                              */
+/* ------------------------------------------------------------------ */
+
 const FULL_VS = `#version 300 es
 out vec2 vUv;
 void main(){
@@ -114,6 +162,9 @@ void main(){
   vUv = p;
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
+
+// Particle physics: each texel is one particle. Springs pull it home (a shape, or a
+// point of the number), a divergence-free flow swirls it, the pointer and shockwaves push it.
 const SIM_FS = `#version 300 es
 precision highp float;
 precision highp sampler2D;
@@ -199,6 +250,8 @@ void main(){
   oPos = vec4(P.xyz + v * uDt, 1.0);
   oVel = vec4(v, vis);
 }`;
+
+// Each particle is a point sprite shaded as a tiny lit sphere, softened by depth of field.
 const DRAW_VS = `#version 300 es
 precision highp float;
 precision highp sampler2D;
@@ -229,6 +282,7 @@ void main(){
   float energy = clamp(base * base / (px * px), 0.03, 1.0);
   vA = V.w * energy * smoothstep(uFocus * 2.8, uFocus * 0.65, z) * (0.55 + 0.45 * S.x);
 }`;
+
 const DRAW_FS = `#version 300 es
 precision highp float;
 in vec3 vCol;
@@ -255,6 +309,7 @@ void main(){
   float a = mix(disc, soft, vBlur) * vA * uGain;
   o = vec4(mix(lit, vCol, vBlur) * a, a);
 }`;
+
 const PRE_FS = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -268,6 +323,7 @@ void main(){
   float l = max(s.r, max(s.g, s.b));
   o = vec4(s.rgb * (max(l - 0.18, 0.0) / max(l, 1e-4)), 0.0);
 }`;
+
 const BLUR_FS = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -280,6 +336,8 @@ void main(){
   c += (texture(uTex, vUv + uDir * 3.2307692) + texture(uTex, vUv - uDir * 3.2307692)) * 0.0702703;
   o = c;
 }`;
+
+// Bloom, tone mapping, a faint atmosphere behind the cloud, vignette, film grain and dither.
 const COMP_FS = `#version 300 es
 precision highp float;
 in vec2 vUv;
@@ -315,17 +373,40 @@ void main(){
   c += (hash(gl_FragCoord.yx * 1.37 + 3.1) - 0.5) / 255.0;
   o = vec4(clamp(c, 0.0, 1.0), 1.0);
 }`;
+
+/* ------------------------------------------------------------------ */
+/* Small maths                                                          */
+/* ------------------------------------------------------------------ */
+
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const norm = (a) => {
   const l = Math.hypot(a[0], a[1], a[2]) || 1;
   return [a[0] / l, a[1] / l, a[2] / l];
 };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
 function lookAt(eye, up) {
   const z = norm(eye);
   const x = norm(cross(up, z));
   const y = cross(z, x);
-  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+  return new Float32Array([
+    x[0],
+    y[0],
+    z[0],
+    0,
+    x[1],
+    y[1],
+    z[1],
+    0,
+    x[2],
+    y[2],
+    z[2],
+    0,
+    -dot(x, eye),
+    -dot(y, eye),
+    -dot(z, eye),
+    1,
+  ]);
 }
 function perspective(fov, aspect, near, far) {
   const f = 1 / Math.tan(fov / 2);
@@ -334,39 +415,49 @@ function perspective(fov, aspect, near, far) {
 }
 function mul(a, b) {
   const o = new Float32Array(16);
-  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  for (let c = 0; c < 4; c++)
+    for (let r = 0; r < 4; r++)
+      o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
   return o;
 }
+
 let colorCtx = null;
+/** Any CSS colour to 0..1 RGB. */
 function rgb(css, fallback) {
   if (!css || !css.trim()) return fallback;
-  colorCtx = colorCtx || document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  colorCtx = colorCtx || document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   if (!colorCtx) return fallback;
   colorCtx.clearRect(0, 0, 1, 1);
-  colorCtx.fillStyle = "#000";
+  colorCtx.fillStyle = '#000';
   colorCtx.fillStyle = css.trim();
   colorCtx.fillRect(0, 0, 1, 1);
   const d = colorCtx.getImageData(0, 0, 1, 1).data;
   return [d[0] / 255, d[1] / 255, d[2] / 255];
 }
 const luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+
+/* ------------------------------------------------------------------ */
+/* Target: the number, as points                                        */
+/* ------------------------------------------------------------------ */
+
+/** Points inside the glyphs, scaled so the longer side is 1 and centred, plus width / height. */
 function glyphPoints(text, font) {
-  const c = document.createElement("canvas");
+  const c = document.createElement('canvas');
   const H = 280;
-  const ctx = c.getContext("2d", { willReadFrequently: true });
+  const ctx = c.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   const f = `700 ${Math.round(H * 0.8)}px ${font}`;
-  const tick = text === "✓";
+  const tick = text === '✓';
   ctx.font = f;
   const w = tick ? H : Math.ceil(ctx.measureText(text).width) + 24;
   c.width = Math.min(4096, Math.max(40, w));
   c.height = H;
-  ctx.fillStyle = "#fff";
-  ctx.strokeStyle = "#fff";
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#fff';
   if (tick) {
     ctx.lineWidth = H * 0.13;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.beginPath();
     ctx.moveTo(c.width * 0.16, H * 0.52);
     ctx.lineTo(c.width * 0.4, H * 0.76);
@@ -374,12 +465,15 @@ function glyphPoints(text, font) {
     ctx.stroke();
   } else {
     ctx.font = f;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillText(text, c.width / 2, H * 0.53);
   }
   const data = ctx.getImageData(0, 0, c.width, H).data;
-  let minX = c.width, maxX = 0, minY = H, maxY = 0;
+  let minX = c.width,
+    maxX = 0,
+    minY = H,
+    maxY = 0;
   const xs = [];
   const es = [];
   const at = (x, y) => x >= 0 && y >= 0 && x < c.width && y < H && data[(y * c.width + x) * 4 + 3] > 140;
@@ -396,7 +490,8 @@ function glyphPoints(text, font) {
     }
   }
   if (!xs.length) return null;
-  const bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
+  const bw = Math.max(1, maxX - minX),
+    bh = Math.max(1, maxY - minY);
   const s = Math.max(bw, bh);
   const map = (src) => {
     const out = new Float32Array(src.length);
@@ -408,16 +503,24 @@ function glyphPoints(text, font) {
   };
   return { pts: map(xs), edges: map(es), aspect: bw / bh };
 }
+
+/* ------------------------------------------------------------------ */
+/* Engine                                                               */
+/* ------------------------------------------------------------------ */
+
 function compile(gl, vs, fs) {
   const p = gl.createProgram();
   if (!p) return null;
-  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+  for (const [type, src] of [
+    [gl.VERTEX_SHADER, vs],
+    [gl.FRAGMENT_SHADER, fs],
+  ]) {
     const s = gl.createShader(type);
     if (!s) return null;
     gl.shaderSource(s, src);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.warn("WaitlistHero shader:", gl.getShaderInfoLog(s));
+      console.warn('WaitlistHero shader:', gl.getShaderInfoLog(s));
       return null;
     }
     gl.attachShader(p, s);
@@ -425,36 +528,47 @@ function compile(gl, vs, fs) {
   }
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-    console.warn("WaitlistHero link:", gl.getProgramInfoLog(p));
+    console.warn('WaitlistHero link:', gl.getProgramInfoLog(p));
     return null;
   }
-  const loc = /* @__PURE__ */ new Map();
+  const loc = new Map();
   return {
     p,
     u: (name) => {
       if (!loc.has(name)) loc.set(name, gl.getUniformLocation(p, name));
       return loc.get(name) ?? null;
-    }
+    },
   };
 }
+
+/** True when this browser can run the particle renderer (WebGL2 with float render targets). */
 function webglReady() {
   try {
-    const gl = document.createElement("canvas").getContext("webgl2");
+    const gl = document.createElement('canvas').getContext('webgl2');
     if (!gl) return false;
-    const ok = !!(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"));
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    const ok = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
     return ok;
   } catch {
     return false;
   }
 }
+
 function createEngine(canvas) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: "high-performance" });
+  const gl = canvas.getContext('webgl2', {
+    antialias: false,
+    alpha: false,
+    depth: false,
+    stencil: false,
+    premultipliedAlpha: false,
+    powerPreference: 'high-performance',
+  });
   if (!gl) return null;
-  const full = gl.getExtension("EXT_color_buffer_float");
-  const half = full ? null : gl.getExtension("EXT_color_buffer_half_float");
+  const full = gl.getExtension('EXT_color_buffer_float');
+  const half = full ? null : gl.getExtension('EXT_color_buffer_half_float');
   if (!full && !half) return null;
   const SIM_FMT = full ? gl.RGBA32F : gl.RGBA16F;
+
   const sim0 = compile(gl, FULL_VS, SIM_FS);
   const draw0 = compile(gl, DRAW_VS, DRAW_FS);
   const pre0 = compile(gl, FULL_VS, PRE_FS);
@@ -463,11 +577,12 @@ function createEngine(canvas) {
   if (!sim0 || !draw0 || !pre0 || !blur0 || !comp0) return null;
   const P = { sim: sim0, draw: draw0, pre: pre0, blur: blur0, comp: comp0 };
   const vao = gl.createVertexArray();
-  const textures = /* @__PURE__ */ new Set();
-  const fbos = /* @__PURE__ */ new Set();
+
+  const textures = new Set();
+  const fbos = new Set();
   const tex = (w, h, ifmt, data, linear = false) => {
     const t = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, gl.RGBA, gl.FLOAT, data);
     const f = linear ? gl.LINEAR : gl.NEAREST;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f);
@@ -495,13 +610,16 @@ function createEngine(canvas) {
       fbos.delete(f);
     });
   };
+
+  // ---- state -------------------------------------------------------------
   let params = null;
-  let key = "";
+  let key = '';
   let side = 0;
   let total = 0;
   let ping = 0;
   let sim = null;
-  let W = 0, H = 0;
+  let W = 0,
+    H = 0;
   let rt = null;
   let targetPts = null;
   let targetOn = false;
@@ -516,15 +634,28 @@ function createEngine(canvas) {
   let frameAvg = 1 / 60;
   let frames = 0;
   const ptr = { x: 0, y: 0, tx: 0, ty: 0, active: 0, target: 0, world: [0, 0, 0], wvel: [0, 0, 0] };
-  const cam = { yaw: 0, pitch: 0, shift: 0, dist: 5.4, fov: 0.66, aspect: 1, view: new Float32Array(16), pv: new Float32Array(16), eye: [0, 0, 5], hh: 1 };
+  const cam = {
+    yaw: 0,
+    pitch: 0,
+    shift: 0,
+    dist: 5.4,
+    fov: 0.66,
+    aspect: 1,
+    view: new Float32Array(16),
+    pv: new Float32Array(16),
+    eye: [0, 0, 5],
+    hh: 1,
+  };
   let shock = { o: [0, 0, 0], age: 99, amp: 0 };
   let scrollV = 0;
   let scrollTarget = 0;
+
   const uploadTarget = () => {
     if (!sim) return;
     const data = new Float32Array(total * 4);
     if (targetPts && targetOn) {
       const n = targetPts.pts.length / 2;
+      // Fit the number in the middle of the frame: wide on desktop, narrower on phones.
       const hw = cam.hh * cam.aspect;
       const a = targetPts.aspect;
       const fill = cam.aspect < 0.8 ? 0.86 : 0.64;
@@ -533,11 +664,12 @@ function createEngine(canvas) {
       const ne = edges.length / 2;
       for (let i = 0; i < total; i++) {
         if (Math.random() > 0.62) continue;
+        // A third of the points trace the outline, so the digits stay crisp.
         const fromEdge = ne > 0 && Math.random() < 0.34;
         const src = fromEdge ? edges : targetPts.pts;
         const j = Math.floor(Math.random() * (fromEdge ? ne : n)) * 2;
-        data[i * 4] = (src[j] + (Math.random() - 0.5) * 4e-3) * S;
-        data[i * 4 + 1] = (src[j + 1] + (Math.random() - 0.5) * 4e-3) * S - cam.hh * 0.04;
+        data[i * 4] = (src[j] + (Math.random() - 0.5) * 0.004) * S;
+        data[i * 4 + 1] = (src[j + 1] + (Math.random() - 0.5) * 0.004) * S - cam.hh * 0.04;
         data[i * 4 + 2] = (Math.random() - 0.5) * 0.14;
         data[i * 4 + 3] = 1;
       }
@@ -545,6 +677,7 @@ function createEngine(canvas) {
     gl.bindTexture(gl.TEXTURE_2D, sim.target);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, side, side, gl.RGBA, gl.FLOAT, data);
   };
+
   const alloc = (count) => {
     if (sim) drop([...sim.pos, ...sim.vel, sim.seed, sim.target], sim.fb);
     side = Math.ceil(Math.sqrt(count));
@@ -553,7 +686,10 @@ function createEngine(canvas) {
     const pos = new Float32Array(total * 4);
     for (let i = 0; i < total; i++) {
       for (let k = 0; k < 4; k++) seeds[i * 4 + k] = Math.random();
-      const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = 3.2 + Math.random() * 3.5;
+      // Start on a wide shell so the cloud gathers itself on load.
+      const u = Math.random() * 2 - 1,
+        a = Math.random() * Math.PI * 2,
+        r = 3.2 + Math.random() * 3.5;
       const q = Math.sqrt(1 - u * u);
       pos[i * 4] = Math.cos(a) * q * r;
       pos[i * 4 + 1] = u * r;
@@ -561,12 +697,21 @@ function createEngine(canvas) {
       pos[i * 4 + 3] = 1;
     }
     const zero = new Float32Array(total * 4);
-    const p0 = tex(side, side, SIM_FMT, pos), p1 = tex(side, side, SIM_FMT, pos);
-    const v0 = tex(side, side, SIM_FMT, zero), v1 = tex(side, side, SIM_FMT, zero);
-    sim = { pos: [p0, p1], vel: [v0, v1], fb: [fbo(p0, v0), fbo(p1, v1)], seed: tex(side, side, gl.RGBA32F, seeds), target: tex(side, side, gl.RGBA32F, zero) };
+    const p0 = tex(side, side, SIM_FMT, pos),
+      p1 = tex(side, side, SIM_FMT, pos);
+    const v0 = tex(side, side, SIM_FMT, zero),
+      v1 = tex(side, side, SIM_FMT, zero);
+    sim = {
+      pos: [p0, p1],
+      vel: [v0, v1],
+      fb: [fbo(p0, v0), fbo(p1, v1)],
+      seed: tex(side, side, gl.RGBA32F, seeds),
+      target: tex(side, side, gl.RGBA32F, zero),
+    };
     ping = 0;
     uploadTarget();
   };
+
   const allocRt = () => {
     if (rt) drop([rt.scene, ...rt.t], [rt.sceneFb, ...rt.f]);
     const scene = tex(W, H, gl.RGBA16F, null, true);
@@ -575,6 +720,7 @@ function createEngine(canvas) {
     const t = sizes.map(([w, h]) => tex(w, h, gl.RGBA16F, null, true));
     rt = { scene, sceneFb: fbo(scene), t, f: t.map((x) => fbo(x)), sizes };
   };
+
   const updateCamera = (t) => {
     const aspect = W / Math.max(1, H);
     cam.aspect = aspect;
@@ -583,16 +729,23 @@ function createEngine(canvas) {
     const drift = params && !params.reduced ? Math.sin(t * 0.07) * 0.12 : 0;
     const yaw = cam.yaw + drift;
     const pitch = cam.pitch + 0.06;
-    const eye = [Math.sin(yaw) * Math.cos(pitch) * cam.dist, Math.sin(pitch) * cam.dist, Math.cos(yaw) * Math.cos(pitch) * cam.dist];
+    const eye = [
+      Math.sin(yaw) * Math.cos(pitch) * cam.dist,
+      Math.sin(pitch) * cam.dist,
+      Math.cos(yaw) * Math.cos(pitch) * cam.dist,
+    ];
     cam.eye = eye;
     cam.view = lookAt(eye, [0, 1, 0]);
     cam.pv = mul(perspective(cam.fov, aspect, 0.1, 60), cam.view);
     cam.shift = (aspect > 1.25 ? 0.16 : 0) * (1 - form);
   };
+
+  /** Ray from the camera through a point in normalised device space. */
   const ray = (nx, ny) => {
     const v = cam.view;
     const th = Math.tan(cam.fov / 2);
-    const x = (nx - cam.shift) * th * cam.aspect, y = ny * th;
+    const x = (nx - cam.shift) * th * cam.aspect,
+      y = ny * th;
     const d = norm([v[0] * x + v[1] * y - v[2], v[4] * x + v[5] * y - v[6], v[8] * x + v[9] * y - v[10]]);
     return [cam.eye, d];
   };
@@ -602,11 +755,14 @@ function createEngine(canvas) {
     const t = -dot(o, n) / (dot(d, n) || -1);
     return [o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t];
   };
+
   const fullDraw = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+
   const step = (dt) => {
     if (!sim || !params) return;
     const p = params;
-    const read = ping, write = 1 - ping;
+    const read = ping,
+      write = 1 - ping;
     gl.bindFramebuffer(gl.FRAMEBUFFER, sim.fb[write]);
     gl.viewport(0, 0, side, side);
     gl.disable(gl.BLEND);
@@ -614,37 +770,39 @@ function createEngine(canvas) {
     const u = P.sim.u;
     [sim.pos[read], sim.vel[read], sim.seed, sim.target].forEach((t, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     });
-    gl.uniform1i(u("uPos"), 0);
-    gl.uniform1i(u("uVel"), 1);
-    gl.uniform1i(u("uSeed"), 2);
-    gl.uniform1i(u("uTarget"), 3);
-    gl.uniform2f(u("uGrid"), side, side);
-    gl.uniform1f(u("uTime"), simTime);
-    gl.uniform1f(u("uDt"), dt);
-    gl.uniform1f(u("uMode"), p.mode);
-    gl.uniform1f(u("uTurb"), p.turb);
-    gl.uniform1f(u("uK"), 30 + (6 - 30) * p.inertia);
-    gl.uniform1f(u("uC"), 8.5 + (2.3 - 8.5) * p.inertia);
-    gl.uniform1f(u("uForm"), form);
-    gl.uniform1f(u("uScroll"), scrollV);
+    gl.uniform1i(u('uPos'), 0);
+    gl.uniform1i(u('uVel'), 1);
+    gl.uniform1i(u('uSeed'), 2);
+    gl.uniform1i(u('uTarget'), 3);
+    gl.uniform2f(u('uGrid'), side, side);
+    gl.uniform1f(u('uTime'), simTime);
+    gl.uniform1f(u('uDt'), dt);
+    gl.uniform1f(u('uMode'), p.mode);
+    gl.uniform1f(u('uTurb'), p.turb);
+    gl.uniform1f(u('uK'), 30 + (6 - 30) * p.inertia);
+    gl.uniform1f(u('uC'), 8.5 + (2.3 - 8.5) * p.inertia);
+    gl.uniform1f(u('uForm'), form);
+    gl.uniform1f(u('uScroll'), scrollV);
     const [o, d] = ray(ptr.x, ptr.y);
-    gl.uniform3f(u("uRayO"), o[0], o[1], o[2]);
-    gl.uniform3f(u("uRayD"), d[0], d[1], d[2]);
-    gl.uniform1f(u("uPRad"), 0.12 + p.pRad * 0.42);
-    gl.uniform1f(u("uPForce"), p.pForce * ptr.active);
-    gl.uniform3f(u("uPVel"), ptr.wvel[0] * ptr.active, ptr.wvel[1] * ptr.active, ptr.wvel[2] * ptr.active);
-    gl.uniform4f(u("uShock"), shock.o[0], shock.o[1], shock.o[2], shock.age);
-    gl.uniform1f(u("uShockAmp"), shock.age < 2.4 ? shock.amp * (1 - shock.age / 2.4) : 0);
+    gl.uniform3f(u('uRayO'), o[0], o[1], o[2]);
+    gl.uniform3f(u('uRayD'), d[0], d[1], d[2]);
+    gl.uniform1f(u('uPRad'), 0.12 + p.pRad * 0.42);
+    gl.uniform1f(u('uPForce'), p.pForce * ptr.active);
+    gl.uniform3f(u('uPVel'), ptr.wvel[0] * ptr.active, ptr.wvel[1] * ptr.active, ptr.wvel[2] * ptr.active);
+    gl.uniform4f(u('uShock'), shock.o[0], shock.o[1], shock.o[2], shock.age);
+    gl.uniform1f(u('uShockAmp'), shock.age < 2.4 ? shock.amp * (1 - shock.age / 2.4) : 0);
     gl.bindVertexArray(vao);
     fullDraw();
     ping = write;
   };
+
   const render = () => {
     if (!sim || !rt || !params) return;
     const p = params;
     const light = luma(p.bg) > 0.5;
+    // 1. particles into the HDR scene buffer (additive: colour in rgb, coverage in alpha)
     gl.bindFramebuffer(gl.FRAMEBUFFER, rt.sceneFb);
     gl.viewport(0, 0, W, H);
     gl.clearColor(0, 0, 0, 0);
@@ -655,28 +813,31 @@ function createEngine(canvas) {
     let u = P.draw.u;
     [sim.pos[ping], sim.vel[ping], sim.seed].forEach((t, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     });
-    gl.uniform1i(u("uPos"), 0);
-    gl.uniform1i(u("uVel"), 1);
-    gl.uniform1i(u("uSeed"), 2);
-    gl.uniform1i(u("uSide"), side);
-    gl.uniformMatrix4fv(u("uPV"), false, cam.pv);
-    gl.uniformMatrix4fv(u("uView"), false, cam.view);
-    gl.uniform1f(u("uShift"), cam.shift);
-    gl.uniform1f(u("uScale"), H / (2 * Math.tan(cam.fov / 2)));
-    gl.uniform1f(u("uSize"), 0.0105 * p.size * Math.sqrt(cam.dist / 5.4));
-    gl.uniform1f(u("uDof"), p.depth * (1 - form * 0.55));
-    gl.uniform1f(u("uFocus"), cam.dist);
-    gl.uniform3f(u("uC1"), p.c1[0], p.c1[1], p.c1[2]);
-    gl.uniform3f(u("uC2"), p.c2[0], p.c2[1], p.c2[2]);
-    const density = drawCount * 1e-5 / Math.max(0.3, W * H / 14e5);
-    gl.uniform1f(u("uGain"), (light ? 0.7 : 0.4) / Math.max(0.6, Math.sqrt(density)));
-    gl.uniform1f(u("uLight"), light ? 1 : 0);
-    gl.uniform1f(u("uRim"), p.deco ? 1 : 0);
+    gl.uniform1i(u('uPos'), 0);
+    gl.uniform1i(u('uVel'), 1);
+    gl.uniform1i(u('uSeed'), 2);
+    gl.uniform1i(u('uSide'), side);
+    gl.uniformMatrix4fv(u('uPV'), false, cam.pv);
+    gl.uniformMatrix4fv(u('uView'), false, cam.view);
+    gl.uniform1f(u('uShift'), cam.shift);
+    gl.uniform1f(u('uScale'), H / (2 * Math.tan(cam.fov / 2)));
+    gl.uniform1f(u('uSize'), 0.0105 * p.size * Math.sqrt(cam.dist / 5.4));
+    gl.uniform1f(u('uDof'), p.depth * (1 - form * 0.55));
+    gl.uniform1f(u('uFocus'), cam.dist);
+    gl.uniform3f(u('uC1'), p.c1[0], p.c1[1], p.c1[2]);
+    gl.uniform3f(u('uC2'), p.c2[0], p.c2[1], p.c2[2]);
+    // Keep brightness steady whatever the count and screen size.
+    const density = (drawCount * 0.00001) / Math.max(0.3, (W * H) / 1.4e6);
+    gl.uniform1f(u('uGain'), (light ? 0.7 : 0.4) / Math.max(0.6, Math.sqrt(density)));
+    gl.uniform1f(u('uLight'), light ? 1 : 0);
+    gl.uniform1f(u('uRim'), p.deco ? 1 : 0);
     gl.bindVertexArray(vao);
     gl.drawArrays(gl.POINTS, 0, drawCount);
     gl.disable(gl.BLEND);
+
+    // 2. bloom: bright pass, then two blurred levels
     const r = rt;
     const pass = (prog, src, dst, setup) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, r.f[dst]);
@@ -684,17 +845,18 @@ function createEngine(canvas) {
       gl.useProgram(prog.p);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, src);
-      gl.uniform1i(prog.u("uTex"), 0);
+      gl.uniform1i(prog.u('uTex'), 0);
       setup(prog.u);
       fullDraw();
     };
     const bloom = p.deco && p.glow > 0;
     if (bloom) {
-      pass(P.pre, r.scene, 0, (u2) => {
-        gl.uniform2f(u2("uTexel"), 1 / W, 1 / H);
-        gl.uniform1f(u2("uLight"), light ? 1 : 0);
+      pass(P.pre, r.scene, 0, (u) => {
+        gl.uniform2f(u('uTexel'), 1 / W, 1 / H);
+        gl.uniform1f(u('uLight'), light ? 1 : 0);
       });
-      const blur = (src, dst, dx, dy) => pass(P.blur, r.t[src], dst, (u2) => gl.uniform2f(u2("uDir"), dx / r.sizes[dst][0], dy / r.sizes[dst][1]));
+      const blur = (src, dst, dx, dy) =>
+        pass(P.blur, r.t[src], dst, (u) => gl.uniform2f(u('uDir'), dx / r.sizes[dst][0], dy / r.sizes[dst][1]));
       blur(0, 1, 1, 0);
       blur(1, 2, 0, 1);
       blur(2, 3, 1, 0);
@@ -702,31 +864,35 @@ function createEngine(canvas) {
       blur(4, 3, 2, 0);
       blur(3, 4, 0, 2);
     }
+
+    // 3. composite to the screen
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, W, H);
     gl.useProgram(P.comp.p);
     u = P.comp.u;
     [r.scene, r.t[2], r.t[4]].forEach((t, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     });
-    gl.uniform1i(u("uScene"), 0);
-    gl.uniform1i(u("uB1"), 1);
-    gl.uniform1i(u("uB2"), 2);
-    gl.uniform3f(u("uBg"), p.bg[0], p.bg[1], p.bg[2]);
-    gl.uniform3f(u("uC2"), p.c2[0], p.c2[1], p.c2[2]);
-    gl.uniform2f(u("uRes"), W, H);
-    gl.uniform1f(u("uLight"), light ? 1 : 0);
-    gl.uniform1f(u("uGlow"), bloom ? p.glow : 0);
-    gl.uniform1f(u("uGrain"), p.deco ? p.grain : 0);
-    gl.uniform1f(u("uTime"), p.reduced ? 0 : simTime);
-    gl.uniform1f(u("uDeco"), p.deco ? 1 : 0);
-    gl.uniform1f(u("uShift"), cam.shift);
+    gl.uniform1i(u('uScene'), 0);
+    gl.uniform1i(u('uB1'), 1);
+    gl.uniform1i(u('uB2'), 2);
+    gl.uniform3f(u('uBg'), p.bg[0], p.bg[1], p.bg[2]);
+    gl.uniform3f(u('uC2'), p.c2[0], p.c2[1], p.c2[2]);
+    gl.uniform2f(u('uRes'), W, H);
+    gl.uniform1f(u('uLight'), light ? 1 : 0);
+    gl.uniform1f(u('uGlow'), bloom ? p.glow : 0);
+    gl.uniform1f(u('uGrain'), p.deco ? p.grain : 0);
+    gl.uniform1f(u('uTime'), p.reduced ? 0 : simTime);
+    gl.uniform1f(u('uDeco'), p.deco ? 1 : 0);
+    gl.uniform1f(u('uShift'), cam.shift);
     fullDraw();
     frames++;
-    canvas.dataset.frames = String(frames);
+    canvas.dataset['frames'] = String(frames);
   };
+
   const follow = (dt) => {
+    // Pointer, camera and scroll follow on damped springs, so nothing moves linearly.
     const k = 1 - Math.exp(-dt * 9);
     ptr.x += (ptr.tx - ptr.x) * k;
     ptr.y += (ptr.ty - ptr.y) * k;
@@ -735,7 +901,7 @@ function createEngine(canvas) {
     const inv = 1 / Math.max(dt, 1 / 120);
     for (let i = 0; i < 3; i++) {
       const v = clamp((world[i] - ptr.world[i]) * inv, -6, 6);
-      ptr.wvel[i] += (v - ptr.wvel[i]) * (1 - Math.exp(-dt * 12));
+      ptr.wvel[i] = ptr.wvel[i] + (v - ptr.wvel[i]) * (1 - Math.exp(-dt * 12));
     }
     ptr.world = world;
     const ck = 1 - Math.exp(-dt * 2.4);
@@ -746,8 +912,9 @@ function createEngine(canvas) {
     scrollTarget *= Math.exp(-dt * 3);
     shock.age += dt;
   };
+
   const adapt = (dt) => {
-    if (!params || params.quality !== "auto") return;
+    if (!params || params.quality !== 'auto') return;
     frameAvg = frameAvg * 0.95 + dt * 0.05;
     if (frames > 120 && frames % 90 === 0 && frameAvg > 1 / 40 && renderScale > 0.55) {
       renderScale *= 0.85;
@@ -756,10 +923,11 @@ function createEngine(canvas) {
       resize();
     }
   };
+
   const tick = (now) => {
     raf = 0;
     if (!params) return;
-    const dt = Math.min(1 / 30, last ? (now - last) / 1e3 : 1 / 60);
+    const dt = Math.min(1 / 30, last ? (now - last) / 1000 : 1 / 60);
     last = now;
     const rate = 0.55 * params.formSpeed;
     form = targetOn ? Math.min(1, form + dt * rate) : Math.max(0, form - dt * rate * 1.6);
@@ -771,10 +939,13 @@ function createEngine(canvas) {
     adapt(dt);
     loop();
   };
+
   const loop = () => {
     if (raf || !params || params.paused || params.reduced || !onScreen || document.hidden) return;
     raf = requestAnimationFrame(tick);
   };
+
+  /** Run the simulation without drawing in between, for still frames. */
   const settle = (steps) => {
     if (!params) return;
     form = targetOn ? 1 : 0;
@@ -782,12 +953,14 @@ function createEngine(canvas) {
     for (let i = 0; i < steps; i++) step(1 / 30);
     render();
   };
+
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
-    const q = params?.quality ?? "auto";
-    const cap = q === "high" ? 2 : q === "low" ? 1 : 1.5;
-    const dpr = Math.min(window.devicePixelRatio || 1, cap) * (q === "auto" ? renderScale : 1);
-    const w = Math.max(1, Math.round(rect.width * dpr)), h = Math.max(1, Math.round(rect.height * dpr));
+    const q = params?.quality ?? 'auto';
+    const cap = q === 'high' ? 2 : q === 'low' ? 1 : 1.5;
+    const dpr = Math.min(window.devicePixelRatio || 1, cap) * (q === 'auto' ? renderScale : 1);
+    const w = Math.max(1, Math.round(rect.width * dpr)),
+      h = Math.max(1, Math.round(rect.height * dpr));
     if (w === W && h === H && rt) return false;
     W = w;
     H = h;
@@ -798,6 +971,7 @@ function createEngine(canvas) {
     if (targetOn) uploadTarget();
     return true;
   };
+
   return {
     set(p) {
       const next = JSON.stringify(p);
@@ -812,7 +986,7 @@ function createEngine(canvas) {
         countScale = 1;
         W = 0;
       }
-      drawCount = Math.min(total, Math.floor(p.count * (p.quality === "low" ? 0.5 : 1) * countScale));
+      drawCount = Math.min(total, Math.floor(p.count * (p.quality === 'low' ? 0.5 : 1) * countScale));
       resize();
       if (p.reduced) settle(fresh ? 260 : 40);
       else if (p.paused) {
@@ -843,7 +1017,7 @@ function createEngine(canvas) {
       shock = { o: onPlane(x, y), age: 0, amp: 1 };
     },
     scroll(dy) {
-      scrollTarget = clamp(scrollTarget + dy * 4e-3, -1.5, 1.5);
+      scrollTarget = clamp(scrollTarget + dy * 0.004, -1.5, 1.5);
     },
     visible(v) {
       onScreen = v;
@@ -866,51 +1040,62 @@ function createEngine(canvas) {
       fbos.forEach((f) => gl.deleteFramebuffer(f));
       Object.values(P).forEach((p) => gl.deleteProgram(p.p));
       gl.deleteVertexArray(vao);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
       params = null;
       sim = null;
       rt = null;
-    }
+    },
   };
 }
+
+/* ------------------------------------------------------------------ */
+/* Fallback: a still cloud drawn with the 2D canvas                     */
+/* ------------------------------------------------------------------ */
+
 function drawFallback(canvas, p, text, font) {
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const rect = canvas.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.max(1, Math.round(rect.width * dpr));
   canvas.height = Math.max(1, Math.round(rect.height * dpr));
-  const W = canvas.width, H = canvas.height;
+  const W = canvas.width,
+    H = canvas.height;
   const css = (c, a = 1) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a})`;
   ctx.fillStyle = css(p.bg);
   ctx.fillRect(0, 0, W, H);
   const light = luma(p.bg) > 0.5;
-  const cx = W * (W / H > 1.25 && !text ? 0.58 : 0.5), cy = H * 0.5;
+  const cx = W * (W / H > 1.25 && !text ? 0.58 : 0.5),
+    cy = H * 0.5;
   const R = Math.min(W * 0.42, H * 0.42);
   const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.4);
   g.addColorStop(0, css(p.c2, light ? 0.06 : 0.12));
   g.addColorStop(1, css(p.c2, 0));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+  ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
   let seed = 7;
-  const rnd = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;
-  for (let i = 0; i < 5e3; i++) {
-    const r = Math.pow(rnd(), 0.55), a = rnd() * Math.PI * 2 + r * 1.8, u = rnd() * 2 - 1;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  for (let i = 0; i < 5000; i++) {
+    const r = Math.pow(rnd(), 0.55),
+      a = rnd() * Math.PI * 2 + r * 1.8,
+      u = rnd() * 2 - 1;
     const q = Math.sqrt(1 - u * u);
-    const x = Math.cos(a) * q * r, y = u * r * 0.58, z = Math.sin(a) * q * r;
+    const x = Math.cos(a) * q * r,
+      y = u * r * 0.58,
+      z = Math.sin(a) * q * r;
     const s = 1 / (1.8 - z * 0.6);
     ctx.fillStyle = css(rnd() < 0.1 ? p.c2 : p.c1, (text ? 0.25 : 0.75) * s);
     ctx.beginPath();
     ctx.arc(cx + x * R * s, cy + y * R * s, Math.max(0.6, 1.5 * s * dpr * p.size), 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.globalCompositeOperation = "source-over";
+  ctx.globalCompositeOperation = 'source-over';
   if (text) {
-    const size = Math.min(W * 0.8 / Math.max(2, text.length * 0.6), H * 0.3);
+    const size = Math.min((W * 0.8) / Math.max(2, text.length * 0.6), H * 0.3);
     ctx.font = `700 ${size}px ${font}`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.shadowColor = css(p.c2, 0.6);
     ctx.shadowBlur = size * 0.25;
     ctx.fillStyle = css(p.c1);
@@ -918,31 +1103,36 @@ function drawFallback(canvas, p, text, font) {
     ctx.shadowBlur = 0;
   }
 }
-function WaitlistHero({
-  eyebrow = "Sample waitlist",
-  title = "Get in before the doors open.",
-  text = "Leave your email and we will hold your place in line. One message when it is your turn.",
-  points = ["One email when your turn comes", "No card needed", "Leave with one click"],
-  label = "Email address",
-  placeholder = "you@example.com",
-  buttonLabel = "Join the waitlist",
-  loadingLabel = "Saving your place…",
-  retryLabel = "Try again",
-  note = "We only use it to tell you when you are in.",
-  invalidText = "Enter an email address like name@example.com.",
-  errorText = "We could not save your place. Check your connection and try again.",
+
+/* ------------------------------------------------------------------ */
+/* Component                                                            */
+/* ------------------------------------------------------------------ */
+
+export default function WaitlistHero({
+  eyebrow = 'Sample waitlist',
+  title = 'Get in before the doors open.',
+  text = 'Leave your email and we will hold your place in line. One message when it is your turn.',
+  points = ['One email when your turn comes', 'No card needed', 'Leave with one click'],
+  label = 'Email address',
+  placeholder = 'you@example.com',
+  buttonLabel = 'Join the waitlist',
+  loadingLabel = 'Saving your place…',
+  retryLabel = 'Try again',
+  note = 'We only use it to tell you when you are in.',
+  invalidText = 'Enter an email address like name@example.com.',
+  errorText = 'We could not save your place. Check your connection and try again.',
   onJoin,
   status,
   position,
   email,
   samplePosition = 1284,
-  sampleResult = "success",
-  ticketTitle = "Early access",
-  ticketText = "Keep this number. We will email you when it comes up.",
-  noNumberText = "Your number will arrive by email.",
-  stubLabel = "Admit one",
-  locale = "en-US",
-  preset = "stardust",
+  sampleResult = 'success',
+  ticketTitle = 'Early access',
+  ticketText = 'Keep this number. We will email you when it comes up.',
+  noNumberText = 'Your number will arrive by email.',
+  stubLabel = 'Admit one',
+  locale = 'en-US',
+  preset = 'stardust',
   shape,
   count,
   particleSize,
@@ -957,26 +1147,26 @@ function WaitlistHero({
   formSpeed,
   glow,
   grain,
-  quality = "auto",
+  quality = 'auto',
   paused = false,
   height,
   theme,
   accent,
-  decoration = "default",
-  className = ""
+  decoration = 'default',
+  className = '',
 }) {
   const uid = useId();
-  const titleId = uid + "-title";
-  const fieldId = uid + "-email";
-  const msgId = uid + "-msg";
-  const [value, setValue] = useState("");
-  const [local, setLocal] = useState("idle");
-  const [localPos, setLocalPos] = useState(void 0);
-  const [joined, setJoined] = useState("");
+  const titleId = uid + '-title';
+  const fieldId = uid + '-email';
+  const msgId = uid + '-msg';
+  const [value, setValue] = useState('');
+  const [local, setLocal] = useState('idle');
+  const [localPos, setLocalPos] = useState(undefined);
+  const [joined, setJoined] = useState('');
   const [sample, setSample] = useState(false);
   const [invalid, setInvalid] = useState(false);
-  const [announce, setAnnounce] = useState("");
-  const [renderer, setRenderer] = useState("none");
+  const [announce, setAnnounce] = useState('');
+  const [renderer, setRenderer] = useState('none');
   const busy = useRef(false);
   const mounted = useRef(false);
   const timer = useRef(0);
@@ -990,20 +1180,23 @@ function WaitlistHero({
   const engine = useRef(null);
   const paramsRef = useRef(null);
   const targetRef = useRef(null);
+
   const state = status ?? local;
-  const controlled = status !== void 0;
+  const controlled = status !== undefined;
   const rawPos = position ?? localPos;
-  const shownPos = rawPos !== void 0 && Number.isFinite(rawPos) ? Math.max(0, Math.round(rawPos)) : void 0;
-  const isSample = sample && position === void 0;
+  const shownPos = rawPos !== undefined && Number.isFinite(rawPos) ? Math.max(0, Math.round(rawPos)) : undefined;
+  const isSample = sample && position === undefined;
   const shownEmail = email ?? joined;
-  const done = state === "success";
-  const loading = state === "loading";
+  const done = state === 'success';
+  const loading = state === 'loading';
+
+  // Resolve the look: your props first, then the preset.
   const pre = WAITLIST_PRESETS[preset] ?? WAITLIST_PRESETS.stardust;
-  const mode = theme === "light" || theme === "dark" ? theme : pre.theme;
+  const mode = theme === 'light' || theme === 'dark' ? theme : pre.theme;
   const pal = pre[mode];
   const look = {
     shape: SHAPES.includes(shape) ? shape : pre.shape,
-    count: Math.round(num(count, pre.count, 1e4, 12e4)),
+    count: Math.round(num(count, pre.count, 10000, 120000)),
     size: num(particleSize, pre.particleSize, 0.4, 3),
     depth: num(depth, pre.depth, 0, 1),
     speed: num(speed, pre.speed, 0, 3),
@@ -1013,11 +1206,13 @@ function WaitlistHero({
     inertia: num(inertia, pre.inertia, 0, 1),
     formSpeed: num(formSpeed, pre.formSpeed, 0.25, 3),
     glow: num(glow, pre.glow, 0, 2),
-    grain: num(grain, pre.grain, 0, 1)
+    grain: num(grain, pre.grain, 0, 1),
   };
+
   const format = (n) => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n);
-  const targetText = done ? shownPos !== void 0 ? "#" + format(shownPos) : "✓" : null;
-  const fontOf = () => titleRef.current ? getComputedStyle(titleRef.current).fontFamily : "system-ui, sans-serif";
+  const targetText = done ? (shownPos !== undefined ? '#' + format(shownPos) : '✓') : null;
+  const fontOf = () => (titleRef.current ? getComputedStyle(titleRef.current).fontFamily : 'system-ui, sans-serif');
+
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -1025,11 +1220,15 @@ function WaitlistHero({
       window.clearTimeout(timer.current);
     };
   }, []);
+
+  // Move focus to what replaced the control the visitor used, so it is never lost.
   useEffect(() => {
-    if (focusAfter.current === "ticket" && done) ticketHeadRef.current?.focus();
-    if (focusAfter.current === "field" && !done) fieldRef.current?.focus();
+    if (focusAfter.current === 'ticket' && done) ticketHeadRef.current?.focus();
+    if (focusAfter.current === 'field' && !done) fieldRef.current?.focus();
     focusAfter.current = null;
   });
+
+  // Read the live colours (your props, the --cg-* theme, then the preset) and hand everything to the renderer.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -1039,9 +1238,9 @@ function WaitlistHero({
       count: look.count,
       size: look.size,
       depth: look.depth,
-      c1: rgb(cs.getPropertyValue("--wl-c1"), [0.85, 0.88, 0.92]),
-      c2: rgb(cs.getPropertyValue("--wl-c2"), [0.3, 0.8, 1]),
-      bg: rgb(cs.getPropertyValue("--wl-bg"), [0.02, 0.02, 0.04]),
+      c1: rgb(cs.getPropertyValue('--wl-c1'), [0.85, 0.88, 0.92]),
+      c2: rgb(cs.getPropertyValue('--wl-c2'), [0.3, 0.8, 1]),
+      bg: rgb(cs.getPropertyValue('--wl-bg'), [0.02, 0.02, 0.04]),
       speed: look.speed,
       turb: look.turb,
       pForce: look.pForce,
@@ -1050,15 +1249,17 @@ function WaitlistHero({
       formSpeed: look.formSpeed,
       glow: look.glow,
       grain: look.grain,
-      quality: quality === "low" || quality === "high" ? quality : "auto",
+      quality: quality === 'low' || quality === 'high' ? quality : 'auto',
       paused: !!paused,
-      deco: decoration !== "none",
-      reduced: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      deco: decoration !== 'none',
+      reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     };
     paramsRef.current = p;
     if (engine.current) engine.current.set(p);
-    else if (renderer === "canvas" && flatRef.current) drawFallback(flatRef.current, p, targetRef.current, fontOf());
+    else if (renderer === 'canvas' && flatRef.current) drawFallback(flatRef.current, p, targetRef.current, fontOf());
   });
+
+  // Start the renderer once, and give the GPU memory back on unmount.
   useEffect(() => {
     const canvas = glRef.current;
     const root = rootRef.current;
@@ -1072,54 +1273,58 @@ function WaitlistHero({
       }
     }
     engine.current = eng;
-    setRenderer(eng ? "webgl" : "canvas");
+    setRenderer(eng ? 'webgl' : 'canvas');
     if (eng && paramsRef.current) eng.set(paramsRef.current);
     const lost = (e) => {
       e.preventDefault();
       engine.current?.destroy();
       engine.current = null;
-      setRenderer("canvas");
+      setRenderer('canvas');
     };
-    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener('webglcontextlost', lost);
     const ro = new ResizeObserver(() => {
       if (engine.current) engine.current.resize();
-      else if (flatRef.current && paramsRef.current) drawFallback(flatRef.current, paramsRef.current, targetRef.current, fontOf());
+      else if (flatRef.current && paramsRef.current)
+        drawFallback(flatRef.current, paramsRef.current, targetRef.current, fontOf());
     });
     ro.observe(root);
-    const io = new IntersectionObserver(([e]) => engine.current?.visible(e.isIntersecting), { rootMargin: "80px" });
+    const io = new IntersectionObserver(([e]) => engine.current?.visible(!!e?.isIntersecting), { rootMargin: '80px' });
     io.observe(root);
     const vis = () => engine.current?.visible(!document.hidden);
-    document.addEventListener("visibilitychange", vis);
+    document.addEventListener('visibilitychange', vis);
     let lastY = window.scrollY;
     const onScroll = () => {
       engine.current?.scroll(window.scrollY - lastY);
       lastY = window.scrollY;
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMq = () => {
       const p = paramsRef.current;
       if (p && engine.current) engine.current.set({ ...p, reduced: mq.matches });
     };
-    mq.addEventListener("change", onMq);
+    mq.addEventListener('change', onMq);
     return () => {
-      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener('webglcontextlost', lost);
       ro.disconnect();
       io.disconnect();
-      document.removeEventListener("visibilitychange", vis);
-      window.removeEventListener("scroll", onScroll);
-      mq.removeEventListener("change", onMq);
+      document.removeEventListener('visibilitychange', vis);
+      window.removeEventListener('scroll', onScroll);
+      mq.removeEventListener('change', onMq);
       engine.current?.destroy();
       engine.current = null;
     };
   }, []);
+
+  // Form the number (or a tick) when the join succeeds; let it go again on reset.
   useEffect(() => {
     targetRef.current = targetText;
     let off = false;
     const apply = () => {
       if (off) return;
       if (engine.current) engine.current.setTarget(targetText, fontOf());
-      else if (renderer === "canvas" && flatRef.current && paramsRef.current) drawFallback(flatRef.current, paramsRef.current, targetText, fontOf());
+      else if (renderer === 'canvas' && flatRef.current && paramsRef.current)
+        drawFallback(flatRef.current, paramsRef.current, targetText, fontOf());
     };
     if (targetText && document.fonts?.ready) document.fonts.ready.then(apply, apply);
     else apply();
@@ -1127,9 +1332,10 @@ function WaitlistHero({
       off = true;
     };
   }, [targetText, renderer]);
+
   const ndc = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
-    return [(e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)];
+    return [((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)];
   };
   const onMove = (e) => {
     const [x, y] = ndc(e);
@@ -1140,18 +1346,22 @@ function WaitlistHero({
     engine.current?.pointer(x, y, false);
   };
   const onDown = (e) => {
-    if (e.target.closest("input, button, a, label, form, [tabindex]")) return;
+    if (e.target.closest('input, button, a, label, form, [tabindex]')) return;
     const [x, y] = ndc(e);
     engine.current?.pointer(x, y, true);
     engine.current?.shock(x, y);
   };
-  const say = (msg) => setAnnounce((prev) => prev === msg ? msg + " " : msg);
-  const sampleJoin = () => new Promise((resolve, reject) => {
-    timer.current = window.setTimeout(() => {
-      if (sampleResult === "error") reject(new Error("Sample error"));
-      else resolve({ position: samplePosition });
-    }, 1100);
-  });
+
+  const say = (msg) => setAnnounce((prev) => (prev === msg ? msg + ' ' : msg));
+
+  const sampleJoin = () =>
+    new Promise((resolve, reject) => {
+      timer.current = window.setTimeout(() => {
+        if (sampleResult === 'error') reject(new Error('Sample error'));
+        else resolve({ position: samplePosition });
+      }, 1100);
+    });
+
   const submit = async (e) => {
     e.preventDefault();
     if (busy.current || loading || done) return;
@@ -1164,63 +1374,71 @@ function WaitlistHero({
     }
     setInvalid(false);
     busy.current = true;
-    setLocal("loading");
+    setLocal('loading');
     say(loadingLabel);
     try {
       const res = onJoin ? await onJoin(addr) : await sampleJoin();
       if (!mounted.current) return;
-      const n = res && typeof res.position === "number" && Number.isFinite(res.position) ? res.position : void 0;
+      const n = res && typeof res.position === 'number' && Number.isFinite(res.position) ? res.position : undefined;
       setLocalPos(n);
       setSample(!onJoin);
       setJoined(addr);
-      setLocal("success");
-      focusAfter.current = "ticket";
-      say(n !== void 0 ? "You are on the list. Your number is " + format(Math.max(0, Math.round(n))) + "." : "You are on the list. " + noNumberText);
+      setLocal('success');
+      focusAfter.current = 'ticket';
+      say(
+        n !== undefined
+          ? 'You are on the list. Your number is ' + format(Math.max(0, Math.round(n))) + '.'
+          : 'You are on the list. ' + noNumberText,
+      );
     } catch {
       if (!mounted.current) return;
-      setLocal("error");
+      setLocal('error');
       say(errorText);
     } finally {
       busy.current = false;
     }
   };
+
   const reset = () => {
-    setLocal("idle");
-    setLocalPos(void 0);
+    setLocal('idle');
+    setLocalPos(undefined);
     setSample(false);
-    setValue("");
-    focusAfter.current = "field";
-    say("Ready for another email.");
+    setValue('');
+    focusAfter.current = 'field';
+    say('Ready for another email.');
   };
-  const message = invalid ? invalidText : state === "error" ? errorText : note;
-  const problem = invalid || state === "error";
+
+  const message = invalid ? invalidText : state === 'error' ? errorText : note;
+  const problem = invalid || state === 'error';
   const vars = {
-    "--wl-c1-prop": accent,
-    "--wl-c1-preset": pal.accent,
-    "--wl-c2-prop": accent2,
-    "--wl-c2-preset": pal.accent2,
-    "--wl-bg-preset": pal.background,
-    "--wl-bg-prop": background,
-    minHeight: height
+    '--wl-c1-prop': accent,
+    '--wl-c1-preset': pal.accent,
+    '--wl-c2-prop': accent2,
+    '--wl-c2-preset': pal.accent2,
+    '--wl-bg-preset': pal.background,
+    '--wl-bg-prop': background,
+    minHeight: height,
   };
-  return <section
-    ref={rootRef}
-    className={C.root + " " + className}
-    data-theme={mode}
-    data-decoration={decoration}
-    data-state={state}
-    data-shape={look.shape}
-    data-renderer={renderer}
-    style={vars}
-    aria-labelledby={titleId}
-    onPointerMove={onMove}
-    onPointerLeave={onLeave}
-    onPointerDown={onDown}
-  >
+
+  return (
+    <section
+      ref={rootRef}
+      className={C.root + ' ' + className}
+      data-theme={mode}
+      data-decoration={decoration}
+      data-state={state}
+      data-shape={look.shape}
+      data-renderer={renderer}
+      style={vars}
+      aria-labelledby={titleId}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      onPointerDown={onDown}
+    >
       <div className={C.stage} aria-hidden="true">
         <div className={C.still} />
-        <canvas ref={glRef} className={C.canvas} hidden={renderer === "canvas"} />
-        {renderer === "canvas" && <canvas ref={flatRef} className={C.canvas} />}
+        <canvas ref={glRef} className={C.canvas} hidden={renderer === 'canvas'} />
+        {renderer === 'canvas' && <canvas ref={flatRef} className={C.canvas} />}
       </div>
       <div className={C.frame}>
         <div className={C.copy}>
@@ -1237,59 +1455,76 @@ function WaitlistHero({
               <label htmlFor={fieldId} className={C.label}>
                 {label}
               </label>
-              <div className={C.pill} data-problem={problem || void 0}>
+              <div className={C.pill} data-problem={problem || undefined}>
                 <input
-    ref={fieldRef}
-    id={fieldId}
-    name="email"
-    type="email"
-    className={C.input}
-    autoComplete="email"
-    inputMode="email"
-    spellCheck={false}
-    placeholder={placeholder}
-    value={value}
-    readOnly={loading}
-    aria-invalid={invalid || void 0}
-    aria-describedby={msgId}
-    onChange={(e) => {
-      setValue(e.target.value);
-      if (invalid) setInvalid(false);
-      if (local === "error") setLocal("idle");
-    }}
-  />
-                <button type="submit" className={C.button} aria-disabled={loading || void 0} data-busy={loading || void 0}>
+                  ref={fieldRef}
+                  id={fieldId}
+                  name="email"
+                  type="email"
+                  className={C.input}
+                  autoComplete="email"
+                  inputMode="email"
+                  spellCheck={false}
+                  placeholder={placeholder}
+                  value={value}
+                  readOnly={loading}
+                  aria-invalid={invalid || undefined}
+                  aria-describedby={msgId}
+                  onChange={(e) => {
+                    setValue(e.target.value);
+                    if (invalid) setInvalid(false);
+                    if (local === 'error') setLocal('idle');
+                  }}
+                />
+                <button
+                  type="submit"
+                  className={C.button}
+                  aria-disabled={loading || undefined}
+                  data-busy={loading || undefined}
+                >
                   <span className={C.spin} aria-hidden="true" />
-                  <span>{loading ? loadingLabel : state === "error" ? retryLabel : buttonLabel}</span>
+                  <span>{loading ? loadingLabel : state === 'error' ? retryLabel : buttonLabel}</span>
                 </button>
               </div>
-              <p id={msgId} className={C.msg} data-problem={problem || void 0}>
-                {problem && <span className={C.bang} aria-hidden="true">
+              <p id={msgId} className={C.msg} data-problem={problem || undefined}>
+                {problem && (
+                  <span className={C.bang} aria-hidden="true">
                     !
-                  </span>}
+                  </span>
+                )}
                 <span>{message}</span>
               </p>
-              {points.length > 0 && <ul className={C.points}>
-                  {points.map((p, i) => <li key={i}>{p}</li>)}
-                </ul>}
+              {points.length > 0 && (
+                <ul className={C.points}>
+                  {points.map((p, i) => (
+                    <li key={i}>{p}</li>
+                  ))}
+                </ul>
+              )}
             </form>
 
             <div className={C.faceDone} inert={!done}>
-              <p className={C.kicker}>{stubLabel + " · " + ticketTitle}</p>
+              <p className={C.kicker}>{stubLabel + ' · ' + ticketTitle}</p>
               <h2 ref={ticketHeadRef} tabIndex={-1} className={C.doneTitle}>
-                {shownPos !== void 0 ? "Your place in line" : "You are on the list"}
-                {shownPos !== void 0 && <span className={C.sr}>{" No. " + format(shownPos)}</span>}
+                {shownPos !== undefined ? 'Your place in line' : 'You are on the list'}
+                {shownPos !== undefined && <span className={C.sr}>{' No. ' + format(shownPos)}</span>}
               </h2>
-              {shownEmail && <p className={C.for}>
+              {shownEmail && (
+                <p className={C.for}>
                   Reserved for <strong>{shownEmail}</strong>
-                </p>}
-              <p className={C.ticketText}>{shownPos !== void 0 ? ticketText : noNumberText}</p>
-              {(isSample || !controlled) && <div className={C.after}>
+                </p>
+              )}
+              <p className={C.ticketText}>{shownPos !== undefined ? ticketText : noNumberText}</p>
+              {(isSample || !controlled) && (
+                <div className={C.after}>
                   {isSample && <span className={C.sample}>Sample number</span>}
-                  {!controlled && <button type="button" className={C.again} onClick={reset}>
+                  {!controlled && (
+                    <button type="button" className={C.again} onClick={reset}>
                       Use a different email
-                    </button>}
-                </div>}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1297,9 +1532,6 @@ function WaitlistHero({
       <p className={C.sr} role="status" aria-live="polite">
         {announce}
       </p>
-    </section>;
+    </section>
+  );
 }
-export {
-  WAITLIST_PRESETS,
-  WaitlistHero as default
-};

@@ -469,7 +469,7 @@ function perspective(fov: number, aspect: number, near: number, far: number) {
 }
 function mul(a: Float32Array, b: Float32Array) {
   const o = new Float32Array(16);
-  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r]! * b[c * 4]! + a[4 + r]! * b[c * 4 + 1]! + a[8 + r]! * b[c * 4 + 2]! + a[12 + r]! * b[c * 4 + 3]!;
   return o;
 }
 
@@ -484,7 +484,7 @@ function rgb(css: string, fallback: Vec3): Vec3 {
   colorCtx.fillStyle = css.trim();
   colorCtx.fillRect(0, 0, 1, 1);
   const d = colorCtx.getImageData(0, 0, 1, 1).data;
-  return [d[0] / 255, d[1] / 255, d[2] / 255];
+  return [d[0]! / 255, d[1]! / 255, d[2]! / 255];
 }
 const luma = (c: Vec3) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 
@@ -525,10 +525,10 @@ function glyphPoints(text: string, font: string): { pts: Float32Array; edges: Fl
   let minX = c.width, maxX = 0, minY = H, maxY = 0;
   const xs: number[] = [];
   const es: number[] = [];
-  const at = (x: number, y: number) => x >= 0 && y >= 0 && x < c.width && y < H && data[(y * c.width + x) * 4 + 3] > 140;
+  const at = (x: number, y: number) => x >= 0 && y >= 0 && x < c.width && y < H && data[(y * c.width + x) * 4 + 3]! > 140;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < c.width; x++) {
-      if (data[(y * c.width + x) * 4 + 3] > 140) {
+      if (data[(y * c.width + x) * 4 + 3]! > 140) {
         xs.push(x, y);
         if (!at(x - 2, y) || !at(x + 2, y) || !at(x, y - 2) || !at(x, y + 2)) es.push(x, y);
         if (x < minX) minX = x;
@@ -544,8 +544,8 @@ function glyphPoints(text: string, font: string): { pts: Float32Array; edges: Fl
   const map = (src: number[]) => {
     const out = new Float32Array(src.length);
     for (let i = 0; i < src.length; i += 2) {
-      out[i] = (src[i] - (minX + bw / 2)) / s;
-      out[i + 1] = -(src[i + 1] - (minY + bh / 2)) / s;
+      out[i] = (src[i]! - (minX + bw / 2)) / s;
+      out[i + 1] = -(src[i + 1]! - (minY + bh / 2)) / s;
     }
     return out;
   };
@@ -656,7 +656,7 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
   const fbos = new Set<WebGLFramebuffer>();
   const tex = (w: number, h: number, ifmt: number, data: Float32Array | null, linear = false) => {
     const t = gl.createTexture()!;
-    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     gl.texImage2D(gl.TEXTURE_2D, 0, ifmt, w, h, 0, gl.RGBA, gl.FLOAT, data);
     const f = linear ? gl.LINEAR : gl.NEAREST;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f);
@@ -730,8 +730,8 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
         const fromEdge = ne > 0 && Math.random() < 0.34;
         const src = fromEdge ? edges : targetPts.pts;
         const j = Math.floor(Math.random() * (fromEdge ? ne : n)) * 2;
-        data[i * 4] = (src[j] + (Math.random() - 0.5) * 0.004) * S;
-        data[i * 4 + 1] = (src[j + 1] + (Math.random() - 0.5) * 0.004) * S - cam.hh * 0.04;
+        data[i * 4] = (src[j]! + (Math.random() - 0.5) * 0.004) * S;
+        data[i * 4 + 1] = (src[j + 1]! + (Math.random() - 0.5) * 0.004) * S - cam.hh * 0.04;
         data[i * 4 + 2] = (Math.random() - 0.5) * 0.14;
         data[i * 4 + 3] = 1;
       }
@@ -793,7 +793,7 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     const v = cam.view;
     const th = Math.tan(cam.fov / 2);
     const x = (nx - cam.shift) * th * cam.aspect, y = ny * th;
-    const d = norm([v[0] * x + v[1] * y - v[2], v[4] * x + v[5] * y - v[6], v[8] * x + v[9] * y - v[10]]);
+    const d = norm([v[0]! * x + v[1]! * y - v[2]!, v[4]! * x + v[5]! * y - v[6]!, v[8]! * x + v[9]! * y - v[10]!]);
     return [cam.eye, d];
   };
   const onPlane = (nx: number, ny: number): Vec3 => {
@@ -809,14 +809,14 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     if (!sim || !params) return;
     const p = params;
     const read = ping, write = 1 - ping;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, sim.fb[write]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, sim.fb[write]!);
     gl.viewport(0, 0, side, side);
     gl.disable(gl.BLEND);
     gl.useProgram(P.sim.p);
     const u = P.sim.u;
     [sim.pos[read], sim.vel[read], sim.seed, sim.target].forEach((t, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     });
     gl.uniform1i(u('uPos'), 0);
     gl.uniform1i(u('uVel'), 1);
@@ -859,7 +859,7 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     let u = P.draw.u;
     [sim.pos[ping], sim.vel[ping], sim.seed].forEach((t, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     });
     gl.uniform1i(u('uPos'), 0);
     gl.uniform1i(u('uVel'), 1);
@@ -886,8 +886,8 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     // 2. bloom: bright pass, then two blurred levels
     const r = rt;
     const pass = (prog: Prog, src: WebGLTexture, dst: number, setup: (u: Prog['u']) => void) => {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, r.f[dst]);
-      gl.viewport(0, 0, r.sizes[dst][0], r.sizes[dst][1]);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, r.f[dst]!);
+      gl.viewport(0, 0, r.sizes[dst]![0], r.sizes[dst]![1]);
       gl.useProgram(prog.p);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, src);
@@ -901,7 +901,7 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
         gl.uniform2f(u('uTexel'), 1 / W, 1 / H);
         gl.uniform1f(u('uLight'), light ? 1 : 0);
       });
-      const blur = (src: number, dst: number, dx: number, dy: number) => pass(P.blur, r.t[src], dst, (u) => gl.uniform2f(u('uDir'), dx / r.sizes[dst][0], dy / r.sizes[dst][1]));
+      const blur = (src: number, dst: number, dx: number, dy: number) => pass(P.blur, r.t[src]!, dst, (u) => gl.uniform2f(u('uDir'), dx / r.sizes[dst]![0], dy / r.sizes[dst]![1]));
       blur(0, 1, 1, 0);
       blur(1, 2, 0, 1);
       blur(2, 3, 1, 0);
@@ -917,7 +917,7 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     u = P.comp.u;
     [r.scene, r.t[2], r.t[4]].forEach((t, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.bindTexture(gl.TEXTURE_2D, t ?? null);
     });
     gl.uniform1i(u('uScene'), 0);
     gl.uniform1i(u('uB1'), 1);
@@ -933,7 +933,7 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     gl.uniform1f(u('uShift'), cam.shift);
     fullDraw();
     frames++;
-    canvas.dataset.frames = String(frames);
+    canvas.dataset['frames'] = String(frames);
   };
 
   const follow = (dt: number) => {
@@ -945,8 +945,8 @@ function createEngine(canvas: HTMLCanvasElement): Engine | null {
     const world = onPlane(ptr.x, ptr.y);
     const inv = 1 / Math.max(dt, 1 / 120);
     for (let i = 0; i < 3; i++) {
-      const v = clamp((world[i] - ptr.world[i]) * inv, -6, 6);
-      ptr.wvel[i] += (v - ptr.wvel[i]) * (1 - Math.exp(-dt * 12));
+      const v = clamp((world[i]! - ptr.world[i]!) * inv, -6, 6);
+      ptr.wvel[i] = ptr.wvel[i]! + (v - ptr.wvel[i]!) * (1 - Math.exp(-dt * 12));
     }
     ptr.world = world;
     const ck = 1 - Math.exp(-dt * 2.4);
@@ -1325,7 +1325,7 @@ export default function WaitlistHero({
       else if (flatRef.current && paramsRef.current) drawFallback(flatRef.current, paramsRef.current, targetRef.current, fontOf());
     });
     ro.observe(root);
-    const io = new IntersectionObserver(([e]) => engine.current?.visible(e.isIntersecting), { rootMargin: '80px' });
+    const io = new IntersectionObserver(([e]) => engine.current?.visible(!!e?.isIntersecting), { rootMargin: '80px' });
     io.observe(root);
     const vis = () => engine.current?.visible(!document.hidden);
     document.addEventListener('visibilitychange', vis);
