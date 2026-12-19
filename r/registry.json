@@ -7132,6 +7132,92 @@
       ]
     },
     {
+      "name": "fitness-studio-template",
+      "type": "registry:component",
+      "title": "Fitness Studio Website",
+      "description": "A whole site for a bold fitness studio, with its own sections: a navbar that shows the class on right now, a full-screen hero that plays like a film, a disciplines band, programs with an intensity meter, a weekly class schedule with day tabs, filters, spots left and booking, coaches on cards that turn over, results that count up, monthly or yearly memberships, the space, member quotes and a free-week sign-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/fitness-studio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FitnessStudioTemplate/FitnessStudioTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/FitnessStudioTemplate/FitnessStudioTemplate.jsx"
+        },
+        {
+          "path": "registry/components/FitnessStudioTemplate/FitnessStudioTemplate.css",
+          "type": "registry:file",
+          "target": "@components/FitnessStudioTemplate/FitnessStudioTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "fitness-studio-template-ts",
+      "type": "registry:component",
+      "title": "Fitness Studio Website (TypeScript + CSS)",
+      "description": "A whole site for a bold fitness studio, with its own sections: a navbar that shows the class on right now, a full-screen hero that plays like a film, a disciplines band, programs with an intensity meter, a weekly class schedule with day tabs, filters, spots left and booking, coaches on cards that turn over, results that count up, monthly or yearly memberships, the space, member quotes and a free-week sign-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/fitness-studio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FitnessStudioTemplate/FitnessStudioTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/FitnessStudioTemplate/FitnessStudioTemplate.tsx"
+        },
+        {
+          "path": "registry/components/FitnessStudioTemplate/FitnessStudioTemplate.css",
+          "type": "registry:file",
+          "target": "@components/FitnessStudioTemplate/FitnessStudioTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "fitness-studio-template-tw",
+      "type": "registry:component",
+      "title": "Fitness Studio Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a bold fitness studio, with its own sections: a navbar that shows the class on right now, a full-screen hero that plays like a film, a disciplines band, programs with an intensity meter, a weekly class schedule with day tabs, filters, spots left and booking, coaches on cards that turn over, results that count up, monthly or yearly memberships, the space, member quotes and a free-week sign-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/fitness-studio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FitnessStudioTemplate/FitnessStudioTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/FitnessStudioTemplate/FitnessStudioTemplate.jsx"
+        }
+      ]
+    },
+    {
+      "name": "fitness-studio-template-ts-tw",
+      "type": "registry:component",
+      "title": "Fitness Studio Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a bold fitness studio, with its own sections: a navbar that shows the class on right now, a full-screen hero that plays like a film, a disciplines band, programs with an intensity meter, a weekly class schedule with day tabs, filters, spots left and booking, coaches on cards that turn over, results that count up, monthly or yearly memberships, the space, member quotes and a free-week sign-up.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/fitness-studio-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FitnessStudioTemplate/FitnessStudioTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/FitnessStudioTemplate/FitnessStudioTemplate.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
