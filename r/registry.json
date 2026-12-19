@@ -7218,6 +7218,92 @@
       ]
     },
     {
+      "name": "beauty-salon-template",
+      "type": "registry:component",
+      "title": "Beauty Salon Website",
+      "description": "A whole site for a calm, high-end salon and spa, with its own sections: a navbar with a live open-now note, an editorial hero in arched frames that shows the next free chair, a treatment menu with Hair, Skin, Nails and Spa tabs and prices, a before-and-after slider, a booking desk with artist, day and time slots, the artists, rituals and membership, a lookbook, guest reviews and a gift card you set the amount of.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/beauty-salon-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeautySalonTemplate/BeautySalonTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/BeautySalonTemplate/BeautySalonTemplate.jsx"
+        },
+        {
+          "path": "registry/components/BeautySalonTemplate/BeautySalonTemplate.css",
+          "type": "registry:file",
+          "target": "@components/BeautySalonTemplate/BeautySalonTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "beauty-salon-template-ts",
+      "type": "registry:component",
+      "title": "Beauty Salon Website (TypeScript + CSS)",
+      "description": "A whole site for a calm, high-end salon and spa, with its own sections: a navbar with a live open-now note, an editorial hero in arched frames that shows the next free chair, a treatment menu with Hair, Skin, Nails and Spa tabs and prices, a before-and-after slider, a booking desk with artist, day and time slots, the artists, rituals and membership, a lookbook, guest reviews and a gift card you set the amount of.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/beauty-salon-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeautySalonTemplate/BeautySalonTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/BeautySalonTemplate/BeautySalonTemplate.tsx"
+        },
+        {
+          "path": "registry/components/BeautySalonTemplate/BeautySalonTemplate.css",
+          "type": "registry:file",
+          "target": "@components/BeautySalonTemplate/BeautySalonTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "beauty-salon-template-tw",
+      "type": "registry:component",
+      "title": "Beauty Salon Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a calm, high-end salon and spa, with its own sections: a navbar with a live open-now note, an editorial hero in arched frames that shows the next free chair, a treatment menu with Hair, Skin, Nails and Spa tabs and prices, a before-and-after slider, a booking desk with artist, day and time slots, the artists, rituals and membership, a lookbook, guest reviews and a gift card you set the amount of.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/beauty-salon-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeautySalonTemplate/BeautySalonTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/BeautySalonTemplate/BeautySalonTemplate.jsx"
+        }
+      ]
+    },
+    {
+      "name": "beauty-salon-template-ts-tw",
+      "type": "registry:component",
+      "title": "Beauty Salon Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a calm, high-end salon and spa, with its own sections: a navbar with a live open-now note, an editorial hero in arched frames that shows the next free chair, a treatment menu with Hair, Skin, Nails and Spa tabs and prices, a before-and-after slider, a booking desk with artist, day and time slots, the artists, rituals and membership, a lookbook, guest reviews and a gift card you set the amount of.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/beauty-salon-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BeautySalonTemplate/BeautySalonTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/BeautySalonTemplate/BeautySalonTemplate.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
