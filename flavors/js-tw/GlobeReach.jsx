@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 
 /**
  * GlobeReach — a section with a headline and a dotted globe drawn on a 2D
- * canvas: land is a dense field of dots, the sea a sparse one, and glowing
+ * canvas: land is a dense field of dots, the sea a sparse one, and accent
  * arcs travel between cities. Drag it (mouse, pen or a sideways swipe on
  * touch) or turn it with the arrow keys. Every city and route is also a real
  * text list beside the globe. Reduced motion shows a still globe that can
@@ -10,37 +10,37 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
  */
 
 const C = {
-  root: 'group/gr relative box-border grid content-center w-full max-w-full min-w-0 [padding:clamp(48px,8vw,112px)_clamp(20px,5vw,64px)] overflow-hidden isolate @container text-[color:var(--gr-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--gr-accent:var(--cg-accent,var(--gr-accent-prop,#e66bff))] [--gr-focus:var(--cg-focus,var(--gr-accent))] [background:radial-gradient(60%_55%_at_78%_45%,var(--gr-glow),transparent_70%),radial-gradient(50%_60%_at_0%_100%,var(--gr-glow-2),transparent_70%),var(--gr-bg)] data-[theme=dark]:[--gr-bg:var(--cg-bg,#0b0710)] data-[theme=dark]:[--gr-fg:var(--cg-fg,#f6eefa)] data-[theme=dark]:[--gr-muted:var(--cg-muted,#c4b4cd)] data-[theme=dark]:[--gr-line:var(--cg-border,rgb(246_238_250/0.14))] data-[theme=dark]:[--gr-strong:color-mix(in_oklab,var(--gr-accent)_78%,#fff)] data-[theme=dark]:[--gr-glow:color-mix(in_oklab,var(--gr-accent)_18%,transparent)] data-[theme=dark]:[--gr-glow-2:rgb(90_40_140/0.22)] data-[theme=dark]:[--gr-sphere:color-mix(in_oklab,var(--gr-accent)_14%,var(--gr-bg))] data-[theme=dark]:[--gr-hover:color-mix(in_oklab,var(--gr-accent)_14%,transparent)] data-[theme=light]:[--gr-bg:var(--cg-bg,#f8f4f9)] data-[theme=light]:[--gr-fg:var(--cg-fg,#1c0c22)] data-[theme=light]:[--gr-muted:var(--cg-muted,#54435c)] data-[theme=light]:[--gr-line:var(--cg-border,rgb(28_12_34/0.14))] data-[theme=light]:[--gr-strong:color-mix(in_oklab,var(--gr-accent)_42%,#1c0c22)] data-[theme=light]:[--gr-glow:color-mix(in_oklab,var(--gr-accent)_16%,transparent)] data-[theme=light]:[--gr-glow-2:rgb(200_120_220/0.12)] data-[theme=light]:[--gr-sphere:color-mix(in_oklab,var(--gr-accent)_10%,#fff)] data-[theme=light]:[--gr-hover:color-mix(in_oklab,var(--gr-accent)_12%,transparent)] data-[decoration=none]:[background:var(--gr-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]',
+  root: 'group/gr relative box-border grid content-center w-full max-w-full min-w-0 [padding:clamp(48px,8vw,112px)_clamp(20px,5vw,64px)] overflow-hidden isolate @container text-[color:var(--gr-fg)] bg-[color:var(--gr-bg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--gr-accent:var(--cg-accent,var(--gr-accent-prop,#2563eb))] [--gr-focus:var(--cg-focus,var(--gr-fg))] [--gr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--gr-accent)_78%,var(--gr-fg)))] data-[theme=dark]:[--gr-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--gr-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--gr-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--gr-line:var(--cg-border,#262626)] data-[theme=dark]:[--gr-control:#5e5e5e] data-[theme=dark]:[--gr-hover:rgb(255_255_255/0.04)] data-[theme=light]:[--gr-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--gr-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--gr-muted:var(--cg-muted,#525252)] data-[theme=light]:[--gr-line:var(--cg-border,#e5e5e5)] data-[theme=light]:[--gr-control:#8f8f8f] data-[theme=light]:[--gr-hover:rgb(0_0_0/0.03)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]',
   inner:
     "grid grid-cols-[minmax(0,1fr)] [grid-template-areas:'copy'_'globe'_'lists'] [gap:clamp(28px,4vw,48px)_clamp(32px,5vw,72px)] w-full max-w-[1200px] min-w-0 mx-auto my-0 @min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] @min-[860px]:[grid-template-areas:'copy_globe'_'lists_globe'] @min-[860px]:items-start",
   copy: '[grid-area:copy] min-w-0',
   eyebrow:
-    'mt-0 mx-0 mb-[14px] text-[color:var(--gr-strong)] text-[12px] font-[650] tracking-[0.2em] leading-[1.4] uppercase [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    "flex items-center gap-2.5 mt-0 mx-0 mb-4 text-[color:var(--gr-muted)] text-[14px] font-medium leading-[1.4] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--gr-accent)] forced-colors:text-[CanvasText] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   title:
-    'm-0 text-[color:var(--gr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5vw,58px)] font-[640] tracking-[-0.025em] leading-[1.04] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    'm-0 text-[color:var(--gr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5vw,58px)] font-semibold tracking-[-0.03em] leading-[1.04] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   text: 'max-w-[52ch] mt-[18px] mx-0 mb-0 text-[color:var(--gr-muted)] text-[length:clamp(15px,1.6vw,18px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   globe: 'relative [grid-area:globe] min-w-0 @min-[860px]:self-center',
   stage:
-    "relative box-border w-full max-w-[620px] aspect-square mx-auto my-0 rounded-full cursor-grab group-data-[dragging]/gr:cursor-grabbing [touch-action:pan-y] select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--gr-focus)] before:content-[''] before:absolute before:inset-[8%] before:rounded-full before:pointer-events-none before:[background:radial-gradient(circle_at_34%_28%,var(--gr-sphere),var(--gr-bg)_72%)] before:[box-shadow:inset_0_0_0_1px_color-mix(in_oklab,var(--gr-accent)_28%,transparent),0_0_90px_color-mix(in_oklab,var(--gr-accent)_22%,transparent)] group-data-[decoration=none]/gr:before:[background:transparent] group-data-[decoration=none]/gr:before:[box-shadow:inset_0_0_0_1px_var(--gr-line)] after:content-[''] after:absolute after:inset-[8%] after:rounded-full after:pointer-events-none after:opacity-55 after:[background:radial-gradient(circle,color-mix(in_oklab,var(--gr-accent)_45%,transparent)_1px,transparent_1.6px)_0_0/10px_10px] after:[mask:radial-gradient(circle_at_50%_50%,#000_40%,transparent_72%)] group-data-[ready]/gr:after:hidden forced-colors:before:[background:Canvas] forced-colors:before:[box-shadow:none] forced-colors:before:border forced-colors:before:border-solid forced-colors:before:border-[CanvasText] forced-colors:after:hidden",
+    "relative box-border w-full max-w-[620px] aspect-square mx-auto my-0 rounded-full cursor-grab group-data-[dragging]/gr:cursor-grabbing [touch-action:pan-y] select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--gr-focus)] before:content-[''] before:absolute before:inset-[8%] before:rounded-full before:pointer-events-none before:[background:transparent] before:[box-shadow:inset_0_0_0_1px_var(--gr-line)] after:content-[''] after:absolute after:inset-[8%] after:rounded-full after:pointer-events-none after:opacity-55 after:[background:radial-gradient(circle,color-mix(in_oklab,var(--gr-fg)_35%,transparent)_1px,transparent_1.6px)_0_0/10px_10px] after:[mask:radial-gradient(circle_at_50%_50%,#000_40%,transparent_72%)] group-data-[ready]/gr:after:hidden forced-colors:before:[background:Canvas] forced-colors:before:[box-shadow:none] forced-colors:before:border forced-colors:before:border-solid forced-colors:before:border-[CanvasText] forced-colors:after:hidden",
   canvas: 'absolute inset-0 z-[1] block w-full h-full pointer-events-none',
   hint: 'max-w-[44ch] mt-3 mx-auto mb-0 px-[52px] text-[color:var(--gr-muted)] text-[13px] leading-[1.5] text-center [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   pause:
-    'absolute right-0 bottom-0 z-[2] grid place-items-center w-11 h-11 p-0 border border-solid border-[color:color-mix(in_oklab,var(--gr-fg)_50%,var(--gr-bg))] rounded-full bg-[color:color-mix(in_srgb,var(--gr-bg)_82%,transparent)] text-[color:var(--gr-fg)] cursor-pointer [transition:border-color_.2s_ease,color_.2s_ease] hover:border-[color:var(--gr-strong)] aria-pressed:border-[color:var(--gr-strong)] aria-pressed:text-[color:var(--gr-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:hidden motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]',
+    'absolute right-0 bottom-0 z-[2] grid place-items-center w-11 h-11 p-0 border border-solid border-[color:var(--gr-control)] rounded-lg bg-[color:var(--gr-bg)] text-[color:var(--gr-fg)] cursor-pointer [transition:border-color_.2s_ease,color_.2s_ease] hover:border-[color:var(--gr-fg)] aria-pressed:border-[color:var(--gr-fg)] aria-pressed:bg-[color:var(--gr-fg)] aria-pressed:text-[color:var(--gr-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:hidden motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]',
   lists: 'grid gap-6 [grid-area:lists] min-w-0',
   block: 'min-w-0',
   label:
-    'flex items-baseline gap-2.5 mt-0 mx-0 mb-2.5 pb-2.5 border-b border-solid border-[color:var(--gr-line)] text-[color:var(--gr-fg)] text-[13px] font-[650] tracking-[0.12em] leading-[1.4] uppercase [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    'flex items-baseline gap-2.5 mt-0 mx-0 mb-2.5 pb-2.5 border-b border-solid border-[color:var(--gr-line)] text-[color:var(--gr-fg)] text-[14px] font-semibold leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   count:
     'text-[color:var(--gr-muted)] [font-variant-numeric:tabular-nums] font-medium tracking-normal forced-colors:text-[CanvasText]',
   cities:
     'grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-x-2 gap-y-0.5 max-h-[26rem] m-0 p-0.5 overflow-y-auto [contain:inline-size] list-none',
-  city: 'group/city box-border grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 w-full min-h-11 py-[7px] px-2.5 border border-solid border-transparent rounded-xl bg-transparent text-[color:var(--gr-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease] hover:border-[color:color-mix(in_oklab,var(--gr-accent)_45%,transparent)] hover:bg-[color:var(--gr-hover)] data-[on]:border-[color:color-mix(in_oklab,var(--gr-accent)_45%,transparent)] data-[on]:bg-[color:var(--gr-hover)] aria-pressed:border-[color:var(--gr-strong)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:text-[ButtonText] forced-colors:hover:border-[Highlight] forced-colors:data-[on]:border-[Highlight] forced-colors:aria-pressed:border-[Highlight] forced-colors:hover:bg-[Canvas] forced-colors:data-[on]:bg-[Canvas]',
-  dot: 'row-span-2 w-[9px] h-[9px] box-content border-2 border-solid border-[color:var(--gr-strong)] rounded-full [transition:background-color_.2s_ease] group-data-[on]/city:bg-[color:var(--gr-strong)] group-aria-pressed/city:bg-[color:var(--gr-strong)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:group-data-[on]/city:bg-[Highlight] forced-colors:group-aria-pressed/city:bg-[Highlight]',
+  city: 'group/city box-border grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 w-full min-h-11 py-[7px] px-2.5 border border-solid border-transparent rounded-lg bg-transparent text-[color:var(--gr-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease] hover:border-[color:var(--gr-line)] hover:bg-[color:var(--gr-hover)] data-[on]:border-[color:var(--gr-line)] data-[on]:bg-[color:var(--gr-hover)] aria-pressed:border-[color:var(--gr-fg)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:text-[ButtonText] forced-colors:hover:border-[Highlight] forced-colors:data-[on]:border-[Highlight] forced-colors:aria-pressed:border-[Highlight] forced-colors:hover:bg-[Canvas] forced-colors:data-[on]:bg-[Canvas]',
+  dot: 'row-span-2 w-[7px] h-[7px] box-content border-[1.5px] border-solid border-[color:var(--gr-control)] rounded-full [transition:background-color_.2s_ease,border-color_.2s_ease] group-data-[on]/city:border-[color:var(--gr-accent)] group-data-[on]/city:bg-[color:var(--gr-accent)] group-aria-pressed/city:border-[color:var(--gr-accent)] group-aria-pressed/city:bg-[color:var(--gr-accent)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:group-data-[on]/city:bg-[Highlight] forced-colors:group-aria-pressed/city:bg-[Highlight]',
   name: 'text-[15px] font-semibold leading-[1.3] [overflow-wrap:anywhere]',
   meta: 'text-[color:var(--gr-muted)] text-[12.5px] [font-variant-numeric:tabular-nums] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   routes: 'flex flex-wrap gap-2 m-0 p-0 list-none',
   route:
-    'inline-flex flex-wrap items-baseline gap-1.5 max-w-full py-1.5 px-3 border border-solid border-[color:var(--gr-line)] rounded-full text-[color:var(--gr-fg)] text-[13.5px] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    'inline-flex flex-wrap items-baseline gap-1.5 max-w-full py-1.5 px-3 border border-solid border-[color:var(--gr-line)] rounded-lg text-[color:var(--gr-fg)] text-[13.5px] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   arrow: 'text-[color:var(--gr-strong)] forced-colors:text-[CanvasText]',
   sr: 'sr-only',
   empty:
@@ -125,7 +125,7 @@ export default function GlobeReach({
   pauseLabel = 'Pause globe animation',
   height,
   theme = 'dark',
-  accent = '#E66BFF',
+  accent = '#2563EB',
   decoration = 'default',
   className = '',
 }) {
@@ -214,38 +214,17 @@ export default function GlobeReach({
     const readColors = () => {
       const cs = getComputedStyle(root);
       const light = opts.current.theme === 'light';
-      const a = toRgb(cs.getPropertyValue('--gr-accent').trim(), [230, 107, 255]);
-      const bg = toRgb(cs.getPropertyValue('--gr-bg').trim(), light ? [248, 244, 249] : [11, 7, 16]);
-      const fg = toRgb(cs.getPropertyValue('--gr-fg').trim(), light ? [28, 12, 34] : [246, 238, 250]);
+      const a = toRgb(cs.getPropertyValue('--gr-accent').trim(), [37, 99, 235]);
+      const bg = toRgb(cs.getPropertyValue('--gr-bg').trim(), light ? [255, 255, 255] : [10, 10, 10]);
+      const fg = toRgb(cs.getPropertyValue('--gr-fg').trim(), light ? [10, 10, 10] : [245, 245, 245]);
       col.font = cs.fontFamily || 'sans-serif';
       if (forced.matches) {
         const text = toRgb(cs.color, [255, 255, 255]);
         const back = toRgb(cs.backgroundColor, [0, 0, 0]);
         col = { ...col, land: text, sea: text, arc: text, head: text, city: text, bg: back, fg: text };
-      } else if (light) {
-        const ink = [42, 15, 51];
-        col = {
-          ...col,
-          land: mix(a, ink, 0.62),
-          sea: mix(a, ink, 0.4),
-          arc: mix(a, ink, 0.3),
-          head: mix(a, ink, 0.55),
-          city: ink,
-          bg,
-          fg,
-        };
       } else {
-        const white = [255, 255, 255];
-        col = {
-          ...col,
-          land: mix(a, white, 0.5),
-          sea: mix(a, bg, 0.35),
-          arc: a,
-          head: mix(a, white, 0.75),
-          city: mix(a, white, 0.85),
-          bg,
-          fg,
-        };
+        // Neutral dots from the text colour; only the routes and their travelling heads use the accent.
+        col = { ...col, land: fg, sea: mix(fg, bg, light ? 0.55 : 0.5), arc: a, head: a, city: fg, bg, fg };
       }
     };
 
@@ -352,7 +331,6 @@ export default function GlobeReach({
     const draw = () => {
       const o = opts.current;
       const still = o.reduced;
-      const glow = o.decoration !== 'none' && !forced.matches;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       if (!R) return;
@@ -410,15 +388,6 @@ export default function GlobeReach({
         }
         const hp = arcPoint(arc, head);
         if (hp.vis) {
-          if (glow) {
-            const g = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, 10);
-            g.addColorStop(0, rgba(col.arc, 0.55));
-            g.addColorStop(1, rgba(col.arc, 0));
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(hp.x, hp.y, 10, 0, Math.PI * 2);
-            ctx.fill();
-          }
           ctx.fillStyle = rgba(col.head, 1);
           ctx.beginPath();
           ctx.arc(hp.x, hp.y, 2.4, 0, Math.PI * 2);
@@ -748,7 +717,6 @@ export default function GlobeReach({
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={titleId}
     >

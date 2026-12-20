@@ -200,8 +200,7 @@ export default function UsagePricing({
   onUsageChange,
   onChoose,
   theme = 'dark',
-  accent = '#FF4F8B',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -320,7 +319,6 @@ export default function UsagePricing({
     <section
       className={'cg-upr ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={titleId}
     >

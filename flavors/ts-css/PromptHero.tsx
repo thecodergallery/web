@@ -44,6 +44,7 @@ export interface PromptHeroProps {
   height?: string;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
   className?: string;
 }
@@ -100,8 +101,7 @@ export default function PromptHero({
   sentText,
   height,
   theme = 'dark',
-  accent = '#FF4D5E',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }: PromptHeroProps) {
   const uid = useId();
@@ -322,8 +322,7 @@ export default function PromptHero({
   const vars = { '--ph-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section ref={rootRef} className={'cg-ph ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
-      <div className="cg-ph__glow" aria-hidden="true" />
+    <section ref={rootRef} className={'cg-ph ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className="cg-ph__inner">
         <div className="cg-ph__grid">
           <header className="cg-ph__head">

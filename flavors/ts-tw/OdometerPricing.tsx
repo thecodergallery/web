@@ -1,17 +1,27 @@
 import { useState, type CSSProperties } from 'react';
 
-// Scoped theme, container queries and motion.
-const styles = `@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+// Scoped styles, container queries and motion.
+const styles = `/* Odometer Pricing: flat black and white, one accent used sparingly. */
 .odometer-pricing-tw {
-  --paper: var(--cg-bg, #f3efdf);
-  --ink: var(--cg-fg, #20231f);
-  --face: var(--cg-font-display, var(--cg-font-body, 'Archivo Black', sans-serif));
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--cg-font-body, 'IBM Plex Mono', monospace);
+  --op-a: var(--op-accent, #2563eb);
+  --op-bg: var(--cg-bg, #ffffff);
+  --op-fg: var(--cg-fg, #0a0a0a);
+  --op-muted: var(--cg-muted, #525252);
+  --op-border: var(--cg-border, #e5e5e5);
+  --op-control: #8f8f8f;
+  --op-strong: var(--cg-accent-text, color-mix(in oklab, var(--op-a) 78%, var(--op-fg)));
+  --op-display: var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
+  container-type: inline-size;
+  background: var(--op-bg);
+  color: var(--op-fg);
+  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  text-align: left;
   &[data-theme='dark'] {
-    --paper: var(--cg-bg, #162420);
-    --ink: var(--cg-fg, #f3efdf);
+    --op-bg: var(--cg-bg, #0a0a0a);
+    --op-fg: var(--cg-fg, #f5f5f5);
+    --op-muted: var(--cg-muted, #a3a3a3);
+    --op-border: var(--cg-border, #262626);
+    --op-control: #5e5e5e;
   }
   & * {
     box-sizing: border-box;
@@ -20,161 +30,275 @@ const styles = `@import url('https://fonts.googleapis.com/css2?family=Archivo+Bl
     margin: 0;
     padding: 0;
   }
-  & :is(h2, h3) {
-    font: 400 9.8cqi/0.98 var(--face);
-    letter-spacing: -0.065em;
-    overflow-wrap: anywhere;
-  }
   & :focus-visible {
-    outline: 3px solid var(--op-accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--cg-focus, var(--op-fg));
+    outline-offset: 2px;
+  }
+  & .op-board {
+    padding: clamp(24px, 5cqi, 72px) clamp(20px, 4.5cqi, 64px);
+    font-size: 15px;
   }
   & header {
-    border-bottom: 3px solid;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--op-muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  & .op-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  & .op-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--op-a);
+  }
+  & .op-mast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    padding-top: 14px;
+  }
+  & h2 {
+    max-width: 18ch;
+    font: 600 clamp(32px, 5.2cqi, 60px) / 1.04 var(--op-display);
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
   }
   & .op-switch {
-    border: 1.5px solid;
+    display: inline-flex;
+    flex: none;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--op-border);
+    border-radius: 10px;
   }
   & button {
-    font: inherit;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 7px;
     background: none;
-    border: none;
+    color: var(--op-muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  & button:hover {
+    color: var(--op-fg);
   }
   & button[aria-pressed='true'] {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--op-fg);
+    color: var(--op-bg);
   }
   & button small {
-    margin-left: 1em;
-    font-size: 0.8em;
-    border-bottom: 1px solid;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--op-a) 14%, transparent);
+    color: var(--op-strong);
+    font-size: 12px;
+    font-weight: 600;
   }
-  & .op-view {
-    display: var(--cg-decoration, block);
-    background: #365c49;
-  }
-  & img {
-    filter: grayscale(1) contrast(1.25);
-  }
-  & .op-view span {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    background: var(--paper);
-    padding: 0.6em 1em 0.4em;
-    font-size: 0.85em;
+  & button[aria-pressed='true'] small {
+    background: color-mix(in oklab, currentColor 18%, transparent);
+    color: inherit;
   }
   & .op-route {
-    padding: 1em 0;
+    max-width: 60ch;
+    margin-top: 14px;
+    color: var(--op-muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  & .op-board > [aria-live] {
+    margin-top: 40px;
+    border-top: 1px solid var(--op-border);
   }
   & article {
-    border-top: 2px solid;
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr) auto;
+    align-items: center;
+    gap: 0 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--op-border);
+    overflow-wrap: anywhere;
   }
-  & article:last-child {
-    border-bottom: 2px solid;
+  & article[data-featured]::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: 0;
+    width: 2px;
+    background: var(--op-a);
   }
-  & article[data-featured] {
-    background: color-mix(in srgb, var(--op-accent) 84%, #111);
-    color: var(--cg-accent-fg, #fffaf0);
-    border-color: var(--ink);
-  }
-  & article[data-featured] a:focus-visible {
-    outline-color: currentColor;
+  & .op-index {
+    align-self: start;
+    padding: 3px 0 0 16px;
+    color: var(--op-muted);
+    font: 500 13px/1.4 var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-variant-numeric: tabular-nums;
   }
   & h3 {
-    font-size: 3.35cqi;
-    letter-spacing: -0.065em;
+    font: 600 20px/1.2 var(--op-display);
+    letter-spacing: -0.015em;
   }
   & .op-name p {
-    margin-top: 0.65em;
+    margin-top: 6px;
+    color: var(--op-muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  & ul {
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  & li::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 10px 3px 0;
+    border-radius: 1px;
+    background: var(--op-control);
+  }
+  & .op-price {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
   }
   & .op-price b {
-    font-size: 1.6em;
+    align-self: flex-start;
+    margin-top: 4px;
+    color: var(--op-muted);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  & .op-price small {
+    margin-left: 4px;
+    color: var(--op-muted);
+    font-size: 14px;
   }
   & .odometer-pricing__number {
-    font: 400 4.4cqi/1 var(--face);
+    display: flex;
+    font: 600 40px/1 var(--op-display);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  & .odometer-pricing__col {
+    height: 1em;
+    overflow: hidden;
   }
   & [data-blank] {
     width: 0;
   }
   & .odometer-pricing__wheel {
+    display: grid;
     transform: translateY(calc(-1em * var(--op-d)));
-    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.18, 1.04) calc(var(--op-i) * 75ms);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--op-i) * 60ms);
   }
   & .odometer-pricing__wheel span {
     height: 1em;
     text-align: center;
   }
   & .op-stub {
-    border-left: 2px dashed;
+    display: flex;
+    justify-content: flex-end;
+  }
+  & a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--op-control);
+    border-radius: 8px;
+    color: var(--op-fg);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.15s, opacity 0.15s;
   }
   & a:hover {
-    text-decoration: underline;
+    border-color: var(--op-fg);
   }
-  & a span {
-    font-size: 1.6em;
+  & article[data-featured] a {
+    border-color: var(--op-fg);
+    background: var(--op-fg);
+    color: var(--op-bg);
   }
-  @container (max-width:900px) {
-    & .op-board {
-      padding: 6cqi 5cqi;
-    }
-    & header > span {
-      display: none;
-    }
+  & article[data-featured] a:hover {
+    opacity: 0.88;
+  }
+  @container (max-width: 900px) {
     & .op-mast {
       display: block;
-      padding: 6cqi 0;
-    }
-    & h2 {
-      font-size: 12.4cqi;
     }
     & .op-switch {
-      margin-top: 1.3em;
-    }
-    & button {
-      flex: auto;
-    }
-    & .op-view {
-      height: 34cqi;
+      margin-top: 22px;
     }
     & article {
-      grid-template-columns: 60% 40%;
-      padding: 1.35em 1em;
-      row-gap: 1em;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      padding: 22px 0 22px 16px;
     }
     & .op-index {
       display: none;
     }
-    & .op-name {
-      padding: 0;
-    }
-    & h3 {
-      font-size: 6.8cqi;
-    }
     & ul {
       grid-row: 2;
-      grid-column: 1/-1;
-    }
-    & .odometer-pricing__number {
-      font-size: 9cqi;
+      grid-column: 1 / -1;
     }
     & .op-price {
-      justify-content: end;
+      justify-content: flex-end;
     }
-    & .op-price b {
-      font-size: 1.15em;
+    & .odometer-pricing__number {
+      font-size: 34px;
     }
     & .op-stub {
-      grid-column: 1/-1;
-      border: 0;
-      border-top: 1px dashed;
-      padding: 0.7em 0 0;
+      grid-column: 1 / -1;
+    }
+    & .op-stub a {
+      width: 100%;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    & .odometer-pricing__wheel {
+    & .odometer-pricing__wheel,
+    & button,
+    & a {
       transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    & article[data-featured]::before,
+    & .op-dot {
+      background: CanvasText;
+    }
+    & button[aria-pressed='true'],
+    & article[data-featured] a {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
     }
   }
 }`;
@@ -199,16 +323,16 @@ const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 function Odometer({ value, width }: { value: number; width: number }) {
   const text = String(Math.max(0, Math.round(value))).padStart(width, ' ');
   return (
-    <span className="odometer-pricing__number flex" aria-hidden="true">
+    <span className="odometer-pricing__number" aria-hidden="true">
       {Array.from(text).map((c, i) => (
         <span
           key={i}
-          className="odometer-pricing__col [height:1em] overflow-hidden"
+          className="odometer-pricing__col"
           data-blank={c === ' ' || undefined}
           style={{ '--op-i': i } as CSSProperties}
         >
           <span
-            className="odometer-pricing__wheel grid"
+            className="odometer-pricing__wheel"
             style={{ '--op-d': c === ' ' ? 0 : Number(c) } as CSSProperties}
           >
             {DIGITS.map((d) => (
@@ -236,13 +360,14 @@ export interface OdometerPricingProps {
   defaultPeriod?: 'monthly' | 'yearly';
   /** Colour theme. */
   theme?: 'dark' | 'light';
-  /** Section accent. */
+  /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** Accent for the small marks, the featured plan's bar and the saving pill. */
   accent?: string;
   className?: string;
 }
 
-// Swiss railway fare board with rolling mechanical counters.
+// Pricing rows with rolling digit counters; flat black and white with one accent.
 export default function OdometerPricing({
   eyebrow = 'Berner Oberland Rail',
   title = 'Summit Pass',
@@ -278,90 +403,59 @@ export default function OdometerPricing({
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly',
   theme = 'light',
-  decoration = 'default',
-  accent = '#d63822',
+  accent = '#2563EB',
   className = '',
 }: OdometerPricingProps) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
   return (
     <section
-      className={`odometer-pricing-tw [container-type:inline-size] leading-[normal] ${className}`}
+      className={`odometer-pricing-tw ${className}`}
       data-theme={theme}
       style={
         {
-          '--op-accent': `var(--cg-accent, ${accent})`,
-          '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+          '--op-accent': `var(--cg-accent, ${accent})`
         } as CSSProperties
       }
     >
       <style>{styles}</style>
-      <div className="op-board [padding:2.3cqi_4cqi_4cqi] [font-size:clamp(13px,_1cqi,_18px)]">
-        <header className="flex items-center justify-between [padding-bottom:1.25em] font-semibold">
-          <div className="op-brand flex items-center justify-between">
-            <svg
-              className="[width:3.5em] [color:var(--op-accent)] [margin-right:1em]"
-              aria-hidden="true"
-              viewBox="0 0 82 40"
-            >
-              <path fill="currentColor" d="M0 40 23 0h12L12 40zm18 0L41 0h12L30 40zm18 0L59 0l23 40H69L59 22 49 40Z" />
-            </svg>
+      <div className="op-board">
+        <header>
+          <div className="op-brand">
+            <span className="op-dot" aria-hidden="true" />
             {eyebrow}
           </div>
-          <span aria-hidden="true">46° 41′ N &nbsp; 07° 52′ E</span>
         </header>
-        <div className="op-mast flex items-center justify-between [padding:2cqi_0] [gap:1em]">
+        <div className="op-mast">
           <h2>{title}</h2>
-          <div
-            className="op-switch flex items-center justify-between flex-none"
-            role="group"
-            aria-label="Billing period"
-          >
+          <div className="op-switch" role="group" aria-label="Billing period">
             {['Monthly', 'Yearly'].map((period, i) => (
-              <button
-                className="cursor-pointer text-inherit [padding:0.95em_1.2em]"
-                key={period}
-                type="button"
-                aria-pressed={yearly === !!i}
-                onClick={() => setYearly(!!i)}
-              >
+              <button key={period} type="button" aria-pressed={yearly === !!i} onClick={() => setYearly(!!i)}>
                 {period}
                 {i === 1 && yearlyNote && <small>{yearlyNote}</small>}
               </button>
             ))}
           </div>
         </div>
-        <div className="op-view [height:16cqi] relative" aria-hidden="true">
-          <img
-            className="w-full h-full object-cover [object-position:50%_40%] [mix-blend-mode:luminosity]"
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=85"
-            alt=""
-          />
-          <span>Jungfraujoch &nbsp; 3,454 m</span>
-        </div>
-        {text && <p className="op-route [font-size:0.9em]">{text}</p>}
+        {text && <p className="op-route">{text}</p>}
         <div aria-live="polite">
           {plans.map((p, i) => {
             const price = yearly ? p.yearly : p.monthly;
             return (
-              <article
-                className="grid items-center [grid-template-columns:6%_31%_24%_21%_18%] [overflow-wrap:anywhere]"
-                key={p.name}
-                data-featured={p.featured || undefined}
-              >
-                <span className="op-index [align-self:start] [padding:2em_0_0_1em]" aria-hidden="true">
+              <article key={p.name} data-featured={p.featured || undefined}>
+                <span className="op-index" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="op-name [padding:2em_0.5em_2em_0]">
+                <div className="op-name">
                   <h3>{p.name}</h3>
                   {p.description && <p>{p.description}</p>}
                 </div>
-                <ul className="list-none [line-height:1.7]">
+                <ul>
                   {p.features?.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
                 <div
-                  className="op-price flex items-center justify-center [gap:0.25em]"
+                  className="op-price"
                   aria-label={currency + price + ' per month billed ' + (yearly ? 'yearly' : 'monthly')}
                   role="img"
                 >
@@ -372,12 +466,9 @@ export default function OdometerPricing({
                   />
                   <small>/mo</small>
                 </div>
-                <div className="op-stub [align-self:stretch] grid items-center [padding:1em]">
+                <div className="op-stub">
                   {p.cta && (
-                    <a
-                      className="flex items-center justify-between text-inherit no-underline font-semibold [gap:0.5em]"
-                      href={p.href || '#'}
-                    >
+                    <a href={p.href || '#'}>
                       {p.cta}
                       <span aria-hidden="true">↗</span>
                     </a>

@@ -2,12 +2,13 @@ import { useId, useMemo, useRef, useState } from 'react';
 import './EventSchedule.css';
 
 /**
- * EventSchedule — a conference agenda section: ticket-stub day tabs, track
- * filters, time slots with parallel sessions, and a star on every session
- * that punches its ticket and adds it to "My schedule". Starred sessions
+ * EventSchedule — a conference agenda section: a flat timeline to jump to a
+ * time, day tabs, track filters, time slots with parallel sessions, and a
+ * star on every session that adds it to "My schedule". Starred sessions
  * that overlap say so. Times come from props and are printed with a fixed
- * time zone and locale; the "now" line only appears when you pass `now`.
- * Ultramarine accent, zero dependencies besides React.
+ * time zone and locale; the "now" line only appears when you pass `now`
+ * (the sample data uses a fixed sample time).
+ * Black and white with one accent, zero dependencies besides React.
  */
 
 const TONES = 6;
@@ -301,17 +302,14 @@ export default function EventSchedule({
   defaultDay,
   height,
   theme = 'dark',
-  accent = '#7C86FF',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
   const sample = sessions === SAMPLE_SESSIONS;
   const shownNote = note ?? (sample ? 'Sample data' : '');
   const kicker = eyebrow ?? (sample ? 'Northlight Dev Summit' : 'Schedule');
-  const desc =
-    description ??
-    (sample ? 'Three days of talks and workshops. Names, talks and times are invented for this demo.' : '');
+  const desc = description ?? (sample ? 'Explore the lineup. Star talks to build your day.' : '');
   const trackDefs = tracks ?? (sample ? SAMPLE_TRACKS : NO_TRACKS);
   const dayDefs = days ?? (sample ? SAMPLE_DAYS : undefined);
 
@@ -381,7 +379,8 @@ export default function EventSchedule({
     return [...new Set(items.map((i) => i.day))].sort().map((date) => ({ date }));
   }, [dayDefs, items]);
 
-  const nowT = parseTime(now);
+  const displayNow = now ?? (sample ? at(D1, '09:35') : undefined);
+  const nowT = parseTime(displayNow);
   const nowDay = nowT === null ? null : fmt.key(nowT);
   const firstDay =
     dayList.find((d) => d.date === defaultDay)?.date ??
@@ -486,6 +485,21 @@ export default function EventSchedule({
     pickDay(next, true);
   };
 
+  const [expanded, setExpanded] = useState([]);
+  const [inspect, setInspect] = useState(null);
+  const current = slots.findIndex((slot) =>
+    slot.list.some((item) => nowT !== null && item.t0 <= nowT && item.t1 !== null && item.t1 > nowT),
+  );
+  const highlight = inspect === null ? current : slots.findIndex((slot) => slot.t0 === inspect);
+  const summary = slots[highlight];
+  const size = slots.length;
+  const jump = (index) => {
+    const el = document.getElementById(uid + '-slot-' + index);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  };
+
   const vars = { '--evs-accent-prop': accent, minHeight: height };
   const titleId = uid + '-t';
   const usedTracks = trackList.filter((t) => items.some((i) => i.s.track === t.id));
@@ -540,26 +554,45 @@ export default function EventSchedule({
           <h4 id={hId} className="cg-evs__name">
             {i.s.title}
           </h4>
-          {i.s.speakers && i.s.speakers.length > 0 && (
-            <ul className="cg-evs__people" aria-label="Speakers">
-              {i.s.speakers.map((p, k) => (
-                <li key={k}>
-                  <span className="cg-evs__avatar" aria-hidden="true">
-                    {p.name
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((w) => w.charAt(0))
-                      .join('')}
-                  </span>
-                  <span>
-                    <strong>{p.name}</strong>
-                    {p.role && <span className="cg-evs__role">{p.role}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          {(i.s.description || !!i.s.speakers?.length) && (
+            <button
+              type="button"
+              className="cg-evs__expand"
+              aria-expanded={expanded.includes(i.s.id)}
+              aria-controls={hId + '-details'}
+              onClick={() =>
+                setExpanded((old) => (old.includes(i.s.id) ? old.filter((id) => id !== i.s.id) : [...old, i.s.id]))
+              }
+            >
+              {expanded.includes(i.s.id)
+                ? 'Hide details −'
+                : (i.s.speakers?.map((p) => p.name).join(', ') || 'Session details') + ' +'}
+            </button>
           )}
-          {i.s.description && <p className="cg-evs__desc">{i.s.description}</p>}
+          <div className="cg-evs__more" id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
+            <div>
+              {i.s.speakers && i.s.speakers.length > 0 && (
+                <ul className="cg-evs__people" aria-label="Speakers">
+                  {i.s.speakers.map((p, k) => (
+                    <li key={k}>
+                      <span className="cg-evs__avatar" aria-hidden="true">
+                        {p.name
+                          .split(/\s+/)
+                          .slice(0, 2)
+                          .map((w) => w.charAt(0))
+                          .join('')}
+                      </span>
+                      <span>
+                        <strong>{p.name}</strong>
+                        {p.role && <span className="cg-evs__role">{p.role}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i.s.description && <p className="cg-evs__desc">{i.s.description}</p>}
+            </div>
+          </div>
           {clash && on && (
             <p className="cg-evs__clash">
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
@@ -589,13 +622,7 @@ export default function EventSchedule({
   };
 
   return (
-    <section
-      className={'cg-evs ' + className}
-      data-theme={theme}
-      data-decoration={decoration}
-      style={vars}
-      aria-labelledby={titleId}
-    >
+    <section className={'cg-evs ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className="cg-evs__head">
         <div className="cg-evs__kicker">
           {kicker && <span className="cg-evs__eyebrow">{kicker}</span>}
@@ -606,7 +633,47 @@ export default function EventSchedule({
         </h2>
         {desc && <p className="cg-evs__text">{desc}</p>}
       </header>
-
+      <div className="cg-evs__signal" hidden={!size}>
+        <div
+          className="cg-evs__stops"
+          role="group"
+          aria-label="Jump to a time"
+          style={{ minWidth: Math.min(size * 56, 3600) }}
+        >
+          {slots.map((slot, index) => (
+            <button
+              type="button"
+              key={slot.t0}
+              aria-label={fmt.time(slot.t0) + ' ' + slot.list.map((x) => x.s.title).join(', ')}
+              data-current={index === current || undefined}
+              data-on={index === highlight || undefined}
+              style={{ '--evs-n': Math.min(5, slot.list.length) }}
+              onFocus={() => setInspect(slot.t0)}
+              onBlur={() => setInspect(null)}
+              onPointerEnter={() => setInspect(slot.t0)}
+              onPointerLeave={() => setInspect(null)}
+              onClick={() => jump(index)}
+            >
+              <span className="cg-evs__tick" aria-hidden="true" />
+              <span className="cg-evs__stop-time">{fmt.time(slot.t0)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {size > 0 && (
+        <p className="cg-evs__readout">
+          {summary ? (
+            <>
+              <strong>
+                {highlight === current ? 'On now' : 'Jump to'} · {fmt.time(summary.t0)}
+              </strong>{' '}
+              {summary.list.map((x) => x.s.title).join(' / ')}
+            </>
+          ) : (
+            'Choose a time to jump to a session'
+          )}
+        </p>
+      )}
       {dayList.length === 0 ? (
         <p className="cg-evs__empty">The programme will be announced soon.</p>
       ) : (
@@ -677,6 +744,10 @@ export default function EventSchedule({
               className="cg-evs__mine"
               aria-pressed={mine}
               onClick={() => {
+                if (!mine && !dayItems.some((x) => starSet.has(x.s.id))) {
+                  const first = items.find((x) => starSet.has(x.s.id));
+                  if (first) setPicked(first.day);
+                }
                 setMine(!mine);
                 setFilterTo(filter, !mine);
               }}
@@ -732,8 +803,8 @@ export default function EventSchedule({
                   ) : (
                     <ol className="cg-evs__slots">
                       {slots.map((slot, k) => (
-                        <li key={slot.t0} className="cg-evs__slot-wrap">
-                          {k === nowIndex && nowT !== null && <NowLine time={fmt.time(nowT)} iso={now ?? ''} />}
+                        <li id={uid + '-slot-' + k} tabIndex={-1} key={slot.t0} className="cg-evs__slot-wrap">
+                          {k === nowIndex && nowT !== null && <NowLine time={fmt.time(nowT)} iso={displayNow ?? ''} />}
                           <div className="cg-evs__slot">
                             <p className="cg-evs__at">
                               <time dateTime={slot.list[0]?.s.start}>{fmt.time(slot.t0)}</time>
@@ -747,7 +818,7 @@ export default function EventSchedule({
                       ))}
                       {nowIndex === slots.length && nowT !== null && (
                         <li className="cg-evs__slot-wrap">
-                          <NowLine time={fmt.time(nowT)} iso={now ?? ''} />
+                          <NowLine time={fmt.time(nowT)} iso={displayNow ?? ''} />
                         </li>
                       )}
                     </ol>

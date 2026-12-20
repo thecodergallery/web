@@ -703,7 +703,7 @@ export function Board() {
   'prompt-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ask for the thing you actually need.', submitLabel: 'Send', typeSpeed: 38, chipCount: 4, autoType: true, theme: 'dark', accent: '#FF4D5E' },
+    defaults: { title: 'Ask for the thing you actually need.', submitLabel: 'Send', typeSpeed: 38, chipCount: 4, autoType: true, theme: 'dark', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'submitLabel', type: 'text', label: 'Button' },
@@ -729,7 +729,7 @@ export function Board() {
       ['autoType', 'boolean', 'true', 'Type the examples by themselves while the box is idle. Stops for good on focus; has a pause button; off with reduced motion (the first example shows fully typed).'],
       ['typeSpeed', 'number', '38', 'Ms per typed letter.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#FF4D5E', 'dark'),
+      ...themeRowsWith('#2563EB', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -849,29 +849,12 @@ export function Board() {
   'usage-pricing': {
     section: true,
     fullBleed: true,
-    presets: [{"label":"Nectar","values":{"mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff688c"}},{"label":"Lagoon","values":{"mode":"tank","secondary":"#327bfd","bubbles":140,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Iris","values":{"mode":"orb","secondary":"#ff4281","bubbles":42,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
-    defaults: { "mode":"orb","secondary":"#ffac42","bubbles":64,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Price your usage.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#ff688c', decoration: 'default' },
+    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#2563EB' },
     controls: [
-      {"prop":"mode","label":"Mode","type":"select","options":["orb","tank"]},
-      {"prop":"secondary","label":"Secondary","type":"color"},
-      {"prop":"bubbles","label":"Bubbles","type":"range","min":0,"max":140,"step":1},
-      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
-      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
-      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
-      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
-      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
       ...sectionCommon,
     ],
     props: [
-      ["mode","orb | tank","orb","Visual arrangement."],
-      ["secondary","string","#ffac42","Second effect colour (hex)."],
-      ["bubbles","number","64","Bubble count."],
-      ["speed","number","1","Motion speed."],
-      ["intensity","number","1","Wave height."],
-      ["response","number","1","Pointer influence."],
-      ["glow","number","0.6","Light strength."],
-      ["grain","number","0.25","Texture opacity."],
       ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading (also names the section landmark).'],
       ['text', 'string', '—', 'Paragraph under the heading.'],
@@ -883,8 +866,7 @@ export function Board() {
       ['defaultUsage', 'Record<string, number>', '—', 'Starting value per meter id.'],
       ['onUsageChange', '(usage, result) => void', '—', 'Called on every slider change with the usage and priceFor() result.'],
       ['onChoose', '(planId, usage) => void', '—', "Called by the recommended plan's button when that plan has no href."],
-      ...themeRowsWith('#ff688c'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
+      ...themeRowsWith('#2563EB'),
       common,
     ],
     preview: (v) => (
@@ -894,7 +876,7 @@ export function Board() {
     ),
     usage: (v, d) => `import UsagePricing, { priceFor } from './UsagePricing';
 
-<UsagePricing${changed(v, { ...d, mode: undefined, secondary: undefined })}
+<UsagePricing${changed(v, d)}
   meters={[
     { id: 'seats', label: 'Seats', unit: 'seats', unitOne: 'seat', min: 1, max: 100, defaultValue: 5 },
     { id: 'calls', label: 'API calls', unit: 'calls', stops: [0, 10000, 100000, 1000000] },
@@ -955,7 +937,7 @@ export function Board() {
   'globe-reach': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#E66BFF' },
+    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'autoRotate', type: 'toggle', label: 'Turn by itself' },
@@ -981,7 +963,7 @@ export function Board() {
       ['hint', 'string', "'Drag the globe or use the arrow keys to turn it. Home resets the view.'", 'Visible instructions under the globe, also its description.'],
       ['pauseLabel', 'string', "'Pause globe animation'", 'Accessible name of the pause button.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#E66BFF', 'dark'),
+      ...themeRowsWith('#2563EB', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -1098,35 +1080,18 @@ export function Board() {
   'event-schedule': {
     section: true,
     fullBleed: true,
-    presets: [{"label":"Festival","values":{"mode":"wave","secondary":"#8b77ff","strands":12,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"theme":"dark","accent":"#c1fb53"}},{"label":"Conference","values":{"mode":"pulse","secondary":"#327bfd","strands":26,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"theme":"light","accent":"#57efcf"}},{"label":"Monochrome","values":{"mode":"wave","secondary":"#888888","strands":8,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"theme":"dark","accent":"#eeeeee"}}],
-    defaults: { "mode":"wave","secondary":"#8b77ff","strands":12,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#c1fb53', decoration: 'default' },
+    defaults: { title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#2563EB' },
     controls: [
-      {"prop":"mode","label":"Mode","type":"select","options":["wave","pulse"]},
-      {"prop":"secondary","label":"Secondary","type":"color"},
-      {"prop":"strands","label":"Strands","type":"range","min":2,"max":26,"step":1},
-      {"prop":"speed","label":"Speed","type":"range","min":0.2,"max":2,"step":0.05},
-      {"prop":"intensity","label":"Intensity","type":"range","min":0,"max":2,"step":0.05},
-      {"prop":"response","label":"Pointer response","type":"range","min":0,"max":2,"step":0.05},
-      {"prop":"glow","label":"Glow","type":"range","min":0,"max":1,"step":0.05},
-      {"prop":"grain","label":"Grain","type":"range","min":0,"max":1,"step":0.05},
       { prop: 'timeZone', type: 'select', label: 'Time zone', options: ['UTC', 'Europe/Lisbon', 'America/New_York', 'Asia/Kolkata'] },
       ...sectionCommon,
     ],
     props: [
-      ["mode","wave | pulse","wave","Visual arrangement."],
-      ["secondary","string","#8b77ff","Second effect colour (hex)."],
-      ["strands","number","12","Number of timeline curves."],
-      ["speed","number","1","Motion speed."],
-      ["intensity","number","1","Timeline wave amplitude."],
-      ["response","number","1","Pointer influence."],
-      ["glow","number","0.6","Light strength."],
-      ["grain","number","0.25","Texture opacity."],
       ['title', 'string', "'Programme'", 'The heading (also names the section landmark and the day tabs).'],
       ['eyebrow', 'string', "sample event name, else 'Schedule'", 'Small label above the heading. Empty string hides it.'],
       ['description', 'string', 'a sample line with the sample sessions', 'Line under the heading.'],
       ['note', 'string', "'Sample data' with the sample sessions", 'Pill next to the eyebrow. Empty hides it.'],
       ['sessions', 'ScheduleSession[]', '20 sample sessions over 3 days', "{ id, title, start, end?, track?, room?, speakers?: { name, role? }[], description?, kind?: 'session' | 'break' }. start/end are ISO date-times with an offset. Breaks can't be starred and hide while a filter is on."],
-      ['tracks', 'ScheduleTrack[]', '4 sample tracks', '{ id, name } in display order. Each track gets its own shape and colour; unknown ids used by sessions are added by id.'],
+      ['tracks', 'ScheduleTrack[]', '4 sample tracks', '{ id, name } in display order. Each track gets its own shape; unknown ids used by sessions are added by id.'],
       ['days', 'ScheduleDay[]', 'the days that have sessions', "{ date: 'YYYY-MM-DD', label? } in order, e.g. to show an empty day or name a day 'Workshops'."],
       ['timeZone', 'string', "'UTC'", 'Time zone for printing times and splitting sessions into days. Fixed, so server and client print the same text.'],
       ['locale', 'string', "'en-GB'", 'Fixed locale for dates and times.'],
@@ -1136,7 +1101,7 @@ export function Board() {
       ['onStarChange', '(starred: string[], change: { id, starred }) => void', '—', 'Called on every star toggle with the new list.'],
       ['defaultDay', 'string', "day of now, else the first day", "'YYYY-MM-DD' of the tab to open first."],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#c1fb53'),
+      ...themeRowsWith('#2563EB'),
       common,
     ],
     preview: (v) => (
@@ -1146,7 +1111,7 @@ export function Board() {
     ),
     usage: (v, d) => `import EventSchedule from './EventSchedule';
 
-<EventSchedule${changed(v, { ...d, mode: undefined, secondary: undefined })}
+<EventSchedule${changed(v, d)}
 
   tracks={[{ id: 'main', name: 'Main stage' }, { id: 'lab', name: 'Lab' }]}
   sessions={[
@@ -2142,7 +2107,7 @@ const commands = [
   'odometer-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'light', accent: '#BFA0FF' },
+    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'light', accent: '#2563EB' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'currency', type: 'text', label: 'Currency' },
@@ -2158,7 +2123,7 @@ const commands = [
       ['currency', 'string', "'$'", 'Shown before every price.'],
       ['yearlyNote', 'string', "'Save 20%'", 'Pill beside the Yearly option. Empty hides it.'],
       ['defaultPeriod', "'monthly' | 'yearly'", "'monthly'", 'Which prices show first.'],
-      ...themeRowsWith('#BFA0FF', 'light'),
+      ...themeRowsWith('#2563EB', 'light'),
       common,
     ],
     preview: (v) => (
@@ -4508,7 +4473,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","event-schedule","horizontal-showcase","globe-reach","usage-pricing","waitlist-hero","prompt-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","odometer-pricing","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","horizontal-showcase","waitlist-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];

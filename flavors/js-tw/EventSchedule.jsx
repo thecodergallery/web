@@ -1,102 +1,105 @@
 import { useId, useMemo, useRef, useState } from 'react';
 
 /**
- * EventSchedule — a conference agenda section: ticket-stub day tabs, track
- * filters, time slots with parallel sessions, and a star on every session
- * that punches its ticket and adds it to "My schedule". Starred sessions
+ * EventSchedule — a conference agenda section: a flat timeline to jump to a
+ * time, day tabs, track filters, time slots with parallel sessions, and a
+ * star on every session that adds it to "My schedule". Starred sessions
  * that overlap say so. Times come from props and are printed with a fixed
- * time zone and locale; the "now" line only appears when you pass `now`.
- * Ultramarine accent, zero dependencies besides React.
+ * time zone and locale; the "now" line only appears when you pass `now`
+ * (the sample data uses a fixed sample time).
+ * Black and white with one accent, zero dependencies besides React.
  */
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "relative box-border w-full max-w-full min-w-0 @container isolate p-[clamp(20px,4.5vw,56px)] border border-[color:var(--evs-border)] rounded-[28px] bg-[color:var(--evs-bg)] text-[color:var(--evs-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--evs-accent:var(--cg-accent,var(--evs-accent-prop,#7c86ff))] [--evs-focus:var(--cg-focus,var(--evs-strong))] [--evs-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--evs-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--evs-tone:var(--evs-accent)] [--evs-glow:color-mix(in_oklab,var(--evs-accent)_70%,transparent)] [--evs-motion:1] motion-reduce:[--evs-motion:0] data-[decoration=none]:[--evs-glow:transparent] data-[theme=dark]:[--evs-bg:var(--cg-bg,#0d0e1a)] data-[theme=dark]:[--evs-fg:var(--cg-fg,#eceefe)] data-[theme=dark]:[--evs-card:var(--cg-card,#151730)] data-[theme=dark]:[--evs-card-fg:var(--cg-card-fg,var(--cg-fg,#eceefe))] data-[theme=dark]:[--evs-muted:var(--cg-muted,#a3a8c9)] data-[theme=dark]:[--evs-border:var(--cg-border,#262a4a)] data-[theme=dark]:[--evs-control:#6c72aa] data-[theme=dark]:[--evs-strong:var(--cg-accent-text,var(--evs-accent))] data-[theme=dark]:[--evs-fill:var(--evs-accent)] data-[theme=dark]:[--evs-on-fill:var(--cg-ink,#0d0e1a)] data-[theme=dark]:[--evs-warn:#f7c948] data-[theme=dark]:[--evs-t0:var(--evs-accent)] data-[theme=dark]:[--evs-t1:#f7c948] data-[theme=dark]:[--evs-t2:#5fd4c4] data-[theme=dark]:[--evs-t3:#ff8a9a] data-[theme=dark]:[--evs-t4:#b7e36b] data-[theme=dark]:[--evs-t5:#d9a6ff] data-[theme=light]:[--evs-bg:var(--cg-bg,#f7f7fc)] data-[theme=light]:[--evs-fg:var(--cg-fg,#14162b)] data-[theme=light]:[--evs-card:var(--cg-card,#ffffff)] data-[theme=light]:[--evs-card-fg:var(--cg-card-fg,var(--cg-fg,#14162b))] data-[theme=light]:[--evs-muted:var(--cg-muted,#55597a)] data-[theme=light]:[--evs-border:var(--cg-border,#dcdff0)] data-[theme=light]:[--evs-control:#7d82aa] data-[theme=light]:[--evs-strong:var(--cg-accent-text,color-mix(in_oklab,var(--evs-accent)_60%,#10125a))] data-[theme=light]:[--evs-fill:var(--evs-strong)] data-[theme=light]:[--evs-on-fill:var(--cg-paper,#ffffff)] data-[theme=light]:[--evs-warn:#8a6100] data-[theme=light]:[--evs-t0:var(--evs-strong)] data-[theme=light]:[--evs-t1:#8a6100] data-[theme=light]:[--evs-t2:#0f7c6e] data-[theme=light]:[--evs-t3:#c2334d] data-[theme=light]:[--evs-t4:#4f7a12] data-[theme=light]:[--evs-t5:#8a3fc4] [&_[data-tone='0']]:[--evs-tone:var(--evs-t0)] [&_[data-tone='1']]:[--evs-tone:var(--evs-t1)] [&_[data-tone='2']]:[--evs-tone:var(--evs-t2)] [&_[data-tone='3']]:[--evs-tone:var(--evs-t3)] [&_[data-tone='4']]:[--evs-tone:var(--evs-t4)] [&_[data-tone='5']]:[--evs-tone:var(--evs-t5)] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(55%_360px_at_100%_0%,color-mix(in_oklab,var(--evs-accent)_24%,transparent),transparent_70%),radial-gradient(40%_260px_at_0%_100%,color-mix(in_oklab,var(--evs-accent)_10%,transparent),transparent_70%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
-  head: 'grid gap-3 max-w-[760px] mb-7',
-  kicker: 'flex flex-wrap items-center gap-x-3 gap-y-2',
+  root: 'group/evs relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--evs-bg)] text-[color:var(--evs-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--evs-accent:var(--cg-accent,var(--evs-accent-prop,#2563eb))] [--evs-strong:var(--cg-accent-text,color-mix(in_oklab,var(--evs-accent)_78%,var(--evs-fg)))] [--evs-focus:var(--cg-focus,var(--evs-fg))] [--evs-on-accent:var(--cg-paper,#ffffff)] [--evs-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--evs-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--evs-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--evs-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--evs-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--evs-border:var(--cg-border,#262626)] data-[theme=dark]:[--evs-control:#5e5e5e] data-[theme=dark]:[--evs-hover:rgb(255_255_255/0.04)] data-[theme=dark]:[--evs-warn:#d4a72c] data-[theme=light]:[--evs-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--evs-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--evs-muted:var(--cg-muted,#525252)] data-[theme=light]:[--evs-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--evs-control:#8f8f8f] data-[theme=light]:[--evs-hover:rgb(0_0_0/0.03)] data-[theme=light]:[--evs-warn:#946800] [&_*]:box-border',
+  head: 'grid gap-3.5 max-w-[760px] mb-8',
+  kicker: 'flex flex-wrap items-center gap-x-3.5 gap-y-2',
   eyebrow:
-    'text-[color:var(--evs-strong)] [font:600_12px/1.3_var(--evs-mono)] tracking-[0.16em] uppercase [overflow-wrap:anywhere]',
+    "inline-flex items-center gap-2.5 text-[color:var(--evs-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--evs-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   note: 'py-[3px] px-2.5 border border-[color:var(--evs-border)] rounded-full text-[color:var(--evs-muted)] text-[12px] leading-[1.4]',
   title:
-    'm-0 [font-family:var(--evs-display)] text-[length:clamp(32px,6.2cqi,64px)] font-bold leading-[1.02] tracking-[-0.03em] [overflow-wrap:anywhere]',
+    'm-0 [font-family:var(--evs-display)] text-[length:clamp(32px,5.6cqi,60px)] font-semibold leading-[1.04] tracking-[-0.035em] [overflow-wrap:anywhere]',
   text: 'm-0 max-w-[60ch] text-[color:var(--evs-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
-  days: 'flex gap-2.5 -mx-1 mt-0 mb-[18px] pt-1.5 px-1 pb-2.5 overflow-x-auto [contain:inline-size] [scrollbar-width:thin]',
-  day: 'group/day flex-none min-w-24 min-h-11 p-0 border-0 rounded-[14px] bg-transparent text-[color:var(--evs-card-fg)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+  signal: 'mb-1 overflow-x-auto [scrollbar-width:thin] [&[hidden]]:hidden',
+  stops: 'flex border-b border-[color:var(--evs-border)]',
+  stop: 'group/stop grid flex-[1_1_0] justify-items-center content-end gap-2 min-w-0 min-h-[72px] pt-0 px-0.5 pb-2.5 border-0 rounded-t-md bg-transparent text-[color:var(--evs-muted)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 motion-reduce:transition-none hover:bg-[color:var(--evs-hover)] hover:text-[color:var(--evs-fg)] data-[on]:bg-[color:var(--evs-hover)] data-[on]:text-[color:var(--evs-fg)] data-[current]:text-[color:var(--evs-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+  tick: 'w-0.5 h-[calc(8px+var(--evs-n,1)*6px)] rounded-[1px] bg-[color:var(--evs-control)] group-data-[on]/stop:bg-[color:var(--evs-fg)] group-data-[current]/stop:w-1 group-data-[current]/stop:bg-[color:var(--evs-accent)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[CanvasText]',
+  stopTime:
+    '[font:500_12px/1_var(--evs-mono)] tabular-nums whitespace-nowrap @max-[560px]:group-[:nth-child(even):not([data-current]):not([data-on])]/stop:invisible',
+  readout:
+    'min-h-[1.6em] mt-3 mb-7 mx-0 text-[color:var(--evs-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere] [&_strong]:mr-2 [&_strong]:text-[color:var(--evs-fg)] [&_strong]:font-semibold',
+  days: 'flex gap-2 -mx-0.5 mt-0 mb-[18px] pt-0.5 px-0.5 pb-2 overflow-x-auto [contain:inline-size] [scrollbar-width:thin]',
+  day: 'group/day flex-none min-w-24 min-h-11 p-0 border-0 rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
   ticket:
-    'grid justify-items-start gap-px h-full box-border pt-3 pb-3 pl-[18px] pr-5 rounded-[14px] bg-[color:var(--evs-tbg,var(--evs-card))] [box-shadow:inset_0_-3px_0_var(--evs-border)] text-left [transform:translateY(calc(var(--evs-lift,0)*var(--evs-motion,1)*-3px))] [-webkit-mask:radial-gradient(circle_7px_at_0_50%,#0000_96%,#000)_left/51%_100%_no-repeat,radial-gradient(circle_7px_at_100%_50%,#0000_96%,#000)_right/51%_100%_no-repeat] [mask:radial-gradient(circle_7px_at_0_50%,#0000_96%,#000)_left/51%_100%_no-repeat,radial-gradient(circle_7px_at_100%_50%,#0000_96%,#000)_right/51%_100%_no-repeat] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.2,0.9,0.2,1)] motion-reduce:[transition:none] group-hover/day:[--evs-tbg:color-mix(in_oklab,var(--evs-accent)_14%,var(--evs-card))] group-aria-selected/day:[--evs-lift:1] group-aria-selected/day:shadow-none group-aria-selected/day:bg-[color:var(--evs-fill)] group-aria-selected/day:text-[color:var(--evs-on-fill)] forced-colors:[-webkit-mask:none] forced-colors:[mask:none] forced-colors:border forced-colors:border-[CanvasText] forced-colors:group-aria-selected/day:[forced-color-adjust:none] forced-colors:group-aria-selected/day:bg-[Highlight] forced-colors:group-aria-selected/day:text-[HighlightText] forced-colors:group-aria-selected/day:border-[Highlight]',
-  wd: '[font:600_12px/1.3_var(--evs-mono)] tracking-[0.12em] uppercase',
-  dn: '[font-family:var(--evs-display)] text-[34px] font-bold leading-none tracking-[-0.03em] tabular-nums',
-  mo: 'text-[13px] font-semibold',
+    'grid justify-items-start gap-px h-full pt-3 pb-3 pl-3.5 pr-[18px] border border-[color:var(--evs-border)] rounded-lg text-left transition-[background-color,border-color,color] duration-150 motion-reduce:transition-none group-hover/day:border-[color:var(--evs-control)] group-aria-selected/day:border-[color:var(--evs-fg)] group-aria-selected/day:bg-[color:var(--evs-fg)] group-aria-selected/day:text-[color:var(--evs-bg)] forced-colors:group-aria-selected/day:[forced-color-adjust:none] forced-colors:group-aria-selected/day:bg-[Highlight] forced-colors:group-aria-selected/day:text-[HighlightText] forced-colors:group-aria-selected/day:border-[Highlight]',
+  wd: 'text-[12px] font-medium leading-[1.3]',
+  dn: '[font-family:var(--evs-display)] text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums',
+  mo: 'text-[13px] font-medium',
   dl: 'mt-1 text-[color:var(--evs-muted)] text-[12px] group-aria-selected/day:text-inherit',
-  dstar: 'text-[color:var(--evs-strong)] [font:600_11.5px/1.3_var(--evs-mono)] group-aria-selected/day:text-inherit',
+  dstar: 'text-[color:var(--evs-strong)] [font:500_11.5px/1.3_var(--evs-mono)] group-aria-selected/day:text-inherit',
   tools:
     'flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-6 pb-5 border-b border-[color:var(--evs-border)]',
   chips: 'flex flex-wrap gap-2 min-w-0',
-  chip: 'group/chip inline-flex items-center gap-2 box-border min-h-11 max-w-full py-0 px-4 border border-[color:var(--evs-control)] rounded-full bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-semibold leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-200 motion-reduce:[transition:none] hover:border-[color:var(--evs-strong)] aria-pressed:border-[color:var(--evs-fill)] aria-pressed:bg-[color:var(--evs-fill)] aria-pressed:text-[color:var(--evs-on-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
-  glyph:
-    'flex-none text-[color:var(--evs-tone)] group-aria-pressed/chip:text-current forced-colors:text-[CanvasText] forced-colors:group-aria-pressed/chip:text-[HighlightText]',
-  mine: 'group/mine inline-flex items-center gap-2 box-border min-h-11 max-w-full py-0 px-4 border border-[color:var(--evs-control)] rounded-full bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-semibold leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-200 motion-reduce:[transition:none] hover:border-[color:var(--evs-strong)] aria-pressed:border-[color:var(--evs-fill)] aria-pressed:bg-[color:var(--evs-fill)] aria-pressed:text-[color:var(--evs-on-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] @max-[560px]:w-full @max-[560px]:justify-center forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
-  mineStar: 'flex-none size-[18px]',
+  chip: 'group/chip inline-flex items-center gap-2 max-w-full min-h-10 py-0 px-3.5 border border-[color:var(--evs-control)] rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
+  mine: 'group/mine inline-flex items-center gap-2 max-w-full min-h-10 py-0 px-3.5 border border-[color:var(--evs-control)] rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] @max-[560px]:w-full @max-[560px]:justify-center forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
+  glyph: 'flex-none text-current',
+  mineStar:
+    'flex-none size-4 [&_path]:fill-transparent [&_path]:stroke-current [&_path]:[stroke-width:1.8] group-aria-pressed/mine:[&_path]:fill-current',
   saveStar:
-    '[transform:rotate(calc(var(--evs-spin,0)*var(--evs-motion,1)*144deg))] transition-transform duration-500 ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:[transition:none] group-aria-pressed/save:[--evs-spin:1]',
-  starPath:
-    'fill-transparent stroke-current [stroke-width:1.8] transition-[fill] duration-200 motion-reduce:[transition:none] group-aria-pressed/save:fill-current group-aria-pressed/mine:fill-current',
+    'size-5 [&_path]:fill-transparent [&_path]:stroke-current [&_path]:[stroke-width:1.8] [&_path]:transition-[fill] [&_path]:duration-150 group-aria-pressed/save:text-[color:var(--evs-accent)] group-aria-pressed/save:[&_path]:fill-current',
   count:
-    'inline-grid place-items-center min-w-6 h-6 py-0 px-1.5 box-border rounded-full bg-[color:color-mix(in_oklab,currentColor_16%,transparent)] [font:700_12.5px/1_var(--evs-mono)] tabular-nums',
+    'inline-grid place-items-center min-w-[22px] h-[22px] py-0 px-1.5 rounded-full bg-[color:color-mix(in_oklab,currentColor_14%,transparent)] [font:600_12px/1_var(--evs-mono)] tabular-nums',
   panel:
-    'min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+    'min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
   dayhead:
-    'flex flex-wrap items-baseline gap-x-3.5 gap-y-1 mt-0 mb-1.5 [font-family:var(--evs-display)] text-[22px] font-[650] leading-[1.25] tracking-[-0.01em]',
-  dayheadCount: 'text-[color:var(--evs-muted)] [font:500_13px/1.4_var(--evs-mono)] tracking-normal',
+    'flex flex-wrap items-baseline gap-x-3.5 gap-y-1 mt-0 mb-1.5 [font-family:var(--evs-display)] text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] [&_span]:text-[color:var(--evs-muted)] [&_span]:[font:500_13px/1.4_var(--evs-mono)] [&_span]:tracking-normal',
   slots: 'm-0 p-0 list-none',
-  slotWrap: 'group/slot',
-  slot: 'grid grid-cols-[96px_minmax(0,1fr)] gap-5 py-[18px] px-0 border-t border-[color:var(--evs-border)] group-first/slot:border-t-0 @max-[560px]:grid-cols-[minmax(0,1fr)] @max-[560px]:gap-3',
-  at: 'grid content-start gap-1 m-0 pt-1 @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:pt-0',
-  atTime:
-    '[font-family:var(--evs-display)] text-[26px] font-[650] leading-none tracking-[-0.02em] tabular-nums @max-[560px]:text-[22px]',
-  atCount: 'text-[color:var(--evs-muted)] [font:500_12px/1.3_var(--evs-mono)]',
-  list: 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3 m-0 p-0 list-none min-w-0',
+  slotWrap:
+    'group/slot rounded-lg scroll-m-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+  slot: 'grid grid-cols-[88px_minmax(0,1fr)] gap-5 py-[18px] px-0 border-t border-[color:var(--evs-border)] group-first/slot:border-t-0 @max-[560px]:grid-cols-[minmax(0,1fr)] @max-[560px]:gap-3',
+  at: 'grid content-start gap-1 m-0 pt-0.5 [&_time]:[font-family:var(--evs-display)] [&_time]:text-[22px] [&_time]:font-semibold [&_time]:leading-none [&_time]:tracking-[-0.02em] [&_time]:tabular-nums [&_span]:text-[color:var(--evs-muted)] [&_span]:[font:500_12px/1.3_var(--evs-mono)] @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:pt-0 @max-[560px]:[&_time]:text-[20px]',
+  list: 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3 min-w-0 m-0 p-0 list-none',
   session:
-    'group/s relative grid grid-cols-[minmax(0,1fr)_80px] min-w-0 overflow-clip border border-[color:var(--evs-border)] border-l-4 border-l-[color:var(--evs-tone)] rounded-2xl bg-[color:var(--evs-card)] text-[color:var(--evs-card-fg)] transition-[border-color,box-shadow] duration-[250ms] motion-reduce:[transition:none] data-[starred]:border-[color:color-mix(in_oklab,var(--evs-accent)_60%,var(--evs-border))] data-[starred]:border-l-[color:var(--evs-tone)] data-[starred]:[box-shadow:0_14px_34px_-22px_var(--evs-glow)] data-[live]:outline-2 data-[live]:outline-offset-1 data-[live]:outline-[color:var(--evs-fill)] @max-[560px]:grid-cols-[minmax(0,1fr)_72px]',
-  body: 'grid content-start gap-[9px] min-w-0 pt-4 pb-4 pl-[18px] pr-4 @max-[560px]:pt-3.5 @max-[560px]:pb-3.5 @max-[560px]:pl-3.5 @max-[560px]:pr-3',
+    'group/s relative grid grid-cols-[minmax(0,1fr)_76px] min-w-0 overflow-clip border border-[color:var(--evs-border)] rounded-[10px] bg-[color:var(--evs-bg)] transition-[border-color] duration-200 motion-reduce:transition-none data-[starred]:border-[color:var(--evs-control)] data-[starred]:[box-shadow:inset_2px_0_0_var(--evs-accent)] data-[live]:border-[color:var(--evs-fg)] @max-[560px]:grid-cols-[minmax(0,1fr)_70px] forced-colors:data-[starred]:outline-2 forced-colors:data-[starred]:outline-[Highlight] forced-colors:data-[starred]:-outline-offset-2',
+  body: 'grid content-start gap-2 min-w-0 pt-4 pr-4 pb-3.5 pl-[18px] @max-[560px]:pt-3.5 @max-[560px]:pr-3 @max-[560px]:pb-3 @max-[560px]:pl-3.5',
   meta: 'flex flex-wrap items-center gap-x-3 gap-y-1.5 m-0 text-[color:var(--evs-muted)] [font:500_12.5px/1.4_var(--evs-mono)]',
   track:
-    'inline-flex items-center gap-1.5 text-[color:var(--evs-card-fg)] [font:650_12.5px/1.3_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [overflow-wrap:anywhere]',
+    'inline-flex items-center gap-1.5 text-[color:var(--evs-fg)] [font:600_12.5px/1.3_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [overflow-wrap:anywhere]',
   when: '',
   room: '[overflow-wrap:anywhere]',
-  live: "inline-flex items-center gap-1.5 py-0.5 px-[9px] rounded-full bg-[color:var(--evs-fill)] text-[color:var(--evs-on-fill)] [font:700_11px/1.4_var(--evs-mono)] tracking-[0.08em] uppercase before:content-[''] before:size-1.5 before:rounded-full before:bg-current forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+  live: "inline-flex items-center gap-1.5 py-0.5 px-2 rounded-full bg-[color:var(--evs-accent)] text-[color:var(--evs-on-accent)] [font:600_11px/1.4_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] before:content-[''] before:size-1.5 before:rounded-full before:bg-current forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
   ended:
-    'inline-flex items-center gap-1.5 py-0.5 px-[9px] rounded-full border border-dashed border-[color:var(--evs-muted)] [font:700_11px/1.4_var(--evs-mono)] tracking-[0.08em] uppercase',
-  name: 'm-0 [font-family:var(--evs-display)] text-[17.5px] font-[640] leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere] [text-wrap:pretty]',
-  people: 'flex flex-wrap gap-x-4 gap-y-2 mt-0.5 mb-0 p-0 list-none',
-  person: 'inline-flex items-center gap-[9px] min-w-0 text-[13.5px] leading-[1.3] [overflow-wrap:anywhere]',
-  personText: 'grid min-w-0',
-  personName: 'font-semibold',
+    'inline-flex items-center gap-1.5 py-0.5 px-2 rounded-full border border-[color:var(--evs-border)] [font:600_11px/1.4_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)]',
+  name: 'm-0 [font-family:var(--evs-display)] text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere] [text-wrap:pretty] group-data-[past]/s:text-[color:var(--evs-muted)]',
+  expand:
+    'justify-self-start min-h-8 py-1 px-0 border-0 rounded bg-transparent text-[color:var(--evs-muted)] [font-family:inherit] text-[14px] leading-[1.4] text-left [overflow-wrap:anywhere] cursor-pointer hover:text-[color:var(--evs-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+  more: 'grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none aria-[hidden=false]:grid-rows-[1fr] [&>div]:grid [&>div]:gap-2.5 [&>div]:min-h-0 [&>div]:overflow-hidden',
+  people:
+    'flex flex-wrap gap-x-4 gap-y-2 mt-0.5 mb-0 p-0 list-none [&>li]:inline-flex [&>li]:items-center [&>li]:gap-[9px] [&>li]:min-w-0 [&>li]:text-[13.5px] [&>li]:leading-[1.3] [&>li]:[overflow-wrap:anywhere] [&>li>span:last-child]:grid [&>li>span:last-child]:min-w-0',
   avatar:
-    'grid flex-none place-items-center size-[30px] box-border border border-[color:color-mix(in_oklab,var(--evs-tone)_55%,var(--evs-card))] rounded-full bg-[color:color-mix(in_oklab,var(--evs-tone)_20%,var(--evs-card))] [font:700_11px/1_var(--evs-mono)] uppercase',
+    'grid flex-none place-items-center size-7 border border-[color:var(--evs-border)] rounded-full bg-[color:var(--evs-hover)] [font:600_11px/1_var(--evs-mono)] uppercase',
   role: 'text-[color:var(--evs-muted)] text-[12px]',
   desc: 'm-0 text-[color:var(--evs-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere]',
   clash:
-    'flex items-start gap-2 mt-0.5 mb-0 py-2 px-2.5 border border-[color:color-mix(in_oklab,var(--evs-warn)_55%,var(--evs-border))] rounded-[10px] bg-[color:color-mix(in_oklab,var(--evs-warn)_12%,var(--evs-card))] text-[13px] leading-[1.4] [overflow-wrap:anywhere] [&_svg]:flex-none [&_svg]:mt-px [&_svg]:text-[color:var(--evs-warn)] forced-colors:[&_svg]:text-[CanvasText]',
-  stub: "relative grid grid-rows-[auto_1fr] justify-items-center items-end gap-2 pt-3.5 px-2 pb-3 border-l-2 border-dashed border-[color:color-mix(in_oklab,var(--evs-muted)_45%,var(--evs-card))] bg-[color:color-mix(in_oklab,var(--evs-card-fg)_3%,var(--evs-card))] transition-[background-color] duration-300 motion-reduce:[transition:none] group-data-[starred]/s:bg-[color:color-mix(in_oklab,var(--evs-accent)_15%,var(--evs-card))] before:content-[''] before:absolute before:-left-2.5 before:-top-[9px] before:size-4 before:box-border before:border before:border-[color:var(--evs-border)] before:rounded-full before:bg-[color:var(--evs-bg)] after:content-[''] after:absolute after:-left-2.5 after:-bottom-[9px] after:size-4 after:box-border after:border after:border-[color:var(--evs-border)] after:rounded-full after:bg-[color:var(--evs-bg)] forced-colors:before:hidden forced-colors:after:hidden",
+    'flex items-start gap-2 mt-0.5 mb-0 py-2 px-2.5 border border-[color:var(--evs-border)] rounded-lg text-[13px] leading-[1.4] [overflow-wrap:anywhere] [&_svg]:flex-none [&_svg]:mt-px [&_svg]:text-[color:var(--evs-warn)]',
+  stub: 'grid grid-rows-[auto_1fr] justify-items-center items-end gap-2 pt-3.5 px-2 pb-3 border-l border-[color:var(--evs-border)]',
   dur: 'self-start text-[color:var(--evs-muted)] [font:500_11.5px/1.3_var(--evs-mono)] text-center',
-  save: 'group/save relative grid justify-items-center content-center gap-[3px] box-border w-[60px] min-h-16 pt-2 pb-1.5 px-0 border border-[color:var(--evs-control)] rounded-[14px] bg-[color:var(--evs-card)] text-[color:var(--evs-card-fg)] [font-family:inherit] text-[12px] font-[650] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-[250ms] motion-reduce:[transition:none] hover:border-[color:var(--evs-strong)] aria-pressed:border-[color:var(--evs-fill)] aria-pressed:bg-[color:var(--evs-fill)] aria-pressed:text-[color:var(--evs-on-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
-  hole: 'absolute top-1.5 right-1.5 size-[11px] box-border border-[1.5px] border-dashed border-[color:color-mix(in_oklab,var(--evs-muted)_70%,transparent)] rounded-full [transform:scale(0.8)] transition-transform duration-[400ms] ease-[cubic-bezier(0.3,1.8,0.5,1)] motion-reduce:[transition:none] group-aria-pressed/save:border-solid group-aria-pressed/save:border-[color:color-mix(in_oklab,var(--evs-on-fill)_45%,transparent)] group-aria-pressed/save:bg-[color:var(--evs-bg)] group-aria-pressed/save:[box-shadow:inset_0_1px_2px_rgb(0_0_0/0.45)] group-aria-pressed/save:[transform:scale(1)] forced-colors:border-[CanvasText]',
-  chad: 'absolute inset-0 rounded-full bg-transparent group-aria-pressed/save:bg-[color:var(--evs-card)] group-aria-pressed/save:opacity-0 group-aria-pressed/save:[transform:translate(4px,34px)_rotate(150deg)_scale(0.9)] group-aria-pressed/save:[transition:transform_calc(var(--evs-motion,1)*0.65s)_cubic-bezier(0.45,0,0.85,0.5),opacity_calc(var(--evs-motion,1)*0.65s)_ease-in] forced-colors:hidden',
+  save: 'group/save grid justify-items-center content-center gap-[3px] w-[58px] min-h-[60px] pt-2 pb-1.5 px-0 border border-[color:var(--evs-control)] rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[12px] font-medium cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
+  hole: 'hidden',
+  chad: 'hidden',
   saveText: 'leading-[1.2]',
   break: 'flex col-span-full items-center gap-3.5 min-h-11 text-[color:var(--evs-muted)]',
-  breakRule: 'flex-[1_1_12px] min-w-3 border-t border-dashed border-[color:var(--evs-control)]',
-  breakText: 'flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 min-w-0 text-center [overflow-wrap:anywhere]',
-  breakName: 'text-[color:var(--evs-fg)] text-[14px] font-semibold',
-  breakWhen: '[font:500_12.5px/1.5_var(--evs-mono)]',
+  breakRule: 'flex-[1_1_12px] min-w-3 border-t border-[color:var(--evs-border)]',
+  breakText:
+    'flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 min-w-0 text-center [overflow-wrap:anywhere] [&_strong]:text-[color:var(--evs-fg)] [&_strong]:text-[14px] [&_strong]:font-semibold [&>span]:[font:500_12.5px/1.5_var(--evs-mono)]',
   now: 'flex items-center gap-2.5 m-0 py-2 px-0',
   nowTag:
-    'inline-flex flex-none gap-1.5 py-1 px-[11px] rounded-full bg-[color:var(--evs-fill)] text-[color:var(--evs-on-fill)] [font:700_12px/1.3_var(--evs-mono)] tracking-[0.06em] uppercase forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+    'inline-flex flex-none gap-1.5 py-[3px] px-2.5 rounded-full bg-[color:var(--evs-accent)] text-[color:var(--evs-on-accent)] [font:600_12px/1.3_var(--evs-mono)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
   nowLine:
-    'flex-1 h-0.5 rounded-[2px] [background:linear-gradient(90deg,var(--evs-fill),color-mix(in_oklab,var(--evs-fill)_0%,transparent))] forced-colors:[background:CanvasText]',
+    'flex-1 h-px bg-[color:var(--evs-accent)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[CanvasText]',
   empty: 'm-0 text-[color:var(--evs-muted)] text-[15px] leading-[1.55]',
-  none: 'grid justify-items-start gap-3.5 mt-3.5 p-6 border border-dashed border-[color:var(--evs-control)] rounded-2xl',
-  noneText: 'm-0 text-[color:var(--evs-muted)] text-[15px] leading-[1.55]',
+  none: 'grid justify-items-start gap-3.5 mt-3.5 p-6 border border-[color:var(--evs-border)] rounded-[10px] [&_p]:m-0 [&_p]:text-[color:var(--evs-muted)] [&_p]:text-[15px] [&_p]:leading-[1.55]',
   tz: 'mt-5 mb-0 text-[color:var(--evs-muted)] text-[12.5px] leading-[1.4]',
   sr: 'sr-only',
 };
@@ -179,11 +182,7 @@ function Glyph({ tone }) {
 function Star({ c }) {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className={c}>
-      <path
-        className={C.starPath}
-        d="m12 3.2 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"
-        strokeLinejoin="round"
-      />
+      <path d="m12 3.2 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -395,17 +394,14 @@ export default function EventSchedule({
   defaultDay,
   height,
   theme = 'dark',
-  accent = '#7C86FF',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
   const sample = sessions === SAMPLE_SESSIONS;
   const shownNote = note ?? (sample ? 'Sample data' : '');
   const kicker = eyebrow ?? (sample ? 'Northlight Dev Summit' : 'Schedule');
-  const desc =
-    description ??
-    (sample ? 'Three days of talks and workshops. Names, talks and times are invented for this demo.' : '');
+  const desc = description ?? (sample ? 'Explore the lineup. Star talks to build your day.' : '');
   const trackDefs = tracks ?? (sample ? SAMPLE_TRACKS : NO_TRACKS);
   const dayDefs = days ?? (sample ? SAMPLE_DAYS : undefined);
 
@@ -475,7 +471,8 @@ export default function EventSchedule({
     return [...new Set(items.map((i) => i.day))].sort().map((date) => ({ date }));
   }, [dayDefs, items]);
 
-  const nowT = parseTime(now);
+  const displayNow = now ?? (sample ? at(D1, '09:35') : undefined);
+  const nowT = parseTime(displayNow);
   const nowDay = nowT === null ? null : fmt.key(nowT);
   const firstDay =
     dayList.find((d) => d.date === defaultDay)?.date ??
@@ -580,6 +577,21 @@ export default function EventSchedule({
     pickDay(next, true);
   };
 
+  const [expanded, setExpanded] = useState([]);
+  const [inspect, setInspect] = useState(null);
+  const current = slots.findIndex((slot) =>
+    slot.list.some((item) => nowT !== null && item.t0 <= nowT && item.t1 !== null && item.t1 > nowT),
+  );
+  const highlight = inspect === null ? current : slots.findIndex((slot) => slot.t0 === inspect);
+  const summary = slots[highlight];
+  const size = slots.length;
+  const jump = (index) => {
+    const el = document.getElementById(uid + '-slot-' + index);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  };
+
   const vars = { '--evs-accent-prop': accent, minHeight: height };
   const titleId = uid + '-t';
   const usedTracks = trackList.filter((t) => items.some((i) => i.s.track === t.id));
@@ -597,8 +609,8 @@ export default function EventSchedule({
         <li key={i.s.id} className={C.break}>
           <span className={C.breakRule} aria-hidden="true" />
           <span className={C.breakText}>
-            <strong className={C.breakName}>{i.s.title}</strong>
-            <span className={C.breakWhen}>
+            <strong>{i.s.title}</strong>
+            <span>
               <time dateTime={i.s.start}>{when}</time>
               {i.s.room ? ' · ' + i.s.room : ''}
             </span>
@@ -634,26 +646,45 @@ export default function EventSchedule({
           <h4 id={hId} className={C.name}>
             {i.s.title}
           </h4>
-          {i.s.speakers && i.s.speakers.length > 0 && (
-            <ul className={C.people} aria-label="Speakers">
-              {i.s.speakers.map((p, k) => (
-                <li key={k} className={C.person}>
-                  <span className={C.avatar} aria-hidden="true">
-                    {p.name
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((w) => w.charAt(0))
-                      .join('')}
-                  </span>
-                  <span className={C.personText}>
-                    <strong className={C.personName}>{p.name}</strong>
-                    {p.role && <span className={C.role}>{p.role}</span>}
-                  </span>
-                </li>
-              ))}
-            </ul>
+          {(i.s.description || !!i.s.speakers?.length) && (
+            <button
+              type="button"
+              className={C.expand}
+              aria-expanded={expanded.includes(i.s.id)}
+              aria-controls={hId + '-details'}
+              onClick={() =>
+                setExpanded((old) => (old.includes(i.s.id) ? old.filter((id) => id !== i.s.id) : [...old, i.s.id]))
+              }
+            >
+              {expanded.includes(i.s.id)
+                ? 'Hide details −'
+                : (i.s.speakers?.map((p) => p.name).join(', ') || 'Session details') + ' +'}
+            </button>
           )}
-          {i.s.description && <p className={C.desc}>{i.s.description}</p>}
+          <div className={C.more} id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
+            <div>
+              {i.s.speakers && i.s.speakers.length > 0 && (
+                <ul className={C.people} aria-label="Speakers">
+                  {i.s.speakers.map((p, k) => (
+                    <li key={k}>
+                      <span className={C.avatar} aria-hidden="true">
+                        {p.name
+                          .split(/\s+/)
+                          .slice(0, 2)
+                          .map((w) => w.charAt(0))
+                          .join('')}
+                      </span>
+                      <span>
+                        <strong>{p.name}</strong>
+                        {p.role && <span className={C.role}>{p.role}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {i.s.description && <p className={C.desc}>{i.s.description}</p>}
+            </div>
+          </div>
           {clash && on && (
             <p className={C.clash}>
               <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
@@ -683,13 +714,7 @@ export default function EventSchedule({
   };
 
   return (
-    <section
-      className={C.root + ' ' + className}
-      data-theme={theme}
-      data-decoration={decoration}
-      style={vars}
-      aria-labelledby={titleId}
-    >
+    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className={C.head}>
         <div className={C.kicker}>
           {kicker && <span className={C.eyebrow}>{kicker}</span>}
@@ -700,7 +725,48 @@ export default function EventSchedule({
         </h2>
         {desc && <p className={C.text}>{desc}</p>}
       </header>
-
+      <div className={C.signal} hidden={!size}>
+        <div
+          className={C.stops}
+          role="group"
+          aria-label="Jump to a time"
+          style={{ minWidth: Math.min(size * 56, 3600) }}
+        >
+          {slots.map((slot, index) => (
+            <button
+              type="button"
+              className={C.stop}
+              key={slot.t0}
+              aria-label={fmt.time(slot.t0) + ' ' + slot.list.map((x) => x.s.title).join(', ')}
+              data-current={index === current || undefined}
+              data-on={index === highlight || undefined}
+              style={{ '--evs-n': Math.min(5, slot.list.length) }}
+              onFocus={() => setInspect(slot.t0)}
+              onBlur={() => setInspect(null)}
+              onPointerEnter={() => setInspect(slot.t0)}
+              onPointerLeave={() => setInspect(null)}
+              onClick={() => jump(index)}
+            >
+              <span className={C.tick} aria-hidden="true" />
+              <span className={C.stopTime}>{fmt.time(slot.t0)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {size > 0 && (
+        <p className={C.readout}>
+          {summary ? (
+            <>
+              <strong>
+                {highlight === current ? 'On now' : 'Jump to'} · {fmt.time(summary.t0)}
+              </strong>{' '}
+              {summary.list.map((x) => x.s.title).join(' / ')}
+            </>
+          ) : (
+            'Choose a time to jump to a session'
+          )}
+        </p>
+      )}
       {dayList.length === 0 ? (
         <p className={C.empty}>The programme will be announced soon.</p>
       ) : (
@@ -771,6 +837,10 @@ export default function EventSchedule({
               className={C.mine}
               aria-pressed={mine}
               onClick={() => {
+                if (!mine && !dayItems.some((x) => starSet.has(x.s.id))) {
+                  const first = items.find((x) => starSet.has(x.s.id));
+                  if (first) setPicked(first.day);
+                }
                 setMine(!mine);
                 setFilterTo(filter, !mine);
               }}
@@ -795,7 +865,7 @@ export default function EventSchedule({
                 <>
                   <h3 className={C.dayhead}>
                     {fmt.long(d.date)}
-                    <span className={C.dayheadCount}>
+                    <span>
                       {(mine || filter.length ? shown.filter((x) => !x.isBreak).length + ' of ' : '') +
                         realCount +
                         (realCount === 1 ? ' session' : ' sessions')}
@@ -803,7 +873,7 @@ export default function EventSchedule({
                   </h3>
                   {slots.length === 0 ? (
                     <div className={C.none}>
-                      <p className={C.noneText}>
+                      <p>
                         {realCount === 0
                           ? 'No sessions on this day yet.'
                           : mine
@@ -826,17 +896,13 @@ export default function EventSchedule({
                   ) : (
                     <ol className={C.slots}>
                       {slots.map((slot, k) => (
-                        <li key={slot.t0} className={C.slotWrap}>
-                          {k === nowIndex && nowT !== null && <NowLine time={fmt.time(nowT)} iso={now ?? ''} />}
+                        <li id={uid + '-slot-' + k} tabIndex={-1} key={slot.t0} className={C.slotWrap}>
+                          {k === nowIndex && nowT !== null && <NowLine time={fmt.time(nowT)} iso={displayNow ?? ''} />}
                           <div className={C.slot}>
                             <p className={C.at}>
-                              <time className={C.atTime} dateTime={slot.list[0]?.s.start}>
-                                {fmt.time(slot.t0)}
-                              </time>
+                              <time dateTime={slot.list[0]?.s.start}>{fmt.time(slot.t0)}</time>
                               {slot.list.filter((x) => !x.isBreak).length > 1 && (
-                                <span className={C.atCount}>
-                                  {slot.list.filter((x) => !x.isBreak).length + ' at once'}
-                                </span>
+                                <span>{slot.list.filter((x) => !x.isBreak).length + ' at once'}</span>
                               )}
                             </p>
                             <ul className={C.list}>{slot.list.map(sessionRow)}</ul>
@@ -845,7 +911,7 @@ export default function EventSchedule({
                       ))}
                       {nowIndex === slots.length && nowT !== null && (
                         <li className={C.slotWrap}>
-                          <NowLine time={fmt.time(nowT)} iso={now ?? ''} />
+                          <NowLine time={fmt.time(nowT)} iso={displayNow ?? ''} />
                         </li>
                       )}
                     </ol>
