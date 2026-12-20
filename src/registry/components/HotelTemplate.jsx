@@ -24,13 +24,10 @@ import './HotelTemplate.css';
  */
 
 const PHOTO = {
-  facade: '1542314831-068cd1dbfeeb',
-  lobby: '1564501049412-61c2a3083791',
   gardenRoom: '1590490360182-c33d57733427',
-  gardenBath: '1552321554-5fefe8c9ef14',
-  gardenDesk: '1595576508898-0ad5c879a061',
+  gardenTwin: '1595576508898-0ad5c879a061',
   seaRoom: '1618773928121-c32242e63f39',
-  seaBed: '1584132967334-10e028bd69f7',
+  seaDeck: '1584132967334-10e028bd69f7',
   seaView: '1507525428034-b723cf961d3e',
   cornerRoom: '1611892440504-42a792e24d32',
   cornerSofa: '1631049307264-da0ec9d70304',
@@ -46,9 +43,10 @@ const PHOTO = {
   library: '1521587760476-6c12a4b040da',
 };
 
-/** One Unsplash photo at a given width (and an optional height for a fixed crop). */
-function photo(id, w, h) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=78&w=${w}${h ? `&h=${h}` : ''}`;
+/** One Unsplash photo at a given width (and an optional height for a fixed crop, held at a point from the top). */
+function photo(id, w, h, focusY) {
+  const focus = focusY === undefined ? '' : `&crop=focalpoint&fp-x=0.5&fp-y=${focusY}`;
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop${focus}&q=78&w=${w}${h ? `&h=${h}` : ''}`;
 }
 
 const PHONE = '+351 220 145 300';
@@ -84,16 +82,16 @@ const ROOMS = [
     rate: 210,
     size: 22,
     sleeps: 2,
-    bed: 'Queen bed',
+    bed: 'Queen bed or two singles',
     view: 'Courtyard lemon trees',
     floor: 'Ground and first floor',
     line: 'Quiet, green and cool on the hottest afternoon.',
     text: 'Our calmest rooms face the inner courtyard, where the lemon trees take the afternoon sun off the windows. Linen sheets, a deep shower and a writing desk by the glass.',
     keeps: ['Rain shower', 'Writing desk', 'Blackout linen blinds', 'Nespresso and loose tea'],
     photos: [
-      { id: PHOTO.gardenRoom, alt: 'A made bed with white linen and soft daylight from a window' },
-      { id: PHOTO.gardenBath, alt: 'A bright bathroom with a white basin and a walk-in shower' },
-      { id: PHOTO.gardenDesk, alt: 'A quiet corner of a hotel room with a chair and a lamp' },
+      { id: PHOTO.gardenRoom, alt: 'A made bed, a tufted sofa and long curtains in a calm hotel room' },
+      { id: PHOTO.cornerBath, alt: 'A bright bathroom with a glass walk-in shower and a long basin' },
+      { id: PHOTO.gardenTwin, alt: 'Two single beds made up side by side in a hotel room' },
     ],
     plan: [
       [4, 4, 52, 56, 'Bed'],
@@ -116,9 +114,9 @@ const ROOMS = [
     text: 'A wide window and a small iron balcony over the water. The bed faces the sea, the bath has a window of its own, and the shutters fold away completely on warm nights.',
     keeps: ['French balcony', 'Bath with a window', 'Bed facing the sea', 'Minibar with local wine'],
     photos: [
-      { id: PHOTO.seaRoom, alt: 'A hotel room with a large window over the sea' },
-      { id: PHOTO.seaBed, alt: 'A neatly made white bed with pillows' },
-      { id: PHOTO.seaView, alt: 'Calm turquoise sea meeting a pale sandy shore' },
+      { id: PHOTO.seaRoom, alt: 'A wide made bed between two lamps in a warm hotel room' },
+      { id: PHOTO.seaView, alt: 'Calm turquoise sea meeting a pale sandy shore at sunrise' },
+      { id: PHOTO.seaDeck, alt: 'Loungers on a wooden deck beside a pool, with the sea behind' },
     ],
     plan: [
       [4, 4, 60, 44, 'Bed'],
@@ -142,9 +140,8 @@ const ROOMS = [
     text: 'On the corner of the building, with light from two sides all day. There is a sofa that opens into a proper bed, a long table for slow breakfasts in and a walk-in wardrobe.',
     keeps: ['Windows on two sides', 'Sofa bed for a third guest', 'Breakfast table for four', 'Walk-in wardrobe'],
     photos: [
-      { id: PHOTO.cornerRoom, alt: 'A bright hotel room with a wide bed and tall windows' },
-      { id: PHOTO.cornerSofa, alt: 'A seating corner with a sofa and armchair in a hotel room' },
-      { id: PHOTO.cornerBath, alt: 'A clean bathroom with a basin and a mirror' },
+      { id: PHOTO.cornerRoom, alt: 'A wood-panelled room with a low bed and glass doors to a garden' },
+      { id: PHOTO.cornerSofa, alt: 'A grey and white room with a wide bed and a tall window' },
     ],
     plan: [
       [4, 4, 50, 36, 'Bed'],
@@ -169,9 +166,9 @@ const ROOMS = [
     text: 'A separate lounge with its own door, a deep stone bath and a terrace for two loungers and a table. The suites come with breakfast on the terrace and late checkout at no cost.',
     keeps: ['Private terrace', 'Separate lounge', 'Stone bath', 'Breakfast and late checkout included'],
     photos: [
-      { id: PHOTO.suiteRoom, alt: 'A large suite with a bed, an armchair and soft lamps' },
-      { id: PHOTO.suiteLounge, alt: 'A suite lounge with a sofa, a coffee table and a window' },
-      { id: PHOTO.suiteTerrace, alt: 'A hotel pool terrace with loungers and palm trees at dusk' },
+      { id: PHOTO.suiteLounge, alt: 'An open suite with a lounge, a wide bed and a glass-walled bath' },
+      { id: PHOTO.suiteRoom, alt: 'A bed in morning light beside tall windows and wooden floors' },
+      { id: PHOTO.suiteTerrace, alt: 'Loungers by a pool on a terrace with a thatched roof' },
     ],
     plan: [
       [4, 4, 44, 38, 'Bed'],
@@ -207,7 +204,7 @@ const HOUSE = [
     hoursText: 'Breakfast 7 to 10:30, dinner 6:30 to 10:30',
     text: 'Fish from the morning market and vegetables from the hills.',
     photo: PHOTO.dining,
-    alt: 'A restaurant room with set tables and warm light',
+    alt: 'Plated dishes and wine glasses on a busy dinner table',
   },
   {
     name: 'Roof pool',
@@ -215,7 +212,7 @@ const HOUSE = [
     hoursText: 'Every day 7 AM to 9 PM',
     text: 'Salt water, heated from April to October.',
     photo: PHOTO.pool,
-    alt: 'An outdoor pool with loungers beside it',
+    alt: 'A lit pool beside the hotel at dusk, with umbrellas along the edge',
   },
   {
     name: 'Spa and steam room',
@@ -223,7 +220,7 @@ const HOUSE = [
     hoursText: 'Every day 9 AM to 8 PM',
     text: 'Two treatment rooms. Book a massage at the desk.',
     photo: PHOTO.spa,
-    alt: 'A calm treatment room with folded towels',
+    alt: 'A rolled towel, a bottle of oil and pink tulips',
   },
   {
     name: 'Harbour bar',
@@ -231,7 +228,7 @@ const HOUSE = [
     hoursText: 'Every day 4 PM to midnight',
     text: 'Port tasting on Thursdays, music on Saturdays.',
     photo: PHOTO.bar,
-    alt: 'A bartender pouring a drink at a bar',
+    alt: 'An amber cocktail with a sprig of rosemary on a bar',
   },
   {
     name: 'Gym',
@@ -239,7 +236,7 @@ const HOUSE = [
     hoursText: 'Open all day and night with your key',
     text: 'Free weights, two bikes and a rowing machine.',
     photo: PHOTO.gym,
-    alt: 'A gym with racks of free weights',
+    alt: 'A gym with rows of dumbbells on a rack',
   },
   {
     name: 'Library',
@@ -575,6 +572,10 @@ function nextFriday(today) {
   let d = today + 2;
   while (dayParts(d).weekday !== 5) d++;
   return d;
+}
+
+function capital(t) {
+  return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
 function clockText(m) {
@@ -955,7 +956,12 @@ export default function HotelTemplate({
     <div ref={root} className={`hotel-template ${className}`} data-theme={theme} style={style}>
       {/* ── Concierge card (the navigation) ───────────────── */}
       <div className="ht-concierge">
-        <div ref={card} className="ht-card" data-open={open ? '' : undefined}>
+        <div
+          ref={card}
+          className="ht-card"
+          data-open={open ? '' : undefined}
+          data-compact={floor > 0 && !open ? '' : undefined}
+        >
           <button
             ref={cardButton}
             type="button"
@@ -1068,7 +1074,7 @@ export default function HotelTemplate({
                 ))}
               </select>
             </label>
-            <br className="ht-ask__break" /> from{' '}
+            from{' '}
             <label className="ht-word">
               <span className="ht-sr">Arrive</span>
               <span className="ht-word__shown" aria-hidden="true">
@@ -1144,8 +1150,8 @@ export default function HotelTemplate({
           {ROOMS.map((r) => (
             <img
               key={r.key}
-              src={photo(r.photos[0].id, 2200, 900)}
-              srcSet={`${photo(r.photos[0].id, 900, 560)} 900w, ${photo(r.photos[0].id, 1500, 700)} 1500w, ${photo(r.photos[0].id, 2200, 900)} 2200w`}
+              src={photo(r.photos[0].id, 2200, 900, 0.66)}
+              srcSet={`${photo(r.photos[0].id, 900, 560, 0.66)} 900w, ${photo(r.photos[0].id, 1500, 700, 0.66)} 1500w, ${photo(r.photos[0].id, 2200, 900, 0.66)} 2200w`}
               sizes="100vw"
               alt={r.key === roomKey ? r.photos[0].alt : ''}
               aria-hidden={r.key === roomKey ? undefined : true}
@@ -1337,7 +1343,8 @@ export default function HotelTemplate({
                         const d = mo.first + i;
                         const state = dayState(d);
                         const rate = today !== null && d >= today ? nightRate(room, d) : null;
-                        const label = `${long(d)}${
+                        const p = dayParts(d);
+                        const said = `${MONTHS[p.m]}, ${DAY_LONG[p.weekday]}${
                           state === 'past'
                             ? ', past'
                             : state === 'full'
@@ -1357,7 +1364,6 @@ export default function HotelTemplate({
                             data-day={d}
                             data-state={state}
                             className="ht-day"
-                            aria-label={label}
                             aria-pressed={state === 'start' || state === 'end' || state === 'in'}
                             aria-disabled={state === 'past' || undefined}
                             tabIndex={d === tabDay ? 0 : -1}
@@ -1365,8 +1371,11 @@ export default function HotelTemplate({
                             onFocus={() => setFocusDay(d)}
                           >
                             <span className="ht-day__n">{i + 1}</span>
+                            <span className="ht-sr"> {said}</span>
                             {rate !== null && state !== 'past' && (
-                              <span className="ht-day__rate">{state === 'full' ? 'Full' : rate}</span>
+                              <span className="ht-day__rate" aria-hidden="true">
+                                {state === 'full' ? 'Full' : rate}
+                              </span>
                             )}
                           </button>
                         );
@@ -1470,7 +1479,9 @@ export default function HotelTemplate({
             <h2 id="ht-house-title">
               {openCount === null
                 ? 'Six places to be.'
-                : `${NUMBER_WORDS[openCount] ?? openCount} of six open right now.`}
+                : openCount === 0
+                  ? 'Everything is closed for the night.'
+                  : `${capital(NUMBER_WORDS[openCount] ?? String(openCount))} of six open right now.`}
             </h2>
             <p>The hours below follow the clock at the hotel, so you always see what is open as you read.</p>
           </div>
@@ -1554,14 +1565,14 @@ export default function HotelTemplate({
                 {[5, 10, 15].map((m) => (
                   <g key={m}>
                     <circle r={m * 6.4} className="ht-rings__ring" />
-                    <text x="0" y={-m * 6.4 - 2.5} textAnchor="middle" className="ht-rings__min">
+                    <text x="3" y={-m * 6.4 - 2.5} className="ht-rings__min">
                       {m} min
                     </text>
                   </g>
                 ))}
                 <line x1="0" y1="-104" x2="0" y2="104" className="ht-rings__axis" />
                 <line x1="-104" y1="0" x2="104" y2="0" className="ht-rings__axis" />
-                <text x="0" y="-100" textAnchor="middle" className="ht-rings__n" dy="-2">
+                <text x="0" y="-107" textAnchor="middle" className="ht-rings__n">
                   N
                 </text>
                 {PLACES.map((p) => {
@@ -1661,8 +1672,10 @@ export default function HotelTemplate({
                       <p>{s.text}</p>
                     </blockquote>
                     <p className="ht-entry__who">
-                      <b>{s.name}</b>, {s.from}
                       <span>
+                        <b>{s.name}</b>, {s.from}
+                      </span>
+                      <span className="ht-entry__meta">
                         {s.trip} · {s.room} · {s.when}
                       </span>
                       <span className="ht-entry__score">{s.score}/10</span>
