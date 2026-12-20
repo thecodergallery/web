@@ -4,7 +4,7 @@ const STYLES = `[data-scroll-timeline]{--st-bg:var(--cg-bg, #0a0a0a);--st-fg:var
 [data-scroll-timeline][data-theme=light]{--st-bg:var(--cg-bg, #ffffff);--st-fg:var(--cg-fg, #0a0a0a);--st-muted:var(--cg-muted, #525252);--st-line:var(--cg-border, #e5e5e5);--st-card:var(--cg-card, #ffffff)}
 [data-st-list]{--st-x:11px;--st-p:0}
 [data-st-fill]{transform:scaleY(var(--st-p));transform-origin:top}
-[data-st-entry]{padding-left:calc(var(--st-x) + 28px)}
+[data-st-entry]{box-sizing:border-box;padding-left:calc(var(--st-x) + 28px)}
 [data-st-dot]{transition:background-color .35s,border-color .35s,transform .35s cubic-bezier(.3,.7,.4,1.5)}
 [data-st-entry][data-on] [data-st-dot]{border-color:var(--st-accent);background:var(--st-accent);transform:scale(1.2)}
 [data-st-card]{opacity:1;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1),border-color .4s}
