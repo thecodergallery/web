@@ -507,7 +507,7 @@ const SPACES = [
     seats: 'Standing',
     use: 'Lunch, coffee and the sponsor stands.',
     notes: ['Shade sails over half', 'Water refills'],
-    box: [8, 76, 70, 36],
+    box: [8, 76, 62, 36],
   },
   {
     id: 'quiet',
@@ -516,7 +516,7 @@ const SPACES = [
     seats: '12 chairs',
     use: 'No talking, low light, for a break from the crowd.',
     notes: ['Open all day', 'Prayer mats on request'],
-    box: [84, 76, 28, 36],
+    box: [74, 76, 38, 36],
   },
   {
     id: 'desk',
@@ -1180,9 +1180,11 @@ function EventTemplate({
                     <p className="ev-slot__time">
                       {clock(s.start)} to {clock(s.end)}
                       <span className="ev-sr">, {s.room ?? 'all rooms'}</span>
+                      {s.speakers.length > 0 && (
+                        <span className="ev-slot__who"> · {s.speakers.map((id) => speaker(id).name).join(', ')}</span>
+                      )}
                     </p>
                     <h3 className="ev-slot__title">{s.title}</h3>
-                    {s.speakers.length > 0 && <p className="ev-slot__who">{s.speakers.map((id) => speaker(id).name).join(', ')}</p>}
                   </article>
                 );
               })}
@@ -1322,11 +1324,10 @@ function EventTemplate({
                   </g>
                 ))}
                 <path className="ev-plan__door" d="M196 100v10" />
-                <text className="ev-plan__street" x="196" y="96" textAnchor="end">
-                  Street entrance
-                </text>
               </svg>
-              <figcaption>Ground floor plan. Pick a space to see what happens there.</figcaption>
+              <figcaption>
+                Ground floor plan. The street door is the red mark on the right. Pick a space to see what happens there.
+              </figcaption>
             </figure>
             <div className="ev-venue__side">
               <div className="ev-spaces" role="group" aria-label="Spaces in the venue">
