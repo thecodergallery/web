@@ -2289,16 +2289,30 @@ const commands = [
 />`,
   },
   'feature-tabs': {
+    transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: { title: 'One workspace. Every part of the launch.', interval: 6, autoPlay: true, theme: 'light', accent: '#82B1FF' },
+    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'interval', type: 'range', label: 'Seconds per tab', min: 2, max: 12, step: 1 },
-      { prop: 'autoPlay', type: 'toggle', label: 'Move on by itself' },
-      ...sectionCommon,
+      {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
+      {"prop":"accent","label":"Accent","type":"color"},
+      {"prop":"eyebrow","label":"Eyebrow","type":"text"},
+      {"prop":"title","type":"text","label":"Heading"},
+      {"prop":"text","label":"Description","type":"text"},
+      {"prop":"interval","type":"range","label":"Seconds per tab","min":2,"max":12,"step":1},
+      {"prop":"autoPlay","type":"toggle","label":"Move on by itself"},
+      {"prop":"startTab","label":"Starting tab","type":"range","min":1,"max":4,"step":1},
+      {"prop":"pauseOnHover","label":"Pause on hover","type":"toggle"},
+      {"prop":"showNumbers","label":"Tab numbers","type":"toggle"},
+      {"prop":"showDetails","label":"Tab descriptions","type":"toggle"},
+      {"prop":"showChrome","label":"Window toolbar","type":"toggle"},
     ],
     props: [
+      ["startTab","number","1","Starting tab."],
+      ["pauseOnHover","boolean","true","Pause on hover."],
+      ["showNumbers","boolean","true","Tab numbers."],
+      ["showDetails","boolean","true","Tab descriptions."],
+      ["showChrome","boolean","true","Window toolbar."],
       ['eyebrow', 'string', "'Features'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2309,18 +2323,11 @@ const commands = [
       common,
     ],
     preview: (v) => (
-      <SectionDemo v={v} center>
-        <FeatureTabs {...v} />
+      <SectionDemo v={v} center transparent>
+        <FeatureTabs key={JSON.stringify([v.startTab, v.autoPlay, v.interval])} {...v} />
       </SectionDemo>
     ),
-    usage: (v, d) => `import FeatureTabs from './FeatureTabs';
-
-<FeatureTabs${changed(v, d)}
-  features={[
-    { title: 'Plan in one place', text: 'Projects, docs and tasks side by side.', visual: 'tasks' },
-    { title: 'See what is working', text: 'Live charts for every launch.', image: '/screens/charts.png' },
-  ]}
-/>`,
+    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
   },
   'comparison-table': {
     section: true,
