@@ -90,6 +90,7 @@ import DentalClinicTemplate from './components/DentalClinicTemplate.jsx';
 import FitnessStudioTemplate from './components/FitnessStudioTemplate.jsx';
 import BeautySalonTemplate from './components/BeautySalonTemplate.jsx';
 import TravelAgencyTemplate from './components/TravelAgencyTemplate.jsx';
+import HotelTemplate from './components/HotelTemplate.jsx';
 import ConstructionTemplate from './components/ConstructionTemplate.jsx';
 import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
@@ -3369,6 +3370,32 @@ export default function Home() {
 // The whole page. Change the words, prices and photos inside BeautySalonTemplate.jsx to fit your salon.
 export default function Home() {
   return <BeautySalonTemplate${changed(v, d)} />;
+}`,
+  },
+  'hotel-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Maren', theme: 'light', accent: '#2F5D4A', currency: '$' },
+    controls: [
+      { prop: 'brand', type: 'text', label: 'Name' },
+      { prop: 'currency', type: 'text', label: 'Currency sign' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['brand', 'string', "'Maren'", 'Hotel name in the concierge card, the hero letterhead, the front desk and the footer.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Linen paper, or night slate. The folio and the footer keep their dark panels.'],
+      ['accent', 'string', "'#2F5D4A'", 'One accent colour for buttons, your chosen nights, the current floor and highlights. Text on it turns dark or light by itself.'],
+      ['currency', 'string', "'$'", 'Currency sign shown before every price.'],
+      ['fonts', 'boolean', 'true', 'Load Marcellus and Figtree from Google Fonts. Set false to use your own.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={HotelTemplate} {...v} />,
+    usage: (v, d) => `import HotelTemplate from './HotelTemplate';
+
+// The whole page. Change the rooms, prices, photos and words inside HotelTemplate.jsx to fit your hotel.
+export default function Home() {
+  return <HotelTemplate${changed(v, d)} />;
 }`,
   },
   'travel-agency-template': {
