@@ -7390,6 +7390,92 @@
       ]
     },
     {
+      "name": "hotel-template",
+      "type": "registry:component",
+      "title": "Hotel Website",
+      "description": "A whole site for a small boutique hotel, with its own sections: a floating concierge card that keeps your stay and opens a lift-style directory, a hero whose headline is the booking form, rooms and suites with drawn floor plans, a two-month calendar with a price on every night, a folio with taxes, what is open in the house right now, extras that add to the total, a walking-minutes guide, guest scores and an arrival guide in the footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hotel-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HotelTemplate/HotelTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/HotelTemplate/HotelTemplate.jsx"
+        },
+        {
+          "path": "registry/components/HotelTemplate/HotelTemplate.css",
+          "type": "registry:file",
+          "target": "@components/HotelTemplate/HotelTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "hotel-template-ts",
+      "type": "registry:component",
+      "title": "Hotel Website (TypeScript + CSS)",
+      "description": "A whole site for a small boutique hotel, with its own sections: a floating concierge card that keeps your stay and opens a lift-style directory, a hero whose headline is the booking form, rooms and suites with drawn floor plans, a two-month calendar with a price on every night, a folio with taxes, what is open in the house right now, extras that add to the total, a walking-minutes guide, guest scores and an arrival guide in the footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hotel-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HotelTemplate/HotelTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/HotelTemplate/HotelTemplate.tsx"
+        },
+        {
+          "path": "registry/components/HotelTemplate/HotelTemplate.css",
+          "type": "registry:file",
+          "target": "@components/HotelTemplate/HotelTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "hotel-template-tw",
+      "type": "registry:component",
+      "title": "Hotel Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a small boutique hotel, with its own sections: a floating concierge card that keeps your stay and opens a lift-style directory, a hero whose headline is the booking form, rooms and suites with drawn floor plans, a two-month calendar with a price on every night, a folio with taxes, what is open in the house right now, extras that add to the total, a walking-minutes guide, guest scores and an arrival guide in the footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hotel-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HotelTemplate/HotelTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/HotelTemplate/HotelTemplate.jsx"
+        }
+      ]
+    },
+    {
+      "name": "hotel-template-ts-tw",
+      "type": "registry:component",
+      "title": "Hotel Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a small boutique hotel, with its own sections: a floating concierge card that keeps your stay and opens a lift-style directory, a hero whose headline is the booking form, rooms and suites with drawn floor plans, a two-month calendar with a price on every night, a folio with taxes, what is open in the house right now, extras that add to the total, a walking-minutes guide, guest scores and an arrival guide in the footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/hotel-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HotelTemplate/HotelTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/HotelTemplate/HotelTemplate.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
