@@ -798,7 +798,7 @@ export default function EventTemplate({
   accent = '#C73E1D',
   currency = '€',
   fonts = true,
-  scrollContainer,
+  scrollContainer = undefined,
   className = '',
 }) {
   const root = useRef(null);

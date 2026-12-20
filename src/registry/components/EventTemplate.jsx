@@ -752,7 +752,7 @@ function EventTemplate({
   accent = '#C73E1D',
   currency = '\u20AC',
   fonts = true,
-  scrollContainer,
+  scrollContainer = undefined,
   className = '',
 }) {
   const root = useRef(null);
@@ -866,8 +866,8 @@ function EventTemplate({
                 <a
                   href={`#${tab.id}`}
                   className="ev-tab"
-                  data-kind={tab.id === 'ev-tickets' ? 'tickets' : void 0}
-                  aria-current={current === tab.id ? 'true' : void 0}
+                  data-kind={tab.id === 'ev-tickets' ? 'tickets' : undefined}
+                  aria-current={current === tab.id ? 'true' : undefined}
                   onClick={(e) => go(tab.id, e)}
                 >
                   <span className="ev-tab__n" aria-hidden="true">
@@ -1042,7 +1042,7 @@ function EventTemplate({
               const slot = slotOf(s.id);
               const open = openBio === s.id;
               return (
-                <li key={s.id} className="ev-person" data-open={open || void 0}>
+                <li key={s.id} className="ev-person" data-open={open || undefined}>
                   <img src={portrait(s.photo, 360)} alt="" width={360} height={450} loading="lazy" />
                   <div className="ev-person__text">
                     <p className="ev-person__topic">{s.topic}</p>
@@ -1118,7 +1118,7 @@ function EventTemplate({
               const on = onAt(room);
               const next = nextIn(room);
               return (
-                <div key={room} className="ev-now__room" data-free={!on || void 0}>
+                <div key={room} className="ev-now__room" data-free={!on || undefined}>
                   <p className="ev-label">{room}</p>
                   {on ? (
                     <>
@@ -1169,9 +1169,9 @@ function EventTemplate({
                     key={`${s.room}-${s.start}`}
                     className="ev-slot"
                     data-kind={s.kind}
-                    data-all={s.room === null || void 0}
-                    data-live={live || void 0}
-                    data-short={s.end - s.start < 40 || void 0}
+                    data-all={s.room === null || undefined}
+                    data-live={live || undefined}
+                    data-short={s.end - s.start < 40 || undefined}
                     style={{
                       gridColumn: col,
                       gridRow: `${row(s.start)} / ${row(s.end)}`,
@@ -1204,7 +1204,7 @@ function EventTemplate({
           <div className="ev-tickets">
             <ul className="ev-tiers">
               {TIERS.map((tier) => (
-                <li key={tier.id} className="ev-tier" data-picked={qty[tier.id] > 0 || void 0}>
+                <li key={tier.id} className="ev-tier" data-picked={qty[tier.id] > 0 || undefined}>
                   <div className="ev-tier__top">
                     <h3>{tier.name}</h3>
                     <p className="ev-tier__price">
@@ -1314,7 +1314,7 @@ function EventTemplate({
               <svg viewBox="0 0 200 120" aria-hidden="true">
                 <rect className="ev-plan__outline" x="2" y="2" width="196" height="116" />
                 {SPACES.map((s) => (
-                  <g key={s.id} className="ev-plan__room" data-on={space === s.id || void 0} onClick={() => setSpace(s.id)}>
+                  <g key={s.id} className="ev-plan__room" data-on={space === s.id || undefined} onClick={() => setSpace(s.id)}>
                     <rect x={s.box[0]} y={s.box[1]} width={s.box[2]} height={s.box[3]} />
                     <text x={s.box[0] + 4} y={s.box[1] + 8}>
                       {s.name}
