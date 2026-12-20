@@ -505,6 +505,17 @@ var e=`/* TravelAgencyTemplate: chalk paper and ink, one accent, hairlines. No g
 .travel-template__panel:not([data-active]) .travel-template__panel-name span {
   display: none;
 }
+/* Slim panels: keep the 01-06 tag inside even when the template sits in a narrow box. */
+.travel-template__panel {
+  min-width: 26px;
+}
+.travel-template__panel:not([data-active]) .travel-template__panel-button {
+  align-items: center;
+  padding: 10px 3px;
+}
+.travel-template__panel:not([data-active]) .travel-template__panel-no {
+  padding: 3px 2px;
+}
 .travel-template__panel-card {
   flex: 1 1 100%;
   display: grid;
@@ -2101,6 +2112,7 @@ var e=`/* TravelAgencyTemplate: chalk paper and ink, one accent, hairlines. No g
   }
   .travel-template__panel:not([data-active]) .travel-template__panel-no {
     order: 2;
+    padding: 3px 7px;
   }
   .travel-template__panel-card {
     grid-template-columns: 1fr;
