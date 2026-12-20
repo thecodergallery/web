@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 
-const STYLES = `[data-scroll-timeline]{--st-bg:var(--cg-bg, #14151f);--st-fg:var(--cg-fg, #f9f8ff);--st-muted:var(--cg-muted, rgba(236,232,223,.62));--st-line:var(--cg-border, rgba(236,232,223,.14));--st-card:var(--cg-card, #1a1a17)}
-[data-scroll-timeline][data-theme=light]{--st-bg:var(--cg-bg, #f4f1ea);--st-fg:var(--cg-fg, #121210);--st-muted:var(--cg-muted, rgba(18,18,16,.62));--st-line:var(--cg-border, rgba(18,18,16,.12));--st-card:var(--cg-card, #fbfaf6)}
+const STYLES = `[data-scroll-timeline]{--st-bg:var(--cg-bg, #0a0a0a);--st-fg:var(--cg-fg, #f5f5f5);--st-muted:var(--cg-muted, #a3a3a3);--st-line:var(--cg-border, #262626);--st-card:var(--cg-card, #0a0a0a)}
+[data-scroll-timeline][data-theme=light]{--st-bg:var(--cg-bg, #ffffff);--st-fg:var(--cg-fg, #0a0a0a);--st-muted:var(--cg-muted, #525252);--st-line:var(--cg-border, #e5e5e5);--st-card:var(--cg-card, #ffffff)}
 [data-st-list]{--st-x:11px;--st-p:0}
 [data-st-fill]{transform:scaleY(var(--st-p));transform-origin:top}
 [data-st-entry]{padding-left:calc(var(--st-x) + 28px)}
@@ -57,7 +57,7 @@ export default function ScrollTimeline({
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#BFACFF',
+  accent = '#2563EB',
   trigger = 60,
   showDates = true,
   showDetails = true,
@@ -113,7 +113,7 @@ export default function ScrollTimeline({
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1080px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
         <header className="mx-auto flex max-w-[680px] flex-col items-center text-center">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--st-muted)]">{eyebrow}</span>}
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--st-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--st-accent)]">{eyebrow}</span>}
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">{title}</h2>
           {text && <p className="mt-4 text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--st-muted)]">{text}</p>}
         </header>
@@ -128,7 +128,7 @@ export default function ScrollTimeline({
                 className="absolute left-[var(--st-x)] top-[26px] -ml-[7px] -mt-[7px] h-3.5 w-3.5 rounded-full border-2 border-[color:var(--st-line)] bg-[var(--st-bg)]"
                 aria-hidden="true"
               />
-              <div data-st-card className="rounded-[20px] border border-[color:var(--st-line)] bg-[var(--st-card)] px-6 pb-[22px] pt-5">
+              <div data-st-card className="rounded-[10px] border border-[color:var(--st-line)] bg-[var(--st-card)] px-6 pb-[22px] pt-5">
                 {showDates && (<time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-st-date className="font-mono text-xs uppercase tracking-[0.08em] text-[color:var(--st-muted)]">
                   {e.date}
                 </time>)}

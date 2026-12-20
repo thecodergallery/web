@@ -1,17 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Space+Grotesk:wght@400;500;700&display=swap');
+/* Testimonial Columns: flat black and white, one accent used sparingly. */
 .testimonial-columns {
-  --base: var(--cg-bg, #211a17);
-  --ink: var(--cg-fg, #f2e3bf);
-  --face: var(--cg-font-display, var(--cg-font-body, 'Bodoni Moda', serif));
-  --sea: var(--cg-muted, #89c7bc);
+  --base: var(--cg-bg, #0a0a0a);
+  --ink: var(--cg-fg, #f5f5f5);
+  --face: var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
+  --sea: var(--cg-muted, #a3a3a3);
+  --line: var(--cg-border, #262626);
   container-type: inline-size;
   color: var(--ink);
   background: var(--base);
-  font-family: var(--cg-font-body, 'Space Grotesk', sans-serif);
+  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
   &[data-theme='light'] {
-    --base: var(--cg-bg, #f2e3bf);
-    --ink: var(--cg-fg, #211a17);
-    --sea: var(--cg-muted, #255851);
+    --base: var(--cg-bg, #ffffff);
+    --ink: var(--cg-fg, #0a0a0a);
+    --sea: var(--cg-muted, #525252);
+    --line: var(--cg-border, #e5e5e5);
   }
   & * {
     box-sizing: border-box;
@@ -30,17 +32,17 @@
     margin-bottom: 2cqi;
   }
   & h2 {
-    font: 500 10cqi/1.12 var(--face);
-    letter-spacing: -0.065em;
+    font: 600 8.4cqi/1.04 var(--face);
+    letter-spacing: -0.045em;
   }
   & header div {
     font-size: clamp(14px, 1.25cqi, 22px);
   }
   & strong {
-    color: var(--sea);
+    color: var(--ink);
   }
   & svg {
-    width: 11cqi;
+    width: 7cqi;
     margin-left: auto;
     color: var(--tc-accent);
     fill: var(--base);
@@ -57,14 +59,16 @@
     flex: 1;
     min-height: var(--tc-wall);
     isolation: isolate;
-    background: #181210;
-    color: #fff2d5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111111;
+    color: #ffffff;
   }
   & img {
     display: block;
     width: 100%;
     object-fit: cover;
-    filter: grayscale(1) sepia(0.22);
+    filter: grayscale(1);
   }
   & .tc-lead img,
   & .tc-lead:after {
@@ -76,14 +80,14 @@
   }
   & .tc-lead:after {
     content: '';
-    background: linear-gradient(transparent 12%, #130e0b22 31%, #130e0baa 55%, #130e0bfc);
+    background: rgb(0 0 0 / 0.55);
   }
   & .tc-lead div {
     padding: 3cqi;
   }
   & .tc-lead blockquote {
-    font: 500 3.22cqi/1.1 var(--face);
-    letter-spacing: -0.045em;
+    font: 600 3cqi/1.15 var(--face);
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   & figcaption {
@@ -99,7 +103,7 @@
     font-weight: 400;
   }
   & .tc-lead small {
-    color: #eac28e;
+    color: #d4d4d4;
   }
   & .tc-deck {
     width: 48%;
@@ -119,13 +123,16 @@
     cursor: pointer;
     background: none;
     border: 0;
-    border-block: 1px solid;
+    border-block: 1px solid var(--line);
     color: inherit;
-    font: 500 14px var(--cg-font-body, 'Space Grotesk', sans-serif);
+    font: 500 14px var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
     font-variant-numeric: tabular-nums;
   }
+  & button:hover {
+    color: var(--ink);
+  }
   & button:focus-visible {
-    outline: 3px solid var(--tc-accent);
+    outline: 2px solid var(--cg-focus, var(--ink));
   }
   & button span:first-child {
     color: var(--sea);
@@ -142,9 +149,10 @@
   }
   & .tc-roll figure {
     padding: 1.35em 0;
-    border-bottom: 1px solid var(--cg-border, #90837570);
+    border-bottom: 1px solid var(--line);
   }
   & .tc-roll img {
+    border-radius: 8px;
     aspect-ratio: 1.75;
     object-position: 50% 36%;
     margin-bottom: 1em;
@@ -168,10 +176,10 @@
     }
     & svg {
       grid-area: 1/2;
-      width: 20cqi;
+      width: 13cqi;
     }
     & h2 {
-      font-size: 16cqi;
+      font-size: 13cqi;
     }
     & .tc-mix {
       display: block;
@@ -183,7 +191,7 @@
       padding: 6cqi;
     }
     & .tc-lead blockquote {
-      font-size: clamp(29px, 6cqi, 44px);
+      font-size: clamp(26px, 5.6cqi, 40px);
     }
     & .tc-deck {
       width: 100%;

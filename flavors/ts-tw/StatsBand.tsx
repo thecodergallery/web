@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-stats-band]{--sb-bg:var(--cg-bg, #163bcd);--sb-fg:var(--cg-fg, #ffffff);--sb-muted:var(--cg-muted, rgba(236,232,223,0.62));--sb-line:var(--cg-border, rgba(236,232,223,0.14))}
-[data-stats-band][data-theme='light']{--sb-bg:var(--cg-bg, #f4f1ea);--sb-fg:var(--cg-fg, #121210);--sb-muted:var(--cg-muted, rgba(18,18,16,0.62));--sb-line:var(--cg-border, rgba(18,18,16,0.12))}
+const STYLES = `[data-stats-band]{--sb-bg:var(--cg-bg, #0a0a0a);--sb-fg:var(--cg-fg, #ffffff);--sb-muted:var(--cg-muted, #a3a3a3);--sb-line:var(--cg-border, #262626)}
+[data-stats-band][data-theme='light']{--sb-bg:var(--cg-bg, #ffffff);--sb-fg:var(--cg-fg, #0a0a0a);--sb-muted:var(--cg-muted, #525252);--sb-line:var(--cg-border, #e5e5e5)}
 [data-sb-ticks] i{flex:1;height:12px;border-radius:1px;background:var(--sb-line);transition:background-color 0.25s,transform 0.25s}
 [data-sb-ticks] i[data-on]{background:var(--sb-accent);transform:scaleY(1.35)}
 @container (min-width:760px){[data-sb-head]{grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);align-items:end}}
 @container (min-width:920px){[data-sb-grid]{grid-template-columns:repeat(4,minmax(0,1fr))}}
-[data-stats-band] h2 {font-weight: 750; letter-spacing: -.065em;}
-[data-stats-band][data-theme='dark'] {--sb-muted: var(--cg-muted, #c6d8ff); --sb-line: var(--cg-border, #ffffff40);}`;
+[data-stats-band] h2 {font-weight: 600; letter-spacing: -.04em;}
+[data-stats-band][data-theme='dark'] {--sb-muted: var(--cg-muted, #a3a3a3); --sb-line: var(--cg-border, #262626);}`;
 
 export interface Stat {
   /** The number to count up to. */
@@ -70,7 +70,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#F8F966',
+  accent = '#2563EB',
   animate = true,
   showLabels = true,
   showTicks = true,
@@ -125,7 +125,7 @@ export default function StatsBand({
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-sb-head="" className="grid gap-[20px] mb-[clamp(40px,6cqi,80px)]">
           <div>
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sb-muted)]">{eyebrow}</span>}
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--sb-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--sb-accent)]">{eyebrow}</span>}
             <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[14em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           </div>
           {text && <p className="max-w-[26em] m-0 text-[color:var(--sb-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}

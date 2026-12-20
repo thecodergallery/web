@@ -59,7 +59,7 @@ export default function Sidebar({
   onWidthChange = undefined,
   onModeChange = undefined,
   width = 272,
-  accent = '#6584f7',
+  accent = '#2563EB',
   items = sample,
   workspaces = [workspaceName.trim() || 'Workspace', 'North Labs', 'Personal'],
   account = 'Alex Morgan',
@@ -97,11 +97,11 @@ export default function Sidebar({
     phone = mode === 'phone' || (mode === 'auto' && narrow),
     mini = rail && !phone,
     light = theme === 'light';
-  const line = light ? '#e5e5e7' : '#303033',
-    muted = light ? '#62626b' : '#aaaab1',
-    fg = light ? '#19191d' : '#ededf0',
-    bg = light ? '#fff' : '#19191b',
-    fill = light ? '#ededf0' : '#303033';
+  const line = light ? '#e5e5e5' : '#262626',
+    muted = light ? '#525252' : '#a3a3a3',
+    fg = light ? '#0a0a0a' : '#f5f5f5',
+    bg = light ? '#fff' : '#0a0a0a',
+    fill = light ? '#f2f2f2' : '#1c1c1c';
   const clamp = (v) => Math.max(222, Math.min(372, v));
   const actual = held && !phone ? size : mini ? 60 : clamp(size);
   useEffect(() => {
@@ -475,8 +475,8 @@ export default function Sidebar({
                     ...chip,
                     borderRadius: '50%',
                     fontSize: 11,
-                    background: light ? '#dfebdf' : '#2e473b',
-                    color: light ? '#27523e' : '#c4eed6',
+                    background: light ? '#f2f2f2' : '#1c1c1c',
+                    color: light ? '#525252' : '#a3a3a3',
                   }}
                 >
                   {account

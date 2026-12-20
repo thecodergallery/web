@@ -189,7 +189,7 @@ export default function TestimonialColumns({
   duration = 40,
   wallHeight = 620,
   theme = 'dark',
-  accent = '#d68b39',
+  accent = '#2563EB',
   featuredIndex = 1,
   direction = "alternate",
   startPaused = false,

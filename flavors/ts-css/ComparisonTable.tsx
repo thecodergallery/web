@@ -74,7 +74,7 @@ export default function ComparisonTable({
   ctaLabel = 'Start free',
   ctaHref = '#',
   theme = 'light', // 'dark' | 'light'
-  accent = '#BBED97',
+  accent = '#2563EB',
   product = undefined,
   competitor = undefined,
   thirdName = undefined,

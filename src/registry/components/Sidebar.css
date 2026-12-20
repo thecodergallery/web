@@ -15,7 +15,7 @@
   flex-direction: column;
   padding: 9px 8px;
   border: 1px solid;
-  border-radius: 18px;
+  border-radius: 12px;
   transition:
     width 0.36s cubic-bezier(0.2, 0.95, 0.25, 1.08),
     transform 0.25s ease;

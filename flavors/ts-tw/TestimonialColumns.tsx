@@ -1,19 +1,22 @@
 import { useRef, useState, useEffect, type CSSProperties } from 'react';
 
 // Scoped theme, container queries and motion.
-const styles = `@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Space+Grotesk:wght@400;500;700&display=swap');
+const styles = `/* Testimonial Columns: flat black and white, one accent used sparingly. */
 .testimonial-columns-tw {
-  --base: var(--cg-bg, #211a17);
-  --ink: var(--cg-fg, #f2e3bf);
-  --face: var(--cg-font-display, var(--cg-font-body, 'Bodoni Moda', serif));
-  --sea: var(--cg-muted, #89c7bc);
+  --base: var(--cg-bg, #0a0a0a);
+  --ink: var(--cg-fg, #f5f5f5);
+  --face: var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
+  --sea: var(--cg-muted, #a3a3a3);
+  --line: var(--cg-border, #262626);
+  container-type: inline-size;
   color: var(--ink);
   background: var(--base);
-  font-family: var(--cg-font-body, 'Space Grotesk', sans-serif);
+  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
   &[data-theme='light'] {
-    --base: var(--cg-bg, #f2e3bf);
-    --ink: var(--cg-fg, #211a17);
-    --sea: var(--cg-muted, #255851);
+    --base: var(--cg-bg, #ffffff);
+    --ink: var(--cg-fg, #0a0a0a);
+    --sea: var(--cg-muted, #525252);
+    --line: var(--cg-border, #e5e5e5);
   }
   & * {
     box-sizing: border-box;
@@ -21,18 +24,54 @@ const styles = `@import url('https://fonts.googleapis.com/css2?family=Bodoni+Mod
   & :is(figure, blockquote, h2, p) {
     margin: 0;
   }
+  & .tc-room {
+    padding: 2cqi 4cqi 4cqi;
+    overflow-wrap: anywhere;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    gap: 3cqi;
+    margin-bottom: 2cqi;
+  }
   & h2 {
-    font: 500 10cqi/1.12 var(--face);
-    letter-spacing: -0.065em;
+    font: 600 8.4cqi/1.04 var(--face);
+    letter-spacing: -0.045em;
   }
   & header div {
     font-size: clamp(14px, 1.25cqi, 22px);
   }
+  & strong {
+    color: var(--ink);
+  }
+  & svg {
+    width: 7cqi;
+    margin-left: auto;
+    color: var(--tc-accent);
+    fill: var(--base);
+    flex: none;
+  }
+  & .tc-mix {
+    display: flex;
+    gap: 2cqi;
+  }
   & .tc-lead {
-    background: #181210;
+    position: relative;
+    display: flex;
+    align-items: end;
+    flex: 1;
+    min-height: var(--tc-wall);
+    isolation: isolate;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111111;
+    color: #ffffff;
   }
   & img {
-    filter: grayscale(1) sepia(0.22);
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
   }
   & .tc-lead img,
   & .tc-lead:after {
@@ -44,39 +83,79 @@ const styles = `@import url('https://fonts.googleapis.com/css2?family=Bodoni+Mod
   }
   & .tc-lead:after {
     content: '';
-    background: linear-gradient(transparent 12%, #130e0b22 31%, #130e0baa 55%, #130e0bfc);
+    background: rgb(0 0 0 / 0.55);
   }
   & .tc-lead div {
     padding: 3cqi;
   }
   & .tc-lead blockquote {
-    font: 500 3.22cqi/1.1 var(--face);
-    letter-spacing: -0.045em;
+    font: 600 3cqi/1.15 var(--face);
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
+  & figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+    flex-wrap: wrap;
+    margin-top: 1.3em;
+    font-weight: 700;
+  }
+  & small {
+    color: var(--sea);
+    font-weight: 400;
+  }
   & .tc-lead small {
-    color: #eac28e;
+    color: #d4d4d4;
+  }
+  & .tc-deck {
+    width: 48%;
+    display: grid;
+    grid-template-columns: repeat(var(--tc-count), minmax(0, 1fr));
+    gap: 2cqi;
+  }
+  & .tc-tape {
+    height: var(--tc-wall);
+    display: flex;
+    flex-direction: column;
   }
   & button {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7em 0.3em;
+    cursor: pointer;
     background: none;
     border: 0;
-    border-block: 1px solid;
-    font: 500 14px var(--cg-font-body, 'Space Grotesk', sans-serif);
+    border-block: 1px solid var(--line);
+    color: inherit;
+    font: 500 14px var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+    font-variant-numeric: tabular-nums;
+  }
+  & button:hover {
+    color: var(--ink);
   }
   & button:focus-visible {
-    outline: 3px solid var(--tc-accent);
+    outline: 2px solid var(--cg-focus, var(--ink));
   }
   & button span:first-child {
     color: var(--sea);
   }
   & .tc-window {
+    overflow: hidden;
     mask-image: linear-gradient(transparent, #000 4%, #000 91%, transparent);
+  }
+  & .tc-roll {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    min-height: var(--tc-wall);
   }
   & .tc-roll figure {
     padding: 1.35em 0;
-    border-bottom: 1px solid var(--cg-border, #90837570);
+    border-bottom: 1px solid var(--line);
   }
   & .tc-roll img {
+    border-radius: 8px;
     aspect-ratio: 1.75;
     object-position: 50% 36%;
     margin-bottom: 1em;
@@ -100,10 +179,10 @@ const styles = `@import url('https://fonts.googleapis.com/css2?family=Bodoni+Mod
     }
     & svg {
       grid-area: 1/2;
-      width: 20cqi;
+      width: 13cqi;
     }
     & h2 {
-      font-size: 16cqi;
+      font-size: 13cqi;
     }
     & .tc-mix {
       display: block;
@@ -115,7 +194,7 @@ const styles = `@import url('https://fonts.googleapis.com/css2?family=Bodoni+Mod
       padding: 6cqi;
     }
     & .tc-lead blockquote {
-      font-size: clamp(29px, 6cqi, 44px);
+      font-size: clamp(26px, 5.6cqi, 40px);
     }
     & .tc-deck {
       width: 100%;
@@ -336,7 +415,7 @@ export default function TestimonialColumns({
   duration = 40,
   wallHeight = 620,
   theme = 'dark',
-  accent = '#d68b39',
+  accent = '#2563EB',
   featuredIndex = 1,
   direction = "alternate",
   startPaused = false,
@@ -397,7 +476,7 @@ export default function TestimonialColumns({
         </header>
         <div className="tc-mix flex [gap:2cqi]">
           {showPortrait && lead && (
-            <figure className="tc-lead relative flex items-end flex-1 [min-height:var(--tc-wall)] isolate [color:#fff2d5]">
+            <figure className="tc-lead relative flex items-end flex-1 [min-height:var(--tc-wall)] isolate [color:#ffffff]">
               {demo && (
                 <img
                   className="block w-full object-cover"
