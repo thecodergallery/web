@@ -2323,15 +2323,31 @@ const commands = [
 />`,
   },
   'comparison-table': {
+    transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything they charge extra for, included.', ctaLabel: 'Start free', theme: 'light', accent: '#BBED97' },
+    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'ctaLabel', type: 'text', label: 'Button' },
-      ...sectionCommon,
+      {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
+      {"prop":"accent","label":"Accent","type":"color"},
+      {"prop":"eyebrow","label":"Eyebrow","type":"text"},
+      {"prop":"title","type":"text","label":"Heading"},
+      {"prop":"text","label":"Description","type":"text"},
+      {"prop":"ctaLabel","type":"text","label":"Button"},
+      {"prop":"product","label":"Product name","type":"text"},
+      {"prop":"competitor","label":"Alternative","type":"text"},
+      {"prop":"thirdName","label":"Third column","type":"text"},
+      {"prop":"showThird","label":"Third column visible","type":"toggle"},
+      {"prop":"showButton","label":"Show button","type":"toggle"},
+      {"prop":"rowCount","label":"Rows shown","type":"range","min":1,"max":7,"step":1},
     ],
     props: [
+      ["product","string","Northwind","Product name."],
+      ["competitor","string","Other tools","Alternative."],
+      ["thirdName","string","Spreadsheets","Third column."],
+      ["showThird","boolean","true","Third column visible."],
+      ["showButton","boolean","true","Show button."],
+      ["rowCount","number","7","Rows shown."],
       ['eyebrow', 'string', "'Compare'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2343,19 +2359,11 @@ const commands = [
       common,
     ],
     preview: (v) => (
-      <SectionDemo v={v} center>
+      <SectionDemo v={v} center transparent>
         <ComparisonTable {...v} />
       </SectionDemo>
     ),
-    usage: (v, d) => `import ComparisonTable from './ComparisonTable';
-
-<ComparisonTable${changed(v, d)}
-  columns={['Northwind', 'Other tools', 'Spreadsheets']}
-  rows={[
-    { feature: 'Real-time editing', values: [true, true, false] },
-    { feature: 'Price per seat', values: ['$12', '$29', 'Free'] },
-  ]}
-/>`,
+    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
   },
   'contact-section': {
     section: true,

@@ -33,6 +33,12 @@ export interface CompareRow {
  * Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface ComparisonTableProps {
+  product?: string;
+  competitor?: string;
+  thirdName?: string;
+  showThird?: boolean;
+  showButton?: boolean;
+  rowCount?: number;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -95,8 +101,17 @@ export default function ComparisonTable({
   ctaHref = '#',
   theme = 'light', // 'dark' | 'light'
   accent = '#BBED97',
+  product = undefined,
+  competitor = undefined,
+  thirdName = undefined,
+  showThird = true,
+  showButton = true,
+  rowCount = undefined,
   className = '',
 }: ComparisonTableProps) {
+  columns = columns.map((label,i) => [product, competitor, thirdName][i] ?? label);
+  if (!showThird) columns = columns.slice(0,2);
+  if (rowCount !== undefined) rows = rows.slice(0,Math.max(1,rowCount));
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
 
@@ -165,7 +180,7 @@ export default function ComparisonTable({
                 </tr>
               ))}
             </tbody>
-            {ctaLabel && (
+            {showButton && ctaLabel && (
               <tfoot>
                 <tr>
                   <td data-ct-blank="" />
