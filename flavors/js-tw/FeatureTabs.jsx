@@ -162,10 +162,15 @@ export default function FeatureTabs({
   autoPlay = true,
   theme = 'light', // 'dark' | 'light'
   accent = '#82B1FF',
+  startTab = 1,
+  pauseOnHover = true,
+  showNumbers = true,
+  showDetails = true,
+  showChrome = true,
   className = '',
 }) {
   const id = useId();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(Math.max(0, Math.min(features.length - 1, startTab - 1)));
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
   useEffect(() => {
@@ -205,7 +210,7 @@ export default function FeatureTabs({
         '--ft-accent': `var(--cg-accent, ${accent})`,
         '--ft-interval': `${interval}s`,
       }}
-      onPointerEnter={() => setPaused(true)}
+      onPointerEnter={() => setPaused(pauseOnHover)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
@@ -255,7 +260,7 @@ export default function FeatureTabs({
                     style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     className="font-mono [font-size:0.62em] tracking-[0.06em] text-[color:var(--ft-muted)]"
                   >
-                    {String(i + 1).padStart(2, '0')}
+                    {showNumbers && String(i + 1).padStart(2, '0')}
                   </span>
                   {f.title}
                 </span>
@@ -263,7 +268,7 @@ export default function FeatureTabs({
                   data-ft-tab-text=""
                   className="grid grid-rows-[0fr] [transition:grid-template-rows_0.45s_cubic-bezier(0.3,0.7,0.2,1)]"
                 >
-                  <span>{f.text}</span>
+                  <span>{showDetails ? f.text : null}</span>
                 </span>
                 <span className="block h-[2px] mt-[22px] overflow-hidden">
                   <span
@@ -283,6 +288,7 @@ export default function FeatureTabs({
             aria-labelledby={`${id}-tab${active}`}
           >
             <div
+              style={{ display: showChrome ? undefined : 'none' }}
               data-ft-chrome=""
               className="flex items-center gap-[7px] h-[46px] p-[0_18px] [border-bottom:1px_solid_var(--ft-line)] text-[color:var(--ft-muted)] [font-size:13px]"
               aria-hidden="true"

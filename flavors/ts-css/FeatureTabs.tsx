@@ -19,6 +19,11 @@ export interface Feature {
  * Dark or light theme, flat colours. Zero dependencies.
  */
 export interface FeatureTabsProps {
+  startTab?: number;
+  pauseOnHover?: boolean;
+  showNumbers?: boolean;
+  showDetails?: boolean;
+  showChrome?: boolean;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -118,10 +123,15 @@ export default function FeatureTabs({
   autoPlay = true,
   theme = 'light', // 'dark' | 'light'
   accent = '#82B1FF',
+  startTab = 1,
+  pauseOnHover = true,
+  showNumbers = true,
+  showDetails = true,
+  showChrome = true,
   className = '',
 }: FeatureTabsProps) {
   const id = useId();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(Math.max(0, Math.min(features.length - 1, startTab - 1)));
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
   useEffect(() => {
@@ -156,7 +166,7 @@ export default function FeatureTabs({
       data-auto={auto || undefined}
       data-paused={paused || undefined}
       style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` } as CSSProperties}
-      onPointerEnter={() => setPaused(true)}
+      onPointerEnter={() => setPaused(pauseOnHover)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
@@ -183,11 +193,11 @@ export default function FeatureTabs({
                 onClick={() => go(i)}
               >
                 <span className="feature-tabs__tab-title">
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__num">{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__num">{showNumbers && String(i + 1).padStart(2, '0')}</span>
                   {f.title}
                 </span>
                 <span className="feature-tabs__tab-text">
-                  <span>{f.text}</span>
+                  <span>{showDetails ? f.text : null}</span>
                 </span>
                 <span className="feature-tabs__bar">
                   <span className="feature-tabs__fill" onAnimationEnd={() => go(i + 1)} />
@@ -196,7 +206,7 @@ export default function FeatureTabs({
             ))}
           </div>
           <div className="feature-tabs__screen" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab${active}`}>
-            <div className="feature-tabs__chrome" aria-hidden="true">
+            <div style={{display:showChrome?undefined:"none"}} className="feature-tabs__chrome" aria-hidden="true">
               <i />
               <i />
               <i />
