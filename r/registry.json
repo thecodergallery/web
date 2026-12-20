@@ -7304,6 +7304,92 @@
       ]
     },
     {
+      "name": "travel-agency-template",
+      "type": "registry:component",
+      "title": "Travel Agency Website",
+      "description": "A whole site for an independent travel agency, with its own sections: a route rail down the left edge whose stops fill in as you scroll, a hero of tall destination photos that widen to show the best months and starting price beside a Where, When, Who search, trip cards with style filters, a day-by-day plan with a drawn route, a 12-month best-time grid, a trip cost builder, the planners, a traveller journal, a step-by-step enquiry and a postcard footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/travel-agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TravelAgencyTemplate/TravelAgencyTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/TravelAgencyTemplate/TravelAgencyTemplate.jsx"
+        },
+        {
+          "path": "registry/components/TravelAgencyTemplate/TravelAgencyTemplate.css",
+          "type": "registry:file",
+          "target": "@components/TravelAgencyTemplate/TravelAgencyTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "travel-agency-template-ts",
+      "type": "registry:component",
+      "title": "Travel Agency Website (TypeScript + CSS)",
+      "description": "A whole site for an independent travel agency, with its own sections: a route rail down the left edge whose stops fill in as you scroll, a hero of tall destination photos that widen to show the best months and starting price beside a Where, When, Who search, trip cards with style filters, a day-by-day plan with a drawn route, a 12-month best-time grid, a trip cost builder, the planners, a traveller journal, a step-by-step enquiry and a postcard footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/travel-agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TravelAgencyTemplate/TravelAgencyTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/TravelAgencyTemplate/TravelAgencyTemplate.tsx"
+        },
+        {
+          "path": "registry/components/TravelAgencyTemplate/TravelAgencyTemplate.css",
+          "type": "registry:file",
+          "target": "@components/TravelAgencyTemplate/TravelAgencyTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "travel-agency-template-tw",
+      "type": "registry:component",
+      "title": "Travel Agency Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for an independent travel agency, with its own sections: a route rail down the left edge whose stops fill in as you scroll, a hero of tall destination photos that widen to show the best months and starting price beside a Where, When, Who search, trip cards with style filters, a day-by-day plan with a drawn route, a 12-month best-time grid, a trip cost builder, the planners, a traveller journal, a step-by-step enquiry and a postcard footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/travel-agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TravelAgencyTemplate/TravelAgencyTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/TravelAgencyTemplate/TravelAgencyTemplate.jsx"
+        }
+      ]
+    },
+    {
+      "name": "travel-agency-template-ts-tw",
+      "type": "registry:component",
+      "title": "Travel Agency Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for an independent travel agency, with its own sections: a route rail down the left edge whose stops fill in as you scroll, a hero of tall destination photos that widen to show the best months and starting price beside a Where, When, Who search, trip cards with style filters, a day-by-day plan with a drawn route, a 12-month best-time grid, a trip cost builder, the planners, a traveller journal, a step-by-step enquiry and a postcard footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/travel-agency-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TravelAgencyTemplate/TravelAgencyTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/TravelAgencyTemplate/TravelAgencyTemplate.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
