@@ -293,7 +293,7 @@ function ComponentDetail({ slug }: { slug: string }) {
 
       {tab === 'preview' ? (
         <div className={`lib-work ${item.section ? 'is-section' : ''}`}>
-          <div className={`lib-frame ${full ? 'is-full' : ''}`}>
+          <div data-transparent-preview={item.transparentPreview || undefined} className={`lib-frame ${full ? 'is-full' : ''}`}>
             {full && (
               <div className="lib-full-bar">
                 <span className="truncate font-medium">{item.name}</span>

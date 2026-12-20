@@ -145,6 +145,11 @@ const styles = `@import url('https://fonts.googleapis.com/css2?family=Bodoni+Mod
 export type Testimonial = { quote: string; name: string; role?: string };
 
 export interface TestimonialColumnsProps {
+  featuredIndex?: number;
+  direction?: 'alternate' | 'up' | 'down';
+  startPaused?: boolean;
+  showRoles?: boolean;
+  showPortrait?: boolean;
   /** Section label. */
   eyebrow?: string;
   title?: string;
@@ -211,20 +216,21 @@ const photos = [
   '1507003211169-0a1dd7228f2d',
   '1534751516642-a1af1ef26a56',
 ];
-function Tape({
+function Tape({ direction, startPaused, showRoles,
   entries,
   index,
   duration,
   demo,
 }: {
   entries: Testimonial[];
+  direction: string; startPaused: boolean; showRoles: boolean;
   index: number;
   duration: number;
   demo: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(startPaused);
   const [held, setHeld] = useState(false);
   const [focused, setFocused] = useState(false);
   const braking = useRef(false);
@@ -247,7 +253,7 @@ function Tape({
       speed = Math.max(0, Math.min(1, speed + (braking.current ? -4 : 3) * dt));
       elapsed += dt * speed;
       const progress = (elapsed / period + (index % 2 ? 0.165 : 0)) % 1;
-      strip.style.transform = 'translateY(' + (index % 2 ? progress - 1 : -progress) * 50 + '%)';
+      strip.style.transform = 'translateY(' + ((direction === 'down' || (direction === 'alternate' && index % 2)) ? progress - 1 : -progress) * 50 + '%)';
       if (second !== Math.floor(elapsed) && counter.current) {
         second = Math.floor(elapsed);
         counter.current.textContent =
@@ -265,7 +271,7 @@ function Tape({
       cancelAnimationFrame(id);
       reduce.removeEventListener('change', start);
     };
-  }, [duration, index]);
+  }, [duration, index, direction]);
   return (
     <div
       className="tc-tape [height:var(--tc-wall)] flex flex-col"
@@ -310,7 +316,7 @@ function Tape({
                   <blockquote>“{t.quote}”</blockquote>
                   <figcaption className="flex items-baseline [gap:0.6em] flex-wrap [margin-top:1.3em] font-bold">
                     {t.name}
-                    <small className="[color:var(--sea)] font-normal">{t.role}</small>
+                    <small className="[color:var(--sea)] font-normal">{showRoles ? t.role : null}</small>
                   </figcaption>
                 </figure>
               ))}
@@ -331,19 +337,26 @@ export default function TestimonialColumns({
   wallHeight = 620,
   theme = 'dark',
   accent = '#d68b39',
+  featuredIndex = 1,
+  direction = "alternate",
+  startPaused = false,
+  showRoles = true,
+  showPortrait = true,
   className = '',
 }: TestimonialColumnsProps) {
   const root = useRef<HTMLElement>(null);
   const [capacity, setCapacity] = useState(1);
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
-      setCapacity(Math.max(1, Math.floor(entry!.contentRect.width / 460))),
+      setCapacity(Math.max(1, Math.floor(entry!.contentRect.width / (showPortrait ? 460 : 230)))),
     );
     observer.observe(root.current!);
     return () => observer.disconnect();
-  }, []);
+  }, [showPortrait]);
   const demo = testimonials === sessions;
-  const [lead, ...rest] = testimonials;
+  const featured = Math.min(testimonials.length - 1, Math.max(0, featuredIndex - 1));
+  const lead = testimonials[featured];
+  const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
     <section
@@ -383,12 +396,12 @@ export default function TestimonialColumns({
           </svg>
         </header>
         <div className="tc-mix flex [gap:2cqi]">
-          {lead && (
+          {showPortrait && lead && (
             <figure className="tc-lead relative flex items-end flex-1 [min-height:var(--tc-wall)] isolate [color:#fff2d5]">
               {demo && (
                 <img
                   className="block w-full object-cover"
-                  src={'https://images.unsplash.com/photo-' + photos[0] + '?w=1200&q=90'}
+                  src={'https://images.unsplash.com/photo-' + photos[featured] + '?w=1200&q=90'}
                   alt=""
                 />
               )}
@@ -396,15 +409,15 @@ export default function TestimonialColumns({
                 <blockquote>“{lead.quote}”</blockquote>
                 <figcaption className="flex items-baseline [gap:0.6em] flex-wrap [margin-top:1.3em] font-bold">
                   {lead.name}
-                  <small className="[color:var(--sea)] font-normal">{lead.role}</small>
+                  <small className="[color:var(--sea)] font-normal">{showRoles ? lead.role : null}</small>
                 </figcaption>
               </div>
             </figure>
           )}
           {count > 0 && (
-            <div className="tc-deck [width:48%] grid [grid-template-columns:repeat(var(--tc-count),_minmax(0,_1fr))] [gap:2cqi]">
+            <div style={{width:showPortrait?undefined:"100%"}} className="tc-deck [width:48%] grid [grid-template-columns:repeat(var(--tc-count),_minmax(0,_1fr))] [gap:2cqi]">
               {Array.from({ length: count }, (_, i) => (
-                <Tape
+                <Tape direction={direction} startPaused={startPaused} showRoles={showRoles}
                   key={i}
                   entries={rest.filter((_, j) => j % count === i)}
                   index={i}

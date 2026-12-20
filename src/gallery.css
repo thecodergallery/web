@@ -1861,3 +1861,17 @@ body:has(.quick-search[open]) {
   --cg-font-display: Georgia, serif;
   --cg-font-body: Arial, sans-serif;
 }
+
+/* Sections with their own surface leave the surrounding gallery visible. */
+.lib-frame[data-transparent-preview]:not(.is-full) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.lib-frame[data-transparent-preview] .lib-stage {
+  background: transparent;
+}
+.lib-frame[data-transparent-preview] .lib-device {
+  box-shadow: none;
+}
