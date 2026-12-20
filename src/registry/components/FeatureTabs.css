@@ -1,22 +1,22 @@
 .feature-tabs {
-  --ft-bg: var(--cg-bg, #121210);
-  --ft-fg: var(--cg-fg, #ece8df);
-  --ft-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
-  --ft-line: var(--cg-border, rgba(236, 232, 223, 0.14));
-  --ft-panel: var(--cg-card, #1c1c19);
-  --ft-soft: rgba(236, 232, 223, 0.08);
+  --ft-bg: var(--cg-bg, #0a0a0a);
+  --ft-fg: var(--cg-fg, #f5f5f5);
+  --ft-muted: var(--cg-muted, #a3a3a3);
+  --ft-line: var(--cg-border, #262626);
+  --ft-panel: var(--cg-card, #0a0a0a);
+  --ft-soft: rgba(255, 255, 255, 0.06);
   container-type: inline-size;
   background: var(--ft-bg);
   color: var(--ft-fg);
 }
 
 .feature-tabs[data-theme='light'] {
-  --ft-bg: var(--cg-bg, #f0f7ff);
-  --ft-fg: var(--cg-fg, #182347);
-  --ft-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
-  --ft-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --ft-bg: var(--cg-bg, #ffffff);
+  --ft-fg: var(--cg-fg, #0a0a0a);
+  --ft-muted: var(--cg-muted, #525252);
+  --ft-line: var(--cg-border, #e5e5e5);
   --ft-panel: var(--cg-card, #ffffff);
-  --ft-soft: rgba(18, 18, 16, 0.06);
+  --ft-soft: rgba(0, 0, 0, 0.05);
 }
 
 .feature-tabs__inner {
@@ -30,11 +30,20 @@
   margin-bottom: clamp(36px, 5cqi, 64px);
 }
 
+.feature-tabs__eyebrow::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ft-accent);
+}
 .feature-tabs__eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--ft-muted);
 }
 
@@ -166,7 +175,7 @@
   min-height: 340px;
   overflow: hidden;
   border: 1px solid var(--ft-line);
-  border-radius: 22px;
+  border-radius: 12px;
   background: var(--ft-panel);
 }
 
@@ -244,7 +253,7 @@
   top: 2px;
   width: 5px;
   height: 10px;
-  border: solid var(--cg-ink, #121210);
+  border: solid var(--cg-paper, #ffffff);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   animation: ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both;
@@ -305,7 +314,7 @@
   max-width: 78%;
   margin: 0;
   padding: 12px 16px;
-  border-radius: 18px 18px 18px 6px;
+  border-radius: 12px 12px 12px 4px;
   background: var(--ft-soft);
   font-size: 15px;
   line-height: 1.45;
@@ -314,9 +323,9 @@
 
 .feature-tabs__chat p[data-me] {
   align-self: flex-end;
-  border-radius: 18px 18px 6px 18px;
-  background: var(--ft-accent);
-  color: var(--cg-ink, #121210);
+  border-radius: 12px 12px 4px 12px;
+  background: var(--ft-fg);
+  color: var(--ft-bg);
 }
 
 .feature-tabs__typing {
@@ -324,7 +333,7 @@
   align-self: flex-start;
   gap: 4px;
   padding: 14px 16px;
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--ft-soft);
   animation: ft-rise 0.45s calc(var(--d) * 110ms) both;
 }

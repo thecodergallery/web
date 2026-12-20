@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 
-const STYLES = `[data-feature-tabs]{--ft-bg:var(--cg-bg, #121210);--ft-fg:var(--cg-fg, #ece8df);--ft-muted:var(--cg-muted, rgba(236,232,223,0.62));--ft-line:var(--cg-border, rgba(236,232,223,0.14));--ft-panel:var(--cg-card, #1c1c19);--ft-soft:rgba(236,232,223,0.08)}
-[data-feature-tabs][data-theme='light']{--ft-bg:var(--cg-bg, #f0f7ff);--ft-fg:var(--cg-fg, #182347);--ft-muted:var(--cg-muted, rgba(18,18,16,0.62));--ft-line:var(--cg-border, rgba(18,18,16,0.12));--ft-panel:var(--cg-card, #ffffff);--ft-soft:rgba(18,18,16,0.06)}
+const STYLES = `[data-feature-tabs]{--ft-bg:var(--cg-bg, #0a0a0a);--ft-fg:var(--cg-fg, #f5f5f5);--ft-muted:var(--cg-muted, #a3a3a3);--ft-line:var(--cg-border, #262626);--ft-panel:var(--cg-card, #0a0a0a);--ft-soft:rgba(255,255,255,0.06)}
+[data-feature-tabs][data-theme='light']{--ft-bg:var(--cg-bg, #ffffff);--ft-fg:var(--cg-fg, #0a0a0a);--ft-muted:var(--cg-muted, #525252);--ft-line:var(--cg-border, #e5e5e5);--ft-panel:var(--cg-card, #ffffff);--ft-soft:rgba(0,0,0,0.05)}
 [data-ft-tab]{border:0;border-top:1px solid var(--ft-line)}
 [data-ft-tab]:hover,[data-ft-tab][data-active]{color:var(--ft-fg)}
 [data-ft-tab]:focus-visible{outline:2px solid var(--cg-focus,var(--ft-fg));outline-offset:4px;border-radius:4px}
@@ -14,12 +14,12 @@ const STYLES = `[data-feature-tabs]{--ft-bg:var(--cg-bg, #121210);--ft-fg:var(--
 [data-ft-chrome] i{width:10px;height:10px;border-radius:50%;background:var(--ft-line)}
 [data-ft-chrome] span{margin-left:10px}
 [data-ft-tasks] li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--ft-soft);font-size:15px;animation:ft-rise 0.45s calc(var(--d) * 90ms) both}
-[data-ft-check]::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #121210;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);animation:ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both}
+[data-ft-check]::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #ffffff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);animation:ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both}
 [data-ft-kpi] b{color:var(--ft-fg);font-size:clamp(2rem,4cqi,2.75rem);font-weight:600;letter-spacing:-0.04em}
 [data-ft-bars] i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:var(--ft-soft);transform-origin:bottom;animation:ft-grow 0.7s calc(var(--d) * 70ms) cubic-bezier(0.3,0.7,0.2,1) both}
 [data-ft-bars] i:nth-child(6){background:var(--ft-accent)}
-[data-ft-chat] p{align-self:flex-start;max-width:78%;margin:0;padding:12px 16px;border-radius:18px 18px 18px 6px;background:var(--ft-soft);font-size:15px;line-height:1.45;animation:ft-rise 0.45s calc(var(--d) * 110ms) both}
-[data-ft-chat] p[data-me]{align-self:flex-end;border-radius:18px 18px 6px 18px;background:var(--ft-accent);color:var(--cg-ink, #121210)}
+[data-ft-chat] p{align-self:flex-start;max-width:78%;margin:0;padding:12px 16px;border-radius:12px 12px 12px 4px;background:var(--ft-soft);font-size:15px;line-height:1.45;animation:ft-rise 0.45s calc(var(--d) * 110ms) both}
+[data-ft-chat] p[data-me]{align-self:flex-end;border-radius:12px 12px 4px 12px;background:var(--ft-fg);color:var(--ft-bg)}
 [data-ft-typing] i{width:6px;height:6px;border-radius:50%;background:var(--ft-muted);animation:ft-dot 1.2s infinite}
 [data-ft-typing] i:nth-child(2){animation-delay:0.15s}
 [data-ft-typing] i:nth-child(3){animation-delay:0.3s}
@@ -94,7 +94,7 @@ function Visual({ kind }) {
         ))}
         <span
           data-ft-typing=""
-          className="flex self-start gap-[4px] p-[14px_16px] rounded-[18px] bg-[var(--ft-soft)] [animation:ft-rise_0.45s_calc(var(--d)_*_110ms)_both]"
+          className="flex self-start gap-[4px] p-[14px_16px] rounded-[12px] bg-[var(--ft-soft)] [animation:ft-rise_0.45s_calc(var(--d)_*_110ms)_both]"
           style={{ '--d': 9 }}
         >
           <i />
@@ -161,7 +161,7 @@ export default function FeatureTabs({
   interval = 6,
   autoPlay = true,
   theme = 'light', // 'dark' | 'light'
-  accent = '#82B1FF',
+  accent = '#2563EB',
   startTab = 1,
   pauseOnHover = true,
   showNumbers = true,
@@ -221,7 +221,7 @@ export default function FeatureTabs({
           {eyebrow && (
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ft-muted)]"
+              className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--ft-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--ft-accent)]"
             >
               {eyebrow}
             </span>
@@ -282,7 +282,7 @@ export default function FeatureTabs({
           </div>
           <div
             data-ft-screen=""
-            className="relative flex flex-col min-h-[340px] overflow-hidden [border:1px_solid_var(--ft-line)] rounded-[22px] bg-[var(--ft-panel)]"
+            className="relative flex flex-col min-h-[340px] overflow-hidden [border:1px_solid_var(--ft-line)] rounded-[12px] bg-[var(--ft-panel)]"
             role="tabpanel"
             id={`${id}-panel`}
             aria-labelledby={`${id}-tab${active}`}

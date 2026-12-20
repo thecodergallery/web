@@ -70,7 +70,7 @@ export default function FAQStack({
   multiple = false,
   defaultOpen = 0,
   theme = 'light',
-  accent = '#a33d32',
+  accent = '#2563EB',
   showImage = true,
   showContact = true,
   showIndex = true,

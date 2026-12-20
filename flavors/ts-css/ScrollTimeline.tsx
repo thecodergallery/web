@@ -44,7 +44,7 @@ export default function ScrollTimeline({
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#BFACFF',
+  accent = '#2563EB',
   trigger = 60,
   showDates = true,
   showDetails = true,

@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-comparison-table]{--ct-bg:var(--cg-bg, #121210);--ct-fg:var(--cg-fg, #ece8df);--ct-muted:var(--cg-muted, rgba(236,232,223,0.62));--ct-line:var(--cg-border, rgba(236,232,223,0.14));--ct-hover:rgba(236,232,223,0.04)}
-[data-comparison-table][data-theme='light']{--ct-bg:var(--cg-bg, #f9faf7);--ct-fg:var(--cg-fg, #233326);--ct-muted:var(--cg-muted, rgba(18,18,16,0.62));--ct-line:var(--cg-border, rgba(18,18,16,0.12));--ct-hover:rgba(18,18,16,0.035)}
+const STYLES = `[data-comparison-table]{--ct-bg:var(--cg-bg, #0a0a0a);--ct-fg:var(--cg-fg, #f5f5f5);--ct-muted:var(--cg-muted, #a3a3a3);--ct-line:var(--cg-border, #262626);--ct-hover:rgba(255,255,255,0.04);--ct-panel:rgba(255,255,255,0.05)}
+[data-comparison-table][data-theme='light']{--ct-bg:var(--cg-bg, #ffffff);--ct-fg:var(--cg-fg, #0a0a0a);--ct-muted:var(--cg-muted, #525252);--ct-line:var(--cg-border, #e5e5e5);--ct-hover:rgba(0,0,0,0.03);--ct-panel:rgba(0,0,0,0.035)}
 [data-ct-corner],[data-ct-feature],[data-ct-blank]{position:sticky;left:0;z-index:1;background:var(--ct-bg)}
-[data-ct-corner] span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--ct-muted)}
-[data-ct-col][data-yours]{border-radius:18px 18px 0 0;background:var(--ct-accent);color:var(--cg-ink, #121210);font-weight:600}
-[data-ct-cell][data-yours]{border-top-color:rgba(18,18,16,0.14);background:var(--ct-accent);color:var(--cg-ink, #121210);font-weight:500}
+[data-ct-corner] span{font-size:14px;font-weight:500;color:var(--ct-muted)}
+[data-ct-col][data-yours]{border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 var(--ct-accent);background:var(--ct-panel);color:var(--ct-fg);font-weight:600}
+[data-ct-cell][data-yours]{background:var(--ct-panel);color:var(--ct-fg);font-weight:500}
 [data-ct-row]:hover [data-ct-cell]:not([data-yours]),[data-ct-row]:hover [data-ct-feature]{background:var(--ct-hover)}
 [data-ct-no] i{width:12px;height:2px;border-radius:1px;background:currentColor;opacity:0.5}
 [data-ct-scroll][data-seen] [data-ct-tick]{animation:ct-draw 0.45s calc(var(--i) * 80ms + 150ms) cubic-bezier(0.3,0.7,0.2,1) forwards}
 [data-ct-scroll][data-seen] [data-ct-no],[data-ct-scroll][data-seen] [data-ct-note]{animation:ct-fade 0.45s calc(var(--i) * 80ms + 150ms) forwards}
 [data-ct-cta] span{transition:transform 0.25s}
 [data-ct-cta]:hover span{transform:translateX(3px)}
-[data-ct-cta]:focus-visible{outline:2px solid #121210;outline-offset:3px}
+[data-ct-cta]:focus-visible{outline:2px solid var(--cg-focus,var(--ct-fg));outline-offset:3px}
 @keyframes ct-draw{to{stroke-dashoffset:0}}
 @keyframes ct-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){[data-ct-tick]{stroke-dashoffset:0}[data-ct-no],[data-ct-note]{opacity:1}[data-ct-scroll][data-seen] [data-ct-tick],[data-ct-scroll][data-seen] [data-ct-no],[data-ct-scroll][data-seen] [data-ct-note]{animation:none}}`;
@@ -100,7 +100,7 @@ export default function ComparisonTable({
   ctaLabel = 'Start free',
   ctaHref = '#',
   theme = 'light', // 'dark' | 'light'
-  accent = '#BBED97',
+  accent = '#2563EB',
   product = undefined,
   competitor = undefined,
   thirdName = undefined,
@@ -133,7 +133,7 @@ export default function ComparisonTable({
       <style>{STYLES}</style>
       <div className="max-w-[1120px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="max-w-[680px] m-[0_auto_clamp(36px,5cqi,64px)] text-center">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--ct-muted)]">{eyebrow}</span>}
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--ct-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--ct-accent)]">{eyebrow}</span>}
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="m-[18px_0_0] text-[color:var(--ct-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
@@ -184,10 +184,10 @@ export default function ComparisonTable({
               <tfoot>
                 <tr>
                   <td data-ct-blank="" />
-                  <td className="p-[14px_12px_22px] rounded-[0_0_18px_18px] bg-[var(--ct-accent)] text-center" data-yours="">
+                  <td className="p-[14px_12px_22px] rounded-[0_0_10px_10px] bg-[var(--ct-panel)] text-center" data-yours="">
                     <a
                       data-ct-cta=""
-                      className="inline-flex items-center gap-[8px] h-[42px] p-[0_20px] rounded-full bg-[var(--cg-ink,#121210)] text-[var(--cg-paper,#ece8df)] [font-size:14px] font-medium no-underline whitespace-nowrap"
+                      className="inline-flex items-center gap-[8px] h-[42px] p-[0_20px] rounded-lg bg-[var(--ct-fg)] text-[var(--ct-bg)] [font-size:14px] font-medium no-underline whitespace-nowrap"
                       href={ctaHref}
                     >
                       {ctaLabel}

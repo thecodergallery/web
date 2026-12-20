@@ -1546,7 +1546,7 @@ const options = [
 />`,
   },
   'sidebar': {
-    defaults: { theme: 'dark', mode: 'open', width: 272, accent: '#6584f7', account: 'Alex Morgan', workspaceName: "Forma Studio", radius: 18, inboxCount: 8, taskCount: 3, showCounts: true, showSearch: true, showSections: true, showAccount: true, resizable: true },
+    defaults: { theme: 'dark', mode: 'open', width: 272, accent: '#2563EB', account: 'Alex Morgan', workspaceName: "Forma Studio", radius: 18, inboxCount: 8, taskCount: 3, showCounts: true, showSearch: true, showSections: true, showAccount: true, resizable: true },
     controls: [
       { prop: 'mode', type: 'select', label: 'View', options: ['open', 'rail', 'phone', 'auto'] },
       { prop: 'width', type: 'range', label: 'Width', min: 222, max: 372, step: 2 },
@@ -1580,7 +1580,7 @@ const options = [
       ['defaultPage', 'string', 'Inbox', 'Initial page label.'],
       ['onNavigate', '(page, workspace) => void', '—', 'Called when a page is selected.'],
       ['onWorkspaceChange', '(workspace) => void', '—', 'Called when a workspace is selected.'],
-      ...themeRowsWith('#6584f7'),
+      ...themeRowsWith('#2563EB'),
       common,
     ],
     preview: (e) => (
@@ -2171,7 +2171,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"columns":3,"title":"Room 04","duration":40,"wallHeight":620,"theme":"light","accent":"#F3A35E","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true},
+    defaults: {"columns":3,"title":"Room 04","duration":40,"wallHeight":620,"theme":"light","accent":"#2563EB","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2200,7 +2200,7 @@ const commands = [
       ['testimonials', '{ quote, name, role? }[]', '7 quotes', 'Dealt out over the columns. Six or more look best.'],
       ['duration', 'number', '40', 'Seconds for one loop of the first column. The others move at their own pace.'],
       ['wallHeight', 'number', '620', 'Height of the moving wall in pixels.'],
-      ...themeRowsWith('#F3A35E', 'light'),
+      ...themeRowsWith('#2563EB', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2214,7 +2214,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
+    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#2563EB","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2238,11 +2238,11 @@ const commands = [
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['entries', '{ date, title, text? }[]', '5 steps', 'The steps, top to bottom.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
-      ...themeRowsWith('#BFACFF', 'dark'),
+      ...themeRowsWith('#2563EB', 'dark'),
       common,
     ],
     preview: (v) => <TimelineDemo key={JSON.stringify([v.reverse, v.showDates, v.showDetails])} {...v} />,
-    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
+    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#2563EB","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
   },
   'logo-marquee': {
     section: true,
@@ -2282,7 +2282,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
+    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#2563EB","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2311,7 +2311,7 @@ const commands = [
       ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up.'],
       ['duration', 'number', '1800', 'Length of the count, in milliseconds.'],
       ['ticks', 'number', '24', 'Ticks under each number. 0 hides them.'],
-      ...themeRowsWith('#F8F966', 'dark'),
+      ...themeRowsWith('#2563EB', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -2319,13 +2319,13 @@ const commands = [
         <StatsBand key={JSON.stringify([v.animate, v.duration, v.ticks, v.metricCount])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
+    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#2563EB","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
   },
   'feature-tabs': {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
+    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#2563EB","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2352,7 +2352,7 @@ const commands = [
       ['features', 'Feature[]', '4 tabs', "{ title, text, visual?, image? }. visual is 'tasks', 'chart', 'chat' or 'code'; image is your own screenshot."],
       ['interval', 'number', '6', 'Seconds each tab stays before the next one.'],
       ['autoPlay', 'boolean', 'true', 'Move to the next tab on its own. Pauses while you point at the section.'],
-      ...themeRowsWith('#82B1FF', 'light'),
+      ...themeRowsWith('#2563EB', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2360,13 +2360,13 @@ const commands = [
         <FeatureTabs key={JSON.stringify([v.startTab, v.autoPlay, v.interval])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
+    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#2563EB","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
   },
   'comparison-table': {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
+    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#2563EB","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2395,7 +2395,7 @@ const commands = [
       ['rows', '{ feature, values }[]', '7 rows', 'One value per column: true shows a tick, false a dash, text shows as is.'],
       ['ctaLabel', 'string', "'Start free'", 'Button under your column. Empty hides it.'],
       ['ctaHref', 'string', "'#'", 'Where the button goes.'],
-      ...themeRowsWith('#BBED97', 'light'),
+      ...themeRowsWith('#2563EB', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2403,7 +2403,7 @@ const commands = [
         <ComparisonTable {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
+    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#2563EB","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
   },
   'contact-section': {
     section: true,
@@ -3401,7 +3401,7 @@ export default function Home() {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":"light","accent":"#91DAAC","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
+    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":"light","accent":"#2563EB","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -3429,7 +3429,7 @@ export default function Home() {
       ['items', '{ question, answer }[]', '5 questions', 'The questions and answers.'],
       ['multiple', 'boolean', 'false', 'Let more than one answer stay open.'],
       ['defaultOpen', 'number', '0', 'Which answer starts open. -1 closes all.'],
-      ...themeRowsWith('#91DAAC', 'light'),
+      ...themeRowsWith('#2563EB', 'light'),
       common,
     ],
     preview: (v) => (

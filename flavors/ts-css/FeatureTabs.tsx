@@ -122,7 +122,7 @@ export default function FeatureTabs({
   interval = 6,
   autoPlay = true,
   theme = 'light', // 'dark' | 'light'
-  accent = '#82B1FF',
+  accent = '#2563EB',
   startTab = 1,
   pauseOnHover = true,
   showNumbers = true,

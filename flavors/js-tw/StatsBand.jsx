@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-stats-band]{--sb-bg:var(--cg-bg, #163bcd);--sb-fg:var(--cg-fg, #ffffff);--sb-muted:var(--cg-muted, rgba(236,232,223,0.62));--sb-line:var(--cg-border, rgba(236,232,223,0.14))}
-[data-stats-band][data-theme='light']{--sb-bg:var(--cg-bg, #f4f1ea);--sb-fg:var(--cg-fg, #121210);--sb-muted:var(--cg-muted, rgba(18,18,16,0.62));--sb-line:var(--cg-border, rgba(18,18,16,0.12))}
+const STYLES = `[data-stats-band]{--sb-bg:var(--cg-bg, #0a0a0a);--sb-fg:var(--cg-fg, #ffffff);--sb-muted:var(--cg-muted, #a3a3a3);--sb-line:var(--cg-border, #262626)}
+[data-stats-band][data-theme='light']{--sb-bg:var(--cg-bg, #ffffff);--sb-fg:var(--cg-fg, #0a0a0a);--sb-muted:var(--cg-muted, #525252);--sb-line:var(--cg-border, #e5e5e5)}
 [data-sb-ticks] i{flex:1;height:12px;border-radius:1px;background:var(--sb-line);transition:background-color 0.25s,transform 0.25s}
 [data-sb-ticks] i[data-on]{background:var(--sb-accent);transform:scaleY(1.35)}
 @container (min-width:760px){[data-sb-head]{grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);align-items:end}}
 @container (min-width:920px){[data-sb-grid]{grid-template-columns:repeat(4,minmax(0,1fr))}}
-[data-stats-band] h2 {font-weight: 750; letter-spacing: -.065em;}
-[data-stats-band][data-theme='dark'] {--sb-muted: var(--cg-muted, #c6d8ff); --sb-line: var(--cg-border, #ffffff40);}`;
+[data-stats-band] h2 {font-weight: 600; letter-spacing: -.04em;}
+[data-stats-band][data-theme='dark'] {--sb-muted: var(--cg-muted, #a3a3a3); --sb-line: var(--cg-border, #262626);}`;
 
 /**
  * StatsBand — a numbers section. Your headline beside four big figures that
@@ -34,7 +34,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#F8F966',
+  accent = '#2563EB',
   animate = true,
   showLabels = true,
   showTicks = true,
@@ -93,7 +93,7 @@ export default function StatsBand({
             {eyebrow && (
               <span
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sb-muted)]"
+                className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--sb-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--sb-accent)]"
               >
                 {eyebrow}
               </span>

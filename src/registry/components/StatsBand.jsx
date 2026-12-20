@@ -26,7 +26,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#F8F966',
+  accent = '#2563EB',
   animate = true,
   showLabels = true,
   showTicks = true,
