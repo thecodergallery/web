@@ -91,6 +91,7 @@ import FitnessStudioTemplate from './components/FitnessStudioTemplate.jsx';
 import BeautySalonTemplate from './components/BeautySalonTemplate.jsx';
 import TravelAgencyTemplate from './components/TravelAgencyTemplate.jsx';
 import HotelTemplate from './components/HotelTemplate.jsx';
+import EventTemplate from './components/EventTemplate.jsx';
 import ConstructionTemplate from './components/ConstructionTemplate.jsx';
 import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
@@ -3398,6 +3399,33 @@ export default function Home() {
   return <HotelTemplate${changed(v, d)} />;
 }`,
   },
+  'event-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Offset', theme: 'light', accent: '#C73E1D', currency: '€' },
+    controls: [
+      { prop: 'brand', type: 'text', label: 'Name' },
+      { prop: 'currency', type: 'text', label: 'Currency sign' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['brand', 'string', "'Offset'", 'Event name in the tabs, the hero masthead, the copy and the ticket stub.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Warm paper, or charcoal.'],
+      ['accent', 'string', "'#C73E1D'", 'One accent colour for the Tickets tab, buttons, the time line and highlights. Text on it turns dark or light by itself.'],
+      ['currency', 'string', "'€'", 'Currency sign shown before every price.'],
+      ['fonts', 'boolean', 'true', 'Load Anybody, Instrument Sans and Martian Mono from Google Fonts. Set false to use your own.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element, used for the current tab.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={EventTemplate} {...v} />,
+    usage: (v, d) => `import EventTemplate from './EventTemplate';
+
+// The whole page. Change the speakers, sessions, prices and words inside EventTemplate.jsx to fit your event.
+export default function Home() {
+  return <EventTemplate${changed(v, d)} />;
+}`,
+  },
+
   'travel-agency-template': {
     section: true,
     fullBleed: true,
