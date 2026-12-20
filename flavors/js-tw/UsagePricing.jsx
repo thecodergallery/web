@@ -143,62 +143,62 @@ const SAMPLE_PLANS = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "relative box-border w-full max-w-full min-w-0 @container isolate overflow-hidden p-[clamp(20px,5vw,56px)] border border-[color:var(--upr-border)] rounded-[28px] bg-[color:var(--upr-bg)] text-[color:var(--upr-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--upr-accent:var(--cg-accent,var(--upr-accent-prop,#ff4f8b))] [--upr-focus:var(--cg-focus,var(--upr-strong))] [--upr-ink:var(--cg-ink,#1a0710)] [--upr-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--upr-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--upr-thumb:26px] data-[theme=dark]:[--upr-bg:var(--cg-card,#140d11)] data-[theme=dark]:[--upr-fg:var(--cg-card-fg,var(--cg-fg,#f8eef3))] data-[theme=dark]:[--upr-muted:var(--cg-muted,#b8a5ae)] data-[theme=dark]:[--upr-border:var(--cg-border,#33242c)] data-[theme=dark]:[--upr-strong:var(--cg-accent-text,var(--upr-accent))] data-[theme=dark]:[--upr-panel:color-mix(in_oklab,var(--upr-accent)_10%,var(--upr-bg))] data-[theme=dark]:[--upr-rail:color-mix(in_oklab,var(--upr-fg)_48%,var(--upr-bg))] data-[theme=dark]:[--upr-btn:var(--upr-accent)] data-[theme=dark]:[--upr-btn-text:var(--upr-ink)] data-[theme=light]:[--upr-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--upr-fg:var(--cg-card-fg,var(--cg-fg,#22121a))] data-[theme=light]:[--upr-muted:var(--cg-muted,#6c5862)] data-[theme=light]:[--upr-border:var(--cg-border,#eedfe6)] data-[theme=light]:[--upr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--upr-accent)_70%,#300012))] data-[theme=light]:[--upr-panel:color-mix(in_oklab,var(--upr-accent)_7%,var(--upr-bg))] data-[theme=light]:[--upr-rail:color-mix(in_oklab,var(--upr-fg)_45%,var(--upr-bg))] data-[theme=light]:[--upr-btn:var(--upr-strong)] data-[theme=light]:[--upr-btn-text:var(--cg-paper,#ffffff)] before:content-[''] before:absolute before:inset-0 before:-z-10 before:pointer-events-none before:[background:radial-gradient(50%_60%_at_100%_0%,color-mix(in_oklab,var(--upr-accent)_20%,transparent),transparent_70%),radial-gradient(40%_50%_at_0%_100%,color-mix(in_oklab,var(--upr-accent)_9%,transparent),transparent_70%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
+  root: 'relative box-border w-full max-w-full min-w-0 @container isolate overflow-hidden p-[clamp(20px,5vw,64px)] bg-[color:var(--upr-bg)] text-[color:var(--upr-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--upr-accent:var(--cg-accent,var(--upr-accent-prop,#2563eb))] [--upr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--upr-accent)_78%,var(--upr-fg)))] [--upr-focus:var(--cg-focus,var(--upr-fg))] [--upr-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--upr-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--upr-thumb:20px] data-[theme=dark]:[--upr-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--upr-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--upr-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--upr-border:var(--cg-border,#262626)] data-[theme=dark]:[--upr-control:#5e5e5e] data-[theme=dark]:[--upr-rail:#333333] data-[theme=dark]:[--upr-panel:rgb(255_255_255/0.03)] data-[theme=light]:[--upr-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--upr-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--upr-muted:var(--cg-muted,#525252)] data-[theme=light]:[--upr-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--upr-control:#8f8f8f] data-[theme=light]:[--upr-rail:#d4d4d4] data-[theme=light]:[--upr-panel:rgb(0_0_0/0.025)]',
   head: 'grid gap-3 max-w-[720px] mb-[clamp(24px,4vw,40px)]',
   kicker: 'flex flex-wrap items-center gap-x-3 gap-y-2',
-  eyebrow: 'text-[color:var(--upr-strong)] [font:600_12px/1.3_var(--upr-mono)] tracking-[0.16em] uppercase',
+  eyebrow:
+    "inline-flex items-center gap-2.5 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--upr-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   note: 'py-[3px] px-2.5 border border-[color:var(--upr-border)] rounded-full text-[color:var(--upr-muted)] text-[12px] leading-[1.4]',
   title:
-    'm-0 [font-family:var(--upr-display)] text-[length:clamp(30px,5.2cqi,52px)] font-[650] leading-[1.05] tracking-[-0.025em] [overflow-wrap:anywhere]',
+    'm-0 [font-family:var(--upr-display)] text-[length:clamp(30px,5.2cqi,52px)] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]',
   text: 'm-0 max-w-[58ch] text-[color:var(--upr-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
   grid: 'grid gap-5 items-start @min-[760px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] @min-[760px]:gap-7',
   meters:
-    'grid min-w-0 py-2 px-[clamp(16px,3vw,28px)] border border-[color:var(--upr-border)] rounded-[22px] bg-[color:color-mix(in_oklab,var(--upr-bg)_80%,transparent)]',
-  meter:
-    'grid gap-1.5 min-w-0 pt-[18px] pb-4 [&+&]:border-t [&+&]:border-dashed [&+&]:border-[color:var(--upr-border)]',
+    'grid min-w-0 py-2 px-[clamp(16px,3vw,28px)] border border-[color:var(--upr-border)] rounded-xl bg-transparent',
+  meter: 'grid gap-1.5 min-w-0 pt-[18px] pb-4 [&+&]:border-t [&+&]:border-solid [&+&]:border-[color:var(--upr-border)]',
   meterTop: 'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1',
   label: 'min-w-0 text-[15px] font-semibold leading-[1.35] [overflow-wrap:anywhere] cursor-pointer',
-  value: 'text-[color:var(--upr-strong)] [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]',
+  value: 'text-[color:var(--upr-fg)] [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]',
   track: 'relative',
   range:
-    'block box-border w-full h-11 m-0 p-0 bg-transparent [-webkit-appearance:none] appearance-none cursor-pointer touch-pan-y rounded-xl focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)] [&::-webkit-slider-runnable-track]:h-2 [&::-webkit-slider-runnable-track]:rounded-lg [&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--upr-strong)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-moz-range-track]:h-2 [&::-moz-range-track]:rounded-lg [&::-moz-range-track]:[background:linear-gradient(to_right,var(--upr-strong)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-webkit-slider-thumb]:[-webkit-appearance:none] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:size-[var(--upr-thumb)] [&::-webkit-slider-thumb]:mt-[calc((8px_-_var(--upr-thumb))_/_2)] [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[color:var(--upr-strong)] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[color:var(--upr-bg)] [&::-webkit-slider-thumb]:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--upr-accent)_18%,transparent)] [&::-webkit-slider-thumb]:[transition:transform_.18s_ease] [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-[var(--upr-thumb)] [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[color:var(--upr-strong)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[color:var(--upr-bg)] [&::-moz-range-thumb]:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--upr-accent)_18%,transparent)] [&::-moz-range-thumb]:[transition:transform_.18s_ease] active:[&::-webkit-slider-thumb]:[transform:scale(1.12)] active:[&::-moz-range-thumb]:[transform:scale(1.12)] motion-reduce:[&::-webkit-slider-thumb]:[transition:none] motion-reduce:[&::-moz-range-thumb]:[transition:none] forced-colors:[&::-webkit-slider-runnable-track]:[background:CanvasText] forced-colors:[&::-moz-range-track]:[background:CanvasText] forced-colors:[&::-webkit-slider-thumb]:border-[CanvasText] forced-colors:[&::-webkit-slider-thumb]:bg-[Canvas] forced-colors:[&::-moz-range-thumb]:border-[CanvasText] forced-colors:[&::-moz-range-thumb]:bg-[Canvas]',
-  inc: 'absolute top-1/2 left-[calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-inc))] w-0.5 h-[18px] rounded-[2px] bg-[color:var(--upr-fg)] [transform:translate(-50%,-50%)] pointer-events-none forced-colors:bg-[CanvasText]',
+    'block box-border w-full h-11 m-0 p-0 bg-transparent [-webkit-appearance:none] appearance-none cursor-pointer touch-pan-y rounded-xl focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)] [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded [&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded [&::-moz-range-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-webkit-slider-thumb]:[-webkit-appearance:none] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:size-[var(--upr-thumb)] [&::-webkit-slider-thumb]:mt-[calc((4px_-_var(--upr-thumb))_/_2)] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[color:var(--upr-fg)] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[color:var(--upr-bg)] [&::-webkit-slider-thumb]:[transition:transform_.18s_ease] [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-[var(--upr-thumb)] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[color:var(--upr-fg)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[color:var(--upr-bg)] [&::-moz-range-thumb]:[transition:transform_.18s_ease] active:[&::-webkit-slider-thumb]:[transform:scale(1.12)] active:[&::-moz-range-thumb]:[transform:scale(1.12)] motion-reduce:[&::-webkit-slider-thumb]:[transition:none] motion-reduce:[&::-moz-range-thumb]:[transition:none] forced-colors:[&::-webkit-slider-runnable-track]:[background:CanvasText] forced-colors:[&::-moz-range-track]:[background:CanvasText] forced-colors:[&::-webkit-slider-thumb]:border-[CanvasText] forced-colors:[&::-webkit-slider-thumb]:bg-[Canvas] forced-colors:[&::-moz-range-thumb]:border-[CanvasText] forced-colors:[&::-moz-range-thumb]:bg-[Canvas]',
+  inc: 'absolute top-1/2 left-[calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-inc))] w-0.5 h-3.5 rounded-[1px] bg-[color:var(--upr-fg)] [transform:translate(-50%,-50%)] pointer-events-none forced-colors:bg-[CanvasText]',
   scale:
     'flex flex-wrap justify-between gap-x-3 gap-y-1 text-[color:var(--upr-muted)] text-[12.5px] leading-[1.4] tabular-nums',
   included:
     "inline-flex items-center gap-1.5 text-[color:var(--upr-fg)] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:w-0.5 before:h-3 before:rounded-[2px] before:bg-[color:var(--upr-fg)] forced-colors:before:bg-[CanvasText]",
   empty: 'm-0 py-[18px] text-[color:var(--upr-muted)] text-[14px]',
   quote:
-    '@container grid gap-3.5 min-w-0 p-[clamp(20px,3vw,28px)] border border-[color:color-mix(in_oklab,var(--upr-accent)_30%,var(--upr-border))] rounded-[22px] bg-[color:var(--upr-panel)]',
-  quoteLabel: 'm-0 text-[color:var(--upr-muted)] [font:600_12px/1.3_var(--upr-mono)] tracking-[0.14em] uppercase',
+    '@container grid gap-3.5 min-w-0 p-[clamp(20px,3vw,28px)] border border-[color:var(--upr-border)] rounded-xl bg-transparent',
+  quoteLabel: 'm-0 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3]',
   figure: 'flex flex-wrap items-baseline gap-x-2.5 gap-y-1 m-0 min-w-0',
-  clip: 'relative inline-block max-w-full [overflow:visible_clip] py-[0.06em] [font-family:var(--upr-display)] text-[length:clamp(40px,15cqi,76px)] font-[650] leading-[1.02] tracking-[-0.035em] tabular-nums',
+  clip: 'relative inline-block max-w-full [overflow:visible_clip] py-[0.06em] [font-family:var(--upr-display)] text-[length:clamp(40px,15cqi,72px)] font-semibold leading-[1.02] tracking-[-0.035em] tabular-nums',
   num: 'inline-block max-w-full [overflow-wrap:anywhere]',
-  cur: 'mr-[0.04em] text-[color:var(--upr-strong)] text-[0.56em] align-[0.55em]',
+  cur: 'mr-[0.04em] text-[color:var(--upr-muted)] text-[0.56em] align-[0.55em]',
   ghost: 'absolute top-[0.06em] left-0 whitespace-nowrap opacity-0 pointer-events-none',
   per: 'text-[color:var(--upr-muted)] text-[15px]',
   rec: 'flex flex-wrap items-center gap-x-3 gap-y-2 m-0',
   recNone: 'm-0 text-[color:var(--upr-muted)] text-[15px] leading-[1.5]',
   badge:
-    'inline-flex items-center gap-1.5 py-[5px] pr-3 pl-[9px] rounded-full bg-[color:var(--upr-btn)] text-[color:var(--upr-btn-text)] text-[13px] font-[650] leading-[1.2] forced-colors:border forced-colors:border-[ButtonText]',
-  recName: 'min-w-0 [font-family:var(--upr-display)] text-[24px] font-[650] leading-[1.2] [overflow-wrap:anywhere]',
+    'inline-flex items-center gap-1.5 py-1 pr-2.5 pl-2 rounded-full bg-[color:color-mix(in_oklab,var(--upr-accent)_14%,transparent)] text-[color:var(--upr-strong)] text-[13px] font-semibold leading-[1.2] forced-colors:border forced-colors:border-[ButtonText]',
+  recName: 'min-w-0 [font-family:var(--upr-display)] text-[22px] font-semibold leading-[1.2] [overflow-wrap:anywhere]',
   lines: 'grid m-0',
-  line: 'flex items-baseline justify-between gap-3 py-2.5 border-t border-dashed border-[color:color-mix(in_oklab,var(--upr-accent)_26%,var(--upr-border))]',
+  line: 'flex items-baseline justify-between gap-3 py-2.5 border-t border-solid border-[color:var(--upr-border)]',
   dt: 'grid gap-0.5 min-w-0 text-[14.5px] leading-[1.4] [overflow-wrap:anywhere]',
   small: 'text-[color:var(--upr-muted)] text-[12.5px]',
   dd: 'flex-none m-0 [font:600_14.5px/1.4_var(--upr-mono)] tabular-nums text-right',
   custom: 'm-0 text-[color:var(--upr-muted)] text-[15px] leading-[1.5]',
-  cta: 'group inline-flex items-center justify-center gap-2.5 box-border w-full min-h-[50px] py-2.5 px-5 border-0 rounded-[14px] bg-[color:var(--upr-btn)] text-[color:var(--upr-btn-text)] [font:inherit] text-[16px] font-[650] text-center no-underline [overflow-wrap:anywhere] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--upr-focus)] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
+  cta: 'group inline-flex items-center justify-center gap-2.5 box-border w-full min-h-12 py-2.5 px-5 border-0 rounded-lg bg-[color:var(--upr-fg)] text-[color:var(--upr-bg)] [font:inherit] text-[15px] font-medium hover:opacity-[0.88] text-center no-underline [overflow-wrap:anywhere] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--upr-focus)] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
   ctaIcon:
     'flex-none [transition:transform_.25s_cubic-bezier(.2,.9,.2,1)] group-hover:[transform:translateX(4px)] motion-reduce:[transition:none]',
   fine: 'm-0 text-[color:var(--upr-muted)] text-[12.5px] leading-[1.5]',
   ladder: 'mt-[clamp(24px,4vw,36px)]',
-  ladderTitle: 'm-0 mb-3 text-[color:var(--upr-muted)] [font:600_12px/1.3_var(--upr-mono)] tracking-[0.14em] uppercase',
+  ladderTitle: 'm-0 mb-3 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3]',
   plans:
     'grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] m-0 p-0 list-none border-t border-[color:var(--upr-border)]',
-  plan: "relative flex flex-col gap-1.5 min-w-0 pt-4 px-4 pb-[18px] border-b border-[color:var(--upr-border)] data-[best]:bg-[color:var(--upr-panel)] before:content-[''] before:absolute before:-top-px before:left-0 before:right-0 before:h-[3px] before:bg-[color:var(--upr-strong)] before:[transform:scaleX(0)] before:origin-left before:[transition:transform_.4s_cubic-bezier(.2,.9,.2,1)] data-[best]:before:[transform:scaleX(1)] motion-reduce:before:[transition:none] forced-colors:before:bg-[CanvasText] forced-colors:data-[best]:outline-2 forced-colors:data-[best]:outline-[Highlight] forced-colors:data-[best]:-outline-offset-2",
+  plan: "relative flex flex-col gap-1.5 min-w-0 pt-4 px-4 pb-[18px] border-b border-[color:var(--upr-border)] data-[best]:bg-[color:var(--upr-panel)] before:content-[''] before:absolute before:-top-px before:left-0 before:right-0 before:h-0.5 before:bg-[color:var(--upr-accent)] before:[transform:scaleX(0)] before:origin-left before:[transition:transform_.4s_cubic-bezier(.2,.9,.2,1)] data-[best]:before:[transform:scaleX(1)] motion-reduce:before:[transition:none] forced-colors:before:bg-[CanvasText] forced-colors:data-[best]:outline-2 forced-colors:data-[best]:outline-[Highlight] forced-colors:data-[best]:-outline-offset-2",
   planName:
-    'flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[16px] font-[650] leading-[1.3] [overflow-wrap:anywhere]',
+    'flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[16px] font-semibold leading-[1.3] [overflow-wrap:anywhere]',
   planBest: 'inline-flex items-center gap-1 text-[color:var(--upr-strong)] text-[12.5px] font-semibold',
   planDesc: 'text-[color:var(--upr-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]',
   planPrice: 'mt-auto pt-1.5 [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]',
@@ -266,8 +266,7 @@ export default function UsagePricing({
   onUsageChange,
   onChoose,
   theme = 'dark',
-  accent = '#FF4F8B',
-  decoration = 'default',
+  accent = '#2563EB',
   className = '',
 }) {
   const uid = useId();
@@ -383,13 +382,7 @@ export default function UsagePricing({
   const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
-    <section
-      className={C.root + ' ' + className}
-      data-theme={theme}
-      data-decoration={decoration}
-      style={vars}
-      aria-labelledby={titleId}
-    >
+    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className={C.head}>
         <div className={C.kicker}>
           {eyebrow && <span className={C.eyebrow}>{eyebrow}</span>}

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import './EventSchedule.css';
 
 export interface ScheduleTrack {
@@ -36,12 +36,13 @@ export interface ScheduleDay {
 }
 
 /**
- * EventSchedule — a conference agenda section: ticket-stub day tabs, track
- * filters, time slots with parallel sessions, and a star on every session
- * that punches its ticket and adds it to "My schedule". Starred sessions
+ * EventSchedule — a conference agenda section: a flat timeline to jump to a
+ * time, day tabs, track filters, time slots with parallel sessions, and a
+ * star on every session that adds it to "My schedule". Starred sessions
  * that overlap say so. Times come from props and are printed with a fixed
- * time zone and locale; the "now" line only appears when you pass `now`.
- * Ultramarine accent, zero dependencies besides React.
+ * time zone and locale; the "now" line only appears when you pass `now`
+ * (the sample data uses a fixed sample time).
+ * Black and white with one accent, zero dependencies besides React.
  */
 export interface EventScheduleProps {
   title?: string;
@@ -73,14 +74,23 @@ export interface EventScheduleProps {
   height?: string;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** @deprecated The animated timeline was replaced by a flat one; these no longer have any effect. */
   mode?: 'wave' | 'pulse';
+  /** @deprecated No longer has any effect. */
   secondary?: string;
+  /** @deprecated No longer has any effect. */
   strands?: number;
+  /** @deprecated No longer has any effect. */
   speed?: number;
+  /** @deprecated No longer has any effect. */
   intensity?: number;
+  /** @deprecated No longer has any effect. */
   response?: number;
+  /** @deprecated No longer has any effect. */
   glow?: number;
+  /** @deprecated No longer has any effect. */
   grain?: number;
   className?: string;
 }
@@ -385,16 +395,7 @@ export default function EventSchedule({
   defaultDay,
   height,
   theme = 'dark',
-  accent = '#c1fb53',
-  decoration = 'default',
-  mode = 'wave',
-  secondary = '#8b77ff',
-  strands = 12,
-  speed = 1,
-  intensity = 1,
-  response = 1,
-  glow = 0.6,
-  grain = 0.25,
+  accent = '#2563EB',
   className = '',
 }: EventScheduleProps) {
   const uid = useId();
@@ -577,7 +578,6 @@ export default function EventSchedule({
     pickDay(next, true);
   };
 
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [expanded, setExpanded] = useState<string[]>([]);
   const [inspect, setInspect] = useState<number | null>(null);
   const current = slots.findIndex((slot) =>
@@ -586,8 +586,6 @@ export default function EventSchedule({
   const highlight = inspect === null ? current : slots.findIndex((slot) => slot.t0 === inspect);
   const summary = slots[highlight];
   const size = slots.length;
-  const density = slots.map((slot) => Math.min(5, slot.list.length)).join('');
-  const spring = useRef({ position: 0.5, v: 0 });
   const jump = (index: number) => {
     const el = document.getElementById(uid + '-slot-' + index);
     if (!el) return;
@@ -595,174 +593,7 @@ export default function EventSchedule({
     el.scrollIntoView({ block: 'center', behavior: 'instant' });
   };
 
-  useEffect(() => {
-    const canvas = canvasRef.current,
-      ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let hover = false,
-      visible = false,
-      frame = 0,
-      last = 0,
-      clock = 0,
-      x = 0,
-      y = 0,
-      px = 0,
-      py = 0;
-    const host = canvas.parentElement!;
-    const noise = document.createElement('canvas');
-    noise.width = noise.height = 128;
-    const nc = noise.getContext('2d')!;
-    for (let j = 0; j < 6000; j++) {
-      nc.fillStyle = j % 2 ? 'white' : 'black';
-      nc.fillRect(Math.random() * 128, Math.random() * 128, 1, 1);
-    }
-    const pattern = ctx.createPattern(noise, 'repeat');
-    const paint = (now: number) => {
-      frame = 0;
-      if (!visible) return;
-      const still = motion.matches,
-        dt = Math.min(2, (now - last) * 0.06);
-      last = now;
-      const w = canvas.clientWidth,
-        h = canvas.clientHeight,
-        d = Math.min(2, devicePixelRatio);
-      if (w && h) {
-        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
-          canvas.width = Math.round(w * d);
-          canvas.height = Math.round(h * d);
-        }
-        ctx.setTransform(d, 0, 0, d, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-        ctx.save();
-        clock = still ? 0 : clock + dt * 0.016 * speed;
-        x = still ? 0 : x + (px - x) * 0.09 * dt;
-        y = still ? 0 : y + (py - y) * 0.09 * dt;
-        const tint = getComputedStyle(canvas).color;
-
-        const count = Math.min(40, Math.max(1, strands));
-        const point = spring.current;
-        const target = highlight < 0 ? 0.5 : (highlight + 0.5) / size;
-        const k = Math.min(1.45, dt * speed);
-        point.v = (point.v + (target - point.position) * 0.09 * k) * Math.pow(0.65, k);
-        point.position = still ? target : point.position + point.v * k;
-        const gradient = ctx.createLinearGradient(0, 0, w, 0);
-        gradient.addColorStop(0, secondary);
-        gradient.addColorStop(0.5, tint);
-        gradient.addColorStop(1, secondary);
-        if (decoration !== 'none') {
-          const halo = ctx.createRadialGradient(point.position * w, h * 0.5, 0, point.position * w, h * 0.5, h * 1.6);
-          halo.addColorStop(0, tint);
-          halo.addColorStop(1, 'transparent');
-          ctx.fillStyle = halo;
-          ctx.globalAlpha = glow * 0.32;
-          ctx.fillRect(0, 0, w, h);
-        }
-        ctx.strokeStyle = gradient;
-        for (let j = 0; j < count; j++) {
-          ctx.globalAlpha = 0.29 + (0.65 * j) / count;
-          ctx.lineWidth = 1 + j / count;
-          ctx.beginPath();
-          for (let pixel = 0; pixel <= w + 3; pixel += 3) {
-            const t = pixel / w,
-              phase = t * Math.max(1, size) * Math.PI,
-              band = j / count;
-            const u = Math.max(0, t * size - 0.5),
-              left = Math.floor(u),
-              blend = (1 - Math.cos(Math.PI * (u - left))) / 2;
-            const a = Number(density[left] ?? 1),
-              b = Number(density[left + 1] ?? a);
-            const amp = 0.13 + 0.08 * (a + (b - a) * blend);
-            const influence = hover && !still ? response * Math.exp(-65 * (t - 0.5 - x) ** 2) * y * 0.6 : 0;
-            const carrier =
-              mode === 'pulse'
-                ? Math.sin(phase * 3 - clock * 2 + band * 2) * Math.pow(Math.sin(phase * 2), 4)
-                : Math.cos(phase);
-            const flow =
-              carrier *
-              (amp * Math.sin(clock * 1.3 + band * 3.9 + t * 8) + influence + 0.09 * Math.cos(t * 19 - clock + band));
-            ctx.lineTo(pixel, h * (0.5 + Math.tanh(flow * intensity * 2) * 0.46));
-          }
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-        for (let j = 0; j < size; j++) {
-          const cx = ((j + 0.5) * w) / size;
-          ctx.beginPath();
-          ctx.arc(cx, h * 0.5, j === highlight ? 7 : 4, 0, 7);
-          ctx.fillStyle = j === current ? tint : '#14151a';
-          ctx.strokeStyle = tint;
-          ctx.lineWidth = 2;
-          ctx.fill();
-          ctx.stroke();
-          if (j === current) {
-            ctx.globalAlpha = 0.52;
-            ctx.beginPath();
-            ctx.arc(cx, h * 0.5, 13 + 3 * Math.sin(clock * 3), 0, 7);
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-          }
-        }
-
-        ctx.restore();
-        if (pattern && grain) {
-          ctx.globalAlpha = grain * 0.15;
-          ctx.fillStyle = pattern;
-          ctx.fillRect(0, 0, w, h);
-          ctx.globalAlpha = 1;
-        }
-      }
-      if (!still) wake();
-    };
-    function wake() {
-      if (visible && !frame) frame = requestAnimationFrame(paint);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = !!entry?.isIntersecting;
-      wake();
-    });
-    observer.observe(canvas);
-    const resize = new ResizeObserver(wake);
-    resize.observe(canvas);
-    function move(e: PointerEvent) {
-      hover = true;
-      const rect = canvas!.getBoundingClientRect();
-      px = (e.clientX - rect.left) / rect.width - 0.5;
-      py = (e.clientY - rect.top) / rect.height - 0.5;
-    }
-    function leave() {
-      hover = false;
-      px = py = 0;
-    }
-    host.addEventListener('pointermove', move);
-    host.addEventListener('pointerleave', leave);
-    motion.addEventListener('change', wake);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      resize.disconnect();
-      host.removeEventListener('pointermove', move);
-      host.removeEventListener('pointerleave', leave);
-      motion.removeEventListener('change', wake);
-    };
-  }, [
-    theme,
-    accent,
-    decoration,
-    mode,
-    secondary,
-    strands,
-    speed,
-    intensity,
-    response,
-    glow,
-    grain,
-    size,
-    current,
-    highlight,
-    density,
-  ]);
-  const vars = { '--evs-secondary': secondary, '--evs-accent-prop': accent, minHeight: height } as CSSProperties;
+  const vars = { '--evs-accent-prop': accent, minHeight: height } as CSSProperties;
   const titleId = uid + '-t';
   const usedTracks = trackList.filter((t) => items.some((i) => i.s.track === t.id));
   const realCount = dayItems.filter((i) => !i.isBreak).length;
@@ -887,7 +718,6 @@ export default function EventSchedule({
     <section
       className={'cg-evs ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={titleId}
     >
@@ -902,27 +732,32 @@ export default function EventSchedule({
         {desc && <p className="cg-evs__text">{desc}</p>}
       </header>
       <div className="cg-evs__signal" hidden={!size}>
-        <div style={{ position: 'relative', minWidth: Math.min(size * 50, 3600) }}>
-          <canvas ref={canvasRef} className="cg-evs__art" aria-hidden="true" />
-          <div className="cg-evs__stops" role="group" aria-label="Jump to a time">
-            {slots.map((slot, index) => (
-              <button
-                type="button"
-                key={slot.t0}
-                aria-label={fmt.time(slot.t0) + ' ' + slot.list.map((x) => x.s.title).join(', ')}
-                data-current={index === current || undefined}
-                onFocus={() => setInspect(slot.t0)}
-                onBlur={() => setInspect(null)}
-                onPointerEnter={() => setInspect(slot.t0)}
-                onPointerLeave={() => setInspect(null)}
-                onClick={() => jump(index)}
-              >
-                <span>{fmt.time(slot.t0)}</span>
-              </button>
-            ))}
-          </div>
+        <div
+          className="cg-evs__stops"
+          role="group"
+          aria-label="Jump to a time"
+          style={{ minWidth: Math.min(size * 56, 3600) }}
+        >
+          {slots.map((slot, index) => (
+            <button
+              type="button"
+              key={slot.t0}
+              aria-label={fmt.time(slot.t0) + ' ' + slot.list.map((x) => x.s.title).join(', ')}
+              data-current={index === current || undefined}
+              data-on={index === highlight || undefined}
+              style={{ '--evs-n': Math.min(5, slot.list.length) } as CSSProperties}
+              onFocus={() => setInspect(slot.t0)}
+              onBlur={() => setInspect(null)}
+              onPointerEnter={() => setInspect(slot.t0)}
+              onPointerLeave={() => setInspect(null)}
+              onClick={() => jump(index)}
+            >
+              <span className="cg-evs__tick" aria-hidden="true" />
+              <span className="cg-evs__stop-time">{fmt.time(slot.t0)}</span>
+            </button>
+          ))}
         </div>
-      </div>{' '}
+      </div>
       {size > 0 && (
         <p className="cg-evs__readout">
           {summary ? (

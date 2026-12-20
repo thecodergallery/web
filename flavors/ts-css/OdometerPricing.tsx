@@ -58,13 +58,14 @@ export interface OdometerPricingProps {
   defaultPeriod?: 'monthly' | 'yearly';
   /** Colour theme. */
   theme?: 'dark' | 'light';
-  /** Section accent. */
+  /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** Accent for the small marks, the featured plan's bar and the saving pill. */
   accent?: string;
   className?: string;
 }
 
-// Swiss railway fare board with rolling mechanical counters.
+// Pricing rows with rolling digit counters; flat black and white with one accent.
 export default function OdometerPricing({
   eyebrow = 'Berner Oberland Rail',
   title = 'Summit Pass',
@@ -100,8 +101,7 @@ export default function OdometerPricing({
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly',
   theme = 'light',
-  decoration = 'default',
-  accent = '#d63822',
+  accent = '#2563EB',
   className = '',
 }: OdometerPricingProps) {
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
@@ -111,23 +111,16 @@ export default function OdometerPricing({
       data-theme={theme}
       style={
         {
-          '--op-accent': `var(--cg-accent, ${accent})`,
-          '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+          '--op-accent': `var(--cg-accent, ${accent})`
         } as CSSProperties
       }
     >
       <div className="op-board">
         <header>
           <div className="op-brand">
-            <svg aria-hidden="true" viewBox="0 0 82 40">
-              <path
-                fill="currentColor"
-                d="M0 40 23 0h12L12 40zm18 0L41 0h12L30 40zm18 0L59 0l23 40H69L59 22 49 40Z"
-              />
-            </svg>
+            <span className="op-dot" aria-hidden="true" />
             {eyebrow}
           </div>
-          <span aria-hidden="true">46° 41′ N &nbsp; 07° 52′ E</span>
         </header>
         <div className="op-mast">
           <h2>{title}</h2>
@@ -139,10 +132,6 @@ export default function OdometerPricing({
               </button>
             ))}
           </div>
-        </div>
-        <div className="op-view" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920&q=85" alt="" />
-          <span>Jungfraujoch &nbsp; 3,454 m</span>
         </div>
         {text && <p className="op-route">{text}</p>}
         <div aria-live="polite">

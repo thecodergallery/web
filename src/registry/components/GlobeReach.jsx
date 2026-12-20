@@ -3,7 +3,7 @@ import './GlobeReach.css';
 
 /**
  * GlobeReach — a section with a headline and a dotted globe drawn on a 2D
- * canvas: land is a dense field of dots, the sea a sparse one, and glowing
+ * canvas: land is a dense field of dots, the sea a sparse one, and accent
  * arcs travel between cities. Drag it (mouse, pen or a sideways swipe on
  * touch) or turn it with the arrow keys. Every city and route is also a real
  * text list beside the globe. Reduced motion shows a still globe that can
@@ -88,7 +88,7 @@ export default function GlobeReach({
   pauseLabel = 'Pause globe animation',
   height,
   theme = 'dark',
-  accent = '#E66BFF',
+  accent = '#2563EB',
   decoration = 'default',
   className = '',
 }) {
@@ -177,38 +177,17 @@ export default function GlobeReach({
     const readColors = () => {
       const cs = getComputedStyle(root);
       const light = opts.current.theme === 'light';
-      const a = toRgb(cs.getPropertyValue('--gr-accent').trim(), [230, 107, 255]);
-      const bg = toRgb(cs.getPropertyValue('--gr-bg').trim(), light ? [248, 244, 249] : [11, 7, 16]);
-      const fg = toRgb(cs.getPropertyValue('--gr-fg').trim(), light ? [28, 12, 34] : [246, 238, 250]);
+      const a = toRgb(cs.getPropertyValue('--gr-accent').trim(), [37, 99, 235]);
+      const bg = toRgb(cs.getPropertyValue('--gr-bg').trim(), light ? [255, 255, 255] : [10, 10, 10]);
+      const fg = toRgb(cs.getPropertyValue('--gr-fg').trim(), light ? [10, 10, 10] : [245, 245, 245]);
       col.font = cs.fontFamily || 'sans-serif';
       if (forced.matches) {
         const text = toRgb(cs.color, [255, 255, 255]);
         const back = toRgb(cs.backgroundColor, [0, 0, 0]);
         col = { ...col, land: text, sea: text, arc: text, head: text, city: text, bg: back, fg: text };
-      } else if (light) {
-        const ink = [42, 15, 51];
-        col = {
-          ...col,
-          land: mix(a, ink, 0.62),
-          sea: mix(a, ink, 0.4),
-          arc: mix(a, ink, 0.3),
-          head: mix(a, ink, 0.55),
-          city: ink,
-          bg,
-          fg,
-        };
       } else {
-        const white = [255, 255, 255];
-        col = {
-          ...col,
-          land: mix(a, white, 0.5),
-          sea: mix(a, bg, 0.35),
-          arc: a,
-          head: mix(a, white, 0.75),
-          city: mix(a, white, 0.85),
-          bg,
-          fg,
-        };
+        // Neutral dots from the text colour; only the routes and their travelling heads use the accent.
+        col = { ...col, land: fg, sea: mix(fg, bg, light ? 0.55 : 0.5), arc: a, head: a, city: fg, bg, fg };
       }
     };
 
@@ -315,7 +294,6 @@ export default function GlobeReach({
     const draw = () => {
       const o = opts.current;
       const still = o.reduced;
-      const glow = o.decoration !== 'none' && !forced.matches;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       if (!R) return;
@@ -373,15 +351,6 @@ export default function GlobeReach({
         }
         const hp = arcPoint(arc, head);
         if (hp.vis) {
-          if (glow) {
-            const g = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, 10);
-            g.addColorStop(0, rgba(col.arc, 0.55));
-            g.addColorStop(1, rgba(col.arc, 0));
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(hp.x, hp.y, 10, 0, Math.PI * 2);
-            ctx.fill();
-          }
           ctx.fillStyle = rgba(col.head, 1);
           ctx.beginPath();
           ctx.arc(hp.x, hp.y, 2.4, 0, Math.PI * 2);
@@ -711,7 +680,7 @@ export default function GlobeReach({
       ref={rootRef}
       className={'cg-gr ' + className}
       data-theme={theme}
-      data-decoration={decoration}
+     
       style={vars}
       aria-labelledby={titleId}
     >

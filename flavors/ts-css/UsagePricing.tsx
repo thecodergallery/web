@@ -182,14 +182,23 @@ export interface UsagePricingProps {
   onChoose?: (planId: string, usage: Record<string, number>) => void;
   theme?: 'dark' | 'light';
   accent?: string;
+  /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** @deprecated The animated background was removed; these no longer have any effect. */
   mode?: 'orb' | 'tank';
+  /** @deprecated No longer has any effect. */
   secondary?: string;
+  /** @deprecated No longer has any effect. */
   bubbles?: number;
+  /** @deprecated No longer has any effect. */
   speed?: number;
+  /** @deprecated No longer has any effect. */
   intensity?: number;
+  /** @deprecated No longer has any effect. */
   response?: number;
+  /** @deprecated No longer has any effect. */
   glow?: number;
+  /** @deprecated No longer has any effect. */
   grain?: number;
   className?: string;
 }
@@ -314,8 +323,8 @@ function fraction(r: Range, v: number) {
 
 export default function UsagePricing({
   eyebrow = 'Pricing',
-  title = 'Price your usage.',
-  text = 'Adjust your monthly usage to find the best plan.',
+  title = 'Pay for what you use, nothing more.',
+  text = 'Move the sliders to your expected usage. The estimate and the plan that fits best update as you go.',
   note,
   meters = SAMPLE_METERS,
   plans = SAMPLE_PLANS,
@@ -325,16 +334,7 @@ export default function UsagePricing({
   onUsageChange,
   onChoose,
   theme = 'dark',
-  accent = '#ff688c',
-  decoration = 'default',
-  mode = 'orb',
-  secondary = '#ffac42',
-  bubbles = 64,
-  speed = 1,
-  intensity = 1,
-  response = 1,
-  glow = 0.6,
-  grain = 0.25,
+  accent = '#2563EB',
   className = '',
 }: UsagePricingProps) {
   const uid = useId();
@@ -443,195 +443,6 @@ export default function UsagePricing({
     onUsageChange?.(next, priceFor(next, plans));
   };
 
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const rank = Math.max(
-    0,
-    plans.findIndex((p) => p.id === rec?.id),
-  );
-  const fill =
-    0.16 +
-    (0.66 * (rank + list.reduce((a, m) => a + fraction(rangeOf(m), value(m)), 0) / Math.max(1, list.length))) /
-      Math.max(1, plans.length);
-  const fluid = useRef({ level: fill, v: 0, tilt: 0, kick: 0, target: fill });
-  useLayoutEffect(() => {
-    const f = fluid.current;
-    f.kick += Math.sign(fill - f.target) * 0.052;
-    f.target = fill;
-  }, [fill]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current,
-      ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false,
-      frame = 0,
-      last = 0,
-      time = 0,
-      x = 0,
-      y = 0,
-      px = 0,
-      py = 0;
-    const host = canvas.parentElement!;
-    const noise = document.createElement('canvas');
-    noise.width = noise.height = 128;
-    const nc = noise.getContext('2d')!;
-    for (let j = 0; j < 6000; j++) {
-      nc.fillStyle = j % 2 ? 'white' : 'black';
-      nc.fillRect(Math.random() * 128, Math.random() * 128, 1, 1);
-    }
-    const pattern = ctx.createPattern(noise, 'repeat');
-    const paint = (now: number) => {
-      frame = 0;
-      if (!visible) return;
-      const still = motion.matches,
-        dt = Math.min(2, (now - last) * 0.06);
-      last = now;
-      const w = canvas.clientWidth,
-        h = canvas.clientHeight,
-        d = Math.min(2, devicePixelRatio);
-      if (w && h) {
-        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
-          canvas.width = Math.round(w * d);
-          canvas.height = Math.round(h * d);
-        }
-        ctx.setTransform(d, 0, 0, d, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-        ctx.save();
-        time = still ? 0 : time + dt * 0.016 * speed;
-        x = still ? 0 : x + (px - x) * 0.09 * dt;
-        y = still ? 0 : y + (py - y) * 0.09 * dt;
-        const tint = getComputedStyle(canvas).color;
-
-        const f = fluid.current;
-        f.v = (f.v + (f.target - f.level) * 0.038 * dt) * Math.pow(0.82, dt);
-        f.level = still ? f.target : f.level + f.v * dt;
-        f.kick = (f.kick + (0.11 * x * response - f.tilt) * 0.046 * dt) * Math.pow(0.92, dt);
-        f.tilt = still ? 0 : f.tilt + f.kick * dt;
-        const r = Math.min(w, h) * 0.433,
-          ink = rank % 2 ? tint : secondary;
-        ctx.translate(w / 2, h / 2);
-        const aura = ctx.createRadialGradient(0, r * 0.32, 0, 0, r * 0.32, r * 1.45);
-        aura.addColorStop(0, ink);
-        aura.addColorStop(1, 'transparent');
-        ctx.globalAlpha = decoration === 'none' ? 0 : glow * 0.72;
-        ctx.fillStyle = aura;
-        ctx.fillRect(-w, -h, w * 2, h * 2);
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.roundRect(-r, -r, r * 2, r * 2, mode === 'orb' ? r : r * 0.24);
-        ctx.strokeStyle = '#ffffff90';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.clip();
-        ctx.fillStyle = '#23203855';
-        ctx.fillRect(-r, -r, 2 * r, 2 * r);
-        for (let layer = 0; layer < 3; layer++) {
-          const liquid = ctx.createLinearGradient(0, -r, 0, r);
-          liquid.addColorStop(0, secondary);
-          liquid.addColorStop(0.54, ink);
-          liquid.addColorStop(1, layer === 2 ? '#530d39' : secondary);
-          ctx.beginPath();
-          ctx.moveTo(-r, r);
-          for (let u = -1; u <= 1.01; u += 0.01)
-            ctx.lineTo(
-              u * r,
-              r *
-                (1 -
-                  2 * f.level +
-                  0.044 * (layer - 1) +
-                  intensity *
-                    (Math.min(0.48, Math.max(-0.48, f.tilt)) * u +
-                      0.077 * Math.sin(4 * u + time * 1.7 + layer * 2) +
-                      0.031 * Math.sin(7 * u - time * 2 + layer))),
-            );
-          ctx.lineTo(r, r);
-          ctx.fillStyle = layer === 0 ? secondary : liquid;
-          ctx.globalAlpha = layer === 0 ? 0.63 : 0.87;
-          ctx.fill();
-          ctx.strokeStyle = '#fff9';
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-        }
-        for (let j = 0; j < Math.min(400, bubbles); j++) {
-          ctx.beginPath();
-          ctx.arc(
-            r * (Math.sin(j * 76) * 0.93 + 0.018 * Math.sin(time + j)),
-            r * (1 - ((j * 0.618 + time * 0.08) % 1) * f.level * 1.82),
-            r * (0.003 + (j % 6) * 0.002),
-            0,
-            7,
-          );
-          ctx.strokeStyle = '#ffffff77';
-          ctx.lineWidth = 0.75;
-          ctx.stroke();
-        }
-        const glass = ctx.createRadialGradient(0, 0, r * 0.55, 0, 0, r * 1.03);
-        for (const [stop, color] of [
-          [0, 'transparent'],
-          [0.7, '#fff1'],
-          [0.9, '#13092077'],
-          [0.96, '#fffb'],
-          [1, 'transparent'],
-        ] as const)
-          glass.addColorStop(stop, color);
-        if (mode === 'orb') {
-          ctx.fillStyle = glass;
-          ctx.fillRect(-r, -r, r * 2, r * 2);
-        }
-        ctx.strokeStyle = '#fffc';
-        ctx.lineCap = 'round';
-        for (let j = 0; j < 3; j++) {
-          ctx.beginPath();
-          ctx.lineWidth = r * [0.045, 0.012, 0.022][j]!;
-          ctx.arc(0, 0, r * (0.89 + j * 0.03), 3.53 + j * 0.18 + x * 0.04, 4.27 + j * 0.1 + x * 0.04);
-          ctx.stroke();
-        }
-        for (let j = -8; j <= 8; j++) {
-          ctx.fillStyle = '#fffb';
-          ctx.fillRect(r * 0.61, j * r * 0.063, j % 4 ? 5 : 16, 1.4);
-        }
-
-        ctx.restore();
-        if (pattern && grain) {
-          ctx.globalAlpha = grain * 0.15;
-          ctx.fillStyle = pattern;
-          ctx.fillRect(0, 0, w, h);
-          ctx.globalAlpha = 1;
-        }
-      }
-      if (!still) wake();
-    };
-    function wake() {
-      if (visible && !frame) frame = requestAnimationFrame(paint);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = !!entry?.isIntersecting;
-      wake();
-    });
-    observer.observe(canvas);
-    const resize = new ResizeObserver(wake);
-    resize.observe(canvas);
-    function move(e: PointerEvent) {
-      const rect = canvas!.getBoundingClientRect();
-      px = (e.clientX - rect.left) / rect.width - 0.5;
-      py = (e.clientY - rect.top) / rect.height - 0.5;
-    }
-    function leave() {
-      px = py = 0;
-    }
-    host.addEventListener('pointermove', move);
-    host.addEventListener('pointerleave', leave);
-    motion.addEventListener('change', wake);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      resize.disconnect();
-      host.removeEventListener('pointermove', move);
-      host.removeEventListener('pointerleave', leave);
-      motion.removeEventListener('change', wake);
-    };
-  }, [theme, accent, decoration, mode, secondary, bubbles, speed, intensity, response, glow, grain, rank, fill]);
   const vars = { '--upr-accent-prop': accent } as CSSProperties;
   const titleId = uid + '-t';
   const parts = total === null ? null : fmt.parts(total);
@@ -642,7 +453,6 @@ export default function UsagePricing({
     <section
       className={'cg-upr ' + className}
       data-theme={theme}
-      data-decoration={decoration}
       style={vars}
       aria-labelledby={titleId}
     >
@@ -709,7 +519,6 @@ export default function UsagePricing({
           })}
         </div>
 
-        <canvas aria-hidden="true" ref={canvasRef} className="cg-upr__art" />
         <div className="cg-upr__quote">
           <p className="cg-upr__quote-label">Your monthly estimate</p>
           <p className="cg-upr__figure">
