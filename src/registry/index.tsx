@@ -89,6 +89,7 @@ import LawFirmTemplate from './components/LawFirmTemplate.jsx';
 import DentalClinicTemplate from './components/DentalClinicTemplate.jsx';
 import FitnessStudioTemplate from './components/FitnessStudioTemplate.jsx';
 import BeautySalonTemplate from './components/BeautySalonTemplate.jsx';
+import TravelAgencyTemplate from './components/TravelAgencyTemplate.jsx';
 import ConstructionTemplate from './components/ConstructionTemplate.jsx';
 import PortfolioTemplate from './components/PortfolioTemplate.jsx';
 import Magnet from './components/Magnet.jsx';
@@ -3368,6 +3369,32 @@ export default function Home() {
 // The whole page. Change the words, prices and photos inside BeautySalonTemplate.jsx to fit your salon.
 export default function Home() {
   return <BeautySalonTemplate${changed(v, d)} />;
+}`,
+  },
+  'travel-agency-template': {
+    section: true,
+    fullBleed: true,
+    defaults: { brand: 'Meridian', theme: 'light', accent: '#1E6B66', currency: '$' },
+    controls: [
+      { prop: 'brand', type: 'text', label: 'Name' },
+      { prop: 'currency', type: 'text', label: 'Currency sign' },
+      ...sectionCommon,
+    ],
+    props: [
+      ['brand', 'string', "'Meridian'", 'Agency name in the top line, the postcard, its stamp and postmark, and the legal line.'],
+      ['theme', "'dark' | 'light'", "'light'", 'Warm chalk paper, or deep night ink.'],
+      ['accent', 'string', "'#1E6B66'", 'One accent colour for the route rail, the drawn route, selected states and buttons. Text on it turns dark or light by itself.'],
+      ['currency', 'string', "'$'", 'Currency sign shown before every price.'],
+      ['fonts', 'boolean', 'true', 'Load Newsreader, Schibsted Grotesk and Spline Sans Mono from Google Fonts. Set false to use your own.'],
+      ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element. The route rail follows it.'],
+      common,
+    ],
+    preview: (v) => <TemplateDemo Page={TravelAgencyTemplate} {...v} />,
+    usage: (v, d) => `import TravelAgencyTemplate from './TravelAgencyTemplate';
+
+// The whole page. Change the trips, prices and photos inside TravelAgencyTemplate.jsx to fit your agency.
+export default function Home() {
+  return <TravelAgencyTemplate${changed(v, d)} />;
 }`,
   },
   'faq-stack': {
