@@ -9,6 +9,17 @@ export interface SidebarItem {
 export interface SidebarProps {
   theme?: 'dark' | 'light';
   mode?: 'auto' | 'open' | 'rail' | 'phone';
+  workspaceName?: string;
+  radius?: number;
+  inboxCount?: number;
+  taskCount?: number;
+  showCounts?: boolean;
+  showSearch?: boolean;
+  showSections?: boolean;
+  showAccount?: boolean;
+  resizable?: boolean;
+  onWidthChange?: (width: number) => void;
+  onModeChange?: (mode: 'open' | 'rail') => void;
   width?: number;
   accent?: string;
   items?: SidebarItem[];
@@ -65,10 +76,21 @@ const sample: SidebarItem[] = [
 export default function Sidebar({
   theme = 'dark',
   mode = 'auto',
+  workspaceName = 'Forma Studio',
+  radius = 18,
+  inboxCount = 8,
+  taskCount = 3,
+  showCounts = true,
+  showSearch = true,
+  showSections = true,
+  showAccount = true,
+  resizable = true,
+  onWidthChange = undefined,
+  onModeChange = undefined,
   width = 272,
   accent = '#6584f7',
   items = sample,
-  workspaces = ['Forma Studio', 'North Labs', 'Personal'],
+  workspaces = [workspaceName.trim() || 'Workspace', 'North Labs', 'Personal'],
   account = 'Alex Morgan',
   defaultPage = 'Inbox',
   onNavigate = undefined,
@@ -93,6 +115,13 @@ export default function Sidebar({
     [query, filter] = useState(''),
     [hover, peek] = useState(''),
     [searching, find] = useState(false);
+  useEffect(() => {
+    if (!showSearch) {
+      filter('');
+      find(false);
+    }
+  }, [showSearch]);
+  useEffect(() => switchTo(workspaces[0] ?? 'Workspace'), [workspaces[0]]);
   const id = useId(),
     phone = mode === 'phone' || (mode === 'auto' && narrow),
     mini = rail && !phone,
@@ -151,7 +180,10 @@ export default function Sidebar({
     if (phone) {
       show(false);
       requestAnimationFrame(() => menuButton.current?.focus());
-    } else fold(!rail);
+    } else {
+      fold(!rail);
+      onModeChange?.(rail ? 'open' : 'rail');
+    }
   }
   const small = mini || (held && !phone && size < 165);
   const chip: CSSProperties = {
@@ -211,7 +243,7 @@ export default function Sidebar({
         >
           {item.icon ?? icon('files')}
           {!small && <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</span>}
-          {!!item.count && (
+          {showCounts && !!item.count && (
             <span
               style={{
                 fontSize: small ? 10 : 12,
@@ -283,7 +315,15 @@ export default function Sidebar({
       </div>
     );
   };
-  const rows = items.map(row);
+  const rows = items.map((item) =>
+    row(
+      items === sample && item.label === 'Inbox'
+        ? { ...item, count: inboxCount }
+        : items === sample && item.label === 'My tasks'
+          ? { ...item, count: taskCount }
+          : item,
+    ),
+  );
   function section(text: string) {
     return (
       <div style={{ height: 34, display: 'flex', alignItems: 'center', padding: '0 12px', color: muted, fontSize: 12 }}>
@@ -320,7 +360,7 @@ export default function Sidebar({
             toggle.current?.focus();
           } else if (phone) collapse();
         }
-        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        if (showSearch && (e.metaKey || e.ctrlKey) && e.key === 'k') {
           e.preventDefault();
           show(true);
           fold(false);
@@ -358,6 +398,7 @@ export default function Sidebar({
           className="relative box-border max-w-full min-h-[578px] flex flex-col py-[9px] px-2 border border-solid rounded-[18px] motion-safe:transition-[width,transform] motion-safe:duration-[360ms] motion-safe:ease-[cubic-bezier(.2,.95,.25,1.08)]"
           style={{
             width: actual,
+            borderRadius: radius,
             background: bg,
             borderColor: line,
             transform: 'translateX(' + offset + 'px)',
@@ -420,90 +461,94 @@ export default function Sidebar({
           {small ? (
             <div style={{ display: 'grid', placeItems: 'center', height: 40 }}>{handle}</div>
           ) : (
-            <div
-              style={{ height: 40, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px', color: muted }}
-            >
-              {icon('search')}
-              <input
-                type="search"
-                aria-label="Search navigation"
-                placeholder="Search"
-                ref={search}
-                value={query}
-                onFocus={() => find(true)}
-                onChange={(e) => filter(e.target.value)}
-                style={{
-                  background: 'transparent',
-                  border: 0,
-                  color: fg,
-                  font: 'inherit',
-                  minWidth: 0,
-                  width: '100%',
-                  padding: 0,
-                }}
-              />
-              {!query && <kbd style={{ whiteSpace: 'nowrap', fontSize: 11 }}>Ctrl K</kbd>}
-            </div>
+            showSearch && (
+              <div
+                style={{ height: 40, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px', color: muted }}
+              >
+                {icon('search')}
+                <input
+                  type="search"
+                  aria-label="Search navigation"
+                  placeholder="Search"
+                  ref={search}
+                  value={query}
+                  onFocus={() => find(true)}
+                  onChange={(e) => filter(e.target.value)}
+                  style={{
+                    background: 'transparent',
+                    border: 0,
+                    color: fg,
+                    font: 'inherit',
+                    minWidth: 0,
+                    width: '100%',
+                    padding: 0,
+                  }}
+                />
+                {!query && <kbd style={{ whiteSpace: 'nowrap', fontSize: 11 }}>Ctrl K</kbd>}
+              </div>
+            )
           )}
-          {section('Overview')}
+          {showSections && section('Overview')}
           {rows.slice(0, 3)}
-          {!query && section('Workspace')}
+          {showSections && !query && section('Workspace')}
           {rows.slice(3)}
           {query && !rows.some(Boolean) && <div style={{ padding: 12, color: muted }}>No pages found</div>}
           <div style={{ marginTop: 'auto', paddingTop: 18 }}>{row({ label: 'Settings', icon: icon('settings') })}</div>
-          <div
-            style={{ position: 'relative', borderTop: '1px solid ' + line, paddingTop: 7, marginTop: 5 }}
-            data-popup=""
-          >
-            <button
-              type="button"
-              className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
-              style={{ paddingLeft: 8 }}
-              aria-label="Account"
-              aria-expanded={menu === 'account'}
-              onClick={() => popup(menu === 'account' ? '' : 'account')}
+          {showAccount && (
+            <div
+              style={{ position: 'relative', borderTop: '1px solid ' + line, paddingTop: 7, marginTop: 5 }}
+              data-popup=""
             >
-              <span
-                style={{
-                  ...chip,
-                  borderRadius: '50%',
-                  fontSize: 11,
-                  background: light ? '#dfebdf' : '#2e473b',
-                  color: light ? '#27523e' : '#c4eed6',
-                }}
+              <button
+                type="button"
+                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                style={{ paddingLeft: 8, overflow: 'hidden' }}
+                aria-label="Account"
+                aria-expanded={menu === 'account'}
+                onClick={() => popup(menu === 'account' ? '' : 'account')}
               >
-                {account
-                  .split(' ')
-                  .map((t) => t[0])
-                  .join('')
-                  .slice(0, 2)}
-              </span>
-              {!small && (
-                <>
-                  <span style={{ flex: 1 }}>{account}</span>
-                  {icon('arrows')}
-                </>
+                <span
+                  style={{
+                    ...chip,
+                    borderRadius: '50%',
+                    fontSize: 11,
+                    background: light ? '#dfebdf' : '#2e473b',
+                    color: light ? '#27523e' : '#c4eed6',
+                  }}
+                >
+                  {account
+                    .split(' ')
+                    .map((t) => t[0])
+                    .join('')
+                    .slice(0, 2)}
+                </span>
+                {!small && (
+                  <>
+                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{account}</span>
+                    {icon('arrows')}
+                  </>
+                )}
+              </button>
+              {menu === 'account' && (
+                <div
+                  className="absolute left-0 z-[9] border border-solid rounded-xl box-border w-[200px] p-[5px]"
+                  style={{ background: bg, borderColor: line, bottom: 42 }}
+                >
+                  {['Profile', 'Preferences'].map((p) => (
+                    <button
+                      type="button"
+                      key={p}
+                      className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                      onClick={() => navigate(p)}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
               )}
-            </button>
-            {menu === 'account' && (
-              <div
-                className="absolute left-0 z-[9] border border-solid rounded-xl box-border w-[200px] p-[5px]"
-                style={{ background: bg, borderColor: line, bottom: 42 }}
-              >
-                {['Profile', 'Preferences'].map((p) => (
-                  <button
-                    type="button"
-                    key={p}
-                    className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
-                    onClick={() => navigate(p)}
-                  >
-                    {p}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          {!phone && (
+            </div>
+          )}
+          {resizable && !phone && (
             <div
               role="separator"
               aria-label="Resize sidebar"
@@ -519,6 +564,8 @@ export default function Sidebar({
                   const v = actual + (e.key === 'ArrowRight' ? 12 : -12);
                   fold(v < 222 && e.key === 'ArrowLeft');
                   resize(clamp(v));
+                  onWidthChange?.(clamp(v));
+                  onModeChange?.(v < 222 && e.key === 'ArrowLeft' ? 'rail' : 'open');
                 }
               }}
               onPointerDown={(e) => {
@@ -545,6 +592,8 @@ export default function Sidebar({
                 const v = d.size + d.last - d.start;
                 fold(v + (e.timeStamp - d.time < 100 ? d.speed * 65 : 0) < 165);
                 resize(v < 222 ? width : clamp(v));
+                onWidthChange?.(v < 222 ? width : clamp(v));
+                onModeChange?.(v + (e.timeStamp - d.time < 100 ? d.speed * 65 : 0) < 165 ? 'rail' : 'open');
                 drag.current = null;
               }}
             />
