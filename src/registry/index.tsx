@@ -2278,16 +2278,32 @@ const commands = [
 />`,
   },
   'stats-band': {
+    transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: { title: 'Small team. Serious results.', duration: 1800, ticks: 24, theme: 'dark', accent: '#F8F966' },
+    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'duration', type: 'range', label: 'Count time (ms)', min: 600, max: 4000, step: 100 },
-      { prop: 'ticks', type: 'range', label: 'Ticks', min: 0, max: 40, step: 2 },
-      ...sectionCommon,
+      {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
+      {"prop":"accent","label":"Accent","type":"color"},
+      {"prop":"eyebrow","label":"Eyebrow","type":"text"},
+      {"prop":"title","type":"text","label":"Heading"},
+      {"prop":"text","label":"Description","type":"text"},
+      {"prop":"duration","type":"range","label":"Count time (ms)","min":600,"max":4000,"step":100},
+      {"prop":"ticks","type":"range","label":"Ticks","min":0,"max":40,"step":2},
+      {"prop":"animate","label":"Count up","type":"toggle"},
+      {"prop":"showLabels","label":"Metric labels","type":"toggle"},
+      {"prop":"showTicks","label":"Tick marks","type":"toggle"},
+      {"prop":"metricCount","label":"Metrics shown","type":"range","min":1,"max":4,"step":1},
+      {"prop":"firstLabel","label":"First metric label","type":"text"},
+      {"prop":"firstValue","label":"First metric value","type":"range","min":0,"max":10000,"step":100},
     ],
     props: [
+      ["animate","boolean","true","Count up."],
+      ["showLabels","boolean","true","Metric labels."],
+      ["showTicks","boolean","true","Tick marks."],
+      ["metricCount","number","4","Metrics shown."],
+      ["firstLabel","string","Teams shipping every week","First metric label."],
+      ["firstValue","number","4200","First metric value."],
       ['eyebrow', 'string', "'By the numbers'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph beside the heading.'],
@@ -2298,18 +2314,11 @@ const commands = [
       common,
     ],
     preview: (v) => (
-      <SectionDemo v={v} center>
-        <StatsBand key={`${v.duration}-${v.ticks}`} {...v} />
+      <SectionDemo v={v} center transparent>
+        <StatsBand key={JSON.stringify([v.animate, v.duration, v.ticks, v.metricCount])} {...v} />
       </SectionDemo>
     ),
-    usage: (v, d) => `import StatsBand from './StatsBand';
-
-<StatsBand${changed(v, d)}
-  stats={[
-    { value: 4200, suffix: '+', label: 'Teams shipping every week', fill: 0.84 },
-    { value: 99.99, decimals: 2, suffix: '%', label: 'Uptime over the last year' },
-  ]}
-/>`,
+    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
   },
   'feature-tabs': {
     section: true,

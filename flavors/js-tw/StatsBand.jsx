@@ -35,15 +35,24 @@ export default function StatsBand({
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
   accent = '#F8F966',
+  animate = true,
+  showLabels = true,
+  showTicks = true,
+  metricCount = undefined,
+  firstLabel = undefined,
+  firstValue = undefined,
   className = '',
 }) {
+  if (metricCount !== undefined) stats = stats.slice(0, Math.max(1, metricCount));
+  if (firstValue !== undefined || firstLabel !== undefined)
+    stats = stats.map((s, i) => (i ? s : { ...s, value: firstValue ?? s.value, label: firstLabel ?? s.label }));
   const ref = useRef(null);
   const [p, setP] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const frame = requestAnimationFrame(() => setP(1));
       return () => cancelAnimationFrame(frame);
     }
@@ -67,7 +76,7 @@ export default function StatsBand({
       io.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [duration]);
+  }, [duration, animate]);
 
   return (
     <section
@@ -103,6 +112,9 @@ export default function StatsBand({
           )}
         </header>
         <dl
+          style={{
+            gridTemplateColumns: stats.length < 4 ? 'repeat(auto-fit,minmax(min(100%, 210px),1fr))' : undefined,
+          }}
           data-sb-grid=""
           className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-[clamp(32px,4cqi,48px)_clamp(20px,3cqi,40px)] m-0"
         >
@@ -113,7 +125,9 @@ export default function StatsBand({
                 key={i}
                 className="flex flex-col-reverse justify-end gap-[14px] pt-[22px] [border-top:1px_solid_var(--sb-line)]"
               >
-                <dt className="text-[color:var(--sb-muted)] [font-size:15px] leading-[1.4]">{s.label}</dt>
+                {showLabels && (
+                  <dt className="text-[color:var(--sb-muted)] [font-size:15px] leading-[1.4]">{s.label}</dt>
+                )}
                 <dd
                   style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                   className="flex flex-col gap-[18px] m-0"
@@ -127,7 +141,7 @@ export default function StatsBand({
                   >
                     {format(s, s.value * p)}
                   </span>
-                  {ticks > 0 && (
+                  {showTicks && ticks > 0 && (
                     <span data-sb-ticks="" className="flex gap-[3px]" aria-hidden="true">
                       {Array.from({ length: ticks }, (_, k) => (
                         <i key={k} data-on={k < lit || undefined} />
