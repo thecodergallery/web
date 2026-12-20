@@ -3,7 +3,7 @@
   "name": "event-schedule",
   "type": "registry:component",
   "title": "Event Schedule",
-  "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+  "description": "A conference agenda section: a timeline to jump to any time, day tabs, track filters, parallel sessions by time slot, and a Save star that builds My schedule and flags clashes.",
   "author": "CoderGallery <https://codergallery.com>",
   "homepage": "https://codergallery.com/components/event-schedule",
   "categories": [

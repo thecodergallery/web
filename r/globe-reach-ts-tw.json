@@ -3,7 +3,7 @@
   "name": "globe-reach-ts-tw",
   "type": "registry:component",
   "title": "Globe Reach (TypeScript + Tailwind CSS)",
-  "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+  "description": "A dotted canvas globe with accent arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
   "author": "CoderGallery <https://codergallery.com>",
   "homepage": "https://codergallery.com/components/globe-reach",
   "categories": [

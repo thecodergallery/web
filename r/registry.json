@@ -1297,7 +1297,7 @@
       "name": "event-schedule",
       "type": "registry:component",
       "title": "Event Schedule",
-      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "description": "A conference agenda section: a timeline to jump to any time, day tabs, track filters, parallel sessions by time slot, and a Save star that builds My schedule and flags clashes.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/event-schedule",
       "categories": [
@@ -1321,7 +1321,7 @@
       "name": "event-schedule-ts",
       "type": "registry:component",
       "title": "Event Schedule (TypeScript + CSS)",
-      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "description": "A conference agenda section: a timeline to jump to any time, day tabs, track filters, parallel sessions by time slot, and a Save star that builds My schedule and flags clashes.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/event-schedule",
       "categories": [
@@ -1345,7 +1345,7 @@
       "name": "event-schedule-tw",
       "type": "registry:component",
       "title": "Event Schedule (JavaScript + Tailwind CSS)",
-      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "description": "A conference agenda section: a timeline to jump to any time, day tabs, track filters, parallel sessions by time slot, and a Save star that builds My schedule and flags clashes.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/event-schedule",
       "categories": [
@@ -1364,7 +1364,7 @@
       "name": "event-schedule-ts-tw",
       "type": "registry:component",
       "title": "Event Schedule (TypeScript + Tailwind CSS)",
-      "description": "A conference agenda section: ticket-stub day tabs, track filters, parallel sessions by time slot, and a punch-the-ticket star that builds My schedule and flags clashes.",
+      "description": "A conference agenda section: a timeline to jump to any time, day tabs, track filters, parallel sessions by time slot, and a Save star that builds My schedule and flags clashes.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/event-schedule",
       "categories": [
@@ -1555,7 +1555,7 @@
       "name": "globe-reach",
       "type": "registry:component",
       "title": "Globe Reach",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "description": "A dotted canvas globe with accent arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/globe-reach",
       "categories": [
@@ -1579,7 +1579,7 @@
       "name": "globe-reach-ts",
       "type": "registry:component",
       "title": "Globe Reach (TypeScript + CSS)",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "description": "A dotted canvas globe with accent arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/globe-reach",
       "categories": [
@@ -1603,7 +1603,7 @@
       "name": "globe-reach-tw",
       "type": "registry:component",
       "title": "Globe Reach (JavaScript + Tailwind CSS)",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "description": "A dotted canvas globe with accent arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/globe-reach",
       "categories": [
@@ -1622,7 +1622,7 @@
       "name": "globe-reach-ts-tw",
       "type": "registry:component",
       "title": "Globe Reach (TypeScript + Tailwind CSS)",
-      "description": "A dotted canvas globe with glowing arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
+      "description": "A dotted canvas globe with accent arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/globe-reach",
       "categories": [
