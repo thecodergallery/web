@@ -4,6 +4,10 @@ import './FAQStack.css';
 export type FAQItem = { question: string; answer: string };
 
 export interface FAQStackProps {
+  showImage?: boolean;
+  showContact?: boolean;
+  showIndex?: boolean;
+  limit?: number;
   /** Section label. */
   eyebrow?: string;
   title?: string;
@@ -67,10 +71,15 @@ export default function FAQStack({
   defaultOpen = 0,
   theme = 'light',
   accent = '#a33d32',
+  showImage = true,
+  showContact = true,
+  showIndex = true,
+  limit = undefined,
   className = '',
 }: FAQStackProps) {
+  if (limit !== undefined) items = items.slice(0, Math.max(1, limit));
   const id = useId();
-  const [open, setOpen] = useState<number[]>(defaultOpen >= 0 ? [defaultOpen] : []);
+  const [open, setOpen] = useState<number[]>(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
   return (
     <section
       className={`faq-stack ${className}`}
@@ -81,21 +90,21 @@ export default function FAQStack({
         <header>
           {eyebrow && <div className="fs-imprint">{eyebrow}</div>}
           <h2>{title}</h2>
-          <figure>
+          {showImage && (<figure>
             <img alt="" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85" />
             <span aria-hidden="true">
               REFERENCE
               <br />✳<br />
               DESK
             </span>
-          </figure>
+          </figure>)}
           {text && <p>{text}</p>}
-          {contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
+          {showContact && contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
         </header>
         <div className="fs-drawer">
-          <div className="fs-index" aria-hidden="true">
+          {showIndex && (<div className="fs-index" aria-hidden="true">
             Subject index <span>1 — {String(items.length).padStart(2, '0')}</span>
-          </div>
+          </div>)}
           {items.map((item, i) => {
             const on = open.includes(i);
             return (
