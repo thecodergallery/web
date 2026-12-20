@@ -209,10 +209,15 @@ export default function FAQStack({
   defaultOpen = 0,
   theme = 'light',
   accent = '#a33d32',
+  showImage = true,
+  showContact = true,
+  showIndex = true,
+  limit = undefined,
   className = '',
 }) {
+  if (limit !== undefined) items = items.slice(0, Math.max(1, limit));
   const id = useId();
-  const [open, setOpen] = useState(defaultOpen >= 0 ? [defaultOpen] : []);
+  const [open, setOpen] = useState(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
   return (
     <section
       className={`faq-stack-tw [container-type:inline-size] leading-[normal] ${className}`}
@@ -224,20 +229,22 @@ export default function FAQStack({
         <header>
           {eyebrow && <div className="fs-imprint flex [gap:1em] items-center font-bold">{eyebrow}</div>}
           <h2>{title}</h2>
-          <figure className="relative [width:84%] [padding:0.55em]">
-            <img
-              className="block w-full [aspect-ratio:1.95] object-cover"
-              alt=""
-              src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85"
-            />
-            <span aria-hidden="true">
-              REFERENCE
-              <br />✳<br />
-              DESK
-            </span>
-          </figure>
+          {showImage && (
+            <figure className="relative [width:84%] [padding:0.55em]">
+              <img
+                className="block w-full [aspect-ratio:1.95] object-cover"
+                alt=""
+                src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85"
+              />
+              <span aria-hidden="true">
+                REFERENCE
+                <br />✳<br />
+                DESK
+              </span>
+            </figure>
+          )}
           {text && <p>{text}</p>}
-          {contactLabel && (
+          {showContact && contactLabel && (
             <a
               className="[text-decoration:underline] [color:var(--stamp,_var(--fs-accent))] inline-block [margin-top:1.4em] font-bold [text-underline-offset:0.3em]"
               href={contactHref}
@@ -248,6 +255,7 @@ export default function FAQStack({
         </header>
         <div className="fs-drawer">
           <div
+            style={{ display: showIndex ? undefined : 'none' }}
             className="fs-index flex justify-between [padding-bottom:0.5em] [margin-bottom:2.8em]"
             aria-hidden="true"
           >

@@ -3324,16 +3324,29 @@ export default function Home() {
 }`,
   },
   'faq-stack': {
+    transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: { title: 'Questions, answered.', contactLabel: 'Ask us anything', multiple: false, theme: 'light', accent: '#91DAAC' },
+    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":"light","accent":"#91DAAC","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
     controls: [
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'contactLabel', type: 'text', label: 'Contact link' },
-      { prop: 'multiple', type: 'toggle', label: 'Open several at once' },
-      ...sectionCommon,
+      {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
+      {"prop":"accent","label":"Accent","type":"color"},
+      {"prop":"eyebrow","label":"Eyebrow","type":"text"},
+      {"prop":"title","type":"text","label":"Heading"},
+      {"prop":"text","label":"Description","type":"text"},
+      {"prop":"contactLabel","type":"text","label":"Contact link"},
+      {"prop":"multiple","type":"toggle","label":"Open several at once"},
+      {"prop":"defaultOpen","label":"Initially open (−1 closes all)","type":"range","min":-1,"max":5,"step":1},
+      {"prop":"showImage","label":"Cover image","type":"toggle"},
+      {"prop":"showContact","label":"Contact link","type":"toggle"},
+      {"prop":"showIndex","label":"Question index","type":"toggle"},
+      {"prop":"limit","label":"Questions shown","type":"range","min":1,"max":6,"step":1},
     ],
     props: [
+      ["showImage","boolean","true","Cover image."],
+      ["showContact","boolean","true","Contact link."],
+      ["showIndex","boolean","true","Question index."],
+      ["limit","number","6","Questions shown."],
       ['eyebrow', 'string', "'FAQ'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -3346,18 +3359,11 @@ export default function Home() {
       common,
     ],
     preview: (v) => (
-      <SectionDemo v={v} center>
-        <FAQStack {...v} />
+      <SectionDemo v={v} center transparent>
+        <FAQStack key={JSON.stringify([v.multiple, v.defaultOpen, v.limit])} {...v} />
       </SectionDemo>
     ),
-    usage: (v, d) => `import FAQStack from './FAQStack';
-
-<FAQStack${changed(v, d)}
-  items={[
-    { question: 'Is there a free plan?', answer: 'Yes, free forever for three projects.' },
-    { question: 'Can I cancel any time?', answer: 'Any time, in two clicks.' },
-  ]}
-/>`,
+    usage: (v) => sectionExample("FAQStack", v, {"title":"Ask the bindery.","contactLabel":"Write to the workshop","multiple":false,"theme":"light","accent":"#a33d32","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6}),
   },
   'morphing-navbar': {
     section: true,
