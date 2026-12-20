@@ -99,6 +99,7 @@
 
 .scroll-timeline__entry {
   position: relative;
+  box-sizing: border-box;
   padding-left: calc(var(--st-x) + 28px);
 }
 
