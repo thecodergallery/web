@@ -90,11 +90,9 @@ export function ProductRevealDemo(props: Values) {
 export function TimelineDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll">
       <ScrollTimeline {...props} scrollContainer={ref} />
-      <div className="flex h-[50%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
-        The page carries on
-      </div>
+      <div aria-hidden="true" className="h-[50%]" />
     </div>
   );
 }

@@ -35,8 +35,14 @@ export default function ScrollTimeline({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#BFACFF',
+  trigger = 60,
+  showDates = true,
+  showDetails = true,
+  reverse = false,
+  showProgress = true,
   className = '',
 }) {
+  if (reverse) entries = [...entries].reverse();
   const listRef = useRef(null);
   const [lit, setLit] = useState(0); // steps the line has reached
 
@@ -50,8 +56,8 @@ export default function ScrollTimeline({
       const box =
         !(scroller instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
-      // the tip of the line follows a point 60% down the viewport
-      const tip = box.top + box.height * 0.6 - r.top;
+      // The trigger is a percentage of the scroll viewport.
+      const tip = box.top + box.height * trigger / 100 - r.top;
       const p = Math.min(1, Math.max(0, tip / r.height));
       list.style.setProperty('--st-p', p.toFixed(4));
       const dots = list.querySelectorAll('[data-st-dot]');
@@ -73,7 +79,7 @@ export default function ScrollTimeline({
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [scrollContainer, entries.length]);
+  }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
 
   return (
     <section className={`scroll-timeline ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--st-accent': `var(--cg-accent, ${accent})` }}>
@@ -84,7 +90,7 @@ export default function ScrollTimeline({
           {text && <p className="scroll-timeline__text">{text}</p>}
         </header>
         <ol ref={listRef} className="scroll-timeline__list">
-          <li className="scroll-timeline__rail" aria-hidden="true">
+          <li style={{visibility:showProgress?"visible":"hidden"}} className="scroll-timeline__rail" aria-hidden="true">
             <i />
           </li>
           {entries.map((e, i) => (
@@ -96,9 +102,9 @@ export default function ScrollTimeline({
             >
               <span className="scroll-timeline__dot" data-st-dot aria-hidden="true" />
               <div className="scroll-timeline__card">
-                <time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="scroll-timeline__date">{e.date}</time>
+                {showDates && (<time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="scroll-timeline__date">{e.date}</time>)}
                 <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="scroll-timeline__entry-title">{e.title}</h3>
-                {e.text && <p className="scroll-timeline__entry-text">{e.text}</p>}
+                {showDetails && e.text && <p className="scroll-timeline__entry-text">{e.text}</p>}
               </div>
             </li>
           ))}
