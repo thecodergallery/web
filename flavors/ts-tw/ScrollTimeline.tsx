@@ -24,6 +24,11 @@ export type TimelineEntry = { date: string; title: string; text?: string };
  * theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface ScrollTimelineProps {
+  trigger?: number;
+  showDates?: boolean;
+  showDetails?: boolean;
+  reverse?: boolean;
+  showProgress?: boolean;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -53,8 +58,14 @@ export default function ScrollTimeline({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#BFACFF',
+  trigger = 60,
+  showDates = true,
+  showDetails = true,
+  reverse = false,
+  showProgress = true,
   className = '',
 }: ScrollTimelineProps) {
+  if (reverse) entries = [...entries].reverse();
   const listRef = useRef<HTMLOListElement>(null);
   const [lit, setLit] = useState(0); // steps the line has reached
 
@@ -67,8 +78,8 @@ export default function ScrollTimeline({
       raf = 0;
       const box = !(scroller instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
-      // the tip of the line follows a point 60% down the viewport
-      const tip = box.top + box.height * 0.6 - r.top;
+      // The trigger is a percentage of the scroll viewport.
+      const tip = box.top + box.height * trigger / 100 - r.top;
       const p = Math.min(1, Math.max(0, tip / r.height));
       list.style.setProperty('--st-p', p.toFixed(4));
       const dots = list.querySelectorAll<HTMLElement>('[data-st-dot]');
@@ -90,7 +101,7 @@ export default function ScrollTimeline({
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [scrollContainer, entries.length]);
+  }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
 
   return (
     <section
@@ -107,7 +118,7 @@ export default function ScrollTimeline({
           {text && <p className="mt-4 text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--st-muted)]">{text}</p>}
         </header>
         <ol ref={listRef} data-st-list className="relative m-0 mt-[clamp(48px,7cqi,88px)] grid list-none gap-[clamp(28px,4cqi,44px)] p-0">
-          <li className="absolute bottom-0 left-[var(--st-x)] top-0 -ml-px w-0.5 rounded-sm bg-[var(--st-line)]" aria-hidden="true">
+          <li style={{visibility:showProgress?"visible":"hidden"}} className="absolute bottom-0 left-[var(--st-x)] top-0 -ml-px w-0.5 rounded-sm bg-[var(--st-line)]" aria-hidden="true">
             <i data-st-fill className="absolute inset-0 rounded-sm bg-[var(--st-accent)]" />
           </li>
           {entries.map((e, i) => (
@@ -118,11 +129,11 @@ export default function ScrollTimeline({
                 aria-hidden="true"
               />
               <div data-st-card className="rounded-[20px] border border-[color:var(--st-line)] bg-[var(--st-card)] px-6 pb-[22px] pt-5">
-                <time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-st-date className="font-mono text-xs uppercase tracking-[0.08em] text-[color:var(--st-muted)]">
+                {showDates && (<time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-st-date className="font-mono text-xs uppercase tracking-[0.08em] text-[color:var(--st-muted)]">
                   {e.date}
-                </time>
+                </time>)}
                 <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mt-2 text-xl font-semibold tracking-[-0.015em]">{e.title}</h3>
-                {e.text && <p className="mt-2 text-[15px] leading-[1.55] text-[color:var(--st-muted)]">{e.text}</p>}
+                {showDetails && e.text && <p className="mt-2 text-[15px] leading-[1.55] text-[color:var(--st-muted)]">{e.text}</p>}
               </div>
             </li>
           ))}

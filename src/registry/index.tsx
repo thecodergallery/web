@@ -2192,15 +2192,28 @@ const commands = [
     usage: (v) => sectionExample("TestimonialColumns", v, {"columns":2,"title":"Room 04","duration":40,"wallHeight":620,"theme":"dark","accent":"#d68b39","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true}),
   },
   'scroll-timeline': {
+    transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: { title: 'From first idea to a product people love.', eyebrow: 'Roadmap', theme: 'dark', accent: '#BFACFF' },
+    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
     controls: [
-      { prop: 'eyebrow', type: 'text', label: 'Label' },
-      { prop: 'title', type: 'text', label: 'Heading' },
-      ...sectionCommon,
+      {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
+      {"prop":"accent","label":"Accent","type":"color"},
+      {"prop":"eyebrow","type":"text","label":"Label"},
+      {"prop":"title","type":"text","label":"Heading"},
+      {"prop":"text","label":"Description","type":"text"},
+      {"prop":"trigger","label":"Reveal position (%)","type":"range","min":20,"max":90,"step":5},
+      {"prop":"showDates","label":"Show dates","type":"toggle"},
+      {"prop":"showDetails","label":"Milestone descriptions","type":"toggle"},
+      {"prop":"reverse","label":"Newest first","type":"toggle"},
+      {"prop":"showProgress","label":"Progress line","type":"toggle"},
     ],
     props: [
+      ["trigger","number","60","Reveal position (%)."],
+      ["showDates","boolean","true","Show dates."],
+      ["showDetails","boolean","true","Milestone descriptions."],
+      ["reverse","boolean","false","Newest first."],
+      ["showProgress","boolean","true","Progress line."],
       ['eyebrow', 'string', "'Roadmap'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2209,16 +2222,8 @@ const commands = [
       ...themeRowsWith('#BFACFF', 'dark'),
       common,
     ],
-    preview: (v) => <TimelineDemo {...v} />,
-    usage: (v, d) => `import ScrollTimeline from './ScrollTimeline';
-
-<ScrollTimeline${changed(v, d)}
-  entries={[
-    { date: 'Jan 2026', title: 'The first sketch', text: 'One spare room and a whiteboard.' },
-    { date: 'Jul 2026', title: 'Public launch' },
-    { date: 'Next', title: 'Offline mode' },
-  ]}
-/>`,
+    preview: (v) => <TimelineDemo key={JSON.stringify([v.reverse, v.showDates, v.showDetails])} {...v} />,
+    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
   },
   'logo-marquee': {
     section: true,
