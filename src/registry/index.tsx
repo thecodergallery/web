@@ -133,6 +133,7 @@ export interface RegistryItem {
   previewProject?: string;
   isNew?: boolean;
   fullBleed?: boolean;
+  transparentPreview?: boolean;
   /** A whole page section: previewed full width, with a phone view. */
   section?: boolean;
   defaults: Values;
@@ -150,6 +151,12 @@ const raw = import.meta.glob<string>(['/src/registry/components/*.{jsx,css}', '/
   query: '?raw',
   import: 'default',
 });
+
+function sectionExample(name: string, values: Values, base: Values) {
+  const props = Object.entries(values).filter(([key,value])=>key in base && base[key] !== value)
+    .map(([key,value])=>'\n  '+key+'={'+JSON.stringify(value)+'}').join('');
+  return "import "+name+" from './"+name+"';\n\n<"+name+props+" />";
+}
 
 const fmt = (v: unknown) => (typeof v === 'string' ? `"${v}"` : `{${JSON.stringify(v)}}`);
 const changed = (v: Values, d: Values, skip: string[] = [], indent = '  ') =>
@@ -2142,40 +2149,47 @@ const commands = [
 />`,
   },
   'testimonial-columns': {
+    transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: { columns:3, title: 'People ship more with it. Here is what they say.', duration: 40, wallHeight: 620, theme: 'light', accent: '#F3A35E' },
+    defaults: {"columns":3,"title":"Room 04","duration":40,"wallHeight":620,"theme":"light","accent":"#F3A35E","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true},
     controls: [
-      {prop:'columns',type:'range',label:'Columns',min:1,max:6,step:1},
-      { prop: 'title', type: 'text', label: 'Heading' },
-      { prop: 'duration', type: 'range', label: 'Seconds per loop', min: 12, max: 90, step: 2 },
-      { prop: 'wallHeight', type: 'range', label: 'Wall height', min: 360, max: 900, step: 20 },
-      ...sectionCommon,
+      {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
+      {"prop":"accent","label":"Accent","type":"color"},
+      {"prop":"eyebrow","label":"Eyebrow","type":"text"},
+      {"prop":"title","type":"text","label":"Heading"},
+      {"prop":"text","label":"Description","type":"text"},
+      {"prop":"columns","type":"range","label":"Columns","min":1,"max":6,"step":1},
+      {"prop":"duration","type":"range","label":"Seconds per loop","min":12,"max":90,"step":2},
+      {"prop":"wallHeight","type":"range","label":"Wall height","min":360,"max":900,"step":20},
+      {"prop":"featuredIndex","label":"Featured review","type":"range","min":1,"max":7,"step":1},
+      {"prop":"direction","label":"Scroll direction","type":"select","options":["alternate","up","down"]},
+      {"prop":"startPaused","label":"Start paused","type":"toggle"},
+      {"prop":"showRoles","label":"Show roles","type":"toggle"},
+      {"prop":"showPortrait","label":"Featured portrait","type":"toggle"},
     ],
     props: [
-      ["columns","number","3","Maximum columns. All quotes redistribute into one below 640px and up to two below 760px."],
-      ['eyebrow', 'string', "'Loved by builders'", 'Small label above the heading.'],
+      ["featuredIndex","number","1","Featured review."],
+      ["direction","alternate | up | down","alternate","Scroll direction."],
+      ["startPaused","boolean","false","Start paused."],
+      ["showRoles","boolean","true","Show roles."],
+      ["showPortrait","boolean","true","Featured portrait."],
+      ["columns","number","3","Maximum moving columns, limited by the available width."],
+      ['eyebrow', 'string', "'Studio journals'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', "''", 'Optional paragraph under the heading.'],
-      ['testimonials', '{ quote, name, role? }[]', '9 quotes', 'Dealt out over the columns. Six or more look best.'],
+      ['testimonials', '{ quote, name, role? }[]', '7 quotes', 'Dealt out over the columns. Six or more look best.'],
       ['duration', 'number', '40', 'Seconds for one loop of the first column. The others move at their own pace.'],
       ['wallHeight', 'number', '620', 'Height of the moving wall in pixels.'],
       ...themeRowsWith('#F3A35E', 'light'),
       common,
     ],
     preview: (v) => (
-      <SectionDemo v={v} center>
-        <TestimonialColumns {...v} />
+      <SectionDemo v={v} center transparent>
+        <TestimonialColumns key={JSON.stringify([v.startPaused])} {...v} />
       </SectionDemo>
     ),
-    usage: (v, d) => `import TestimonialColumns from './TestimonialColumns';
-
-<TestimonialColumns${changed(v, d)}
-  testimonials={[
-    { quote: 'We moved our site over in an afternoon.', name: 'Priya Raman', role: 'Founder, Loomwork' },
-    // …
-  ]}
-/>`,
+    usage: (v) => sectionExample("TestimonialColumns", v, {"columns":2,"title":"Room 04","duration":40,"wallHeight":620,"theme":"dark","accent":"#d68b39","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true}),
   },
   'scroll-timeline': {
     section: true,

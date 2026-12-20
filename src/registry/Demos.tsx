@@ -67,9 +67,9 @@ export function ZoomRevealDemo(props: Values) {
 
 /* Sections preview as a small scrolling page, in the section's own page colour. */
 const pageBg = (v: Values) => (v.theme === 'light' ? '#F4F1EA' : INK);
-export function SectionDemo({ v, center = false, children }: { v: Values; center?: boolean; children: ReactNode }) {
+export function SectionDemo({ v, center = false, transparent = false, children }: { transparent?: boolean; v: Values; center?: boolean; children: ReactNode }) {
   return (
-    <div className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(v) }}>
+    <div className="h-full w-full overflow-y-auto preview-scroll" style={transparent ? undefined : { background: pageBg(v) }}>
       <div className={center ? 'section-center flex min-h-full flex-col justify-center' : 'h-full'}>{children}</div>
     </div>
   );
