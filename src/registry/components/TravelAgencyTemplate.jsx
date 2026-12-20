@@ -23,20 +23,20 @@ import './TravelAgencyTemplate.css';
 
 const PHOTO = {
   kyoto: '1493976040374-85c8e12f0c0e',
-  amalfi: '1533105079780-92b9be482077',
-  patagonia: '1531761535209-180857e963b9',
-  marrakech: '1539020140153-e479b8c22e70',
+  amalfi: '1516483638261-f4dbaf036963',
+  patagonia: '1501785888041-af3ef285b470',
+  marrakech: '1597212618440-806262de4f6b',
   iceland: '1504829857797-ddff29c27927',
   peru: '1526392060635-9d6019884377',
   kyotoTrip: '1528360983277-13d401cdc186',
-  amalfiTrip: '1516483638261-f4dbaf036963',
-  patagoniaTrip: '1501785888041-af3ef285b470',
+  amalfiTrip: '1498503182468-3b51cbb6cb24',
+  patagoniaTrip: '1478827387698-1527781a4887',
   marrakechTrip: '1489749798305-4fea3ae63d43',
-  icelandTrip: '1520769669658-f07657f5a307',
+  icelandTrip: '1476610182048-b716b8518aae',
   peruTrip: '1587595431973-160d0d94add1',
   ines: '1494790108377-be9c29b29330',
   tomas: '1507003211169-0a1dd7228f2d',
-  priya: '1438761681033-6461ffad8d80',
+  elise: '1438761681033-6461ffad8d80',
   arlo: '1472099645785-5658abf4ff4e',
 };
 
@@ -152,12 +152,12 @@ const TRIPS = [
     summary:
       'Tokyo to Kyoto by rail, two nights in a mountain inn on the Kumano Kodo, and a morning with a tea master.',
     route: [
-      ['Tokyo', 84, 30],
-      ['Hakone', 72, 44],
-      ['Kyoto', 46, 56],
-      ['Kumano', 38, 78],
-      ['Nara', 52, 64],
-      ['Osaka', 34, 60],
+      ['Tokyo', 86, 24],
+      ['Hakone', 70, 38],
+      ['Kyoto', 46, 44],
+      ['Kumano', 40, 86],
+      ['Nara', 60, 64],
+      ['Osaka', 20, 58],
     ],
     plan: [
       {
@@ -551,14 +551,14 @@ const PLANNERS = [
     line: 'Has walked the Paine circuit nine times, in every kind of weather.',
   },
   {
-    key: 'priya',
-    name: 'Priya Natarajan',
+    key: 'elise',
+    name: 'Elise Moreau',
     role: 'Japan and East Asia',
     base: 'Vancouver',
     years: 9,
     countries: 27,
-    langs: 'Japanese, Tamil, Hindi',
-    photo: PHOTO.priya,
+    langs: 'Japanese, French',
+    photo: PHOTO.elise,
     line: 'Lived in Kyoto for four years. Still gets letters from her landlady.',
   },
   {
@@ -581,7 +581,7 @@ const JOURNAL = [
     name: 'Hannah & Theo',
     from: 'Toronto',
     rating: 5,
-    text: 'We asked for slow and Priya took us at our word. The two nights on the Kumano Kodo were the best of our marriage, and the inn kept our boots dry by the fire without being asked. Every train was waiting where the plan said it would be.',
+    text: 'We asked for slow and Elise took us at our word. The two nights on the Kumano Kodo were the best of our marriage, and the inn kept our boots dry by the fire without being asked. Every train was waiting where the plan said it would be.',
   },
   {
     trip: 'Lemon groves and long lunches',
@@ -700,6 +700,12 @@ function textOn(hex) {
   if (l === null) return '#ffffff';
   const ink = 0.0094;
   return (l + 0.05) / (ink + 0.05) >= 1.05 / (l + 0.05) ? '#121618' : '#ffffff';
+}
+
+/** "a", "a and b", "a, b and c" */
+function listJoin(items) {
+  const list = items.filter(Boolean);
+  return list.length < 2 ? (list[0] ?? '') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
 }
 
 function group(n) {
@@ -941,7 +947,7 @@ export default function TravelAgencyTemplate({
   decoration = 'default',
   currency = '$',
   fonts = true,
-  scrollContainer,
+  scrollContainer = undefined,
   className = '',
 }) {
   const root = useRef(null);
@@ -1060,7 +1066,7 @@ export default function TravelAgencyTemplate({
   // Trip cost: per person at the chosen level, more for one traveller, plus extras.
   const costT = TRIPS.find((t) => t.id === costTrip) ?? TRIPS[0];
   const lvl = LEVELS.find((l) => l.key === level) ?? LEVELS[0];
-  const perPerson = costT.from * lvl.factor * (people === 1 ? 1.35 : 1);
+  const perPerson = Math.round(costT.from * lvl.factor * (people === 1 ? 1.35 : 1));
   const extrasTotal = EXTRAS.filter((x) => extras.includes(x.key)).reduce(
     (sum, x) => sum + (x.per === 'person' ? x.price * people : x.price),
     0,
@@ -1086,7 +1092,7 @@ export default function TravelAgencyTemplate({
   const plannerName =
     form.planner === 'any' ? 'First free planner' : (PLANNERS.find((p) => p.key === form.planner)?.name ?? '');
   const destNames = form.dests.length
-    ? form.dests.map((d) => DESTINATIONS.find((x) => x.id === d)?.place).join(', ')
+    ? listJoin(form.dests.map((d) => DESTINATIONS.find((x) => x.id === d)?.place))
     : 'Not sure yet';
   const stepNames = ['Where', 'When', 'Who', 'Budget', 'You'];
 
@@ -1227,7 +1233,7 @@ export default function TravelAgencyTemplate({
                 <select value={who} onChange={(e) => setWho(e.target.value)}>
                   {['1', '2', '3', '4', '5', '6'].map((n) => (
                     <option key={n} value={n}>
-                      {n === '1' ? 'Just me' : `${n} travellers`}
+                      {n === '1' ? 'Just me' : `${n} people`}
                     </option>
                   ))}
                 </select>
@@ -1442,7 +1448,7 @@ export default function TravelAgencyTemplate({
                     onClick={() => setDay(i)}
                     onKeyDown={(e) => roving(e, i, trip.plan.length, setDay, dayRefs.current)}
                   >
-                    <span className="travel-template__sr">Days </span>
+                    <span className="travel-template__sr">{p.days.includes('–') ? 'Days ' : 'Day '}</span>
                     {p.days}
                   </button>
                 ))}
@@ -1540,7 +1546,6 @@ export default function TravelAgencyTemplate({
                         }}
                         type="button"
                         aria-pressed={i === month}
-                        aria-label={MONTHS[i]}
                         tabIndex={i === month ? 0 : -1}
                         onClick={() => setMonth(i)}
                         onKeyDown={(e) => roving(e, i, 12, setMonth, monthRefs.current)}
@@ -1576,7 +1581,7 @@ export default function TravelAgencyTemplate({
               const good = DESTINATIONS.filter((x) => x.season[month] === 1).map((x) => x.place);
               if (!best.length && !good.length)
                 return 'a quiet month everywhere on this list. Ask us about places further afield.';
-              return `${best.length ? `${best.join(' and ')} ${best.length === 1 ? 'is' : 'are'} at ${best.length === 1 ? 'its' : 'their'} best` : 'nowhere is at its peak'}${good.length ? `, and ${good.join(', ')} ${good.length === 1 ? 'is' : 'are'} good` : ''}.`;
+              return `${best.length ? `${listJoin(best)} ${best.length === 1 ? 'is' : 'are'} at ${best.length === 1 ? 'its' : 'their'} best` : 'nowhere is at its peak'}${good.length ? `, and ${listJoin(good)} ${good.length === 1 ? 'is' : 'are'} good` : ''}.`;
             })()}
           </p>
         </section>
@@ -1811,7 +1816,7 @@ export default function TravelAgencyTemplate({
                 </button>
               ))}
             </div>
-            <article
+            <div
               role="tabpanel"
               id="md-entry-panel"
               aria-labelledby={`md-entry-${entry}`}
@@ -1831,7 +1836,7 @@ export default function TravelAgencyTemplate({
                 {entryNow.name}, {entryNow.from}
                 <span>{entryNow.trip}</span>
               </p>
-            </article>
+            </div>
           </div>
         </section>
 
@@ -2136,7 +2141,7 @@ export default function TravelAgencyTemplate({
         {/* ── Footer: the postcard ───────────────────────────── */}
         <footer className="travel-template__footer">
           <div className="travel-template__postcard" data-reveal>
-            <form className="travel-template__card-left" onSubmit={post} aria-label="Write to the planners">
+            <form className="travel-template__card-left" onSubmit={post} noValidate aria-label="Write to the planners">
               <label className="travel-template__card-note">
                 <span>Dear planners,</span>
                 <textarea name="note" rows={4} placeholder="We are thinking of somewhere warm in March..." />
