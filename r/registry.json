@@ -7476,6 +7476,92 @@
       ]
     },
     {
+      "name": "event-template",
+      "type": "registry:component",
+      "title": "Event & Conference Website",
+      "description": "A whole site for a two-day conference, with its own sections: divider tabs down the right edge like a printed programme, a festival-poster lineup whose names open a speaker badge, a live countdown and early-bird bar, speakers by topic, the agenda as a rooms-by-time board with a time slider, ticket tiers with a team discount and a receipt, a venue plan you can pick rooms on, sponsors by tier, a question index and a save-the-date ticket stub with Add to calendar.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventTemplate/EventTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/EventTemplate/EventTemplate.jsx"
+        },
+        {
+          "path": "registry/components/EventTemplate/EventTemplate.css",
+          "type": "registry:file",
+          "target": "@components/EventTemplate/EventTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "event-template-ts",
+      "type": "registry:component",
+      "title": "Event & Conference Website (TypeScript + CSS)",
+      "description": "A whole site for a two-day conference, with its own sections: divider tabs down the right edge like a printed programme, a festival-poster lineup whose names open a speaker badge, a live countdown and early-bird bar, speakers by topic, the agenda as a rooms-by-time board with a time slider, ticket tiers with a team discount and a receipt, a venue plan you can pick rooms on, sponsors by tier, a question index and a save-the-date ticket stub with Add to calendar.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventTemplate/EventTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/EventTemplate/EventTemplate.tsx"
+        },
+        {
+          "path": "registry/components/EventTemplate/EventTemplate.css",
+          "type": "registry:file",
+          "target": "@components/EventTemplate/EventTemplate.css"
+        }
+      ]
+    },
+    {
+      "name": "event-template-tw",
+      "type": "registry:component",
+      "title": "Event & Conference Website (JavaScript + Tailwind CSS)",
+      "description": "A whole site for a two-day conference, with its own sections: divider tabs down the right edge like a printed programme, a festival-poster lineup whose names open a speaker badge, a live countdown and early-bird bar, speakers by topic, the agenda as a rooms-by-time board with a time slider, ticket tiers with a team discount and a receipt, a venue plan you can pick rooms on, sponsors by tier, a question index and a save-the-date ticket stub with Add to calendar.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventTemplate/EventTemplate.jsx",
+          "type": "registry:component",
+          "target": "@components/EventTemplate/EventTemplate.jsx"
+        }
+      ]
+    },
+    {
+      "name": "event-template-ts-tw",
+      "type": "registry:component",
+      "title": "Event & Conference Website (TypeScript + Tailwind CSS)",
+      "description": "A whole site for a two-day conference, with its own sections: divider tabs down the right edge like a printed programme, a festival-poster lineup whose names open a speaker badge, a live countdown and early-bird bar, speakers by topic, the agenda as a rooms-by-time board with a time slider, ticket tiers with a team discount and a receipt, a venue plan you can pick rooms on, sponsors by tier, a question index and a save-the-date ticket stub with Add to calendar.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-template",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventTemplate/EventTemplate.tsx",
+          "type": "registry:component",
+          "target": "@components/EventTemplate/EventTemplate.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-gradient",
       "type": "registry:component",
       "title": "Liquid Gradient",
