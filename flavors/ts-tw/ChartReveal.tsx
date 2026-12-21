@@ -15,6 +15,10 @@ export interface ChartSeries {
  * screen readers.
  */
 export interface ChartRevealProps {
+  radius?: number;
+  showLegend?: boolean;
+  showGrid?: boolean;
+  seriesCount?: number;
   /** Labels along the bottom, one per point. */
   labels?: string[];
   /** Up to 3 series. Defaults to sample data. */
@@ -37,7 +41,7 @@ export interface ChartRevealProps {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/cr relative box-border grid grid-cols-[minmax(0,1fr)_auto] max-[420px]:grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-3.5 w-full max-w-full min-w-0 m-0 p-[clamp(16px,4vw,24px)] isolate overflow-hidden border border-[color:var(--chrev-border)] rounded-[20px] bg-[color:var(--chrev-bg)] text-[color:var(--chrev-fg)] [box-shadow:var(--chrev-shadow)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--chrev-accent:var(--cg-accent,var(--chrev-accent-prop,#4cb8ff))] [--chrev-focus:var(--cg-focus,var(--chrev-s1))] data-[theme=dark]:[--chrev-bg:var(--cg-card,#0a1622)] data-[theme=dark]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#e6f0f8))] data-[theme=dark]:[--chrev-muted:var(--cg-muted,#8fa3b5)] data-[theme=dark]:[--chrev-border:var(--cg-border,#1b2c3c)] data-[theme=dark]:[--chrev-s1:var(--chrev-accent)] data-[theme=dark]:[--chrev-s2:#f2c14e] data-[theme=dark]:[--chrev-s3:#ff8f7a] data-[theme=dark]:[--chrev-shadow:0_30px_70px_-42px_rgb(0_0_0/0.85)] data-[theme=dark]:[--chrev-glow:#f2c14e] data-[theme=light]:[--chrev-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#0d1b2a))] data-[theme=light]:[--chrev-muted:var(--cg-muted,#55687a)] data-[theme=light]:[--chrev-border:var(--cg-border,#dbe5ee)] data-[theme=light]:[--chrev-s1:color-mix(in_oklab,var(--chrev-accent)_62%,#001428)] data-[theme=light]:[--chrev-s2:#8a6100] data-[theme=light]:[--chrev-s3:#b4402f] data-[theme=light]:[--chrev-shadow:0_30px_70px_-46px_rgb(10_40_70/0.35)] data-[theme=light]:[--chrev-glow:#f5b83d] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(60%_170px_at_100%_0%,color-mix(in_oklab,var(--chrev-glow)_16%,transparent),transparent_72%),radial-gradient(70%_220px_at_0%_100%,color-mix(in_oklab,var(--chrev-accent)_14%,transparent),transparent_75%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
+  root: "group/cr relative box-border grid grid-cols-[minmax(0,1fr)_auto] max-[420px]:grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-3.5 w-full max-w-full min-w-0 m-0 p-[clamp(16px,4vw,24px)] isolate overflow-hidden border border-[color:var(--chrev-border)] rounded-[var(--chrev-radius)] bg-[color:var(--chrev-bg)] text-[color:var(--chrev-fg)] [box-shadow:var(--chrev-shadow)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--chrev-accent:var(--cg-accent,var(--chrev-accent-prop,#4cb8ff))] [--chrev-focus:var(--cg-focus,var(--chrev-s1))] data-[theme=dark]:[--chrev-bg:var(--cg-card,#101010)] data-[theme=dark]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--chrev-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--chrev-border:var(--cg-border,#353535)] data-[theme=dark]:[--chrev-s1:var(--chrev-accent)] data-[theme=dark]:[--chrev-s2:#bfbfbf] data-[theme=dark]:[--chrev-s3:#909090] data-[theme=dark]:[--chrev-shadow:0_0_transparent] data-[theme=dark]:[--chrev-glow:#bfbfbf] data-[theme=light]:[--chrev-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--chrev-muted:var(--cg-muted,#606060)] data-[theme=light]:[--chrev-border:var(--cg-border,#dddddd)] data-[theme=light]:[--chrev-s1:color-mix(in_oklab,var(--chrev-accent)_62%,#001428)] data-[theme=light]:[--chrev-s2:#515151] data-[theme=light]:[--chrev-s3:#767676] data-[theme=light]:[--chrev-shadow:0_0_transparent] data-[theme=light]:[--chrev-glow:#f5b83d] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden",
   cap: "flex flex-wrap items-center gap-x-2.5 gap-y-2 min-w-0",
   title: "min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]",
   note: "py-1 px-[9px] border border-[color:var(--chrev-border)] rounded-full text-[color:var(--chrev-muted)] text-[11.5px] font-semibold tracking-[0.06em] leading-[1.2] uppercase [overflow-wrap:anywhere]",
@@ -150,6 +154,10 @@ function Marker({ shape, x, y, size, className }: { shape: number; x: number; y:
 }
 
 export default function ChartReveal({
+  radius = 16,
+  showLegend = true,
+  showGrid = true,
+  seriesCount = 3,
   labels,
   series,
   type = 'area',
@@ -159,13 +167,13 @@ export default function ChartReveal({
   height = 240,
   theme = 'dark',
   accent = '#4CB8FF',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }: ChartRevealProps) {
   const uid = useId();
   const sid = 'chrev' + uid.replace(/[^\w-]/g, '');
   const sample = series === undefined;
-  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, 3), [series]);
+  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, Math.max(1, Math.min(3, seriesCount))), [series, seriesCount]);
   const names = labels ?? (sample ? SAMPLE_LABELS : NO_LABELS);
   const n = allSeries.length ? Math.max(names.length, ...allSeries.map((s) => s.values.length)) : 0;
   const noteText = note ?? (sample ? 'Sample data' : '');
@@ -309,7 +317,7 @@ export default function ChartReveal({
     go(next);
   };
 
-  const vars = { '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
+  const vars = { '--chrev-radius': Math.max(0, radius) + 'px', '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
   const showMarkers = type !== 'bar' && n <= 24;
   const tickLabels = data.ticks.map((t) => format(t));
   const widest = tickLabels.reduce((a, b) => (b.length > a.length ? b : a), '');
@@ -334,7 +342,7 @@ export default function ChartReveal({
           <span className={C.bigLabel}>{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
-      {n > 0 && (
+      {showLegend && n > 0 && (
         <ul className={C.legend} aria-label="Legend">
           {allSeries.map((s, k) => (
             <li key={k} className={C.key} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
@@ -398,10 +406,7 @@ export default function ChartReveal({
               focusable="false"
             >
               <defs>
-                <linearGradient id={sid + '-fill'} x1="0" y1="0" x2="0" y2="1">
-                  <stop className={C.stopA} offset="0" />
-                  <stop className={C.stopB} offset="1" />
-                </linearGradient>
+
                 <pattern id={sid + '-hatch'} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect className={C.hatchBg} width="6" height="6" />
                   <line className={C.hatch} x1="0" y1="0" x2="0" y2="6" />
@@ -410,7 +415,7 @@ export default function ChartReveal({
                   <rect className={C.wipe} x="0" y="0" width={W} height={H} />
                 </clipPath>
               </defs>
-              {data.ticks.map((t, i) => (
+              {showGrid && data.ticks.map((t, i) => (
                 <line key={i} className={C.grid} data-zero={t === 0 || undefined} x1="0" x2={W} y1={r2(data.y(t))} y2={r2(data.y(t))} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />
               ))}
               {type === 'bar' && scrub && <rect className={C.band} x={r2(data.band * active)} y={PAD_T - 6} width={r2(data.band)} height={H - PAD_T - PAD_B + 6} />}
@@ -439,7 +444,7 @@ export default function ChartReveal({
                 </g>
               ) : (
                 <g clipPath={'url(#' + sid + '-wipe)'}>
-                  {data.area && <path className={C.area} d={data.area} fill={'url(#' + sid + '-fill)'} />}
+                  {data.area && <path className={C.area} d={data.area} fill="var(--chrev-s1)" fillOpacity={0.15} />}
                   {data.lines.map((d, k) => (
                     <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
                       {n > 1 && <path className={C.line} d={d} strokeDasharray={DASHES[k] || undefined} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />}

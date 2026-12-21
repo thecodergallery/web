@@ -16,6 +16,10 @@ export interface ChartSeries {
  * screen readers.
  */
 export interface ChartRevealProps {
+  radius?: number;
+  showLegend?: boolean;
+  showGrid?: boolean;
+  seriesCount?: number;
   /** Labels along the bottom, one per point. */
   labels?: string[];
   /** Up to 3 series. Defaults to sample data. */
@@ -105,6 +109,10 @@ function Marker({ shape, x, y, size, className }: { shape: number; x: number; y:
 }
 
 export default function ChartReveal({
+  radius = 16,
+  showLegend = true,
+  showGrid = true,
+  seriesCount = 3,
   labels,
   series,
   type = 'area',
@@ -114,13 +122,13 @@ export default function ChartReveal({
   height = 240,
   theme = 'dark',
   accent = '#4CB8FF',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }: ChartRevealProps) {
   const uid = useId();
   const sid = 'chrev' + uid.replace(/[^\w-]/g, '');
   const sample = series === undefined;
-  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, 3), [series]);
+  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, Math.max(1, Math.min(3, seriesCount))), [series, seriesCount]);
   const names = labels ?? (sample ? SAMPLE_LABELS : NO_LABELS);
   const n = allSeries.length ? Math.max(names.length, ...allSeries.map((s) => s.values.length)) : 0;
   const noteText = note ?? (sample ? 'Sample data' : '');
@@ -264,7 +272,7 @@ export default function ChartReveal({
     go(next);
   };
 
-  const vars = { '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
+  const vars = { '--chrev-radius': Math.max(0, radius) + 'px', '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
   const showMarkers = type !== 'bar' && n <= 24;
   const tickLabels = data.ticks.map((t) => format(t));
   const widest = tickLabels.reduce((a, b) => (b.length > a.length ? b : a), '');
@@ -289,7 +297,7 @@ export default function ChartReveal({
           <span className="cg-chrev__big-label">{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
-      {n > 0 && (
+      {showLegend && n > 0 && (
         <ul className="cg-chrev__legend" aria-label="Legend">
           {allSeries.map((s, k) => (
             <li key={k} className="cg-chrev__key" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
@@ -353,10 +361,7 @@ export default function ChartReveal({
               focusable="false"
             >
               <defs>
-                <linearGradient id={sid + '-fill'} x1="0" y1="0" x2="0" y2="1">
-                  <stop className="cg-chrev__stop-a" offset="0" />
-                  <stop className="cg-chrev__stop-b" offset="1" />
-                </linearGradient>
+
                 <pattern id={sid + '-hatch'} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <rect className="cg-chrev__hatch-bg" width="6" height="6" />
                   <line className="cg-chrev__hatch" x1="0" y1="0" x2="0" y2="6" />
@@ -365,7 +370,7 @@ export default function ChartReveal({
                   <rect className="cg-chrev__wipe" x="0" y="0" width={W} height={H} />
                 </clipPath>
               </defs>
-              {data.ticks.map((t, i) => (
+              {showGrid && data.ticks.map((t, i) => (
                 <line key={i} className="cg-chrev__grid" data-zero={t === 0 || undefined} x1="0" x2={W} y1={r2(data.y(t))} y2={r2(data.y(t))} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />
               ))}
               {type === 'bar' && scrub && <rect className="cg-chrev__band" x={r2(data.band * active)} y={PAD_T - 6} width={r2(data.band)} height={H - PAD_T - PAD_B + 6} />}
@@ -394,7 +399,7 @@ export default function ChartReveal({
                 </g>
               ) : (
                 <g clipPath={'url(#' + sid + '-wipe)'}>
-                  {data.area && <path className="cg-chrev__area" d={data.area} fill={'url(#' + sid + '-fill)'} />}
+                  {data.area && <path className="cg-chrev__area" d={data.area} fill="var(--chrev-s1)" fillOpacity={0.15} />}
                   {data.lines.map((d, k) => (
                     <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
                       {n > 1 && <path className="cg-chrev__line" d={d} strokeDasharray={DASHES[k] || undefined} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />}
