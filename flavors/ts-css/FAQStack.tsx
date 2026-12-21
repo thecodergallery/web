@@ -70,7 +70,7 @@ export default function FAQStack({
   multiple = false,
   defaultOpen = 0,
   theme = 'light',
-  accent = '#2563EB',
+  accent = '#a33d32',
   showImage = true,
   showContact = true,
   showIndex = true,
@@ -79,7 +79,15 @@ export default function FAQStack({
 }: FAQStackProps) {
   if (limit !== undefined) items = items.slice(0, Math.max(1, limit));
   const id = useId();
-  const [open, setOpen] = useState<number[]>(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
+  const [query, setQuery] = useState('');
+  const matches = items.map((item) =>
+    (item.question + ' ' + (typeof item.answer === 'string' ? item.answer : ''))
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
+  const [open, setOpen] = useState<number[]>(
+    defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : [],
+  );
   return (
     <section
       className={`faq-stack ${className}`}
@@ -90,22 +98,49 @@ export default function FAQStack({
         <header>
           {eyebrow && <div className="fs-imprint">{eyebrow}</div>}
           <h2>{title}</h2>
-          {showImage && (<figure>
-            <img alt="" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=750&q=85" />
-            <span aria-hidden="true">
-              REFERENCE
-              <br />✳<br />
-              DESK
-            </span>
-          </figure>)}
+          {showImage && (
+            <figure aria-hidden="true">
+              <svg viewBox="0 0 260 140">
+                {Array.from({ length: 7 }, (_, i) => (
+                  <g key={i} transform={'rotate(' + (i * 10 - 30) + ' 130 132)'}>
+                    <rect
+                      x="92"
+                      y="12"
+                      width="76"
+                      height="116"
+                      rx="3"
+                      fill={i === 6 ? 'var(--a)' : 'var(--ink)'}
+                      stroke="var(--paper)"
+                      strokeWidth="2"
+                    />
+                    <path stroke="var(--paper)" d="M102 12V128" />
+                  </g>
+                ))}
+                <text x="167" y="82" fill="#111" fontSize="50" fontWeight="700" transform="rotate(30 167 82)">
+                  ?
+                </text>
+              </svg>
+            </figure>
+          )}
           {text && <p>{text}</p>}
           {showContact && contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
         </header>
         <div className="fs-drawer">
-          {showIndex && (<div className="fs-index" aria-hidden="true">
-            Subject index <span>1 — {String(items.length).padStart(2, '0')}</span>
-          </div>)}
+          <input
+            type="search"
+            placeholder="Search questions"
+            aria-label="Search questions"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {!matches.some(Boolean) && <p role="status">No results. Try another word.</p>}
+          {showIndex && (
+            <div className="fs-index" aria-hidden="true">
+              Questions <span>{String(matches.filter(Boolean).length).padStart(2, '0')}</span>
+            </div>
+          )}
           {items.map((item, i) => {
+            if (!matches[i]) return null;
             const on = open.includes(i);
             return (
               <article key={i} data-open={on} style={{ '--tab': i % 4 } as CSSProperties}>
@@ -119,7 +154,7 @@ export default function FAQStack({
                       setOpen((old) => (on ? old.filter((n) => n !== i) : multiple ? [...old, i] : [i]))
                     }
                   >
-                    <span className="fs-tab">№ {String(i + 1).padStart(2, '0')}</span>
+                    <span className="fs-tab">{String(i + 1).padStart(2, '0')}</span>
                     {item.question}
                     <span aria-hidden="true" className="fs-mark">
                       {on ? '−' : '+'}

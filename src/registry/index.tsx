@@ -3456,7 +3456,7 @@ export default function Home() {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":"light","accent":"#2563EB","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
+    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":"light","accent":"#91DAAC","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -3484,7 +3484,7 @@ export default function Home() {
       ['items', '{ question, answer }[]', '5 questions', 'The questions and answers.'],
       ['multiple', 'boolean', 'false', 'Let more than one answer stay open.'],
       ['defaultOpen', 'number', '0', 'Which answer starts open. -1 closes all.'],
-      ...themeRowsWith('#2563EB', 'light'),
+      ...themeRowsWith('#91DAAC', 'light'),
       common,
     ],
     preview: (v) => (
