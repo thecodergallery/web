@@ -90,6 +90,92 @@
       ]
     },
     {
+      "name": "orbit-prints",
+      "type": "registry:component",
+      "title": "Orbit Prints",
+      "description": "Turn a rising arc of framed prints by dragging or using the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-prints",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitPrints/OrbitPrints.jsx",
+          "type": "registry:component",
+          "target": "@components/OrbitPrints/OrbitPrints.jsx"
+        },
+        {
+          "path": "registry/components/OrbitPrints/OrbitPrints.css",
+          "type": "registry:file",
+          "target": "@components/OrbitPrints/OrbitPrints.css"
+        }
+      ]
+    },
+    {
+      "name": "orbit-prints-ts",
+      "type": "registry:component",
+      "title": "Orbit Prints (TypeScript + CSS)",
+      "description": "Turn a rising arc of framed prints by dragging or using the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-prints",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitPrints/OrbitPrints.tsx",
+          "type": "registry:component",
+          "target": "@components/OrbitPrints/OrbitPrints.tsx"
+        },
+        {
+          "path": "registry/components/OrbitPrints/OrbitPrints.css",
+          "type": "registry:file",
+          "target": "@components/OrbitPrints/OrbitPrints.css"
+        }
+      ]
+    },
+    {
+      "name": "orbit-prints-tw",
+      "type": "registry:component",
+      "title": "Orbit Prints (JavaScript + Tailwind CSS)",
+      "description": "Turn a rising arc of framed prints by dragging or using the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-prints",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitPrints/OrbitPrints.jsx",
+          "type": "registry:component",
+          "target": "@components/OrbitPrints/OrbitPrints.jsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-prints-ts-tw",
+      "type": "registry:component",
+      "title": "Orbit Prints (TypeScript + Tailwind CSS)",
+      "description": "Turn a rising arc of framed prints by dragging or using the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/orbit-prints",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OrbitPrints/OrbitPrints.tsx",
+          "type": "registry:component",
+          "target": "@components/OrbitPrints/OrbitPrints.tsx"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:component",
       "title": "Sidebar",
@@ -344,6 +430,92 @@
           "path": "registry/components/MorphingDock/MorphingDock.tsx",
           "type": "registry:component",
           "target": "@components/MorphingDock/MorphingDock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pinboard-editions",
+      "type": "registry:component",
+      "title": "Pinboard Editions",
+      "description": "Fan out a pinned set of prints and rotate the stack with a swipe.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/pinboard-editions",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PinboardEditions/PinboardEditions.jsx",
+          "type": "registry:component",
+          "target": "@components/PinboardEditions/PinboardEditions.jsx"
+        },
+        {
+          "path": "registry/components/PinboardEditions/PinboardEditions.css",
+          "type": "registry:file",
+          "target": "@components/PinboardEditions/PinboardEditions.css"
+        }
+      ]
+    },
+    {
+      "name": "pinboard-editions-ts",
+      "type": "registry:component",
+      "title": "Pinboard Editions (TypeScript + CSS)",
+      "description": "Fan out a pinned set of prints and rotate the stack with a swipe.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/pinboard-editions",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PinboardEditions/PinboardEditions.tsx",
+          "type": "registry:component",
+          "target": "@components/PinboardEditions/PinboardEditions.tsx"
+        },
+        {
+          "path": "registry/components/PinboardEditions/PinboardEditions.css",
+          "type": "registry:file",
+          "target": "@components/PinboardEditions/PinboardEditions.css"
+        }
+      ]
+    },
+    {
+      "name": "pinboard-editions-tw",
+      "type": "registry:component",
+      "title": "Pinboard Editions (JavaScript + Tailwind CSS)",
+      "description": "Fan out a pinned set of prints and rotate the stack with a swipe.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/pinboard-editions",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PinboardEditions/PinboardEditions.jsx",
+          "type": "registry:component",
+          "target": "@components/PinboardEditions/PinboardEditions.jsx"
+        }
+      ]
+    },
+    {
+      "name": "pinboard-editions-ts-tw",
+      "type": "registry:component",
+      "title": "Pinboard Editions (TypeScript + Tailwind CSS)",
+      "description": "Fan out a pinned set of prints and rotate the stack with a swipe.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/pinboard-editions",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PinboardEditions/PinboardEditions.tsx",
+          "type": "registry:component",
+          "target": "@components/PinboardEditions/PinboardEditions.tsx"
         }
       ]
     },
@@ -606,6 +778,92 @@
       ]
     },
     {
+      "name": "drift-atlas",
+      "type": "registry:component",
+      "title": "Drift Atlas",
+      "description": "Explore a floating collection with pointer parallax and keyboard navigation.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drift-atlas",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DriftAtlas/DriftAtlas.jsx",
+          "type": "registry:component",
+          "target": "@components/DriftAtlas/DriftAtlas.jsx"
+        },
+        {
+          "path": "registry/components/DriftAtlas/DriftAtlas.css",
+          "type": "registry:file",
+          "target": "@components/DriftAtlas/DriftAtlas.css"
+        }
+      ]
+    },
+    {
+      "name": "drift-atlas-ts",
+      "type": "registry:component",
+      "title": "Drift Atlas (TypeScript + CSS)",
+      "description": "Explore a floating collection with pointer parallax and keyboard navigation.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drift-atlas",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DriftAtlas/DriftAtlas.tsx",
+          "type": "registry:component",
+          "target": "@components/DriftAtlas/DriftAtlas.tsx"
+        },
+        {
+          "path": "registry/components/DriftAtlas/DriftAtlas.css",
+          "type": "registry:file",
+          "target": "@components/DriftAtlas/DriftAtlas.css"
+        }
+      ]
+    },
+    {
+      "name": "drift-atlas-tw",
+      "type": "registry:component",
+      "title": "Drift Atlas (JavaScript + Tailwind CSS)",
+      "description": "Explore a floating collection with pointer parallax and keyboard navigation.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drift-atlas",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DriftAtlas/DriftAtlas.jsx",
+          "type": "registry:component",
+          "target": "@components/DriftAtlas/DriftAtlas.jsx"
+        }
+      ]
+    },
+    {
+      "name": "drift-atlas-ts-tw",
+      "type": "registry:component",
+      "title": "Drift Atlas (TypeScript + Tailwind CSS)",
+      "description": "Explore a floating collection with pointer parallax and keyboard navigation.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drift-atlas",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DriftAtlas/DriftAtlas.tsx",
+          "type": "registry:component",
+          "target": "@components/DriftAtlas/DriftAtlas.tsx"
+        }
+      ]
+    },
+    {
       "name": "product-tour",
       "type": "registry:component",
       "title": "Product Tour",
@@ -860,6 +1118,92 @@
           "path": "registry/components/OnboardingChecklist/OnboardingChecklist.tsx",
           "type": "registry:component",
           "target": "@components/OnboardingChecklist/OnboardingChecklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "passage-gallery",
+      "type": "registry:component",
+      "title": "Passage Gallery",
+      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/passage-gallery",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PassageGallery/PassageGallery.jsx",
+          "type": "registry:component",
+          "target": "@components/PassageGallery/PassageGallery.jsx"
+        },
+        {
+          "path": "registry/components/PassageGallery/PassageGallery.css",
+          "type": "registry:file",
+          "target": "@components/PassageGallery/PassageGallery.css"
+        }
+      ]
+    },
+    {
+      "name": "passage-gallery-ts",
+      "type": "registry:component",
+      "title": "Passage Gallery (TypeScript + CSS)",
+      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/passage-gallery",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PassageGallery/PassageGallery.tsx",
+          "type": "registry:component",
+          "target": "@components/PassageGallery/PassageGallery.tsx"
+        },
+        {
+          "path": "registry/components/PassageGallery/PassageGallery.css",
+          "type": "registry:file",
+          "target": "@components/PassageGallery/PassageGallery.css"
+        }
+      ]
+    },
+    {
+      "name": "passage-gallery-tw",
+      "type": "registry:component",
+      "title": "Passage Gallery (JavaScript + Tailwind CSS)",
+      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/passage-gallery",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PassageGallery/PassageGallery.jsx",
+          "type": "registry:component",
+          "target": "@components/PassageGallery/PassageGallery.jsx"
+        }
+      ]
+    },
+    {
+      "name": "passage-gallery-ts-tw",
+      "type": "registry:component",
+      "title": "Passage Gallery (TypeScript + Tailwind CSS)",
+      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/passage-gallery",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PassageGallery/PassageGallery.tsx",
+          "type": "registry:component",
+          "target": "@components/PassageGallery/PassageGallery.tsx"
         }
       ]
     },
@@ -1122,6 +1466,92 @@
       ]
     },
     {
+      "name": "drum-strip",
+      "type": "registry:component",
+      "title": "Drum Strip",
+      "description": "Spin an endless curved strip of prints and pause on a favourite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drum-strip",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DrumStrip/DrumStrip.jsx",
+          "type": "registry:component",
+          "target": "@components/DrumStrip/DrumStrip.jsx"
+        },
+        {
+          "path": "registry/components/DrumStrip/DrumStrip.css",
+          "type": "registry:file",
+          "target": "@components/DrumStrip/DrumStrip.css"
+        }
+      ]
+    },
+    {
+      "name": "drum-strip-ts",
+      "type": "registry:component",
+      "title": "Drum Strip (TypeScript + CSS)",
+      "description": "Spin an endless curved strip of prints and pause on a favourite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drum-strip",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DrumStrip/DrumStrip.tsx",
+          "type": "registry:component",
+          "target": "@components/DrumStrip/DrumStrip.tsx"
+        },
+        {
+          "path": "registry/components/DrumStrip/DrumStrip.css",
+          "type": "registry:file",
+          "target": "@components/DrumStrip/DrumStrip.css"
+        }
+      ]
+    },
+    {
+      "name": "drum-strip-tw",
+      "type": "registry:component",
+      "title": "Drum Strip (JavaScript + Tailwind CSS)",
+      "description": "Spin an endless curved strip of prints and pause on a favourite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drum-strip",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DrumStrip/DrumStrip.jsx",
+          "type": "registry:component",
+          "target": "@components/DrumStrip/DrumStrip.jsx"
+        }
+      ]
+    },
+    {
+      "name": "drum-strip-ts-tw",
+      "type": "registry:component",
+      "title": "Drum Strip (TypeScript + Tailwind CSS)",
+      "description": "Spin an endless curved strip of prints and pause on a favourite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/drum-strip",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DrumStrip/DrumStrip.tsx",
+          "type": "registry:component",
+          "target": "@components/DrumStrip/DrumStrip.tsx"
+        }
+      ]
+    },
+    {
       "name": "podcast-player",
       "type": "registry:component",
       "title": "Podcast Player",
@@ -1376,6 +1806,92 @@
           "path": "registry/components/EventSchedule/EventSchedule.tsx",
           "type": "registry:component",
           "target": "@components/EventSchedule/EventSchedule.tsx"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-404",
+      "type": "registry:component",
+      "title": "Eclipse 404",
+      "description": "A floating lunar landscape with a drifting satellite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/eclipse-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Eclipse404/Eclipse404.jsx",
+          "type": "registry:component",
+          "target": "@components/Eclipse404/Eclipse404.jsx"
+        },
+        {
+          "path": "registry/components/Eclipse404/Eclipse404.css",
+          "type": "registry:file",
+          "target": "@components/Eclipse404/Eclipse404.css"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-404-ts",
+      "type": "registry:component",
+      "title": "Eclipse 404 (TypeScript + CSS)",
+      "description": "A floating lunar landscape with a drifting satellite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/eclipse-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Eclipse404/Eclipse404.tsx",
+          "type": "registry:component",
+          "target": "@components/Eclipse404/Eclipse404.tsx"
+        },
+        {
+          "path": "registry/components/Eclipse404/Eclipse404.css",
+          "type": "registry:file",
+          "target": "@components/Eclipse404/Eclipse404.css"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-404-tw",
+      "type": "registry:component",
+      "title": "Eclipse 404 (JavaScript + Tailwind CSS)",
+      "description": "A floating lunar landscape with a drifting satellite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/eclipse-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Eclipse404/Eclipse404.jsx",
+          "type": "registry:component",
+          "target": "@components/Eclipse404/Eclipse404.jsx"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-404-ts-tw",
+      "type": "registry:component",
+      "title": "Eclipse 404 (TypeScript + Tailwind CSS)",
+      "description": "A floating lunar landscape with a drifting satellite.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/eclipse-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Eclipse404/Eclipse404.tsx",
+          "type": "registry:component",
+          "target": "@components/Eclipse404/Eclipse404.tsx"
         }
       ]
     },
@@ -1638,6 +2154,92 @@
       ]
     },
     {
+      "name": "ocean-404",
+      "type": "registry:component",
+      "title": "Ocean 404",
+      "description": "Watch schools of fish pass through three submarine windows.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/ocean-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Ocean404/Ocean404.jsx",
+          "type": "registry:component",
+          "target": "@components/Ocean404/Ocean404.jsx"
+        },
+        {
+          "path": "registry/components/Ocean404/Ocean404.css",
+          "type": "registry:file",
+          "target": "@components/Ocean404/Ocean404.css"
+        }
+      ]
+    },
+    {
+      "name": "ocean-404-ts",
+      "type": "registry:component",
+      "title": "Ocean 404 (TypeScript + CSS)",
+      "description": "Watch schools of fish pass through three submarine windows.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/ocean-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Ocean404/Ocean404.tsx",
+          "type": "registry:component",
+          "target": "@components/Ocean404/Ocean404.tsx"
+        },
+        {
+          "path": "registry/components/Ocean404/Ocean404.css",
+          "type": "registry:file",
+          "target": "@components/Ocean404/Ocean404.css"
+        }
+      ]
+    },
+    {
+      "name": "ocean-404-tw",
+      "type": "registry:component",
+      "title": "Ocean 404 (JavaScript + Tailwind CSS)",
+      "description": "Watch schools of fish pass through three submarine windows.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/ocean-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Ocean404/Ocean404.jsx",
+          "type": "registry:component",
+          "target": "@components/Ocean404/Ocean404.jsx"
+        }
+      ]
+    },
+    {
+      "name": "ocean-404-ts-tw",
+      "type": "registry:component",
+      "title": "Ocean 404 (TypeScript + Tailwind CSS)",
+      "description": "Watch schools of fish pass through three submarine windows.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/ocean-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Ocean404/Ocean404.tsx",
+          "type": "registry:component",
+          "target": "@components/Ocean404/Ocean404.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-board",
       "type": "registry:component",
       "title": "Status Board",
@@ -1892,6 +2494,92 @@
           "path": "registry/components/WaitlistHero/WaitlistHero.tsx",
           "type": "registry:component",
           "target": "@components/WaitlistHero/WaitlistHero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grotto-404",
+      "type": "registry:component",
+      "title": "Grotto 404",
+      "description": "A ceiling of flickering fireflies above a still underground lake.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grotto-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Grotto404/Grotto404.jsx",
+          "type": "registry:component",
+          "target": "@components/Grotto404/Grotto404.jsx"
+        },
+        {
+          "path": "registry/components/Grotto404/Grotto404.css",
+          "type": "registry:file",
+          "target": "@components/Grotto404/Grotto404.css"
+        }
+      ]
+    },
+    {
+      "name": "grotto-404-ts",
+      "type": "registry:component",
+      "title": "Grotto 404 (TypeScript + CSS)",
+      "description": "A ceiling of flickering fireflies above a still underground lake.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grotto-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Grotto404/Grotto404.tsx",
+          "type": "registry:component",
+          "target": "@components/Grotto404/Grotto404.tsx"
+        },
+        {
+          "path": "registry/components/Grotto404/Grotto404.css",
+          "type": "registry:file",
+          "target": "@components/Grotto404/Grotto404.css"
+        }
+      ]
+    },
+    {
+      "name": "grotto-404-tw",
+      "type": "registry:component",
+      "title": "Grotto 404 (JavaScript + Tailwind CSS)",
+      "description": "A ceiling of flickering fireflies above a still underground lake.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grotto-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Grotto404/Grotto404.jsx",
+          "type": "registry:component",
+          "target": "@components/Grotto404/Grotto404.jsx"
+        }
+      ]
+    },
+    {
+      "name": "grotto-404-ts-tw",
+      "type": "registry:component",
+      "title": "Grotto 404 (TypeScript + Tailwind CSS)",
+      "description": "A ceiling of flickering fireflies above a still underground lake.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/grotto-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Grotto404/Grotto404.tsx",
+          "type": "registry:component",
+          "target": "@components/Grotto404/Grotto404.tsx"
         }
       ]
     },
@@ -2154,6 +2842,92 @@
       ]
     },
     {
+      "name": "directory-404",
+      "type": "registry:component",
+      "title": "Directory 404",
+      "description": "A missing route with a grid of alternate destinations.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/directory-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Directory404/Directory404.jsx",
+          "type": "registry:component",
+          "target": "@components/Directory404/Directory404.jsx"
+        },
+        {
+          "path": "registry/components/Directory404/Directory404.css",
+          "type": "registry:file",
+          "target": "@components/Directory404/Directory404.css"
+        }
+      ]
+    },
+    {
+      "name": "directory-404-ts",
+      "type": "registry:component",
+      "title": "Directory 404 (TypeScript + CSS)",
+      "description": "A missing route with a grid of alternate destinations.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/directory-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Directory404/Directory404.tsx",
+          "type": "registry:component",
+          "target": "@components/Directory404/Directory404.tsx"
+        },
+        {
+          "path": "registry/components/Directory404/Directory404.css",
+          "type": "registry:file",
+          "target": "@components/Directory404/Directory404.css"
+        }
+      ]
+    },
+    {
+      "name": "directory-404-tw",
+      "type": "registry:component",
+      "title": "Directory 404 (JavaScript + Tailwind CSS)",
+      "description": "A missing route with a grid of alternate destinations.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/directory-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Directory404/Directory404.jsx",
+          "type": "registry:component",
+          "target": "@components/Directory404/Directory404.jsx"
+        }
+      ]
+    },
+    {
+      "name": "directory-404-ts-tw",
+      "type": "registry:component",
+      "title": "Directory 404 (TypeScript + Tailwind CSS)",
+      "description": "A missing route with a grid of alternate destinations.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/directory-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Directory404/Directory404.tsx",
+          "type": "registry:component",
+          "target": "@components/Directory404/Directory404.tsx"
+        }
+      ]
+    },
+    {
       "name": "light-rays",
       "type": "registry:component",
       "title": "Light Rays",
@@ -2408,6 +3182,92 @@
           "path": "registry/components/MaskRevealText/MaskRevealText.tsx",
           "type": "registry:component",
           "target": "@components/MaskRevealText/MaskRevealText.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-horizon-404",
+      "type": "registry:component",
+      "title": "Event Horizon 404",
+      "description": "A rotating accretion disk drawn with fine orbital lines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-horizon-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventHorizon404/EventHorizon404.jsx",
+          "type": "registry:component",
+          "target": "@components/EventHorizon404/EventHorizon404.jsx"
+        },
+        {
+          "path": "registry/components/EventHorizon404/EventHorizon404.css",
+          "type": "registry:file",
+          "target": "@components/EventHorizon404/EventHorizon404.css"
+        }
+      ]
+    },
+    {
+      "name": "event-horizon-404-ts",
+      "type": "registry:component",
+      "title": "Event Horizon 404 (TypeScript + CSS)",
+      "description": "A rotating accretion disk drawn with fine orbital lines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-horizon-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventHorizon404/EventHorizon404.tsx",
+          "type": "registry:component",
+          "target": "@components/EventHorizon404/EventHorizon404.tsx"
+        },
+        {
+          "path": "registry/components/EventHorizon404/EventHorizon404.css",
+          "type": "registry:file",
+          "target": "@components/EventHorizon404/EventHorizon404.css"
+        }
+      ]
+    },
+    {
+      "name": "event-horizon-404-tw",
+      "type": "registry:component",
+      "title": "Event Horizon 404 (JavaScript + Tailwind CSS)",
+      "description": "A rotating accretion disk drawn with fine orbital lines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-horizon-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventHorizon404/EventHorizon404.jsx",
+          "type": "registry:component",
+          "target": "@components/EventHorizon404/EventHorizon404.jsx"
+        }
+      ]
+    },
+    {
+      "name": "event-horizon-404-ts-tw",
+      "type": "registry:component",
+      "title": "Event Horizon 404 (TypeScript + Tailwind CSS)",
+      "description": "A rotating accretion disk drawn with fine orbital lines.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/event-horizon-404",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/EventHorizon404/EventHorizon404.tsx",
+          "type": "registry:component",
+          "target": "@components/EventHorizon404/EventHorizon404.tsx"
         }
       ]
     },
