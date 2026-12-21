@@ -63,7 +63,7 @@ export default function ComparisonTable({
   text = 'See how we stack up against the usual way of doing it.',
   columns = ['Northwind', 'Other tools', 'Spreadsheets'],
   rows = [
-    { feature: 'Unlimited projects', values: [true, 'Paid plans', true] },
+    { feature: 'Unlimited projects', values: [true, true, true] },
     { feature: 'Real-time editing', values: [true, true, false] },
     { feature: 'Built-in automations', values: [true, 'Add-on', false] },
     { feature: 'Client portals', values: [true, false, false] },
@@ -74,7 +74,7 @@ export default function ComparisonTable({
   ctaLabel = 'Start free',
   ctaHref = '#',
   theme = 'light', // 'dark' | 'light'
-  accent = '#2563EB',
+  accent = '#BBED97',
   product = undefined,
   competitor = undefined,
   thirdName = undefined,
@@ -83,33 +83,70 @@ export default function ComparisonTable({
   rowCount = undefined,
   className = '',
 }: ComparisonTableProps) {
-  columns = columns.map((label,i) => [product, competitor, thirdName][i] ?? label);
-  if (!showThird) columns = columns.slice(0,2);
-  if (rowCount !== undefined) rows = rows.slice(0,Math.max(1,rowCount));
+  columns = columns.map((label, i) => [product, competitor, thirdName][i] ?? label);
+  if (!showThird) columns = columns.slice(0, 2);
+  if (rowCount !== undefined) rows = rows.slice(0, Math.max(1, rowCount));
   const ref = useRef<HTMLDivElement>(null);
+  const [diff, setDiff] = useState(false);
+  if (diff) rows = rows.filter((row) => columns.some((_, i) => row.values[i] !== row.values[0]));
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => e!.isIntersecting && (setSeen(true), io.disconnect()), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => e!.isIntersecting && (setSeen(true), io.disconnect()), {
+      threshold: 0.2,
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section className={`comparison-table ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ct-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section
+      className={`comparison-table ${className}`}
+      data-theme={theme}
+      style={
+        {
+          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          '--ct-accent': `var(--cg-accent, ${accent})`,
+        } as CSSProperties
+      }
+    >
       <div className="comparison-table__inner">
         <header className="comparison-table__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="comparison-table__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="comparison-table__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              className="comparison-table__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            className="comparison-table__title"
+          >
+            {title}
+          </h2>
           {text && <p className="comparison-table__text">{text}</p>}
+          <button
+            className="comparison-table__diff"
+            type="button"
+            aria-pressed={diff}
+            onClick={() => setDiff(!diff)}
+          >
+            Differences only
+          </button>
         </header>
         <div ref={ref} className="comparison-table__scroll" data-seen={seen || undefined}>
           <table className="comparison-table__table">
             <thead>
               <tr>
-                <th style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="comparison-table__corner" scope="col">
+                <th
+                  style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                  className="comparison-table__corner"
+                  scope="col"
+                >
                   <span>Feature</span>
                 </th>
                 {columns.map((c, i) => (
@@ -120,6 +157,11 @@ export default function ComparisonTable({
               </tr>
             </thead>
             <tbody>
+              {!rows.length && (
+                <tr>
+                  <td colSpan={columns.length + 1}>No differences to show</td>
+                </tr>
+              )}
               {rows.map((r, ri) => (
                 <tr key={ri} className="comparison-table__row" style={{ '--i': ri } as CSSProperties}>
                   <th className="comparison-table__feature" scope="row">
