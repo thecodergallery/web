@@ -66,26 +66,21 @@ const sessions: Testimonial[] = [
     role: 'Viola',
   },
 ];
-const photos = [
-  '1534528741775-53994a69daeb',
-  '1500648767791-00dcc994a43e',
-  '1531123897727-8f129e1688ce',
-  '1506794778202-cad84cf45f1d',
-  '1524504388940-b1c1722653e1',
-  '1507003211169-0a1dd7228f2d',
-  '1534751516642-a1af1ef26a56',
-];
-function Tape({ direction, startPaused, showRoles,
+
+function Tape({
+  direction,
+  startPaused,
+  showRoles,
   entries,
   index,
   duration,
-  demo,
 }: {
   entries: Testimonial[];
-  direction: string; startPaused: boolean; showRoles: boolean;
+  direction: string;
+  startPaused: boolean;
+  showRoles: boolean;
   index: number;
   duration: number;
-  demo: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
@@ -112,7 +107,10 @@ function Tape({ direction, startPaused, showRoles,
       speed = Math.max(0, Math.min(1, speed + (braking.current ? -4 : 3) * dt));
       elapsed += dt * speed;
       const progress = (elapsed / period + (index % 2 ? 0.165 : 0)) % 1;
-      strip.style.transform = 'translateY(' + ((direction === 'down' || (direction === 'alternate' && index % 2)) ? progress - 1 : -progress) * 50 + '%)';
+      strip.style.transform =
+        'translateY(' +
+        (direction === 'down' || (direction === 'alternate' && index % 2) ? progress - 1 : -progress) * 50 +
+        '%)';
       if (second !== Math.floor(elapsed) && counter.current) {
         second = Math.floor(elapsed);
         counter.current.textContent =
@@ -160,12 +158,13 @@ function Tape({ direction, startPaused, showRoles,
             <div className="tc-roll" key={copy} aria-hidden={copy === 1 || undefined}>
               {entries.map((t, i) => (
                 <figure key={i}>
-                  {demo && (
-                    <img
-                      alt=""
-                      src={'https://images.unsplash.com/photo-' + photos[sessions.indexOf(t)] + '?w=640&q=80'}
-                    />
-                  )}
+                  <b aria-hidden="true">
+                    {t.name
+                      .split(' ')
+                      .map((word) => word[0])
+                      .join('')
+                      .slice(0, 2)}
+                  </b>
                   <blockquote>“{t.quote}”</blockquote>
                   <figcaption>
                     {t.name}
@@ -189,9 +188,9 @@ export default function TestimonialColumns({
   duration = 40,
   wallHeight = 620,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#d68b39',
   featuredIndex = 1,
-  direction = "alternate",
+  direction = 'alternate',
   startPaused = false,
   showRoles = true,
   showPortrait = true,
@@ -201,12 +200,12 @@ export default function TestimonialColumns({
   const [capacity, setCapacity] = useState(1);
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
-      setCapacity(Math.max(1, Math.floor(entry!.contentRect.width / (showPortrait ? 460 : 230)))),
+      setCapacity(Math.max(1, Math.floor(entry!.contentRect.width / (showPortrait ? 410 : 230)))),
     );
     observer.observe(root.current!);
     return () => observer.disconnect();
   }, [showPortrait]);
-  const demo = testimonials === sessions;
+
   const featured = Math.min(testimonials.length - 1, Math.max(0, featuredIndex - 1));
   const lead = testimonials[featured];
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
@@ -231,22 +230,31 @@ export default function TestimonialColumns({
             {eyebrow && <strong>{eyebrow}</strong>}
             {text && <p>{text}</p>}
           </div>
-          <svg viewBox="0 0 116 56" aria-hidden="true">
-            {[28, 88].map((x) => (
-              <g key={x} transform={'translate(' + x + ' 28)'}>
-                <circle r="28" fill="currentColor" />
-                {[0, 120, 240].map((a) => (
-                  <ellipse key={a} transform={'rotate(' + a + ')'} cy="-15" rx="9" ry="7" />
-                ))}
-                <circle r="3" />
-              </g>
+          <svg viewBox="0 0 180 48" aria-hidden="true">
+            {Array.from({ length: 45 }, (_, i) => (
+              <rect key={i} x={i * 4} y={24 - ((i * 37) % 22)} width="2" height={2 + 2 * ((i * 37) % 22)} />
             ))}
           </svg>
         </header>
         <div className="tc-mix">
           {showPortrait && lead && (
             <figure className="tc-lead">
-              {demo && <img src={'https://images.unsplash.com/photo-' + photos[featured] + '?w=1200&q=90'} alt="" />}
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="99" fill="#101010" />
+                {Array.from({ length: 17 }, (_, i) => (
+                  <circle
+                    key={i}
+                    cx="100"
+                    cy="100"
+                    r={43 + i * 3.3}
+                    fill="none"
+                    stroke="#555"
+                    strokeWidth=".65"
+                  />
+                ))}
+                <circle cx="100" cy="100" r="38" fill="var(--a)" />
+                <circle cx="100" cy="100" r="5" />
+              </svg>
               <div>
                 <blockquote>“{lead.quote}”</blockquote>
                 <figcaption>
@@ -257,14 +265,16 @@ export default function TestimonialColumns({
             </figure>
           )}
           {count > 0 && (
-            <div style={{width:showPortrait?undefined:"100%"}} className="tc-deck">
+            <div style={{ width: showPortrait ? undefined : '100%' }} className="tc-deck">
               {Array.from({ length: count }, (_, i) => (
-                <Tape direction={direction} startPaused={startPaused} showRoles={showRoles}
+                <Tape
+                  direction={direction}
+                  startPaused={startPaused}
+                  showRoles={showRoles}
                   key={i}
                   entries={rest.filter((_, j) => j % count === i)}
                   index={i}
                   duration={duration}
-                  demo={demo}
                 />
               ))}
             </div>

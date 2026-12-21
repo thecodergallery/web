@@ -1,225 +1,205 @@
 import { useRef, useState, useEffect } from 'react';
-
-// Scoped theme, container queries and motion.
-const styles = `/* Testimonial Columns: flat black and white, one accent used sparingly. */
-.testimonial-columns-tw {
-  --base: var(--cg-bg, #0a0a0a);
-  --ink: var(--cg-fg, #f5f5f5);
-  --face: var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
-  --sea: var(--cg-muted, #a3a3a3);
-  --line: var(--cg-border, #262626);
+const styles = `.testimonial-columns {
+  --paper: var(--cg-bg, #fff);
+  --ink: var(--cg-fg, #101010);
+  --muted: var(--cg-muted, #595959);
+  --line: var(--cg-border, #ddd);
+  --a: var(--tc-accent);
+  --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
   container-type: inline-size;
   color: var(--ink);
-  background: var(--base);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
-  &[data-theme='light'] {
-    --base: var(--cg-bg, #ffffff);
-    --ink: var(--cg-fg, #0a0a0a);
-    --sea: var(--cg-muted, #525252);
-    --line: var(--cg-border, #e5e5e5);
-  }
-  & * {
-    box-sizing: border-box;
-  }
-  & :is(figure, blockquote, h2, p) {
-    margin: 0;
-  }
-  & .tc-room {
-    padding: 2cqi 4cqi 4cqi;
-    overflow-wrap: anywhere;
-  }
-  & header {
-    display: flex;
-    align-items: center;
-    gap: 3cqi;
-    margin-bottom: 2cqi;
-  }
-  & h2 {
-    font: 600 8.4cqi/1.04 var(--face);
-    letter-spacing: -0.045em;
-  }
-  & header div {
-    font-size: clamp(14px, 1.25cqi, 22px);
-  }
-  & strong {
-    color: var(--ink);
-  }
-  & svg {
-    width: 7cqi;
-    margin-left: auto;
-    color: var(--tc-accent);
-    fill: var(--base);
-    flex: none;
-  }
-  & .tc-mix {
-    display: flex;
-    gap: 2cqi;
-  }
-  & .tc-lead {
-    position: relative;
-    display: flex;
-    align-items: end;
-    flex: 1;
-    min-height: var(--tc-wall);
-    isolation: isolate;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #111111;
-    color: #ffffff;
-  }
-  & img {
+  background: var(--paper);
+  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.testimonial-columns[data-theme='dark'] {
+  --paper: var(--cg-bg, #0b0b0b);
+  --ink: var(--cg-fg, #fafafa);
+  --muted: var(--cg-muted, #aaa);
+  --line: var(--cg-border, #333);
+}
+.testimonial-columns * {
+  box-sizing: border-box;
+}
+.testimonial-columns :where(h2, h3, blockquote, figure, p, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+.testimonial-columns :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.testimonial-columns :focus-visible {
+  outline: 2px solid var(--cg-focus, var(--ink));
+  outline-offset: -2px;
+}
+.testimonial-columns__inner,
+.testimonial-columns .tc-room {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(20px, 4cqw, 60px);
+}
+.testimonial-columns h2 {
+  font-family: var(--cg-font-display, inherit);
+  font-weight: 650;
+  font-size: clamp(32px, 5.2cqw, 68px);
+  letter-spacing: -0.058em;
+  line-height: 1.02;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.testimonial-columns header p {
+  color: var(--muted);
+  max-width: 55ch;
+  margin-top: 16px;
+}
+.testimonial-columns__eyebrow,
+.testimonial-columns .fs-imprint,
+.testimonial-columns header strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font: 600 11px/1.4 monospace;
+  margin-bottom: 20px;
+}
+.testimonial-columns__eyebrow:before,
+.testimonial-columns .fs-imprint:before,
+.testimonial-columns header strong:before {
+  content: '';
+  width: 18px;
+  height: 10px;
+  background: var(--a);
+}
+
+.tc-room header,
+.tc-mix,
+.tc-tape button {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+}
+.tc-room header {
+  padding-bottom: 26px;
+}
+.tc-room header svg {
+  margin-left: auto;
+  width: 20%;
+  fill: currentColor;
+}
+.tc-room header :is(p, strong) {
+  margin: 0;
+}
+.tc-room header h2 {
+  font-size: clamp(40px, 7cqw, 90px);
+}
+.tc-mix {
+  align-items: stretch;
+  gap: 14px;
+}
+.tc-room .tc-lead {
+  width: 37%;
+  background: var(--a);
+  color: #101010;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3cqw;
+  gap: 32px;
+}
+.tc-lead svg {
+  width: 68%;
+  align-self: center;
+}
+.tc-lead blockquote {
+  font-size: clamp(21px, 2.65cqw, 36px);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.tc-deck {
+  display: grid;
+  grid-template-columns: repeat(var(--tc-count), minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+.tc-tape button {
+  justify-content: space-between;
+  background: var(--ink);
+  color: var(--paper);
+  width: 100%;
+  padding: 12px;
+  font: 12px monospace;
+}
+.tc-window {
+  height: calc(var(--tc-wall) - 38px);
+  overflow: hidden;
+}
+.tc-roll {
+  display: grid;
+  min-height: var(--tc-wall);
+  gap: 12px;
+  padding-top: 12px;
+}
+.tc-roll figure {
+  border: 1px solid var(--line);
+  padding: 20px;
+  font-size: 16px;
+}
+.tc-roll b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--soft);
+  border-radius: 50%;
+  font: 12px monospace;
+  margin-bottom: 16px;
+}
+.tc-room figcaption {
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 20px;
+}
+.tc-room small {
+  display: block;
+  opacity: 0.75;
+  font-weight: 400;
+}
+@container (max-width:620px) {
+  .tc-room header {
     display: block;
+  }
+  .tc-room header svg {
+    display: none;
+  }
+  .tc-mix {
+    flex-direction: column;
+  }
+  .tc-room .tc-lead {
     width: 100%;
-    object-fit: cover;
-    filter: grayscale(1);
+    padding: 20px;
   }
-  & .tc-lead img,
-  & .tc-lead:after {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    z-index: -1;
-    object-position: 50% 46%;
+  .tc-lead svg {
+    width: 100px;
+    align-self: start;
   }
-  & .tc-lead:after {
-    content: '';
-    background: rgb(0 0 0 / 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-window {
+    overflow: auto;
   }
-  & .tc-lead div {
-    padding: 3cqi;
+  .tc-roll[aria-hidden] {
+    display: none;
   }
-  & .tc-lead blockquote {
-    font: 600 3cqi/1.15 var(--face);
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  & figcaption {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6em;
-    flex-wrap: wrap;
-    margin-top: 1.3em;
-    font-weight: 700;
-  }
-  & small {
-    color: var(--sea);
-    font-weight: 400;
-  }
-  & .tc-lead small {
-    color: #d4d4d4;
-  }
-  & .tc-deck {
-    width: 48%;
-    display: grid;
-    grid-template-columns: repeat(var(--tc-count), minmax(0, 1fr));
-    gap: 2cqi;
-  }
-  & .tc-tape {
-    height: var(--tc-wall);
-    display: flex;
-    flex-direction: column;
-  }
-  & button {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.7em 0.3em;
-    cursor: pointer;
-    background: none;
-    border: 0;
-    border-block: 1px solid var(--line);
-    color: inherit;
-    font: 500 14px var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
-    font-variant-numeric: tabular-nums;
-  }
-  & button:hover {
-    color: var(--ink);
-  }
-  & button:focus-visible {
-    outline: 2px solid var(--cg-focus, var(--ink));
-  }
-  & button span:first-child {
-    color: var(--sea);
-  }
-  & .tc-window {
-    overflow: hidden;
-    mask-image: linear-gradient(transparent, #000 4%, #000 91%, transparent);
-  }
-  & .tc-roll {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    min-height: var(--tc-wall);
-  }
-  & .tc-roll figure {
-    padding: 1.35em 0;
-    border-bottom: 1px solid var(--line);
-  }
-  & .tc-roll img {
-    border-radius: 8px;
-    aspect-ratio: 1.75;
-    object-position: 50% 36%;
-    margin-bottom: 1em;
-  }
-  & .tc-roll blockquote {
-    font-size: clamp(18px, 1.5cqi, 30px);
-    line-height: 1.3;
-    letter-spacing: -0.025em;
-  }
-  @container (max-width:919px) {
-    & .tc-room {
-      padding: 5cqi;
-    }
-    & header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      margin-bottom: 6cqi;
-    }
-    & header div {
-      grid-column: 1/-1;
-    }
-    & svg {
-      grid-area: 1/2;
-      width: 13cqi;
-    }
-    & h2 {
-      font-size: 13cqi;
-    }
-    & .tc-mix {
-      display: block;
-    }
-    & .tc-lead {
-      min-height: clamp(445px, 112cqi, 650px);
-    }
-    & .tc-lead div {
-      padding: 6cqi;
-    }
-    & .tc-lead blockquote {
-      font-size: clamp(26px, 5.6cqi, 40px);
-    }
-    & .tc-deck {
-      width: 100%;
-      margin-top: 6cqi;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    & .tc-window,
-    & .tc-tape {
-      height: auto;
-      overflow: visible;
-      mask-image: none;
-    }
-    & .tc-window > div {
-      transform: none !important;
-    }
-    & button,
-    & .tc-roll[aria-hidden] {
-      display: none;
-    }
-    & .tc-roll {
-      min-height: 0;
-    }
-  }
-}`;
+}
+`;
 
 // Room 04 — a studio portrait beside moving strips of session notes.
 const sessions = [
@@ -259,16 +239,8 @@ const sessions = [
     role: 'Viola',
   },
 ];
-const photos = [
-  '1534528741775-53994a69daeb',
-  '1500648767791-00dcc994a43e',
-  '1531123897727-8f129e1688ce',
-  '1506794778202-cad84cf45f1d',
-  '1524504388940-b1c1722653e1',
-  '1507003211169-0a1dd7228f2d',
-  '1534751516642-a1af1ef26a56',
-];
-function Tape({ direction, startPaused, showRoles, entries, index, duration, demo }) {
+
+function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
   const track = useRef(null);
   const counter = useRef(null);
   const [paused, setPaused] = useState(startPaused);
@@ -318,14 +290,13 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration, dem
   }, [duration, index, direction]);
   return (
     <div
-      className="tc-tape [height:var(--tc-wall)] flex flex-col"
+      className="tc-tape"
       onPointerEnter={(e) => setHeld(e.pointerType === 'mouse')}
       onPointerLeave={() => setHeld(false)}
       onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}
     >
       <button
-        className="flex justify-between [padding:0.7em_0.3em] cursor-pointer text-inherit tabular-nums"
         type="button"
         aria-label={'Pause track ' + (index + 1)}
         aria-pressed={paused}
@@ -340,27 +311,23 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration, dem
         </span>
         <span ref={counter}>00:00</span>
       </button>
-      <div className="tc-window overflow-hidden">
+      <div className="tc-window">
         <div ref={track}>
           {[0, 1].map((copy) => (
-            <div
-              className="tc-roll flex flex-col justify-around [min-height:var(--tc-wall)]"
-              key={copy}
-              aria-hidden={copy === 1 || undefined}
-            >
+            <div className="tc-roll" key={copy} aria-hidden={copy === 1 || undefined}>
               {entries.map((t, i) => (
                 <figure key={i}>
-                  {demo && (
-                    <img
-                      className="block w-full object-cover"
-                      alt=""
-                      src={'https://images.unsplash.com/photo-' + photos[sessions.indexOf(t)] + '?w=640&q=80'}
-                    />
-                  )}
+                  <b aria-hidden="true">
+                    {t.name
+                      .split(' ')
+                      .map((word) => word[0])
+                      .join('')
+                      .slice(0, 2)}
+                  </b>
                   <blockquote>“{t.quote}”</blockquote>
-                  <figcaption className="flex items-baseline [gap:0.6em] flex-wrap [margin-top:1.3em] font-bold">
+                  <figcaption>
                     {t.name}
-                    <small className="[color:var(--sea)] font-normal">{showRoles ? t.role : null}</small>
+                    <small>{showRoles ? t.role : null}</small>
                   </figcaption>
                 </figure>
               ))}
@@ -380,7 +347,7 @@ export default function TestimonialColumns({
   duration = 40,
   wallHeight = 620,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#d68b39',
   featuredIndex = 1,
   direction = 'alternate',
   startPaused = false,
@@ -392,12 +359,12 @@ export default function TestimonialColumns({
   const [capacity, setCapacity] = useState(1);
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) =>
-      setCapacity(Math.max(1, Math.floor(entry.contentRect.width / (showPortrait ? 460 : 230)))),
+      setCapacity(Math.max(1, Math.floor(entry.contentRect.width / (showPortrait ? 410 : 230)))),
     );
     observer.observe(root.current);
     return () => observer.disconnect();
   }, [showPortrait]);
-  const demo = testimonials === sessions;
+
   const featured = Math.min(testimonials.length - 1, Math.max(0, featuredIndex - 1));
   const lead = testimonials[featured];
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
@@ -405,7 +372,7 @@ export default function TestimonialColumns({
   return (
     <section
       ref={root}
-      className={`testimonial-columns-tw [container-type:inline-size] leading-[normal] ${className}`}
+      className={`testimonial-columns ${className}`}
       data-theme={theme}
       style={{
         '--tc-accent': `var(--cg-accent, ${accent})`,
@@ -414,53 +381,41 @@ export default function TestimonialColumns({
       }}
     >
       <style>{styles}</style>
-      <div className="tc-room [padding:2cqi_4cqi_4cqi] [overflow-wrap:anywhere]">
-        <header className="flex items-center [gap:3cqi] [margin-bottom:2cqi]">
+      <div className="tc-room relative mx-auto w-full">
+        <header>
           <h2>{title}</h2>
           <div>
-            {eyebrow && <strong className="[color:var(--sea)]">{eyebrow}</strong>}
+            {eyebrow && <strong>{eyebrow}</strong>}
             {text && <p>{text}</p>}
           </div>
-          <svg
-            className="[width:11cqi] ml-auto [color:var(--tc-accent)] fill-[var(--base)] flex-none"
-            viewBox="0 0 116 56"
-            aria-hidden="true"
-          >
-            {[28, 88].map((x) => (
-              <g key={x} transform={'translate(' + x + ' 28)'}>
-                <circle r="28" fill="currentColor" />
-                {[0, 120, 240].map((a) => (
-                  <ellipse key={a} transform={'rotate(' + a + ')'} cy="-15" rx="9" ry="7" />
-                ))}
-                <circle r="3" />
-              </g>
+          <svg viewBox="0 0 180 48" aria-hidden="true">
+            {Array.from({ length: 45 }, (_, i) => (
+              <rect key={i} x={i * 4} y={24 - ((i * 37) % 22)} width="2" height={2 + 2 * ((i * 37) % 22)} />
             ))}
           </svg>
         </header>
-        <div className="tc-mix flex [gap:2cqi]">
+        <div className="tc-mix">
           {showPortrait && lead && (
-            <figure className="tc-lead relative flex items-end flex-1 [min-height:var(--tc-wall)] isolate [color:#ffffff]">
-              {demo && (
-                <img
-                  className="block w-full object-cover"
-                  src={'https://images.unsplash.com/photo-' + photos[featured] + '?w=1200&q=90'}
-                  alt=""
-                />
-              )}
+            <figure className="tc-lead">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="99" fill="#101010" />
+                {Array.from({ length: 17 }, (_, i) => (
+                  <circle key={i} cx="100" cy="100" r={43 + i * 3.3} fill="none" stroke="#555" strokeWidth=".65" />
+                ))}
+                <circle cx="100" cy="100" r="38" fill="var(--a)" />
+                <circle cx="100" cy="100" r="5" />
+              </svg>
               <div>
                 <blockquote>“{lead.quote}”</blockquote>
-                <figcaption className="flex items-baseline [gap:0.6em] flex-wrap [margin-top:1.3em] font-bold">
+                <figcaption>
                   {lead.name}
-                  <small className="[color:var(--sea)] font-normal">{showRoles ? lead.role : null}</small>
+                  <small>{showRoles ? lead.role : null}</small>
                 </figcaption>
               </div>
             </figure>
           )}
           {count > 0 && (
-            <div
-              style={{ width: showPortrait ? undefined : '100%' }}
-              className="tc-deck [width:48%] grid [grid-template-columns:repeat(var(--tc-count),_minmax(0,_1fr))] [gap:2cqi]"
-            >
+            <div style={{ width: showPortrait ? undefined : '100%' }} className="tc-deck">
               {Array.from({ length: count }, (_, i) => (
                 <Tape
                   direction={direction}
@@ -470,7 +425,6 @@ export default function TestimonialColumns({
                   entries={rest.filter((_, j) => j % count === i)}
                   index={i}
                   duration={duration}
-                  demo={demo}
                 />
               ))}
             </div>
