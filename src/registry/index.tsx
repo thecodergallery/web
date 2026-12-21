@@ -11,6 +11,7 @@ import OnboardingChecklist from './components/OnboardingChecklist.jsx';
 import MoodboardCanvas from './components/MoodboardCanvas.jsx';
 import ReadingProgressToc from './components/ReadingProgressToc.jsx';
 import ProductConfigurator from './components/ProductConfigurator.jsx';
+import PassageGallery from './components/PassageGallery.jsx';
 import PodcastPlayer from './components/PodcastPlayer.jsx';
 import CareersBoard from './components/CareersBoard.jsx';
 import EventSchedule from '../../flavors/ts-css/EventSchedule';
@@ -638,6 +639,12 @@ export function Board() {
   <h2>First light on something new</h2>
   <p>Your supporting line goes here.</p>
 </LightRays>`,
+  },
+  'passage-gallery': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"light","accent":"#e06b32","title":"Through the pass","depth":320,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"depth","label":"Depth","type":"range","min":180,"max":500,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#e06b32","Accent for the gallery."],["title","string","Through the pass","Heading for the gallery."],["depth","number","320","Depth for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><PassageGallery key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
+    usage:(v,d)=>sectionExample('PassageGallery',v,d),
   },
   'lens-reveal': {
     defaults: { size: 200, magnify: 1.2, sizeControl: true, ratio: '3 / 2', theme: 'dark', accent: '#B9A7FF' },
