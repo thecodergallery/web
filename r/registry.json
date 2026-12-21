@@ -4115,7 +4115,7 @@
       "name": "testimonial-columns",
       "type": "registry:component",
       "title": "Testimonial Columns",
-      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/testimonial-columns",
       "categories": [
@@ -4139,7 +4139,7 @@
       "name": "testimonial-columns-ts",
       "type": "registry:component",
       "title": "Testimonial Columns (TypeScript + CSS)",
-      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/testimonial-columns",
       "categories": [
@@ -4163,7 +4163,7 @@
       "name": "testimonial-columns-tw",
       "type": "registry:component",
       "title": "Testimonial Columns (JavaScript + Tailwind CSS)",
-      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/testimonial-columns",
       "categories": [
@@ -4182,7 +4182,7 @@
       "name": "testimonial-columns-ts-tw",
       "type": "registry:component",
       "title": "Testimonial Columns (TypeScript + Tailwind CSS)",
-      "description": "A wall of quotes in three columns drifting at different speeds. Point at a column and it stops.",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/testimonial-columns",
       "categories": [
@@ -4287,7 +4287,7 @@
       "name": "faq-stack",
       "type": "registry:component",
       "title": "FAQ Stack",
-      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/faq-stack",
       "categories": [
@@ -4311,7 +4311,7 @@
       "name": "faq-stack-ts",
       "type": "registry:component",
       "title": "FAQ Stack (TypeScript + CSS)",
-      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/faq-stack",
       "categories": [
@@ -4335,7 +4335,7 @@
       "name": "faq-stack-tw",
       "type": "registry:component",
       "title": "FAQ Stack (JavaScript + Tailwind CSS)",
-      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/faq-stack",
       "categories": [
@@ -4354,7 +4354,7 @@
       "name": "faq-stack-ts-tw",
       "type": "registry:component",
       "title": "FAQ Stack (TypeScript + Tailwind CSS)",
-      "description": "Numbered questions that slide open smoothly while the plus folds into a minus. Keyboard friendly.",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/faq-stack",
       "categories": [
@@ -4717,7 +4717,7 @@
       "name": "feature-tabs",
       "type": "registry:component",
       "title": "Feature Tabs",
-      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/feature-tabs",
       "categories": [
@@ -4741,7 +4741,7 @@
       "name": "feature-tabs-ts",
       "type": "registry:component",
       "title": "Feature Tabs (TypeScript + CSS)",
-      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/feature-tabs",
       "categories": [
@@ -4765,7 +4765,7 @@
       "name": "feature-tabs-tw",
       "type": "registry:component",
       "title": "Feature Tabs (JavaScript + Tailwind CSS)",
-      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/feature-tabs",
       "categories": [
@@ -4784,7 +4784,7 @@
       "name": "feature-tabs-ts-tw",
       "type": "registry:component",
       "title": "Feature Tabs (TypeScript + Tailwind CSS)",
-      "description": "Feature tabs that take turns on their own beside a product screen, each with its own animated mock-up.",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/feature-tabs",
       "categories": [
@@ -4803,7 +4803,7 @@
       "name": "comparison-table",
       "type": "registry:component",
       "title": "Comparison Table",
-      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "description": "Compare products side by side or show only the features where they differ.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/comparison-table",
       "categories": [
@@ -4827,7 +4827,7 @@
       "name": "comparison-table-ts",
       "type": "registry:component",
       "title": "Comparison Table (TypeScript + CSS)",
-      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "description": "Compare products side by side or show only the features where they differ.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/comparison-table",
       "categories": [
@@ -4851,7 +4851,7 @@
       "name": "comparison-table-tw",
       "type": "registry:component",
       "title": "Comparison Table (JavaScript + Tailwind CSS)",
-      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "description": "Compare products side by side or show only the features where they differ.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/comparison-table",
       "categories": [
@@ -4870,7 +4870,7 @@
       "name": "comparison-table-ts-tw",
       "type": "registry:component",
       "title": "Comparison Table (TypeScript + Tailwind CSS)",
-      "description": "A why-switch table with your product in a solid accent column. Ticks draw themselves row by row.",
+      "description": "Compare products side by side or show only the features where they differ.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/comparison-table",
       "categories": [
