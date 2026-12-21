@@ -5,6 +5,7 @@ import Carousel from './components/Carousel.jsx';
 import Modal from './components/Modal.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
 import PollCard from './components/PollCard.jsx';
+import PinboardEditions from './components/PinboardEditions.jsx';
 import ProductTour from './components/ProductTour.jsx';
 import CodeDiff from './components/CodeDiff.jsx';
 import OnboardingChecklist from './components/OnboardingChecklist.jsx';
@@ -413,6 +414,12 @@ const steps = [
     if (!res.ok) throw new Error('Please try again in a minute.');
   }}
 />`,
+  },
+  'pinboard-editions': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"light","accent":"#f34433","title":"Field notes","spread":16,"size":100,"radius":4,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4,"expanded":true},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"spread","label":"Fan spread","type":"range","min":5,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1},{"prop":"expanded","label":"Start open","type":"toggle"}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#f34433","Accent for the gallery."],["title","string","Field notes","Heading for the gallery."],["spread","number","16","Fan spread for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","4","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["expanded","boolean","true","Start open for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><PinboardEditions key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
+    usage:(v,d)=>sectionExample('PinboardEditions',v,d),
   },
   'chart-reveal': {
     defaults: { theme: 'dark', accent: '#4CB8FF', type: 'area', title: 'Monthly readers', height: 240 },
