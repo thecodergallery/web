@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, Palette, Terminal, Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
+import { ChevronRight, BookOpen, Palette, Terminal, Bot, Boxes, Heart, LayoutTemplate, MousePointer2, PanelsTopLeft, Search, Sparkles, SquareStack, Type, Wand2, X, type LucideIcon } from 'lucide-react';
 import { searchComponents } from '@/lib/componentSearch';
 import { categories, isVisible, registry } from '@/registry';
 import { useFavorites } from '@/lib/favorites';
@@ -17,13 +17,44 @@ const ROOM_ICON: Record<string, LucideIcon> = {
   'Scroll & Cursor': MousePointer2,
 };
 
+// These groups affect navigation only. Keep registry categories for the gallery filters.
+const topics: Record<string, string[]> = {
+  'Galleries & Carousels': ['orbit-prints', 'pinboard-editions', 'drift-atlas', 'passage-gallery', 'drum-strip', 'carousel', 'gallery-masonry', 'horizontal-showcase', 'before-after-slider'],
+  '404 Pages': ['not-found-page', 'eclipse-404', 'ocean-404', 'grotto-404', 'directory-404', 'event-horizon-404'],
+  'Heroes': ['waitlist-hero', 'prompt-hero', 'terminal-hero', 'departure-board-hero', 'glyph-hero', 'product-reveal-hero', 'orbit-hero', 'video-hero'],
+  'Navigation': ['sidebar', 'morphing-dock', 'command-palette', 'dock', 'morphing-navbar', 'wordmark-footer', 'announcement-bar'],
+  'Cards & Panels': ['spotlight-card', 'tilt-card', 'card-stack', 'expanding-panels', 'kinetic-knot', 'border-beam', 'tactile-keys', 'morphing-modal-cards'],
+  'Forms & Accounts': ['step-form', 'upload-dropzone', 'contact-section', 'newsletter-signup', 'sign-in-panel', 'booking-widget', 'poll-card'],
+  'Dialogs & Onboarding': ['modal', 'toast-stack', 'product-tour', 'onboarding-checklist', 'cookie-banner'],
+  'Features & Pricing': ['usage-pricing', 'bento-features', 'odometer-pricing', 'feature-tabs', 'comparison-table', 'integrations-grid', 'how-it-works-steps', 'faq-stack', 'services-grid'],
+  'Testimonials & Trust': ['video-testimonials', 'testimonial-columns', 'logo-marquee', 'stats-band', 'case-study-showcase'],
+  'Charts & Maps': ['globe-reach', 'signal-map', 'lens-bars', 'chart-reveal', 'status-board'],
+  'Tools & Media': ['product-configurator', 'podcast-player', 'kanban-board', 'code-diff', 'code-tabs', 'terminal'],
+  'Company & News': ['careers-board', 'event-schedule', 'scroll-timeline', 'team-grid', 'blog-grid', 'changelog'],
+  'Local Business': ['restaurant-menu', 'locations-hours'],
+  'Calls to Action': ['contour-cta', 'keycap-cta'],
+};
+
+const topicBySlug = new Map(Object.entries(topics).flatMap(([title, slugs]) =>
+  slugs.map((slug) => [slug, title] as const),
+));
+const bySlug = new Map(registry.map((item) => [item.slug, item]));
+// A newly published component always appears, even before a topic is assigned.
+const sidebarGroups = [...Object.keys(topics), ...categories].map((title) => ({
+  title,
+  items: registry.filter((item) => (topicBySlug.get(item.slug) ?? item.category) === title)
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+    .map((item) => item.slug),
+}));
+
 /**
  * The library's side panel: a count, a row of room filters, search (press "/"),
- * a few quick links and every component grouped by room, favourites on top.
+ * a few quick links and every component grouped by topic, favourites on top.
  */
 export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { current?: string; onNavigate?: () => void; autoFocus?: boolean }) {
   const [q, setQ] = useState('');
   const [room, setRoom] = useState('All');
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const favs = useFavorites().favs.filter(isVisible);
@@ -53,22 +84,26 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
     if (top < box.scrollTop + 40 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 40) {
       box.scrollTop = top - box.clientHeight / 2 + el.offsetHeight / 2;
     }
-  }, [current, pathname]);
+  }, [current, pathname, room, q]);
 
   const match = useMemo(() => {
     const slugs = new Set(searchComponents(registry, q)
       .filter((item) => room === 'All' || item.category === room)
       .map((item) => item.slug));
-    return (slug: string) => slugs.has(slug);
+    const term = q.trim().toLowerCase();
+    return (slug: string) => slugs.has(slug) || (!!term &&
+      (room === 'All' || bySlug.get(slug)?.category === room) &&
+      (topicBySlug.get(slug) ?? bySlug.get(slug)?.category ?? '').toLowerCase().includes(term));
   }, [q, room]);
 
   const groups = [
     ...(favs.length ? [{ title: 'Favourites', items: favs }] : []),
-    ...categories.map((c) => ({ title: c, items: registry.filter((r) => r.category === c).map((r) => r.slug) })),
+    ...sidebarGroups,
   ]
     .map((g) => ({ ...g, items: g.items.filter(match) }))
     .filter((g) => g.items.length);
 
+  const filtered = !!q.trim() || room !== 'All';
   const allOn = pathname === '/components' && !new URLSearchParams(search).get('category');
 
   return (
@@ -84,13 +119,13 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
       </div>
 
       <div className="lib-rooms" role="group" aria-label="Filter by room">
-        <button type="button" aria-pressed={room === 'All'} onClick={() => setRoom('All')} title="Every room" className="lib-room">
+        <button type="button" aria-pressed={room === 'All'} onClick={() => { setExpanded({}); setRoom('All'); }} title="Every room" className="lib-room">
           <span className="text-[11px] font-semibold tracking-[0.02em]">All</span>
         </button>
         {categories.map((c) => {
           const Icon = ROOM_ICON[c] ?? Wand2;
           return (
-            <button key={c} type="button" aria-pressed={room === c} onClick={() => setRoom(room === c ? 'All' : c)} title={c} aria-label={c} className="lib-room">
+            <button key={c} type="button" aria-pressed={room === c} onClick={() => { setExpanded({}); setRoom(room === c ? 'All' : c); }} title={c} aria-label={c} className="lib-room">
               <Icon size={15} />
             </button>
           );
@@ -102,7 +137,7 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
         <input
           ref={input}
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => { setQ(e.target.value); setExpanded({}); }}
           onKeyDown={(e) => e.key === 'Escape' && (setQ(''), e.currentTarget.blur())}
           placeholder={room === 'All' ? 'Filter…' : `Filter ${room.toLowerCase()}…`}
           aria-label="Filter components"
@@ -158,18 +193,24 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
           </div>
         )}
 
-        {groups.map((g) => (
-          <div key={g.title} className="lib-group">
-            <div className="lib-group-title">
+        {groups.map((g) => {
+          const active = !!current && g.items.includes(current);
+          const key = g.title + (filtered ? ':filtered' : '') + (active ? ':' + current : '');
+          const open = expanded[key] ?? (filtered || active || g.title === 'Favourites');
+          return (
+          <div key={g.title} className="lib-topic">
+            <button type="button" className="lib-topic-toggle" aria-expanded={open}
+              onClick={() => setExpanded((prev) => ({ ...prev, [key]: !open }))}>
+              <ChevronRight size={14} aria-hidden="true" />
               <span className="flex items-center gap-1.5">
                 {g.title === 'Favourites' && <Heart size={11} className="fill-current" />}
                 {g.title}
               </span>
               <span className="lib-group-count">{g.items.length}</span>
-            </div>
-            <ul>
+            </button>
+            <ul hidden={!open}>
               {g.items.map((slug) => {
-                const r = registry.find((x) => x.slug === slug)!;
+                const r = bySlug.get(slug)!;
                 const on = slug === current;
                 return (
                   <li key={`${g.title}-${slug}`}>
@@ -181,7 +222,8 @@ export function ComponentSidebar({ current, onNavigate, autoFocus = false }: { c
               })}
             </ul>
           </div>
-        ))}
+          );
+        })}
         {!groups.length && <p className="muted px-2 text-[13px]">Nothing matches “{q}”.</p>}
       </div>
     </nav>

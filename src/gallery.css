@@ -1875,3 +1875,28 @@ body:has(.quick-search[open]) {
 .lib-frame[data-transparent-preview] .lib-device {
   box-shadow: none;
 }
+
+/* Library topic navigation */
+.lib-topic:first-of-type, .lib-group + .lib-topic { margin-top: 14px; }
+.lib-topic-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 37px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--h-ink);
+}
+.lib-topic-toggle:hover { background: var(--h-accent-soft); }
+.lib-topic-toggle > svg { color: var(--h-muted); flex-shrink: 0; }
+.lib-topic-toggle[aria-expanded=true] > svg { transform: rotate(90deg); }
+.lib-topic-toggle .lib-group-count { margin-left: auto; color: var(--h-dim); font: 11px monospace; }
+.lib-topic ul { margin: 0 0 6px 15px; padding-left: 5px; border-left: 1px solid var(--h-line); }
+.lib-topic ul[hidden] { display: none; }
+@media (prefers-reduced-motion:no-preference) {
+  .lib-topic-toggle > svg { transition: transform .16s ease; }
+}
