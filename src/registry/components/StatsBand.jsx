@@ -1,18 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import './StatsBand.css';
-
-/**
- * StatsBand — a numbers section. Your headline beside four big figures that
- * count up when the section scrolls into view, each over a row of ticks that
- * light up as it climbs. Screen readers hear the final numbers straight away.
- * Sizes itself to its own width (two columns on phones, four on desktop).
- * Dark or light theme. Zero dependencies.
- */
-
 const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const format = (s, v) =>
   `${s.prefix ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
-
 export default function StatsBand({
   eyebrow = 'By the numbers',
   title = 'Small team. Serious results.',
@@ -25,21 +15,24 @@ export default function StatsBand({
   ],
   duration = 1800,
   ticks = 24,
-  theme = 'dark', // 'dark' | 'light'
-  accent = '#2563EB',
+  theme = 'dark',
+  // 'dark' | 'light'
+  accent = '#F8F966',
   animate = true,
   showLabels = true,
   showTicks = true,
-  metricCount = undefined,
-  firstLabel = undefined,
-  firstValue = undefined,
+  metricCount = void 0,
+  firstLabel = void 0,
+  firstValue = void 0,
   className = '',
 }) {
-  if (metricCount !== undefined) stats = stats.slice(0, Math.max(1, metricCount));
-  if (firstValue !== undefined || firstLabel !== undefined) stats = stats.map((s,i) => i ? s : {...s, value:firstValue ?? s.value,label:firstLabel ?? s.label});
+  if (metricCount !== void 0) stats = stats.slice(0, Math.max(1, metricCount));
+  if (firstValue !== void 0 || firstLabel !== void 0)
+    stats = stats.map((s, i) =>
+      i ? s : { ...s, value: firstValue ?? s.value, label: firstLabel ?? s.label },
+    );
   const ref = useRef(null);
   const [p, setP] = useState(0);
-
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -68,32 +61,69 @@ export default function StatsBand({
       cancelAnimationFrame(raf);
     };
   }, [duration, animate]);
-
   return (
-    <section ref={ref} className={`stats-band ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--sb-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      ref={ref}
+      className={`stats-band ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+        '--sb-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="stats-band__inner">
         <header className="stats-band__head">
           <div>
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="stats-band__eyebrow">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__title">{title}</h2>
+            {eyebrow && (
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                className="stats-band__eyebrow"
+              >
+                {eyebrow}
+              </span>
+            )}
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+              className="stats-band__title"
+            >
+              {title}
+            </h2>
           </div>
           {text && <p className="stats-band__text">{text}</p>}
         </header>
-        <dl style={{gridTemplateColumns:stats.length < 4 ? "repeat(auto-fit,minmax(min(100%, 210px),1fr))" : undefined}} className="stats-band__grid">
+        <dl
+          style={{
+            gridTemplateColumns: stats.length < 4 ? 'repeat(auto-fit,minmax(min(100%, 210px),1fr))' : void 0,
+          }}
+          className="stats-band__grid"
+        >
           {stats.map((s, i) => {
             const lit = Math.round(p * Math.min(1, Math.max(0, s.fill ?? 1)) * ticks);
             return (
               <div key={i} className="stats-band__stat">
-                {showLabels && (<dt className="stats-band__label">{s.label}</dt>)}
-                <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__value">
+                {showLabels && <dt className="stats-band__label">{s.label}</dt>}
+                <dd
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                  className="stats-band__value"
+                >
                   <span className="stats-band__sr">{format(s, s.value)}</span>
-                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="stats-band__number" aria-hidden="true">
+                  <span
+                    style={{
+                      fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))',
+                    }}
+                    className="stats-band__number"
+                    aria-hidden="true"
+                  >
                     {format(s, s.value * p)}
                   </span>
                   {showTicks && ticks > 0 && (
                     <span className="stats-band__ticks" aria-hidden="true">
                       {Array.from({ length: ticks }, (_, k) => (
-                        <i key={k} data-on={k < lit || undefined} />
+                        <i
+                          style={{ height: 18 + (65 * (k + 1)) / ticks + 16 * Math.sin(k * 4 + i * 3) + '%' }}
+                          key={k}
+                          data-on={k < lit || void 0}
+                        />
                       ))}
                     </span>
                   )}
