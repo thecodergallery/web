@@ -10,11 +10,11 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'group/root relative box-border grid gap-3 w-full max-w-[640px] @container text-[color:var(--drop-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--drop-accent:var(--cg-accent,var(--drop-accent-prop,#3ee0a1))] [--drop-focus:var(--cg-focus,var(--drop-strong))] [--drop-ink:var(--cg-ink,#062218)] data-[theme=dark]:[--drop-bg:var(--cg-card,#0e1613)] data-[theme=dark]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#eaf6f0))] data-[theme=dark]:[--drop-muted:var(--cg-muted,#93a89f)] data-[theme=dark]:[--drop-border:var(--cg-border,#24352f)] data-[theme=dark]:[--drop-strong:var(--drop-accent)] data-[theme=dark]:[--drop-danger:#ff8f8f] data-[theme=dark]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_12%,var(--drop-bg))] data-[theme=light]:[--drop-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#10201a))] data-[theme=light]:[--drop-muted:var(--cg-muted,#55675f)] data-[theme=light]:[--drop-border:var(--cg-border,#d5e2dc)] data-[theme=light]:[--drop-strong:color-mix(in_oklab,var(--drop-accent)_66%,#000)] data-[theme=light]:[--drop-danger:#c42b2b] data-[theme=light]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_10%,var(--drop-bg))]',
-  zone: "group/zone relative rounded-[20px] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:bg-[radial-gradient(70%_90%_at_50%_0%,color-mix(in_oklab,var(--drop-accent)_24%,transparent),transparent_70%)] before:opacity-50 before:pointer-events-none before:[transition:opacity_.3s_ease] data-[dragging]:before:opacity-100 group-data-[decoration=none]/root:before:hidden motion-reduce:before:[transition:none] forced-colors:before:hidden",
+  root: 'group/root relative box-border grid gap-3 w-full max-w-[640px] @container text-[color:var(--drop-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--drop-accent:var(--cg-accent,var(--drop-accent-prop,#3ee0a1))] [--drop-focus:var(--cg-focus,var(--drop-strong))] [--drop-ink:var(--cg-ink,#111111)] data-[theme=dark]:[--drop-bg:var(--cg-card,#101010)] data-[theme=dark]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--drop-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--drop-border:var(--cg-border,#353535)] data-[theme=dark]:[--drop-strong:var(--drop-accent)] data-[theme=dark]:[--drop-danger:#ff8f8f] data-[theme=dark]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_12%,var(--drop-bg))] data-[theme=light]:[--drop-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--drop-muted:var(--cg-muted,#606060)] data-[theme=light]:[--drop-border:var(--cg-border,#dddddd)] data-[theme=light]:[--drop-strong:color-mix(in_oklab,var(--drop-accent)_66%,#000)] data-[theme=light]:[--drop-danger:#c42b2b] data-[theme=light]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_10%,var(--drop-bg))]',
+  zone: "group/zone relative rounded-[var(--drop-radius)] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit]  before:opacity-50 before:pointer-events-none before:[transition:opacity_.3s_ease] data-[dragging]:before:opacity-100 group-data-[decoration=none]/root:before:hidden motion-reduce:before:[transition:none] forced-colors:before:hidden",
   input: 'absolute w-px h-px -m-px p-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap border-0 opacity-0',
   button:
-    'group/button relative box-border flex flex-col items-center justify-center gap-2 w-full min-h-[200px] py-7 px-5 border-[1.5px] border-dashed border-[color:color-mix(in_oklab,var(--drop-strong)_55%,var(--drop-border))] rounded-[20px] bg-[color:color-mix(in_oklab,var(--drop-bg)_92%,transparent)] text-[color:var(--drop-fg)] [font:inherit] text-center cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--drop-strong)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--drop-focus)] disabled:cursor-not-allowed disabled:border-solid disabled:border-[color:var(--drop-border)] disabled:text-[color:var(--drop-muted)] group-data-[dragging]/zone:border-solid group-data-[dragging]/zone:border-[color:var(--drop-strong)] group-data-[dragging]/zone:bg-[color:color-mix(in_oklab,var(--drop-accent)_10%,var(--drop-bg))] motion-reduce:[transition:none] @max-[380px]:min-h-[170px] @max-[380px]:py-[22px] @max-[380px]:px-3.5 forced-colors:border-[CanvasText] forced-colors:group-data-[dragging]/zone:border-[Highlight] forced-colors:group-data-[dragging]/zone:border-[3px]',
+    'group/button relative box-border flex flex-col items-center justify-center gap-2 w-full min-h-[var(--drop-height)] py-7 px-5 border-[1.5px] border-dashed border-[color:color-mix(in_oklab,var(--drop-strong)_55%,var(--drop-border))] rounded-[var(--drop-radius)] bg-[color:color-mix(in_oklab,var(--drop-bg)_92%,transparent)] text-[color:var(--drop-fg)] [font:inherit] text-center cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--drop-strong)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--drop-focus)] disabled:cursor-not-allowed disabled:border-solid disabled:border-[color:var(--drop-border)] disabled:text-[color:var(--drop-muted)] group-data-[dragging]/zone:border-solid group-data-[dragging]/zone:border-[color:var(--drop-strong)] group-data-[dragging]/zone:bg-[color:color-mix(in_oklab,var(--drop-accent)_10%,var(--drop-bg))] motion-reduce:[transition:none] @max-[380px]:min-h-[170px] @max-[380px]:py-[22px] @max-[380px]:px-3.5 forced-colors:border-[CanvasText] forced-colors:group-data-[dragging]/zone:border-[Highlight] forced-colors:group-data-[dragging]/zone:border-[3px]',
   badge:
     'grid place-items-center w-[52px] h-[52px] mb-1 rounded-2xl bg-[color:var(--drop-accent)] text-[color:var(--drop-ink)] [box-shadow:0_10px_30px_-12px_color-mix(in_oklab,var(--drop-accent)_80%,transparent)] [transition:transform_.35s_cubic-bezier(.2,.9,.2,1)] group-data-[decoration=none]/root:[box-shadow:none] group-disabled/button:bg-[color:var(--drop-track)] group-disabled/button:text-[color:var(--drop-muted)] group-data-[dragging]/zone:[transform:translateY(-6px)_scale(1.06)] motion-reduce:[transition:none] motion-reduce:group-data-[dragging]/zone:[transform:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
   title:
@@ -138,6 +138,8 @@ function sampleUpload(file, { onProgress, signal }) {
 }
 
 export default function UploadDropzone({
+  radius = 16,
+  zoneHeight = 200,
   accept = 'image/*,.pdf',
   maxSize = 5 * 1024 * 1024,
   maxFiles = 6,
@@ -150,7 +152,7 @@ export default function UploadDropzone({
   disabled = false,
   theme = 'dark',
   accent = '#3EE0A1',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -356,7 +358,11 @@ export default function UploadDropzone({
       .join(' · ');
   const hintId = uid + '-hint';
   const demo = !onUpload;
-  const vars = { '--drop-accent-prop': accent };
+  const vars = {
+    '--drop-radius': Math.max(0, radius) + 'px',
+    '--drop-height': Math.max(100, zoneHeight) + 'px',
+    '--drop-accent-prop': accent,
+  };
 
   const statusText = (it) =>
     it.status === 'uploading'
