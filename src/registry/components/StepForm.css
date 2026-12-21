@@ -1,7 +1,7 @@
 .cg-step {
   --step-accent: var(--cg-accent, var(--step-accent-prop, #ff7a5c));
   --step-focus: var(--cg-focus, var(--step-strong));
-  --step-ink: var(--cg-ink, #1c1030);
+  --step-ink: var(--cg-ink, #111111);
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -11,18 +11,18 @@
   padding: 28px;
   overflow: hidden;
   border: 1px solid var(--step-border);
-  border-radius: 24px;
+  border-radius: var(--step-radius);
   background: var(--step-bg);
   color: var(--step-fg);
   font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
 }
 .cg-step[data-theme='dark'] {
-  --step-bg: var(--cg-card, #16132e);
-  --step-fg: var(--cg-card-fg, var(--cg-fg, #f1effb));
-  --step-muted: var(--cg-muted, #a9a4c9);
-  --step-border: var(--cg-border, #2e2a57);
-  --step-line: #6e68a6;
+  --step-bg: var(--cg-card, #101010);
+  --step-fg: var(--cg-card-fg, var(--cg-fg, #fafafa));
+  --step-muted: var(--cg-muted, #adadad);
+  --step-border: var(--cg-border, #353535);
+  --step-line: #888888;
   --step-field: color-mix(in oklab, var(--step-fg) 4%, var(--step-bg));
   --step-strong: var(--step-accent);
   --step-indigo: #7b6cff;
@@ -30,10 +30,10 @@
 }
 .cg-step[data-theme='light'] {
   --step-bg: var(--cg-card, #ffffff);
-  --step-fg: var(--cg-card-fg, var(--cg-fg, #1b1838));
-  --step-muted: var(--cg-muted, #5c5880);
-  --step-border: var(--cg-border, #e3e0f1);
-  --step-line: #8a85ad;
+  --step-fg: var(--cg-card-fg, var(--cg-fg, #141414));
+  --step-muted: var(--cg-muted, #606060);
+  --step-border: var(--cg-border, #dddddd);
+  --step-line: #777777;
   --step-field: color-mix(in oklab, var(--step-fg) 3%, var(--step-bg));
   --step-strong: color-mix(in oklab, var(--step-accent) 66%, #000);
   --step-indigo: #4b3fd6;
@@ -45,9 +45,7 @@
   inset: 0 0 auto;
   height: 220px;
   z-index: -1;
-  background:
-    radial-gradient(55% 100% at 0% 0%, color-mix(in oklab, var(--step-indigo) 30%, transparent), transparent 70%),
-    radial-gradient(40% 80% at 100% 0%, color-mix(in oklab, var(--step-accent) 16%, transparent), transparent 70%);
+
   pointer-events: none;
 }
 .cg-step[data-decoration='none']::before {
@@ -540,7 +538,7 @@ button.cg-step__jump:hover .cg-step__name {
 @container (max-width: 460px) {
   .cg-step {
     padding: 20px 16px;
-    border-radius: 20px;
+    border-radius: var(--step-radius);
   }
   .cg-step__item:not([aria-current]) .cg-step__name {
     position: absolute;

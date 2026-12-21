@@ -62,7 +62,7 @@ const SAMPLE_STEPS = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/root relative box-border w-full max-w-[640px] @container isolate p-7 overflow-hidden border border-[color:var(--step-border)] rounded-3xl bg-[color:var(--step-bg)] text-[color:var(--step-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--step-accent:var(--cg-accent,var(--step-accent-prop,#ff7a5c))] [--step-focus:var(--cg-focus,var(--step-strong))] [--step-ink:var(--cg-ink,#1c1030)] data-[theme=dark]:[--step-bg:var(--cg-card,#16132e)] data-[theme=dark]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#f1effb))] data-[theme=dark]:[--step-muted:var(--cg-muted,#a9a4c9)] data-[theme=dark]:[--step-border:var(--cg-border,#2e2a57)] data-[theme=dark]:[--step-line:#6e68a6] data-[theme=dark]:[--step-field:color-mix(in_oklab,var(--step-fg)_4%,var(--step-bg))] data-[theme=dark]:[--step-strong:var(--step-accent)] data-[theme=dark]:[--step-indigo:#7b6cff] data-[theme=dark]:[--step-danger:#ff9db0] data-[theme=light]:[--step-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#1b1838))] data-[theme=light]:[--step-muted:var(--cg-muted,#5c5880)] data-[theme=light]:[--step-border:var(--cg-border,#e3e0f1)] data-[theme=light]:[--step-line:#8a85ad] data-[theme=light]:[--step-field:color-mix(in_oklab,var(--step-fg)_3%,var(--step-bg))] data-[theme=light]:[--step-strong:color-mix(in_oklab,var(--step-accent)_66%,#000)] data-[theme=light]:[--step-indigo:#4b3fd6] data-[theme=light]:[--step-danger:#c0264f] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[220px] before:-z-10 before:pointer-events-none before:[background:radial-gradient(55%_100%_at_0%_0%,color-mix(in_oklab,var(--step-indigo)_30%,transparent),transparent_70%),radial-gradient(40%_80%_at_100%_0%,color-mix(in_oklab,var(--step-accent)_16%,transparent),transparent_70%)] data-[decoration=none]:before:hidden forced-colors:before:hidden @max-[460px]:py-5 @max-[460px]:px-4 @max-[460px]:rounded-[20px]",
+  root: "group/root relative box-border w-full max-w-[640px] @container isolate p-7 overflow-hidden border border-[color:var(--step-border)] rounded-[var(--step-radius)] bg-[color:var(--step-bg)] text-[color:var(--step-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--step-accent:var(--cg-accent,var(--step-accent-prop,#ff7a5c))] [--step-focus:var(--cg-focus,var(--step-strong))] [--step-ink:var(--cg-ink,#111111)] data-[theme=dark]:[--step-bg:var(--cg-card,#101010)] data-[theme=dark]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--step-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--step-border:var(--cg-border,#353535)] data-[theme=dark]:[--step-line:#888888] data-[theme=dark]:[--step-field:color-mix(in_oklab,var(--step-fg)_4%,var(--step-bg))] data-[theme=dark]:[--step-strong:var(--step-accent)] data-[theme=dark]:[--step-indigo:#7b6cff] data-[theme=dark]:[--step-danger:#ff9db0] data-[theme=light]:[--step-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--step-muted:var(--cg-muted,#606060)] data-[theme=light]:[--step-border:var(--cg-border,#dddddd)] data-[theme=light]:[--step-line:#777777] data-[theme=light]:[--step-field:color-mix(in_oklab,var(--step-fg)_3%,var(--step-bg))] data-[theme=light]:[--step-strong:color-mix(in_oklab,var(--step-accent)_66%,#000)] data-[theme=light]:[--step-indigo:#4b3fd6] data-[theme=light]:[--step-danger:#c0264f] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[220px] before:-z-10 before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden @max-[460px]:py-5 @max-[460px]:px-4 ",
   top: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-[22px]',
   title:
     'm-0 min-w-0 [font-family:var(--cg-font-display,inherit)] text-[24px] font-[650] tracking-[-0.02em] leading-[1.2] [overflow-wrap:anywhere]',
@@ -172,6 +172,7 @@ const ICON_ALERT = 'M12 8v5M12 16.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z';
 const ICON_DOWN = 'm6 9 6 6 6-6';
 
 export default function StepForm({
+  radius = 16,
   steps = SAMPLE_STEPS,
   onSubmit,
   defaultValues,
@@ -185,7 +186,7 @@ export default function StepForm({
   successText = 'Thanks. We have everything we need.',
   theme = 'dark',
   accent = '#FF7A5C',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -326,7 +327,7 @@ export default function StepForm({
 
   const fieldId = (f) => uid + '-' + f.name.replace(/[^\w-]/g, '_');
   const errorNames = fields.filter((f) => errors[f.name]).map((f) => f.label);
-  const vars = { '--step-accent-prop': accent };
+  const vars = { '--step-radius': Math.max(0, radius) + 'px', '--step-accent-prop': accent };
   const stepNames = [...steps.map((s) => s.title), ...(review ? [reviewTitle] : [])];
 
   const renderField = (f) => {
