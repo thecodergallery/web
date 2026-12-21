@@ -24,6 +24,7 @@ import Sidebar from './components/Sidebar.jsx';
 import SignalMap from './components/SignalMap.jsx';
 import MorphingDock from './components/MorphingDock.jsx';
 import LensBars from './components/LensBars.jsx';
+import Ocean404 from './components/Ocean404.jsx';
 import MorphingModalCards from './components/MorphingModalCards.jsx';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
@@ -1086,6 +1087,12 @@ export function Board() {
     },
   ]}
 />`,
+  },
+  'ocean-404': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"dark","accent":"#5ad7ff","title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#5ad7ff","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><Ocean404 {...v}/>,
+    usage:(v,d)=>sectionExample('Ocean404',v,d),
   },
   'event-schedule': {
     section: true,
