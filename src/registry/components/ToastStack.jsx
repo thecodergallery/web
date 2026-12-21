@@ -66,6 +66,10 @@ const LEAVE_MS = 260;
 
 /** @param {Record<string, any>} props */
 export default function ToastStack({
+  radius = 16,
+  showProgress = true,
+  showDescription = true,
+  triggerLabel = "Show a toast",
   toasts,
   defaultToasts = SEED,
   onDismiss,
@@ -78,7 +82,7 @@ export default function ToastStack({
   label = 'Notifications',
   theme = 'dark',
   accent = '#A78BFA',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const controlled = toasts !== undefined;
@@ -339,7 +343,7 @@ export default function ToastStack({
     }
   };
 
-  const vars = { '--tstk-accent-prop': accent };
+  const vars = { '--tstk-radius': Math.max(0, radius) + 'px', '--tstk-accent-prop': accent };
   const showDemo = demo && !controlled;
 
   return (
@@ -355,7 +359,7 @@ export default function ToastStack({
         <div className="cg-tstack__demo">
           <button ref={triggerRef} type="button" className="cg-tstack__trigger" onClick={addSample}>
             {svg('M12 5v14M5 12h14', 16)}
-            Show a toast
+            {triggerLabel}
           </button>
           {inline && (
             <p className="cg-tstack__hint">
@@ -433,7 +437,7 @@ export default function ToastStack({
                       <span className="cg-tstack__sr">{KIND_WORD[kind] + ': '}</span>
                       {t.title}
                     </p>
-                    {t.description && <p className="cg-tstack__desc">{t.description}</p>}
+                    {showDescription && t.description && <p className="cg-tstack__desc">{t.description}</p>}
                     {t.action && (
                       <button
                         type="button"
@@ -457,7 +461,7 @@ export default function ToastStack({
                   >
                     {svg('M6 6l12 12M18 6 6 18', 16)}
                   </button>
-                  {timed(t) && <span className="cg-tstack__bar" data-bar="" aria-hidden="true" />}
+                  {showProgress && timed(t) && <span className="cg-tstack__bar" data-bar="" aria-hidden="true" />}
                 </div>
               </li>
             );

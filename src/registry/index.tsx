@@ -291,15 +291,25 @@ const defs: Record<string, Def> = {
     usage:(v,d)=>sectionExample('OrbitPrints',v,d),
   },
   'toast-stack': {
-    defaults: { inline: true, theme: 'dark', accent: '#A78BFA', position: 'bottom-right', max: 3, duration: 5000 },
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { "radius":16,"showProgress":true,"showDescription":true,"triggerLabel":"Show a toast","label":"Notifications", inline: true, theme: 'dark', accent: '#A78BFA', position: 'bottom-right', max: 3, duration: 5000 },
     controls: [
+      ...sectionCommon,
       { prop: 'position', type: 'select', label: 'Position', options: ['bottom-right', 'bottom-center', 'bottom-left', 'top-right', 'top-center', 'top-left'] },
       { prop: 'max', type: 'range', label: 'Visible', min: 1, max: 5, step: 1 },
       { prop: 'duration', type: 'range', label: 'Duration (ms)', min: 0, max: 10000, step: 500 },
       { prop: 'inline', type: 'toggle', label: 'Inline demo frame (off: fixed to the window)' },
-      ...sectionCommon,
+      {"prop":"radius","label":"Corner radius","type":"range","min":0,"max":32,"step":1},
+      {"prop":"showProgress","label":"Timer bar","type":"toggle"},
+      {"prop":"showDescription","label":"Descriptions","type":"toggle"},
+      {"prop":"triggerLabel","label":"Demo button","type":"text"},
+      {"prop":"label","label":"Region name","type":"text"},
     ],
     props: [
+      ["radius","number","16","Corner radius in pixels."],
+      ["showProgress","boolean","true","Timer bar."],
+      ["showDescription","boolean","true","Descriptions."],
+      ["triggerLabel","string","Show a toast","Demo button."],
       ['toasts', 'ToastItem[]', '—', 'Controlled list, oldest first: { id, title, description?, kind?, duration?, action? }. kind: success | error | info | warning (errors are announced with role=alert). action: { label, onClick? }. Omit for the built-in demo.'],
       ['onDismiss', '(id: string) => void', '—', 'Called when a toast closes (close button, Escape, swipe, timer or action). Remove it from your list here.'],
       ['onAction', '(toast: ToastItem) => void', '—', 'Called when a toast’s action button is pressed; the toast then closes.'],
@@ -314,8 +324,8 @@ const defs: Record<string, Def> = {
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F4F2F8' : '#09080d' }}>
-        <div className="w-full max-w-[720px]"><ToastStack key={String(v.inline) + v.position} {...v} /></div>
+      <div className="grid grid-cols-1 h-full min-h-[520px] w-full place-items-center p-3 sm:p-6">
+        <div className="w-full max-w-[720px]"><ToastStack key={String(v.inline) + v.position + v.duration + v.max} {...v} /></div>
       </div>
     ),
     usage: (v, d) => `import { useState } from 'react';
@@ -4692,7 +4702,7 @@ const withUseClient = (code: string) => (/^['"]use client['"]/.test(code) ? code
 export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from '../$1/$1'");
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
-const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","horizontal-showcase","waitlist-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","kanban-board","chart-reveal","step-form","upload-dropzone","toast-stack","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
+const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","horizontal-showcase","waitlist-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
