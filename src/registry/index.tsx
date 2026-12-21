@@ -382,14 +382,22 @@ function App() {
 />`,
   },
   'step-form': {
-    defaults: { theme: 'dark', accent: '#FF7A5C', title: 'Create your workspace', review: true, submitLabel: 'Submit' },
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { "radius":16,"nextLabel":"Next","backLabel":"Back","reviewTitle":"Review","successTitle":"You are all set","successText":"Thanks. We have everything we need.", theme: 'dark', accent: '#FF7A5C', title: 'Create your workspace', review: true, submitLabel: 'Submit' },
     controls: [
+      ...sectionCommon,
       { prop: 'title', type: 'text', label: 'Title' },
       { prop: 'submitLabel', type: 'text', label: 'Submit label' },
       { prop: 'review', type: 'toggle', label: 'Review step' },
-      ...sectionCommon,
+      {"prop":"radius","label":"Corner radius","type":"range","min":0,"max":32,"step":1},
+      {"prop":"nextLabel","label":"Next button","type":"text"},
+      {"prop":"backLabel","label":"Back button","type":"text"},
+      {"prop":"reviewTitle","label":"Review heading","type":"text"},
+      {"prop":"successTitle","label":"Success heading","type":"text"},
+      {"prop":"successText","label":"Success message","type":"text"},
     ],
     props: [
+      ["radius","number","16","Corner radius in pixels."],
       ['steps', 'FormStep[]', 'sample sign-up', '{ title, description?, fields: StepField[] }. A field is { name, label, type?, required?, options?, placeholder?, hint?, minLength?, autoComplete?, validate? }; type is text, email, password, textarea, select or checkbox. validate(value, values) returns an error message or nothing. The built-in steps are sample data.'],
       ['onSubmit', '(values) => void | Promise', '—', 'Gets every value by field name. Return a promise to show a spinner; throw an Error to show its message. Without it the form only pretends (labelled Sample form).'],
       ['defaultValues', 'Record<string, string | boolean>', '{}', 'Starting values by field name.'],
@@ -405,7 +413,7 @@ function App() {
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[640px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F4F3FA' : '#0b0a18' }}>
+      <div className="grid grid-cols-1 h-full min-h-[640px] w-full place-items-center p-3 sm:p-6">
         <StepForm {...v} />
       </div>
     ),
