@@ -2368,7 +2368,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#2563EB","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
+    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2397,7 +2397,7 @@ const commands = [
       ['rows', '{ feature, values }[]', '7 rows', 'One value per column: true shows a tick, false a dash, text shows as is.'],
       ['ctaLabel', 'string', "'Start free'", 'Button under your column. Empty hides it.'],
       ['ctaHref', 'string', "'#'", 'Where the button goes.'],
-      ...themeRowsWith('#2563EB', 'light'),
+      ...themeRowsWith('#BBED97', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2405,7 +2405,7 @@ const commands = [
         <ComparisonTable {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#2563EB","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
+    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
   },
   'contact-section': {
     section: true,
