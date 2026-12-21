@@ -1,0 +1,192 @@
+const styles = `.grotto-404 {
+  container-type: inline-size;
+  --bg: var(--cg-bg, #fff);
+  --fg: var(--cg-fg, #101011);
+  --sub: var(--cg-muted, #54545a);
+  --line: var(--cg-border, #ddd);
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  width: 100%;
+}
+.grotto-404[data-theme='dark'] {
+  --bg: var(--cg-bg, #030d13);
+  --fg: var(--cg-fg, #fafafa);
+  --sub: var(--cg-muted, #bdbdc4);
+  --line: var(--cg-border, #353535);
+}
+.grotto-404 * {
+  box-sizing: border-box;
+}
+.grotto-404 .layout {
+  min-height: var(--height);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 6%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.grotto-404 h1 {
+  font: 550 clamp(38px, 6.4cqw, 89px)/1.03 var(--cg-font-display, system-ui);
+  letter-spacing: -0.066em;
+  margin: 14px 0;
+  text-wrap: balance;
+}
+.grotto-404 p {
+  margin: 14px auto 22px;
+  max-width: 40ch;
+  color: var(--sub);
+  font-size: clamp(15px, 1.8cqw, 19px);
+}
+.grotto-404 small {
+  font: 12px monospace;
+  letter-spacing: 0.14em;
+}
+.grotto-404 .home {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 550;
+  margin-top: 14px;
+}
+.grotto-404 .home span {
+  transition: transform 0.22s;
+}
+.grotto-404 .home:hover span {
+  transform: translateX(-4px);
+}
+.grotto-404 a:focus-visible {
+  outline: 3px solid var(--cg-focus, var(--a));
+  outline-offset: 4px;
+}
+.grotto-404 .layout {
+  padding-block: 160px;
+}
+.grotto-404 .cave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.grotto-404 .blink {
+  animation: grotto-flicker calc(var(--cycle) / 4) ease-in-out infinite alternate;
+}
+@keyframes grotto-flicker {
+  from {
+    opacity: 0.14;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.grotto-404 h1 {
+  font-weight: 500;
+}
+.grotto-404[data-still] * {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grotto-404 * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+`;
+export default function Grotto404({
+  theme = 'dark',
+  accent = '#73eee2',
+  title = 'Off the trail.',
+  message = 'We couldn’t find this page. Follow the lights back to familiar ground.',
+  button = 'Back to home',
+  href = '/',
+  lights = 170,
+  height = 620,
+  showCode = true,
+  animate = true,
+  speed = 12,
+  className = '',
+}) {
+  return (
+    <section
+      className={'grotto-404 ' + className}
+      data-theme={theme}
+      data-still={!animate || undefined}
+      style={{
+        '--a': 'var(--cg-accent,' + accent + ')',
+        '--height': height + 'px',
+        '--cycle': speed + 's',
+      }}
+    >
+      <style>{styles}</style>
+      <div className="layout relative isolate overflow-hidden">
+        <svg className="cave" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 38 }, (_, i) => (
+            <path
+              key={i}
+              d={
+                'M' +
+                (i * 29 - 50) +
+                ' 0l' +
+                (24 + (i % 5) * 6) +
+                ' ' +
+                (30 + Math.abs(i - 18) * 6 + ((i * 59) % 90)) +
+                ' 36 -240Z'
+              }
+              fill="var(--a)"
+              opacity=".045"
+            />
+          ))}
+          {Array.from({ length: lights }, (_, i) => {
+            const x = (i * 439) % 1010,
+              y = ((i * i * 31) % 134) + Math.abs(500 - x) * 0.12;
+            return (
+              <g
+                key={i}
+                transform={'translate(' + x + ' ' + y + ')'}
+                className="blink"
+                style={{ animationDelay: -i * 0.32 + 's' }}
+                fill="var(--a)"
+              >
+                <circle r={(i % 6) + 3} opacity=".08" />
+                <circle r={(i % 4) * 0.47 + 0.5} />
+                <path d={'M0 0v' + (i % 27)} stroke="var(--a)" opacity=".28" />
+              </g>
+            );
+          })}
+          {Array.from({ length: 180 }, (_, i) => (
+            <path
+              key={i}
+              d={'M' + ((i * 311) % 1000) + ' ' + (510 + ((i * 79) % 140)) + 'h' + (4 + (i % 40))}
+              stroke="var(--a)"
+              opacity={0.25 - (i % 14) * 0.015}
+            />
+          ))}
+        </svg>
+        <div>
+          {showCode && <small>404</small>}
+          <h1>{title}</h1>
+          {message && <p>{message}</p>}
+          {button && (
+            <a className="home" href={href}>
+              <span aria-hidden="true">←</span>
+              {button}
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
