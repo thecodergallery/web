@@ -105,6 +105,8 @@ function sampleUpload(file, { onProgress, signal }) {
 
 /** @param {Record<string, any>} props */
 export default function UploadDropzone({
+  radius = 16,
+  zoneHeight = 200,
   accept = 'image/*,.pdf',
   maxSize = 5 * 1024 * 1024,
   maxFiles = 6,
@@ -117,7 +119,7 @@ export default function UploadDropzone({
   disabled = false,
   theme = 'dark',
   accent = '#3EE0A1',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -323,7 +325,7 @@ export default function UploadDropzone({
       .join(' · ');
   const hintId = uid + '-hint';
   const demo = !onUpload;
-  const vars = { '--drop-accent-prop': accent };
+  const vars = { '--drop-radius': Math.max(0, radius) + 'px', '--drop-height': Math.max(100, zoneHeight) + 'px', '--drop-accent-prop': accent };
 
   const statusText = (it) =>
     it.status === 'uploading'

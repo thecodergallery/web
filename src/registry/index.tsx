@@ -336,15 +336,23 @@ function App() {
 }`,
   },
   'upload-dropzone': {
-    defaults: { theme: 'dark', accent: '#3EE0A1', accept: 'image/*,.pdf', maxFiles: 6, multiple: true, title: 'Drop files here or browse' },
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { "radius":16,"zoneHeight":200,"maxSizeMB":5,"listLabel":"Files","disabled":false, theme: 'dark', accent: '#3EE0A1', accept: 'image/*,.pdf', maxFiles: 6, multiple: true, title: 'Drop files here or browse' },
     controls: [
+      ...sectionCommon,
       { prop: 'title', type: 'text', label: 'Title' },
       { prop: 'accept', type: 'text', label: 'Accept' },
       { prop: 'maxFiles', type: 'range', label: 'Max files', min: 1, max: 20, step: 1 },
       { prop: 'multiple', type: 'toggle', label: 'Multiple files' },
-      ...sectionCommon,
+      {"prop":"radius","label":"Corner radius","type":"range","min":0,"max":32,"step":1},
+      {"prop":"zoneHeight","label":"Drop area height","type":"range","min":140,"max":380,"step":10},
+      {"prop":"maxSizeMB","label":"File limit (MB, 0 = unlimited)","type":"range","min":0,"max":100,"step":1},
+      {"prop":"listLabel","label":"File list name","type":"text"},
+      {"prop":"disabled","label":"Disabled","type":"toggle"},
     ],
     props: [
+      ["radius","number","16","Corner radius in pixels."],
+      ["zoneHeight","number","200","Drop area height in pixels."],
       ['accept', 'string', "'image/*,.pdf'", 'Same syntax as the input accept attribute. Empty accepts anything. Wrong types are listed with a readable error.'],
       ['maxSize', 'number', '5 MB', 'Largest file in bytes. 0 means no limit.'],
       ['maxFiles', 'number', '6', 'Most files kept at once. Extra files are listed as not added.'],
@@ -359,13 +367,13 @@ function App() {
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F2F5F3' : '#0a0f0d' }}>
-        <UploadDropzone {...v} />
+      <div className="grid grid-cols-1 h-full min-h-[520px] w-full place-items-center p-3 sm:p-6">
+        <UploadDropzone {...v} maxSize={v.maxSizeMB * 1048576} />
       </div>
     ),
     usage: (v, d) => `import UploadDropzone from './UploadDropzone';
 
-<UploadDropzone${changed(v, d)}
+<UploadDropzone${changed({...v, maxSize:v.maxSizeMB*1048576}, {...d, maxSize:d.maxSizeMB*1048576}, ['maxSizeMB'])}
   onUpload={(file, { onProgress, signal }) =>
     new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
