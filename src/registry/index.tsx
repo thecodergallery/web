@@ -473,13 +473,21 @@ const steps = [
 />`,
   },
   'kanban-board': {
-    defaults: { theme: 'dark', accent: '#93C79C', title: 'Sprint board', listHeight: 460 },
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { "radius":16,"showNotes":true,"showTags":true,"note":"Sample cards", theme: 'dark', accent: '#93C79C', title: 'Sprint board', listHeight: 460 },
     controls: [
+      ...sectionCommon,
       { prop: 'title', type: 'text', label: 'Board name' },
       { prop: 'listHeight', type: 'range', label: 'Column height', min: 200, max: 640, step: 20 },
-      ...sectionCommon,
+      {"prop":"radius","label":"Corner radius","type":"range","min":0,"max":32,"step":1},
+      {"prop":"showNotes","label":"Card notes","type":"toggle"},
+      {"prop":"showTags","label":"Card tags","type":"toggle"},
+      {"prop":"note","label":"Header badge","type":"text"},
     ],
     props: [
+      ["radius","number","16","Corner radius in pixels."],
+      ["showNotes","boolean","true","Card notes."],
+      ["showTags","boolean","true","Card tags."],
       ['columns', 'KanbanColumn[]', '—', 'Controlled columns: { id, title, cards: { id, title, note?, tag? }[] }. Use with onChange.'],
       ['defaultColumns', 'KanbanColumn[]', 'sample cards', 'Starting columns when uncontrolled. The built-in cards are labelled "Sample cards".'],
       ['onChange', '(columns: KanbanColumn[]) => void', '—', 'Called with the new columns after a card is dropped in a new place.'],
@@ -490,7 +498,7 @@ const steps = [
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#ECEBE2' : '#0a0f0c' }}>
+      <div className="grid grid-cols-1 h-full min-h-[560px] w-full place-items-center p-3 sm:p-6">
         <div className="w-full max-w-[1180px]"><KanbanBoard {...v} /></div>
       </div>
     ),

@@ -81,6 +81,9 @@ const Grip = () => (
 
 /** @param {Record<string, any>} props */
 export default function KanbanBoard({
+  radius = 16,
+  showNotes = true,
+  showTags = true,
   columns,
   defaultColumns,
   onChange,
@@ -89,7 +92,7 @@ export default function KanbanBoard({
   listHeight = 460,
   theme = 'dark',
   accent = '#93C79C',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -481,7 +484,7 @@ export default function KanbanBoard({
   const keyHeld = held?.mode === 'key' ? held.id : '';
   const boardTitle = title ?? (sample ? 'Sprint board' : 'Board');
   const noteText = note ?? (sample ? 'Sample cards' : '');
-  const vars = { '--kb-accent-prop': accent, '--kb-list-h': Math.max(160, listHeight) + 'px' };
+  const vars = { '--kb-radius': Math.max(0, radius) + 'px', '--kb-accent-prop': accent, '--kb-list-h': Math.max(160, listHeight) + 'px' };
   const placeholder = (
     <li key="__ph" className="cg-kanban__ph" aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />
   );
@@ -545,8 +548,8 @@ export default function KanbanBoard({
                   </span>
                   <span className="cg-kanban__body">
                     <span className="cg-kanban__card-title">{card.title}</span>
-                    {card.note && <span className="cg-kanban__card-note">{card.note}</span>}
-                    {card.tag && <span className="cg-kanban__tag">{card.tag}</span>}
+                    {showNotes && card.note && <span className="cg-kanban__card-note">{card.note}</span>}
+                    {showTags && card.tag && <span className="cg-kanban__tag">{card.tag}</span>}
                   </span>
                 </button>
               </li>,
@@ -597,8 +600,8 @@ export default function KanbanBoard({
             </span>
             <span className="cg-kanban__body">
               <span className="cg-kanban__card-title">{ghost.card.title}</span>
-              {ghost.card.note && <span className="cg-kanban__card-note">{ghost.card.note}</span>}
-              {ghost.card.tag && <span className="cg-kanban__tag">{ghost.card.tag}</span>}
+              {showNotes && ghost.card.note && <span className="cg-kanban__card-note">{ghost.card.note}</span>}
+              {showTags && ghost.card.tag && <span className="cg-kanban__tag">{ghost.card.tag}</span>}
             </span>
           </span>
         </div>
