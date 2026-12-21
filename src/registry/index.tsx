@@ -33,6 +33,7 @@ import FlowField from './components/FlowField.jsx';
 import MaskRevealText from './components/MaskRevealText.jsx';
 import ProximityType from './components/ProximityType.jsx';
 import KanbanBoard from './components/KanbanBoard.jsx';
+import EventHorizon404 from './components/EventHorizon404.jsx';
 import ChartReveal from './components/ChartReveal.jsx';
 import StepForm from './components/StepForm.jsx';
 import UploadDropzone from './components/UploadDropzone.jsx';
@@ -1496,6 +1497,12 @@ const steps = [
   {/* your screen: any elements with matching data-tour keys */}
   <AppScreen />
 </ProductTour>`,
+  },
+  'event-horizon-404': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"dark","accent":"#ffbf74","title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ffbf74","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><EventHorizon404 {...v}/>,
+    usage:(v,d)=>sectionExample('EventHorizon404',v,d),
   },
   'poll-card': {
     defaults: { demoState: 'idle', closed: false, locale: 'en-US', theme: 'dark', accent: '#9B4DCA', decoration: 'default' },
