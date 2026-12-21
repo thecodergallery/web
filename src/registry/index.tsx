@@ -2216,7 +2216,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#2563EB","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
+    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2240,11 +2240,11 @@ const commands = [
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['entries', '{ date, title, text? }[]', '5 steps', 'The steps, top to bottom.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
-      ...themeRowsWith('#2563EB', 'dark'),
+      ...themeRowsWith('#BFACFF', 'dark'),
       common,
     ],
     preview: (v) => <TimelineDemo key={JSON.stringify([v.reverse, v.showDates, v.showDetails])} {...v} />,
-    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#2563EB","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
+    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
   },
   'logo-marquee': {
     section: true,

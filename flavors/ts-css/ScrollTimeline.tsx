@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import './ScrollTimeline.css';
 
-export type TimelineEntry = { date: string, title: string, text?: string };
+export type TimelineEntry = { date: string; title: string; text?: string };
 
 /**
  * ScrollTimeline — a roadmap, changelog or "how it works" section. A line
@@ -36,15 +36,35 @@ export default function ScrollTimeline({
   title = 'From first idea to a product people love.',
   text = 'Where we have been, and where we are going next.',
   entries = [
-    { date: 'Jan 2026', title: 'The first sketch', text: 'Three of us, one spare room and a whiteboard full of arrows.' },
-    { date: 'Apr 2026', title: 'Private beta', text: 'Forty teams tried it. They broke everything, and we fixed it.' },
-    { date: 'Jul 2026', title: 'Public launch', text: 'Opened the doors. Ten thousand people signed up in the first week.' },
-    { date: 'Oct 2026', title: 'Teams and roles', text: 'Shared workspaces, permissions and an audit log for bigger companies.' },
-    { date: 'Next', title: 'Offline mode', text: 'Work on a plane, sync when you land. Coming early next year.' },
+    {
+      date: 'Jan 2026',
+      title: 'The first sketch',
+      text: 'Three of us, one spare room and a whiteboard full of arrows.',
+    },
+    {
+      date: 'Apr 2026',
+      title: 'Private beta',
+      text: 'Forty teams tried it. They broke everything, and we fixed it.',
+    },
+    {
+      date: 'Jul 2026',
+      title: 'Public launch',
+      text: 'Opened the doors. Ten thousand people signed up in the first week.',
+    },
+    {
+      date: 'Oct 2026',
+      title: 'Teams and roles',
+      text: 'Shared workspaces, permissions and an audit log for bigger companies.',
+    },
+    {
+      date: 'Next',
+      title: 'Offline mode',
+      text: 'Work on a plane, sync when you land. Coming early next year.',
+    },
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#2563EB',
+  accent = '#BFACFF',
   trigger = 60,
   showDates = true,
   showDetails = true,
@@ -63,10 +83,12 @@ export default function ScrollTimeline({
     let raf = 0;
     const update = () => {
       raf = 0;
-      const box = !(scroller instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
+      const box = !(scroller instanceof HTMLElement)
+        ? { top: 0, height: window.innerHeight }
+        : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
       // The trigger is a percentage of the scroll viewport.
-      const tip = box.top + box.height * trigger / 100 - r.top;
+      const tip = box.top + (box.height * trigger) / 100 - r.top;
       const p = Math.min(1, Math.max(0, tip / r.height));
       list.style.setProperty('--st-p', p.toFixed(4));
       const dots = list.querySelectorAll<HTMLElement>('[data-st-dot]');
@@ -91,23 +113,72 @@ export default function ScrollTimeline({
   }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
 
   return (
-    <section className={`scroll-timeline ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--st-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section
+      className={`scroll-timeline ${className}`}
+      data-theme={theme}
+      style={
+        {
+          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          '--st-accent': `var(--cg-accent, ${accent})`,
+        } as CSSProperties
+      }
+    >
       <div className="scroll-timeline__inner">
         <header className="scroll-timeline__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="scroll-timeline__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="scroll-timeline__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              className="scroll-timeline__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            className="scroll-timeline__title"
+          >
+            {title}
+          </h2>
           {text && <p className="scroll-timeline__text">{text}</p>}
+          {showProgress && (
+            <div className="scroll-timeline__count">
+              {String(lit).padStart(2, '0')} <small>/ {String(entries.length).padStart(2, '0')}</small>
+            </div>
+          )}
         </header>
         <ol ref={listRef} className="scroll-timeline__list">
-          <li style={{visibility:showProgress?"visible":"hidden"}} className="scroll-timeline__rail" aria-hidden="true">
+          <li
+            style={{ visibility: showProgress ? 'visible' : 'hidden' }}
+            className="scroll-timeline__rail"
+            aria-hidden="true"
+          >
             <i />
           </li>
           {entries.map((e, i) => (
-            <li key={i} className="scroll-timeline__entry" data-on={i < lit || undefined} data-side={i % 2 ? 'right' : 'left'}>
-              <span className="scroll-timeline__dot" data-st-dot aria-hidden="true" />
+            <li
+              key={i}
+              className="scroll-timeline__entry"
+              data-on={i < lit || undefined}
+              data-side={i % 2 ? 'right' : 'left'}
+            >
+              <span className="scroll-timeline__dot" data-st-dot aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <div className="scroll-timeline__card">
-                {showDates && (<time style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="scroll-timeline__date">{e.date}</time>)}
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="scroll-timeline__entry-title">{e.title}</h3>
+                {showDates && (
+                  <time
+                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    className="scroll-timeline__date"
+                  >
+                    {e.date}
+                  </time>
+                )}
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                  className="scroll-timeline__entry-title"
+                >
+                  {e.title}
+                </h3>
                 {showDetails && e.text && <p className="scroll-timeline__entry-text">{e.text}</p>}
               </div>
             </li>

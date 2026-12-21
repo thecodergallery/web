@@ -1,25 +1,175 @@
 import { useEffect, useRef, useState } from 'react';
+const styles = `.scroll-timeline {
+  --paper: var(--cg-bg, #fff);
+  --ink: var(--cg-fg, #101010);
+  --muted: var(--cg-muted, #595959);
+  --line: var(--cg-border, #ddd);
+  --a: var(--st-accent);
+  --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.scroll-timeline[data-theme='dark'] {
+  --paper: var(--cg-bg, #0b0b0b);
+  --ink: var(--cg-fg, #fafafa);
+  --muted: var(--cg-muted, #aaa);
+  --line: var(--cg-border, #333);
+}
+.scroll-timeline * {
+  box-sizing: border-box;
+}
+.scroll-timeline :where(h2, h3, blockquote, figure, p, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+.scroll-timeline :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.scroll-timeline :focus-visible {
+  outline: 2px solid var(--cg-focus, var(--ink));
+  outline-offset: -2px;
+}
+.scroll-timeline__inner {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(20px, 4cqw, 60px);
+}
+.scroll-timeline h2 {
+  font-family: var(--cg-font-display, inherit);
+  font-weight: 650;
+  font-size: clamp(32px, 5.2cqw, 68px);
+  letter-spacing: -0.058em;
+  line-height: 1.02;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.scroll-timeline header p {
+  color: var(--muted);
+  max-width: 55ch;
+  margin-top: 16px;
+}
+.scroll-timeline__eyebrow,
+.scroll-timeline .fs-imprint,
+.scroll-timeline header strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font: 600 11px/1.4 monospace;
+  margin-bottom: 20px;
+}
+.scroll-timeline__eyebrow:before,
+.scroll-timeline .fs-imprint:before,
+.scroll-timeline header strong:before {
+  content: '';
+  width: 18px;
+  height: 10px;
+  background: var(--a);
+}
 
-const STYLES = `[data-scroll-timeline]{--st-bg:var(--cg-bg, #0a0a0a);--st-fg:var(--cg-fg, #f5f5f5);--st-muted:var(--cg-muted, #a3a3a3);--st-line:var(--cg-border, #262626);--st-card:var(--cg-card, #0a0a0a)}
-[data-scroll-timeline][data-theme=light]{--st-bg:var(--cg-bg, #ffffff);--st-fg:var(--cg-fg, #0a0a0a);--st-muted:var(--cg-muted, #525252);--st-line:var(--cg-border, #e5e5e5);--st-card:var(--cg-card, #ffffff)}
-[data-st-list]{--st-x:11px;--st-p:0}
-[data-st-fill]{transform:scaleY(var(--st-p));transform-origin:top}
-[data-st-entry]{box-sizing:border-box;padding-left:calc(var(--st-x) + 28px)}
-[data-st-dot]{transition:background-color .35s,border-color .35s,transform .35s cubic-bezier(.3,.7,.4,1.5)}
-[data-st-entry][data-on] [data-st-dot]{border-color:var(--st-accent);background:var(--st-accent);transform:scale(1.2)}
-[data-st-card]{opacity:1;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.3,.7,.2,1),border-color .4s}
-[data-st-entry][data-on] [data-st-card]{opacity:1;transform:none}
-[data-st-entry]:last-child[data-on] [data-st-card]{border-color:var(--st-accent)}
-[data-st-entry][data-on] [data-st-date]{color:var(--cg-accent-text,color-mix(in srgb,var(--st-fg) 68%,var(--st-accent)))}
-@container (min-width:760px){[data-st-list]{--st-x:50%}[data-st-entry]{width:50%;padding:0 44px 0 0}[data-st-entry][data-side=right]{margin-left:50%;padding:0 0 0 44px}[data-st-dot]{left:100%}[data-st-entry][data-side=right] [data-st-dot]{left:0}[data-st-entry][data-side=left] [data-st-card]{text-align:right}}
-@media (prefers-reduced-motion:reduce){[data-st-card],[data-st-dot]{transition:none}}`;
+.scroll-timeline__inner {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 7cqw;
+}
+.scroll-timeline__head {
+  position: sticky;
+  top: 36px;
+  align-self: start;
+}
+.scroll-timeline__count {
+  font: bold 48px monospace;
+  margin-top: 32px;
+}
+.scroll-timeline__count small {
+  font: 16px monospace;
+  color: var(--muted);
+}
+.scroll-timeline__list {
+  position: relative;
+  list-style: none;
+}
+.scroll-timeline__rail {
+  position: absolute;
+  left: 19px;
+  inset-block: 0;
+  width: 2px;
+  background: var(--line);
+}
+.scroll-timeline__rail i {
+  display: block;
+  height: 100%;
+  background: var(--a);
+  transform-origin: top;
+  transform: scaleY(var(--st-p, 0));
+}
+.scroll-timeline__entry {
+  position: relative;
+  display: flex;
+  gap: 2.5cqw;
+  min-height: 225px;
+}
+.scroll-timeline__dot {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 100%;
+  font: 14px monospace;
+}
+.scroll-timeline__entry[data-on] .scroll-timeline__dot {
+  background: var(--a);
+  color: #111;
+  border-color: transparent;
+}
+.scroll-timeline__card {
+  flex: 1;
+  padding: 10px 0 38px;
+  border-top: 1px solid var(--line);
+}
+.scroll-timeline__date {
+  font: 13px monospace;
+}
+.scroll-timeline__entry-text {
+  color: var(--muted);
+}
+.scroll-timeline .scroll-timeline__entry-title {
+  font-size: clamp(23px, 3cqw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin: 14px 0;
+}
+@container (max-width:680px) {
+  .scroll-timeline__inner {
+    display: block;
+  }
+  .scroll-timeline__head {
+    position: static;
+    margin-bottom: 40px;
+  }
+  .scroll-timeline__count {
+    font-size: 28px;
+  }
+}
+`;
 
 /**
  * ScrollTimeline — a roadmap, changelog or "how it works" section. A line
  * draws itself down the page as you scroll and lights up each step as it
  * reaches it. Steps sit on both sides of the line on wide screens and on
  * one side on phones (it sizes itself to its own width). Dark or light
- * theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * theme, flat colours. Zero dependencies.
  */
 
 export default function ScrollTimeline({
@@ -32,7 +182,11 @@ export default function ScrollTimeline({
       title: 'The first sketch',
       text: 'Three of us, one spare room and a whiteboard full of arrows.',
     },
-    { date: 'Apr 2026', title: 'Private beta', text: 'Forty teams tried it. They broke everything, and we fixed it.' },
+    {
+      date: 'Apr 2026',
+      title: 'Private beta',
+      text: 'Forty teams tried it. They broke everything, and we fixed it.',
+    },
     {
       date: 'Jul 2026',
       title: 'Public launch',
@@ -43,11 +197,15 @@ export default function ScrollTimeline({
       title: 'Teams and roles',
       text: 'Shared workspaces, permissions and an audit log for bigger companies.',
     },
-    { date: 'Next', title: 'Offline mode', text: 'Work on a plane, sync when you land. Coming early next year.' },
+    {
+      date: 'Next',
+      title: 'Offline mode',
+      text: 'Work on a plane, sync when you land. Coming early next year.',
+    },
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#2563EB',
+  accent = '#BFACFF',
   trigger = 60,
   showDates = true,
   showDetails = true,
@@ -97,81 +255,71 @@ export default function ScrollTimeline({
 
   return (
     <section
-      data-scroll-timeline=""
-      className={`bg-[var(--st-bg)] text-[color:var(--st-fg)] [container-type:inline-size] ${className}`}
+      className={`scroll-timeline ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--st-accent': `var(--cg-accent, ${accent})` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+        '--st-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
-      <style>{STYLES}</style>
-      <div className="mx-auto max-w-[1080px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
-        <header className="mx-auto flex max-w-[680px] flex-col items-center text-center">
+      <style>{styles}</style>
+      <div className="scroll-timeline__inner relative mx-auto w-full">
+        <header className="scroll-timeline__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--st-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--st-accent)]"
+              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              className="scroll-timeline__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
-            className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            className="scroll-timeline__title"
           >
             {title}
           </h2>
-          {text && (
-            <p className="mt-4 text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--st-muted)]">
-              {text}
-            </p>
+          {text && <p className="scroll-timeline__text">{text}</p>}
+          {showProgress && (
+            <div className="scroll-timeline__count">
+              {String(lit).padStart(2, '0')} <small>/ {String(entries.length).padStart(2, '0')}</small>
+            </div>
           )}
         </header>
-        <ol
-          ref={listRef}
-          data-st-list
-          className="relative m-0 mt-[clamp(48px,7cqi,88px)] grid list-none gap-[clamp(28px,4cqi,44px)] p-0"
-        >
+        <ol ref={listRef} className="scroll-timeline__list">
           <li
             style={{ visibility: showProgress ? 'visible' : 'hidden' }}
-            className="absolute bottom-0 left-[var(--st-x)] top-0 -ml-px w-0.5 rounded-sm bg-[var(--st-line)]"
+            className="scroll-timeline__rail"
             aria-hidden="true"
           >
-            <i data-st-fill className="absolute inset-0 rounded-sm bg-[var(--st-accent)]" />
+            <i />
           </li>
           {entries.map((e, i) => (
             <li
               key={i}
-              data-st-entry
-              className="relative"
+              className="scroll-timeline__entry"
               data-on={i < lit || undefined}
               data-side={i % 2 ? 'right' : 'left'}
             >
-              <span
-                data-st-dot
-                className="absolute left-[var(--st-x)] top-[26px] -ml-[7px] -mt-[7px] h-3.5 w-3.5 rounded-full border-2 border-[color:var(--st-line)] bg-[var(--st-bg)]"
-                aria-hidden="true"
-              />
-              <div
-                data-st-card
-                className="rounded-[10px] border border-[color:var(--st-line)] bg-[var(--st-card)] px-6 pb-[22px] pt-5"
-              >
+              <span className="scroll-timeline__dot" data-st-dot aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="scroll-timeline__card">
                 {showDates && (
                   <time
-                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                    data-st-date
-                    className="font-mono text-xs uppercase tracking-[0.08em] text-[color:var(--st-muted)]"
+                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    className="scroll-timeline__date"
                   >
                     {e.date}
                   </time>
                 )}
                 <h3
-                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
-                  className="mt-2 text-xl font-semibold tracking-[-0.015em]"
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                  className="scroll-timeline__entry-title"
                 >
                   {e.title}
                 </h3>
-                {showDetails && e.text && (
-                  <p className="mt-2 text-[15px] leading-[1.55] text-[color:var(--st-muted)]">{e.text}</p>
-                )}
+                {showDetails && e.text && <p className="scroll-timeline__entry-text">{e.text}</p>}
               </div>
             </li>
           ))}
