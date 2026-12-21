@@ -38,6 +38,7 @@ import Grotto404 from './components/Grotto404.jsx';
 import LensReveal from './components/LensReveal.jsx';
 import LightRays from './components/LightRays.jsx';
 import FlowField from './components/FlowField.jsx';
+import Directory404 from './components/Directory404.jsx';
 import MaskRevealText from './components/MaskRevealText.jsx';
 import ProximityType from './components/ProximityType.jsx';
 import KanbanBoard from './components/KanbanBoard.jsx';
@@ -1407,6 +1408,12 @@ export function Board() {
     { kind: 'type', title: 'Display type', x: 560, y: 80 },
   ]}
 />`,
+  },
+  'directory-404': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"dark","accent":"#ff985e","title":"Page missing.","message":"This address may have changed. Try one of these destinations.","button":"Back to home","href":"/","path":"/journal/field-notes","height":620,"showCode":true,"browse":"/components","docs":"/components/introduction","journal":"/blog/","contact":"/links"},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"path","label":"Requested path","type":"text"},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"browse","label":"Browse URL","type":"text"},{"prop":"docs","label":"Docs URL","type":"text"},{"prop":"journal","label":"Journal URL","type":"text"},{"prop":"contact","label":"Links URL","type":"text"}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ff985e","Accent for the error page."],["title","string","Page missing.","Heading for the error page."],["message","string","This address may have changed. Try one of these destinations.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["path","string","/journal/field-notes","Requested path for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["browse","string","/components","Browse URL for the error page."],["docs","string","/components/introduction","Docs URL for the error page."],["journal","string","/blog/","Journal URL for the error page."],["contact","string","/links","Links URL for the error page."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><Directory404 {...v}/>,
+    usage:(v,d)=>sectionExample('Directory404',v,d),
   },
   'onboarding-checklist': {
     defaults: { title: 'Set up your workspace', dismissible: 'complete', completeOnAction: true, theme: 'dark', accent: '#FFDD33', decoration: 'default' },
