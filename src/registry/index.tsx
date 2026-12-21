@@ -26,6 +26,7 @@ import StatusBoard from './components/StatusBoard.jsx';
 import UsagePricing from '../../flavors/ts-css/UsagePricing';
 import WaitlistHero, { WAITLIST_PRESETS } from './components/WaitlistHero.jsx';
 import Sidebar from './components/Sidebar.jsx';
+import Eclipse404 from './components/Eclipse404.jsx';
 import SignalMap from './components/SignalMap.jsx';
 import MorphingDock from './components/MorphingDock.jsx';
 import LensBars from './components/LensBars.jsx';
@@ -979,6 +980,12 @@ export function Board() {
     { id: 'i1', title: 'Slow API responses', impact: 'degraded', start: '2026-12-16T08:12:00Z', services: ['api'], state: 'Monitoring' },
   ]}
 />`,
+  },
+  'eclipse-404': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"light","accent":"#ff8450","title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the error page."],["accent","string","#ff8450","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><Eclipse404 {...v}/>,
+    usage:(v,d)=>sectionExample('Eclipse404',v,d),
   },
   'globe-reach': {
     section: true,
