@@ -15,7 +15,7 @@
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--chrev-border);
-  border-radius: 20px;
+  border-radius: var(--chrev-radius);
   background: var(--chrev-bg);
   color: var(--chrev-fg);
   box-shadow: var(--chrev-shadow);
@@ -23,25 +23,25 @@
   text-align: left;
 }
 .cg-chrev[data-theme='dark'] {
-  --chrev-bg: var(--cg-card, #0a1622);
-  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #e6f0f8));
-  --chrev-muted: var(--cg-muted, #8fa3b5);
-  --chrev-border: var(--cg-border, #1b2c3c);
+  --chrev-bg: var(--cg-card, #101010);
+  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #fafafa));
+  --chrev-muted: var(--cg-muted, #adadad);
+  --chrev-border: var(--cg-border, #353535);
   --chrev-s1: var(--chrev-accent);
-  --chrev-s2: #f2c14e;
-  --chrev-s3: #ff8f7a;
-  --chrev-shadow: 0 30px 70px -42px rgb(0 0 0 / 0.85);
-  --chrev-glow: #f2c14e;
+  --chrev-s2: #bfbfbf;
+  --chrev-s3: #909090;
+  --chrev-shadow: 0 0 transparent;
+  --chrev-glow: #bfbfbf;
 }
 .cg-chrev[data-theme='light'] {
   --chrev-bg: var(--cg-card, #ffffff);
-  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #0d1b2a));
-  --chrev-muted: var(--cg-muted, #55687a);
-  --chrev-border: var(--cg-border, #dbe5ee);
+  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #141414));
+  --chrev-muted: var(--cg-muted, #606060);
+  --chrev-border: var(--cg-border, #dddddd);
   --chrev-s1: color-mix(in oklab, var(--chrev-accent) 62%, #001428);
-  --chrev-s2: #8a6100;
-  --chrev-s3: #b4402f;
-  --chrev-shadow: 0 30px 70px -46px rgb(10 40 70 / 0.35);
+  --chrev-s2: #515151;
+  --chrev-s3: #767676;
+  --chrev-shadow: 0 0 transparent;
   --chrev-glow: #f5b83d;
 }
 .cg-chrev::before {
@@ -50,9 +50,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background:
-    radial-gradient(60% 170px at 100% 0%, color-mix(in oklab, var(--chrev-glow) 16%, transparent), transparent 72%),
-    radial-gradient(70% 220px at 0% 100%, color-mix(in oklab, var(--chrev-accent) 14%, transparent), transparent 75%);
+
   pointer-events: none;
 }
 .cg-chrev[data-decoration='none']::before {
@@ -295,7 +293,7 @@
   border: 1px solid var(--chrev-border);
   border-radius: 10px;
   background: color-mix(in oklab, var(--chrev-bg) 92%, var(--chrev-fg));
-  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  box-shadow: none;
   color: var(--chrev-fg);
   font-size: 12px;
   line-height: 1.3;

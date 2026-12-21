@@ -437,17 +437,27 @@ const steps = [
     usage:(v,d)=>sectionExample('PinboardEditions',v,d),
   },
   'chart-reveal': {
-    defaults: { theme: 'dark', accent: '#4CB8FF', type: 'area', title: 'Monthly readers', height: 240 },
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { "radius":16,"showLegend":true,"showGrid":true,"seriesCount":3,"note":"Sample data", theme: 'dark', accent: '#4CB8FF', type: 'area', title: 'Monthly readers', height: 240 },
     controls: [
+      ...sectionCommon,
       { prop: 'type', type: 'select', label: 'Chart type', options: ['area', 'line', 'bar'] },
       { prop: 'title', type: 'text', label: 'Title' },
       { prop: 'height', type: 'range', label: 'Plot height', min: 160, max: 400, step: 20 },
-      ...sectionCommon,
+      {"prop":"radius","label":"Corner radius","type":"range","min":0,"max":32,"step":1},
+      {"prop":"showLegend","label":"Legend","type":"toggle"},
+      {"prop":"showGrid","label":"Grid lines","type":"toggle"},
+      {"prop":"seriesCount","label":"Series limit","type":"range","min":1,"max":3,"step":1},
+      {"prop":"note","label":"Header badge","type":"text"},
     ],
     props: [
+      ["radius","number","16","Corner radius in pixels."],
+      ["showLegend","boolean","true","Legend."],
+      ["showGrid","boolean","true","Grid lines."],
+      ["seriesCount","number","3","Series limit."],
       ['labels', 'string[]', 'sample months', 'One label per point, along the bottom.'],
       ['series', 'ChartSeries[]', 'sample data', 'Up to 3 series: { name, values: number[] }. Each series has its own line style and marker shape (solid + circle, dashed + square, dotted + diamond; bars: solid, hatched, outlined), so they never differ by colour alone. The built-in data is labelled "Sample data".'],
-      ['type', "'area' | 'line' | 'bar'", "'area'", 'Area fills the first series with a gradient.'],
+      ['type', "'area' | 'line' | 'bar'", "'area'", 'Area adds a flat tint below the first series.'],
       ['title', 'string', "'Monthly readers'", 'Chart title; also the caption of the data table.'],
       ['note', 'string', "'Sample data' with the sample, else —", 'Small pill next to the title, e.g. a source.'],
       ['format', '(value: number) => string', 'compact en-US (9.4K)', 'Formats every value: axis, readout, live region and table.'],
@@ -456,7 +466,7 @@ const steps = [
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#EEF4FA' : '#050c13' }}>
+      <div className="grid grid-cols-1 h-full min-h-[520px] w-full place-items-center p-3 sm:p-6">
         <div className="w-full max-w-[720px]"><ChartReveal {...v} /></div>
       </div>
     ),
