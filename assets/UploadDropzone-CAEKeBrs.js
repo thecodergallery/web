@@ -1,5 +1,4 @@
 var e=`import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import './UploadDropzone.css';
 
 /**
  * UploadDropzone — a mint-green drop area with a file list. Drop files or
@@ -8,6 +7,41 @@ import './UploadDropzone.css';
  * count with readable errors, and announces every change politely. Without
  * onUpload it runs a sample upload that never leaves the browser.
  */
+
+/** Every class is written out in full so Tailwind finds it. */
+const C = {
+  root: 'group/root relative box-border grid gap-3 w-full max-w-[640px] @container text-[color:var(--drop-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--drop-accent:var(--cg-accent,var(--drop-accent-prop,#3ee0a1))] [--drop-focus:var(--cg-focus,var(--drop-strong))] [--drop-ink:var(--cg-ink,#111111)] data-[theme=dark]:[--drop-bg:var(--cg-card,#101010)] data-[theme=dark]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--drop-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--drop-border:var(--cg-border,#353535)] data-[theme=dark]:[--drop-strong:var(--drop-accent)] data-[theme=dark]:[--drop-danger:#ff8f8f] data-[theme=dark]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_12%,var(--drop-bg))] data-[theme=light]:[--drop-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--drop-muted:var(--cg-muted,#606060)] data-[theme=light]:[--drop-border:var(--cg-border,#dddddd)] data-[theme=light]:[--drop-strong:color-mix(in_oklab,var(--drop-accent)_66%,#000)] data-[theme=light]:[--drop-danger:#c42b2b] data-[theme=light]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_10%,var(--drop-bg))]',
+  zone: "group/zone relative rounded-[var(--drop-radius)] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit]  before:opacity-50 before:pointer-events-none before:[transition:opacity_.3s_ease] data-[dragging]:before:opacity-100 group-data-[decoration=none]/root:before:hidden motion-reduce:before:[transition:none] forced-colors:before:hidden",
+  input: 'absolute w-px h-px -m-px p-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap border-0 opacity-0',
+  button:
+    'group/button relative box-border flex flex-col items-center justify-center gap-2 w-full min-h-[var(--drop-height)] py-7 px-5 border-[1.5px] border-dashed border-[color:color-mix(in_oklab,var(--drop-strong)_55%,var(--drop-border))] rounded-[var(--drop-radius)] bg-[color:color-mix(in_oklab,var(--drop-bg)_92%,transparent)] text-[color:var(--drop-fg)] [font:inherit] text-center cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--drop-strong)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--drop-focus)] disabled:cursor-not-allowed disabled:border-solid disabled:border-[color:var(--drop-border)] disabled:text-[color:var(--drop-muted)] group-data-[dragging]/zone:border-solid group-data-[dragging]/zone:border-[color:var(--drop-strong)] group-data-[dragging]/zone:bg-[color:color-mix(in_oklab,var(--drop-accent)_10%,var(--drop-bg))] motion-reduce:[transition:none] @max-[380px]:min-h-[170px] @max-[380px]:py-[22px] @max-[380px]:px-3.5 forced-colors:border-[CanvasText] forced-colors:group-data-[dragging]/zone:border-[Highlight] forced-colors:group-data-[dragging]/zone:border-[3px]',
+  badge:
+    'grid place-items-center w-[52px] h-[52px] mb-1 rounded-2xl bg-[color:var(--drop-accent)] text-[color:var(--drop-ink)] [box-shadow:0_10px_30px_-12px_color-mix(in_oklab,var(--drop-accent)_80%,transparent)] [transition:transform_.35s_cubic-bezier(.2,.9,.2,1)] group-data-[decoration=none]/root:[box-shadow:none] group-disabled/button:bg-[color:var(--drop-track)] group-disabled/button:text-[color:var(--drop-muted)] group-data-[dragging]/zone:[transform:translateY(-6px)_scale(1.06)] motion-reduce:[transition:none] motion-reduce:group-data-[dragging]/zone:[transform:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+  title:
+    '[font-family:var(--cg-font-display,inherit)] text-[18px] font-semibold tracking-[-0.01em] leading-[1.3] [overflow-wrap:anywhere]',
+  hint: 'max-w-[44ch] text-[color:var(--drop-muted)] text-[14px] leading-[1.45] [overflow-wrap:anywhere]',
+  demo: 'flex items-center gap-2 m-0 text-[color:var(--drop-muted)] text-[13px] leading-[1.4]',
+  dot: 'flex-none w-2 h-2 rounded-full bg-[color:var(--drop-strong)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight]',
+  list: 'grid gap-2 m-0 p-0 list-none',
+  row: 'group/row flex items-center gap-3 min-h-[72px] box-border py-2.5 pr-2 pl-2.5 border border-[color:var(--drop-border)] rounded-2xl bg-[color:var(--drop-bg)] data-[status=invalid]:border-[color:color-mix(in_oklab,var(--drop-danger)_55%,var(--drop-border))] data-[status=error]:border-[color:color-mix(in_oklab,var(--drop-danger)_55%,var(--drop-border))] @max-[380px]:gap-2.5 forced-colors:border-[CanvasText]',
+  thumb:
+    'relative flex-none grid place-items-center w-12 h-12 rounded-xl bg-[color:var(--drop-track)] overflow-hidden @max-[380px]:w-10 @max-[380px]:h-10',
+  img: 'w-full h-full object-cover',
+  ext: 'text-[color:var(--drop-muted)] [font:600_11px/1_var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] tracking-[0.04em]',
+  check:
+    'absolute right-[3px] bottom-[3px] grid place-items-center w-[18px] h-[18px] rounded-full bg-[color:var(--drop-accent)] text-[color:var(--drop-ink)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+  info: 'flex flex-col gap-1 flex-1 min-w-0',
+  name: '[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden text-[15px] font-[550] leading-[1.35] [overflow-wrap:anywhere]',
+  meta: 'flex flex-wrap gap-x-2.5 gap-y-0.5 text-[color:var(--drop-muted)] text-[13px] leading-[1.4]',
+  size: 'tabular-nums',
+  status:
+    'min-w-0 [overflow-wrap:anywhere] tabular-nums group-data-[status=done]/row:text-[color:var(--drop-strong)] group-data-[status=done]/row:font-semibold group-data-[status=invalid]/row:text-[color:var(--drop-danger)] group-data-[status=error]/row:text-[color:var(--drop-danger)]',
+  bar: 'relative block h-1.5 mt-0.5 rounded-md bg-[color:var(--drop-track)] overflow-hidden forced-colors:border forced-colors:border-[CanvasText]',
+  fill: 'absolute inset-0 rounded-[inherit] bg-[color:var(--drop-strong)] [transform:scaleX(calc(var(--drop-p,0)/100))] origin-left [transition:transform_.3s_ease] group-data-[status=error]/row:bg-[color:var(--drop-danger)] group-data-[status=canceled]/row:bg-[color:var(--drop-muted)] motion-reduce:[transition:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight]',
+  actions: 'flex flex-none gap-0.5',
+  act: 'grid place-items-center w-11 h-11 p-0 border-0 rounded-xl bg-transparent text-[color:var(--drop-muted)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease] hover:text-[color:var(--drop-fg)] hover:bg-[color:var(--drop-track)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--drop-focus)] motion-reduce:[transition:none] forced-colors:border forced-colors:border-[ButtonText]',
+  sr: 'sr-only',
+};
 
 const svg = (d, size = 18) => (
   <svg
@@ -103,8 +137,9 @@ function sampleUpload(file, { onProgress, signal }) {
   });
 }
 
-/** @param {Record<string, any>} props */
 export default function UploadDropzone({
+  radius = 16,
+  zoneHeight = 200,
   accept = 'image/*,.pdf',
   maxSize = 5 * 1024 * 1024,
   maxFiles = 6,
@@ -117,7 +152,7 @@ export default function UploadDropzone({
   disabled = false,
   theme = 'dark',
   accent = '#3EE0A1',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -323,7 +358,11 @@ export default function UploadDropzone({
       .join(' · ');
   const hintId = uid + '-hint';
   const demo = !onUpload;
-  const vars = { '--drop-accent-prop': accent };
+  const vars = {
+    '--drop-radius': Math.max(0, radius) + 'px',
+    '--drop-height': Math.max(100, zoneHeight) + 'px',
+    '--drop-accent-prop': accent,
+  };
 
   const statusText = (it) =>
     it.status === 'uploading'
@@ -337,9 +376,9 @@ export default function UploadDropzone({
             : (it.error ?? 'Failed');
 
   return (
-    <div className={'cg-drop ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       <div
-        className="cg-drop__zone"
+        className={C.zone}
         data-dragging={dragging || undefined}
         data-disabled={disabled || undefined}
         onDragEnter={onDrag}
@@ -349,7 +388,7 @@ export default function UploadDropzone({
       >
         <input
           ref={inputRef}
-          className="cg-drop__input"
+          className={C.input}
           type="file"
           accept={accept || undefined}
           multiple={multiple}
@@ -364,55 +403,55 @@ export default function UploadDropzone({
         <button
           ref={zoneButtonRef}
           type="button"
-          className="cg-drop__button"
+          className={C.button}
           disabled={disabled}
           aria-describedby={hintId}
           onClick={() => inputRef.current?.click()}
         >
-          <span className="cg-drop__badge" aria-hidden="true">
+          <span className={C.badge} aria-hidden="true">
             {svg(ICON_UP, 24)}
           </span>
-          <span className="cg-drop__title">{dragging ? 'Release to add' : title}</span>
-          <span id={hintId} className="cg-drop__hint">
+          <span className={C.title}>{dragging ? 'Release to add' : title}</span>
+          <span id={hintId} className={C.hint}>
             {rules}
           </span>
         </button>
       </div>
       {demo && (
-        <p className="cg-drop__demo">
-          <span className="cg-drop__dot" aria-hidden="true" />
+        <p className={C.demo}>
+          <span className={C.dot} aria-hidden="true" />
           Demo upload: progress is simulated and files stay in your browser.
         </p>
       )}
       {items.length > 0 && (
-        <ul className="cg-drop__list" aria-label={listLabel}>
+        <ul className={C.list} aria-label={listLabel}>
           {items.map((it) => {
             const statusId = it.id + '-status';
             const busy = it.status === 'uploading' || it.status === 'queued';
             const style = { '--drop-p': it.progress };
             return (
-              <li key={it.id} className="cg-drop__row" data-status={it.status}>
-                <span className="cg-drop__thumb" aria-hidden="true">
+              <li key={it.id} className={C.row} data-status={it.status}>
+                <span className={C.thumb} aria-hidden="true">
                   {it.preview ? (
-                    <img src={it.preview} alt="" decoding="async" className="cg-drop__img" />
+                    <img src={it.preview} alt="" decoding="async" className={C.img} />
                   ) : (
-                    <span className="cg-drop__ext">{extOf(it.file.name)}</span>
+                    <span className={C.ext}>{extOf(it.file.name)}</span>
                   )}
-                  {it.status === 'done' && <span className="cg-drop__check">{svg(ICON_OK, 14)}</span>}
+                  {it.status === 'done' && <span className={C.check}>{svg(ICON_OK, 14)}</span>}
                 </span>
-                <span className="cg-drop__info">
-                  <span className="cg-drop__name" title={it.file.name}>
+                <span className={C.info}>
+                  <span className={C.name} title={it.file.name}>
                     {it.file.name}
                   </span>
-                  <span className="cg-drop__meta">
-                    <span className="cg-drop__size">{formatBytes(it.file.size)}</span>
-                    <span id={statusId} className="cg-drop__status">
+                  <span className={C.meta}>
+                    <span className={C.size}>{formatBytes(it.file.size)}</span>
+                    <span id={statusId} className={C.status}>
                       {statusText(it)}
                     </span>
                   </span>
                   {it.status !== 'invalid' && (
                     <span
-                      className="cg-drop__bar"
+                      className={C.bar}
                       style={style}
                       role="progressbar"
                       aria-label={'Upload of ' + it.file.name}
@@ -421,15 +460,15 @@ export default function UploadDropzone({
                       aria-valuenow={it.progress}
                       aria-valuetext={statusText(it)}
                     >
-                      <span className="cg-drop__fill" />
+                      <span className={C.fill} />
                     </span>
                   )}
                 </span>
-                <span className="cg-drop__actions">
+                <span className={C.actions}>
                   {(it.status === 'error' || it.status === 'canceled') && (
                     <button
                       type="button"
-                      className="cg-drop__act"
+                      className={C.act}
                       aria-label={'Retry ' + it.file.name}
                       onClick={() => start(it.id, it.file)}
                     >
@@ -439,7 +478,7 @@ export default function UploadDropzone({
                   {busy ? (
                     <button
                       type="button"
-                      className="cg-drop__act"
+                      className={C.act}
                       aria-label={'Cancel upload of ' + it.file.name}
                       aria-describedby={statusId}
                       ref={(el) => {
@@ -453,7 +492,7 @@ export default function UploadDropzone({
                   ) : (
                     <button
                       type="button"
-                      className="cg-drop__act"
+                      className={C.act}
                       aria-label={'Remove ' + it.file.name}
                       aria-describedby={statusId}
                       ref={(el) => {
@@ -471,7 +510,7 @@ export default function UploadDropzone({
           })}
         </ul>
       )}
-      <div className="cg-drop__sr" role="status" aria-live="polite">
+      <div className={C.sr} role="status" aria-live="polite">
         {message}
       </div>
     </div>

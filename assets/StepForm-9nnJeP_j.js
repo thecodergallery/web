@@ -105,6 +105,7 @@ const ICON_DOWN = 'm6 9 6 6 6-6';
 
 /** @param {Record<string, any>} props */
 export default function StepForm({
+  radius = 16,
   steps = SAMPLE_STEPS,
   onSubmit,
   defaultValues,
@@ -118,7 +119,7 @@ export default function StepForm({
   successText = 'Thanks. We have everything we need.',
   theme = 'dark',
   accent = '#FF7A5C',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -259,7 +260,7 @@ export default function StepForm({
 
   const fieldId = (f) => uid + '-' + f.name.replace(/[^\\w-]/g, '_');
   const errorNames = fields.filter((f) => errors[f.name]).map((f) => f.label);
-  const vars = { '--step-accent-prop': accent };
+  const vars = { '--step-radius': Math.max(0, radius) + 'px', '--step-accent-prop': accent };
   const stepNames = [...steps.map((s) => s.title), ...(review ? [reviewTitle] : [])];
 
   const renderField = (f) => {

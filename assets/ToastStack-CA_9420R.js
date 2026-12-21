@@ -1,4 +1,5 @@
 var e=`import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import './ToastStack.css';
 
 /**
  * ToastStack — notifications that rest as a neat stack and fan out on hover or
@@ -6,39 +7,6 @@ var e=`import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalSto
  * button), toasts can be swiped away or closed with Escape, and new ones are
  * announced politely. Controlled with toasts + onDismiss, or a self-running demo.
  */
-
-/** Every class is written out in full so Tailwind finds it. */
-const C = {
-  root: "group/tstk text-[color:var(--tstk-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--tstk-accent:var(--cg-accent,var(--tstk-accent-prop,#a78bfa))] [--tstk-focus:var(--cg-focus,var(--tstk-strong))] data-[theme=dark]:[--tstk-bg:var(--cg-bg,#0d0b12)] data-[theme=dark]:[--tstk-card:var(--cg-card,#191523)] data-[theme=dark]:[--tstk-fg:var(--cg-card-fg,var(--cg-fg,#f3f0fa))] data-[theme=dark]:[--tstk-muted:var(--cg-muted,#ada6bf)] data-[theme=dark]:[--tstk-border:var(--cg-border,#2e2840)] data-[theme=dark]:[--tstk-strong:color-mix(in_oklab,var(--tstk-accent)_75%,#fff)] data-[theme=dark]:[--tstk-on:var(--cg-ink,#15101f)] data-[theme=dark]:[--tstk-success:#5ee39a] data-[theme=dark]:[--tstk-error:#ff8a94] data-[theme=dark]:[--tstk-warning:#f7c04a] data-[theme=dark]:[--tstk-shadow:0_18px_40px_-18px_rgb(0_0_0/0.75),0_2px_6px_rgb(0_0_0/0.3)] data-[theme=light]:[--tstk-bg:var(--cg-bg,#f6f4fa)] data-[theme=light]:[--tstk-card:var(--cg-card,#ffffff)] data-[theme=light]:[--tstk-fg:var(--cg-card-fg,var(--cg-fg,#1d1828))] data-[theme=light]:[--tstk-muted:var(--cg-muted,#5d5770)] data-[theme=light]:[--tstk-border:var(--cg-border,#e5e0ee)] data-[theme=light]:[--tstk-strong:color-mix(in_oklab,var(--tstk-accent)_60%,#000)] data-[theme=light]:[--tstk-on:var(--cg-paper,#ffffff)] data-[theme=light]:[--tstk-success:#16803c] data-[theme=light]:[--tstk-error:#c42a3c] data-[theme=light]:[--tstk-warning:#9a5800] data-[theme=light]:[--tstk-shadow:0_18px_40px_-20px_rgb(50_30_80/0.35),0_2px_6px_rgb(50_30_80/0.08)] data-[inline]:relative data-[inline]:box-border data-[inline]:grid data-[inline]:content-start data-[inline]:justify-items-center data-[inline]:w-full data-[inline]:min-h-[480px] data-[inline]:py-7 data-[inline]:px-4 data-[inline]:border data-[inline]:border-[color:var(--tstk-border)] data-[inline]:rounded-[22px] data-[inline]:bg-[color:var(--tstk-bg)] data-[inline]:isolate data-[inline]:data-[y=top]:content-end data-[inline]:before:content-[''] data-[inline]:before:absolute data-[inline]:before:inset-0 data-[inline]:before:-z-10 data-[inline]:before:rounded-[inherit] data-[inline]:before:pointer-events-none data-[inline]:before:[background:radial-gradient(60%_50%_at_0%_0%,color-mix(in_oklab,var(--tstk-accent)_18%,transparent),transparent_70%),radial-gradient(50%_45%_at_100%_100%,color-mix(in_oklab,var(--tstk-warning)_12%,transparent),transparent_70%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
-  demo: 'grid justify-items-center gap-2.5 max-w-[34ch] text-center',
-  trigger:
-    'inline-flex items-center gap-2 min-h-11 px-[18px] py-0 border-0 rounded-full bg-[color:var(--tstk-strong)] text-[color:var(--tstk-on)] [font:600_14px/1_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:transform_.2s_cubic-bezier(.2,.9,.25,1)] hover:[transform:translateY(-1px)] active:[transform:translateY(1px)] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--tstk-focus)] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
-  hint: 'm-0 text-[color:var(--tstk-muted)] text-[13px] leading-normal',
-  region:
-    'group/region fixed z-[1000] box-border flex flex-col gap-1 w-[min(380px,calc(100vw-32px))] pointer-events-none outline-none group-data-[inline]/tstk:absolute group-data-[inline]/tstk:z-[2] group-data-[inline]/tstk:w-[min(380px,calc(100%-32px))] data-[y=bottom]:bottom-4 data-[y=top]:top-4 data-[x=left]:left-4 data-[x=right]:right-4 data-[x=center]:left-1/2 data-[x=center]:[translate:-50%_0]',
-  list: 'relative flex flex-col gap-2.5 m-0 p-0 list-none pointer-events-auto data-[mode=stack]:block data-[mode=stack]:h-[var(--tstk-hc,0px)] data-[mode=fan]:block data-[mode=fan]:h-[var(--tstk-he,0px)]',
-  item: 'group/item relative [touch-action:pan-y] [-webkit-tap-highlight-color:transparent] not-data-[mode=list]:absolute not-data-[mode=list]:left-0 not-data-[mode=list]:right-0 data-[mode=stack]:[transform:translateY(var(--tstk-c,0px))_scale(var(--tstk-s,1))] data-[mode=fan]:[transform:translateY(var(--tstk-e,0px))] not-data-[leaving]:[translate:var(--tstk-sx,0px)_0] not-data-[mode=list]:not-data-[clip]:[clip-path:inset(-48px)] data-[mode=stack]:not-data-[dragging]:[transition:transform_.45s_cubic-bezier(.2,.9,.25,1),translate_.3s_cubic-bezier(.2,.9,.25,1),scale_.3s_ease,opacity_.3s_ease,clip-path_0s_linear_.45s] data-[mode=fan]:not-data-[dragging]:[transition:transform_.45s_cubic-bezier(.2,.9,.25,1),translate_.3s_cubic-bezier(.2,.9,.25,1),scale_.3s_ease,opacity_.3s_ease,clip-path_0s_linear_0s] data-[dragging]:[transition:transform_.45s_cubic-bezier(.2,.9,.25,1),opacity_.3s_ease] data-[dragging]:select-none data-[dragging]:cursor-grabbing data-[y=bottom]:bottom-0 data-[y=bottom]:origin-[50%_0] data-[y=top]:top-0 data-[y=top]:origin-[50%_100%] data-[clip=bottom]:[clip-path:inset(-48px_-48px_max(0px,calc(100%-var(--tstk-fh,100%)))_-48px)] data-[clip=top]:[clip-path:inset(max(0px,calc(100%-var(--tstk-fh,100%)))_-48px_-48px_-48px)] data-[hidden]:opacity-0 data-[hidden]:pointer-events-none data-[leaving]:opacity-0 data-[leaving]:[scale:.96] data-[leaving]:[translate:calc(var(--tstk-sx,0px)+var(--tstk-x,0px))_0] data-[leaving]:pointer-events-none starting:not-data-[mode=list]:opacity-0 starting:not-data-[mode=list]:data-[y=bottom]:[translate:0_24px] starting:not-data-[mode=list]:data-[y=top]:[translate:0_-24px] motion-reduce:[transition:none]!',
-  card: "[--tstk-kind:var(--tstk-strong)] data-[kind=success]:[--tstk-kind:var(--tstk-success)] data-[kind=error]:[--tstk-kind:var(--tstk-error)] data-[kind=warning]:[--tstk-kind:var(--tstk-warning)] relative box-border grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 pt-3 pr-1 pb-3 pl-3.5 overflow-hidden border border-[color:var(--tstk-border)] rounded-2xl bg-[color:var(--tstk-card)] text-[color:var(--tstk-fg)] [box-shadow:var(--tstk-shadow)] opacity-[var(--tstk-so,1)] before:content-[''] before:absolute before:inset-0 before:pointer-events-none before:bg-[radial-gradient(120px_80px_at_0%_0%,color-mix(in_oklab,var(--tstk-kind)_16%,transparent),transparent_75%)] group-data-[decoration=none]/tstk:before:hidden forced-colors:before:hidden forced-colors:border-[CanvasText] *:[transition:opacity_.25s_ease] motion-reduce:*:[transition:none] group-data-[clip]/item:*:opacity-0",
-  icon: 'relative grid place-items-center size-[34px] mt-[5px] rounded-[11px] bg-[color-mix(in_oklab,var(--tstk-kind)_15%,var(--tstk-card))] text-[color:var(--tstk-kind)] forced-colors:border forced-colors:border-[CanvasText]',
-  body: 'relative min-w-0 pt-1.5 px-0 pb-0.5',
-  title: 'm-0 [font:600_14.5px/1.4_var(--cg-font-display,inherit)] tracking-[-0.005em] [overflow-wrap:anywhere]',
-  desc: 'mt-[3px] mx-0 mb-0 text-[color:var(--tstk-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]',
-  action:
-    'group/btn inline-flex items-center min-h-11 mt-0.5 mx-0 -mb-1.5 p-0 border-0 bg-transparent text-inherit [font:inherit] cursor-pointer focus-visible:outline-none',
-  actionPill:
-    'inline-flex items-center gap-1.5 py-[7px] px-3.5 rounded-full bg-[color:var(--tstk-strong)] text-[color:var(--tstk-on)] [font:600_13px/1.2_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [transition:transform_.2s_cubic-bezier(.2,.9,.25,1)] motion-reduce:[transition:none] group-hover/btn:[transform:translateY(-1px)] group-focus-visible/btn:outline-2 group-focus-visible/btn:outline-offset-2 group-focus-visible/btn:outline-[color:var(--tstk-focus)] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
-  close:
-    'relative grid place-items-center size-11 p-0 border-0 rounded-xl bg-transparent text-[color:var(--tstk-muted)] cursor-pointer hover:text-[color:var(--tstk-fg)] hover:bg-[color-mix(in_oklab,var(--tstk-fg)_7%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[color:var(--tstk-focus)]',
-  bar: 'absolute left-3.5 right-3.5 bottom-0 h-0.5 rounded-[2px] bg-[color:var(--tstk-kind)] opacity-75 origin-left pointer-events-none motion-reduce:hidden forced-colors:bg-[CanvasText]',
-  controls:
-    'flex flex-wrap items-center justify-end gap-x-3 gap-y-0.5 pointer-events-auto data-[x=left]:justify-start data-[x=center]:justify-center group-data-[y=top]/region:order-first',
-  pause:
-    'group/btn inline-flex items-center min-h-11 m-0 p-0 border-0 bg-transparent text-inherit [font:inherit] cursor-pointer focus-visible:outline-none',
-  pausePill:
-    'inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full border border-[color:var(--tstk-border)] bg-[color:var(--tstk-card)] text-[color:var(--tstk-fg)] [font:600_12.5px/1.2_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [transition:transform_.2s_cubic-bezier(.2,.9,.25,1)] motion-reduce:[transition:none] group-hover/btn:[transform:translateY(-1px)] group-focus-visible/btn:outline-2 group-focus-visible/btn:outline-offset-2 group-focus-visible/btn:outline-[color:var(--tstk-focus)] group-aria-pressed/btn:border-[color:var(--tstk-strong)] group-aria-pressed/btn:bg-[color:var(--tstk-strong)] group-aria-pressed/btn:text-[color:var(--tstk-on)] forced-colors:border-[ButtonText] forced-colors:group-aria-pressed/btn:[forced-color-adjust:none] forced-colors:group-aria-pressed/btn:bg-[Highlight] forced-colors:group-aria-pressed/btn:text-[HighlightText]',
-  note: 'py-1 px-2 rounded-lg bg-[color:var(--tstk-card)] text-[color:var(--tstk-muted)] text-[12.5px] tabular-nums forced-colors:border forced-colors:border-[ButtonText]',
-  sr: 'sr-only',
-};
 
 /** Sample toasts: replace them with your own. */
 const SAMPLES = [
@@ -96,7 +64,12 @@ const GAP = 10;
 const PEEK = 10;
 const LEAVE_MS = 260;
 
+/** @param {Record<string, any>} props */
 export default function ToastStack({
+  radius = 16,
+  showProgress = true,
+  showDescription = true,
+  triggerLabel = "Show a toast",
   toasts,
   defaultToasts = SEED,
   onDismiss,
@@ -109,7 +82,7 @@ export default function ToastStack({
   label = 'Notifications',
   theme = 'dark',
   accent = '#A78BFA',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const controlled = toasts !== undefined;
@@ -370,12 +343,12 @@ export default function ToastStack({
     }
   };
 
-  const vars = { '--tstk-accent-prop': accent };
+  const vars = { '--tstk-radius': Math.max(0, radius) + 'px', '--tstk-accent-prop': accent };
   const showDemo = demo && !controlled;
 
   return (
     <div
-      className={C.root + ' ' + className}
+      className={'cg-tstack ' + className}
       data-theme={theme}
       data-decoration={decoration}
       data-inline={inline || undefined}
@@ -383,13 +356,13 @@ export default function ToastStack({
       style={vars}
     >
       {showDemo && (
-        <div className={C.demo}>
-          <button ref={triggerRef} type="button" className={C.trigger} onClick={addSample}>
+        <div className="cg-tstack__demo">
+          <button ref={triggerRef} type="button" className="cg-tstack__trigger" onClick={addSample}>
             {svg('M12 5v14M5 12h14', 16)}
-            Show a toast
+            {triggerLabel}
           </button>
           {inline && (
-            <p className={C.hint}>
+            <p className="cg-tstack__hint">
               Hover or focus the stack to fan it out. Swipe a toast sideways or press Escape to dismiss it.
             </p>
           )}
@@ -397,7 +370,7 @@ export default function ToastStack({
       )}
       <section
         ref={regionRef}
-        className={C.region}
+        className="cg-tstack__region"
         aria-label={label}
         tabIndex={-1}
         data-y={y}
@@ -409,7 +382,7 @@ export default function ToastStack({
           if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setFocused(false);
         }}
       >
-        <ol ref={listRef} className={C.list} data-mode={mode}>
+        <ol ref={listRef} className="cg-tstack__list" data-mode={mode}>
           {newestFirst.map((t) => {
             const kind = t.kind ?? 'info';
             const i = active.indexOf(t);
@@ -439,7 +412,7 @@ export default function ToastStack({
                     ro.current?.unobserve(el);
                   };
                 }}
-                className={C.item}
+                className="cg-tstack__item"
                 data-mode={mode}
                 data-y={y}
                 data-front={front || undefined}
@@ -455,67 +428,67 @@ export default function ToastStack({
                 onPointerCancel={(e) => onEnd(e, false)}
                 onLostPointerCapture={(e) => onEnd(e, false)}
               >
-                <div className={C.card} data-kind={kind}>
-                  <span className={C.icon} aria-hidden="true">
+                <div className="cg-tstack__card" data-kind={kind}>
+                  <span className="cg-tstack__icon" aria-hidden="true">
                     {svg(ICONS[kind])}
                   </span>
-                  <div className={C.body}>
-                    <p className={C.title}>
-                      <span className={C.sr}>{KIND_WORD[kind] + ': '}</span>
+                  <div className="cg-tstack__body">
+                    <p className="cg-tstack__title">
+                      <span className="cg-tstack__sr">{KIND_WORD[kind] + ': '}</span>
                       {t.title}
                     </p>
-                    {t.description && <p className={C.desc}>{t.description}</p>}
+                    {showDescription && t.description && <p className="cg-tstack__desc">{t.description}</p>}
                     {t.action && (
                       <button
                         type="button"
-                        className={C.action}
+                        className="cg-tstack__action"
                         onClick={() => {
                           t.action?.onClick?.();
                           onAction?.(t);
                           dismiss(t.id, 0);
                         }}
                       >
-                        <span className={C.actionPill}>{t.action.label}</span>
+                        <span className="cg-tstack__pill">{t.action.label}</span>
                       </button>
                     )}
                   </div>
                   <button
                     type="button"
-                    className={C.close}
+                    className="cg-tstack__close"
                     data-close=""
                     aria-label={'Dismiss: ' + t.title}
                     onClick={() => dismiss(t.id, 0)}
                   >
                     {svg('M6 6l12 12M18 6 6 18', 16)}
                   </button>
-                  {timed(t) && <span className={C.bar} data-bar="" aria-hidden="true" />}
+                  {showProgress && timed(t) && <span className="cg-tstack__bar" data-bar="" aria-hidden="true" />}
                 </div>
               </li>
             );
           })}
         </ol>
         {active.length > 0 && (
-          <div className={C.controls} data-x={x}>
+          <div className="cg-tstack__controls" data-x={x}>
             {(anyTimed || userPaused) && (
               <button
                 type="button"
-                className={C.pause}
+                className="cg-tstack__pause"
                 aria-pressed={userPaused}
                 onClick={() => setUserPaused((p) => !p)}
               >
-                <span className={C.pausePill}>
+                <span className="cg-tstack__pill">
                   {svg(userPaused ? 'M8 5.5v13l11-6.5z' : 'M9 5v14M15 5v14', 14)}
                   Pause
                 </span>
               </button>
             )}
-            {userPaused && <span className={C.note}>Timers paused</span>}
-            {more > 0 && <span className={C.note}>{'+' + more + ' more'}</span>}
+            {userPaused && <span className="cg-tstack__note">Timers paused</span>}
+            {more > 0 && <span className="cg-tstack__note">{'+' + more + ' more'}</span>}
           </div>
         )}
       </section>
-      <div ref={politeRef} className={C.sr} role="status" aria-live="polite" />
-      <div ref={alertRef} className={C.sr} role="alert" />
+      <div ref={politeRef} className="cg-tstack__sr" role="status" aria-live="polite" />
+      <div ref={alertRef} className="cg-tstack__sr" role="alert" />
     </div>
   );
 }

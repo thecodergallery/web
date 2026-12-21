@@ -1,22 +1,4 @@
-var e=`import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
-import './KanbanBoard.css';
-
-export interface KanbanCard {
-  /** Unique id, kept when the card moves. */
-  id: string;
-  title: string;
-  /** Second line under the title. */
-  note?: string;
-  /** Small label, e.g. 'Design'. */
-  tag?: string;
-}
-
-export interface KanbanColumn {
-  /** Unique id. */
-  id: string;
-  title: string;
-  cards: KanbanCard[];
-}
+var e=`import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * KanbanBoard — columns of paper cards you can move between and within columns:
@@ -24,34 +6,51 @@ export interface KanbanColumn {
  * focus a card, press Space to pick it up, move it with the arrow keys and press
  * Space again to drop it. Every step is announced to screen readers.
  */
-export interface KanbanBoardProps {
-  /** Controlled columns. Use with onChange. */
-  columns?: KanbanColumn[];
-  /** Starting columns when uncontrolled. Defaults to sample cards. */
-  defaultColumns?: KanbanColumn[];
-  /** Called with the new columns after a card is dropped somewhere new. */
-  onChange?: (columns: KanbanColumn[]) => void;
-  /** Name of the board. */
-  title?: string;
-  /** Small note next to the title, e.g. 'Sample cards'. */
-  note?: string;
-  /** Maximum height of a column's card list in px; more cards scroll inside it. */
-  listHeight?: number;
-  theme?: 'dark' | 'light';
-  accent?: string;
-  decoration?: 'default' | 'none';
-  className?: string;
-}
+
+/** Every class is written out in full so Tailwind finds it. */
+const C = {
+  root: "group/kb relative box-border w-full max-w-full min-w-0 p-[clamp(14px,3vw,22px)] isolate border border-[color:var(--kb-border)] rounded-[var(--kb-radius)] bg-[color:var(--kb-bg)] text-[color:var(--kb-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--kb-accent:var(--cg-accent,var(--kb-accent-prop,#93c79c))] [--kb-strong:color-mix(in_oklab,var(--kb-accent)_50%,#0b2a16)] [--kb-focus:var(--cg-focus,var(--kb-ring))] [--kb-paper:var(--cg-paper,var(--kb-paper-default))] [--kb-ink:var(--cg-ink,var(--kb-fg))] [--kb-ink-muted:color-mix(in_oklab,var(--kb-ink)_72%,var(--kb-paper))] [--kb-tag-bg:color-mix(in_oklab,var(--kb-accent)_30%,var(--kb-paper))] [--kb-tag-fg:color-mix(in_oklab,var(--kb-accent)_22%,var(--kb-fg))] data-[theme=dark]:[--kb-bg:var(--cg-card,#101010)] data-[theme=dark]:[--kb-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--kb-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--kb-border:var(--cg-border,#353535)] data-[theme=dark]:[--kb-col:color-mix(in_oklab,var(--kb-bg)_94%,var(--kb-fg))] data-[theme=dark]:[--kb-paper-default:#242424] data-[theme=dark]:[--kb-paper-edge:#404040] data-[theme=dark]:[--kb-ring:var(--kb-accent)] data-[theme=dark]:[--kb-shadow:0_0_transparent] data-[theme=light]:[--kb-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--kb-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--kb-muted:var(--cg-muted,#606060)] data-[theme=light]:[--kb-border:var(--cg-border,#dddddd)] data-[theme=light]:[--kb-col:color-mix(in_oklab,var(--kb-bg)_93%,#555555)] data-[theme=light]:[--kb-paper-default:#ffffff] data-[theme=light]:[--kb-paper-edge:#dadada] data-[theme=light]:[--kb-ring:var(--kb-strong)] data-[theme=light]:[--kb-shadow:0_0_transparent] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden data-[dragging]:cursor-grabbing data-[dragging]:select-none",
+  head: 'flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-3.5',
+  title:
+    'm-0 min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]',
+  note: 'py-1 px-[9px] border border-[color:var(--kb-border)] rounded-full text-[color:var(--kb-muted)] text-[11.5px] font-semibold tracking-[0.06em] leading-[1.2] uppercase',
+  hint: "basis-full m-0 text-[color:var(--kb-muted)] text-[13px] leading-[1.45] [overflow-wrap:anywhere] data-[on]:text-[color:var(--kb-fg)] data-[on]:font-semibold data-[on]:before:content-[''] data-[on]:before:inline-block data-[on]:before:w-2 data-[on]:before:h-2 data-[on]:before:mr-2 data-[on]:before:rounded-full data-[on]:before:bg-[color:var(--kb-accent)] data-[on]:before:align-[0.05em]",
+  board:
+    '[contain:inline-size] flex items-start gap-3 min-w-0 pt-0.5 px-0.5 pb-2.5 overflow-x-auto [overscroll-behavior-x:contain] [scrollbar-width:thin]',
+  col: 'relative flex-[1_0_min(210px,86%)] flex flex-col box-border min-w-0 pt-2.5 px-1.5 pb-1.5 border border-[color:var(--kb-border)] rounded-[14px] bg-[color:var(--kb-col)]',
+  colHead: 'flex items-center justify-between gap-2.5 px-2 pt-0 pb-2',
+  colTitle: 'min-w-0 text-[14px] font-bold tracking-[0.01em] [overflow-wrap:anywhere]',
+  count:
+    'flex-none min-w-[26px] py-[3px] px-2 box-border rounded-full bg-[color-mix(in_oklab,var(--kb-fg)_9%,transparent)] text-[color:var(--kb-fg)] text-[12px] font-bold tabular-nums leading-[1.2] text-center forced-colors:border forced-colors:border-[CanvasText]',
+  list: 'grid content-start gap-2 max-h-[var(--kb-list-h)] m-0 p-[5px] overflow-y-auto list-none [scrollbar-width:thin]',
+  item: 'block min-w-0 data-[gone]:hidden',
+  empty:
+    'grid place-items-center min-h-[88px] mx-[5px] mt-0 mb-[5px] p-3 border-2 border-dashed border-[color:color-mix(in_oklab,var(--kb-muted)_55%,transparent)] rounded-[10px] text-[color:var(--kb-muted)] text-[13px] text-center',
+  none: 'flex-1 grid place-items-center min-h-[88px] m-0 p-3 border-2 border-dashed border-[color:color-mix(in_oklab,var(--kb-muted)_55%,transparent)] rounded-[10px] text-[color:var(--kb-muted)] text-[13px] text-center',
+  card: 'grid grid-cols-[22px_minmax(0,1fr)] items-start box-border w-full min-h-14 m-0 pt-3 pr-3 pb-3 pl-1 border border-[color:var(--kb-paper-edge)] rounded-[10px] bg-[color:var(--kb-paper)]  group-data-[decoration=none]/kb:bg-none [box-shadow:var(--kb-shadow)] text-[color:var(--kb-ink)] [font:inherit] text-left cursor-grab select-none [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] [transition:transform_.18s_ease,box-shadow_.18s_ease] motion-reduce:[transition:none] hover:[box-shadow:var(--kb-shadow),0_0_0_1px_color-mix(in_oklab,var(--kb-accent)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--kb-focus)] data-[held]:border-[color:var(--kb-strong)] data-[held]:[box-shadow:inset_4px_0_0_var(--kb-strong),0_16px_26px_-14px_rgb(0_0_0/0.65)] data-[held]:[transform:rotate(-1.2deg)_translateY(-2px)] motion-reduce:data-[held]:[transform:none]! data-[ghost]:[box-shadow:0_24px_40px_-18px_rgb(0_0_0/0.7),0_0_0_2px_var(--kb-ring)] data-[ghost]:cursor-grabbing forced-colors:border-[ButtonText] forced-colors:data-[held]:border-[Highlight] forced-colors:data-[held]:border-2 forced-colors:data-[ghost]:border-[Highlight]',
+  grip: 'grid place-items-center self-stretch -my-3 py-3 px-0 text-[color:var(--kb-ink-muted)] fill-current touch-none cursor-grab',
+  body: 'grid gap-1 min-w-0',
+  cardTitle: 'text-[14.5px] font-semibold leading-[1.35] [overflow-wrap:anywhere]',
+  cardNote: 'text-[color:var(--kb-ink-muted)] text-[13px] leading-[1.4] [overflow-wrap:anywhere]',
+  tag: 'justify-self-start mt-0.5 py-0.5 px-2 rounded-full bg-[color:var(--kb-tag-bg)] text-[color:var(--kb-tag-fg)] text-[11.5px] font-bold tracking-[0.02em] leading-[1.4] [overflow-wrap:anywhere] forced-colors:border forced-colors:border-[CanvasText]',
+  ph: 'box-border border-2 border-dashed border-[color:var(--kb-ring)] rounded-[10px] bg-[color-mix(in_oklab,var(--kb-accent)_12%,transparent)] forced-colors:border-[Highlight]',
+  ghost: 'absolute top-0 left-0 z-20 pointer-events-none will-change-transform',
+  sr: 'sr-only',
+};
 
 /** Sample cards: replace them with your own. */
-const SAMPLE_COLUMNS: KanbanColumn[] = [
+const SAMPLE_COLUMNS = [
   {
     id: 'todo',
     title: 'To do',
     cards: [
       { id: 's1', title: 'Write docs', note: 'Getting started guide', tag: 'Docs' },
       { id: 's2', title: 'Sketch the onboarding flow', tag: 'Design' },
-      { id: 's3', title: 'Plan the roadmap review with the whole product team and collect notes from every squad first', tag: 'Planning' },
+      {
+        id: 's3',
+        title: 'Plan the roadmap review with the whole product team and collect notes from every squad first',
+        tag: 'Planning',
+      },
     ],
   },
   {
@@ -66,13 +65,9 @@ const SAMPLE_COLUMNS: KanbanColumn[] = [
   { id: 'done', title: 'Done', cards: [{ id: 's6', title: 'Set up analytics', tag: 'Data' }] },
 ];
 
-type Spot = { c: number; i: number };
-type Held = { id: string; mode: 'key' | 'pointer' };
-type Press = { id: string; pid: number; type: string; x0: number; y0: number; started: boolean; hold: number; offX: number; offY: number; el: HTMLElement; off: () => void };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-
-function locate(cols: KanbanColumn[], id: string): Spot | null {
+function locate(cols, id) {
   for (let c = 0; c < cols.length; c++) {
     const i = cols[c]?.cards.findIndex((card) => card.id === id) ?? -1;
     if (i >= 0) return { c, i };
@@ -81,7 +76,7 @@ function locate(cols: KanbanColumn[], id: string): Spot | null {
 }
 
 /** Returns new columns with the card at column c, index i (counted without the card itself). */
-function moveCard(cols: KanbanColumn[], id: string, c: number, i: number): KanbanColumn[] {
+function moveCard(cols, id, c, i) {
   const at = locate(cols, id);
   const card = at ? cols[at.c]?.cards[at.i] : undefined;
   if (!at || !card || !cols[c]) return cols;
@@ -93,11 +88,11 @@ function moveCard(cols: KanbanColumn[], id: string, c: number, i: number): Kanba
   });
 }
 
-const titleOf = (cols: KanbanColumn[], id: string) => {
+const titleOf = (cols, id) => {
   const at = locate(cols, id);
   return (at && cols[at.c]?.cards[at.i]?.title) || 'card';
 };
-const where = (cols: KanbanColumn[], id: string) => {
+const where = (cols, id) => {
   const at = locate(cols, id);
   const col = at ? cols[at.c] : undefined;
   return at && col ? 'Column ' + col.title + ', position ' + (at.i + 1) + ' of ' + col.cards.length + '.' : '';
@@ -115,6 +110,9 @@ const Grip = () => (
 );
 
 export default function KanbanBoard({
+  radius = 16,
+  showNotes = true,
+  showTags = true,
   columns,
   defaultColumns,
   onChange,
@@ -123,33 +121,33 @@ export default function KanbanBoard({
   listHeight = 460,
   theme = 'dark',
   accent = '#93C79C',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
-}: KanbanBoardProps) {
+}) {
   const uid = useId();
   const sample = columns === undefined && defaultColumns === undefined;
-  const [inner, setInner] = useState<KanbanColumn[]>(() => defaultColumns ?? SAMPLE_COLUMNS);
+  const [inner, setInner] = useState(() => defaultColumns ?? SAMPLE_COLUMNS);
   const base = columns ?? inner;
-  const [draft, setDraft] = useState<KanbanColumn[] | null>(null);
-  const [held, setHeld] = useState<Held | null>(null);
-  const [spot, setSpot] = useState<Spot | null>(null);
-  const [ghost, setGhost] = useState<{ card: KanbanCard; w: number; h: number } | null>(null);
+  const [draft, setDraft] = useState(null);
+  const [held, setHeld] = useState(null);
+  const [spot, setSpot] = useState(null);
+  const [ghost, setGhost] = useState(null);
   const [msg, setMsg] = useState('');
   const view = draft ?? base;
 
-  const rootRef = useRef<HTMLDivElement>(null);
-  const boardRef = useRef<HTMLDivElement>(null);
-  const ghostRef = useRef<HTMLDivElement>(null);
-  const lists = useRef<(HTMLUListElement | null)[]>([]);
-  const cards = useRef(new Map<string, HTMLButtonElement>());
+  const rootRef = useRef(null);
+  const boardRef = useRef(null);
+  const ghostRef = useRef(null);
+  const lists = useRef([]);
+  const cards = useRef(new Map());
   const latest = useRef({ base, draft, held, spot });
   const props = useRef({ controlled: columns !== undefined, onChange });
-  const press = useRef<Press | null>(null);
+  const press = useRef(null);
   const pt = useRef({ x: 0, y: 0 });
   const raf = useRef(0);
   const sayTimer = useRef(0);
   const blurTimer = useRef(0);
-  const focusNext = useRef<{ id: string; scroll: boolean } | null>(null);
+  const focusNext = useRef(null);
   const keyDown = useRef(false);
   const lastTouch = useRef(0);
   const suppress = useRef(false);
@@ -166,27 +164,27 @@ export default function KanbanBoard({
     if (f.scroll) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 
-  const say = (text: string) => {
+  const say = (text) => {
     window.clearTimeout(sayTimer.current);
     setMsg((prev) => (prev === text ? text + '\xA0' : text));
   };
-  const commit = (next: KanbanColumn[]) => {
+  const commit = (next) => {
     if (!props.current.controlled) setInner(next);
     props.current.onChange?.(next);
   };
-  const moved = (from: KanbanColumn[], to: KanbanColumn[], id: string) => {
+  const moved = (from, to, id) => {
     const a = locate(from, id);
     const b = locate(to, id);
     return !!a && !!b && (a.c !== b.c || a.i !== b.i);
   };
 
   /* ---------- Keyboard move mode ---------- */
-  const pickUp = (id: string) => {
+  const pickUp = (id) => {
     setHeld({ id, mode: 'key' });
     setDraft(base);
     say("Picked up '" + titleOf(base, id) + "'. " + where(base, id));
   };
-  const keyMove = (id: string, dc: number, di: number) => {
+  const keyMove = (id, dc, di) => {
     const cur = latest.current.draft ?? latest.current.base;
     const at = locate(cur, id);
     if (!at) return;
@@ -199,7 +197,9 @@ export default function KanbanBoard({
     const len = dc ? col.cards.length : col.cards.length - 1;
     const i = dc ? Math.min(at.i, len) : at.i + di;
     if (i < 0 || i > len) {
-      say("'" + titleOf(cur, id) + "' is already at the " + (di < 0 ? 'top' : 'bottom') + ' of column ' + col.title + '.');
+      say(
+        "'" + titleOf(cur, id) + "' is already at the " + (di < 0 ? 'top' : 'bottom') + ' of column ' + col.title + '.',
+      );
       return;
     }
     const next = moveCard(cur, id, c, i);
@@ -207,7 +207,7 @@ export default function KanbanBoard({
     focusNext.current = { id, scroll: true };
     say("Moved '" + titleOf(next, id) + "'. " + where(next, id));
   };
-  const drop = (id: string) => {
+  const drop = (id) => {
     const { base: from, draft: next } = latest.current;
     setHeld(null);
     setDraft(null);
@@ -217,7 +217,7 @@ export default function KanbanBoard({
       say("Dropped '" + titleOf(next, id) + "'. " + where(next, id));
     } else say("Dropped '" + titleOf(from, id) + "' where it was. " + where(from, id));
   };
-  const cancel = (id: string, refocus: boolean) => {
+  const cancel = (id, refocus) => {
     const from = latest.current.base;
     setHeld(null);
     setDraft(null);
@@ -225,7 +225,7 @@ export default function KanbanBoard({
     say("Move cancelled. '" + titleOf(from, id) + "' returned to " + where(from, id).replace(/^Column/, 'column'));
   };
 
-  const focusAt = (c: number, i: number) => {
+  const focusAt = (c, i) => {
     const col = view[c];
     const card = col?.cards[clamp(i, 0, col.cards.length - 1)];
     const el = card && cards.current.get(card.id);
@@ -235,13 +235,13 @@ export default function KanbanBoard({
     return true;
   };
 
-  const onCardKeyDown = (e: KeyboardEvent<HTMLButtonElement>, id: string) => {
+  const onCardKeyDown = (e, id) => {
     const h = latest.current.held;
     if (h?.mode === 'pointer') return;
     const grab = e.key === ' ' || e.key === 'Enter';
     if (grab) keyDown.current = true;
     if (h && h.id === id) {
-      const steps: Record<string, [number, number]> = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+      const steps = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
       const step = steps[e.key];
       if (step) keyMove(id, step[0], step[1]);
       else if (grab) drop(id);
@@ -275,7 +275,7 @@ export default function KanbanBoard({
       keyDown.current = false;
     }, 0);
   };
-  const onCardClick = (e: ReactMouseEvent<HTMLButtonElement>, id: string) => {
+  const onCardClick = (e, id) => {
     // Keys are handled on keydown; clicks after a drag or a touch tap do nothing.
     if (keyDown.current || suppress.current || e.timeStamp - lastTouch.current < 900) return;
     const h = latest.current.held;
@@ -335,7 +335,12 @@ export default function KanbanBoard({
     if (board) {
       const r = board.getBoundingClientRect();
       const edge = Math.min(56, r.width / 4);
-      const f = x < r.left + edge ? -clamp((r.left + edge - x) / edge, 0, 1) : x > r.right - edge ? clamp((x - r.right + edge) / edge, 0, 1) : 0;
+      const f =
+        x < r.left + edge
+          ? -clamp((r.left + edge - x) / edge, 0, 1)
+          : x > r.right - edge
+            ? clamp((x - r.right + edge) / edge, 0, 1)
+            : 0;
       if (f) {
         const before = board.scrollLeft;
         board.scrollLeft += f * 16;
@@ -348,7 +353,12 @@ export default function KanbanBoard({
       const r = list.getBoundingClientRect();
       const edge = Math.min(48, r.height / 4);
       if (x >= r.left && x <= r.right) {
-        const f = y < r.top + edge ? -clamp((r.top + edge - y) / edge, 0, 1) : y > r.bottom - edge ? clamp((y - r.bottom + edge) / edge, 0, 1) : 0;
+        const f =
+          y < r.top + edge
+            ? -clamp((r.top + edge - y) / edge, 0, 1)
+            : y > r.bottom - edge
+              ? clamp((y - r.bottom + edge) / edge, 0, 1)
+              : 0;
         if (f) {
           const before = list.scrollTop;
           list.scrollTop += f * 14;
@@ -386,7 +396,7 @@ export default function KanbanBoard({
     raf.current = requestAnimationFrame(tick);
   };
 
-  const finish = (dropIt: boolean) => {
+  const finish = (dropIt) => {
     const p = press.current;
     if (!p) return;
     p.off();
@@ -408,16 +418,19 @@ export default function KanbanBoard({
       commit(next);
       say("Dropped '" + titleOf(next, p.id) + "'. " + where(next, p.id));
     } else if (dropIt) say("Dropped '" + titleOf(from, p.id) + "' where it was. " + where(from, p.id));
-    else say("Move cancelled. '" + titleOf(from, p.id) + "' returned to " + where(from, p.id).replace(/^Column/, 'column'));
+    else
+      say(
+        "Move cancelled. '" + titleOf(from, p.id) + "' returned to " + where(from, p.id).replace(/^Column/, 'column'),
+      );
   };
 
-  const onCardPointerDown = (e: ReactPointerEvent<HTMLButtonElement>, id: string) => {
+  const onCardPointerDown = (e, id) => {
     if (press.current || latest.current.held || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
     keyDown.current = false;
     if (e.pointerType === 'touch') lastTouch.current = e.timeStamp;
     const handle = e.target instanceof Element && !!e.target.closest('[data-kb-handle]');
     const root = rootRef.current;
-    const move = (ev: PointerEvent) => {
+    const move = (ev) => {
       const p = press.current;
       if (!p || ev.pointerId !== p.pid) return;
       pt.current = { x: ev.clientX, y: ev.clientY };
@@ -431,19 +444,19 @@ export default function KanbanBoard({
       placeGhost();
       findSpot();
     };
-    const up = (ev: PointerEvent) => {
+    const up = (ev) => {
       if (press.current && ev.pointerId === press.current.pid) finish(true);
     };
-    const cancelled = (ev: PointerEvent) => {
+    const cancelled = (ev) => {
       if (press.current && ev.pointerId === press.current.pid) finish(false);
     };
-    const esc = (ev: globalThis.KeyboardEvent) => {
+    const esc = (ev) => {
       if (ev.key === 'Escape' && press.current?.started) {
         ev.preventDefault();
         finish(false);
       }
     };
-    const p: Press = {
+    const p = {
       id,
       pid: e.pointerId,
       type: e.pointerType,
@@ -482,7 +495,7 @@ export default function KanbanBoard({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const stop = (e: TouchEvent) => {
+    const stop = (e) => {
       if (press.current?.started) e.preventDefault();
     };
     root.addEventListener('touchmove', stop, { passive: false });
@@ -500,39 +513,55 @@ export default function KanbanBoard({
   const keyHeld = held?.mode === 'key' ? held.id : '';
   const boardTitle = title ?? (sample ? 'Sprint board' : 'Board');
   const noteText = note ?? (sample ? 'Sample cards' : '');
-  const vars = { '--kb-accent-prop': accent, '--kb-list-h': Math.max(160, listHeight) + 'px' } as CSSProperties;
-  const placeholder = <li key="__ph" className="cg-kanban__ph" aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />;
+  const vars = {
+    '--kb-radius': Math.max(0, radius) + 'px',
+    '--kb-accent-prop': accent,
+    '--kb-list-h': Math.max(160, listHeight) + 'px',
+  };
+  const placeholder = <li key="__ph" className={C.ph} aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />;
 
   return (
-    <div ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
-      <div className="cg-kanban__head">
-        <p className="cg-kanban__title" id={uid + '-title'}>
+    <div
+      ref={rootRef}
+      className={C.root + ' ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      data-dragging={pointerHeld ? '' : undefined}
+      style={vars}
+    >
+      <div className={C.head}>
+        <p className={C.title} id={uid + '-title'}>
           {boardTitle}
         </p>
-        {noteText && <span className="cg-kanban__note">{noteText}</span>}
-        <p className="cg-kanban__hint" aria-hidden="true" data-on={keyHeld ? '' : undefined}>
+        {noteText && <span className={C.note}>{noteText}</span>}
+        <p className={C.hint} aria-hidden="true" data-on={keyHeld ? '' : undefined}>
           {keyHeld
             ? "Moving '" + titleOf(view, keyHeld) + "' · arrows move · Enter drops · Esc cancels"
             : 'Drag a card, or focus it and press Space to move it with the arrow keys.'}
         </p>
       </div>
-      <div ref={boardRef} className="cg-kanban__board" role="group" aria-labelledby={uid + '-title'}>
+      <div ref={boardRef} className={C.board} role="group" aria-labelledby={uid + '-title'}>
         {view.map((col, c) => {
           const here = pointerHeld && spot?.c === c ? spot.i : -1;
-          const items: ReactNode[] = [];
+          const items = [];
           let k = 0;
           for (const card of col.cards) {
             const dragged = card.id === pointerHeld;
             if (!dragged && k === here) items.push(placeholder);
             items.push(
-              <li key={card.id} className="cg-kanban__item" data-kb-item={dragged ? undefined : ''} data-gone={dragged ? '' : undefined}>
+              <li
+                key={card.id}
+                className={C.item}
+                data-kb-item={dragged ? undefined : ''}
+                data-gone={dragged ? '' : undefined}
+              >
                 <button
                   ref={(el) => {
                     if (el) cards.current.set(card.id, el);
                     else cards.current.delete(card.id);
                   }}
                   type="button"
-                  className="cg-kanban__card"
+                  className={C.card}
                   aria-roledescription="movable card"
                   aria-describedby={uid + '-help'}
                   data-held={keyHeld === card.id ? '' : undefined}
@@ -545,13 +574,13 @@ export default function KanbanBoard({
                     if (press.current) e.preventDefault();
                   }}
                 >
-                  <span className="cg-kanban__grip" data-kb-handle="">
+                  <span className={C.grip} data-kb-handle="">
                     <Grip />
                   </span>
-                  <span className="cg-kanban__body">
-                    <span className="cg-kanban__card-title">{card.title}</span>
-                    {card.note && <span className="cg-kanban__card-note">{card.note}</span>}
-                    {card.tag && <span className="cg-kanban__tag">{card.tag}</span>}
+                  <span className={C.body}>
+                    <span className={C.cardTitle}>{card.title}</span>
+                    {showNotes && card.note && <span className={C.cardNote}>{card.note}</span>}
+                    {showTags && card.tag && <span className={C.tag}>{card.tag}</span>}
                   </span>
                 </button>
               </li>,
@@ -561,52 +590,58 @@ export default function KanbanBoard({
           if (here >= 0 && here >= k) items.push(placeholder);
           const count = counted[c]?.cards.length ?? 0;
           return (
-            <section key={col.id} className="cg-kanban__col" data-kb-col={c} aria-labelledby={uid + '-c' + c + ' ' + uid + '-n' + c}>
-              <div className="cg-kanban__col-head">
-                <span className="cg-kanban__col-title" id={uid + '-c' + c}>
+            <section
+              key={col.id}
+              className={C.col}
+              data-kb-col={c}
+              aria-labelledby={uid + '-c' + c + ' ' + uid + '-n' + c}
+            >
+              <div className={C.colHead}>
+                <span className={C.colTitle} id={uid + '-c' + c}>
                   {col.title}
                 </span>
-                <span className="cg-kanban__count" id={uid + '-n' + c}>
+                <span className={C.count} id={uid + '-n' + c}>
                   {count}
-                  <span className="cg-kanban__sr">{count === 1 ? ' card' : ' cards'}</span>
+                  <span className={C.sr}>{count === 1 ? ' card' : ' cards'}</span>
                 </span>
               </div>
               <ul
                 ref={(el) => {
                   lists.current[c] = el;
                 }}
-                className="cg-kanban__list"
+                className={C.list}
               >
                 {items}
               </ul>
               {k === 0 && here < 0 && (
-                <p className="cg-kanban__empty" aria-hidden="true">
+                <p className={C.empty} aria-hidden="true">
                   Drop cards here
                 </p>
               )}
             </section>
           );
         })}
-        {view.length === 0 && <p className="cg-kanban__none">No columns yet.</p>}
+        {view.length === 0 && <p className={C.none}>No columns yet.</p>}
       </div>
       {ghost && (
-        <div ref={ghostRef} className="cg-kanban__ghost" aria-hidden="true" style={{ width: ghost.w }}>
-          <span className="cg-kanban__card" data-ghost="">
-            <span className="cg-kanban__grip">
+        <div ref={ghostRef} className={C.ghost} aria-hidden="true" style={{ width: ghost.w }}>
+          <span className={C.card} data-ghost="">
+            <span className={C.grip}>
               <Grip />
             </span>
-            <span className="cg-kanban__body">
-              <span className="cg-kanban__card-title">{ghost.card.title}</span>
-              {ghost.card.note && <span className="cg-kanban__card-note">{ghost.card.note}</span>}
-              {ghost.card.tag && <span className="cg-kanban__tag">{ghost.card.tag}</span>}
+            <span className={C.body}>
+              <span className={C.cardTitle}>{ghost.card.title}</span>
+              {showNotes && ghost.card.note && <span className={C.cardNote}>{ghost.card.note}</span>}
+              {showTags && ghost.card.tag && <span className={C.tag}>{ghost.card.tag}</span>}
             </span>
           </span>
         </div>
       )}
-      <p id={uid + '-help'} className="cg-kanban__sr">
-        Press Space or Enter to pick up the card. Then use the arrow keys to move it, Space or Enter to drop it, or Escape to cancel.
+      <p id={uid + '-help'} className={C.sr}>
+        Press Space or Enter to pick up the card. Then use the arrow keys to move it, Space or Enter to drop it, or
+        Escape to cancel.
       </p>
-      <div className="cg-kanban__sr" role="status" aria-live="polite" aria-atomic="true">
+      <div className={C.sr} role="status" aria-live="polite" aria-atomic="true">
         {msg}
       </div>
     </div>

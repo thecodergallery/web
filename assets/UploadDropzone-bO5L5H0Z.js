@@ -32,6 +32,8 @@ export interface UploadItem {
  * onUpload it runs a sample upload that never leaves the browser.
  */
 export interface UploadDropzoneProps {
+  radius?: number;
+  zoneHeight?: number;
   /** Same syntax as the input's accept attribute, e.g. 'image/*,.pdf'. Empty accepts anything. */
   accept?: string;
   /** Largest file in bytes. 0 means no limit. */
@@ -130,6 +132,8 @@ function sampleUpload(file: File, { onProgress, signal }: UploadContext): Promis
 }
 
 export default function UploadDropzone({
+  radius = 16,
+  zoneHeight = 200,
   accept = 'image/*,.pdf',
   maxSize = 5 * 1024 * 1024,
   maxFiles = 6,
@@ -142,7 +146,7 @@ export default function UploadDropzone({
   disabled = false,
   theme = 'dark',
   accent = '#3EE0A1',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }: UploadDropzoneProps) {
   const uid = useId();
@@ -334,7 +338,7 @@ export default function UploadDropzone({
   const rules = hint ?? [accept ? describeAccept(accept) : 'Any file', maxSize > 0 ? 'up to ' + formatBytes(maxSize) + ' each' : '', multiple && maxFiles > 0 ? 'max ' + plural(maxFiles, 'file') : ''].filter(Boolean).join(' · ');
   const hintId = uid + '-hint';
   const demo = !onUpload;
-  const vars = { '--drop-accent-prop': accent } as CSSProperties;
+  const vars = { '--drop-radius': Math.max(0, radius) + 'px', '--drop-height': Math.max(100, zoneHeight) + 'px', '--drop-accent-prop': accent } as CSSProperties;
 
   const statusText = (it: UploadItem) =>
     it.status === 'uploading' ? it.progress + '%' : it.status === 'queued' ? 'Waiting' : it.status === 'done' ? 'Uploaded' : it.status === 'canceled' ? 'Canceled' : (it.error ?? 'Failed');

@@ -7,30 +7,30 @@ var e=`.cg-tstack {
   text-align: left;
 }
 .cg-tstack[data-theme='dark'] {
-  --tstk-bg: var(--cg-bg, #0d0b12);
-  --tstk-card: var(--cg-card, #191523);
-  --tstk-fg: var(--cg-card-fg, var(--cg-fg, #f3f0fa));
-  --tstk-muted: var(--cg-muted, #ada6bf);
-  --tstk-border: var(--cg-border, #2e2840);
+  --tstk-bg: var(--cg-bg, #101010);
+  --tstk-card: var(--cg-card, #191919);
+  --tstk-fg: var(--cg-card-fg, var(--cg-fg, #fafafa));
+  --tstk-muted: var(--cg-muted, #adadad);
+  --tstk-border: var(--cg-border, #353535);
   --tstk-strong: color-mix(in oklab, var(--tstk-accent) 75%, #fff);
   --tstk-on: var(--cg-ink, #15101f);
   --tstk-success: #5ee39a;
   --tstk-error: #ff8a94;
   --tstk-warning: #f7c04a;
-  --tstk-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
+  --tstk-shadow: 0 0 transparent;
 }
 .cg-tstack[data-theme='light'] {
-  --tstk-bg: var(--cg-bg, #f6f4fa);
+  --tstk-bg: var(--cg-bg, #ffffff);
   --tstk-card: var(--cg-card, #ffffff);
-  --tstk-fg: var(--cg-card-fg, var(--cg-fg, #1d1828));
-  --tstk-muted: var(--cg-muted, #5d5770);
-  --tstk-border: var(--cg-border, #e5e0ee);
+  --tstk-fg: var(--cg-card-fg, var(--cg-fg, #141414));
+  --tstk-muted: var(--cg-muted, #606060);
+  --tstk-border: var(--cg-border, #dddddd);
   --tstk-strong: color-mix(in oklab, var(--tstk-accent) 60%, #000);
   --tstk-on: var(--cg-paper, #ffffff);
   --tstk-success: #16803c;
   --tstk-error: #c42a3c;
   --tstk-warning: #9a5800;
-  --tstk-shadow: 0 18px 40px -20px rgb(50 30 80 / 0.35), 0 2px 6px rgb(50 30 80 / 0.08);
+  --tstk-shadow: 0 0 transparent;
 }
 
 /* Inline demo frame */
@@ -43,9 +43,6 @@ var e=`.cg-tstack {
   width: 100%;
   min-height: 480px;
   padding: 28px 16px;
-  border: 1px solid var(--tstk-border);
-  border-radius: 22px;
-  background: var(--tstk-bg);
   isolation: isolate;
 }
 .cg-tstack[data-inline][data-y='top'] {
@@ -57,9 +54,7 @@ var e=`.cg-tstack {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background:
-    radial-gradient(60% 50% at 0% 0%, color-mix(in oklab, var(--tstk-accent) 18%, transparent), transparent 70%),
-    radial-gradient(50% 45% at 100% 100%, color-mix(in oklab, var(--tstk-warning) 12%, transparent), transparent 70%);
+
   pointer-events: none;
 }
 .cg-tstack[data-decoration='none']::before {
@@ -240,7 +235,7 @@ var e=`.cg-tstack {
   padding: 12px 4px 12px 14px;
   overflow: hidden;
   border: 1px solid var(--tstk-border);
-  border-radius: 16px;
+  border-radius: var(--tstk-radius);
   background: var(--tstk-card);
   color: var(--tstk-fg);
   box-shadow: var(--tstk-shadow);
@@ -259,7 +254,7 @@ var e=`.cg-tstack {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(120px 80px at 0% 0%, color-mix(in oklab, var(--tstk-kind) 16%, transparent), transparent 75%);
+
   pointer-events: none;
 }
 .cg-tstack[data-decoration='none'] .cg-tstack__card::before {

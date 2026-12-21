@@ -42,6 +42,7 @@ export interface FormStep {
  * stay when you go back. Native inputs, zero dependencies besides React.
  */
 export interface StepFormProps {
+  radius?: number;
   /** The steps. Defaults to a sample sign-up. */
   steps?: FormStep[];
   /** Gets every value. Return a promise to show a spinner; throw an Error to show its message. Without it the form only pretends. */
@@ -130,6 +131,7 @@ const ICON_DOWN = 'm6 9 6 6 6-6';
 type Focus = { to: 'heading' } | { to: 'field'; name: string } | { to: 'done' };
 
 export default function StepForm({
+  radius = 16,
   steps = SAMPLE_STEPS,
   onSubmit,
   defaultValues,
@@ -143,7 +145,7 @@ export default function StepForm({
   successText = 'Thanks. We have everything we need.',
   theme = 'dark',
   accent = '#FF7A5C',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }: StepFormProps) {
   const uid = useId();
@@ -284,7 +286,7 @@ export default function StepForm({
 
   const fieldId = (f: StepField) => uid + '-' + f.name.replace(/[^\\w-]/g, '_');
   const errorNames = fields.filter((f) => errors[f.name]).map((f) => f.label);
-  const vars = { '--step-accent-prop': accent } as CSSProperties;
+  const vars = { '--step-radius': Math.max(0, radius) + 'px', '--step-accent-prop': accent } as CSSProperties;
   const stepNames = [...steps.map((s) => s.title), ...(review ? [reviewTitle] : [])];
 
   const renderField = (f: StepField) => {

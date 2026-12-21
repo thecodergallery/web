@@ -1,4 +1,5 @@
 var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import './ChartReveal.css';
 
 /** One line, area or set of bars. */
 export interface ChartSeries {
@@ -15,6 +16,10 @@ export interface ChartSeries {
  * screen readers.
  */
 export interface ChartRevealProps {
+  radius?: number;
+  showLegend?: boolean;
+  showGrid?: boolean;
+  seriesCount?: number;
   /** Labels along the bottom, one per point. */
   labels?: string[];
   /** Up to 3 series. Defaults to sample data. */
@@ -34,52 +39,6 @@ export interface ChartRevealProps {
   decoration?: 'default' | 'none';
   className?: string;
 }
-
-/** Every class is written out in full so Tailwind finds it. */
-const C = {
-  root: "group/cr relative box-border grid grid-cols-[minmax(0,1fr)_auto] max-[420px]:grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-3.5 w-full max-w-full min-w-0 m-0 p-[clamp(16px,4vw,24px)] isolate overflow-hidden border border-[color:var(--chrev-border)] rounded-[20px] bg-[color:var(--chrev-bg)] text-[color:var(--chrev-fg)] [box-shadow:var(--chrev-shadow)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--chrev-accent:var(--cg-accent,var(--chrev-accent-prop,#4cb8ff))] [--chrev-focus:var(--cg-focus,var(--chrev-s1))] data-[theme=dark]:[--chrev-bg:var(--cg-card,#0a1622)] data-[theme=dark]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#e6f0f8))] data-[theme=dark]:[--chrev-muted:var(--cg-muted,#8fa3b5)] data-[theme=dark]:[--chrev-border:var(--cg-border,#1b2c3c)] data-[theme=dark]:[--chrev-s1:var(--chrev-accent)] data-[theme=dark]:[--chrev-s2:#f2c14e] data-[theme=dark]:[--chrev-s3:#ff8f7a] data-[theme=dark]:[--chrev-shadow:0_30px_70px_-42px_rgb(0_0_0/0.85)] data-[theme=dark]:[--chrev-glow:#f2c14e] data-[theme=light]:[--chrev-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#0d1b2a))] data-[theme=light]:[--chrev-muted:var(--cg-muted,#55687a)] data-[theme=light]:[--chrev-border:var(--cg-border,#dbe5ee)] data-[theme=light]:[--chrev-s1:color-mix(in_oklab,var(--chrev-accent)_62%,#001428)] data-[theme=light]:[--chrev-s2:#8a6100] data-[theme=light]:[--chrev-s3:#b4402f] data-[theme=light]:[--chrev-shadow:0_30px_70px_-46px_rgb(10_40_70/0.35)] data-[theme=light]:[--chrev-glow:#f5b83d] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(60%_170px_at_100%_0%,color-mix(in_oklab,var(--chrev-glow)_16%,transparent),transparent_72%),radial-gradient(70%_220px_at_0%_100%,color-mix(in_oklab,var(--chrev-accent)_14%,transparent),transparent_75%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
-  cap: "flex flex-wrap items-center gap-x-2.5 gap-y-2 min-w-0",
-  title: "min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]",
-  note: "py-1 px-[9px] border border-[color:var(--chrev-border)] rounded-full text-[color:var(--chrev-muted)] text-[11.5px] font-semibold tracking-[0.06em] leading-[1.2] uppercase [overflow-wrap:anywhere]",
-  big: "grid justify-items-end max-[420px]:justify-items-start min-w-0 text-right max-[420px]:text-left",
-  bigValue: "[font:700_clamp(22px,4vw,30px)/1.05_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tabular-nums tracking-[-0.02em]",
-  bigLabel: "mt-1 text-[color:var(--chrev-muted)] text-[12.5px] [overflow-wrap:anywhere]",
-  legend: "col-span-full flex flex-wrap gap-x-[18px] gap-y-1.5 m-0 p-0 list-none",
-  key: "inline-flex items-center gap-2 min-w-0 text-[color:var(--chrev-fg)] text-[13px] leading-[1.3]",
-  keyName: "[overflow-wrap:anywhere]",
-  swatch: "flex-none overflow-visible",
-  frame: "col-span-full grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 min-w-0",
-  yaxis: "relative h-[var(--chrev-h)] text-[color:var(--chrev-muted)] text-[11.5px] tabular-nums text-right",
-  sizer: "block invisible h-0 overflow-hidden whitespace-nowrap",
-  ytick: "absolute right-0 -translate-y-1/2 whitespace-nowrap leading-none",
-  plot: "relative h-[var(--chrev-h)] min-w-0 rounded-lg touch-pan-y cursor-crosshair outline-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--chrev-focus)]",
-  svg: "block w-full overflow-visible",
-  empty: "grid place-items-center h-[var(--chrev-h)] m-0 border border-dashed border-[color:var(--chrev-border)] rounded-xl text-[color:var(--chrev-muted)] text-[14px]",
-  grid: "[stroke:color-mix(in_oklab,var(--chrev-fg)_11%,transparent)] [stroke-width:1] [stroke-dasharray:2_5] data-[zero]:[stroke:color-mix(in_oklab,var(--chrev-fg)_30%,transparent)] data-[zero]:[stroke-dasharray:none] forced-colors:[stroke:GrayText]",
-  stopA: "[stop-color:var(--chrev-s1)] [stop-opacity:0.42] group-data-[decoration=none]/cr:[stop-opacity:0.14]",
-  stopB: "[stop-color:var(--chrev-s1)] [stop-opacity:0] group-data-[decoration=none]/cr:[stop-opacity:0.14]",
-  area: "forced-colors:[fill:none]",
-  line: "[fill:none] [stroke:var(--c)] [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] forced-colors:[stroke:CanvasText]",
-  marker: "[fill:var(--chrev-bg)] [stroke:var(--c)] [stroke-width:2] forced-colors:[stroke:CanvasText] forced-colors:[fill:Canvas]",
-  bar: "[fill:var(--c)] [stroke:none] [transform-box:fill-box] [transform-origin:50%_100%] data-[neg]:[transform-origin:50%_0%] data-[k=1]:[stroke:var(--chrev-s2)] data-[k=1]:[stroke-width:1.5] data-[k=2]:[fill:color-mix(in_oklab,var(--chrev-s3)_18%,transparent)] data-[k=2]:[stroke:var(--chrev-s3)] data-[k=2]:[stroke-width:1.5] group-data-[anim]/cr:[transform:scaleY(0)] group-data-[anim=play]/cr:[transform:scaleY(1)] group-data-[anim=play]/cr:[transition:transform_.7s_cubic-bezier(.22,1,.36,1)_var(--d,0ms)] motion-reduce:[transform:none]! motion-reduce:[transition:none]! forced-colors:[stroke:CanvasText] forced-colors:data-[k=0]:[fill:CanvasText] forced-colors:data-[k=2]:[fill:Canvas]",
-  keyBar: "[fill:var(--c)] [stroke:none] data-[k=1]:[stroke:var(--chrev-s2)] data-[k=1]:[stroke-width:1.5] data-[k=2]:[fill:color-mix(in_oklab,var(--chrev-s3)_18%,transparent)] data-[k=2]:[stroke:var(--chrev-s3)] data-[k=2]:[stroke-width:1.5] forced-colors:[stroke:CanvasText] forced-colors:data-[k=0]:[fill:CanvasText] forced-colors:data-[k=2]:[fill:Canvas]",
-  hatchBg: "[fill:color-mix(in_oklab,var(--chrev-s2)_16%,transparent)] forced-colors:[fill:Canvas]",
-  hatch: "[stroke:var(--chrev-s2)] [stroke-width:3] forced-colors:[stroke:CanvasText]",
-  band: "[fill:color-mix(in_oklab,var(--chrev-fg)_7%,transparent)]",
-  cursor: "",
-  cursorLine: "[stroke:color-mix(in_oklab,var(--chrev-fg)_55%,transparent)] [stroke-width:1] forced-colors:[stroke:Highlight] forced-colors:[stroke-width:2]",
-  dot: "[fill:var(--c)] [stroke:var(--chrev-bg)] [stroke-width:2.5] forced-colors:[fill:CanvasText] forced-colors:[stroke:Canvas]",
-  wipe: "group-data-[anim]/cr:[transform:scaleX(0)] group-data-[anim=play]/cr:[transform:scaleX(1)] group-data-[anim=play]/cr:[transition:transform_1.5s_cubic-bezier(.5,.05,.25,1)] motion-reduce:[transform:none]! motion-reduce:[transition:none]!",
-  tip: "absolute top-0.5 z-[2] grid gap-1 box-border w-max max-w-[min(240px,calc(50%_-_14px))] py-[7px] px-2.5 border border-[color:var(--chrev-border)] rounded-[10px] bg-[color-mix(in_oklab,var(--chrev-bg)_92%,var(--chrev-fg))] [box-shadow:0_10px_24px_-14px_rgb(0_0_0/0.6)] text-[color:var(--chrev-fg)] text-[12px] leading-[1.3] pointer-events-none forced-colors:border-[CanvasText]",
-  tipLabel: "font-bold [overflow-wrap:anywhere]",
-  tipRow: "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5",
-  tipName: "text-[color:var(--chrev-muted)] [overflow-wrap:anywhere]",
-  tipValue: "font-semibold tabular-nums",
-  tipKey: "w-2 h-2 border-2 border-[color:var(--c)] rounded-full bg-[color:var(--c)] data-[k=1]:rounded-[1px] data-[k=2]:rounded-[1px] data-[k=2]:bg-transparent data-[k=2]:[transform:rotate(45deg)_scale(.85)] forced-colors:[forced-color-adjust:none] forced-colors:border-[CanvasText] forced-colors:bg-[CanvasText] forced-colors:data-[k=2]:bg-[Canvas]",
-  xaxis: "relative h-7 overflow-hidden text-[color:var(--chrev-muted)] text-[11.5px]",
-  xtick: "absolute top-2 [transform:translateX(-50%)] data-[edge=start]:[transform:translateX(-14px)] data-[edge=end]:[transform:translateX(calc(-100%_+_14px))] overflow-hidden text-ellipsis whitespace-nowrap leading-[1.3] data-[on]:text-[color:var(--chrev-fg)] data-[on]:font-semibold",
-  sr: "sr-only",
-};
 
 /** Sample data: replace it with your own. */
 const SAMPLE_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -150,6 +109,10 @@ function Marker({ shape, x, y, size, className }: { shape: number; x: number; y:
 }
 
 export default function ChartReveal({
+  radius = 16,
+  showLegend = true,
+  showGrid = true,
+  seriesCount = 3,
   labels,
   series,
   type = 'area',
@@ -159,13 +122,13 @@ export default function ChartReveal({
   height = 240,
   theme = 'dark',
   accent = '#4CB8FF',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }: ChartRevealProps) {
   const uid = useId();
   const sid = 'chrev' + uid.replace(/[^\\w-]/g, '');
   const sample = series === undefined;
-  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, 3), [series]);
+  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, Math.max(1, Math.min(3, seriesCount))), [series, seriesCount]);
   const names = labels ?? (sample ? SAMPLE_LABELS : NO_LABELS);
   const n = allSeries.length ? Math.max(names.length, ...allSeries.map((s) => s.values.length)) : 0;
   const noteText = note ?? (sample ? 'Sample data' : '');
@@ -309,7 +272,7 @@ export default function ChartReveal({
     go(next);
   };
 
-  const vars = { '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
+  const vars = { '--chrev-radius': Math.max(0, radius) + 'px', '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
   const showMarkers = type !== 'bar' && n <= 24;
   const tickLabels = data.ticks.map((t) => format(t));
   const widest = tickLabels.reduce((a, b) => (b.length > a.length ? b : a), '');
@@ -323,52 +286,52 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
-      <figcaption className={C.cap}>
-        <span className={C.title}>{title}</span>
-        {noteText && <span className={C.note}>{noteText}</span>}
+    <figure ref={rootRef} className={'cg-chrev ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
+      <figcaption className="cg-chrev__cap">
+        <span className="cg-chrev__title">{title}</span>
+        {noteText && <span className="cg-chrev__note">{noteText}</span>}
       </figcaption>
       {active >= 0 && (
-        <div className={C.big} aria-hidden="true">
-          <span className={C.bigValue}>{format(data.rows[0]?.[active] ?? 0)}</span>
-          <span className={C.bigLabel}>{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
+        <div className="cg-chrev__big" aria-hidden="true">
+          <span className="cg-chrev__big-value">{format(data.rows[0]?.[active] ?? 0)}</span>
+          <span className="cg-chrev__big-label">{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
-      {n > 0 && (
-        <ul className={C.legend} aria-label="Legend">
+      {showLegend && n > 0 && (
+        <ul className="cg-chrev__legend" aria-label="Legend">
           {allSeries.map((s, k) => (
-            <li key={k} className={C.key} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
-              <svg className={C.swatch} viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false">
+            <li key={k} className="cg-chrev__key" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
+              <svg className="cg-chrev__swatch" viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false">
                 {type === 'bar' ? (
-                  <rect className={C.keyBar} data-k={k} x="5" y="1" width="18" height="10" rx="2" style={k === 1 ? { fill: 'url(#' + sid + '-hatch)' } : undefined} />
+                  <rect className="cg-chrev__key-bar" data-k={k} x="5" y="1" width="18" height="10" rx="2" style={k === 1 ? { fill: 'url(#' + sid + '-hatch)' } : undefined} />
                 ) : (
                   <>
-                    <line className={C.line} x1="1" y1="6" x2="27" y2="6" strokeDasharray={DASHES[k] || undefined} />
-                    <Marker shape={k} x={14} y={6} size={3.2} className={C.marker} />
+                    <line className="cg-chrev__line" x1="1" y1="6" x2="27" y2="6" strokeDasharray={DASHES[k] || undefined} />
+                    <Marker shape={k} x={14} y={6} size={3.2} className="cg-chrev__marker" />
                   </>
                 )}
               </svg>
-              <span className={C.keyName}>{s.name}</span>
+              <span className="cg-chrev__key-name">{s.name}</span>
             </li>
           ))}
         </ul>
       )}
-      <div className={C.frame}>
-        <div className={C.yaxis} aria-hidden="true">
-          <span className={C.sizer}>{widest}</span>
+      <div className="cg-chrev__frame">
+        <div className="cg-chrev__yaxis" aria-hidden="true">
+          <span className="cg-chrev__sizer">{widest}</span>
           {n > 0 &&
             data.ticks.map((t, i) => (
-              <span key={i} className={C.ytick} style={{ top: r2(data.y(t)) + 'px' }}>
+              <span key={i} className="cg-chrev__ytick" style={{ top: r2(data.y(t)) + 'px' }}>
                 {tickLabels[i]}
               </span>
             ))}
         </div>
         {n === 0 ? (
-          <p className={C.empty}>No data to show.</p>
+          <p className="cg-chrev__empty">No data to show.</p>
         ) : (
           <div
             ref={plotRef}
-            className={C.plot}
+            className="cg-chrev__plot"
             role="slider"
             tabIndex={0}
             aria-label={title + ', move through points'}
@@ -389,7 +352,7 @@ export default function ChartReveal({
             onPointerLeave={onPointerLeave}
           >
             <svg
-              className={C.svg}
+              className="cg-chrev__svg"
               viewBox={'0 0 ' + W + ' ' + H}
               width="100%"
               height={H}
@@ -398,22 +361,19 @@ export default function ChartReveal({
               focusable="false"
             >
               <defs>
-                <linearGradient id={sid + '-fill'} x1="0" y1="0" x2="0" y2="1">
-                  <stop className={C.stopA} offset="0" />
-                  <stop className={C.stopB} offset="1" />
-                </linearGradient>
+
                 <pattern id={sid + '-hatch'} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect className={C.hatchBg} width="6" height="6" />
-                  <line className={C.hatch} x1="0" y1="0" x2="0" y2="6" />
+                  <rect className="cg-chrev__hatch-bg" width="6" height="6" />
+                  <line className="cg-chrev__hatch" x1="0" y1="0" x2="0" y2="6" />
                 </pattern>
                 <clipPath id={sid + '-wipe'}>
-                  <rect className={C.wipe} x="0" y="0" width={W} height={H} />
+                  <rect className="cg-chrev__wipe" x="0" y="0" width={W} height={H} />
                 </clipPath>
               </defs>
-              {data.ticks.map((t, i) => (
-                <line key={i} className={C.grid} data-zero={t === 0 || undefined} x1="0" x2={W} y1={r2(data.y(t))} y2={r2(data.y(t))} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />
+              {showGrid && data.ticks.map((t, i) => (
+                <line key={i} className="cg-chrev__grid" data-zero={t === 0 || undefined} x1="0" x2={W} y1={r2(data.y(t))} y2={r2(data.y(t))} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />
               ))}
-              {type === 'bar' && scrub && <rect className={C.band} x={r2(data.band * active)} y={PAD_T - 6} width={r2(data.band)} height={H - PAD_T - PAD_B + 6} />}
+              {type === 'bar' && scrub && <rect className="cg-chrev__band" x={r2(data.band * active)} y={PAD_T - 6} width={r2(data.band)} height={H - PAD_T - PAD_B + 6} />}
               {type === 'bar' ? (
                 <g>
                   {data.rows.map((row, k) =>
@@ -423,7 +383,7 @@ export default function ChartReveal({
                       return (
                         <rect
                           key={k + '-' + i}
-                          className={C.bar}
+                          className="cg-chrev__bar"
                           data-k={k}
                           data-neg={v < 0 || undefined}
                           x={r2(data.x(i) - groupW / 2 + k * slot + 1)}
@@ -439,21 +399,21 @@ export default function ChartReveal({
                 </g>
               ) : (
                 <g clipPath={'url(#' + sid + '-wipe)'}>
-                  {data.area && <path className={C.area} d={data.area} fill={'url(#' + sid + '-fill)'} />}
+                  {data.area && <path className="cg-chrev__area" d={data.area} fill="var(--chrev-s1)" fillOpacity={0.15} />}
                   {data.lines.map((d, k) => (
                     <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
-                      {n > 1 && <path className={C.line} d={d} strokeDasharray={DASHES[k] || undefined} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />}
-                      {(showMarkers || n === 1) && (data.rows[k] ?? []).map((v, i) => <Marker key={i} shape={k} x={data.x(i)} y={data.y(v)} size={3.4} className={C.marker} />)}
+                      {n > 1 && <path className="cg-chrev__line" d={d} strokeDasharray={DASHES[k] || undefined} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />}
+                      {(showMarkers || n === 1) && (data.rows[k] ?? []).map((v, i) => <Marker key={i} shape={k} x={data.x(i)} y={data.y(v)} size={3.4} className="cg-chrev__marker" />)}
                     </g>
                   ))}
                 </g>
               )}
               {type !== 'bar' && scrub && (
-                <g className={C.cursor}>
-                  <line className={C.cursorLine} x1={r2(ax)} x2={r2(ax)} y1={PAD_T - 6} y2={H - PAD_B} />
+                <g className="cg-chrev__cursor">
+                  <line className="cg-chrev__cursor-line" x1={r2(ax)} x2={r2(ax)} y1={PAD_T - 6} y2={H - PAD_B} />
                   {data.rows.map((row, k) => (
                     <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
-                      <Marker shape={k} x={ax} y={data.y(row[active] ?? 0)} size={5.2} className={C.dot} />
+                      <Marker shape={k} x={ax} y={data.y(row[active] ?? 0)} size={5.2} className="cg-chrev__dot" />
                     </g>
                   ))}
                 </g>
@@ -461,16 +421,16 @@ export default function ChartReveal({
             </svg>
             {scrub && (
               <div
-                className={C.tip}
+                className="cg-chrev__tip"
                 aria-hidden="true"
                 style={tipRight ? { right: r2(((W - ax) / W) * 100) + '%', marginRight: 12 } : { left: r2((ax / W) * 100) + '%', marginLeft: 12 }}
               >
-                <span className={C.tipLabel}>{data.label(active)}</span>
+                <span className="cg-chrev__tip-label">{data.label(active)}</span>
                 {data.rows.map((row, k) => (
-                  <span key={k} className={C.tipRow} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
-                    <span className={C.tipKey} data-k={k} />
-                    <span className={C.tipName}>{allSeries[k]?.name}</span>
-                    <span className={C.tipValue}>{format(row[active] ?? 0)}</span>
+                  <span key={k} className="cg-chrev__tip-row" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
+                    <span className="cg-chrev__tip-key" data-k={k} />
+                    <span className="cg-chrev__tip-name">{allSeries[k]?.name}</span>
+                    <span className="cg-chrev__tip-value">{format(row[active] ?? 0)}</span>
                   </span>
                 ))}
               </div>
@@ -479,12 +439,12 @@ export default function ChartReveal({
         )}
         <span aria-hidden="true" />
         {n > 0 && (
-          <div className={C.xaxis} aria-hidden="true">
+          <div className="cg-chrev__xaxis" aria-hidden="true">
             {Array.from({ length: n }, (_, i) =>
               (n - 1 - i) % every === 0 ? (
                 <span
                   key={i}
-                  className={C.xtick}
+                  className="cg-chrev__xtick"
                   data-edge={i === 0 && type !== 'bar' ? 'start' : i === n - 1 && type !== 'bar' ? 'end' : undefined}
                   data-on={(scrub && i === active) || undefined}
                   style={{ left: r2((data.x(i) / W) * 100) + '%', maxWidth: Math.round(Math.max(36, (W / n) * every - 6)) + 'px' }}
@@ -496,14 +456,14 @@ export default function ChartReveal({
           </div>
         )}
       </div>
-      <p id={sid + '-sum'} className={C.sr}>
+      <p id={sid + '-sum'} className="cg-chrev__sr">
         {summary}
       </p>
-      <p id={sid + '-hint'} className={C.sr}>
+      <p id={sid + '-hint'} className="cg-chrev__sr">
         Use the arrow keys to move between points, Page Up and Page Down to move by a tenth, Home and End to jump to the first or last point.
       </p>
       {n > 0 && (
-        <table className={C.sr}>
+        <table className="cg-chrev__sr">
           <caption>{title + (noteText ? ' (' + noteText + ')' : '')}</caption>
           <thead>
             <tr>
@@ -527,7 +487,7 @@ export default function ChartReveal({
           </tbody>
         </table>
       )}
-      <div className={C.sr} role="status" aria-live="polite" aria-atomic="true">
+      <div className="cg-chrev__sr" role="status" aria-live="polite" aria-atomic="true">
         {live}
       </div>
     </figure>

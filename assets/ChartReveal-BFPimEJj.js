@@ -1,13 +1,5 @@
-var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './ChartReveal.css';
-
-/** One line, area or set of bars. */
-export interface ChartSeries {
-  /** Name shown in the legend, the readout and the data table. */
-  name: string;
-  /** One value per label. Missing values count as 0. */
-  values: number[];
-}
 
 /**
  * ChartReveal — an SVG line, area or bar chart that draws itself in when it
@@ -15,47 +7,27 @@ export interface ChartSeries {
  * touch, pen or the keyboard, and a hidden data table carries every value for
  * screen readers.
  */
-export interface ChartRevealProps {
-  /** Labels along the bottom, one per point. */
-  labels?: string[];
-  /** Up to 3 series. Defaults to sample data. */
-  series?: ChartSeries[];
-  /** area (the first series is filled), line or bar. */
-  type?: 'area' | 'line' | 'bar';
-  /** Title of the chart. */
-  title?: string;
-  /** Small note next to the title, e.g. 'Sample data' or a source. */
-  note?: string;
-  /** Formats every value shown (axis, readout, table). */
-  format?: (value: number) => string;
-  /** Height of the plot in px. */
-  height?: number;
-  theme?: 'dark' | 'light';
-  accent?: string;
-  decoration?: 'default' | 'none';
-  className?: string;
-}
 
 /** Sample data: replace it with your own. */
 const SAMPLE_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const SAMPLE_SERIES: ChartSeries[] = [
+const SAMPLE_SERIES = [
   { name: 'This year', values: [3200, 3750, 4100, 3980, 5150, 5900, 6420, 6100, 7280, 7900, 8650, 9400] },
   { name: 'Last year', values: [2900, 3100, 2980, 3620, 3900, 4380, 4200, 4870, 5120, 5600, 5890, 6300] },
 ];
 
-const NO_LABELS: string[] = [];
+const NO_LABELS = [];
 const COMPACT = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
-const defaultFormat = (v: number) => COMPACT.format(v);
+const defaultFormat = (v) => COMPACT.format(v);
 
 const PAD_T = 14;
 const PAD_B = 10;
 const PAD_X = 14;
 const DASHES = ['', '7 5', '1.5 5'];
-const r2 = (v: number) => Math.round(v * 100) / 100;
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const r2 = (v) => Math.round(v * 100) / 100;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 /** Round axis bounds and 4–6 ticks that include zero. */
-function scale(values: number[]) {
+function scale(values) {
   let lo = Math.min(0, ...values);
   let hi = Math.max(0, ...values);
   if (lo === hi) hi = lo + 1;
@@ -65,21 +37,21 @@ function scale(values: number[]) {
   const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
   lo = Math.floor(lo / step) * step;
   hi = Math.ceil(hi / step) * step;
-  const ticks: number[] = [];
+  const ticks = [];
   for (let k = 0; lo + k * step <= hi + step / 2; k++) ticks.push(Number((lo + k * step).toFixed(10)));
   return { lo, hi, ticks };
 }
 
 /** A smooth curve through the points that never overshoots them (monotone in x). */
-function curve(pts: [number, number][]) {
+function curve(pts) {
   const n = pts.length;
   if (n < 3) return pts.map((p, i) => (i ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join(' ');
   const xs = pts.map((p) => p[0]);
   const ys = pts.map((p) => p[1]);
-  const at = (a: number[], i: number) => a[i] ?? 0;
-  const s: number[] = [];
+  const at = (a, i) => a[i] ?? 0;
+  const s = [];
   for (let i = 0; i < n - 1; i++) s.push((at(ys, i + 1) - at(ys, i)) / (at(xs, i + 1) - at(xs, i) || 1));
-  const t: number[] = [at(s, 0)];
+  const t = [at(s, 0)];
   for (let i = 1; i < n - 1; i++) {
     const a = at(s, i - 1);
     const b = at(s, i);
@@ -89,22 +61,63 @@ function curve(pts: [number, number][]) {
   let d = 'M' + r2(at(xs, 0)) + ' ' + r2(at(ys, 0));
   for (let i = 0; i < n - 1; i++) {
     const h = (at(xs, i + 1) - at(xs, i)) / 3;
-    d += ' C' + r2(at(xs, i) + h) + ' ' + r2(at(ys, i) + at(t, i) * h) + ' ' + r2(at(xs, i + 1) - h) + ' ' + r2(at(ys, i + 1) - at(t, i + 1) * h) + ' ' + r2(at(xs, i + 1)) + ' ' + r2(at(ys, i + 1));
+    d +=
+      ' C' +
+      r2(at(xs, i) + h) +
+      ' ' +
+      r2(at(ys, i) + at(t, i) * h) +
+      ' ' +
+      r2(at(xs, i + 1) - h) +
+      ' ' +
+      r2(at(ys, i + 1) - at(t, i + 1) * h) +
+      ' ' +
+      r2(at(xs, i + 1)) +
+      ' ' +
+      r2(at(ys, i + 1));
   }
   return d;
 }
 
 /** Marker shape per series, so the series differ by more than colour. */
-function Marker({ shape, x, y, size, className }: { shape: number; x: number; y: number; size: number; className: string }) {
-  if (shape === 1) return <rect className={className} x={r2(x - size)} y={r2(y - size)} width={size * 2} height={size * 2} rx={1} />;
+function Marker({ shape, x, y, size, className }) {
+  if (shape === 1)
+    return <rect className={className} x={r2(x - size)} y={r2(y - size)} width={size * 2} height={size * 2} rx={1} />;
   if (shape === 2) {
     const k = size * 1.35;
-    return <path className={className} d={'M' + r2(x) + ' ' + r2(y - k) + 'L' + r2(x + k) + ' ' + r2(y) + 'L' + r2(x) + ' ' + r2(y + k) + 'L' + r2(x - k) + ' ' + r2(y) + 'Z'} />;
+    return (
+      <path
+        className={className}
+        d={
+          'M' +
+          r2(x) +
+          ' ' +
+          r2(y - k) +
+          'L' +
+          r2(x + k) +
+          ' ' +
+          r2(y) +
+          'L' +
+          r2(x) +
+          ' ' +
+          r2(y + k) +
+          'L' +
+          r2(x - k) +
+          ' ' +
+          r2(y) +
+          'Z'
+        }
+      />
+    );
   }
   return <circle className={className} cx={r2(x)} cy={r2(y)} r={size} />;
 }
 
+/** @param {Record<string, any>} props */
 export default function ChartReveal({
+  radius = 16,
+  showLegend = true,
+  showGrid = true,
+  seriesCount = 3,
   labels,
   series,
   type = 'area',
@@ -114,13 +127,13 @@ export default function ChartReveal({
   height = 240,
   theme = 'dark',
   accent = '#4CB8FF',
-  decoration = 'default',
+  decoration = 'none',
   className = '',
-}: ChartRevealProps) {
+}) {
   const uid = useId();
   const sid = 'chrev' + uid.replace(/[^\\w-]/g, '');
   const sample = series === undefined;
-  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, 3), [series]);
+  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, Math.max(1, Math.min(3, seriesCount))), [series, seriesCount]);
   const names = labels ?? (sample ? SAMPLE_LABELS : NO_LABELS);
   const n = allSeries.length ? Math.max(names.length, ...allSeries.map((s) => s.values.length)) : 0;
   const noteText = note ?? (sample ? 'Sample data' : '');
@@ -131,32 +144,37 @@ export default function ChartReveal({
   const [picked, setPicked] = useState(-1);
   const [scrub, setScrub] = useState(false);
   const [live, setLive] = useState('');
-  const rootRef = useRef<HTMLElement>(null);
-  const plotRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef(null);
+  const plotRef = useRef(null);
   const capture = useRef(-1);
   const timer = useRef(0);
   const active = n ? (picked < 0 ? n - 1 : clamp(picked, 0, n - 1)) : -1;
 
   const data = useMemo(() => {
-    const label = (i: number) => names[i] ?? 'Point ' + (i + 1);
-    const rows = allSeries.map((s) => Array.from({ length: n }, (_, i) => {
-      const v = s.values[i];
-      return typeof v === 'number' && Number.isFinite(v) ? v : 0;
-    }));
+    const label = (i) => names[i] ?? 'Point ' + (i + 1);
+    const rows = allSeries.map((s) =>
+      Array.from({ length: n }, (_, i) => {
+        const v = s.values[i];
+        return typeof v === 'number' && Number.isFinite(v) ? v : 0;
+      }),
+    );
     const { lo, hi, ticks } = scale(rows.flat());
     const top = PAD_T;
     const bottom = H - PAD_B;
-    const y = (v: number) => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
+    const y = (v) => bottom - ((v - lo) / (hi - lo)) * (bottom - top);
     const band = n ? W / n : W;
-    const x = (i: number) => (type === 'bar' ? band * (i + 0.5) : n <= 1 ? W / 2 : PAD_X + (i * (W - PAD_X * 2)) / (n - 1));
+    const x = (i) => (type === 'bar' ? band * (i + 0.5) : n <= 1 ? W / 2 : PAD_X + (i * (W - PAD_X * 2)) / (n - 1));
     const base = y(clamp(0, lo, hi));
-    const lines = rows.map((row) => curve(row.map((v, i) => [x(i), y(v)] as [number, number])));
-    const area = type === 'area' && n > 1 && rows[0] ? (lines[0] ?? '') + ' L' + r2(x(n - 1)) + ' ' + r2(base) + ' L' + r2(x(0)) + ' ' + r2(base) + ' Z' : '';
+    const lines = rows.map((row) => curve(row.map((v, i) => [x(i), y(v)])));
+    const area =
+      type === 'area' && n > 1 && rows[0]
+        ? (lines[0] ?? '') + ' L' + r2(x(n - 1)) + ' ' + r2(base) + ' L' + r2(x(0)) + ' ' + r2(base) + ' Z'
+        : '';
     return { label, rows, ticks, y, x, band, base, lines, area };
   }, [allSeries, names, n, H, W, type]);
 
-  const readout = (i: number) => data.rows.map((row, k) => (allSeries[k]?.name ?? '') + ' ' + format(row[i] ?? 0)).join(', ');
-  const announce = (i: number) => data.label(i) + '. ' + readout(i) + '. Point ' + (i + 1) + ' of ' + n + '.';
+  const readout = (i) => data.rows.map((row, k) => (allSeries[k]?.name ?? '') + ' ' + format(row[i] ?? 0)).join(', ');
+  const announce = (i) => data.label(i) + '. ' + readout(i) + '. Point ' + (i + 1) + ' of ' + n + '.';
 
   // Measure the plot so the SVG is drawn 1:1 (text and strokes never stretch).
   useEffect(() => {
@@ -199,7 +217,7 @@ export default function ChartReveal({
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const go = (i: number) => {
+  const go = (i) => {
     const next = clamp(i, 0, n - 1);
     setPicked(next);
     setScrub(true);
@@ -208,7 +226,7 @@ export default function ChartReveal({
     timer.current = window.setTimeout(() => setLive(announce(next)), 320);
   };
 
-  const indexAt = (clientX: number) => {
+  const indexAt = (clientX) => {
     const el = plotRef.current;
     if (!el) return active;
     const rect = el.getBoundingClientRect();
@@ -217,7 +235,7 @@ export default function ChartReveal({
     return n <= 1 ? 0 : Math.round(((px - PAD_X) / (W - PAD_X * 2)) * (n - 1));
   };
 
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (e) => {
     if (!n || (e.pointerType === 'mouse' && e.button !== 0)) return;
     if (e.pointerType !== 'mouse') {
       try {
@@ -229,26 +247,26 @@ export default function ChartReveal({
     }
     go(indexAt(e.clientX));
   };
-  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (e) => {
     if (!n) return;
     if (e.pointerType === 'mouse' || capture.current === e.pointerId) {
       const i = clamp(indexAt(e.clientX), 0, n - 1);
       if (i !== active || !scrub) go(i);
     }
   };
-  const onPointerEnd = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerEnd = (e) => {
     if (capture.current !== e.pointerId) return;
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
     capture.current = -1;
   };
-  const onPointerLeave = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerLeave = (e) => {
     if (e.pointerType === 'mouse' && document.activeElement !== e.currentTarget) setScrub(false);
   };
 
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (e) => {
     if (!n) return;
     const page = Math.max(1, Math.round(n / 10));
-    const moves: Record<string, number> = {
+    const moves = {
       ArrowRight: active + 1,
       ArrowUp: active + 1,
       ArrowLeft: active - 1,
@@ -264,7 +282,7 @@ export default function ChartReveal({
     go(next);
   };
 
-  const vars = { '--chrev-accent-prop': accent, '--chrev-h': H + 'px' } as CSSProperties;
+  const vars = { '--chrev-radius': Math.max(0, radius) + 'px', '--chrev-accent-prop': accent, '--chrev-h': H + 'px' };
   const showMarkers = type !== 'bar' && n <= 24;
   const tickLabels = data.ticks.map((t) => format(t));
   const widest = tickLabels.reduce((a, b) => (b.length > a.length ? b : a), '');
@@ -272,13 +290,26 @@ export default function ChartReveal({
   const ax = active >= 0 ? data.x(active) : 0;
   const tipRight = ax > W / 2;
   const summary =
-    title + '. ' + (type === 'bar' ? 'Bar' : type === 'line' ? 'Line' : 'Area') + ' chart of ' + allSeries.map((s) => s.name).join(', ') +
-    (n ? ' over ' + n + ' points, from ' + data.label(0) + ' to ' + data.label(n - 1) + '.' : '.') + (noteText ? ' ' + noteText + '.' : '') + ' All values are in the table that follows.';
+    title +
+    '. ' +
+    (type === 'bar' ? 'Bar' : type === 'line' ? 'Line' : 'Area') +
+    ' chart of ' +
+    allSeries.map((s) => s.name).join(', ') +
+    (n ? ' over ' + n + ' points, from ' + data.label(0) + ' to ' + data.label(n - 1) + '.' : '.') +
+    (noteText ? ' ' + noteText + '.' : '') +
+    ' All values are in the table that follows.';
   const groupW = data.band * 0.72;
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure ref={rootRef} className={'cg-chrev ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
+    <figure
+      ref={rootRef}
+      className={'cg-chrev ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      data-type={type}
+      style={vars}
+    >
       <figcaption className="cg-chrev__cap">
         <span className="cg-chrev__title">{title}</span>
         {noteText && <span className="cg-chrev__note">{noteText}</span>}
@@ -289,16 +320,39 @@ export default function ChartReveal({
           <span className="cg-chrev__big-label">{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
-      {n > 0 && (
+      {showLegend && n > 0 && (
         <ul className="cg-chrev__legend" aria-label="Legend">
           {allSeries.map((s, k) => (
-            <li key={k} className="cg-chrev__key" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
-              <svg className="cg-chrev__swatch" viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false">
+            <li key={k} className="cg-chrev__key" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' }}>
+              <svg
+                className="cg-chrev__swatch"
+                viewBox="0 0 28 12"
+                width="28"
+                height="12"
+                aria-hidden="true"
+                focusable="false"
+              >
                 {type === 'bar' ? (
-                  <rect className="cg-chrev__key-bar" data-k={k} x="5" y="1" width="18" height="10" rx="2" style={k === 1 ? { fill: 'url(#' + sid + '-hatch)' } : undefined} />
+                  <rect
+                    className="cg-chrev__key-bar"
+                    data-k={k}
+                    x="5"
+                    y="1"
+                    width="18"
+                    height="10"
+                    rx="2"
+                    style={k === 1 ? { fill: 'url(#' + sid + '-hatch)' } : undefined}
+                  />
                 ) : (
                   <>
-                    <line className="cg-chrev__line" x1="1" y1="6" x2="27" y2="6" strokeDasharray={DASHES[k] || undefined} />
+                    <line
+                      className="cg-chrev__line"
+                      x1="1"
+                      y1="6"
+                      x2="27"
+                      y2="6"
+                      strokeDasharray={DASHES[k] || undefined}
+                    />
                     <Marker shape={k} x={14} y={6} size={3.2} className="cg-chrev__marker" />
                   </>
                 )}
@@ -353,11 +407,14 @@ export default function ChartReveal({
               focusable="false"
             >
               <defs>
-                <linearGradient id={sid + '-fill'} x1="0" y1="0" x2="0" y2="1">
-                  <stop className="cg-chrev__stop-a" offset="0" />
-                  <stop className="cg-chrev__stop-b" offset="1" />
-                </linearGradient>
-                <pattern id={sid + '-hatch'} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+
+                <pattern
+                  id={sid + '-hatch'}
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(45)"
+                >
                   <rect className="cg-chrev__hatch-bg" width="6" height="6" />
                   <line className="cg-chrev__hatch" x1="0" y1="0" x2="0" y2="6" />
                 </pattern>
@@ -365,10 +422,27 @@ export default function ChartReveal({
                   <rect className="cg-chrev__wipe" x="0" y="0" width={W} height={H} />
                 </clipPath>
               </defs>
-              {data.ticks.map((t, i) => (
-                <line key={i} className="cg-chrev__grid" data-zero={t === 0 || undefined} x1="0" x2={W} y1={r2(data.y(t))} y2={r2(data.y(t))} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />
+              {showGrid && data.ticks.map((t, i) => (
+                <line
+                  key={i}
+                  className="cg-chrev__grid"
+                  data-zero={t === 0 || undefined}
+                  x1="0"
+                  x2={W}
+                  y1={r2(data.y(t))}
+                  y2={r2(data.y(t))}
+                  vectorEffect={measured ? undefined : 'non-scaling-stroke'}
+                />
               ))}
-              {type === 'bar' && scrub && <rect className="cg-chrev__band" x={r2(data.band * active)} y={PAD_T - 6} width={r2(data.band)} height={H - PAD_T - PAD_B + 6} />}
+              {type === 'bar' && scrub && (
+                <rect
+                  className="cg-chrev__band"
+                  x={r2(data.band * active)}
+                  y={PAD_T - 6}
+                  width={r2(data.band)}
+                  height={H - PAD_T - PAD_B + 6}
+                />
+              )}
               {type === 'bar' ? (
                 <g>
                   {data.rows.map((row, k) =>
@@ -386,7 +460,11 @@ export default function ChartReveal({
                           width={r2(Math.max(1, slot - 2))}
                           height={r2(h)}
                           rx={Math.min(3, slot / 4)}
-                          style={{ '--c': 'var(--chrev-s' + (k + 1) + ')', '--d': Math.round(i * Math.min(45, 700 / n)) + 'ms', fill: k === 1 ? 'url(#' + sid + '-hatch)' : undefined } as CSSProperties}
+                          style={{
+                            '--c': 'var(--chrev-s' + (k + 1) + ')',
+                            '--d': Math.round(i * Math.min(45, 700 / n)) + 'ms',
+                            fill: k === 1 ? 'url(#' + sid + '-hatch)' : undefined,
+                          }}
                         />
                       );
                     }),
@@ -394,11 +472,28 @@ export default function ChartReveal({
                 </g>
               ) : (
                 <g clipPath={'url(#' + sid + '-wipe)'}>
-                  {data.area && <path className="cg-chrev__area" d={data.area} fill={'url(#' + sid + '-fill)'} />}
+                  {data.area && <path className="cg-chrev__area" d={data.area} fill="var(--chrev-s1)" fillOpacity={0.15} />}
                   {data.lines.map((d, k) => (
-                    <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
-                      {n > 1 && <path className="cg-chrev__line" d={d} strokeDasharray={DASHES[k] || undefined} vectorEffect={measured ? undefined : 'non-scaling-stroke'} />}
-                      {(showMarkers || n === 1) && (data.rows[k] ?? []).map((v, i) => <Marker key={i} shape={k} x={data.x(i)} y={data.y(v)} size={3.4} className="cg-chrev__marker" />)}
+                    <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' }}>
+                      {n > 1 && (
+                        <path
+                          className="cg-chrev__line"
+                          d={d}
+                          strokeDasharray={DASHES[k] || undefined}
+                          vectorEffect={measured ? undefined : 'non-scaling-stroke'}
+                        />
+                      )}
+                      {(showMarkers || n === 1) &&
+                        (data.rows[k] ?? []).map((v, i) => (
+                          <Marker
+                            key={i}
+                            shape={k}
+                            x={data.x(i)}
+                            y={data.y(v)}
+                            size={3.4}
+                            className="cg-chrev__marker"
+                          />
+                        ))}
                     </g>
                   ))}
                 </g>
@@ -407,7 +502,7 @@ export default function ChartReveal({
                 <g className="cg-chrev__cursor">
                   <line className="cg-chrev__cursor-line" x1={r2(ax)} x2={r2(ax)} y1={PAD_T - 6} y2={H - PAD_B} />
                   {data.rows.map((row, k) => (
-                    <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
+                    <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' }}>
                       <Marker shape={k} x={ax} y={data.y(row[active] ?? 0)} size={5.2} className="cg-chrev__dot" />
                     </g>
                   ))}
@@ -418,11 +513,15 @@ export default function ChartReveal({
               <div
                 className="cg-chrev__tip"
                 aria-hidden="true"
-                style={tipRight ? { right: r2(((W - ax) / W) * 100) + '%', marginRight: 12 } : { left: r2((ax / W) * 100) + '%', marginLeft: 12 }}
+                style={
+                  tipRight
+                    ? { right: r2(((W - ax) / W) * 100) + '%', marginRight: 12 }
+                    : { left: r2((ax / W) * 100) + '%', marginLeft: 12 }
+                }
               >
                 <span className="cg-chrev__tip-label">{data.label(active)}</span>
                 {data.rows.map((row, k) => (
-                  <span key={k} className="cg-chrev__tip-row" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' } as CSSProperties}>
+                  <span key={k} className="cg-chrev__tip-row" style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' }}>
                     <span className="cg-chrev__tip-key" data-k={k} />
                     <span className="cg-chrev__tip-name">{allSeries[k]?.name}</span>
                     <span className="cg-chrev__tip-value">{format(row[active] ?? 0)}</span>
@@ -442,7 +541,10 @@ export default function ChartReveal({
                   className="cg-chrev__xtick"
                   data-edge={i === 0 && type !== 'bar' ? 'start' : i === n - 1 && type !== 'bar' ? 'end' : undefined}
                   data-on={(scrub && i === active) || undefined}
-                  style={{ left: r2((data.x(i) / W) * 100) + '%', maxWidth: Math.round(Math.max(36, (W / n) * every - 6)) + 'px' }}
+                  style={{
+                    left: r2((data.x(i) / W) * 100) + '%',
+                    maxWidth: Math.round(Math.max(36, (W / n) * every - 6)) + 'px',
+                  }}
                 >
                   {data.label(i)}
                 </span>
@@ -455,7 +557,8 @@ export default function ChartReveal({
         {summary}
       </p>
       <p id={sid + '-hint'} className="cg-chrev__sr">
-        Use the arrow keys to move between points, Page Up and Page Down to move by a tenth, Home and End to jump to the first or last point.
+        Use the arrow keys to move between points, Page Up and Page Down to move by a tenth, Home and End to jump to the
+        first or last point.
       </p>
       {n > 0 && (
         <table className="cg-chrev__sr">

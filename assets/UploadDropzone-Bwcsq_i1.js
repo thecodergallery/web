@@ -1,7 +1,7 @@
 var e=`.cg-drop {
   --drop-accent: var(--cg-accent, var(--drop-accent-prop, #3ee0a1));
   --drop-focus: var(--cg-focus, var(--drop-strong));
-  --drop-ink: var(--cg-ink, #062218);
+  --drop-ink: var(--cg-ink, #111111);
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -14,19 +14,19 @@ var e=`.cg-drop {
   text-align: left;
 }
 .cg-drop[data-theme='dark'] {
-  --drop-bg: var(--cg-card, #0e1613);
-  --drop-fg: var(--cg-card-fg, var(--cg-fg, #eaf6f0));
-  --drop-muted: var(--cg-muted, #93a89f);
-  --drop-border: var(--cg-border, #24352f);
+  --drop-bg: var(--cg-card, #101010);
+  --drop-fg: var(--cg-card-fg, var(--cg-fg, #fafafa));
+  --drop-muted: var(--cg-muted, #adadad);
+  --drop-border: var(--cg-border, #353535);
   --drop-strong: var(--drop-accent);
   --drop-danger: #ff8f8f;
   --drop-track: color-mix(in oklab, var(--drop-fg) 12%, var(--drop-bg));
 }
 .cg-drop[data-theme='light'] {
   --drop-bg: var(--cg-card, #ffffff);
-  --drop-fg: var(--cg-card-fg, var(--cg-fg, #10201a));
-  --drop-muted: var(--cg-muted, #55675f);
-  --drop-border: var(--cg-border, #d5e2dc);
+  --drop-fg: var(--cg-card-fg, var(--cg-fg, #141414));
+  --drop-muted: var(--cg-muted, #606060);
+  --drop-border: var(--cg-border, #dddddd);
   --drop-strong: color-mix(in oklab, var(--drop-accent) 66%, #000);
   --drop-danger: #c42b2b;
   --drop-track: color-mix(in oklab, var(--drop-fg) 10%, var(--drop-bg));
@@ -35,14 +35,14 @@ var e=`.cg-drop {
 /* Drop area */
 .cg-drop__zone {
   position: relative;
-  border-radius: 20px;
+  border-radius: var(--drop-radius);
 }
 .cg-drop__zone::before {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(70% 90% at 50% 0%, color-mix(in oklab, var(--drop-accent) 24%, transparent), transparent 70%);
+
   opacity: 0.5;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -74,10 +74,10 @@ var e=`.cg-drop {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 200px;
+  min-height: var(--drop-height);
   padding: 28px 20px;
   border: 1.5px dashed color-mix(in oklab, var(--drop-strong) 55%, var(--drop-border));
-  border-radius: 20px;
+  border-radius: var(--drop-radius);
   background: color-mix(in oklab, var(--drop-bg) 92%, transparent);
   color: var(--drop-fg);
   font: inherit;
@@ -112,7 +112,7 @@ var e=`.cg-drop {
   border-radius: 16px;
   background: var(--drop-accent);
   color: var(--drop-ink);
-  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--drop-accent) 80%, transparent);
+  box-shadow: none;
   transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 .cg-drop[data-decoration='none'] .cg-drop__badge {

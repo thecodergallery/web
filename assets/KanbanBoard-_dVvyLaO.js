@@ -3,10 +3,10 @@ var e=`.cg-kanban {
   --kb-strong: color-mix(in oklab, var(--kb-accent) 50%, #0b2a16);
   --kb-focus: var(--cg-focus, var(--kb-ring));
   --kb-paper: var(--cg-paper, var(--kb-paper-default));
-  --kb-ink: var(--cg-ink, #1e2a21);
+  --kb-ink: var(--cg-ink, var(--kb-fg));
   --kb-ink-muted: color-mix(in oklab, var(--kb-ink) 72%, var(--kb-paper));
   --kb-tag-bg: color-mix(in oklab, var(--kb-accent) 30%, var(--kb-paper));
-  --kb-tag-fg: color-mix(in oklab, var(--kb-accent) 22%, #0b2014);
+  --kb-tag-fg: color-mix(in oklab, var(--kb-accent) 22%, var(--kb-fg));
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -15,33 +15,33 @@ var e=`.cg-kanban {
   padding: clamp(14px, 3vw, 22px);
   isolation: isolate;
   border: 1px solid var(--kb-border);
-  border-radius: 20px;
+  border-radius: var(--kb-radius);
   background: var(--kb-bg);
   color: var(--kb-fg);
   font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
 }
 .cg-kanban[data-theme='dark'] {
-  --kb-bg: var(--cg-card, #101814);
-  --kb-fg: var(--cg-card-fg, var(--cg-fg, #e8efe6));
-  --kb-muted: var(--cg-muted, #9fb0a2);
-  --kb-border: var(--cg-border, #24332a);
+  --kb-bg: var(--cg-card, #101010);
+  --kb-fg: var(--cg-card-fg, var(--cg-fg, #fafafa));
+  --kb-muted: var(--cg-muted, #adadad);
+  --kb-border: var(--cg-border, #353535);
   --kb-col: color-mix(in oklab, var(--kb-bg) 94%, var(--kb-fg));
-  --kb-paper-default: #f1ead8;
-  --kb-paper-edge: #d9cfb6;
+  --kb-paper-default: #242424;
+  --kb-paper-edge: #404040;
   --kb-ring: var(--kb-accent);
-  --kb-shadow: 0 1px 0 rgb(0 0 0 / 0.25), 0 10px 18px -12px rgb(0 0 0 / 0.7);
+  --kb-shadow: 0 0 transparent;
 }
 .cg-kanban[data-theme='light'] {
-  --kb-bg: var(--cg-card, #f3f1e8);
-  --kb-fg: var(--cg-card-fg, var(--cg-fg, #1d2a22));
-  --kb-muted: var(--cg-muted, #566152);
-  --kb-border: var(--cg-border, #d7dccd);
-  --kb-col: color-mix(in oklab, var(--kb-bg) 93%, #5b6b4f);
-  --kb-paper-default: #fffdf7;
-  --kb-paper-edge: #ddd6c2;
+  --kb-bg: var(--cg-card, #ffffff);
+  --kb-fg: var(--cg-card-fg, var(--cg-fg, #141414));
+  --kb-muted: var(--cg-muted, #606060);
+  --kb-border: var(--cg-border, #dddddd);
+  --kb-col: color-mix(in oklab, var(--kb-bg) 93%, #555555);
+  --kb-paper-default: #ffffff;
+  --kb-paper-edge: #dadada;
   --kb-ring: var(--kb-strong);
-  --kb-shadow: 0 1px 0 rgb(60 50 20 / 0.08), 0 10px 18px -14px rgb(40 50 30 / 0.45);
+  --kb-shadow: 0 0 transparent;
 }
 .cg-kanban::before {
   content: '';
@@ -49,9 +49,7 @@ var e=`.cg-kanban {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background:
-    radial-gradient(55% 160px at 0% 0%, color-mix(in oklab, var(--kb-accent) 18%, transparent), transparent 75%),
-    radial-gradient(40% 140px at 100% 100%, color-mix(in oklab, var(--kb-accent) 10%, transparent), transparent 75%);
+
   pointer-events: none;
 }
 .cg-kanban[data-decoration='none']::before {
@@ -126,7 +124,7 @@ var e=`.cg-kanban {
 }
 .cg-kanban__col {
   position: relative;
-  flex: 0 0 min(288px, 86%);
+  flex: 1 0 min(210px, 86%);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -213,7 +211,7 @@ var e=`.cg-kanban {
   border: 1px solid var(--kb-paper-edge);
   border-radius: 10px;
   background-color: var(--kb-paper);
-  background-image: linear-gradient(180deg, color-mix(in oklab, var(--kb-paper) 92%, #fff) 0%, transparent 40%);
+
   box-shadow: var(--kb-shadow);
   color: var(--kb-ink);
   font: inherit;
