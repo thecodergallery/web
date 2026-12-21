@@ -1,15 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import './ComparisonTable.css';
-
-/**
- * ComparisonTable — a "why switch" section. Your product in a solid accent
- * column beside the alternatives, ticks popping in row by row as the table
- * scrolls into view, with a button at the foot of your column. A real table,
- * so screen readers read it properly. On phones the feature names stay put
- * while the columns scroll sideways. Dark or light theme, flat colours.
- * Zero dependencies.
- */
-
 function Value({ v }) {
   if (v === true)
     return (
@@ -25,14 +15,13 @@ function Value({ v }) {
     );
   return <span className="comparison-table__note">{v}</span>;
 }
-
 export default function ComparisonTable({
   eyebrow = 'Compare',
   title = 'Everything they charge extra for, included.',
   text = 'See how we stack up against the usual way of doing it.',
   columns = ['Northwind', 'Other tools', 'Spreadsheets'],
   rows = [
-    { feature: 'Unlimited projects', values: [true, 'Paid plans', true] },
+    { feature: 'Unlimited projects', values: [true, true, true] },
     { feature: 'Real-time editing', values: [true, true, false] },
     { feature: 'Built-in automations', values: [true, 'Add-on', false] },
     { feature: 'Client portals', values: [true, false, false] },
@@ -42,22 +31,24 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#2563EB',
-  product = undefined,
-  competitor = undefined,
-  thirdName = undefined,
+  theme = 'light',
+  // 'dark' | 'light'
+  accent = '#BBED97',
+  product = void 0,
+  competitor = void 0,
+  thirdName = void 0,
   showThird = true,
   showButton = true,
-  rowCount = undefined,
+  rowCount = void 0,
   className = '',
 }) {
-  columns = columns.map((label,i) => [product, competitor, thirdName][i] ?? label);
-  if (!showThird) columns = columns.slice(0,2);
-  if (rowCount !== undefined) rows = rows.slice(0,Math.max(1,rowCount));
+  columns = columns.map((label, i) => [product, competitor, thirdName][i] ?? label);
+  if (!showThird) columns = columns.slice(0, 2);
+  if (rowCount !== void 0) rows = rows.slice(0, Math.max(1, rowCount));
   const ref = useRef(null);
+  const [diff, setDiff] = useState(false);
+  if (diff) rows = rows.filter((row) => columns.some((_, i) => row.values[i] !== row.values[0]));
   const [seen, setSeen] = useState(false);
-
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -67,37 +58,72 @@ export default function ComparisonTable({
     io.observe(el);
     return () => io.disconnect();
   }, []);
-
   return (
-    <section className={`comparison-table ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ct-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      className={`comparison-table ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+        '--ct-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="comparison-table__inner">
         <header className="comparison-table__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="comparison-table__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="comparison-table__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              className="comparison-table__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            className="comparison-table__title"
+          >
+            {title}
+          </h2>
           {text && <p className="comparison-table__text">{text}</p>}
+          <button
+            className="comparison-table__diff"
+            type="button"
+            aria-pressed={diff}
+            onClick={() => setDiff(!diff)}
+          >
+            Differences only
+          </button>
         </header>
-        <div ref={ref} className="comparison-table__scroll" data-seen={seen || undefined}>
+        <div ref={ref} className="comparison-table__scroll" data-seen={seen || void 0}>
           <table className="comparison-table__table">
             <thead>
               <tr>
-                <th style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="comparison-table__corner" scope="col">
+                <th
+                  style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                  className="comparison-table__corner"
+                  scope="col"
+                >
                   <span>Feature</span>
                 </th>
                 {columns.map((c, i) => (
-                  <th key={i} className="comparison-table__col" scope="col" data-yours={i === 0 || undefined}>
+                  <th key={i} className="comparison-table__col" scope="col" data-yours={i === 0 || void 0}>
                     {c}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
+              {!rows.length && (
+                <tr>
+                  <td colSpan={columns.length + 1}>No differences to show</td>
+                </tr>
+              )}
               {rows.map((r, ri) => (
                 <tr key={ri} className="comparison-table__row" style={{ '--i': ri }}>
                   <th className="comparison-table__feature" scope="row">
                     {r.feature}
                   </th>
                   {columns.map((_, ci) => (
-                    <td key={ci} className="comparison-table__cell" data-yours={ci === 0 || undefined}>
+                    <td key={ci} className="comparison-table__cell" data-yours={ci === 0 || void 0}>
                       <Value v={r.values[ci] ?? false} />
                     </td>
                   ))}
