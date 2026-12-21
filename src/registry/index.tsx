@@ -2327,7 +2327,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#2563EB","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
+    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2354,7 +2354,7 @@ const commands = [
       ['features', 'Feature[]', '4 tabs', "{ title, text, visual?, image? }. visual is 'tasks', 'chart', 'chat' or 'code'; image is your own screenshot."],
       ['interval', 'number', '6', 'Seconds each tab stays before the next one.'],
       ['autoPlay', 'boolean', 'true', 'Move to the next tab on its own. Pauses while you point at the section.'],
-      ...themeRowsWith('#2563EB', 'light'),
+      ...themeRowsWith('#82B1FF', 'light'),
       common,
     ],
     preview: (v) => (
@@ -2362,7 +2362,7 @@ const commands = [
         <FeatureTabs key={JSON.stringify([v.startTab, v.autoPlay, v.interval])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#2563EB","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
+    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
   },
   'comparison-table': {
     transparentPreview: true,

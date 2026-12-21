@@ -1,40 +1,443 @@
 import { useEffect, useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
+const styles = `.feature-tabs {
+  --paper: var(--cg-bg, #fff);
+  --ink: var(--cg-fg, #101010);
+  --muted: var(--cg-muted, #595959);
+  --line: var(--cg-border, #ddd);
+  --a: var(--ft-accent);
+  --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.feature-tabs[data-theme='dark'] {
+  --paper: var(--cg-bg, #0b0b0b);
+  --ink: var(--cg-fg, #fafafa);
+  --muted: var(--cg-muted, #aaa);
+  --line: var(--cg-border, #333);
+}
+.feature-tabs * {
+  box-sizing: border-box;
+}
+.feature-tabs :where(h2, h3, blockquote, figure, p, dl, dd, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+.feature-tabs :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.feature-tabs :focus-visible {
+  outline: 2px solid var(--cg-focus, var(--ink));
+  outline-offset: -2px;
+}
+.feature-tabs__inner {
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(20px, 4cqw, 60px);
+}
+.feature-tabs h2 {
+  font-family: var(--cg-font-display, inherit);
+  font-weight: 650;
+  font-size: clamp(32px, 5.2cqw, 68px);
+  letter-spacing: -0.058em;
+  line-height: 1.02;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.feature-tabs header p {
+  color: var(--muted);
+  max-width: 55ch;
+  margin-top: 16px;
+}
+.feature-tabs__eyebrow,
+.feature-tabs .fs-imprint,
+.feature-tabs header strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font: 600 11px/1.4 monospace;
+  margin-bottom: 20px;
+}
+.feature-tabs__eyebrow:before,
+.feature-tabs .fs-imprint:before,
+.feature-tabs header strong:before {
+  content: '';
+  width: 18px;
+  height: 10px;
+  background: var(--a);
+}
 
-const STYLES = `[data-feature-tabs]{--ft-bg:var(--cg-bg, #0a0a0a);--ft-fg:var(--cg-fg, #f5f5f5);--ft-muted:var(--cg-muted, #a3a3a3);--ft-line:var(--cg-border, #262626);--ft-panel:var(--cg-card, #0a0a0a);--ft-soft:rgba(255,255,255,0.06)}
-[data-feature-tabs][data-theme='light']{--ft-bg:var(--cg-bg, #ffffff);--ft-fg:var(--cg-fg, #0a0a0a);--ft-muted:var(--cg-muted, #525252);--ft-line:var(--cg-border, #e5e5e5);--ft-panel:var(--cg-card, #ffffff);--ft-soft:rgba(0,0,0,0.05)}
-[data-ft-tab]{border:0;border-top:1px solid var(--ft-line)}
-[data-ft-tab]:hover,[data-ft-tab][data-active]{color:var(--ft-fg)}
-[data-ft-tab]:focus-visible{outline:2px solid var(--cg-focus,var(--ft-fg));outline-offset:4px;border-radius:4px}
-[data-ft-tab-text] span{min-height:0;overflow:hidden;padding-left:calc(clamp(1.125rem,2cqi,1.375rem) * 0.62 * 2.4 + 14px);color:var(--ft-muted);font-size:15px;line-height:1.55;opacity:0;transition:opacity 0.3s}
-[data-ft-tab][data-active] [data-ft-tab-text]{grid-template-rows:1fr}
-[data-ft-tab][data-active] [data-ft-tab-text] span{padding-top:10px;opacity:1;transition-delay:0.1s}
-[data-ft-tab][data-active] [data-ft-fill]{transform:scaleX(1)}
-[data-feature-tabs][data-auto] [data-ft-tab][data-active] [data-ft-fill]{animation:ft-fill var(--ft-interval) linear forwards}
-[data-feature-tabs][data-paused] [data-ft-tab][data-active] [data-ft-fill]{animation-play-state:paused}
-[data-ft-chrome] i{width:10px;height:10px;border-radius:50%;background:var(--ft-line)}
-[data-ft-chrome] span{margin-left:10px}
-[data-ft-tasks] li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--ft-soft);font-size:15px;animation:ft-rise 0.45s calc(var(--d) * 90ms) both}
-[data-ft-check]::after{content:'';position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #ffffff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);animation:ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both}
-[data-ft-kpi] b{color:var(--ft-fg);font-size:clamp(2rem,4cqi,2.75rem);font-weight:600;letter-spacing:-0.04em}
-[data-ft-bars] i{flex:1;height:var(--h);border-radius:6px 6px 0 0;background:var(--ft-soft);transform-origin:bottom;animation:ft-grow 0.7s calc(var(--d) * 70ms) cubic-bezier(0.3,0.7,0.2,1) both}
-[data-ft-bars] i:nth-child(6){background:var(--ft-accent)}
-[data-ft-chat] p{align-self:flex-start;max-width:78%;margin:0;padding:12px 16px;border-radius:12px 12px 12px 4px;background:var(--ft-soft);font-size:15px;line-height:1.45;animation:ft-rise 0.45s calc(var(--d) * 110ms) both}
-[data-ft-chat] p[data-me]{align-self:flex-end;border-radius:12px 12px 4px 12px;background:var(--ft-fg);color:var(--ft-bg)}
-[data-ft-typing] i{width:6px;height:6px;border-radius:50%;background:var(--ft-muted);animation:ft-dot 1.2s infinite}
-[data-ft-typing] i:nth-child(2){animation-delay:0.15s}
-[data-ft-typing] i:nth-child(3){animation-delay:0.3s}
-[data-ft-code] p{margin:0;padding:8px 12px;border-left:2px solid transparent;border-radius:6px;animation:ft-rise 0.4s calc(var(--d) * 90ms) both}
-[data-ft-code] p[data-indent]{margin-left:28px;border-left-color:var(--ft-line);border-radius:0 6px 6px 0}
-[data-ft-code] b{color:var(--ft-accent);font-weight:600}
-@container (min-width:820px){[data-ft-body]{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);align-items:stretch}[data-ft-screen]{min-height:440px}}
-@keyframes ft-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes ft-in{from{opacity:0;transform:translateY(10px)}}
-@keyframes ft-rise{from{opacity:0;transform:translateY(8px)}}
-@keyframes ft-grow{from{transform:scaleY(0)}}
-@keyframes ft-tick{to{border-color:var(--ft-accent);background:var(--ft-accent)}}
-@keyframes ft-pop{to{transform:rotate(45deg) scale(1)}}
-@keyframes ft-dot{0%, 60%, 100%{opacity:0.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){[data-ft-view],[data-ft-tasks] li,[data-ft-chat] p,[data-ft-typing],[data-ft-code] p,[data-ft-bars] i,[data-ft-typing] i{animation:none}[data-ft-check],[data-ft-check]::after{animation-duration:0s;animation-delay:0s}[data-ft-tab-text],[data-ft-tab-text] span{transition:none}}`;
+.feature-tabs {
+  --ft-soft: var(--soft);
+  --ft-line: var(--line);
+  --ft-muted: var(--muted);
+  --ft-fg: var(--ink);
+  --ft-bg: var(--paper);
+  --ft-panel: var(--soft);
+}
+.feature-tabs__list {
+  display: flex;
+  gap: 8px;
+  margin: 36px 0 22px;
+}
+.feature-tabs .feature-tabs__tab {
+  position: relative;
+  flex: 1;
+  text-align: left;
+  padding: 14px;
+  background: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+.feature-tabs .feature-tabs__tab[data-active] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.feature-tabs__num {
+  display: block;
+  font: 12px monospace;
+  margin-bottom: 10px;
+}
+.feature-tabs__num:empty {
+  display: none;
+}
+.feature-tabs__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+}
+.feature-tabs__fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+.feature-tabs__tab[data-active] .feature-tabs__fill {
+  background: var(--a);
+}
+.feature-tabs[data-auto] [data-active] .feature-tabs__fill {
+  animation: ft-fill var(--ft-interval) linear forwards;
+}
+.feature-tabs[data-paused] [data-active] .feature-tabs__fill {
+  animation-play-state: paused;
+}
+.feature-tabs__screen {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.feature-tabs__chrome {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  padding: 14px 20px;
+}
+.feature-tabs__chrome i {
+  width: 9px;
+  height: 9px;
+  background: var(--line);
+  border-radius: 50%;
+}
+.feature-tabs__chrome span {
+  margin-left: 10px;
+}
+.feature-tabs .feature-tabs__detail {
+  align-self: center;
+  padding: 3cqw;
+  font-size: clamp(20px, 2.4cqw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.24;
+  font-weight: 550;
+}
+.feature-tabs__view {
+  display: grid;
+  place-items: center;
+  padding: 3cqw;
+  min-height: 310px;
+  animation: ft-in 0.4s both;
+}
+.feature-tabs__chrome + .feature-tabs__view {
+  grid-column: 1/-1;
+}
+.feature-tabs__img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+}
+@container (max-width:650px) {
+  .feature-tabs__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .feature-tabs .feature-tabs__tab {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .feature-tabs__screen {
+    display: block;
+  }
+  .feature-tabs .feature-tabs__detail {
+    padding: 20px;
+  }
+  .feature-tabs__view {
+    padding: 16px;
+    min-height: 240px;
+  }
+}
+.feature-tabs__tasks {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-tabs__tasks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ft-soft);
+  font-size: 15px;
+  animation: ft-rise 0.45s calc(var(--d) * 90ms) both;
+}
+
+.feature-tabs__check {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--ft-line);
+  border-radius: 6px;
+  animation: ft-tick 0.3s calc(var(--d) * 90ms + 500ms) both;
+}
+
+.feature-tabs__check::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--cg-ink, #121210);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  animation: ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both;
+}
+
+.feature-tabs__chart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feature-tabs__kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ft-muted);
+  font-size: 14px;
+}
+
+.feature-tabs__kpi b {
+  color: var(--ft-fg);
+  font-size: clamp(2rem, 4cqi, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.feature-tabs__bars {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 160px;
+  border-bottom: 1px solid var(--ft-line);
+}
+
+.feature-tabs__bars i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 6px 6px 0 0;
+  background: var(--ft-soft);
+  transform-origin: bottom;
+  animation: ft-grow 0.7s calc(var(--d) * 70ms) cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+.feature-tabs__bars i:nth-child(6) {
+  background: var(--ft-accent);
+}
+
+.feature-tabs__chat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-tabs__chat p {
+  align-self: flex-start;
+  max-width: 78%;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--ft-soft);
+  font-size: 15px;
+  line-height: 1.45;
+  animation: ft-rise 0.45s calc(var(--d) * 110ms) both;
+}
+
+.feature-tabs__chat p[data-me] {
+  align-self: flex-end;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--ft-accent);
+  color: var(--cg-ink, #121210);
+}
+
+.feature-tabs__typing {
+  display: flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--ft-soft);
+  animation: ft-rise 0.45s calc(var(--d) * 110ms) both;
+}
+
+.feature-tabs__typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ft-muted);
+  animation: ft-dot 1.2s infinite;
+}
+
+.feature-tabs__typing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.feature-tabs__typing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.feature-tabs__code {
+  display: grid;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(13px, 1.6cqi, 15px);
+}
+
+.feature-tabs__code p {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 6px;
+  animation: ft-rise 0.4s calc(var(--d) * 90ms) both;
+}
+
+.feature-tabs__code p[data-indent] {
+  margin-left: 28px;
+  border-left-color: var(--ft-line);
+  border-radius: 0 6px 6px 0;
+}
+
+.feature-tabs__code b {
+  color: var(--ft-accent);
+  font-weight: 600;
+}
+
+@keyframes ft-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ft-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes ft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ft-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes ft-tick {
+  to {
+    border-color: var(--ft-accent);
+    background: var(--ft-accent);
+  }
+}
+
+@keyframes ft-pop {
+  to {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+@keyframes ft-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-tabs__view,
+  .feature-tabs__tasks li,
+  .feature-tabs__chat p,
+  .feature-tabs__typing,
+  .feature-tabs__code p,
+  .feature-tabs__bars i,
+  .feature-tabs__typing i {
+    animation: none;
+  }
+  .feature-tabs__check,
+  .feature-tabs__check::after {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  .feature-tabs__tab-text,
+  .feature-tabs__tab-text span {
+    transition: none;
+  }
+}
+`;
 
 export interface Feature {
   title: string;
@@ -51,7 +454,7 @@ export interface Feature {
  * active one; point at the section and it waits for you. Each tab shows its
  * own animated mock screen, or your screenshot. Real tabs, so arrow keys and
  * screen readers work. Sizes itself to its own width (stacks on phones).
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * Dark or light theme, flat colours. Zero dependencies.
  */
 export interface FeatureTabsProps {
   startTab?: number;
@@ -77,7 +480,12 @@ export interface FeatureTabsProps {
 }
 
 const KEYS: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-const TASKS = ['Draft the launch post', 'Review the pricing page', 'Ship the onboarding emails', 'Invite the design team'];
+const TASKS = [
+  'Draft the launch post',
+  'Review the pricing page',
+  'Ship the onboarding emails',
+  'Invite the design team',
+];
 const BARS = [42, 64, 50, 78, 58, 92, 74];
 const CHAT: [string, boolean][] = [
   ['Can we move the launch to Thursday?', false],
@@ -95,12 +503,12 @@ const CODE: [number, string, string][] = [
 function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
   if (kind === 'chart')
     return (
-      <div className="flex flex-1 flex-col gap-[24px]">
-        <div data-ft-kpi="" className="flex items-baseline gap-[12px] text-[color:var(--ft-muted)] [font-size:14px]">
+      <div className="feature-tabs__chart">
+        <div className="feature-tabs__kpi">
           <b>+38%</b>
           <span>sign-ups this week</span>
         </div>
-        <div data-ft-bars="" className="flex flex-1 items-end gap-[10px] min-h-[160px] [border-bottom:1px_solid_var(--ft-line)]">
+        <div className="feature-tabs__bars">
           {BARS.map((h, i) => (
             <i key={i} style={{ '--h': `${h}%`, '--d': i } as CSSProperties} />
           ))}
@@ -109,17 +517,13 @@ function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
     );
   if (kind === 'chat')
     return (
-      <div data-ft-chat="" className="flex flex-col gap-[12px]">
+      <div className="feature-tabs__chat">
         {CHAT.map(([msg, me], i) => (
           <p key={i} data-me={me || undefined} style={{ '--d': i * 3 } as CSSProperties}>
             {msg}
           </p>
         ))}
-        <span
-          data-ft-typing=""
-          className="flex self-start gap-[4px] p-[14px_16px] rounded-[12px] bg-[var(--ft-soft)] [animation:ft-rise_0.45s_calc(var(--d)_*_110ms)_both]"
-          style={{ '--d': 9 } as CSSProperties}
-        >
+        <span className="feature-tabs__typing" style={{ '--d': 9 } as CSSProperties}>
           <i />
           <i />
           <i />
@@ -128,7 +532,10 @@ function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
     );
   if (kind === 'code')
     return (
-      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-ft-code="" className="grid gap-[4px] font-mono [font-size:clamp(13px,1.6cqi,15px)]">
+      <div
+        style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+        className="feature-tabs__code"
+      >
         {CODE.map(([indent, kw, rest], i) => (
           <p key={i} data-indent={indent || undefined} style={{ '--d': i * 2 } as CSSProperties}>
             <b>{kw}</b> {rest}
@@ -137,13 +544,10 @@ function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
       </div>
     );
   return (
-    <ul data-ft-tasks="" className="grid gap-[10px] m-0 p-0 list-none">
+    <ul className="feature-tabs__tasks">
       {TASKS.map((t, i) => (
         <li key={i} style={{ '--d': i * 2 } as CSSProperties}>
-          <span
-            data-ft-check=""
-            className="relative flex-none w-[20px] h-[20px] [border:1.5px_solid_var(--ft-line)] rounded-[6px] [animation:ft-tick_0.3s_calc(var(--d)_*_90ms_+_500ms)_both]"
-          />
+          <span className="feature-tabs__check" />
           {t}
         </li>
       ))}
@@ -156,15 +560,31 @@ export default function FeatureTabs({
   title = 'One workspace. Every part of the launch.',
   text = 'Plan it, track it, talk about it and automate the rest, without switching tabs.',
   features = [
-    { title: 'Plan in one place', text: 'Projects, docs and tasks live side by side, so nothing gets lost between tools.', visual: 'tasks' },
-    { title: 'See what is working', text: 'Live charts for every launch. Spot the trend the day it starts, not at month end.', visual: 'chart' },
-    { title: 'Talk where you work', text: 'Comment on any task or line of a doc. Threads stay with the work they are about.', visual: 'chat' },
-    { title: 'Automate the boring parts', text: 'Write a rule once and let it run. Move cards, post updates, tag the right person.', visual: 'code' },
+    {
+      title: 'Plan in one place',
+      text: 'Projects, docs and tasks live side by side, so nothing gets lost between tools.',
+      visual: 'tasks',
+    },
+    {
+      title: 'See what is working',
+      text: 'Live charts for every launch. Spot the trend the day it starts, not at month end.',
+      visual: 'chart',
+    },
+    {
+      title: 'Talk where you work',
+      text: 'Comment on any task or line of a doc. Threads stay with the work they are about.',
+      visual: 'chat',
+    },
+    {
+      title: 'Automate the boring parts',
+      text: 'Write a rule once and let it run. Move cards, post updates, tag the right person.',
+      visual: 'code',
+    },
   ],
   interval = 6,
   autoPlay = true,
   theme = 'light', // 'dark' | 'light'
-  accent = '#2563EB',
+  accent = '#82B1FF',
   startTab = 1,
   pauseOnHover = true,
   showNumbers = true,
@@ -203,77 +623,97 @@ export default function FeatureTabs({
   if (!current) return null;
   return (
     <section
-      data-feature-tabs=""
-      className={`[container-type:inline-size] bg-[var(--ft-bg)] text-[color:var(--ft-fg)] ${className}`}
+      className={`feature-tabs ${className}`}
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` } as CSSProperties}
+      style={
+        {
+          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          '--ft-accent': `var(--cg-accent, ${accent})`,
+          '--ft-interval': `${interval}s`,
+        } as CSSProperties
+      }
       onPointerEnter={() => setPaused(pauseOnHover)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
-        <header className="max-w-[720px] mb-[clamp(36px,5cqi,64px)]">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-flex items-center gap-2.5 [font-size:14px] font-medium text-[color:var(--ft-muted)] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[var(--ft-accent)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
-          {text && <p className="max-w-[30em] m-[18px_0_0] text-[color:var(--ft-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
+      <style>{styles}</style>
+      <div className="feature-tabs__inner relative mx-auto w-full">
+        <header className="feature-tabs__head">
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              className="feature-tabs__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            className="feature-tabs__title"
+          >
+            {title}
+          </h2>
+          {text && <p className="feature-tabs__text">{text}</p>}
         </header>
-        <div data-ft-body="" className="grid gap-[clamp(28px,4cqi,56px)]">
-          <div className="flex flex-col" role="tablist" aria-orientation="vertical" onKeyDown={onKey}>
+        <div className="feature-tabs__body">
+          <div className="feature-tabs__list" role="tablist" aria-orientation="horizontal" onKeyDown={onKey}>
             {features.map((f, i) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
                 key={i}
                 type="button"
                 role="tab"
                 id={`${id}-tab${i}`}
-                data-ft-tab=""
-                className="grid gap-[0] p-[22px_0_0] bg-transparent text-[color:var(--ft-muted)] [font:inherit] text-left cursor-pointer [transition:color_0.3s]"
+                className="feature-tabs__tab"
                 aria-selected={i === active}
                 aria-controls={`${id}-panel`}
                 tabIndex={i === active ? 0 : -1}
                 data-active={i === active || undefined}
                 onClick={() => go(i)}
               >
-                <span className="flex items-baseline gap-[14px] [font-size:clamp(1.125rem,2cqi,1.375rem)] font-medium tracking-[-0.015em]">
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:0.62em] tracking-[0.06em] text-[color:var(--ft-muted)]">{showNumbers && String(i + 1).padStart(2, '0')}</span>
+                <span className="feature-tabs__tab-title">
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    className="feature-tabs__num"
+                  >
+                    {showNumbers && String(i + 1).padStart(2, '0')}
+                  </span>
                   {f.title}
                 </span>
-                <span data-ft-tab-text="" className="grid grid-rows-[0fr] [transition:grid-template-rows_0.45s_cubic-bezier(0.3,0.7,0.2,1)]">
-                  <span>{showDetails ? f.text : null}</span>
-                </span>
-                <span className="block h-[2px] mt-[22px] overflow-hidden">
-                  <span data-ft-fill="" className="block h-full bg-[var(--ft-accent)] [transform:scaleX(0)] origin-left" onAnimationEnd={() => go(i + 1)} />
+
+                <span className="feature-tabs__bar">
+                  <span className="feature-tabs__fill" onAnimationEnd={() => go(i + 1)} />
                 </span>
               </button>
             ))}
           </div>
           <div
-            data-ft-screen=""
-            className="relative flex flex-col min-h-[340px] overflow-hidden [border:1px_solid_var(--ft-line)] rounded-[12px] bg-[var(--ft-panel)]"
+            className="feature-tabs__screen"
             role="tabpanel"
             id={`${id}-panel`}
             aria-labelledby={`${id}-tab${active}`}
           >
             <div
-              style={{display:showChrome?undefined:"none"}} data-ft-chrome=""
-              className="flex items-center gap-[7px] h-[46px] p-[0_18px] [border-bottom:1px_solid_var(--ft-line)] text-[color:var(--ft-muted)] [font-size:13px]"
+              style={{ display: showChrome ? undefined : 'none' }}
+              className="feature-tabs__chrome"
               aria-hidden="true"
             >
               <i />
               <i />
               <i />
-              <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{current.title}</span>
+              <span
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+              >
+                {current.title}
+              </span>
             </div>
-            <div
-              key={active}
-              data-ft-view=""
-              className="flex flex-1 flex-col justify-center p-[clamp(22px,4cqi,40px)] [animation:ft-in_0.5s_cubic-bezier(0.3,0.7,0.2,1)]"
-            >
+            {showDetails && <p className="feature-tabs__detail">{current.text}</p>}
+            <div key={active} className="feature-tabs__view">
               {current.image ? (
-                <img className="w-full h-full rounded-[12px] object-cover" src={current.image} alt="" />
+                <img className="feature-tabs__img" src={current.image} alt="" />
               ) : (
                 <Visual kind={current.visual ?? 'tasks'} />
               )}

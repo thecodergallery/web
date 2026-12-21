@@ -1,15 +1,5 @@
 import { useEffect, useId, useState } from 'react';
 import './FeatureTabs.css';
-
-/**
- * FeatureTabs — a features section with a list of tabs beside a product
- * screen. The tabs take turns on their own, a thin bar filling under the
- * active one; point at the section and it waits for you. Each tab shows its
- * own animated mock screen, or your screenshot. Real tabs, so arrow keys and
- * screen readers work. Sizes itself to its own width (stacks on phones).
- * Dark or light theme, flat colours. Zero dependencies.
- */
-
 const KEYS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 const TASKS = [
   'Draft the launch post',
@@ -30,7 +20,6 @@ const CODE = [
   [0, 'when', 'a task is late by a day'],
   [1, 'then', 'nudge the assignee'],
 ];
-
 function Visual({ kind }) {
   if (kind === 'chart')
     return (
@@ -50,7 +39,7 @@ function Visual({ kind }) {
     return (
       <div className="feature-tabs__chat">
         {CHAT.map(([msg, me], i) => (
-          <p key={i} data-me={me || undefined} style={{ '--d': i * 3 }}>
+          <p key={i} data-me={me || void 0} style={{ '--d': i * 3 }}>
             {msg}
           </p>
         ))}
@@ -63,9 +52,12 @@ function Visual({ kind }) {
     );
   if (kind === 'code')
     return (
-      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__code">
+      <div
+        style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+        className="feature-tabs__code"
+      >
         {CODE.map(([indent, kw, rest], i) => (
-          <p key={i} data-indent={indent || undefined} style={{ '--d': i * 2 }}>
+          <p key={i} data-indent={indent || void 0} style={{ '--d': i * 2 }}>
             <b>{kw}</b> {rest}
           </p>
         ))}
@@ -82,7 +74,6 @@ function Visual({ kind }) {
     </ul>
   );
 }
-
 export default function FeatureTabs({
   eyebrow = 'Features',
   title = 'One workspace. Every part of the launch.',
@@ -111,8 +102,9 @@ export default function FeatureTabs({
   ],
   interval = 6,
   autoPlay = true,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#2563EB',
+  theme = 'light',
+  // 'dark' | 'light'
+  accent = '#82B1FF',
   startTab = 1,
   pauseOnHover = true,
   showNumbers = true,
@@ -134,7 +126,6 @@ export default function FeatureTabs({
       media.removeEventListener('change', syncMotion);
     };
   }, []);
-
   const count = features.length;
   const current = features[Math.min(active, count - 1)];
   const auto = autoPlay && !still && count > 1;
@@ -147,15 +138,18 @@ export default function FeatureTabs({
     go(next);
     document.getElementById(`${id}-tab${next}`)?.focus();
   };
-
   if (!current) return null;
   return (
     <section
       className={`feature-tabs ${className}`}
       data-theme={theme}
-      data-auto={auto || undefined}
-      data-paused={paused || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ft-accent': `var(--cg-accent, ${accent})`, '--ft-interval': `${interval}s` }}
+      data-auto={auto || void 0}
+      data-paused={paused || void 0}
+      style={{
+        fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+        '--ft-accent': `var(--cg-accent, ${accent})`,
+        '--ft-interval': `${interval}s`,
+      }}
       onPointerEnter={() => setPaused(pauseOnHover)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -163,14 +157,27 @@ export default function FeatureTabs({
     >
       <div className="feature-tabs__inner">
         <header className="feature-tabs__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="feature-tabs__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              className="feature-tabs__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            className="feature-tabs__title"
+          >
+            {title}
+          </h2>
           {text && <p className="feature-tabs__text">{text}</p>}
         </header>
         <div className="feature-tabs__body">
-          <div className="feature-tabs__list" role="tablist" aria-orientation="vertical" onKeyDown={onKey}>
+          <div className="feature-tabs__list" role="tablist" aria-orientation="horizontal" onKeyDown={onKey}>
             {features.map((f, i) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
                 key={i}
                 type="button"
                 role="tab"
@@ -179,16 +186,19 @@ export default function FeatureTabs({
                 aria-selected={i === active}
                 aria-controls={`${id}-panel`}
                 tabIndex={i === active ? 0 : -1}
-                data-active={i === active || undefined}
+                data-active={i === active || void 0}
                 onClick={() => go(i)}
               >
                 <span className="feature-tabs__tab-title">
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="feature-tabs__num">{showNumbers && String(i + 1).padStart(2, '0')}</span>
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    className="feature-tabs__num"
+                  >
+                    {showNumbers && String(i + 1).padStart(2, '0')}
+                  </span>
                   {f.title}
                 </span>
-                <span className="feature-tabs__tab-text">
-                  <span>{showDetails ? f.text : null}</span>
-                </span>
+
                 <span className="feature-tabs__bar">
                   <span className="feature-tabs__fill" onAnimationEnd={() => go(i + 1)} />
                 </span>
@@ -201,12 +211,21 @@ export default function FeatureTabs({
             id={`${id}-panel`}
             aria-labelledby={`${id}-tab${active}`}
           >
-            <div style={{display:showChrome?undefined:"none"}} className="feature-tabs__chrome" aria-hidden="true">
+            <div
+              style={{ display: showChrome ? void 0 : 'none' }}
+              className="feature-tabs__chrome"
+              aria-hidden="true"
+            >
               <i />
               <i />
               <i />
-              <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{current.title}</span>
+              <span
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+              >
+                {current.title}
+              </span>
             </div>
+            {showDetails && <p className="feature-tabs__detail">{current.text}</p>}
             <div key={active} className="feature-tabs__view">
               {current.image ? (
                 <img className="feature-tabs__img" src={current.image} alt="" />
