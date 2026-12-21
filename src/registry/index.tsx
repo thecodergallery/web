@@ -2284,7 +2284,7 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#2563EB","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
+    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
       {"prop":"accent","label":"Accent","type":"color"},
@@ -2313,7 +2313,7 @@ const commands = [
       ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up.'],
       ['duration', 'number', '1800', 'Length of the count, in milliseconds.'],
       ['ticks', 'number', '24', 'Ticks under each number. 0 hides them.'],
-      ...themeRowsWith('#2563EB', 'dark'),
+      ...themeRowsWith('#F8F966', 'dark'),
       common,
     ],
     preview: (v) => (
@@ -2321,7 +2321,7 @@ const commands = [
         <StatsBand key={JSON.stringify([v.animate, v.duration, v.ticks, v.metricCount])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#2563EB","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
+    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
   },
   'feature-tabs': {
     transparentPreview: true,
