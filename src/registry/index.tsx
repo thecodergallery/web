@@ -27,6 +27,7 @@ import LensBars from './components/LensBars.jsx';
 import MorphingModalCards from './components/MorphingModalCards.jsx';
 import PromptHero from './components/PromptHero.jsx';
 import HoverPreviewList from './components/HoverPreviewList.jsx';
+import Grotto404 from './components/Grotto404.jsx';
 import LensReveal from './components/LensReveal.jsx';
 import LightRays from './components/LightRays.jsx';
 import FlowField from './components/FlowField.jsx';
@@ -1221,6 +1222,12 @@ export function Board() {
     { start: 14, speaker: 'Oren', text: 'Today: pricing the small jobs.' },
   ]}
 />`,
+  },
+  'grotto-404': {
+    transparentPreview:true,section:true,fullBleed:true,
+    defaults:{"theme":"dark","accent":"#73eee2","title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#73eee2","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    preview:(v)=><Grotto404 {...v}/>,
+    usage:(v,d)=>sectionExample('Grotto404',v,d),
   },
   'product-configurator': {
     section: true,
