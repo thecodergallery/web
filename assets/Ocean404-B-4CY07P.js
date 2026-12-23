@@ -1,0 +1,99 @@
+var e=`import './Ocean404.css';
+
+export default function Ocean404({
+  theme = 'dark',
+  accent = '#5ad7ff',
+  title = 'Lost at sea.',
+  message = '',
+  button = 'Back to home',
+  href = '/',
+  fish = 17,
+  height = 620,
+  showCode = true,
+  animate = true,
+  speed = 12,
+  className = '',
+}) {
+  return (
+    <section
+      className={'ocean-404 ' + className}
+      data-theme={theme}
+      data-still={!animate || undefined}
+      style={{
+        '--a': 'var(--cg-accent,' + accent + ')',
+        '--height': height + 'px',
+        '--cycle': speed + 's',
+      }}
+    >
+      <div className="layout">
+        <div>
+          {showCode && <small>404</small>}
+          <h1>{title}</h1>
+          {message && <p>{message}</p>}
+          <svg className="sea" viewBox="0 0 900 220" aria-hidden="true">
+            <rect width="900" height="220" fill="#06142b" />
+            {Array.from({ length: 44 }, (_, i) => (
+              <path
+                key={i}
+                d={
+                  'M0 ' +
+                  i * 5 +
+                  ' Q230 ' +
+                  (i * 5 + 10) +
+                  ' 465 ' +
+                  i * 5 +
+                  ' T900 ' +
+                  i * 5 +
+                  ' V' +
+                  (i * 5 + 8) +
+                  ' H0Z'
+                }
+                fill="var(--a)"
+                opacity={0.55 * Math.exp(-i / 10)}
+              />
+            ))}
+            {Array.from({ length: 120 }, (_, i) => (
+              <circle
+                key={i}
+                cx={(i * 133) % 900}
+                cy={(i * i * 7) % 220}
+                r={(i % 4) * 0.42}
+                fill="#fff"
+                opacity=".34"
+              />
+            ))}
+            {Array.from({ length: fish }, (_, i) => (
+              <g key={i} className="swim" style={{ animationDelay: -((i * 7.13) % speed) + 's' }}>
+                <g
+                  transform={
+                    'translate(' +
+                    (((i * 137) % 880) + 10) +
+                    ' ' +
+                    (38 + ((i * 103) % 150)) +
+                    ') scale(' +
+                    (0.4 + (i % 5) * 0.14) +
+                    ')'
+                  }
+                >
+                  <path
+                    fill={i % 3 ? '#ffc073' : '#ddfbff'}
+                    d="M-12 0Q1-12 17 0Q2 12-12 0L-21 7L-19 0L-21-7Z"
+                  />
+                  <circle cx="10" cy="-1" r="1.4" />
+                </g>
+              </g>
+            ))}
+            <path stroke="var(--bg)" strokeWidth="6" d="M300 0V220M600 0V220" />
+          </svg>
+          {button && (
+            <a className="home" href={href}>
+              <span aria-hidden="true">←</span>
+              {button}
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+`;export{e as default};
