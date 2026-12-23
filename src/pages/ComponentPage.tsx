@@ -11,6 +11,7 @@ import { useFlavor } from '@/lib/flavor';
 import { useFavorites } from '@/lib/favorites';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { ColorPicker } from '@/components/gallery/ColorPicker';
+import { categoryPath, kindOf, relatedTo, summaryOf } from '@/lib/categoryPages';
 import { useSeo } from '@/lib/useSeo';
 import { Reveal } from '@/components/site/Reveal';
 import { pad, toned } from '@/components/gallery/cardUtils';
@@ -122,8 +123,8 @@ function ComponentDetail({ slug }: { slug: string }) {
   }
 
   useSeo(
-    item ? `${item.name}: free animated React component | CoderGallery` : 'Component not found | CoderGallery',
-    item ? `${item.tagline} Copy-paste React code, live controls and one-command install.` : '',
+    item ? `${item.name}: free React ${kindOf(item)} | CoderGallery` : 'Component not found | CoderGallery',
+    item ? `${item.tagline} Free React code in TypeScript or JavaScript, with Tailwind or CSS.` : '',
     `/components/${slug}`,
     !item || !registry.includes(item),
   );
@@ -223,7 +224,7 @@ function ComponentDetail({ slug }: { slug: string }) {
         <div className="lib-crumbs">
           <Link to="/components" className="hover:text-[color:var(--h-ink)]">Components</Link>
           <span aria-hidden="true">/</span>
-          <Link to={`/components?category=${encodeURIComponent(item.category)}`} className="hover:text-[color:var(--h-ink)]">{item.category}</Link>
+          <Link to={categoryPath(item.category)} className="hover:text-[color:var(--h-ink)]">{item.category}</Link>
           <span aria-hidden="true">/</span>
           <span className="truncate text-[color:var(--h-ink)]">{item.name}</span>
           <span className="ml-auto flex shrink-0 items-center gap-1.5">
@@ -391,6 +392,25 @@ function ComponentDetail({ slug }: { slug: string }) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="mt-14 grid gap-10 lg:grid-cols-2">
+        <div>
+          <h2 className="text-2xl font-medium tracking-tight">What is {item.name}?</h2>
+          <p className="muted mt-3 leading-relaxed">{summaryOf(item)}</p>
+          <p className="muted mt-3 leading-relaxed">
+            Install it with the shadcn CLI, copy the files by hand, or ask your AI editor for it through the <Link className="h-link" to="/ai">CoderGallery MCP server</Link>.
+          </p>
+        </div>
+        <nav aria-label="Related components">
+          <h2 className="text-2xl font-medium tracking-tight">More like this</h2>
+          <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+            {relatedTo(item).map((r) => (
+              <li key={r.slug}><Link className="h-link text-[15px]" to={`/components/${r.slug}`}>{r.name}</Link></li>
+            ))}
+            <li><Link className="h-link text-[15px]" to={categoryPath(item.category)}>All {item.category.toLowerCase()} <ArrowRight size={15} /></Link></li>
+          </ul>
+        </nav>
       </section>
 
       <div className="rule-2 mt-16 grid gap-8 pt-8 sm:grid-cols-2">

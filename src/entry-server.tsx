@@ -7,7 +7,11 @@ import { StaticRouter } from 'react-router-dom/server';
 import App from './App';
 import { ssrHead, type Head } from '@/lib/useSeo';
 import { courseIndex, preloadAllCourses } from '@/lib/learn';
+import { publishedCategoryPages } from '@/lib/categoryPages';
 import { allComponents, filesFor, registry, SITE_URL } from '@/registry';
+
+export { structuredData } from '@/lib/structuredData';
+export { textFiles } from '@/lib/llmsText';
 
 export function routes(): string[] {
   return [
@@ -16,6 +20,7 @@ export function routes(): string[] {
     '/components/introduction',
     '/components/installation',
     '/components/theming',
+    ...publishedCategoryPages.map((p) => `/components/${p.slug}`),
     ...allComponents.map((r) => `/components/${r.slug}`),
     '/learn',
     ...courseIndex.flatMap((c) => [`/learn/${c.slug}`, ...c.modules.flatMap((m) => m.lessons.map((l) => `/learn/${c.slug}/${l.slug}`))]),
