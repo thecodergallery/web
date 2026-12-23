@@ -32,12 +32,12 @@
 }
 .gallery-width {
   width: 100%;
-  max-width: 1720px;
+  max-width: 1440px;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-/* The header runs edge to edge, like the work area under it. */
-.gallery-header .gallery-width {
+/* The library's work area runs edge to edge, so the header follows it there. */
+.cg-home:has(.lib-shell) .gallery-header .gallery-width {
   max-width: none;
   padding-inline: clamp(16px, 2vw, 28px);
 }
@@ -46,8 +46,8 @@
   z-index: 50;
   inset: 0 0 auto;
   border-bottom: 1px solid var(--h-line);
-  background: color-mix(in srgb, var(--h-bg) 92%, transparent);
-  backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--h-bg) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
 }
 .gallery-nav,
 .gallery-links,
@@ -64,9 +64,28 @@
   gap: 20px;
 }
 .gallery-links {
-  gap: clamp(20px, 2.25vw, 36px);
+  position: relative;
+  gap: 2px;
   margin-right: auto;
-  margin-left: clamp(12px, 3vw, 64px);
+  margin-left: clamp(8px, 2vw, 36px);
+}
+/* One highlight that slides between links; SiteNav sets --x and --w. */
+.gallery-links::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: var(--w, 0);
+  height: 36px;
+  border-radius: var(--r-pill);
+  background: var(--h-sunk);
+  transform: translateX(var(--x, 0));
+  opacity: var(--on, 0);
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.2s;
+}
+.gallery-links a {
+  position: relative;
+  height: 36px;
+  padding-inline: 14px;
 }
 .gallery-links a,
 .mobile-links a {
@@ -80,7 +99,7 @@
 .gallery-links a:hover,
 .mobile-links a:hover,
 .gallery-nav a[aria-current] {
-  color: var(--h-accent);
+  color: var(--h-ink);
 }
 .nav-tools {
   gap: 12px;
@@ -166,8 +185,10 @@ body:has(.quick-search[open]) {
 }
 @media (max-width: 1160px) {
   .gallery-links {
-    margin-left: 8px;
-    gap: 19px;
+    margin-left: 0;
+  }
+  .gallery-links a {
+    padding-inline: 10px;
   }
   .find-trigger kbd {
     margin-left: 12px;
@@ -305,16 +326,19 @@ body:has(.quick-search[open]) {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 50px;
-  padding: 0 21px;
+  height: 48px;
+  padding: 0 22px;
+  white-space: nowrap;
   border: 1px solid var(--h-line-2);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  border-radius: 12px;
+  border-radius: var(--r-pill);
   transition:
-    background 0.22s,
-    transform 0.22s;
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.4s var(--ease);
 }
 .main-action {
   background: var(--h-btn);
@@ -323,8 +347,13 @@ body:has(.quick-search[open]) {
   gap: 15px;
 }
 .main-action:hover {
-  background: var(--h-accent);
+  background: var(--h-blue);
+  color: #fff;
   transform: translateY(-2px);
+}
+.cg-home :is(.main-action, .alt-action):active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
 }
 .alt-action:hover {
   background: var(--h-sunk);
@@ -1600,12 +1629,8 @@ body:has(.quick-search[open]) {
 }
 .library-head em,
 .cg-home .h-page em {
-  color: var(--h-accent);
-  font:
-    italic 400 1.12em/0.9 'Instrument Serif',
-    Georgia,
-    serif;
-  letter-spacing: -0.035em;
+  color: var(--h-dim);
+  font-style: normal;
 }
 .library-bar {
   display: flex;
@@ -1899,4 +1924,25 @@ body:has(.quick-search[open]) {
 .lib-topic ul[hidden] { display: none; }
 @media (prefers-reduced-motion:no-preference) {
   .lib-topic-toggle > svg { transition: transform .16s ease; }
+}
+
+/* Footer wordmark: each letter lifts and fills as you pass over it. */
+.foot-word {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  font-size: min(15.6vw, 232px);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  user-select: none;
+}
+.foot-word span {
+  color: var(--h-sunk);
+  transition: color 0.9s, transform 0.9s var(--ease);
+}
+.foot-word span:hover {
+  color: var(--h-blue);
+  transform: translateY(-6%);
+  transition-duration: 0.08s, 0.3s;
 }

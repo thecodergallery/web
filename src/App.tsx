@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { reducedMotion } from '@/lib/motion';
 import { SiteNav } from '@/components/site/SiteNav';
 import { SiteFooter } from '@/components/site/SiteFooter';
 import Home from '@/pages/Home';
@@ -30,10 +31,21 @@ function LegacyHash() {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const first = useRef(true);
   useEffect(() => {
     // Jump, don't glide: html has scroll-behavior: smooth for in-page anchors, and a
     // smooth scroll from the bottom of a long page to the top reads as a glitch.
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    // Pages ease in when you move between them; the first load is left alone.
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (!reducedMotion())
+      document.getElementById('main')?.animate(
+        [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' },
+      );
   }, [pathname]);
   return null;
 }

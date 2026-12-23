@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#08080a" />
     <title>CoderGallery: free animated React components, lessons and a playground</title>
     <meta name="description" content="Free, copy-paste animated React components, beginner-friendly JavaScript, React and TypeScript lessons, and an in-browser playground. From @codergallery, 138K developers on Instagram." />
     <script>
+      document.documentElement.classList.add('js');
       (function () {
         try {
           var t = localStorage.getItem('cg-theme');
-          var dark = t === 'dark';
+          var dark = t !== 'light';
           document.documentElement.classList.toggle('dark', dark);
         } catch (e) {}
       })();
