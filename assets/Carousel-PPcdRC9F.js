@@ -1,32 +1,7 @@
-var e=`import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-
-export type CarouselVariant = 'row' | 'centered' | 'stacked';
-
-export interface CarouselProps {
-  slides?: (ReactNode | { src: string; alt?: string })[];
-  /** 'row' slides a full-width page at a time. 'centered' keeps one slide large with neighbours peeking either side. 'stacked' is a draggable deck: the top card throws to the back. */
-  variant?: CarouselVariant;
-  /** Wrap from the last slide to the first. A 'stacked' deck always loops. */
-  loop?: boolean;
-  /** Drag with the pointer, mouse included. */
-  draggable?: boolean;
-  showIndicators?: boolean;
-  autoplay?: boolean;
-  interval?: number;
-  label?: string;
-
-  theme?: 'light' | 'dark';
-  accent?: string;
-  className?: string;
-}
-
-interface DragSample {
-  x: number;
-  t: number;
-}
+var e=`import { useEffect, useRef, useState } from 'react';
 
 const SPRING = 'transform 460ms cubic-bezier(.17,.89,.32,1.21)';
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
 export default function Carousel({
   slides = [],
@@ -40,7 +15,7 @@ export default function Carousel({
   theme = 'dark',
   accent = '#72e6bd',
   className = '',
-}: CarouselProps) {
+}) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
@@ -48,9 +23,9 @@ export default function Carousel({
   const [width, setWidth] = useState(0);
   const [dragPx, setDragPx] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const dragStart = useRef<DragSample | null>(null);
-  const dragSamples = useRef<DragSample[]>([]);
+  const viewportRef = useRef(null);
+  const dragStart = useRef(null);
+  const dragSamples = useRef([]);
   const count = slides.length;
   const wrap = loop || variant === 'stacked';
   const current = count ? ((index % count) + count) % count : 0;
@@ -75,26 +50,26 @@ export default function Carousel({
 
   if (!count) return null;
 
-  const move = (delta: number) => {
+  const move = (delta) => {
     setIndex((i) => {
       const next = i + delta;
       if (wrap) return next;
       return clamp(next, 0, count - 1);
     });
   };
-  const goTo = (i: number) => setIndex(i);
+  const goTo = (i) => setIndex(i);
 
   const step = variant === 'centered' ? width * 0.78 + 14 : width;
 
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+  const onPointerDown = (e) => {
     if (!draggable || count < 2) return;
-    (e.target as Element).setPointerCapture(e.pointerId);
+    e.target.setPointerCapture(e.pointerId);
     const sample = { x: e.clientX, t: performance.now() };
     dragStart.current = sample;
     dragSamples.current = [sample];
     setDragging(true);
   };
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (e) => {
     if (!dragStart.current) return;
     let dx = e.clientX - dragStart.current.x;
     if (!wrap) {
@@ -126,7 +101,7 @@ export default function Carousel({
   const bg = theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)';
   const fg = theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)';
 
-  const renderSlide = (s: (typeof slides)[number]) =>
+  const renderSlide = (s) =>
     typeof s === 'string' ? (
       <img src={s} alt="" className="w-full h-full object-cover" draggable={false} />
     ) : s && typeof s === 'object' && 'src' in s ? (
@@ -148,7 +123,7 @@ export default function Carousel({
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onKeyDown={(e) => {
-        if ((e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
+        if (e.target.closest('input, textarea, [contenteditable]')) return;
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();
           move(e.key === 'ArrowLeft' ? -1 : 1);
@@ -197,7 +172,7 @@ export default function Carousel({
               <div
                 key={i}
                 aria-hidden={!isTop || undefined}
-                className="absolute inset-0 grid place-items-center rounded-2xl overflow-hidden [&>img]:w-full [&>img]:h-full"
+                className="absolute inset-x-0 top-0 bottom-8 origin-bottom grid place-items-center rounded-2xl overflow-hidden [&>img]:w-full [&>img]:h-full"
                 style={{
                   transform: \`translate(\${tx}px, \${recede}px) scale(\${scale}) rotate(\${rot}deg)\`,
                   transition: dragging && isTop ? 'none' : SPRING,

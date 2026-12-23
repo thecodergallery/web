@@ -58,7 +58,8 @@ var e=`.cg-carousel {
 /* stacked */
 .cg-carousel__card {
   position: absolute;
-  inset: 0;
+  inset: 0 0 32px; /* room for the cards behind to show below the top one */
+  transform-origin: bottom;
   display: grid;
   place-items: center;
   border-radius: 16px;
