@@ -6,6 +6,7 @@ import { LiveMount } from '@/components/gallery/LiveMount';
 import { toned } from '@/components/gallery/cardUtils';
 import SplitFlap from '@/registry/components/SplitFlap.jsx';
 import { getItem, installCommand, isVisible } from '@/registry';
+import { useAccent } from '@/lib/accent';
 import { useFlavor } from '@/lib/flavor';
 import { useInView } from '@/lib/motion';
 
@@ -35,6 +36,7 @@ function Flap() {
 
 export function Playground() {
   const [flavor] = useFlavor();
+  const accent = useAccent().value;
   const head = useInView<HTMLDivElement>(0.4);
   const grid = useInView<HTMLDivElement>(0.08);
   return (
@@ -48,7 +50,7 @@ export function Playground() {
           return (
             <article key={slug} className="hm-piece" style={{ gridArea: area, ['--i' as string]: i }}>
               <div className="hm-piece-stage">
-                <LiveMount className="absolute inset-0">{slug === 'split-flap' ? <Flap /> : item.preview(toned(item))}</LiveMount>
+                <LiveMount className="absolute inset-0">{slug === 'split-flap' ? <Flap /> : item.preview(toned(item, accent))}</LiveMount>
               </div>
               <footer>
                 <h3><Link to={`/components/${slug}`}>{item.name} <ArrowUpRight size={15} /></Link></h3>

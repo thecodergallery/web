@@ -25,7 +25,7 @@
 .cd { width: 100%; max-width: 560px; text-align: center; }
 .cd pre { font: 500 clamp(15px, 1.75vw, 24px)/1.7 'Geist Mono', monospace; white-space: pre-wrap; color: #a6a6ad; }
 .cd pre :is(b, i, u) { font-style: normal; font-weight: 500; color: #fff; text-decoration: none; display: inline-block; }
-.cd pre i { color: #ff7a47; }
+.cd pre i { color: var(--h-on-dark); }
 .cd pre u[data-bad] { text-decoration: underline wavy #ff6b5e 1.5px; text-underline-offset: 6px; }
 .cd-out { color: #7ee2b8; }
 .cd-pop { animation: cd-pop .45s var(--ease); }
@@ -36,7 +36,7 @@
 .cd-row button:active { scale: .94; }
 .cd-row button[aria-pressed='true'] { background: #f6f6f7; color: #0a0a0a; }
 .cd-row .cd-like { height: 58px; padding-inline: 28px; font: 600 18px Geist, sans-serif; background: var(--h-fill); color: var(--h-on-fill); border-color: transparent; }
-.cd-row .cd-like:hover { background: #ff7a47; }
+.cd-row .cd-like:hover { background: var(--h-fill-hover); }
 .cd-note { display: inline-flex; align-items: center; gap: 9px; margin-top: 20px; font-size: 15px; color: #7ee2b8; }
 .cd-note[data-bad] { color: #ff8a7f; }
 
@@ -63,7 +63,7 @@
 .cp-modules a > span:first-of-type { flex: 1; }
 .cp-modules a svg:last-child { opacity: 0; translate: -8px 0; transition: opacity .2s, translate .4s var(--ease); }
 .cp-modules a:is(:hover, :focus-visible) { background: var(--h-fill); color: var(--h-on-fill); padding-left: 24px; }
-.cp-modules a:is(:hover, :focus-visible) i { border-color: #14060088; }
+.cp-modules a:is(:hover, :focus-visible) i { border-color: color-mix(in srgb, var(--h-on-fill) 53%, transparent); }
 .cp-modules a:is(:hover, :focus-visible) svg:last-child { opacity: 1; translate: 0; }
 
 /* Lesson */

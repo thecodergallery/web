@@ -127,7 +127,7 @@
 .cg-home {
   --h-bg: #FFFFFF; --h-surface: #FAFAFA; --h-sunk: #F1F1F1; --h-ink: #0A0A0A; --h-muted: #575757; --h-dim: #7c7c82;
   --h-line: rgb(10 10 10 / .09); --h-line-2: rgb(10 10 10 / .17);
-  --h-fill: #ff5a1f; --h-on-fill: #140600; --h-blue: var(--h-fill); /* old name, still used by the blog theme */ --h-accent: #c23b06; --h-accent-soft: #ffe9df; --h-clay: #FF5A4E; --glow: .16;
+  --h-fill: #ff5a1f; --h-on-fill: #140600; --h-blue: var(--h-fill); /* old name, still used by the blog theme */ --h-accent: #c23b06; --h-accent-soft: #ffe9df; --h-on-dark: #ff7a47; --h-fill-hover: color-mix(in srgb, var(--h-fill) 82%, #fff); --h-clay: #FF5A4E; --glow: .16;
   /* One system for every page: six text sizes, three corners, one easing. */
   --t-display: clamp(3rem, 7.6vw, 7.25rem); --t-title: clamp(2.2rem, 4.6vw, 4.1rem); --t-sub: clamp(1.4rem, 2vw, 1.75rem);
   --t-lead: clamp(1.0625rem, 1.35vw, 1.25rem); --t-body: 1rem; --t-small: .875rem;
@@ -144,6 +144,14 @@
   --h-stage: #0A0A0A; --h-on-stage: #F5F5F5;
   --h-btn: #F5F5F5; --h-btn-fg: #0A0A0A;
 }
+/* The accent picker in the header sets data-accent (src/lib/accent.ts). Orange is the default above.
+   fill = blocks, on-fill = text on them, accent = text on the page, on-dark = text on surfaces that are always dark. */
+[data-accent='blue'] .cg-home { --h-fill: #2f54ff; --h-on-fill: #fff; --h-accent: #2443e0; --h-accent-soft: #e8edff; --h-on-dark: #8ba0ff; }
+[data-accent='yellow'] .cg-home { --h-fill: #ffc400; --h-on-fill: #171100; --h-accent: #7d5c00; --h-accent-soft: #fff1bd; --h-on-dark: #ffc400; }
+[data-accent='green'] .cg-home { --h-fill: #1fc46b; --h-on-fill: #00160a; --h-accent: #0b6e3a; --h-accent-soft: #d9f6e5; --h-on-dark: #35d681; }
+.dark[data-accent='blue'] .cg-home { --h-accent: #8ba0ff; --h-accent-soft: #141d47; }
+.dark[data-accent='yellow'] .cg-home { --h-accent: #ffc400; --h-accent-soft: #332800; --glow: .3; }
+.dark[data-accent='green'] .cg-home { --h-accent: #35d681; --h-accent-soft: #0b2e1b; --glow: .32; }
 .cg-home .serif { font-family: 'Geist', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.045em; }
 .cg-home .h-display { font-size: clamp(2.9rem, 7vw, 5.9rem); font-weight: 600; letter-spacing: -0.05em; line-height: .96; text-wrap: balance; }
 .cg-home .h-display em, .cg-home .h-title em { font-style: normal; color: var(--h-dim); }

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Pause, Play, Search } from 'lucide-react';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { getItem, installCommand, isVisible, registry } from '@/registry';
+import { toned } from '@/components/gallery/cardUtils';
+import { useAccent } from '@/lib/accent';
 import { reducedMotion } from '@/lib/motion';
 
 type Line = [prop: string, value: string | number];
@@ -66,8 +68,9 @@ export function Hero() {
     return () => clearTimeout(id);
   }, [playing, seen, typed, total, at, lineJustDone]);
 
+  const accent = useAccent().value;
   const item = getItem(demo.slug)!;
-  const values = { ...item.defaults, ...demo.from, ...Object.fromEntries(rows.filter((r) => r.done).map((r) => r.line)) };
+  const values = { ...toned(item, accent), ...demo.from, ...Object.fromEntries(rows.filter((r) => r.done).map((r) => r.line)) };
   const cursor = rows.findIndex((r) => !r.done);
   const pick = (i: number) => { setAt(i); setTyped(playing ? 0 : full(DEMOS[i])); };
 

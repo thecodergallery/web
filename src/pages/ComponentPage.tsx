@@ -7,6 +7,7 @@ import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
 import { useComponentSource } from '@/lib/useComponentSource';
 import { demoSettings } from '@/lib/demoSettings';
+import { ACCENTS, recolor, useAccent } from '@/lib/accent';
 import { useFlavor } from '@/lib/flavor';
 import { useFavorites } from '@/lib/favorites';
 import { CopyButton } from '@/components/gallery/CopyButton';
@@ -172,6 +173,13 @@ function ComponentDetail({ slug }: { slug: string }) {
   const [params] = useSearchParams();
   const [sharedPalette, setSharedPalette] = useState(false);
   const [values, setValues] = useState(() => item ? demoSettings(item, params) : {});
+  // Previews start in the visitor's accent and follow it, unless they picked another colour for this component.
+  const accent = useAccent().value;
+  const [previousAccent, setPreviousAccent] = useState<string>(ACCENTS[0].value);
+  if (previousAccent !== accent) {
+    setPreviousAccent(accent);
+    if (item && item.category !== 'Templates') setValues(recolor(values, previousAccent, accent));
+  }
   const [tab, setTab] = useState<'preview' | 'code'>(params.get('tab') === 'code' ? 'code' : 'preview');
   const [file, setFile] = useState(0);
   const [flavor, setFlavor] = useFlavor();
@@ -256,7 +264,7 @@ function ComponentDetail({ slug }: { slug: string }) {
     <>
       <div className="flex items-center justify-between">
         <span className="meta">Customise</span>
-        <button onClick={() => { setSharedPalette(false); setValues(toned(item)); }} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
+        <button onClick={() => { setSharedPalette(false); setValues(toned(item, accent)); }} className="inline-flex items-center gap-1.5 text-xs text-fg-2 hover:text-foreground">
           <RotateCcw size={13} /> Reset
         </button>
       </div>
@@ -268,7 +276,7 @@ function ComponentDetail({ slug }: { slug: string }) {
               key={p.label}
               type="button"
               aria-pressed={p.name ? values.preset === p.name : undefined}
-              onClick={() => setValues((s: Record<string, unknown>) => ({ ...s, ...p.values }))}
+              onClick={() => setValues((s: Record<string, unknown>) => ({ ...s, ...recolor(p.values, ACCENTS[0].value, accent) }))}
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${p.name && values.preset === p.name ? 'border-line-strong text-foreground' : 'border-line-subtle text-fg-2 hover:text-foreground'}`}
             >
               {p.label}

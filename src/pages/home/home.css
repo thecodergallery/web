@@ -27,7 +27,7 @@
 .hc-code pre { overflow-x: auto; scrollbar-width: none; font: 15px/1 'Geist Mono', monospace; }
 .hc-code code { display: block; white-space: normal; }
 .hc-row { display: block; height: 30px; line-height: 30px; padding-inline: 24px; white-space: pre; border-left: 2px solid transparent; }
-.hc-row[data-now] { background: #ffffff0b; border-left-color: #ff5a1f; }
+.hc-row[data-now] { background: #ffffff0b; border-left-color: var(--h-fill); }
 .hc-k { color: #ff9ecb; } .hc-t { color: #8fb0ff; } .hc-p { color: #c9c9d2; } .hc-v { color: #ffd27a; }
 .hc-caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -4px; background: #fff; animation: hm-blink 1s steps(1) infinite; }
 .hc-foot { display: flex; gap: 6px; padding-inline: 16px; }
