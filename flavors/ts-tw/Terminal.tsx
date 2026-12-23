@@ -7,7 +7,7 @@ const KEYFRAMES = `@keyframes terminal-blink{50%{opacity:0}}
 [data-term-caret]{animation:terminal-blink 1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){[data-term-caret]{animation:none}}`;
 
-const LINE = { cmd: '', ok: 'text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#ece8df)_68%,var(--term-accent)))]', dim: 'opacity-[0.72]', out: 'opacity-[0.78]' };
+const LINE = { cmd: '', ok: 'text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#f4f4f5)_68%,var(--term-accent)))]', dim: 'opacity-[0.72]', out: 'opacity-[0.78]' };
 
 const parse = (line: string): Row => {
   if (line.startsWith('$ ')) return { kind: 'cmd', text: line.slice(2) };
@@ -52,7 +52,7 @@ export default function Terminal({
   typeSpeed = 42,
   lineDelay = 420,
   loop = true,
-  accent = '#B3C7A6',
+  accent = '#FF5A1F',
   className = '',
 }: TerminalProps) {
   const rows = lines.map(parse);
@@ -101,15 +101,15 @@ export default function Terminal({
   const done = still ? rows.length : line;
 
   return (
-    <div ref={ref} className={`w-full max-w-[640px] overflow-hidden rounded-[14px] border border-[var(--cg-paper,#ECE8DF)]/[0.12] bg-[color:var(--cg-bg,#1B1B18)] text-left text-[color:var(--cg-fg,#ECE8DF)] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div ref={ref} className={`w-full max-w-[640px] overflow-hidden rounded-[16px] border border-[var(--cg-paper,#f4f4f5)]/[0.12] bg-[color:var(--cg-bg,#0b0b0c)] text-left text-[color:var(--cg-fg,#f4f4f5)] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{KEYFRAMES}</style>
-      <div className="relative flex h-[38px] items-center border-b border-[var(--cg-paper,#ECE8DF)]/[0.08] px-[14px]">
+      <div className="relative flex h-[38px] items-center border-b border-[var(--cg-paper,#f4f4f5)]/[0.08] px-[14px]">
         <span className="flex gap-[7px]" aria-hidden="true">
-          <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#ECE8DF)]/[0.16]" />
-          <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#ECE8DF)]/[0.16]" />
-          <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#ECE8DF)]/[0.16]" />
+          <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#f4f4f5)]/[0.16]" />
+          <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#f4f4f5)]/[0.16]" />
+          <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#f4f4f5)]/[0.16]" />
         </span>
-        <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="absolute left-1/2 -translate-x-1/2 font-mono text-[12px] font-medium leading-none tracking-[0.04em] opacity-75">{title}</span>
+        <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="absolute left-1/2 -translate-x-1/2 font-mono text-[13px] font-medium leading-none tracking-[0.04em] opacity-75">{title}</span>
       </div>
       <pre className="sr-only">{lines.join('\n')}</pre>
       <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="px-5 pb-[22px] pt-[18px] font-mono text-[13.5px] leading-[1.75]" aria-hidden="true">
@@ -119,8 +119,8 @@ export default function Terminal({
           const caret = !still && active && i === done && row.kind === 'cmd';
           return (
             <div key={i} className={`flex min-h-[1.75em] gap-[0.7em] whitespace-pre-wrap break-words ${LINE[row.kind]} ${shown ? '' : 'invisible'}`}>
-              {row.kind === 'cmd' && <span className="text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#ece8df)_68%,var(--term-accent)))]">{prompt}</span>}
-              {row.kind === 'ok' && <span className="text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#ece8df)_68%,var(--term-accent)))]">✓</span>}
+              {row.kind === 'cmd' && <span className="text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#f4f4f5)_68%,var(--term-accent)))]">{prompt}</span>}
+              {row.kind === 'ok' && <span className="text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--cg-fg,#f4f4f5)_68%,var(--term-accent)))]">✓</span>}
               <span>{text}</span>
               {caret && <span data-term-caret="" className="-ml-[0.55em] inline-block h-[1.2em] w-[0.6em] self-center bg-current opacity-[0.85]" />}
             </div>

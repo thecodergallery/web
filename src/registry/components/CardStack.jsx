@@ -73,7 +73,7 @@ export default function CardStack({
   return (
     <div
       className={`card-stack ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
       role="group"
       aria-roledescription="card stack"
     >

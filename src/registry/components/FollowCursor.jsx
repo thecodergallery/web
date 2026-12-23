@@ -12,8 +12,8 @@ const TARGETS = '[data-cursor], a, button, [role="button"], input, textarea, sel
  */
 export default function FollowCursor({
   children,
-  color = '#ECE8DF',
-  labelColor = '#121210', // text inside the ring when it shows a label
+  color = '#FF5A1F',
+  labelColor = '#101011', // text inside the ring when it shows a label
   size = 34, // ring diameter in px
   dotSize = 6, // px
   smoothing = 0.18, // 0–1, lower trails further behind
@@ -108,11 +108,11 @@ export default function FollowCursor({
       className={`follow-cursor ${className}`}
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` }}
     >
       {children}
       <div ref={ringRef} className="follow-cursor__ring" aria-hidden="true">
-        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={labelRef} className="follow-cursor__label" />
+        <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={labelRef} className="follow-cursor__label" />
       </div>
       <div ref={dotRef} className="follow-cursor__dot" aria-hidden="true" />
     </div>

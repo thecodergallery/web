@@ -1,22 +1,53 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='comparison-table'] {
+  --m-a: var(--ct-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='comparison-table'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const styles = `.comparison-table {
-  --paper: var(--cg-bg, #fff);
-  --ink: var(--cg-fg, #101010);
-  --muted: var(--cg-muted, #595959);
-  --line: var(--cg-border, #ddd);
+  --paper: var(--cg-bg, #f0f0ef);
+  --ink: var(--cg-fg, #101011);
+  --muted: var(--cg-muted, #57575c);
+  --line: var(--cg-border, #d2d2d1);
   --a: var(--ct-accent);
   --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
   container-type: inline-size;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  font: 16px/1.5 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   overflow-wrap: anywhere;
 }
 .comparison-table[data-theme='dark'] {
-  --paper: var(--cg-bg, #0b0b0b);
-  --ink: var(--cg-fg, #fafafa);
-  --muted: var(--cg-muted, #aaa);
-  --line: var(--cg-border, #333);
+  --paper: var(--cg-bg, #0b0b0c);
+  --ink: var(--cg-fg, #f4f4f5);
+  --muted: var(--cg-muted, #a3a3ab);
+  --line: var(--cg-border, #2f2f35);
 }
 .comparison-table * {
   box-sizing: border-box;
@@ -43,7 +74,7 @@ const styles = `.comparison-table {
   padding: clamp(20px, 4cqw, 60px);
 }
 .comparison-table h2 {
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-weight: 650;
   font-size: clamp(32px, 5.2cqw, 68px);
   letter-spacing: -0.058em;
@@ -62,9 +93,7 @@ const styles = `.comparison-table {
   display: flex;
   align-items: center;
   gap: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  font: 600 11px/1.4 monospace;
+  font: 600 13px/1.4 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   margin-bottom: 20px;
 }
 .comparison-table__eyebrow:before,
@@ -136,7 +165,7 @@ const styles = `.comparison-table {
 }
 .comparison-table .comparison-table__col[data-yours] {
   background: var(--a);
-  color: #111;
+  color: var(--cg-on-accent, oklch(from var(--a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   border-radius: 10px 10px 0 0;
 }
 .comparison-table td[data-yours] {
@@ -186,7 +215,7 @@ const styles = `.comparison-table {
 @container (max-width:580px) {
   .comparison-table__table {
     min-width: 460px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .comparison-table .comparison-table__col {
     font-size: 13px;
@@ -195,7 +224,22 @@ const styles = `.comparison-table {
     width: 25%;
   }
 }
-`;
+
+/* Key: a solid edge that presses down. */
+.comparison-table__cta,
+.comparison-table__cta:hover {
+  border-color: transparent;
+  background: var(--ct-accent);
+  color: var(--cg-on-accent, oklch(from var(--ct-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--ct-accent), #000 48%);
+}
+.comparison-table__cta:hover {
+  background: color-mix(in oklab, var(--ct-accent), #fff 10%);
+}
+.comparison-table__cta:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ct-accent), #000 48%);
+  translate: 0 3px;
+}`;
 
 export interface CompareRow {
   /** The feature, in the first column. */
@@ -269,8 +313,8 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#BBED97',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   product = undefined,
   competitor = undefined,
   thirdName = undefined,
@@ -298,12 +342,12 @@ export default function ComparisonTable({
   }, []);
 
   return (
-    <section
+    <section data-mech="comparison-table"
       className={`comparison-table ${className}`}
       data-theme={theme}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--ct-accent': `var(--cg-accent, ${accent})`,
         } as CSSProperties
       }
@@ -313,14 +357,14 @@ export default function ComparisonTable({
         <header className="comparison-table__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="comparison-table__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
             className="comparison-table__title"
           >
             {title}
@@ -340,7 +384,7 @@ export default function ComparisonTable({
             <thead>
               <tr>
                 <th
-                  style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                  style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   className="comparison-table__corner"
                   scope="col"
                 >
@@ -391,6 +435,6 @@ export default function ComparisonTable({
           </table>
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

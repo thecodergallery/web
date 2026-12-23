@@ -69,8 +69,8 @@ export default function FAQStack({
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'light',
-  accent = '#a33d32',
+  theme = 'dark',
+  accent = '#FF5A1F',
   showImage = true,
   showContact = true,
   showIndex = true,
@@ -89,7 +89,7 @@ export default function FAQStack({
     defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : [],
   );
   return (
-    <section
+    <section data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}
       style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
@@ -126,7 +126,7 @@ export default function FAQStack({
           {showContact && contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
         </header>
         <div className="fs-drawer">
-          <input
+          <input data-m="well"
             type="search"
             placeholder="Search questions"
             aria-label="Search questions"
@@ -156,12 +156,12 @@ export default function FAQStack({
                   >
                     <span className="fs-tab">{String(i + 1).padStart(2, '0')}</span>
                     {item.question}
-                    <span aria-hidden="true" className="fs-mark">
+                    <span data-m="cap" aria-hidden="true" className="fs-mark">
                       {on ? '−' : '+'}
                     </span>
                   </button>
                 </h3>
-                <div
+                <div data-m="hatchx"
                   className="fs-answer"
                   role="region"
                   inert={!on || undefined}

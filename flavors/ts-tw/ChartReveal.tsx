@@ -1,5 +1,124 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='chart-reveal'] {
+  --m-a: var(--chrev-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='chart-reveal'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /** One line, area or set of bars. */
 export interface ChartSeries {
   /** Name shown in the legend, the readout and the data table. */
@@ -41,31 +160,31 @@ export interface ChartRevealProps {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/cr relative box-border grid grid-cols-[minmax(0,1fr)_auto] max-[420px]:grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-3.5 w-full max-w-full min-w-0 m-0 p-[clamp(16px,4vw,24px)] isolate overflow-hidden border border-[color:var(--chrev-border)] rounded-[var(--chrev-radius)] bg-[color:var(--chrev-bg)] text-[color:var(--chrev-fg)] [box-shadow:var(--chrev-shadow)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--chrev-accent:var(--cg-accent,var(--chrev-accent-prop,#4cb8ff))] [--chrev-focus:var(--cg-focus,var(--chrev-s1))] data-[theme=dark]:[--chrev-bg:var(--cg-card,#101010)] data-[theme=dark]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--chrev-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--chrev-border:var(--cg-border,#353535)] data-[theme=dark]:[--chrev-s1:var(--chrev-accent)] data-[theme=dark]:[--chrev-s2:#bfbfbf] data-[theme=dark]:[--chrev-s3:#909090] data-[theme=dark]:[--chrev-shadow:0_0_transparent] data-[theme=dark]:[--chrev-glow:#bfbfbf] data-[theme=light]:[--chrev-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--chrev-muted:var(--cg-muted,#606060)] data-[theme=light]:[--chrev-border:var(--cg-border,#dddddd)] data-[theme=light]:[--chrev-s1:color-mix(in_oklab,var(--chrev-accent)_62%,#001428)] data-[theme=light]:[--chrev-s2:#515151] data-[theme=light]:[--chrev-s3:#767676] data-[theme=light]:[--chrev-shadow:0_0_transparent] data-[theme=light]:[--chrev-glow:#f5b83d] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden",
+  root: "group/cr relative box-border grid grid-cols-[minmax(0,1fr)_auto] max-[420px]:grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-3.5 w-full max-w-full min-w-0 m-0 p-[clamp(16px,4vw,24px)] isolate overflow-hidden border border-[color:var(--chrev-border)] rounded-[var(--chrev-radius)] bg-[color:var(--chrev-bg)] text-[color:var(--chrev-fg)] [box-shadow:var(--chrev-shadow)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--chrev-accent:var(--cg-accent,var(--chrev-accent-prop,#ff5a1f))] [--chrev-focus:var(--cg-focus,var(--chrev-s1))] data-[theme=dark]:[--chrev-bg:var(--cg-card,#232328)] data-[theme=dark]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--chrev-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--chrev-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--chrev-s1:var(--chrev-accent)] data-[theme=dark]:[--chrev-s2:#bfbfbf] data-[theme=dark]:[--chrev-s3:#909090] data-[theme=dark]:[--chrev-shadow:0_0_transparent] data-[theme=dark]:[--chrev-glow:#bfbfbf] data-[theme=light]:[--chrev-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--chrev-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--chrev-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--chrev-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--chrev-s1:color-mix(in_oklab,var(--chrev-accent)_62%,#001428)] data-[theme=light]:[--chrev-s2:#515151] data-[theme=light]:[--chrev-s3:#767676] data-[theme=light]:[--chrev-shadow:0_0_transparent] data-[theme=light]:[--chrev-glow:#f5b83d] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden",
   cap: "flex flex-wrap items-center gap-x-2.5 gap-y-2 min-w-0",
-  title: "min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]",
-  note: "py-1 px-[9px] border border-[color:var(--chrev-border)] rounded-full text-[color:var(--chrev-muted)] text-[11.5px] font-semibold tracking-[0.06em] leading-[1.2] uppercase [overflow-wrap:anywhere]",
+  title: "min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]",
+  note: "py-1 px-[9px] border border-[color:var(--chrev-border)] rounded-[10px] text-[color:var(--chrev-muted)] text-[13px] font-semibold leading-[1.2] [overflow-wrap:anywhere]",
   big: "grid justify-items-end max-[420px]:justify-items-start min-w-0 text-right max-[420px]:text-left",
-  bigValue: "[font:700_clamp(22px,4vw,30px)/1.05_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tabular-nums tracking-[-0.02em]",
-  bigLabel: "mt-1 text-[color:var(--chrev-muted)] text-[12.5px] [overflow-wrap:anywhere]",
+  bigValue: "[font:700_clamp(22px,4vw,30px)/1.05_var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] tabular-nums tracking-[-0.02em]",
+  bigLabel: "mt-1 text-[color:var(--chrev-muted)] text-[13px] [overflow-wrap:anywhere]",
   legend: "col-span-full flex flex-wrap gap-x-[18px] gap-y-1.5 m-0 p-0 list-none",
   key: "inline-flex items-center gap-2 min-w-0 text-[color:var(--chrev-fg)] text-[13px] leading-[1.3]",
   keyName: "[overflow-wrap:anywhere]",
   swatch: "flex-none overflow-visible",
   frame: "col-span-full grid grid-cols-[auto_minmax(0,1fr)] gap-x-2.5 min-w-0",
-  yaxis: "relative h-[var(--chrev-h)] text-[color:var(--chrev-muted)] text-[11.5px] tabular-nums text-right",
+  yaxis: "relative h-[var(--chrev-h)] text-[color:var(--chrev-muted)] text-[13px] tabular-nums text-right",
   sizer: "block invisible h-0 overflow-hidden whitespace-nowrap",
   ytick: "absolute right-0 -translate-y-1/2 whitespace-nowrap leading-none",
-  plot: "relative h-[var(--chrev-h)] min-w-0 rounded-lg touch-pan-y cursor-crosshair outline-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--chrev-focus)]",
+  plot: "relative h-[var(--chrev-h)] min-w-0 rounded-[10px] touch-pan-y cursor-crosshair outline-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--chrev-focus)]",
   svg: "block w-full overflow-visible",
-  empty: "grid place-items-center h-[var(--chrev-h)] m-0 border border-dashed border-[color:var(--chrev-border)] rounded-xl text-[color:var(--chrev-muted)] text-[14px]",
+  empty: "grid place-items-center h-[var(--chrev-h)] m-0 border border-dashed border-[color:var(--chrev-border)] rounded-[10px] text-[color:var(--chrev-muted)] text-[14px]",
   grid: "[stroke:color-mix(in_oklab,var(--chrev-fg)_11%,transparent)] [stroke-width:1] [stroke-dasharray:2_5] data-[zero]:[stroke:color-mix(in_oklab,var(--chrev-fg)_30%,transparent)] data-[zero]:[stroke-dasharray:none] forced-colors:[stroke:GrayText]",
   stopA: "[stop-color:var(--chrev-s1)] [stop-opacity:0.42] group-data-[decoration=none]/cr:[stop-opacity:0.14]",
   stopB: "[stop-color:var(--chrev-s1)] [stop-opacity:0] group-data-[decoration=none]/cr:[stop-opacity:0.14]",
   area: "forced-colors:[fill:none]",
   line: "[fill:none] [stroke:var(--c)] [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round] forced-colors:[stroke:CanvasText]",
   marker: "[fill:var(--chrev-bg)] [stroke:var(--c)] [stroke-width:2] forced-colors:[stroke:CanvasText] forced-colors:[fill:Canvas]",
-  bar: "[fill:var(--c)] [stroke:none] [transform-box:fill-box] [transform-origin:50%_100%] data-[neg]:[transform-origin:50%_0%] data-[k=1]:[stroke:var(--chrev-s2)] data-[k=1]:[stroke-width:1.5] data-[k=2]:[fill:color-mix(in_oklab,var(--chrev-s3)_18%,transparent)] data-[k=2]:[stroke:var(--chrev-s3)] data-[k=2]:[stroke-width:1.5] group-data-[anim]/cr:[transform:scaleY(0)] group-data-[anim=play]/cr:[transform:scaleY(1)] group-data-[anim=play]/cr:[transition:transform_.7s_cubic-bezier(.22,1,.36,1)_var(--d,0ms)] motion-reduce:[transform:none]! motion-reduce:[transition:none]! forced-colors:[stroke:CanvasText] forced-colors:data-[k=0]:[fill:CanvasText] forced-colors:data-[k=2]:[fill:Canvas]",
+  bar: "[fill:var(--c)] [stroke:none] [transform-box:fill-box] [transform-origin:50%_100%] data-[neg]:[transform-origin:50%_0%] data-[k=1]:[stroke:var(--chrev-s2)] data-[k=1]:[stroke-width:1.5] data-[k=2]:[fill:color-mix(in_oklab,var(--chrev-s3)_18%,transparent)] data-[k=2]:[stroke:var(--chrev-s3)] data-[k=2]:[stroke-width:1.5] group-data-[anim]/cr:[transform:scaleY(0)] group-data-[anim=play]/cr:[transform:scaleY(1)] group-data-[anim=play]/cr:[transition:transform_.7s_cubic-bezier(0.2,0.8,0.2,1)_var(--d,0ms)] motion-reduce:[transform:none]! motion-reduce:[transition:none]! forced-colors:[stroke:CanvasText] forced-colors:data-[k=0]:[fill:CanvasText] forced-colors:data-[k=2]:[fill:Canvas]",
   keyBar: "[fill:var(--c)] [stroke:none] data-[k=1]:[stroke:var(--chrev-s2)] data-[k=1]:[stroke-width:1.5] data-[k=2]:[fill:color-mix(in_oklab,var(--chrev-s3)_18%,transparent)] data-[k=2]:[stroke:var(--chrev-s3)] data-[k=2]:[stroke-width:1.5] forced-colors:[stroke:CanvasText] forced-colors:data-[k=0]:[fill:CanvasText] forced-colors:data-[k=2]:[fill:Canvas]",
   hatchBg: "[fill:color-mix(in_oklab,var(--chrev-s2)_16%,transparent)] forced-colors:[fill:Canvas]",
   hatch: "[stroke:var(--chrev-s2)] [stroke-width:3] forced-colors:[stroke:CanvasText]",
@@ -73,14 +192,14 @@ const C = {
   cursor: "",
   cursorLine: "[stroke:color-mix(in_oklab,var(--chrev-fg)_55%,transparent)] [stroke-width:1] forced-colors:[stroke:Highlight] forced-colors:[stroke-width:2]",
   dot: "[fill:var(--c)] [stroke:var(--chrev-bg)] [stroke-width:2.5] forced-colors:[fill:CanvasText] forced-colors:[stroke:Canvas]",
-  wipe: "group-data-[anim]/cr:[transform:scaleX(0)] group-data-[anim=play]/cr:[transform:scaleX(1)] group-data-[anim=play]/cr:[transition:transform_1.5s_cubic-bezier(.5,.05,.25,1)] motion-reduce:[transform:none]! motion-reduce:[transition:none]!",
-  tip: "absolute top-0.5 z-[2] grid gap-1 box-border w-max max-w-[min(240px,calc(50%_-_14px))] py-[7px] px-2.5 border border-[color:var(--chrev-border)] rounded-[10px] bg-[color-mix(in_oklab,var(--chrev-bg)_92%,var(--chrev-fg))] [box-shadow:0_10px_24px_-14px_rgb(0_0_0/0.6)] text-[color:var(--chrev-fg)] text-[12px] leading-[1.3] pointer-events-none forced-colors:border-[CanvasText]",
+  wipe: "group-data-[anim]/cr:[transform:scaleX(0)] group-data-[anim=play]/cr:[transform:scaleX(1)] group-data-[anim=play]/cr:[transition:transform_1.5s_cubic-bezier(0.5,0.05,0.25,1)] motion-reduce:[transform:none]! motion-reduce:[transition:none]!",
+  tip: "absolute top-0.5 z-[2] grid gap-1 box-border w-max max-w-[min(240px,calc(50%_-_14px))] py-[7px] px-2.5 border border-[color:var(--chrev-border)] rounded-[10px] bg-[color-mix(in_oklab,var(--chrev-bg)_92%,var(--chrev-fg))] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] text-[color:var(--chrev-fg)] text-[13px] leading-[1.3] pointer-events-none forced-colors:border-[CanvasText]",
   tipLabel: "font-bold [overflow-wrap:anywhere]",
   tipRow: "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5",
   tipName: "text-[color:var(--chrev-muted)] [overflow-wrap:anywhere]",
   tipValue: "font-semibold tabular-nums",
   tipKey: "w-2 h-2 border-2 border-[color:var(--c)] rounded-full bg-[color:var(--c)] data-[k=1]:rounded-[1px] data-[k=2]:rounded-[1px] data-[k=2]:bg-transparent data-[k=2]:[transform:rotate(45deg)_scale(.85)] forced-colors:[forced-color-adjust:none] forced-colors:border-[CanvasText] forced-colors:bg-[CanvasText] forced-colors:data-[k=2]:bg-[Canvas]",
-  xaxis: "relative h-7 overflow-hidden text-[color:var(--chrev-muted)] text-[11.5px]",
+  xaxis: "relative h-7 overflow-hidden text-[color:var(--chrev-muted)] text-[13px]",
   xtick: "absolute top-2 [transform:translateX(-50%)] data-[edge=start]:[transform:translateX(-14px)] data-[edge=end]:[transform:translateX(calc(-100%_+_14px))] overflow-hidden text-ellipsis whitespace-nowrap leading-[1.3] data-[on]:text-[color:var(--chrev-fg)] data-[on]:font-semibold",
   sr: "sr-only",
 };
@@ -166,7 +285,7 @@ export default function ChartReveal({
   format = defaultFormat,
   height = 240,
   theme = 'dark',
-  accent = '#4CB8FF',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: ChartRevealProps) {
@@ -331,14 +450,14 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
+    <figure data-mech="chart-reveal" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
       <figcaption className={C.cap}>
         <span className={C.title}>{title}</span>
         {noteText && <span className={C.note}>{noteText}</span>}
       </figcaption>
       {active >= 0 && (
         <div className={C.big} aria-hidden="true">
-          <span className={C.bigValue}>{format(data.rows[0]?.[active] ?? 0)}</span>
+          <span className={C.bigValue}><MechDrum text={String(format(data.rows[0]?.[active] ?? 0))} /></span>
           <span className={C.bigLabel}>{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
@@ -465,7 +584,7 @@ export default function ChartReveal({
               )}
             </svg>
             {scrub && (
-              <div
+              <div data-m="drop"
                 className={C.tip}
                 aria-hidden="true"
                 style={tipRight ? { right: r2(((W - ax) / W) * 100) + '%', marginRight: 12 } : { left: r2((ax / W) * 100) + '%', marginLeft: 12 }}
@@ -535,6 +654,6 @@ export default function ChartReveal({
       <div className={C.sr} role="status" aria-live="polite" aria-atomic="true">
         {live}
       </div>
-    </figure>
+    <style>{mech}</style></figure>
   );
 }

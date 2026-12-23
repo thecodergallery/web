@@ -1,8 +1,8 @@
 import './Eclipse404.css';
 
 export default function Eclipse404({
-  theme = 'light',
-  accent = '#ff8450',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Beyond the map.',
   message = '',
   button = 'Back to home',

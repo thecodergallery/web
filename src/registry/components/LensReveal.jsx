@@ -1,6 +1,52 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import './LensReveal.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * LensReveal — a round lens that follows the pointer over one picture and
  * shows a second picture underneath it: day and night, sketch and final,
@@ -88,8 +134,8 @@ export default function LensReveal({
   label,
   hint = 'Point, or drag the lens, to look underneath. When the picture is focused, the arrow keys move the lens (Shift for bigger steps), Home centres it, and + or − resize it.',
   theme = 'dark',
-  accent = '#B9A7FF',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const lo = Math.max(48, Math.min(minSize, maxSize));
@@ -287,6 +333,7 @@ export default function LensReveal({
 
   return (
     <div
+      data-mech="lens-reveal"
       className={'cg-lens ' + className}
       data-theme={theme}
       data-decoration={decoration}
@@ -325,7 +372,7 @@ export default function LensReveal({
           <span className="cg-lens__rim" />
         </div>
         {sample && (
-          <span className="cg-lens__badge" aria-hidden="true">
+          <span data-m="cap" className="cg-lens__badge" aria-hidden="true">
             Sample image
           </span>
         )}
@@ -345,6 +392,7 @@ export default function LensReveal({
         {sizeControl && (
           <span className="cg-lens__size" role="group" aria-label="Lens size">
             <button
+              data-m="key"
               type="button"
               className="cg-lens__btn"
               aria-label="Smaller lens"
@@ -355,8 +403,11 @@ export default function LensReveal({
                 <path d="M6 12h12" />
               </svg>
             </button>
-            <span className="cg-lens__value">{d}px</span>
+            <span className="cg-lens__value">
+              <MechDrum text={[d, 'px'].join('')} />
+            </span>
             <button
+              data-m="key"
               type="button"
               className="cg-lens__btn"
               aria-label="Larger lens"

@@ -90,8 +90,8 @@ export default function OnboardingChecklist({
   note,
   emptyText = 'No steps yet.',
   theme = 'dark',
-  accent = '#FFDD33',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -128,7 +128,7 @@ export default function OnboardingChecklist({
     if (!complete || was.complete || reduced()) return;
     ringRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], {
       duration: 520,
-      easing: 'cubic-bezier(.2,.9,.2,1)',
+      easing: 'cubic-bezier(0.2,0.8,0.2,1)',
     });
     if (decoration === 'none') return;
     sparkRefs.current.forEach((el, i) => {
@@ -139,7 +139,7 @@ export default function OnboardingChecklist({
           { opacity: 1, offset: 0.25 },
           { opacity: 0, transform: 'rotate(' + a + 'deg) translateY(-54px) scaleY(1)' },
         ],
-        { duration: 640, delay: 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' },
+        { duration: 640, delay: 60, easing: 'cubic-bezier(0.2,0.8,0.2,1)', fill: 'both' },
       );
     });
   }, [doneCount, complete, count, completeTitle, decoration]);
@@ -188,6 +188,7 @@ export default function OnboardingChecklist({
 
   return (
     <div
+      data-mech="onboarding-checklist"
       ref={rootRef}
       className={'cg-onb ' + className}
       data-theme={theme}
@@ -264,6 +265,7 @@ export default function OnboardingChecklist({
           </div>
           {dismissible !== 'never' && (
             <button
+              data-m="key"
               type="button"
               className="cg-onb__dismiss"
               data-ready={canDismiss || undefined}
@@ -287,6 +289,7 @@ export default function OnboardingChecklist({
                   <div className="cg-onb__row">
                     <label className="cg-onb__check">
                       <input
+                        data-m="socket"
                         type="checkbox"
                         className="cg-onb__box"
                         checked={on}
@@ -345,7 +348,7 @@ export default function OnboardingChecklist({
                     )}
                   </div>
                   {hasBody && (
-                    <div id={sid + '-p'} className="cg-onb__panel" hidden={!open}>
+                    <div data-m="hatch" id={sid + '-p'} className="cg-onb__panel" hidden={!open}>
                       {step.description && <p className="cg-onb__how">{step.description}</p>}
                       {step.action &&
                         (step.href ? (

@@ -74,11 +74,14 @@ export default function DotMatrix({
           let y = oy + j * gap;
           let a = 0.22;
           let r = dotSize;
+          let face = 1;
           if (wave && !still) {
             const d = Math.hypot(x - cx, y - cy);
             const s = (Math.sin(d * 0.018 - t * 1.6 * speed) + 1) / 2;
-            a += s * 0.28;
-            r += s * dotSize * 0.35;
+            // a flip-dot: it turns edge-on halfway through, then shows its other face
+            const k = Math.min(1, Math.max(0, (s - 0.42) * 6));
+            face = Math.max(0.12, Math.abs(k * 2 - 1));
+            a = k > 0.5 ? 0.62 : 0.16;
           }
           if (radius > 0 && mouse.f > 0.001) {
             const dx = x - mouse.x;
@@ -96,7 +99,7 @@ export default function DotMatrix({
           }
           ctx.globalAlpha = Math.min(1, a);
           ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.ellipse(x, y, r * face, r, 0, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -165,7 +168,7 @@ export default function DotMatrix({
   }, [reduced]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`dot-matrix ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`dot-matrix ${className}`}>
       <canvas ref={canvasRef} className="dot-matrix__canvas" aria-hidden="true" />
       {children && <div className="dot-matrix__content">{children}</div>}
     </div>

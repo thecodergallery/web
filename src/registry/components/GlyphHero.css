@@ -1,9 +1,9 @@
 .glyph-hero {
-  --gh-bg: var(--cg-bg, #121210);
-  --gh-fg: var(--cg-fg, #ece8df);
-  --gh-muted: var(--cg-muted, rgba(236, 232, 223, 0.64));
-  --gh-line: var(--cg-border, rgba(236, 232, 223, 0.16));
-  --gh-field: #1b1b18;
+  --gh-bg: var(--cg-bg, #0b0b0c);
+  --gh-fg: var(--cg-fg, #f4f4f5);
+  --gh-muted: var(--cg-muted, #a3a3ab);
+  --gh-line: var(--cg-border, #2f2f35);
+  --gh-field: #1b1b1f;
   --gh-glyph: var(--gh-accent);
   container-type: inline-size;
   position: relative;
@@ -17,12 +17,12 @@
 }
 
 .glyph-hero[data-theme='light'] {
-  --gh-bg: var(--cg-bg, #ffe5f2);
-  --gh-fg: var(--cg-fg, #430d37);
-  --gh-muted: var(--cg-muted, rgba(18, 18, 16, 0.64));
-  --gh-line: var(--cg-border, rgba(18, 18, 16, 0.16));
+  --gh-bg: var(--cg-bg, #f0f0ef);
+  --gh-fg: var(--cg-fg, #101011);
+  --gh-muted: var(--cg-muted, #57575c);
+  --gh-line: var(--cg-border, #d2d2d1);
   --gh-field: #ffffff;
-  --gh-glyph: var(--cg-ink, #121210);
+  --gh-glyph: var(--cg-ink, #101011);
 }
 
 .glyph-hero__canvas {
@@ -51,7 +51,7 @@
   gap: 10px;
   padding: 6px 14px 6px 10px;
   border: 1px solid var(--gh-line);
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--gh-bg);
   color: var(--gh-muted);
   font-size: 13px;
@@ -91,7 +91,7 @@
   margin-top: 36px;
   padding: 6px;
   border: 1px solid var(--gh-line);
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--gh-field);
   transition: border-color 0.2s;
 }
@@ -123,9 +123,9 @@
   height: 46px;
   padding: 0 22px;
   border: 0;
-  border-radius: 999px;
-  background: var(--gh-fg);
-  color: var(--gh-bg);
+  border-radius: 10px;
+  background: var(--gh-accent);
+  color: var(--cg-on-accent, oklch(from var(--gh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   font: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -137,7 +137,7 @@
 
 .glyph-hero__btn:hover {
   background: var(--gh-accent);
-  color: var(--cg-ink, #121210);
+  color: var(--cg-on-accent, oklch(from var(--gh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
 }
 
 .glyph-hero__btn:focus-visible {
@@ -149,7 +149,7 @@
 @container (max-width: 479px) {
   .glyph-hero__form {
     flex-direction: column;
-    border-radius: 22px;
+    border-radius: 16px;
   }
   .glyph-hero__input {
     height: 46px;
@@ -168,7 +168,7 @@
   gap: 12px;
   margin: 36px 0 0;
   padding: 14px 22px;
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--gh-field);
   font-size: 15px;
   animation: glyph-hero-in 0.4s ease both;
@@ -181,7 +181,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--gh-accent);
-  color: var(--cg-ink, #121210);
+  color: var(--cg-on-accent, oklch(from var(--gh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   font-size: 13px;
 }
 
@@ -199,4 +199,85 @@
 }
 
 .glyph-hero[data-theme='light'] {--gh-glyph: #B40065; background-image: var(--cg-decoration, radial-gradient(ellipse at center,#fff9f8,transparent 70%));}
-.glyph-hero h1 {font-family: Georgia,serif; font-style: italic; font-weight: 500; letter-spacing: -.065em;}
+.glyph-hero h1 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 500; letter-spacing: -.065em;}
+
+/* Key: a solid edge that presses down. */
+.glyph-hero__btn,
+.glyph-hero__btn:hover {
+  border-color: transparent;
+  background: var(--gh-accent);
+  color: var(--cg-on-accent, oklch(from var(--gh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--gh-accent), #000 48%);
+}
+.glyph-hero__btn:hover {
+  background: color-mix(in oklab, var(--gh-accent), #fff 10%);
+}
+.glyph-hero__btn:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--gh-accent), #000 48%);
+  translate: 0 3px;
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='glyph-hero'] {
+  --m-a: var(--gh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='glyph-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

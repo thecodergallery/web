@@ -123,7 +123,7 @@ export default function ToastStack({
   demo = true,
   label = 'Notifications',
   theme = 'dark',
-  accent = '#A78BFA',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: ToastStackProps) {
@@ -380,10 +380,10 @@ export default function ToastStack({
   const showDemo = demo && !controlled;
 
   return (
-    <div className={'cg-tstack ' + className} data-theme={theme} data-decoration={decoration} data-inline={inline || undefined} data-y={y} style={vars}>
+    <div data-mech="toast-stack" className={'cg-tstack ' + className} data-theme={theme} data-decoration={decoration} data-inline={inline || undefined} data-y={y} style={vars}>
       {showDemo && (
         <div className="cg-tstack__demo">
-          <button ref={triggerRef} type="button" className="cg-tstack__trigger" onClick={addSample}>
+          <button data-m="key" data-main="" ref={triggerRef} type="button" className="cg-tstack__trigger" onClick={addSample}>
             {svg('M12 5v14M5 12h14', 16)}
             {triggerLabel}
           </button>
@@ -447,7 +447,7 @@ export default function ToastStack({
                 onPointerCancel={(e) => onEnd(e, false)}
                 onLostPointerCapture={(e) => onEnd(e, false)}
               >
-                <div className="cg-tstack__card" data-kind={kind}>
+                <div data-m="slab" className="cg-tstack__card" data-kind={kind}>
                   <span className="cg-tstack__icon" aria-hidden="true">
                     {svg(ICONS[kind])}
                   </span>
@@ -467,14 +467,14 @@ export default function ToastStack({
                           dismiss(t.id, 0);
                         }}
                       >
-                        <span className="cg-tstack__pill">{t.action.label}</span>
+                        <span data-m="cap" className="cg-tstack__pill">{t.action.label}</span>
                       </button>
                     )}
                   </div>
-                  <button type="button" className="cg-tstack__close" data-close="" aria-label={'Dismiss: ' + t.title} onClick={() => dismiss(t.id, 0)}>
+                  <button data-m="key" type="button" className="cg-tstack__close" data-close="" aria-label={'Dismiss: ' + t.title} onClick={() => dismiss(t.id, 0)}>
                     {svg('M6 6l12 12M18 6 6 18', 16)}
                   </button>
-                  {showProgress && timed(t) && <span className="cg-tstack__bar" data-bar="" aria-hidden="true" />}
+                  {showProgress && timed(t) && <span data-m="gauge" className="cg-tstack__bar" data-bar="" aria-hidden="true" />}
                 </div>
               </li>
             );
@@ -483,8 +483,8 @@ export default function ToastStack({
         {active.length > 0 && (
           <div className="cg-tstack__controls" data-x={x}>
             {(anyTimed || userPaused) && (
-              <button type="button" className="cg-tstack__pause" aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)}>
-                <span className="cg-tstack__pill">
+              <button data-m="key" type="button" className="cg-tstack__pause" aria-pressed={userPaused} onClick={() => setUserPaused((p) => !p)}>
+                <span data-m="cap" className="cg-tstack__pill">
                   {svg(userPaused ? 'M8 5.5v13l11-6.5z' : 'M9 5v14M15 5v14', 14)}
                   Pause
                 </span>

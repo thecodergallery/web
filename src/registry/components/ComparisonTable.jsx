@@ -31,9 +31,9 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'light',
+  theme = 'dark',
   // 'dark' | 'light'
-  accent = '#BBED97',
+  accent = '#FF5A1F',
   product = void 0,
   competitor = void 0,
   thirdName = void 0,
@@ -60,10 +60,11 @@ export default function ComparisonTable({
   }, []);
   return (
     <section
+      data-mech="comparison-table"
       className={`comparison-table ${className}`}
       data-theme={theme}
       style={{
-        fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--ct-accent': `var(--cg-accent, ${accent})`,
       }}
     >
@@ -71,25 +72,23 @@ export default function ComparisonTable({
         <header className="comparison-table__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="comparison-table__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
             className="comparison-table__title"
           >
             {title}
           </h2>
           {text && <p className="comparison-table__text">{text}</p>}
-          <button
-            className="comparison-table__diff"
-            type="button"
-            aria-pressed={diff}
-            onClick={() => setDiff(!diff)}
-          >
+          <button className="comparison-table__diff" type="button" aria-pressed={diff} onClick={() => setDiff(!diff)}>
             Differences only
           </button>
         </header>
@@ -98,7 +97,9 @@ export default function ComparisonTable({
             <thead>
               <tr>
                 <th
-                  style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   className="comparison-table__corner"
                   scope="col"
                 >

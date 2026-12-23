@@ -73,8 +73,8 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#BBED97',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   product = undefined,
   competitor = undefined,
   thirdName = undefined,
@@ -102,12 +102,12 @@ export default function ComparisonTable({
   }, []);
 
   return (
-    <section
+    <section data-mech="comparison-table"
       className={`comparison-table ${className}`}
       data-theme={theme}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--ct-accent': `var(--cg-accent, ${accent})`,
         } as CSSProperties
       }
@@ -116,14 +116,14 @@ export default function ComparisonTable({
         <header className="comparison-table__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="comparison-table__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
             className="comparison-table__title"
           >
             {title}
@@ -143,7 +143,7 @@ export default function ComparisonTable({
             <thead>
               <tr>
                 <th
-                  style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                  style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   className="comparison-table__corner"
                   scope="col"
                 >

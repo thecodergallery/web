@@ -35,8 +35,8 @@ const hexToRgb = (hex) => {
 };
 
 export default function LiquidGradient({
-  colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
-  background = '#0C1014',
+  colors = ['#FF5A1F', '#B3360B', '#FFC400'],
+  background = '#0B0B0C',
   speed = 1,
   grain = 0.08, // 0 = clean, 0.15 = heavy film grain
   interactive = true,
@@ -148,7 +148,7 @@ export default function LiquidGradient({
     <div
       ref={wrapRef}
       className={`liquid-gradient ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lg-fallback': `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lg-fallback': `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
     >
       <canvas ref={canvasRef} className="liquid-gradient__canvas" aria-hidden="true" />
       {children && <div className="liquid-gradient__content">{children}</div>}

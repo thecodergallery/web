@@ -53,10 +53,10 @@ export default function ScrollHighlight({
     <Tag
       ref={ref}
       className={`scroll-highlight ${className}`}
-      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)', '--sh-n': words.length, '--sh-dim': dimOpacity }}
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)', '--sh-n': words.length, '--sh-dim': dimOpacity }}
     >
       {words.map((w, i) => (
-        <span key={i} className="scroll-highlight__word" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--i': i }}>
+        <span key={i} className="scroll-highlight__word" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--i': i }}>
           {w}{' '}
         </span>
       ))}

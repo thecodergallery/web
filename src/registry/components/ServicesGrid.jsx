@@ -103,9 +103,9 @@ export default function ServicesGrid({
   allLabel = 'All',
   linkLabel = 'Get a free quote',
   linkHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FFBB58',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const ref = useRef(null);
@@ -150,21 +150,43 @@ export default function ServicesGrid({
 
   return (
     <section
+      data-mech="services-grid"
       ref={ref}
       className={`services-grid ${className}`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--sg-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <div className="services-grid__inner">
         <header className="services-grid__head">
           <div className="services-grid__copy">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__eyebrow">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="services-grid__title">{title}</h2>
+            {eyebrow && (
+              <span
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                className="services-grid__eyebrow"
+              >
+                {eyebrow}
+              </span>
+            )}
+            <h2
+              style={{
+                fontFamily:
+                  'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+              }}
+              className="services-grid__title"
+            >
+              {title}
+            </h2>
             {text && <p className="services-grid__text">{text}</p>}
           </div>
           {linkLabel && (
-            <a className="services-grid__cta" href={linkHref}>
+            <a data-m="key" className="services-grid__cta" href={linkHref}>
               {linkLabel}
               <span aria-hidden="true">→</span>
             </a>
@@ -174,7 +196,11 @@ export default function ServicesGrid({
         {cats.length > 1 && (
           <div className="services-grid__filters" role="group" aria-label="Filter services">
             {[allLabel, ...cats].map((c) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
                 key={c}
                 type="button"
                 className="services-grid__filter"
@@ -190,6 +216,7 @@ export default function ServicesGrid({
         <div className="services-grid__grid" key={round}>
           {list.map((s, i) => (
             <a
+              data-m="slab"
               key={s.title}
               className="services-grid__card"
               href={s.href || '#'}
@@ -204,9 +231,26 @@ export default function ServicesGrid({
                     <path d={ICONS[s.icon || ''] || ICONS.sparkle} />
                   </svg>
                 </span>
-                {s.tag && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__tag">{s.tag}</span>}
+                {s.tag && (
+                  <span
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
+                    className="services-grid__tag"
+                  >
+                    {s.tag}
+                  </span>
+                )}
               </div>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="services-grid__name">{s.title}</h3>
+              <h3
+                style={{
+                  fontFamily:
+                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                }}
+                className="services-grid__name"
+              >
+                {s.title}
+              </h3>
               {s.text && <p className="services-grid__desc">{s.text}</p>}
               {s.includes && s.includes.length > 0 && (
                 <ul className="services-grid__includes">
@@ -223,12 +267,27 @@ export default function ServicesGrid({
               <div className="services-grid__foot">
                 <div className="services-grid__meta">
                   {s.price && (
-                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="services-grid__price">
+                    <span
+                      style={{
+                        fontFamily:
+                          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                      }}
+                      className="services-grid__price"
+                    >
                       <span className="services-grid__from">{priceLabel}</span>
                       {s.price}
                     </span>
                   )}
-                  {s.duration && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="services-grid__duration">{s.duration}</span>}
+                  {s.duration && (
+                    <span
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
+                      className="services-grid__duration"
+                    >
+                      {s.duration}
+                    </span>
+                  )}
                 </div>
                 <span className="services-grid__arrow" aria-hidden="true">
                   <svg className="services-grid__arrow-icon" viewBox="0 0 24 24">

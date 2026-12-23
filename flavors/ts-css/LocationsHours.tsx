@@ -125,8 +125,8 @@ export default function LocationsHours({
   openLabel = 'Open now',
   closedLabel = 'Closed',
   twelveHour = false,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#92D4B0',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }: LocationsHoursProps) {
   const id = useId();
@@ -153,11 +153,11 @@ export default function LocationsHours({
   const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
 
   return (
-    <section className={`locations-hours ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="locations-hours" className={`locations-hours ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="locations-hours__inner">
         <header className="locations-hours__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="locations-hours__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="locations-hours__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="locations-hours__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="locations-hours__title">{title}</h2>
           {text && <p className="locations-hours__text">{text}</p>}
         </header>
 
@@ -223,7 +223,7 @@ export default function LocationsHours({
                   event.currentTarget.querySelectorAll('button')[next]?.focus();
                 }}>
                 {locations.map((l, i) => (
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={l.name} type="button" role="tab" id={id + '-tab-' + i} aria-controls={id + '-panel'} tabIndex={i === sel ? 0 : -1} className="locations-hours__tab" aria-selected={i === sel} onClick={() => setSel(i)}>
+                  <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={l.name} type="button" role="tab" id={id + '-tab-' + i} aria-controls={id + '-panel'} tabIndex={i === sel ? 0 : -1} className="locations-hours__tab" aria-selected={i === sel} onClick={() => setSel(i)}>
                     <span className="locations-hours__tab-name">{l.name}</span>
                     {l.area && <span className="locations-hours__tab-area">{l.area}</span>}
                   </button>
@@ -231,12 +231,12 @@ export default function LocationsHours({
               </div>
             )}
 
-            <div className="locations-hours__card" key={sel} role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + sel}>
+            <div data-m="flap" className="locations-hours__card" key={sel} role="tabpanel" id={id + '-panel'} aria-labelledby={id + '-tab-' + sel}>
               <div className="locations-hours__status" data-open={st?.open || undefined}>
-                <span className="locations-hours__led" aria-hidden="true" />
+                <span data-m="lamp" className="locations-hours__led" aria-hidden="true" />
                 {st ? st.text : 'Opening hours'}
               </div>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="locations-hours__name">{loc.name}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="locations-hours__name">{loc.name}</h3>
               <p className="locations-hours__address">{loc.address}</p>
               {(loc.phone || loc.email) && (
                 <div className="locations-hours__contact">

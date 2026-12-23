@@ -2,7 +2,7 @@ import './Directory404.css';
 
 export default function Directory404({
   theme = 'dark',
-  accent = '#ff985e',
+  accent = '#FF5A1F',
   title = 'Page missing.',
   message = 'This address may have changed. Try one of these destinations.',
   button = 'Back to home',
@@ -18,6 +18,7 @@ export default function Directory404({
 }) {
   return (
     <section
+      data-mech="directory-404"
       className={'directory-404 ' + className}
       data-theme={theme}
       style={{ '--a': 'var(--cg-accent,' + accent + ')', '--height': height + 'px' }}

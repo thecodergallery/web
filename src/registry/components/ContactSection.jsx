@@ -28,8 +28,8 @@ export default function ContactSection({
   successText = "Thanks for writing. We'll get back to you within one working day.",
   onSubmit,
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FFA9CA',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const id = useId();
@@ -46,7 +46,7 @@ export default function ContactSection({
       if (onSubmit) {
         if (fields) {
           const data = new FormData(e.currentTarget);
-          const custom = Object.fromEntries(fields.map(field => [field.name, String(data.get(field.name) ?? '')]));
+          const custom = Object.fromEntries(fields.map((field) => [field.name, String(data.get(field.name) ?? '')]));
           await onSubmit({ ...EMPTY, topic, ...custom });
         } else await onSubmit({ ...values, topic });
       } else await new Promise((r) => setTimeout(r, 1100));
@@ -58,17 +58,48 @@ export default function ContactSection({
   };
 
   return (
-    <section className={`contact-section ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      data-mech="contact-section"
+      className={`contact-section ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--cs-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="contact-section__inner">
         <div className="contact-section__side">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="contact-section__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="contact-section__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="contact-section__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="contact-section__title"
+          >
+            {title}
+          </h2>
           {text && <p className="contact-section__text">{text}</p>}
           {details.length > 0 && (
             <dl className="contact-section__details">
               {details.map((d, i) => (
                 <div key={i} className="contact-section__detail">
-                  <dt style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="contact-section__detail-label">{d.label}</dt>
+                  <dt
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
+                    className="contact-section__detail-label"
+                  >
+                    {d.label}
+                  </dt>
                   <dd className="contact-section__detail-value">
                     {d.href ? (
                       <a className="contact-section__link" href={d.href}>
@@ -87,14 +118,30 @@ export default function ContactSection({
 
         <div className="contact-section__panel">
           {status === 'sent' ? (
-            <div className="contact-section__done" role="status">
+            <div data-m="flap" className="contact-section__done" role="status">
               <svg className="contact-section__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />
               </svg>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="contact-section__done-title">{successTitle}</h3>
+              <h3
+                style={{
+                  fontFamily:
+                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                }}
+                className="contact-section__done-title"
+              >
+                {successTitle}
+              </h3>
               <p className="contact-section__done-text">{successText}</p>
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="contact-section__again" onClick={() => setStatus('idle')}>
+              <button
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                type="button"
+                className="contact-section__again"
+                onClick={() => setStatus('idle')}
+              >
                 Send another
               </button>
             </div>
@@ -104,8 +151,12 @@ export default function ContactSection({
                 <fieldset className="contact-section__topics">
                   <legend className="contact-section__legend">What is it about?</legend>
                   {topics.map((t) => (
-                    <label key={t} className="contact-section__pill" data-on={t === topic || undefined}>
-                      <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <label data-m="key" key={t} className="contact-section__pill" data-on={t === topic || undefined}>
+                      <input
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                        }}
                         className="contact-section__radio"
                         type="radio"
                         name={`${id}-topic`}
@@ -118,60 +169,106 @@ export default function ContactSection({
                   ))}
                 </fieldset>
               )}
-              {fields ? fields.map(field => (
-                <label key={field.name} style={{display:'grid',gap:8}}>
-                  <span>{field.label}</span>
-                  {field.type === 'textarea' ? (
-                    <textarea name={field.name} required={field.required} rows={4}
-                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
-                  ) : (
-                    <input name={field.name} type={field.type || 'text'} required={field.required}
-                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',font:'inherit',color:'inherit',background:'transparent',border:'1px solid var(--cs-line)',padding:12}} />
-                  )}
-                </label>
-              )) : <>
-              <div className="contact-section__row">
-                <label className="contact-section__field">
-                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                    className="contact-section__input"
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder=" "
-                    value={values.name}
-                    onChange={set('name')}
-                  />
-                  <span className="contact-section__label">Your name</span>
-                </label>
-                <label className="contact-section__field">
-                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                    className="contact-section__input"
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    required
-                    placeholder=" "
-                    value={values.email}
-                    onChange={set('email')}
-                  />
-                  <span className="contact-section__label">Email</span>
-                </label>
-              </div>
-              <label className="contact-section__field">
-                <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                  className="contact-section__input"
-                  name="message"
-                  rows={4}
-                  required
-                  placeholder=" "
-                  value={values.message}
-                  onChange={set('message')}
-                />
-                <span className="contact-section__label">Your message</span>
-              </label>
-              </>}
+              {fields ? (
+                fields.map((field) => (
+                  <label key={field.name} style={{ display: 'grid', gap: 8 }}>
+                    <span>{field.label}</span>
+                    {field.type === 'textarea' ? (
+                      <textarea
+                        name={field.name}
+                        required={field.required}
+                        rows={4}
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                          font: 'inherit',
+                          color: 'inherit',
+                          background: 'transparent',
+                          border: '1px solid var(--cs-line)',
+                          padding: 12,
+                        }}
+                      />
+                    ) : (
+                      <input
+                        name={field.name}
+                        type={field.type || 'text'}
+                        required={field.required}
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                          font: 'inherit',
+                          color: 'inherit',
+                          background: 'transparent',
+                          border: '1px solid var(--cs-line)',
+                          padding: 12,
+                        }}
+                      />
+                    )}
+                  </label>
+                ))
+              ) : (
+                <>
+                  <div className="contact-section__row">
+                    <label className="contact-section__field">
+                      <input
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                        }}
+                        className="contact-section__input"
+                        name="name"
+                        autoComplete="name"
+                        required
+                        placeholder=" "
+                        value={values.name}
+                        onChange={set('name')}
+                      />
+                      <span className="contact-section__label">Your name</span>
+                    </label>
+                    <label className="contact-section__field">
+                      <input
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                        }}
+                        className="contact-section__input"
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        required
+                        placeholder=" "
+                        value={values.email}
+                        onChange={set('email')}
+                      />
+                      <span className="contact-section__label">Email</span>
+                    </label>
+                  </div>
+                  <label className="contact-section__field">
+                    <textarea
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
+                      className="contact-section__input"
+                      name="message"
+                      rows={4}
+                      required
+                      placeholder=" "
+                      value={values.message}
+                      onChange={set('message')}
+                    />
+                    <span className="contact-section__label">Your message</span>
+                  </label>
+                </>
+              )}
               <div className="contact-section__actions">
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="submit" className="contact-section__submit" data-state={status}>
+                <button
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
+                  type="submit"
+                  className="contact-section__submit"
+                  data-state={status}
+                >
                   <span className="contact-section__submit-label">
                     {status === 'sending' ? 'Sending' : submitLabel}
                   </span>

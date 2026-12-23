@@ -1,5 +1,161 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='lens-reveal'] {
+  --m-a: var(--lr-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='lens-reveal'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * LensReveal — a round lens that follows the pointer over one picture and
  * shows a second picture underneath it: day and night, sketch and final,
@@ -73,9 +229,9 @@ const MOTION = '(prefers-reduced-motion: reduce)';
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 const C = {
-  root: 'group/lens relative box-border grid gap-3 w-full max-w-full min-w-0 p-[clamp(10px,2.4vw,18px)] border border-solid border-[color:var(--lr-line)] rounded-[26px] bg-[color:var(--lr-bg)] text-[color:var(--lr-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--lr-accent:var(--cg-accent,var(--lr-accent-prop,#b9a7ff))] [--lr-focus:var(--cg-focus,var(--lr-ui))] [--lr-glow:0_22px_48px_-12px_rgba(6,4,18,0.7),0_0_46px_6px_color-mix(in_oklab,var(--lr-accent)_42%,transparent)] data-[decoration=none]:[--lr-glow:0_0_#0000] data-[theme=dark]:[--lr-bg:var(--cg-bg,#100e1c)] data-[theme=dark]:[--lr-fg:var(--cg-fg,#ece9ff)] data-[theme=dark]:[--lr-muted:var(--cg-muted,#aaa4cc)] data-[theme=dark]:[--lr-line:var(--cg-border,rgba(236,233,255,0.14))] data-[theme=dark]:[--lr-control:#7d76a3] data-[theme=dark]:[--lr-ui:var(--lr-accent)] data-[theme=light]:[--lr-bg:var(--cg-bg,#f6f4fd)] data-[theme=light]:[--lr-fg:var(--cg-fg,#18142c)] data-[theme=light]:[--lr-muted:var(--cg-muted,#575170)] data-[theme=light]:[--lr-line:var(--cg-border,rgba(24,20,44,0.12))] data-[theme=light]:[--lr-control:#827c9c] data-[theme=light]:[--lr-ui:color-mix(in_oklab,var(--lr-accent)_45%,#140c2c)]',
+  root: 'group/lens relative box-border grid gap-3 w-full max-w-full min-w-0 p-[clamp(10px,2.4vw,18px)] border border-solid border-[color:var(--lr-line)] rounded-[16px] bg-[color:var(--lr-bg)] text-[color:var(--lr-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--lr-accent:var(--cg-accent,var(--lr-accent-prop,#ff5a1f))] [--lr-focus:var(--cg-focus,var(--lr-ui))] [--lr-glow:0_22px_48px_-12px_rgba(6,4,18,0.7),0_0_46px_6px_color-mix(in_oklab,var(--lr-accent)_42%,transparent)] data-[decoration=none]:[--lr-glow:0_0_#0000] data-[theme=dark]:[--lr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--lr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--lr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--lr-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--lr-control:#7d76a3] data-[theme=dark]:[--lr-ui:var(--lr-accent)] data-[theme=light]:[--lr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--lr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--lr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--lr-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--lr-control:#827c9c] data-[theme=light]:[--lr-ui:color-mix(in_oklab,var(--lr-accent)_45%,#140c2c)]',
   stage:
-    'group/stage relative [container-type:inline-size] aspect-[var(--lr-ratio,3/2)] w-full overflow-hidden supports-[overflow:clip]:overflow-clip rounded-[18px] bg-[#1c1830] cursor-crosshair select-none [-webkit-tap-highlight-color:transparent] [touch-action:pan-y_pinch-zoom] outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-[color:var(--lr-focus)] [--lr-r:min(calc(var(--lr-d)/2),30cqi)] [--lr-ring:0_0_0_2px_rgba(255,255,255,0.92),0_0_0_3.5px_rgba(12,8,28,0.6)] focus-visible:[--lr-ring:0_0_0_2px_rgba(255,255,255,0.95),0_0_0_5px_var(--lr-accent)] data-[dragging]:[--lr-ring:0_0_0_2px_rgba(255,255,255,0.95),0_0_0_5px_var(--lr-accent)] forced-colors:focus-visible:outline-[color:Highlight] forced-colors:focus-visible:[--lr-fc:Highlight]',
+    'group/stage relative [container-type:inline-size] aspect-[var(--lr-ratio,3/2)] w-full overflow-hidden supports-[overflow:clip]:overflow-clip rounded-[16px] bg-[#1c1830] cursor-crosshair select-none [-webkit-tap-highlight-color:transparent] [touch-action:pan-y_pinch-zoom] outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-[color:var(--lr-focus)] [--lr-r:min(calc(var(--lr-d)/2),30cqi)] [--lr-ring:0_0_0_2px_rgba(255,255,255,0.92),0_0_0_3.5px_rgba(12,8,28,0.6)] focus-visible:[--lr-ring:0_0_0_2px_rgba(255,255,255,0.95),0_0_0_5px_var(--lr-accent)] data-[dragging]:[--lr-ring:0_0_0_2px_rgba(255,255,255,0.95),0_0_0_5px_var(--lr-accent)] forced-colors:focus-visible:outline-[color:Highlight] forced-colors:focus-visible:[--lr-fc:Highlight]',
   layer: 'absolute inset-0 pointer-events-none',
   reveal: '[clip-path:circle(var(--lr-r)_at_var(--lr-x,50%)_var(--lr-y,50%))]',
   img: 'block w-full h-full object-cover [-webkit-user-drag:none]',
@@ -83,14 +239,14 @@ const C = {
   track: 'absolute inset-0 pointer-events-none [transform:translate(var(--lr-x,50%),var(--lr-y,50%))]',
   rim: "absolute top-0 left-0 w-[calc(var(--lr-r)*2)] h-[calc(var(--lr-r)*2)] rounded-full [transform:translate(-50%,-50%)] pointer-events-auto [touch-action:none] cursor-[inherit] [box-shadow:var(--lr-ring),var(--lr-glow)] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(60%_45%_at_32%_22%,rgba(255,255,255,0.3),transparent_70%)] after:content-[''] after:absolute after:inset-0 after:rounded-[inherit] after:pointer-events-none after:[box-shadow:inset_0_0_0_1px_color-mix(in_oklab,var(--lr-accent)_70%,transparent),inset_0_0_26px_rgba(8,6,22,0.45)] group-data-[decoration=none]/lens:before:hidden group-data-[decoration=none]/lens:after:hidden forced-colors:border-3 forced-colors:border-solid forced-colors:border-[color:var(--lr-fc,CanvasText)] forced-colors:before:hidden forced-colors:after:hidden",
   badge:
-    'absolute top-3 left-3 py-[5px] px-2.5 rounded-full bg-[rgba(14,11,28,0.78)] text-[#f1eeff] [font:600_11px/1.2_ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] tracking-[0.1em] uppercase pointer-events-none',
+    'absolute top-3 left-3 py-[5px] px-2.5 rounded-[10px] bg-[rgba(14,11,28,0.78)] text-[#f1eeff] [font:600_13px/1.2_Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] pointer-events-none',
   bar: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 min-w-0 px-1',
   legend: 'flex flex-wrap gap-x-4 gap-y-1.5 min-w-0 text-[14px] font-medium',
   key: 'inline-flex items-center gap-2 min-w-0 [overflow-wrap:anywhere]',
   dot: 'flex-none w-3 h-3 border-2 border-solid border-[color:var(--lr-control)] rounded-full data-[reveal]:border-[color:var(--lr-ui)] data-[reveal]:bg-[color:var(--lr-ui)] data-[reveal]:[box-shadow:0_0_0_3px_color-mix(in_oklab,var(--lr-ui)_25%,transparent)] forced-colors:data-[reveal]:border-[color:CanvasText] forced-colors:border-[color:CanvasText] forced-colors:data-[reveal]:[box-shadow:none]',
   size: 'inline-flex items-center gap-1 ml-auto',
   value:
-    'min-w-[5ch] text-[color:var(--lr-muted)] [font:500_13px/1_ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] text-center tabular-nums',
+    'min-w-[5ch] text-[color:var(--lr-muted)] [font:500_13px/1_Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] text-center tabular-nums',
   btn: 'grid place-items-center w-11 h-11 p-0 border border-solid border-[color:var(--lr-control)] rounded-full bg-transparent text-[color:var(--lr-fg)] cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--lr-ui)] hover:bg-[color:color-mix(in_oklab,var(--lr-ui)_14%,transparent)] aria-disabled:text-[color:var(--lr-muted)] aria-disabled:border-dashed aria-disabled:bg-transparent aria-disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--lr-focus)] motion-reduce:[transition:none] forced-colors:border-[color:ButtonText] forced-colors:text-[color:ButtonText] forced-colors:aria-disabled:border-[color:GrayText] forced-colors:aria-disabled:text-[color:GrayText] [&_svg]:w-[18px] [&_svg]:h-[18px] [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-width:2] [&_svg]:[stroke-linecap:round]',
   hint: 'm-0 px-1 pb-0.5 text-[color:var(--lr-muted)] text-[13px] leading-[1.5] [overflow-wrap:anywhere]',
   sr: 'sr-only',
@@ -110,8 +266,8 @@ export default function LensReveal({
   label,
   hint = 'Point, or drag the lens, to look underneath. When the picture is focused, the arrow keys move the lens (Shift for bigger steps), Home centres it, and + or − resize it.',
   theme = 'dark',
-  accent = '#B9A7FF',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const lo = Math.max(48, Math.min(minSize, maxSize));
@@ -309,6 +465,7 @@ export default function LensReveal({
 
   return (
     <div
+      data-mech="lens-reveal"
       className={C.root + ' ' + className}
       data-theme={theme}
       data-decoration={decoration}
@@ -347,7 +504,7 @@ export default function LensReveal({
           <span className={C.rim} />
         </div>
         {sample && (
-          <span className={C.badge} aria-hidden="true">
+          <span data-m="cap" className={C.badge} aria-hidden="true">
             Sample image
           </span>
         )}
@@ -367,6 +524,7 @@ export default function LensReveal({
         {sizeControl && (
           <span className={C.size} role="group" aria-label="Lens size">
             <button
+              data-m="key"
               type="button"
               className={C.btn}
               aria-label="Smaller lens"
@@ -377,8 +535,11 @@ export default function LensReveal({
                 <path d="M6 12h12" />
               </svg>
             </button>
-            <span className={C.value}>{d}px</span>
+            <span className={C.value}>
+              <MechDrum text={[d, 'px'].join('')} />
+            </span>
             <button
+              data-m="key"
               type="button"
               className={C.btn}
               aria-label="Larger lens"
@@ -398,6 +559,7 @@ export default function LensReveal({
         </p>
       )}
       <span ref={liveRef} className={C.sr} role="status" aria-live="polite" />
+      <style>{mech}</style>
     </div>
   );
 }

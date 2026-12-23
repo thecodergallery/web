@@ -158,7 +158,7 @@ const SignalMap = forwardRef(function SignalMap(
       bg.setTransform(d, 0, 0, d, 0, 0);
       ctx.setTransform(d, 0, 0, d, 0, 0);
       const dark = theme === 'auto' ? scheme.matches : theme === 'dark';
-      accent = accentColor || (dark ? '#947bff' : '#5227ff');
+      accent = accentColor || (dark ? '#ff5a1f' : '#ff5a1f');
       ink = textColor || (dark ? '#fafafa' : '#18181b');
       const land = dotColor || (dark ? '#47474e' : '#d6d6d9');
       const edge = project(0, 180, projection)[0],

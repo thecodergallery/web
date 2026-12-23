@@ -1,5 +1,38 @@
 import { Children, useEffect, useRef } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='stack-scroll'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='stack-scroll'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+[data-mech='stack-scroll'] [data-m~='plate'] {
+  box-shadow: 0 8px 0 rgb(0 0 0 / 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * StackScroll — cards pin to the top as you scroll and pile up like a
  * deck: each new card slides over the last one, which shrinks and dims
@@ -67,21 +100,26 @@ export default function StackScroll({
 
   return (
     <div
+      data-mech="stack-scroll"
       ref={ref}
       className={`flex flex-col gap-[var(--ss-gap)] ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         color: 'var(--cg-fg, revert-layer)',
         '--ss-gap': `${gap}px`,
       }}
     >
       {cards.map((card, i) => (
         <div key={i} className="sticky" style={{ top: `${top + i * offset}px` }}>
-          <div className="origin-top overflow-hidden rounded-[22px] shadow-[0_-12px_40px_-24px_rgba(0,0,0,0.5)] will-change-transform [filter:brightness(var(--ss-dim,1))] [transform:scale(var(--ss-scale,1))]">
+          <div
+            data-m="plate"
+            className="origin-top overflow-hidden rounded-[16px] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] will-change-transform [filter:brightness(var(--ss-dim,1))] [transform:scale(var(--ss-scale,1))]"
+          >
             {card}
           </div>
         </div>
       ))}
+      <style>{mech}</style>
     </div>
   );
 }

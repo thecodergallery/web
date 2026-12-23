@@ -87,7 +87,7 @@ export default function CardStack({
   return (
     <div
       className={`relative isolate grid ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
       role="group"
       aria-roledescription="card stack"
     >
@@ -108,10 +108,10 @@ export default function CardStack({
         return (
           <div
             key={i}
-            className={`origin-bottom select-none rounded-[20px] shadow-[0_24px_48px_-28px_rgba(0,0,0,0.55)] will-change-transform [grid-area:1/1] motion-reduce:[transition:opacity_0.2s_ease] ${
+            className={`origin-bottom select-none rounded-[20px] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] will-change-transform [grid-area:1/1] motion-reduce:[transition:opacity_0.2s_ease] ${
               moving
                 ? 'cursor-grabbing touch-none'
-                : `[transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),opacity_0.35s_ease] ${isTop ? 'cursor-grab touch-none' : ''}`
+                : `[transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),opacity_0.35s_ease] ${isTop ? 'cursor-grab touch-none' : ''}`
             }`}
             style={{ transform, opacity, zIndex: leaving?.i === i ? n + 1 : n - depth }}
             aria-hidden={!isTop}

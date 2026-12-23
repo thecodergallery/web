@@ -1,6 +1,52 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './ReadingProgressToc.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * ReadingProgressToc — an article layout with a sticky table of contents.
  * The section in view is highlighted (IntersectionObserver scrollspy), sections
@@ -108,8 +154,8 @@ export default function ReadingProgressToc({
   stickyTop = 16,
   emptyText = 'Nothing to read here yet.',
   theme = 'dark',
-  accent = '#D6A33A',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -257,6 +303,7 @@ export default function ReadingProgressToc({
 
   return (
     <div
+      data-mech="reading-progress-toc"
       ref={rootRef}
       className={'cg-rpt ' + className}
       data-theme={theme}
@@ -274,6 +321,7 @@ export default function ReadingProgressToc({
             onKeyDown={onNavKey}
           >
             <button
+              data-m="key"
               ref={toggleRef}
               type="button"
               className="cg-rpt__toggle"
@@ -303,7 +351,7 @@ export default function ReadingProgressToc({
               >
                 <path d="m5 8 5 5 5-5" />
               </svg>
-              <span className="cg-rpt__bar" aria-hidden="true">
+              <span data-m="gauge" className="cg-rpt__bar" aria-hidden="true">
                 <span className="cg-rpt__fill" />
               </span>
             </button>
@@ -320,12 +368,12 @@ export default function ReadingProgressToc({
                     </svg>
                   )}
                   <span ref={pctRef} className="cg-rpt__pct">
-                    0%
+                    <MechDrum text={String('0%')} />
                   </span>
                 </span>
               </div>
               {progress === 'bar' && (
-                <span className="cg-rpt__bar cg-rpt__bar--wide" aria-hidden="true">
+                <span data-m="gauge" className="cg-rpt__bar cg-rpt__bar--wide" aria-hidden="true">
                   <span className="cg-rpt__fill" />
                 </span>
               )}
@@ -337,6 +385,7 @@ export default function ReadingProgressToc({
                     data-state={i < current ? 'read' : i === current ? 'active' : undefined}
                   >
                     <a
+                      data-m="row"
                       className="cg-rpt__link"
                       href={'#' + ids[i]}
                       aria-current={i === current ? 'location' : undefined}
@@ -346,7 +395,7 @@ export default function ReadingProgressToc({
                         setActive(i);
                       }}
                     >
-                      <span className="cg-rpt__num" aria-hidden="true">
+                      <span data-m="cap" className="cg-rpt__num" aria-hidden="true">
                         {pad2(i + 1)}
                       </span>
                       <span className="cg-rpt__label">{s.label ?? s.heading}</span>

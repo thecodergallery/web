@@ -6,16 +6,18 @@ import './BorderBeam.css';
  */
 export default function BorderBeam({
   children,
-  colors = ['#FF8A3D', '#FF3D8B'],
+  colors = ['#FF5A1F', '#FFC400'],
   duration = 4, // seconds per lap
   borderWidth = 1.5, // px
-  radius = 20, // px
+  radius = 16, // px
   className = '',
 }) {
   return (
     <div
+      data-mech="border-beam"
       className={`border-beam ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--bb-c1': `var(--cg-accent, ${colors[0]})`,
         '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
         '--bb-duration': `${duration}s`,
@@ -23,7 +25,7 @@ export default function BorderBeam({
         '--bb-radius': `${radius}px`,
       }}
     >
-      <span className="border-beam__spin" aria-hidden="true" />
+      <span data-m="step" className="border-beam__spin" aria-hidden="true" />
       <div className="border-beam__content">{children}</div>
     </div>
   );

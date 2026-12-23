@@ -1,5 +1,186 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='podcast-player'] {
+  --m-a: var(--pp-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='podcast-player'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Wheel: rows turn away at the top and bottom, like a drum. */
+@supports (animation-timeline: view()) {
+  [data-mech] [data-m~='wheel'] {
+    animation: m-wheel linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes m-wheel {
+  from {
+    transform: perspective(700px) rotateX(-58deg);
+    transform-origin: top;
+  }
+  16%,
+  84% {
+    transform: none;
+  }
+  to {
+    transform: perspective(700px) rotateX(58deg);
+    transform-origin: bottom;
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+[data-mech='podcast-player'] [data-m~='key'][data-main] {
+  border-color: transparent;
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--m-a), #000 48%);
+}
+[data-mech='podcast-player'] [data-m~='key'][data-main]:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export interface PodcastChapter {
   /** Start time in seconds. */
   start: number;
@@ -108,23 +289,23 @@ const SAMPLE_TRANSCRIPT: PodcastTranscriptLine[] = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/pp relative isolate overflow-clip grid content-center box-border w-full py-[clamp(40px,7vw,96px)] px-[clamp(16px,5vw,64px)] bg-[color:var(--pp-bg)] text-[color:var(--pp-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--pp-accent:var(--cg-accent,var(--pp-accent-prop,#2563eb))] [--pp-ease:cubic-bezier(0.2,0.8,0.2,1)] [--pp-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--pp-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--pp-focus:var(--cg-focus,var(--pp-fg))] data-[theme=dark]:[--pp-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--pp-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--pp-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--pp-border:var(--cg-border,#262626)] data-[theme=dark]:[--pp-control:#5e5e5e] data-[theme=dark]:[--pp-bar:#4a4a4a] data-[theme=dark]:[--pp-tint:rgb(255_255_255/0.04)] data-[theme=dark]:[--pp-art:#171717] data-[theme=light]:[--pp-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--pp-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--pp-muted:var(--cg-muted,#525252)] data-[theme=light]:[--pp-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--pp-control:#8f8f8f] data-[theme=light]:[--pp-bar:#c4c4c4] data-[theme=light]:[--pp-tint:rgb(0_0_0/0.035)] data-[theme=light]:[--pp-art:#f5f5f5] [&_*]:box-border",
+  root: "group/pp relative isolate overflow-clip grid content-center box-border w-full py-[clamp(40px,7vw,96px)] px-[clamp(16px,5vw,64px)] bg-[color:var(--pp-bg)] text-[color:var(--pp-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--pp-accent:var(--cg-accent,var(--pp-accent-prop,#ff5a1f))] [--pp-ease:cubic-bezier(0.2,0.8,0.2,1)] [--pp-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--pp-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--pp-focus:var(--cg-focus,var(--pp-fg))] data-[theme=dark]:[--pp-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--pp-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--pp-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--pp-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--pp-control:#5e5e5e] data-[theme=dark]:[--pp-bar:#4a4a4a] data-[theme=dark]:[--pp-tint:rgb(255_255_255/0.04)] data-[theme=dark]:[--pp-art:#171717] data-[theme=light]:[--pp-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--pp-fg:var(--cg-fg,#101011)] data-[theme=light]:[--pp-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--pp-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--pp-control:#8f8f8f] data-[theme=light]:[--pp-bar:#c4c4c4] data-[theme=light]:[--pp-tint:rgb(0_0_0/0.035)] data-[theme=light]:[--pp-art:#f5f5f5] [&_*]:box-border",
   inner: "@container w-full max-w-[1120px] mx-auto",
   head: "grid gap-y-6 gap-x-10 mb-[clamp(28px,4cqi,40px)] @min-[640px]:grid-cols-[clamp(140px,20cqi,200px)_minmax(0,1fr)] @min-[640px]:items-end",
-  cover: "relative w-[min(100%,200px)] aspect-square overflow-clip border border-solid border-[color:var(--pp-border)] rounded-xl bg-[color:var(--pp-art)] @container @min-[640px]:w-full forced-colors:border-[CanvasText]",
+  cover: "relative w-[min(100%,200px)] aspect-square overflow-clip border border-solid border-[color:var(--pp-border)] rounded-[10px] bg-[color:var(--pp-art)] @container @min-[640px]:w-full forced-colors:border-[CanvasText]",
   img: "absolute inset-0 w-full h-full object-cover",
   art: "absolute inset-0 flex flex-col justify-between p-[10cqi] text-[color:var(--pp-fg)] before:content-[''] before:absolute before:top-[10cqi] before:right-[10cqi] before:w-[7cqi] before:h-[7cqi] before:bg-[color:var(--pp-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   artShow: "relative pr-[12cqi] text-[color:var(--pp-muted)] text-[length:7.5cqi] font-medium leading-[1.25] [overflow-wrap:anywhere]",
   artEp: "relative self-end max-w-full [font-family:var(--pp-display)] text-[length:15cqi] font-semibold leading-[0.95] tracking-[-0.04em] text-right [overflow-wrap:anywhere]",
   intro: "min-w-0",
   kicker: "flex flex-wrap items-center gap-y-2 gap-x-3 mt-0 mx-0 mb-3.5",
-  eyebrow: "py-0.5 px-2 border border-solid border-[color:var(--pp-border)] rounded-md text-[color:var(--pp-muted)] text-[12px] font-medium leading-[1.5] [overflow-wrap:anywhere] forced-colors:border-[CanvasText]",
+  eyebrow: "py-0.5 px-2 border border-solid border-[color:var(--pp-border)] rounded-[6px] text-[color:var(--pp-muted)] text-[13px] font-medium leading-[1.5] [overflow-wrap:anywhere] forced-colors:border-[CanvasText]",
   show: "text-[color:var(--pp-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere]",
   title: "m-0 max-w-[22ch] [font-family:var(--pp-display)] text-[length:clamp(30px,5cqi,52px)] font-semibold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] [overflow-wrap:anywhere]",
   meta: "flex flex-wrap gap-y-1 gap-x-0 mt-3.5 mb-0 mx-0 text-[color:var(--pp-muted)] text-[14px] leading-[1.4] tabular-nums [&>span+span]:before:content-['·'] [&>span+span]:before:mx-2",
   people: "mt-3 mb-0 mx-0 text-[15px] font-medium [overflow-wrap:anywhere]",
   desc: "max-w-[62ch] mt-1.5 mb-0 mx-0 text-[color:var(--pp-muted)] text-[15px] leading-[1.6] [overflow-wrap:anywhere]",
-  deck: "relative grid gap-5 p-[clamp(18px,3cqi,28px)] border border-solid border-[color:var(--pp-border)] rounded-xl text-[color:var(--pp-fg)] forced-colors:border-[CanvasText]",
+  deck: "relative grid gap-5 p-[clamp(18px,3cqi,28px)] border border-solid border-[color:var(--pp-border)] rounded-[10px] text-[color:var(--pp-fg)] forced-colors:border-[CanvasText]",
   top: "flex items-center gap-4 min-w-0",
   play: "grid place-items-center flex-none size-14 p-0 border-0 rounded-full bg-[color:var(--pp-fg)] text-[color:var(--pp-bg)] cursor-pointer [transition:opacity_.15s_ease] enabled:hover:opacity-[0.86] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--pp-focus)] disabled:border disabled:border-solid disabled:border-[color:var(--pp-control)] disabled:bg-transparent disabled:text-[color:var(--pp-muted)] disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText]",
   now: "grid gap-0.5 min-w-0",
@@ -134,21 +315,21 @@ const C = {
   clock: "m-0 tabular-nums [overflow-wrap:anywhere]",
   cur: "text-[length:clamp(22px,3.4cqi,28px)] font-semibold tracking-[-0.02em]",
   of: "text-[color:var(--pp-muted)] text-[14px]",
-  wave: "group/w relative h-[clamp(80px,13cqi,132px)] mt-[18px] overflow-x-clip [overflow-clip-margin:12px] [touch-action:pan-y] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-8 has-[input:focus-visible]:outline-[color:var(--pp-focus)] has-[input:focus-visible]:rounded-[4px]",
+  wave: "group/w relative h-[clamp(80px,13cqi,132px)] mt-[18px] overflow-x-clip [overflow-clip-margin:12px] [touch-action:pan-y] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-8 has-[input:focus-visible]:outline-[color:var(--pp-focus)] has-[input:focus-visible]:rounded-[6px]",
   layerBase: "absolute inset-0 pointer-events-none [fill:var(--pp-bar)] forced-colors:[fill:GrayText]",
   layerPlayed: "absolute inset-0 pointer-events-none [fill:var(--pp-accent)] [clip-path:inset(0_calc((1_-_var(--pp-p,0))*100%)_0_0)] forced-colors:[fill:Highlight]",
   svg: "block w-full h-full forced-colors:[forced-color-adjust:none]",
   tick: "absolute -top-2 -bottom-2 w-px -ml-[0.5px] bg-[color:var(--pp-control)] pointer-events-none forced-colors:[forced-color-adjust:none] forced-colors:bg-[CanvasText]",
   headLine: "absolute -top-3 -bottom-3 left-0 w-full pointer-events-none [transform:translateX(calc(var(--pp-p,0)*100%))] before:content-[''] before:absolute before:top-0 before:bottom-0 before:-left-px before:w-0.5 before:bg-[color:var(--pp-fg)] after:content-[''] after:absolute after:-top-1 after:-left-[5px] after:size-2.5 after:rounded-full after:bg-[color:var(--pp-fg)] after:[box-shadow:0_0_0_2px_var(--pp-bg)] forced-colors:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText] forced-colors:after:bg-[CanvasText] forced-colors:after:[box-shadow:0_0_0_2px_Canvas]",
   ghost: "absolute -top-3 -bottom-3 left-0 w-full pointer-events-none [transform:translateX(calc(var(--pp-h,0)*100%))] opacity-0 [transition:opacity_.15s_ease] group-data-[hover]/w:opacity-100 motion-reduce:[transition:none] before:content-[''] before:absolute before:top-3 before:bottom-3 before:-left-[0.5px] before:w-px before:bg-[color:var(--pp-muted)]",
-  ghostTime: "absolute bottom-[calc(100%_-_4px)] left-0 py-0.5 px-[7px] rounded-md bg-[color:var(--pp-fg)] text-[color:var(--pp-bg)] text-[12px] font-medium leading-[1.4] tabular-nums whitespace-nowrap [transform:translateX(calc(var(--pp-h,0)*-100%))] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]",
+  ghostTime: "absolute bottom-[calc(100%_-_4px)] left-0 py-0.5 px-[7px] rounded-[6px] bg-[color:var(--pp-fg)] text-[color:var(--pp-bg)] text-[13px] font-medium leading-[1.4] tabular-nums whitespace-nowrap [transform:translateX(calc(var(--pp-h,0)*-100%))] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]",
   seek: "absolute inset-0 w-full h-full m-0 opacity-0 cursor-pointer [touch-action:pan-y] disabled:cursor-default",
   controls: "flex flex-wrap items-center gap-2",
-  btn: "inline-flex items-center justify-center gap-1.5 min-w-11 min-h-10 py-0 px-3.5 border border-solid border-[color:var(--pp-control)] rounded-lg bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-[13.5px] font-medium tabular-nums cursor-pointer [transition:background-color_.15s_ease,border-color_.15s_ease] enabled:hover:border-[color:var(--pp-fg)] enabled:hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] disabled:opacity-50 disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-[ButtonText]",
+  btn: "inline-flex items-center justify-center gap-1.5 min-w-11 min-h-10 py-0 px-3.5 border border-solid border-[color:var(--pp-control)] rounded-[10px] bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-[13.5px] font-medium tabular-nums cursor-pointer [transition:background-color_.15s_ease,border-color_.15s_ease] enabled:hover:border-[color:var(--pp-fg)] enabled:hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] disabled:opacity-50 disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-[ButtonText]",
   speed: "inline-flex items-center gap-2.5 ml-auto",
   speedLabel: "text-[color:var(--pp-muted)] text-[13px]",
-  select: "inline-flex items-center justify-center min-w-11 min-h-10 py-0 px-2.5 border border-solid border-[color:var(--pp-control)] rounded-lg bg-[color:var(--pp-bg)] text-[color:var(--pp-fg)] [font:inherit] text-[13.5px] font-medium tabular-nums cursor-pointer appearance-auto [transition:background-color_.15s_ease,border-color_.15s_ease] enabled:hover:border-[color:var(--pp-fg)] enabled:hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] disabled:opacity-50 disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-[ButtonText]",
-  note: "flex items-start gap-2.5 m-0 py-3 px-3.5 rounded-lg bg-[color:var(--pp-tint)] text-[color:var(--pp-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere] [&>svg]:flex-none [&>svg]:mt-0.5 [&>svg]:text-[color:var(--pp-muted)] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]",
+  select: "inline-flex items-center justify-center min-w-11 min-h-10 py-0 px-2.5 border border-solid border-[color:var(--pp-control)] rounded-[10px] bg-[color:var(--pp-bg)] text-[color:var(--pp-fg)] [font:inherit] text-[13.5px] font-medium tabular-nums cursor-pointer appearance-auto [transition:background-color_.15s_ease,border-color_.15s_ease] enabled:hover:border-[color:var(--pp-fg)] enabled:hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] disabled:opacity-50 disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-[ButtonText]",
+  note: "flex items-start gap-2.5 m-0 py-3 px-3.5 rounded-[10px] bg-[color:var(--pp-tint)] text-[color:var(--pp-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere] [&>svg]:flex-none [&>svg]:mt-0.5 [&>svg]:text-[color:var(--pp-muted)] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]",
   below: "grid gap-y-8 gap-x-12 mt-[clamp(28px,4cqi,40px)] @min-[760px]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] @min-[760px]:items-start",
   chapters: "min-w-0",
   transcript: "min-w-0",
@@ -156,22 +337,22 @@ const C = {
   h3Chap: "m-0 mb-3 text-[color:var(--pp-fg)] text-[14px] font-semibold leading-[1.3]",
   chapList: "max-h-[30rem] m-0 pt-0 pr-1 pb-0 pl-0 overflow-auto [contain:inline-size] list-none border-t border-solid border-[color:var(--pp-border)]",
   chap: "group/c relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-3.5 w-full min-h-12 pt-3 pr-2 pb-3 pl-3.5 border-0 border-b border-solid border-[color:var(--pp-border)] bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.15s_ease] hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] before:content-[''] before:absolute before:left-0 before:-top-px before:-bottom-px before:w-0.5 before:bg-[color:var(--pp-accent)] before:[transform:scaleY(0)] before:[transition:transform_.3s_var(--pp-ease)] aria-[current=true]:before:[transform:scaleY(1)] motion-reduce:[transition:none] motion-reduce:before:[transition:none] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText] forced-colors:aria-[current=true]:outline-2 forced-colors:aria-[current=true]:outline-solid forced-colors:aria-[current=true]:-outline-offset-2 forced-colors:aria-[current=true]:outline-[Highlight]",
-  chapN: "text-[color:var(--pp-muted)] [font:500_12px/1.3_var(--pp-mono)] tabular-nums group-aria-[current=true]/c:text-[color:var(--pp-fg)]",
+  chapN: "text-[color:var(--pp-muted)] [font:500_13px/1.3_var(--pp-mono)] tabular-nums group-aria-[current=true]/c:text-[color:var(--pp-fg)]",
   chapTitle: "text-[14.5px] leading-[1.4] [overflow-wrap:anywhere] group-aria-[current=true]/c:font-semibold",
   chapTime: "text-[color:var(--pp-muted)] text-[13px] leading-[1.3] tabular-nums",
   trHead: "flex flex-wrap items-center justify-between gap-y-2 gap-x-4 mb-3",
-  follow: "group/f inline-flex items-center justify-center gap-2 min-w-11 min-h-9 py-0 px-3 border border-solid border-[color:var(--pp-control)] rounded-lg bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-[13.5px] font-medium cursor-pointer [transition:background-color_.15s_ease,border-color_.15s_ease] hover:border-[color:var(--pp-fg)] hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] motion-reduce:[transition:none] forced-colors:border-[ButtonText]",
+  follow: "group/f inline-flex items-center justify-center gap-2 min-w-11 min-h-9 py-0 px-3 border border-solid border-[color:var(--pp-control)] rounded-[10px] bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-[13.5px] font-medium cursor-pointer [transition:background-color_.15s_ease,border-color_.15s_ease] hover:border-[color:var(--pp-fg)] hover:bg-[color:var(--pp-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] motion-reduce:[transition:none] forced-colors:border-[ButtonText]",
   followBox: "relative flex-none size-3.5 border border-solid border-[color:var(--pp-control)] rounded-[3px] group-aria-pressed/f:border-[color:var(--pp-fg)] group-aria-pressed/f:bg-[color:var(--pp-fg)] group-aria-pressed/f:after:content-[''] group-aria-pressed/f:after:absolute group-aria-pressed/f:after:left-[3.5px] group-aria-pressed/f:after:top-[0.5px] group-aria-pressed/f:after:w-1 group-aria-pressed/f:after:h-2 group-aria-pressed/f:after:border-solid group-aria-pressed/f:after:border-[color:var(--pp-bg)] group-aria-pressed/f:after:[border-width:0_1.5px_1.5px_0] group-aria-pressed/f:after:[transform:rotate(45deg)] forced-colors:[forced-color-adjust:none] forced-colors:border-[ButtonText] forced-colors:group-aria-pressed/f:border-[ButtonText] forced-colors:group-aria-pressed/f:bg-[ButtonText] forced-colors:group-aria-pressed/f:after:border-[ButtonFace]",
-  box: "relative max-h-[clamp(280px,52vh,440px)] overflow-auto [contain:inline-size] border border-solid border-[color:var(--pp-border)] rounded-xl text-[color:var(--pp-fg)] forced-colors:border-[CanvasText]",
+  box: "relative max-h-[clamp(280px,52vh,440px)] overflow-auto [contain:inline-size] border border-solid border-[color:var(--pp-border)] rounded-[10px] text-[color:var(--pp-fg)] forced-colors:border-[CanvasText]",
   lines: "m-0 p-1.5 list-none",
   line: "group/l",
-  lineBtn: "group/lb relative grid grid-cols-[4em_minmax(0,1fr)] gap-3 w-full min-h-11 py-2.5 px-3 border-0 rounded-lg bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.15s_ease,color_.15s_ease] group-data-[state=past]/l:text-[color:var(--pp-muted)] hover:bg-[color:var(--pp-tint)] aria-[current=true]:bg-[color:var(--pp-tint)] aria-[current=true]:text-[color:var(--pp-fg)] aria-[current=true]:before:content-[''] aria-[current=true]:before:absolute aria-[current=true]:before:left-0 aria-[current=true]:before:top-2.5 aria-[current=true]:before:bottom-2.5 aria-[current=true]:before:w-0.5 aria-[current=true]:before:bg-[color:var(--pp-accent)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] motion-reduce:[transition:none] forced-colors:before:[forced-color-adjust:none] forced-colors:aria-[current=true]:before:bg-[CanvasText] forced-colors:aria-[current=true]:outline-2 forced-colors:aria-[current=true]:outline-solid forced-colors:aria-[current=true]:-outline-offset-2 forced-colors:aria-[current=true]:outline-[Highlight]",
-  lineTime: "pt-0.5 text-[color:var(--pp-muted)] text-[12.5px] leading-[1.5] tabular-nums group-aria-[current=true]/lb:text-[color:var(--pp-fg)]",
+  lineBtn: "group/lb relative grid grid-cols-[4em_minmax(0,1fr)] gap-3 w-full min-h-11 py-2.5 px-3 border-0 rounded-[10px] bg-transparent text-[color:var(--pp-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.15s_ease,color_.15s_ease] group-data-[state=past]/l:text-[color:var(--pp-muted)] hover:bg-[color:var(--pp-tint)] aria-[current=true]:bg-[color:var(--pp-tint)] aria-[current=true]:text-[color:var(--pp-fg)] aria-[current=true]:before:content-[''] aria-[current=true]:before:absolute aria-[current=true]:before:left-0 aria-[current=true]:before:top-2.5 aria-[current=true]:before:bottom-2.5 aria-[current=true]:before:w-0.5 aria-[current=true]:before:bg-[color:var(--pp-accent)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--pp-focus)] motion-reduce:[transition:none] forced-colors:before:[forced-color-adjust:none] forced-colors:aria-[current=true]:before:bg-[CanvasText] forced-colors:aria-[current=true]:outline-2 forced-colors:aria-[current=true]:outline-solid forced-colors:aria-[current=true]:-outline-offset-2 forced-colors:aria-[current=true]:outline-[Highlight]",
+  lineTime: "pt-0.5 text-[color:var(--pp-muted)] text-[13px] leading-[1.5] tabular-nums group-aria-[current=true]/lb:text-[color:var(--pp-fg)]",
   lineBody: "grid gap-0.5 min-w-0",
-  speaker: "inline-block text-inherit text-[12.5px] font-semibold [overflow-wrap:anywhere]",
+  speaker: "inline-block text-inherit text-[13px] font-semibold [overflow-wrap:anywhere]",
   lineText: "text-[15px] leading-[1.55] [overflow-wrap:anywhere]",
   hint: "mt-2.5 mb-0 mx-0 text-[color:var(--pp-muted)] text-[13px] leading-[1.45]",
-  empty: "m-0 py-6 px-[18px] border border-dashed border-[color:var(--pp-control)] rounded-lg text-[color:var(--pp-muted)] text-[15px]",
+  empty: "m-0 py-6 px-[18px] border border-dashed border-[color:var(--pp-control)] rounded-[10px] text-[color:var(--pp-muted)] text-[15px]",
   sr: "sr-only",
 };
 
@@ -242,7 +423,7 @@ export default function PodcastPlayer({
   unavailableText = 'Audio not available in this sample. Chapters and transcript still work: pick one to move through the episode.',
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }: PodcastPlayerProps) {
   const uid = useId();
@@ -506,7 +687,7 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
+    <section data-mech="podcast-player" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
       <div className={C.inner}>
         <header className={C.head}>
           <div className={C.cover} aria-hidden={cover ? undefined : true}>
@@ -562,7 +743,7 @@ export default function PodcastPlayer({
             />
           )}
           <div className={C.top}>
-            <button type="button" className={C.play} onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
+            <button data-m="key" data-main="" type="button" className={C.play} onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
               {playing ? (
                 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
                   <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
@@ -586,7 +767,7 @@ export default function PodcastPlayer({
                 )}
               </p>
               <p className={C.clock}>
-                <span className={C.cur}>{clock(at)}</span>
+                <span className={C.cur}><MechDrum text={String(clock(at))} /></span>
                 <span className={C.of}> / {clock(dur)}</span>
               </p>
             </div>
@@ -622,14 +803,14 @@ export default function PodcastPlayer({
           </div>
 
           <div className={C.controls}>
-            <button type="button" className={C.btn} onClick={() => seek(exactTime() - 15)} disabled={dur <= 0} aria-label="Back 15 seconds">
+            <button data-m="key" type="button" className={C.btn} onClick={() => seek(exactTime() - 15)} disabled={dur <= 0} aria-label="Back 15 seconds">
               <svg {...ICON}>
                 <path d="M4 12a8 8 0 1 0 2.6-5.9" />
                 <path d="M4 3.5V8h4.5" />
               </svg>
               <span aria-hidden="true">15</span>
             </button>
-            <button type="button" className={C.btn} onClick={() => seek(exactTime() + 30)} disabled={dur <= 0} aria-label="Forward 30 seconds">
+            <button data-m="key" type="button" className={C.btn} onClick={() => seek(exactTime() + 30)} disabled={dur <= 0} aria-label="Forward 30 seconds">
               <span aria-hidden="true">30</span>
               <svg {...ICON}>
                 <path d="M20 12a8 8 0 1 1-2.6-5.9" />
@@ -640,7 +821,7 @@ export default function PodcastPlayer({
               <label htmlFor={speedId} className={C.speedLabel}>
                 Speed
               </label>
-              <select id={speedId} className={C.select} value={rate} onChange={(e) => setRate(Number(e.target.value))} disabled={!hasAudio}>
+              <select data-m="key" id={speedId} className={C.select} value={rate} onChange={(e) => setRate(Number(e.target.value))} disabled={!hasAudio}>
                 {speedList.map((s) => (
                   <option key={s} value={s}>
                     {s + '×'}
@@ -671,7 +852,7 @@ export default function PodcastPlayer({
                 {chaps.map((c, i) => (
                   <li key={i}>
                     <button type="button" className={C.chap} aria-current={i === chapAt ? 'true' : undefined} onClick={() => pickChapter(c)}>
-                      <span className={C.chapN} aria-hidden="true">
+                      <span data-m="cap" className={C.chapN} aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className={C.chapTitle}>{c.title}</span>
@@ -689,7 +870,7 @@ export default function PodcastPlayer({
                 Transcript
               </h3>
               {lines.length > 0 && (
-                <button type="button" className={C.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)}>
+                <button data-m="key" type="button" className={C.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)}>
                   <span className={C.followBox} aria-hidden="true" />
                   Follow playback
                 </button>
@@ -709,7 +890,7 @@ export default function PodcastPlayer({
               >
                 <ol ref={listRef} className={C.lines} aria-labelledby={trId} onKeyDown={onLinesKey}>
                   {lines.map((l, i) => (
-                    <li key={i} className={C.line} data-state={i === lineAt ? 'now' : i < lineAt ? 'past' : undefined}>
+                    <li data-m="wheel" key={i} className={C.line} data-state={i === lineAt ? 'now' : i < lineAt ? 'past' : undefined}>
                       <button
                         type="button"
                         ref={(el) => {
@@ -736,6 +917,6 @@ export default function PodcastPlayer({
           </div>
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

@@ -30,6 +30,7 @@ export default function Card({
 }) {
   return (
     <As
+      data-mech="card"
       data-theme={theme}
       data-variant={variant}
       data-slot="card"

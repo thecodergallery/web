@@ -1,5 +1,5 @@
 .cg-chrev {
-  --chrev-accent: var(--cg-accent, var(--chrev-accent-prop, #4cb8ff));
+  --chrev-accent: var(--cg-accent, var(--chrev-accent-prop, #ff5a1f));
   --chrev-focus: var(--cg-focus, var(--chrev-s1));
   position: relative;
   box-sizing: border-box;
@@ -19,14 +19,14 @@
   background: var(--chrev-bg);
   color: var(--chrev-fg);
   box-shadow: var(--chrev-shadow);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
 }
 .cg-chrev[data-theme='dark'] {
-  --chrev-bg: var(--cg-card, #101010);
-  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #fafafa));
-  --chrev-muted: var(--cg-muted, #adadad);
-  --chrev-border: var(--cg-border, #353535);
+  --chrev-bg: var(--cg-card, #232328);
+  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --chrev-muted: var(--cg-muted, #a3a3ab);
+  --chrev-border: var(--cg-border, #2f2f35);
   --chrev-s1: var(--chrev-accent);
   --chrev-s2: #bfbfbf;
   --chrev-s3: #909090;
@@ -35,9 +35,9 @@
 }
 .cg-chrev[data-theme='light'] {
   --chrev-bg: var(--cg-card, #ffffff);
-  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #141414));
-  --chrev-muted: var(--cg-muted, #606060);
-  --chrev-border: var(--cg-border, #dddddd);
+  --chrev-fg: var(--cg-card-fg, var(--cg-fg, #101011));
+  --chrev-muted: var(--cg-muted, #57575c);
+  --chrev-border: var(--cg-border, #d2d2d1);
   --chrev-s1: color-mix(in oklab, var(--chrev-accent) 62%, #001428);
   --chrev-s2: #515151;
   --chrev-s3: #767676;
@@ -67,20 +67,18 @@
 }
 .cg-chrev__title {
   min-width: 0;
-  font: 600 clamp(17px, 2.4vw, 20px) / 1.25 var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
+  font: 600 clamp(17px, 2.4vw, 20px) / 1.25 var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .cg-chrev__note {
   padding: 4px 9px;
   border: 1px solid var(--chrev-border);
-  border-radius: 999px;
+  border-radius: 10px;
   color: var(--chrev-muted);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
   line-height: 1.2;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 .cg-chrev__big {
@@ -90,14 +88,14 @@
   text-align: right;
 }
 .cg-chrev__big-value {
-  font: 700 clamp(22px, 4vw, 30px) / 1.05 var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
+  font: 700 clamp(22px, 4vw, 30px) / 1.05 var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
 .cg-chrev__big-label {
   margin-top: 4px;
   color: var(--chrev-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
@@ -140,7 +138,7 @@
   position: relative;
   height: var(--chrev-h);
   color: var(--chrev-muted);
-  font-size: 11.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -162,7 +160,7 @@
   position: relative;
   height: var(--chrev-h);
   min-width: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   touch-action: pan-y;
   cursor: crosshair;
   outline: none;
@@ -183,7 +181,7 @@
   height: var(--chrev-h);
   margin: 0;
   border: 1px dashed var(--chrev-border);
-  border-radius: 12px;
+  border-radius: 10px;
   color: var(--chrev-muted);
   font-size: 14px;
 }
@@ -276,7 +274,7 @@
 }
 .cg-chrev[data-anim='play'] .cg-chrev__bar {
   transform: scaleY(1);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
 }
 
 /* Readout following the cursor */
@@ -295,7 +293,7 @@
   background: color-mix(in oklab, var(--chrev-bg) 92%, var(--chrev-fg));
   box-shadow: none;
   color: var(--chrev-fg);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
   pointer-events: none;
 }
@@ -339,7 +337,7 @@
   height: 28px;
   overflow: hidden;
   color: var(--chrev-muted);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 .cg-chrev__xtick {
   position: absolute;
@@ -436,5 +434,82 @@
   }
   .cg-chrev__tip-key[data-k='2'] {
     background: Canvas;
+  }
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='chart-reveal'] {
+  --m-a: var(--chrev-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='chart-reveal'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

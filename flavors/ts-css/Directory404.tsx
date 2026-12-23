@@ -18,7 +18,7 @@ export interface Directory404Props {
 }
 export default function Directory404({
   theme = 'dark',
-  accent = '#ff985e',
+  accent = '#FF5A1F',
   title = 'Page missing.',
   message = 'This address may have changed. Try one of these destinations.',
   button = 'Back to home',
@@ -33,7 +33,7 @@ export default function Directory404({
   className = '',
 }: Directory404Props) {
   return (
-    <section
+    <section data-mech="directory-404"
       className={'directory-404 ' + className}
       data-theme={theme}
       style={{ '--a': 'var(--cg-accent,' + accent + ')', '--height': height + 'px' } as CSSProperties}

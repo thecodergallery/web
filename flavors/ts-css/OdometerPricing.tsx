@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties } from 'react';
 import './OdometerPricing.css';
 
 export interface PricingPlan {
@@ -11,13 +11,14 @@ export interface PricingPlan {
   features?: string[];
   cta?: string;
   href?: string;
-  /** Marks the plan you want people to pick. */
+  /** The plan that starts pressed in. */
   featured?: boolean;
 }
 
-const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+// A drum also carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const DRUM = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
-// one price as rolling digit wheels; both prices share the same columns so they can roll into each other
+// one price as number drums; both prices share the same columns so they can roll into each other
 function Odometer({ value, width }: { value: number; width: number }) {
   const text = String(Math.max(0, Math.round(value))).padStart(width, ' ');
   return (
@@ -27,14 +28,11 @@ function Odometer({ value, width }: { value: number; width: number }) {
           key={i}
           className="odometer-pricing__col"
           data-blank={c === ' ' || undefined}
-          style={{ '--op-i': i } as CSSProperties}
+          style={{ '--op-i': i, '--op-d': Number(c) } as CSSProperties}
         >
-          <span
-            className="odometer-pricing__wheel"
-            style={{ '--op-d': c === ' ' ? 0 : Number(c) } as CSSProperties}
-          >
-            {DIGITS.map((d) => (
-              <span key={d}>{d}</span>
+          <span className="odometer-pricing__wheel">
+            {DRUM.map((d, k) => (
+              <span key={k}>{d}</span>
             ))}
           </span>
         </span>
@@ -44,7 +42,7 @@ function Odometer({ value, width }: { value: number; width: number }) {
 }
 
 export interface OdometerPricingProps {
-  /** Section label. */
+  /** Small label above the heading. Empty hides it. */
   eyebrow?: string;
   title?: string;
   text?: string;
@@ -52,109 +50,137 @@ export interface OdometerPricingProps {
   plans?: PricingPlan[];
   /** Currency sign before the price. */
   currency?: string;
-  /** Small note on the Yearly button, such as the saving. */
+  /** Small note beside Yearly, such as the saving. Empty hides it. */
   yearlyNote?: string;
   /** Which price shows first. */
   defaultPeriod?: 'monthly' | 'yearly';
+  /** Called when a visitor picks a plan. */
+  onPlanChange?: (plan: PricingPlan) => void;
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
-  /** Accent for the small marks, the featured plan's bar and the saving pill. */
+  /** Accent for the lever, lamps and the picked plan. Text on it turns black or white by itself. */
   accent?: string;
   className?: string;
 }
 
-// Pricing rows with rolling digit counters; flat black and white with one accent.
+// Pricing plans as big keys: the picked one stays pressed in, and a lever rolls every price.
 export default function OdometerPricing({
-  eyebrow = 'Berner Oberland Rail',
-  title = 'Summit Pass',
-  text = 'Interlaken Ost — Grindelwald — Jungfraujoch',
+  eyebrow = 'Pricing',
+  title = 'Simple plans that grow with you.',
+  text = 'Start small and move up when you need more room. Change or cancel at any time.',
   plans = [
     {
-      name: 'Valley',
-      monthly: 45,
-      yearly: 36,
-      description: 'Interlaken to Lauterbrunnen',
-      features: ['8 return journeys', 'Local buses included'],
-      cta: 'Choose Valley',
+      name: 'Starter',
+      monthly: 15,
+      yearly: 12,
+      description: 'For a first project.',
+      features: ['3 projects', '1 seat', 'Community help'],
+      cta: 'Choose Starter',
     },
     {
-      name: 'Alpine',
-      monthly: 85,
-      yearly: 68,
-      description: 'All valley lines + Grindelwald',
-      features: ['Unlimited rail travel', 'Eiger Express gondola'],
-      cta: 'Choose Alpine',
+      name: 'Studio',
+      monthly: 45,
+      yearly: 36,
+      description: 'For a small team that ships every week.',
+      features: ['Unlimited projects', '5 seats', 'Shared library'],
+      cta: 'Choose Studio',
       featured: true,
     },
     {
-      name: 'Expedition',
-      monthly: 145,
-      yearly: 116,
-      description: 'Entire network to Jungfraujoch',
-      features: ['All Alpine benefits', '2 summit trips per month'],
-      cta: 'Choose Expedition',
+      name: 'Scale',
+      monthly: 120,
+      yearly: 96,
+      description: 'For companies with several teams.',
+      features: ['Everything in Studio', '25 seats', 'Priority support'],
+      cta: 'Choose Scale',
     },
   ],
   currency = '$',
   yearlyNote = 'Save 20%',
   defaultPeriod = 'monthly',
-  theme = 'light',
-  accent = '#2563EB',
+  onPlanChange,
+  theme = 'dark',
+  accent = '#FF5A1F',
   className = '',
 }: OdometerPricingProps) {
+  const group = useId();
   const [yearly, setYearly] = useState(defaultPeriod === 'yearly');
+  const [picked, setPicked] = useState(() =>
+    Math.max(
+      0,
+      plans.findIndex((p) => p.featured),
+    ),
+  );
+  const [touched, setTouched] = useState(false);
   return (
     <section
       className={`odometer-pricing ${className}`}
       data-theme={theme}
-      style={
-        {
-          '--op-accent': `var(--cg-accent, ${accent})`
-        } as CSSProperties
-      }
+      style={{ '--m-accent-prop': accent, '--op-count': Math.min(plans.length, 4) } as CSSProperties}
     >
       <div className="op-board">
-        <header>
-          <div className="op-brand">
-            <span className="op-dot" aria-hidden="true" />
-            {eyebrow}
-          </div>
-        </header>
         <div className="op-mast">
-          <h2>{title}</h2>
-          <div className="op-switch" role="group" aria-label="Billing period">
-            {['Monthly', 'Yearly'].map((period, i) => (
-              <button key={period} type="button" aria-pressed={yearly === !!i} onClick={() => setYearly(!!i)}>
-                {period}
-                {i === 1 && yearlyNote && <small>{yearlyNote}</small>}
-              </button>
-            ))}
+          <div>
+            {eyebrow && (
+              <p className="op-eyebrow">
+                <span className="op-lamp" aria-hidden="true" />
+                {eyebrow}
+              </p>
+            )}
+            <h2>{title}</h2>
+            {text && <p className="op-text">{text}</p>}
           </div>
+          <button
+            type="button"
+            className="op-lever"
+            role="switch"
+            aria-checked={yearly}
+            aria-label="Yearly billing"
+            onClick={() => {
+              setYearly(!yearly);
+              setTouched(true);
+            }}
+          >
+            <span>Monthly</span>
+            <span className="op-slot">
+              <span className="op-knob" />
+            </span>
+            <span className="op-year">
+              Yearly
+              {yearlyNote && <small>{yearlyNote}</small>}
+            </span>
+          </button>
         </div>
-        {text && <p className="op-route">{text}</p>}
-        <div aria-live="polite">
+        <p className="op-sr" role="status">
+          {touched ? `Prices now show ${yearly ? 'yearly' : 'monthly'} billing.` : ''}
+        </p>
+        <div className="op-plans" role="radiogroup" aria-label="Plan">
           {plans.map((p, i) => {
-            const price = yearly ? p.yearly : p.monthly;
+            const price = Math.max(0, Math.round(yearly ? p.yearly : p.monthly));
             return (
-              <article key={p.name} data-featured={p.featured || undefined}>
-                <span className="op-index" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="op-name">
-                  <h3>{p.name}</h3>
-                  {p.description && <p>{p.description}</p>}
-                </div>
-                <ul>
-                  {p.features?.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
+              <article key={p.name} data-on={i === picked || undefined}>
+                <h3>
+                  <label>
+                    <input
+                      type="radio"
+                      name={group}
+                      value={p.name}
+                      checked={i === picked}
+                      onChange={() => {
+                        setPicked(i);
+                        onPlanChange?.(p);
+                      }}
+                    />
+                    {p.name}
+                    <span className="op-lamp" aria-hidden="true" />
+                  </label>
+                </h3>
                 <div
                   className="op-price"
-                  aria-label={currency + price + ' per month billed ' + (yearly ? 'yearly' : 'monthly')}
                   role="img"
+                  aria-label={`${currency}${price} per month, billed ${yearly ? 'yearly' : 'monthly'}`}
                 >
                   <b>{currency}</b>
                   <Odometer
@@ -163,14 +189,15 @@ export default function OdometerPricing({
                   />
                   <small>/mo</small>
                 </div>
-                <div className="op-stub">
-                  {p.cta && (
-                    <a href={p.href || '#'}>
-                      {p.cta}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
+                {p.description && <p className="op-desc">{p.description}</p>}
+                {!!p.features?.length && (
+                  <ul>
+                    {p.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                )}
+                {p.cta && <a href={p.href || '#'}>{p.cta}</a>}
               </article>
             );
           })}

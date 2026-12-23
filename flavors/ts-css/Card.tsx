@@ -34,7 +34,7 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
  */
 export default function Card({ variant = 'default', as: As = 'div', children, theme = 'dark', accent = undefined, className = '', style = undefined, ...rest }: CardProps) {
   return (
-    <As
+    <As data-mech="card"
       data-theme={theme}
       data-variant={variant}
       data-slot="card"

@@ -1,6 +1,47 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import './ChartReveal.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /** One line, area or set of bars. */
 export interface ChartSeries {
   /** Name shown in the legend, the readout and the data table. */
@@ -121,7 +162,7 @@ export default function ChartReveal({
   format = defaultFormat,
   height = 240,
   theme = 'dark',
-  accent = '#4CB8FF',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: ChartRevealProps) {
@@ -286,14 +327,14 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure ref={rootRef} className={'cg-chrev ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
+    <figure data-mech="chart-reveal" ref={rootRef} className={'cg-chrev ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
       <figcaption className="cg-chrev__cap">
         <span className="cg-chrev__title">{title}</span>
         {noteText && <span className="cg-chrev__note">{noteText}</span>}
       </figcaption>
       {active >= 0 && (
         <div className="cg-chrev__big" aria-hidden="true">
-          <span className="cg-chrev__big-value">{format(data.rows[0]?.[active] ?? 0)}</span>
+          <span className="cg-chrev__big-value"><MechDrum text={String(format(data.rows[0]?.[active] ?? 0))} /></span>
           <span className="cg-chrev__big-label">{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
@@ -420,7 +461,7 @@ export default function ChartReveal({
               )}
             </svg>
             {scrub && (
-              <div
+              <div data-m="drop"
                 className="cg-chrev__tip"
                 aria-hidden="true"
                 style={tipRight ? { right: r2(((W - ax) / W) * 100) + '%', marginRight: 12 } : { left: r2((ax / W) * 100) + '%', marginLeft: 12 }}

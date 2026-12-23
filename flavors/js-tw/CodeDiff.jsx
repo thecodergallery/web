@@ -1,5 +1,86 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='code-diff'] {
+  --m-a: var(--cdiff-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='code-diff'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Hatch: swings down on a hinge along its top edge. */
+[data-mech] [data-m~='hatch'] {
+  transform-origin: top;
+  animation: m-hatch 0.46s var(--m-snap);
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * CodeDiff — a before/after code viewer. The line diff is a pure Myers diff
  * (exported as diffLines), shown unified or side by side; long runs of
@@ -268,23 +349,23 @@ const ICON_FOLD = 'M8 7l4-4 4 4M8 17l4 4 4-4M12 3v6M12 15v6';
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'group/cd box-border @container w-full min-w-0 [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--cdiff-accent:var(--cg-accent,var(--cdiff-accent-prop,#3366ff))] [--cdiff-focus:var(--cg-focus,var(--cdiff-accent))] [--cdiff-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)] data-[theme=dark]:[--cdiff-bg:var(--cg-card,#101216)] data-[theme=dark]:[--cdiff-fg:var(--cg-card-fg,var(--cg-fg,#e6e9ef))] data-[theme=dark]:[--cdiff-muted:var(--cg-muted,#8a93a3)] data-[theme=dark]:[--cdiff-border:var(--cg-border,#232833)] data-[theme=dark]:[--cdiff-code:color-mix(in_oklab,var(--cdiff-bg)_70%,#000)] data-[theme=dark]:[--cdiff-strong:color-mix(in_oklab,var(--cdiff-accent)_62%,#fff)] data-[theme=dark]:[--cdiff-add-fg:#7ee2a0] data-[theme=dark]:[--cdiff-add-bg:color-mix(in_oklab,#3fb950_16%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-add-gut:color-mix(in_oklab,#3fb950_26%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-del-fg:#ff9a9a] data-[theme=dark]:[--cdiff-del-bg:color-mix(in_oklab,#f85149_16%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-del-gut:color-mix(in_oklab,#f85149_26%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-shadow:0_30px_70px_-40px_rgb(0_0_0/0.8)] data-[theme=light]:[--cdiff-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--cdiff-fg:var(--cg-card-fg,var(--cg-fg,#1a1d23))] data-[theme=light]:[--cdiff-muted:var(--cg-muted,#5c6370)] data-[theme=light]:[--cdiff-border:var(--cg-border,#e1e4ea)] data-[theme=light]:[--cdiff-code:var(--cdiff-bg)] data-[theme=light]:[--cdiff-strong:color-mix(in_oklab,var(--cdiff-accent)_80%,#000)] data-[theme=light]:[--cdiff-add-fg:#116329] data-[theme=light]:[--cdiff-add-bg:color-mix(in_oklab,#2da44e_12%,var(--cdiff-code))] data-[theme=light]:[--cdiff-add-gut:color-mix(in_oklab,#2da44e_22%,var(--cdiff-code))] data-[theme=light]:[--cdiff-del-fg:#a40e26] data-[theme=light]:[--cdiff-del-bg:color-mix(in_oklab,#cf222e_10%,var(--cdiff-code))] data-[theme=light]:[--cdiff-del-gut:color-mix(in_oklab,#cf222e_18%,var(--cdiff-code))] data-[theme=light]:[--cdiff-shadow:0_30px_70px_-46px_rgb(20_30_60/0.3)]',
-  card: "relative isolate box-border min-w-0 overflow-hidden border border-[color:var(--cdiff-border)] rounded-[18px] bg-[color:var(--cdiff-bg)] text-[color:var(--cdiff-fg)] [box-shadow:var(--cdiff-shadow)] before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-[140px] before:-z-10 before:pointer-events-none before:[background:radial-gradient(60%_130px_at_100%_0%,color-mix(in_oklab,var(--cdiff-accent)_22%,transparent),transparent_75%),linear-gradient(90deg,transparent_5%,color-mix(in_oklab,var(--cdiff-accent)_65%,transparent)_60%,transparent)_top/100%_1px_no-repeat] group-data-[decoration=none]/cd:before:hidden forced-colors:before:hidden",
+  root: 'group/cd box-border @container w-full min-w-0 [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--cdiff-accent:var(--cg-accent,var(--cdiff-accent-prop,#ff5a1f))] [--cdiff-focus:var(--cg-focus,var(--cdiff-accent))] [--cdiff-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--cdiff-bg:var(--cg-card,#232328)] data-[theme=dark]:[--cdiff-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--cdiff-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--cdiff-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--cdiff-code:color-mix(in_oklab,var(--cdiff-bg)_70%,#000)] data-[theme=dark]:[--cdiff-strong:color-mix(in_oklab,var(--cdiff-accent)_62%,#fff)] data-[theme=dark]:[--cdiff-add-fg:#7ee2a0] data-[theme=dark]:[--cdiff-add-bg:color-mix(in_oklab,#3fb950_16%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-add-gut:color-mix(in_oklab,#3fb950_26%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-del-fg:#ff9a9a] data-[theme=dark]:[--cdiff-del-bg:color-mix(in_oklab,#f85149_16%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-del-gut:color-mix(in_oklab,#f85149_26%,var(--cdiff-code))] data-[theme=dark]:[--cdiff-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=light]:[--cdiff-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--cdiff-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--cdiff-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--cdiff-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--cdiff-code:var(--cdiff-bg)] data-[theme=light]:[--cdiff-strong:color-mix(in_oklab,var(--cdiff-accent)_80%,#000)] data-[theme=light]:[--cdiff-add-fg:#116329] data-[theme=light]:[--cdiff-add-bg:color-mix(in_oklab,#2da44e_12%,var(--cdiff-code))] data-[theme=light]:[--cdiff-add-gut:color-mix(in_oklab,#2da44e_22%,var(--cdiff-code))] data-[theme=light]:[--cdiff-del-fg:#a40e26] data-[theme=light]:[--cdiff-del-bg:color-mix(in_oklab,#cf222e_10%,var(--cdiff-code))] data-[theme=light]:[--cdiff-del-gut:color-mix(in_oklab,#cf222e_18%,var(--cdiff-code))] data-[theme=light]:[--cdiff-shadow:0_6px_0_rgb(0_0_0_/_0.32)]',
+  card: "relative isolate box-border min-w-0 overflow-hidden border border-[color:var(--cdiff-border)] rounded-[16px] bg-[color:var(--cdiff-bg)] text-[color:var(--cdiff-fg)] [box-shadow:var(--cdiff-shadow)] before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-[140px] before:-z-10 before:pointer-events-none before:[background:radial-gradient(60%_130px_at_100%_0%,color-mix(in_oklab,var(--cdiff-accent)_22%,transparent),transparent_75%),linear-gradient(90deg,transparent_5%,color-mix(in_oklab,var(--cdiff-accent)_65%,transparent)_60%,transparent)_top/100%_1px_no-repeat] group-data-[decoration=none]/cd:before:hidden forced-colors:before:hidden",
   head: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 py-3 pr-3 pl-[18px] border-b border-[color:var(--cdiff-border)]',
   info: 'flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0',
   file: 'min-w-0 [font:600_13.5px/1.4_var(--cdiff-mono)] [overflow-wrap:anywhere]',
-  note: 'py-[3px] px-[9px] border border-[color:var(--cdiff-border)] rounded-full text-[color:var(--cdiff-muted)] text-[11.5px] leading-[1.3]',
-  stats: 'inline-flex gap-2 [font:600_12.5px/1_var(--cdiff-mono)] tabular-nums',
+  note: 'py-[3px] px-[9px] border border-[color:var(--cdiff-border)] rounded-[10px] text-[color:var(--cdiff-muted)] text-[13px] leading-[1.3]',
+  stats: 'inline-flex gap-2 [font:600_13px/1_var(--cdiff-mono)] tabular-nums',
   stat: 'data-[kind=add]:text-[color:var(--cdiff-add-fg)] data-[kind=del]:text-[color:var(--cdiff-del-fg)]',
   tools: 'flex flex-wrap gap-2',
-  switch: 'inline-flex border border-[color:var(--cdiff-border)] rounded-xl overflow-hidden',
-  opt: 'inline-flex items-center gap-[7px] min-h-11 min-w-11 px-3.5 border-0 bg-transparent text-[color:var(--cdiff-muted)] [font:550_13px/1_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease,border-color_.2s_ease] motion-reduce:[transition:none] [&+&]:border-l [&+&]:border-[color:var(--cdiff-border)] hover:text-[color:var(--cdiff-fg)] aria-pressed:bg-[color:var(--cdiff-accent)] aria-pressed:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]',
-  copy: 'inline-flex items-center gap-[7px] min-h-11 min-w-11 px-3.5 border border-[color:var(--cdiff-border)] rounded-xl bg-transparent text-[color:var(--cdiff-muted)] [font:550_13px/1_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease,border-color_.2s_ease] motion-reduce:[transition:none] hover:text-[color:var(--cdiff-fg)] data-[state=copied]:border-[color:var(--cdiff-strong)] data-[state=copied]:text-[color:var(--cdiff-strong)] data-[state=failed]:border-[color:var(--cdiff-del-fg)] data-[state=failed]:text-[color:var(--cdiff-del-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
+  switch: 'inline-flex border border-[color:var(--cdiff-border)] rounded-[10px] overflow-hidden',
+  opt: 'inline-flex items-center gap-[7px] min-h-11 min-w-11 px-3.5 border-0 bg-transparent text-[color:var(--cdiff-muted)] [font:550_13px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease,border-color_.2s_ease] motion-reduce:[transition:none] [&+&]:border-l [&+&]:border-[color:var(--cdiff-border)] hover:text-[color:var(--cdiff-fg)] aria-pressed:bg-[color:var(--cdiff-accent)] aria-pressed:text-[color:var(--cg-on-accent,oklch(from_var(--cdiff-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]',
+  copy: 'inline-flex items-center gap-[7px] min-h-11 min-w-11 px-3.5 border border-[color:var(--cdiff-border)] rounded-[10px] bg-transparent text-[color:var(--cdiff-muted)] [font:550_13px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease,border-color_.2s_ease] motion-reduce:[transition:none] hover:text-[color:var(--cdiff-fg)] data-[state=copied]:border-[color:var(--cdiff-strong)] data-[state=copied]:text-[color:var(--cdiff-strong)] data-[state=failed]:border-[color:var(--cdiff-del-fg)] data-[state=failed]:text-[color:var(--cdiff-del-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
   fail: 'grid gap-2.5 pt-3 px-[18px] pb-3.5 border-b border-[color:var(--cdiff-border)] bg-[color-mix(in_oklab,var(--cdiff-del-fg)_10%,var(--cdiff-bg))]',
   failText: 'text-[13.5px] leading-normal [overflow-wrap:anywhere]',
-  kbd: 'inline-block py-px px-1.5 border border-b-2 border-[color:var(--cdiff-border)] rounded-md bg-[color:var(--cdiff-bg)] [font:500_12px/1.4_var(--cdiff-mono)]',
-  box: 'box-border w-full min-h-[88px] max-h-[200px] py-2.5 px-3 border border-[color:var(--cdiff-border)] rounded-[10px] bg-[color:var(--cdiff-code)] text-[color:var(--cdiff-fg)] [font:12.5px/1.6_var(--cdiff-mono)] whitespace-pre resize-y focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
-  hide: 'justify-self-start inline-flex items-center gap-[7px] min-h-11 min-w-11 px-3.5 border border-[color:var(--cdiff-border)] rounded-xl bg-transparent text-[color:var(--cdiff-muted)] [font:550_13px/1_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,border-color_.2s_ease] motion-reduce:[transition:none] hover:text-[color:var(--cdiff-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
+  kbd: 'inline-block py-px px-1.5 border border-b-2 border-[color:var(--cdiff-border)] rounded-[6px] bg-[color:var(--cdiff-bg)] [font:500_13px/1.4_var(--cdiff-mono)]',
+  box: 'box-border w-full min-h-[88px] max-h-[200px] py-2.5 px-3 border border-[color:var(--cdiff-border)] rounded-[10px] bg-[color:var(--cdiff-code)] text-[color:var(--cdiff-fg)] [font:13px/1.6_var(--cdiff-mono)] whitespace-pre resize-y focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
+  hide: 'justify-self-start inline-flex items-center gap-[7px] min-h-11 min-w-11 px-3.5 border border-[color:var(--cdiff-border)] rounded-[10px] bg-transparent text-[color:var(--cdiff-muted)] [font:550_13px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,border-color_.2s_ease] motion-reduce:[transition:none] hover:text-[color:var(--cdiff-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
   narrow:
     'm-0 py-2.5 px-[18px] border-b border-[color:var(--cdiff-border)] text-[color:var(--cdiff-muted)] text-[13px] leading-normal @min-[640px]:hidden',
   empty:
@@ -301,10 +382,10 @@ const C = {
   src: 'flex-[1_0_auto] pr-6 whitespace-pre [tab-size:4] text-[color:var(--cdiff-fg)]',
   gap: 'flex min-h-11 my-0.5 mx-0 border-y border-dashed border-[color:var(--cdiff-border)] bg-[color-mix(in_oklab,var(--cdiff-accent)_7%,var(--cdiff-code))]',
   expand:
-    'sticky left-0 inline-flex items-center gap-2 min-h-11 px-3.5 border-0 bg-transparent text-[color:var(--cdiff-strong)] [font:550_12.5px/1_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] whitespace-nowrap cursor-pointer hover:text-[color:var(--cdiff-fg)] data-[ghost]:text-[color:var(--cdiff-muted)] data-[ghost]:cursor-default focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
+    'sticky left-0 inline-flex items-center gap-2 min-h-11 px-3.5 border-0 bg-transparent text-[color:var(--cdiff-strong)] [font:550_13px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] whitespace-nowrap cursor-pointer hover:text-[color:var(--cdiff-fg)] data-[ghost]:text-[color:var(--cdiff-muted)] data-[ghost]:cursor-default focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--cdiff-focus)]',
   split: 'hidden grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @min-[640px]:grid',
   col: 'min-w-0 [&+&]:border-l [&+&]:border-[color:var(--cdiff-border)]',
-  side: 'm-0 py-2 px-3.5 border-b border-[color:var(--cdiff-border)] text-[color:var(--cdiff-muted)] [font:600_11px/1.3_var(--cdiff-mono)] tracking-[0.14em] uppercase',
+  side: 'm-0 py-2 px-3.5 border-b border-[color:var(--cdiff-border)] text-[color:var(--cdiff-muted)] [font:600_13px/1.3_var(--cdiff-mono)] ',
   sr: 'sr-only',
 };
 
@@ -321,8 +402,8 @@ export default function CodeDiff({
   note,
   label,
   theme = 'dark',
-  accent = '#3366FF',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -408,7 +489,7 @@ export default function CodeDiff({
   const identical = !empty && adds === 0 && dels === 0;
 
   const gapButton = (r) => (
-    <button type="button" className={C.expand} onClick={(e) => expand(r.start, r.count, e)}>
+    <button data-m="key" type="button" className={C.expand} onClick={(e) => expand(r.start, r.count, e)}>
       {svg(ICON_FOLD)}
       <span>{'Show ' + r.count + ' unchanged lines'}</span>
     </button>
@@ -416,6 +497,7 @@ export default function CodeDiff({
 
   const unified = (fallback) => (
     <div
+      data-m="hatch"
       className={C.pane + ' ' + C.unified}
       data-pane=""
       data-fallback={fallback || undefined}
@@ -449,6 +531,7 @@ export default function CodeDiff({
 
   const side = (which) => (
     <div
+      data-m="hatch"
       className={C.pane}
       data-pane=""
       tabIndex={0}
@@ -499,7 +582,13 @@ export default function CodeDiff({
   );
 
   return (
-    <div className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div
+      data-mech="code-diff"
+      className={C.root + ' ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+    >
       <div className={C.card}>
         <div className={C.head}>
           <div className={C.info}>
@@ -517,14 +606,26 @@ export default function CodeDiff({
           </div>
           <div className={C.tools}>
             <div className={C.switch} role="group" aria-label="Diff view">
-              <button type="button" className={C.opt} aria-pressed={view === 'unified'} onClick={() => pick('unified')}>
+              <button
+                data-m="key"
+                type="button"
+                className={C.opt}
+                aria-pressed={view === 'unified'}
+                onClick={() => pick('unified')}
+              >
                 Unified
               </button>
-              <button type="button" className={C.opt} aria-pressed={view === 'split'} onClick={() => pick('split')}>
+              <button
+                data-m="key"
+                type="button"
+                className={C.opt}
+                aria-pressed={view === 'split'}
+                onClick={() => pick('split')}
+              >
                 Split
               </button>
             </div>
-            <button type="button" className={C.copy} data-state={copy} onClick={onCopy}>
+            <button data-m="key" type="button" className={C.copy} data-state={copy} onClick={onCopy}>
               {svg(copy === 'copied' ? ICON_DONE : copy === 'failed' ? ICON_FAIL : ICON_COPY)}
               <span>{copy === 'copied' ? 'Copied' : copy === 'failed' ? 'Copy failed' : 'Copy new version'}</span>
             </button>
@@ -533,7 +634,10 @@ export default function CodeDiff({
         {copy === 'failed' && (
           <div className={C.fail}>
             <label htmlFor={uid + '-box'} className={C.failText}>
-              Copy failed. The new version is selected below: press <kbd className={C.kbd}>{mac ? '⌘C' : 'Ctrl+C'}</kbd>{' '}
+              Copy failed. The new version is selected below: press{' '}
+              <kbd data-m="cap" className={C.kbd}>
+                {mac ? '⌘C' : 'Ctrl+C'}
+              </kbd>{' '}
               to copy it.
             </label>
             <textarea
@@ -546,6 +650,7 @@ export default function CodeDiff({
               spellCheck={false}
             />
             <button
+              data-m="key"
               type="button"
               className={C.hide}
               onClick={() => {
@@ -594,6 +699,7 @@ export default function CodeDiff({
       <span className={C.sr} role="status" aria-live="polite">
         {message}
       </span>
+      <style>{mech}</style>
     </div>
   );
 }

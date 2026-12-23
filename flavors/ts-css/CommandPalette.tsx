@@ -279,7 +279,7 @@ export default function CommandPalette({
   emptyText = "No results",
   closeOnSelect = true,
   theme = "dark",
-  accent = "#E8552F",
+  accent = '#FF5A1F',
   decoration = "default",
   className = "",
 }: CommandPaletteProps) {
@@ -505,7 +505,7 @@ export default function CommandPalette({
         {parent && (
           <div className="cg-cmdk__crumbs">
             {stack.length > 1 && (
-              <button
+              <button data-m="key"
                 type="button"
                 className="cg-cmdk__crumb-root"
                 onClick={() => goToDepth(0)}
@@ -552,7 +552,7 @@ export default function CommandPalette({
           onKeyDown={onKeyDown}
         />
         {!inline && (
-          <button
+          <button data-m="key"
             type="button"
             className="cg-cmdk__esc"
             onClick={() => change(false)}
@@ -598,7 +598,7 @@ export default function CommandPalette({
                     {g.matches.map((m) => {
                       const i = flat.indexOf(m);
                       return (
-                        <div
+                        <div data-m="wheel"
                           key={m.item.id}
                           id={optionId(i)}
                           role="option"
@@ -633,7 +633,7 @@ export default function CommandPalette({
                                 {", shortcut " + m.item.shortcut.join(" ")}
                               </span>
                               {m.item.shortcut.map((k, ki) => (
-                                <kbd
+                                <kbd data-m="cap"
                                   key={ki}
                                   className="cg-cmdk__kbd"
                                   aria-hidden="true"
@@ -668,14 +668,14 @@ export default function CommandPalette({
       </div>
       <div className="cg-cmdk__foot" aria-hidden="true">
         <span>
-          <kbd className="cg-cmdk__kbd">↑</kbd>
-          <kbd className="cg-cmdk__kbd">↓</kbd> move
+          <kbd data-m="cap" className="cg-cmdk__kbd">↑</kbd>
+          <kbd data-m="cap" className="cg-cmdk__kbd">↓</kbd> move
         </span>
         <span>
-          <kbd className="cg-cmdk__kbd">↵</kbd> open
+          <kbd data-m="cap" className="cg-cmdk__kbd">↵</kbd> open
         </span>
         <span>
-          <kbd className="cg-cmdk__kbd">Esc</kbd>{" "}
+          <kbd data-m="cap" className="cg-cmdk__kbd">Esc</kbd>{" "}
           {query || inline ? "clear" : stack.length ? "back" : "close"}
         </span>
         <span className="cg-cmdk__count">
@@ -694,7 +694,7 @@ export default function CommandPalette({
 
   if (inline) {
     return (
-      <div className="cg-cmdk cg-cmdk--inline" data-theme={theme} style={vars}>
+      <div data-mech="command-palette" className="cg-cmdk cg-cmdk--inline" data-theme={theme} style={vars}>
         {panel}
       </div>
     );
@@ -703,7 +703,7 @@ export default function CommandPalette({
   return (
     <>
       {trigger != null && (
-        <button
+        <button data-m="key" data-mech="command-palette"
           type="button"
           className={"cg-cmdk cg-cmdk__trigger " + className}
           data-theme={theme}
@@ -721,7 +721,7 @@ export default function CommandPalette({
           </span>
           <span className="cg-cmdk__trigger-label">{trigger}</span>
           {shortcut && (
-            <kbd
+            <kbd data-m="cap"
               className="cg-cmdk__kbd cg-cmdk__trigger-keys"
               aria-hidden="true"
             >
@@ -730,7 +730,7 @@ export default function CommandPalette({
           )}
         </button>
       )}
-      <dialog
+      <dialog data-mech="command-palette"
         ref={dialogRef}
         className="cg-cmdk cg-cmdk__dialog"
         data-theme={theme}

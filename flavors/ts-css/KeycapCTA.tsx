@@ -36,8 +36,8 @@ export default function KeycapCTA({
   primaryLabel = 'Start building',
   primaryHref = '#',
   keyboard = true, // press along with the real keyboard while in view
-  theme = 'light', // 'dark' | 'light'
-  accent = '#FF7149',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }: KeycapCTAProps) {
   const chars = Array.from(String(word).toUpperCase());
@@ -131,15 +131,15 @@ export default function KeycapCTA({
   }, []);
 
   return (
-    <section
+    <section data-mech="keycap-cta"
       ref={rootRef}
       className={`keycap-cta ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
     >
       <div className="keycap-cta__inner">
-        {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="keycap-cta__eyebrow">{eyebrow}</span>}
-        <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="keycap-cta__keys">
+        {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="keycap-cta__eyebrow">{eyebrow}</span>}
+        <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="keycap-cta__keys">
           <span className="keycap-cta__sr">{word}</span>
           {chars.map((c, i) =>
             c === ' ' ? (
@@ -168,7 +168,7 @@ export default function KeycapCTA({
           </span>
         </a>
         {keyboard && (
-          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="keycap-cta__hint" aria-hidden="true">
+          <p style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="keycap-cta__hint" aria-hidden="true">
             {armed ? 'Now press Enter' : `or type ${letters.join(' ')} on your keyboard`}
           </p>
         )}

@@ -1,6 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
 import './CaseStudyShowcase.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * CaseStudyShowcase — a work section for agencies and studios. Big project
  * cards with the client, the services, a screenshot and the results as large
@@ -48,24 +94,36 @@ function Card({ c, i, total, readLabel }) {
 
   return (
     <article
+      data-m="slab"
       ref={ref}
       className="case-showcase__card"
       data-seen={p > 0 || undefined}
-      style={{ '--i': i, '--c': c.color ?? '#D98E6E' }}
+      style={{ '--i': i, '--c': c.color ?? '#c9c9cc' }}
     >
       <div className="case-showcase__info">
-        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="case-showcase__meta">
+        <div
+          style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+          className="case-showcase__meta"
+        >
           <span className="case-showcase__count">
             {String(i + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
           </span>
           <span className="case-showcase__client">{c.client}</span>
         </div>
-        <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="case-showcase__card-title">{c.title}</h3>
+        <h3
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
+          className="case-showcase__card-title"
+        >
+          {c.title}
+        </h3>
         {c.summary && <p className="case-showcase__summary">{c.summary}</p>}
         {c.tags && c.tags.length > 0 && (
           <ul className="case-showcase__tags">
             {c.tags.map((t) => (
-              <li key={t} className="case-showcase__tag">
+              <li data-m="cap" key={t} className="case-showcase__tag">
                 {t}
               </li>
             ))}
@@ -77,8 +135,7 @@ function Card({ c, i, total, readLabel }) {
               <div key={k} className="case-showcase__result">
                 <dt className="case-showcase__result-label">{r.label}</dt>
                 <dd className="case-showcase__result-value">
-                  <span className="case-showcase__sr">{format(r, r.value)}</span>
-                  <span aria-hidden="true">{format(r, r.value * p)}</span>
+                  <MechDrum text={format(r, r.value)} />
                 </dd>
               </div>
             ))}
@@ -102,7 +159,12 @@ function Card({ c, i, total, readLabel }) {
               <i />
               <i />
               <i />
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="case-showcase__url">
+              <span
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                className="case-showcase__url"
+              >
                 {c.url ?? c.client.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com'}
               </span>
             </div>
@@ -147,7 +209,7 @@ export default function CaseStudyShowcase({
         { value: 212, suffix: '%', label: 'More online bookings' },
         { value: 1.4, decimals: 1, suffix: 's', label: 'Page load, down from 6.8s' },
       ],
-      color: '#9BB8B0',
+      color: '#b7b7bd',
       href: '#',
     },
     {
@@ -159,7 +221,7 @@ export default function CaseStudyShowcase({
         { value: 3.1, decimals: 1, suffix: 'x', label: 'Quote requests' },
         { value: 48, suffix: '%', label: 'Fewer calls about pricing' },
       ],
-      color: '#D9C27A',
+      color: '#e4e4e2',
       href: '#',
     },
     {
@@ -172,7 +234,7 @@ export default function CaseStudyShowcase({
         { value: 64, suffix: '%', label: 'Bookings from phones' },
         { value: 18, prefix: '$', suffix: 'K', label: 'Gift cards in the first month' },
       ],
-      color: '#D98E6E',
+      color: '#c9c9cc',
       href: '#',
     },
   ],
@@ -181,21 +243,42 @@ export default function CaseStudyShowcase({
   allHref = '#',
   stack = true,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#D7FF7A',
+  accent = '#FF5A1F',
   className = '',
 }) {
   return (
     <section
+      data-mech="case-study-showcase"
       className={`case-showcase ${className}`}
       data-theme={theme}
       data-stack={stack || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--csh-accent': `var(--cg-accent, ${accent})` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--csh-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <div className="case-showcase__inner">
         <header className="case-showcase__head">
           <div>
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="case-showcase__eyebrow">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="case-showcase__title">{title}</h2>
+            {eyebrow && (
+              <span
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                className="case-showcase__eyebrow"
+              >
+                {eyebrow}
+              </span>
+            )}
+            <h2
+              style={{
+                fontFamily:
+                  'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+              }}
+              className="case-showcase__title"
+            >
+              {title}
+            </h2>
           </div>
           <div className="case-showcase__aside">
             {text && <p className="case-showcase__text">{text}</p>}

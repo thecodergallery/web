@@ -1,7 +1,158 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, useRef } from 'react';
 
-const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #1b1b18);--ab-fg:var(--cg-fg, #ece8df);--ab-muted:var(--cg-muted, rgba(236,232,223,0.6));--ab-line:var(--cg-border, rgba(236,232,223,0.12));--ab-ink:var(--cg-ink, #121210)}
-[data-announcement-bar][data-theme='light']{--ab-bg:var(--cg-bg, #121210);--ab-fg:var(--cg-fg, #f4f1ea);--ab-muted:var(--cg-muted, rgba(244,241,234,0.62));--ab-line:var(--cg-border, rgba(244,241,234,0.14))}
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='announcement-bar'] {
+  --m-a: var(--ab-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='announcement-bar'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #0b0b0c);--ab-fg:var(--cg-fg, #f4f4f5);--ab-muted:var(--cg-muted, #a3a3ab);--ab-line:var(--cg-border, #2f2f35);--ab-ink:var(--cg-on-accent,oklch(from_var(--ab-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
+[data-announcement-bar][data-theme='light']{--ab-bg:var(--cg-bg, #0b0b0c);--ab-fg:var(--cg-fg, #f4f4f5);--ab-muted:var(--cg-muted, #a3a3ab);--ab-line:var(--cg-border, #2f2f35)}
 [data-announcement-bar][data-closed]{grid-template-rows:0fr}
 [data-announcement-bar][data-closed] [data-ab-clip]{border-bottom-color:transparent}
 [data-ab-message][data-state='in']{opacity:0;transform:translateY(100%);pointer-events:none}
@@ -66,7 +217,7 @@ export default function AnnouncementBar({
   theme = 'dark', // 'dark' | 'light'
   background = undefined,
   foreground = undefined,
-  accent = '#8CC7B5',
+  accent = '#FF5A1F',
   className = '',
 }: AnnouncementBarProps) {
   const [i, setI] = useState(0);
@@ -129,12 +280,12 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div
+    <div data-mech="announcement-bar"
       data-announcement-bar=""
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}
       data-theme={theme}
       data-closed={closed || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-ab-clip="" className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)] [transition:border-color_0.45s]">
@@ -155,9 +306,9 @@ export default function AnnouncementBar({
                 aria-hidden={n !== i}
               >
                 {m.tag && (
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <span data-m="cap" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                     data-ab-tag=""
-                    className="flex-none p-[3px_9px] rounded-full bg-[var(--ab-accent)] text-[color:var(--ab-ink)] font-mono [font-size:11px] font-semibold tracking-[0.08em] uppercase"
+                    className="flex-none p-[3px_9px] rounded-[10px] bg-[var(--ab-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--ab-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [font-size:13px] font-semibold "
                   >
                     {m.tag}
                   </span>
@@ -171,7 +322,7 @@ export default function AnnouncementBar({
                     tabIndex={n === i ? 0 : -1}
                   >
                     {m.linkLabel}
-                    <span data-ab-arrow="" className="[transition:transform_0.3s_cubic-bezier(0.3,1.6,0.5,1)]" aria-hidden="true">
+                    <span data-ab-arrow="" className="[transition:transform_0.3s_cubic-bezier(0.3,1.5,0.5,1)]" aria-hidden="true">
                       →
                     </span>
                   </a>
@@ -181,15 +332,15 @@ export default function AnnouncementBar({
           </div>
 
           {left !== null && (
-            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               data-ab-count=""
-              className="flex items-center gap-[6px] flex-none font-mono [font-size:12px] tabular-nums"
+              className="flex items-center gap-[6px] flex-none font-mono [font-size:13px] tabular-nums"
               aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}
             >
-              <span className="mr-[4px] text-[color:var(--ab-muted)] tracking-[0.06em] uppercase">{endsLabel}</span>
+              <span className="mr-[4px] text-[color:var(--ab-muted)] ">{endsLabel}</span>
               {clock.map((c) => (
                 <span key={c.u} className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ab-fg)_68%,var(--ab-accent)))]">
-                  {pad(c.v)}
+                  <MechDrum text={String(pad(c.v))} />
                   <span className="ml-[1px] text-[color:var(--ab-muted)]">{c.u}</span>
                 </span>
               ))}
@@ -197,7 +348,7 @@ export default function AnnouncementBar({
           )}
 
           {dismissible && (
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               type="button"
               data-ab-close=""
               className="grid place-items-center flex-none w-[30px] h-[30px] p-0 border-0 rounded-full bg-transparent text-[color:var(--ab-muted)] cursor-pointer [transition:background-color_0.2s,color_0.2s]"
@@ -211,6 +362,6 @@ export default function AnnouncementBar({
           )}
         </div>
       </div>
-    </div>
+    <style>{mech}</style></div>
   );
 }

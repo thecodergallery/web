@@ -53,12 +53,12 @@ export default function SplitText({
   return (
     <Tag
       ref={ref}
-      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`split-text split-text--${from} ${visible ? 'is-visible' : ''} ${className}`}
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`split-text split-text--${from} ${visible ? 'is-visible' : ''} ${className}`}
     >
       <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{text}</span>
       {words.map((word, w) => (
         <span key={w} aria-hidden="true">
-          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="split-text__word">
+          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="split-text__word">
             {splitBy === 'words'
               ? piece(word, w)
               : Array.from(word).map((char, c) => piece(char, `${w}-${c}`))}

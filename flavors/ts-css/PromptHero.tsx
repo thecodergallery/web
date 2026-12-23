@@ -101,7 +101,7 @@ export default function PromptHero({
   sentText,
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }: PromptHeroProps) {
   const uid = useId();
@@ -322,7 +322,7 @@ export default function PromptHero({
   const vars = { '--ph-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section ref={rootRef} className={'cg-ph ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section data-mech="prompt-hero" ref={rootRef} className={'cg-ph ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className="cg-ph__inner">
         <div className="cg-ph__grid">
           <header className="cg-ph__head">
@@ -340,7 +340,7 @@ export default function PromptHero({
                 {label}
               </label>
               {live ? (
-                <button type="button" className="cg-ph__pause" data-paused={paused || undefined} onClick={() => setPaused((p) => !p)}>
+                <button data-m="key" type="button" className="cg-ph__pause" data-paused={paused || undefined} onClick={() => setPaused((p) => !p)}>
                   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                     {paused ? <path d="M4 2.5v11l9-5.5z" fill="currentColor" /> : <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" />}
                   </svg>
@@ -350,7 +350,7 @@ export default function PromptHero({
                 <span className="cg-ph__state">{stopped ? 'Your turn' : ghost ? 'Example' : ''}</span>
               )}
             </div>
-            <div className="cg-ph__field" data-ghost={ghost || undefined}>
+            <div data-m="well" className="cg-ph__field" data-ghost={ghost || undefined}>
               <textarea
                 ref={fieldRef}
                 id={fieldId}
@@ -398,8 +398,8 @@ export default function PromptHero({
               <ul className="cg-ph__chip-list">
                 {chips.map((s, k) => (
                   <li key={k}>
-                    <button type="button" className="cg-ph__chip" onClick={() => pick(k)}>
-                      <span className="cg-ph__num" aria-hidden="true">
+                    <button data-m="key" type="button" className="cg-ph__chip" onClick={() => pick(k)}>
+                      <span data-m="cap" className="cg-ph__num" aria-hidden="true">
                         {String(k + 1).padStart(2, '0')}
                       </span>
                       <span className="cg-ph__chip-text">{s.label ?? s.prompt}</span>
@@ -425,7 +425,7 @@ export default function PromptHero({
             ) : (
               <div ref={repliesRef} className="cg-ph__replies">
                 {list.map((s, k) => (
-                  <div key={k} className="cg-ph__reply" data-k={k} data-on={k === 0 ? '' : undefined}>
+                  <div data-m="hatch" key={k} className="cg-ph__reply" data-k={k} data-on={k === 0 ? '' : undefined}>
                     <p className="cg-ph__ask">
                       <span className="cg-ph__sr">Prompt: </span>
                       {s.prompt}

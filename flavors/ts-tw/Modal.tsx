@@ -1,4 +1,44 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='modal'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='modal'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export type ModalAction = { label: ReactNode; onClick?: () => void };
 export type ModalVariant = 'solid' | 'outline' | 'ghost';
 
@@ -28,7 +68,7 @@ export default function Modal({
   title = 'Details',
   children,
   theme = 'dark',
-  accent = '#72e6bd',
+  accent = '#FF5A1F',
   className = '',
 }: ModalProps) {
   const accentColor = 'var(--cg-accent, ' + accent + ')';
@@ -38,7 +78,7 @@ export default function Modal({
     return (
       <button
         type="button"
-        onClick={() => item.onClick ? item.onClick() : change(false)}
+        onClick={() => (item.onClick ? item.onClick() : change(false))}
         style={{
           cursor: 'pointer',
           font: 'inherit',
@@ -46,7 +86,9 @@ export default function Modal({
           padding: '10px 18px',
           border: '1px solid ' + (variant === 'ghost' ? 'transparent' : accentColor),
           background: solid ? accentColor : 'transparent',
-          color: solid ? 'var(--cg-on-accent, #101318)' : accentColor,
+          color: solid
+            ? 'var(--cg-on-accent, oklch(from ' + accentColor + ' clamp(0, (0.64 - l) * 1000, 1) 0 0))'
+            : accentColor,
         }}
       >
         {item.label}
@@ -74,8 +116,13 @@ export default function Modal({
     <>
       {trigger != null && (
         <button
-          className="rounded-full px-5 py-3 text-black cursor-pointer"
-          style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-accent, ' + accent + ')' }}
+          className="rounded-[10px] px-5 py-3 cursor-pointer active:[translate:0_2px]"
+          style={{
+            fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+            background: accentColor,
+            color: 'var(--cg-on-accent, oklch(from ' + accentColor + ' clamp(0, (0.64 - l) * 1000, 1) 0 0))',
+            boxShadow: '0 4px 0 color-mix(in oklab, ' + accentColor + ', #000 48%)',
+          }}
           type="button"
           aria-haspopup="dialog"
           onClick={() => change(true)}
@@ -83,17 +130,18 @@ export default function Modal({
           {trigger}
         </button>
       )}
-      <dialog
+      <dialog data-m="drop" data-mech="modal" data-theme={theme}
         ref={ref}
         aria-modal="true"
         aria-label={title}
         className={
-          'm-auto w-[min(90vw,28rem)] max-h-[85dvh] overflow-auto rounded-2xl border p-6 backdrop:bg-black/60 ' +
+          'm-auto w-[min(90vw,28rem)] max-h-[85dvh] overflow-auto rounded-[16px] border p-6 backdrop:bg-black/60 ' +
           className
         }
-        style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
-          background: theme === 'dark' ? 'var(--cg-card,#171a21)' : 'var(--cg-card,#fff)',
-          color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
+        style={{ ['--m-accent-prop' as string]: accent, 
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+          background: theme === 'dark' ? 'var(--cg-card,#232328)' : 'var(--cg-card,#ffffff)',
+          color: theme === 'dark' ? 'var(--cg-fg,#f4f4f5)' : 'var(--cg-fg,#101011)',
           borderColor: 'var(--cg-border, var(--cg-accent, ' + accent + '))',
         }}
         onCancel={(e) => {
@@ -122,8 +170,20 @@ export default function Modal({
         }}
       >
         <header className="flex justify-between items-center mb-4 text-xl [&>button]:cursor-pointer">
-          <strong style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{title}</strong>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="Close dialog" onClick={() => change(false)}>
+          <strong
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+          >
+            {title}
+          </strong>
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+            type="button"
+            aria-label="Close dialog"
+            onClick={() => change(false)}
+          >
             ×
           </button>
         </header>
@@ -134,7 +194,7 @@ export default function Modal({
             {action(primaryAction, primaryVariant)}
           </div>
         )}
-      </dialog>
+      <style>{mech}</style></dialog>
     </>
   );
 }

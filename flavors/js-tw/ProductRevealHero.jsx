@@ -1,5 +1,88 @@
 import { useEffect, useRef } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='product-reveal-hero'] {
+  --m-a: var(--rh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='product-reveal-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const BARS = [38, 52, 44, 61, 57, 72, 66, 80, 74, 88, 83, 96];
 
 /** A flat stand-in for your product screenshot. Pass children to use your own. */
@@ -7,9 +90,10 @@ function MockApp() {
   return (
     <div className="flex h-full text-sm">
       <aside data-rh-side className="hidden w-[220px] flex-col gap-1 border-r border-[color:var(--rh-line)] px-4 py-6">
-        <i className="mb-[22px] ml-2.5 h-7 w-7 rounded-lg bg-[var(--rh-accent)]" />
+        <i className="mb-[22px] ml-2.5 h-7 w-7 rounded-[10px] bg-[var(--rh-accent)]" />
         {['Overview', 'Projects', 'Customers', 'Reports', 'Settings'].map((x, i) => (
           <span
+            data-m="row"
             key={x}
             data-rh-nav
             className="rounded-[10px] px-3 py-[9px] text-[color:var(--rh-muted)]"
@@ -25,7 +109,7 @@ function MockApp() {
           <span className="ml-auto max-w-[280px] flex-1 rounded-[10px] bg-[var(--rh-panel)] px-3.5 py-[9px] text-[13px] text-[color:var(--rh-muted)]">
             Search
           </span>
-          <i className="h-[34px] w-[34px] flex-none rounded-full bg-[#d98e6e]" />
+          <i className="h-[34px] w-[34px] flex-none rounded-full bg-[#c9c9cc]" />
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3.5">
           {[
@@ -34,8 +118,9 @@ function MockApp() {
             ['Churn', '1.2%', '−0.4%'],
           ].map(([k, v, d]) => (
             <div
+              data-m="slab"
               key={k}
-              className="flex flex-col gap-1.5 rounded-[14px] bg-[var(--rh-panel)] p-[18px] [&>span]:text-[13px] [&>span]:text-[color:var(--rh-muted)] [&>strong]:text-[28px] [&>strong]:font-semibold [&>strong]:tracking-[-0.03em] [&>em]:text-xs [&>em]:not-italic [&>em]:text-[color:var(--rh-muted)]"
+              className="flex flex-col gap-1.5 rounded-[16px] bg-[var(--rh-panel)] p-[18px] [&>span]:text-[13px] [&>span]:text-[color:var(--rh-muted)] [&>strong]:text-[28px] [&>strong]:font-semibold [&>strong]:tracking-[-0.03em] [&>em]:text-[13px] [&>em]:not-italic [&>em]:text-[color:var(--rh-muted)]"
             >
               <span>{k}</span>
               <strong>{v}</strong>
@@ -45,7 +130,7 @@ function MockApp() {
         </div>
         <div
           data-rh-chart
-          className="flex min-h-[120px] flex-1 items-end gap-[2%] rounded-[14px] bg-[var(--rh-panel)] p-[22px] [&>i]:flex-1 [&>i]:rounded-[6px_6px_2px_2px] [&>i]:bg-[var(--rh-line)]"
+          className="flex min-h-[120px] flex-1 items-end gap-[2%] rounded-[16px] bg-[var(--rh-panel)] p-[22px] [&>i]:flex-1 [&>i]:rounded-[6px_6px_2px_2px] [&>i]:bg-[var(--rh-line)]"
         >
           {BARS.map((b, i) => (
             <i key={i} style={{ height: `${b}%` }} data-on={i === BARS.length - 1 || undefined} />
@@ -56,8 +141,8 @@ function MockApp() {
   );
 }
 
-const STYLES = `[data-reveal-hero]{--rh-bg:var(--cg-bg, #121210);--rh-fg:var(--cg-fg, #ece8df);--rh-muted:var(--cg-muted, rgba(236,232,223,.62));--rh-line:var(--cg-border, rgba(236,232,223,.14));--rh-surface:#1b1b18;--rh-panel:var(--cg-card, #23231f)}
-[data-reveal-hero][data-theme=light]{--rh-bg:var(--cg-bg, #eef1ff);--rh-fg:var(--cg-fg, #232343);--rh-muted:var(--cg-muted, rgba(18,18,16,.62));--rh-line:var(--cg-border, rgba(18,18,16,.12));--rh-surface:#fff;--rh-panel:var(--cg-card, #f0ece3)}
+const STYLES = `[data-reveal-hero]{--rh-bg:var(--cg-bg, #0b0b0c);--rh-fg:var(--cg-fg, #f4f4f5);--rh-muted:var(--cg-muted, #a3a3ab);--rh-line:var(--cg-border, #2f2f35);--rh-surface:#1b1b1f;--rh-panel:var(--cg-card, #232328)}
+[data-reveal-hero][data-theme=light]{--rh-bg:var(--cg-bg, #f0f0ef);--rh-fg:var(--cg-fg, #101011);--rh-muted:var(--cg-muted, #57575c);--rh-line:var(--cg-border, #d2d2d1);--rh-surface:#fff;--rh-panel:var(--cg-card, #ffffff)}
 [data-rh-stage]{--rh-x:7%;--rh-y:62%;--rh-s:.86;--rh-r:20px;--rh-fade:1;--rh-lift:0px}
 [data-rh-frame]{transform:translate(var(--rh-x),var(--rh-y)) scale(var(--rh-s))}
 [data-rh-frame]>img,[data-rh-frame]>video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -84,9 +169,9 @@ export default function ProductRevealHero({
   secondaryLabel = 'Book a demo',
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#B6BCFF',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   scrollContainer, // optional ref to a scrolling element
   className = '',
 }) {
@@ -155,12 +240,13 @@ export default function ProductRevealHero({
 
   return (
     <section
+      data-mech="product-reveal-hero"
       ref={outerRef}
       data-reveal-hero=""
       className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`}
       data-theme={theme}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--rh-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -176,13 +262,16 @@ export default function ProductRevealHero({
           className="relative mx-auto flex max-w-[900px] translate-y-[var(--rh-lift)] flex-col items-center px-[clamp(20px,6cqi,48px)] pt-[clamp(48px,8cqi,104px)] text-center opacity-[var(--rh-fade)]"
         >
           {eyebrow && (
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-[color:var(--rh-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--rh-muted)]">
-              <i className="h-2 w-2 rounded-full bg-[var(--rh-accent)]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--rh-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--rh-muted)]">
+              <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--rh-accent)]" aria-hidden="true" />
               {eyebrow}
             </span>
           )}
           <h1
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
             className="mb-0 mt-[22px] text-[clamp(2.25rem,6.6cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] [text-wrap:balance]"
           >
             {title}
@@ -195,7 +284,7 @@ export default function ProductRevealHero({
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {primaryLabel && (
               <a
-                className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--rh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--rh-bg)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--rh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))]"
+                className="group inline-flex h-12 items-center gap-2.5 rounded-[10px] px-[22px] text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))] bg-[var(--rh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--rh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] active:[translate:0_3px]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -209,7 +298,8 @@ export default function ProductRevealHero({
             )}
             {secondaryLabel && (
               <a
-                className="inline-flex h-12 items-center rounded-full border border-[color:var(--rh-line)] px-[22px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--rh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))]"
+                data-m="key"
+                className="inline-flex h-12 items-center rounded-[10px] border border-[color:var(--rh-line)] px-[22px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--rh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))]"
                 href={secondaryHref}
               >
                 {secondaryLabel}
@@ -224,6 +314,7 @@ export default function ProductRevealHero({
           {children ?? <MockApp />}
         </div>
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

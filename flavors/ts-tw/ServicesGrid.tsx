@@ -1,8 +1,86 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 
-const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(--cg-fg, #ece8df);--sg-muted:var(--cg-muted, rgba(236,232,223,0.62));--sg-line:var(--cg-border, rgba(236,232,223,0.14));--sg-card:var(--cg-card, #1b1b18);--sg-ink:var(--cg-ink, #121210)}
-[data-services-grid][data-theme='light']{--sg-bg:var(--cg-bg, #e9f0fb);--sg-fg:var(--cg-fg, #172a45);--sg-muted:var(--cg-muted, rgba(18,18,16,0.62));--sg-line:var(--cg-border, rgba(18,18,16,0.12));--sg-card:var(--cg-card, #ffffff)}
-[data-sg-cta]:hover{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='services-grid'] {
+  --m-a: var(--sg-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='services-grid'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #0b0b0c);--sg-fg:var(--cg-fg, #f4f4f5);--sg-muted:var(--cg-muted, #a3a3ab);--sg-line:var(--cg-border, #2f2f35);--sg-card:var(--cg-card, #232328);--sg-ink:var(--cg-on-accent, oklch(from var(--sg-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
+[data-services-grid][data-theme='light']{--sg-bg:var(--cg-bg, #f0f0ef);--sg-fg:var(--cg-fg, #101011);--sg-muted:var(--cg-muted, #57575c);--sg-line:var(--cg-border, #d2d2d1);--sg-card:var(--cg-card, #ffffff)}
+[data-sg-cta]:hover{border-color:var(--sg-accent);background:var(--sg-accent);color: var(--cg-on-accent, oklch(from var(--sg-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
 [data-sg-filter]{font:inherit;font-size:14px}
 [data-sg-filter]:hover{border-color:var(--sg-fg)}
 [data-sg-filter][aria-pressed='true']{border-color:var(--sg-fg);background:var(--sg-fg);color:var(--sg-bg)}
@@ -11,16 +89,16 @@ const STYLES = `[data-services-grid]{--sg-bg:var(--cg-bg, #121210);--sg-fg:var(-
 @keyframes sg-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 [data-sg-card]:hover{border-color:color-mix(in srgb,var(--sg-accent) 55%,transparent)}
 [data-sg-card]:focus-visible{outline:2px solid var(--cg-focus,var(--sg-fg));outline-offset:3px}
-[data-sg-card][data-featured]{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
+[data-sg-card][data-featured]{border-color:var(--sg-accent);background:var(--sg-accent);color: var(--cg-on-accent, oklch(from var(--sg-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
 [data-sg-card]:hover [data-sg-glow]{opacity:1}
 [data-sg-card][data-featured] [data-sg-glow]{background:var(--cg-decoration, radial-gradient(420px circle at var(--sg-x) var(--sg-y),rgba(255,255,255,0.35),transparent 60%))}
 [data-sg-card]:hover [data-sg-badge]{transform:rotate(-8deg) scale(1.06)}
-[data-sg-card][data-featured] [data-sg-badge]{border-color:rgba(18,18,16,0.2);background:rgba(18,18,16,0.08);color:var(--sg-ink)}
-[data-sg-card][data-featured] [data-sg-desc]{color:rgba(18,18,16,0.72)}
+[data-sg-card][data-featured] [data-sg-badge]{border-color:color-mix(in srgb, var(--sg-ink) 20%, transparent);background:color-mix(in srgb, var(--sg-ink) 8%, transparent);color:var(--sg-ink)}
+[data-sg-card][data-featured] [data-sg-desc]{color:color-mix(in srgb, var(--sg-ink) 92%, transparent)}
 [data-sg-card][data-featured] [data-sg-tick]{stroke:var(--sg-ink)}
-[data-sg-card][data-featured] [data-sg-from]{color:rgba(18,18,16,0.82)}
-[data-sg-card][data-featured] [data-sg-duration]{color:rgba(18,18,16,0.82)}
-[data-sg-card]:hover [data-sg-arrow]{border-color:var(--sg-accent);background:var(--sg-accent);color:var(--sg-ink)}
+[data-sg-card][data-featured] [data-sg-from]{color:color-mix(in srgb, var(--sg-ink) 90%, transparent)}
+[data-sg-card][data-featured] [data-sg-duration]{color:color-mix(in srgb, var(--sg-ink) 90%, transparent)}
+[data-sg-card]:hover [data-sg-arrow]{border-color:var(--sg-accent);background:var(--sg-accent);color: var(--cg-on-accent, oklch(from var(--sg-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
 [data-sg-card]:hover [data-sg-arrow-icon]{transform:rotate(45deg)}
 [data-sg-card][data-featured] [data-sg-arrow]{border-color:var(--sg-ink);background:var(--sg-ink);color:var(--sg-accent)}
 [data-sg-card][data-featured]:hover [data-sg-arrow]{background:var(--sg-ink);color:var(--sg-accent)}
@@ -170,9 +248,9 @@ export default function ServicesGrid({
   allLabel = 'All',
   linkLabel = 'Get a free quote',
   linkHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FFBB58',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }: ServicesGridProps) {
   const ref = useRef<HTMLElement>(null);
@@ -216,26 +294,26 @@ export default function ServicesGrid({
   };
 
   return (
-    <section
+    <section data-mech="services-grid"
       ref={ref}
       data-services-grid=""
       className={`[container-type:inline-size] bg-[var(--sg-bg)] text-[color:var(--sg-fg)] ${className}`}
       data-theme={theme}
       data-in={shown || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-sg-head="" className="flex flex-col items-start gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[720px]">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--sg-muted)]">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--sg-muted)]">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
             {text && <p className="max-w-[34em] m-0 text-[color:var(--sg-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {linkLabel && (
-            <a
+            <a data-m="key"
               data-sg-cta=""
-              className="inline-flex items-center gap-[10px] flex-none h-[48px] p-[0_22px] [border:1px_solid_var(--sg-line)] rounded-full text-inherit [font-size:15px] font-medium no-underline whitespace-nowrap [transition:background-color_0.25s,border-color_0.25s,color_0.25s]"
+              className="inline-flex items-center gap-[10px] flex-none h-[48px] p-[0_22px] [border:1px_solid_var(--sg-line)] rounded-[10px] text-inherit [font-size:15px] font-medium no-underline whitespace-nowrap [transition:background-color_0.25s,border-color_0.25s,color_0.25s]"
               href={linkHref}
             >
               {linkLabel}
@@ -247,11 +325,11 @@ export default function ServicesGrid({
         {cats.length > 1 && (
           <div className="flex flex-wrap gap-[8px] mb-[24px]" role="group" aria-label="Filter services">
             {[allLabel, ...cats].map((c) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 key={c}
                 type="button"
                 data-sg-filter=""
-                className="h-[38px] p-[0_16px] [border:1px_solid_var(--sg-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
+                className="h-[38px] p-[0_16px] [border:1px_solid_var(--sg-line)] rounded-[10px] bg-transparent text-inherit cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
                 aria-pressed={filter === c}
                 onClick={() => pick(c)}
               >
@@ -263,10 +341,10 @@ export default function ServicesGrid({
 
         <div data-sg-grid="" className="grid grid-cols-[minmax(0,1fr)] gap-[14px]" key={round}>
           {list.map((s, i) => (
-            <a
+            <a data-m="slab"
               key={s.title}
               data-sg-card=""
-              className="relative flex flex-col p-[clamp(22px,3cqi,30px)] [border:1px_solid_var(--sg-line)] rounded-[22px] bg-[var(--sg-card)] text-inherit no-underline overflow-hidden [isolation:isolate] opacity-[0] [transform:translateY(28px)] [transition:border-color_0.3s,transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_0.45s]"
+              className="relative flex flex-col p-[clamp(22px,3cqi,30px)] [border:1px_solid_var(--sg-line)] rounded-[16px] bg-[var(--sg-card)] text-inherit no-underline overflow-hidden [isolation:isolate] opacity-[0] [transform:translateY(28px)] [transition:border-color_0.3s,transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_0.45s]"
               href={s.href || '#'}
               data-featured={s.featured || undefined}
               onPointerMove={move}
@@ -280,7 +358,7 @@ export default function ServicesGrid({
               <div className="flex items-start justify-between gap-[12px] mb-[28px]">
                 <span
                   data-sg-badge=""
-                  className="grid place-items-center w-[48px] h-[48px] [border:1px_solid_var(--sg-line)] rounded-[14px] text-[color:var(--sg-accent)] [transition:transform_0.45s_cubic-bezier(0.3,1.6,0.5,1),background-color_0.3s,color_0.3s]"
+                  className="grid place-items-center w-[48px] h-[48px] [border:1px_solid_var(--sg-line)] rounded-[16px] text-[color:var(--sg-accent)] [transition:transform_0.45s_cubic-bezier(0.3,1.5,0.5,1),background-color_0.3s,color_0.3s]"
                   aria-hidden="true"
                 >
                   <svg
@@ -291,12 +369,12 @@ export default function ServicesGrid({
                   </svg>
                 </span>
                 {s.tag && (
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[6px_11px] rounded-full bg-[var(--sg-ink)] text-[color:var(--sg-accent)] font-mono [font-size:11px] tracking-[0.08em] uppercase whitespace-nowrap">
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[6px_11px] rounded-[10px] bg-[var(--sg-ink)] text-[color:var(--sg-accent)] [font-size:13px] whitespace-nowrap">
                     {s.tag}
                   </span>
                 )}
               </div>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.35rem,2.2cqi,1.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{s.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:clamp(1.35rem,2.2cqi,1.6rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{s.title}</h3>
               {s.text && (
                 <p data-sg-desc="" className="m-[10px_0_0] text-[color:var(--sg-muted)] [font-size:15px] leading-[1.55]">
                   {s.text}
@@ -330,7 +408,7 @@ export default function ServicesGrid({
                     </span>
                   )}
                   {s.duration && (
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-sg-duration="" className="text-[color:var(--sg-muted)] font-mono [font-size:12px] tracking-[0.04em]">
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-sg-duration="" className="text-[color:var(--sg-muted)] font-mono [font-size:13px] tracking-[0.04em]">
                       {s.duration}
                     </span>
                   )}
@@ -342,7 +420,7 @@ export default function ServicesGrid({
                 >
                   <svg
                     data-sg-arrow-icon=""
-                    className="w-[18px] h-[18px] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_0.45s_cubic-bezier(0.3,1.6,0.5,1)]"
+                    className="w-[18px] h-[18px] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_0.45s_cubic-bezier(0.3,1.5,0.5,1)]"
                     viewBox="0 0 24 24"
                   >
                     <path d="M7 17L17 7 M9 7h8v8" />
@@ -353,6 +431,6 @@ export default function ServicesGrid({
           ))}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

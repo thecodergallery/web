@@ -144,7 +144,7 @@ export default function StepForm({
   successTitle = 'You are all set',
   successText = 'Thanks. We have everything we need.',
   theme = 'dark',
-  accent = '#FF7A5C',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: StepFormProps) {
@@ -325,7 +325,7 @@ export default function StepForm({
       return (
         <div key={f.name} className="cg-step__field" data-invalid={err ? true : undefined}>
           <label className="cg-step__check" htmlFor={id}>
-            <input {...common} ref={ref} type="checkbox" className="cg-step__box" checked={v === true} onChange={(e) => change(f, e.target.checked)} />
+            <input data-m="socket" {...common} ref={ref} type="checkbox" className="cg-step__box" checked={v === true} onChange={(e) => change(f, e.target.checked)} />
             <span>
               {f.label}
               {!f.required && <span className="cg-step__opt"> (optional)</span>}
@@ -345,10 +345,10 @@ export default function StepForm({
       <div key={f.name} className="cg-step__field" data-invalid={err ? true : undefined}>
         {label}
         {type === 'textarea' ? (
-          <textarea {...common} ref={ref} className="cg-step__control cg-step__area" rows={4} placeholder={f.placeholder} autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)} />
+          <textarea data-m="well" {...common} ref={ref} className="cg-step__control cg-step__area" rows={4} placeholder={f.placeholder} autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)} />
         ) : type === 'select' ? (
           <span className="cg-step__select">
-            <select {...common} ref={ref} className="cg-step__control" autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)}>
+            <select data-m="well" {...common} ref={ref} className="cg-step__control" autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)}>
               <option value="">{f.placeholder ?? 'Choose…'}</option>
               {optionsOf(f).map((o) => (
                 <option key={o.value} value={o.value}>
@@ -359,7 +359,7 @@ export default function StepForm({
             <span className="cg-step__chev">{svg(ICON_DOWN, 18)}</span>
           </span>
         ) : (
-          <input {...common} ref={ref} className="cg-step__control" type={type} placeholder={f.placeholder} autoComplete={f.autoComplete} spellCheck={type === 'text' ? undefined : false} value={text} onChange={(e) => change(f, e.target.value)} />
+          <input data-m="well" {...common} ref={ref} className="cg-step__control" type={type} placeholder={f.placeholder} autoComplete={f.autoComplete} spellCheck={type === 'text' ? undefined : false} value={text} onChange={(e) => change(f, e.target.value)} />
         )}
         {extra}
       </div>
@@ -384,7 +384,7 @@ export default function StepForm({
   };
 
   return (
-    <div className={'cg-step ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-mech="step-form" className={'cg-step ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       {title && (
         <div className="cg-step__top">
           <h2 className="cg-step__title">{title}</h2>
@@ -400,7 +400,7 @@ export default function StepForm({
             {successTitle}
           </h3>
           <p className="cg-step__desc">{onSubmit ? successText : successText + ' (Sample form: nothing was sent.)'}</p>
-          <button type="button" className="cg-step__btn cg-step__btn--ghost" onClick={restart}>
+          <button data-m="key" type="button" className="cg-step__btn cg-step__btn--ghost" onClick={restart}>
             Start over
           </button>
         </div>
@@ -411,7 +411,7 @@ export default function StepForm({
               const state = i < step ? 'done' : i === step ? 'current' : 'todo';
               const inner = (
                 <>
-                  <span className="cg-step__dot" aria-hidden="true">
+                  <span data-m="cap" className="cg-step__dot" aria-hidden="true">
                     {state === 'done' ? svg(ICON_OK, 14) : i + 1}
                   </span>
                   <span className="cg-step__name">
@@ -425,7 +425,7 @@ export default function StepForm({
                 <li key={i} className="cg-step__item" data-state={state} aria-current={state === 'current' ? 'step' : undefined}>
                   {i > 0 && (
                     <span className="cg-step__line" aria-hidden="true">
-                      <span className="cg-step__fill" />
+                      <span data-m="gauge" className="cg-step__fill" />
                     </span>
                   )}
                   {state === 'done' && !busy ? (
@@ -440,7 +440,7 @@ export default function StepForm({
             })}
           </ol>
           <form className="cg-step__form" noValidate onSubmit={onFormSubmit} aria-busy={busy || undefined}>
-            <div key={step} className="cg-step__panel" data-dir={dir}>
+            <div data-m="flap" key={step} className="cg-step__panel" data-dir={dir}>
               <fieldset className="cg-step__set" disabled={busy}>
                 <legend className="cg-step__legend">
                   <h3 ref={headingRef} tabIndex={-1} className="cg-step__heading">
@@ -457,7 +457,7 @@ export default function StepForm({
                         <div key={si} className="cg-step__group" role="group" aria-label={s.title}>
                           <div className="cg-step__group-head">
                             <span className="cg-step__group-title">{s.title}</span>
-                            <button type="button" className="cg-step__edit" onClick={() => go(si)} aria-label={'Edit ' + s.title}>
+                            <button data-m="key" type="button" className="cg-step__edit" onClick={() => go(si)} aria-label={'Edit ' + s.title}>
                               Edit
                             </button>
                           </div>
@@ -495,7 +495,7 @@ export default function StepForm({
             )}
             <div className="cg-step__nav">
               {step > 0 && (
-                <button type="button" className="cg-step__btn cg-step__btn--ghost" disabled={busy} onClick={() => go(step - 1)}>
+                <button data-m="key" type="button" className="cg-step__btn cg-step__btn--ghost" disabled={busy} onClick={() => go(step - 1)}>
                   {backLabel}
                 </button>
               )}

@@ -81,7 +81,7 @@ export function Counter({ start = 0 }: { start?: number }) {
 .counter {
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #0f766e;
   color: #ffffff;
 }
@@ -269,8 +269,8 @@ export default function CodeTabs({
   maxHeight,
   label = 'Code examples',
   theme = 'dark',
-  accent = '#2EE6C5',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: CodeTabsProps) {
   const uid = useId();
@@ -392,11 +392,11 @@ export default function CodeTabs({
   const keys = mac ? '⌘C' : 'Ctrl+C';
 
   return (
-    <div className={'cg-ctabs ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-mech="code-tabs" className={'cg-ctabs ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       <div className="cg-ctabs__bar">
         <div ref={listRef} className="cg-ctabs__tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
           {tabs.map((tab, i) => (
-            <button
+            <button data-m="key"
               key={i}
               ref={(el) => {
                 tabRefs.current[i] = el;
@@ -413,10 +413,10 @@ export default function CodeTabs({
               {tab.label}
             </button>
           ))}
-          <span ref={markerRef} className="cg-ctabs__marker" aria-hidden="true" />
+          <span data-m="gone" ref={markerRef} className="cg-ctabs__marker" aria-hidden="true" />
         </div>
         {count > 0 && (
-          <button type="button" className="cg-ctabs__copy" data-state={copy} onClick={onCopy} aria-label={copy === 'idle' ? 'Copy code' : undefined}>
+          <button data-m="key" type="button" className="cg-ctabs__copy" data-state={copy} onClick={onCopy} aria-label={copy === 'idle' ? 'Copy code' : undefined}>
             {svg(copy === 'copied' ? ICON_DONE : copy === 'failed' ? ICON_FAIL : ICON_COPY)}
             <span className="cg-ctabs__copy-text">{copy === 'copied' ? 'Copied' : copy === 'failed' ? 'Copy failed' : 'Copy'}</span>
           </button>
@@ -424,7 +424,7 @@ export default function CodeTabs({
       </div>
       {copy === 'failed' && (
         <p className="cg-ctabs__fail">
-          Copy failed — the code is selected. Press <kbd className="cg-ctabs__kbd">{keys}</kbd> to copy it.
+          Copy failed — the code is selected. Press <kbd data-m="cap" className="cg-ctabs__kbd">{keys}</kbd> to copy it.
         </p>
       )}
       {count === 0 && <p className="cg-ctabs__empty">No code to show.</p>}
@@ -435,7 +435,7 @@ export default function CodeTabs({
         const lang = langLabel(tab.language);
         const name = tab.filename ?? tab.label;
         return (
-          <div key={i} id={uid + '-panel' + i} role="tabpanel" aria-labelledby={uid + '-tab' + i} className="cg-ctabs__panel" hidden={i !== index}>
+          <div data-m="hatch" key={i} id={uid + '-panel' + i} role="tabpanel" aria-labelledby={uid + '-tab' + i} className="cg-ctabs__panel" hidden={i !== index}>
             {(tab.filename || lang) && (
               <div className="cg-ctabs__meta">
                 <span className="cg-ctabs__file">{tab.filename}</span>

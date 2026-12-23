@@ -1,6 +1,52 @@
 import { useRef, useState, useEffect } from 'react';
 import './LensBars.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 const sample = Array.from({ length: 365 }, (_, i) =>
   Math.round(
     38 +
@@ -16,7 +62,7 @@ export default function LensBars({
   values = sample,
   startDate = '2025-01-01',
   title = 'Signups',
-  accent = '#7397e8',
+  accent = '#FF5A1F',
   strength = 9,
   height = 184,
   theme = 'dark',
@@ -111,7 +157,12 @@ export default function LensBars({
   }, [values, current, strength, height, accent, count, light]);
   if (!count)
     return (
-      <div className={'lbr-card ' + className} style={surface}>
+      <div
+        data-mech="lens-bars"
+        data-theme={theme}
+        className={'lbr-card ' + className}
+        style={{ ...surface, ['--m-accent-prop']: accent }}
+      >
         No daily values
       </div>
     );
@@ -123,8 +174,10 @@ export default function LensBars({
   return (
     <div className={'lbr-card ' + className} style={surface}>
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
-      <div className="lbr-total">{format.format(total)}</div>
-      <div style={{ fontSize: 12, color: muted }}>Last {count} days</div>
+      <div className="lbr-total">
+        <MechDrum text={String(format.format(total))} />
+      </div>
+      <div style={{ fontSize: 13, color: muted }}>Last {count} days</div>
       <div style={{ height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
         {current !== null && (
           <span>
@@ -192,6 +245,7 @@ export default function LensBars({
           </strong>
         </div>
         <button
+          data-m="slab"
           type="button"
           className="lbr-best"
           onPointerEnter={() => set(best)}
@@ -216,7 +270,7 @@ export default function LensBars({
               <small
                 style={{
                   color: change >= 0 ? (light ? '#067451' : '#40d9a4') : light ? '#ad312a' : '#ff918e',
-                  fontSize: 11,
+                  fontSize: 13,
                 }}
               >
                 {change >= 0 ? '↑' : '↓'} {Math.abs(change)}%

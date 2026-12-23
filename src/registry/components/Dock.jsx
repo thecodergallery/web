@@ -9,7 +9,7 @@ import './Dock.css';
  */
 export default function Dock({
   items = [],
-  decoration = 'default',
+  decoration = 'none',
   baseSize = 48, // px
   magnification = 78, // px at the cursor
   distance = 140, // px of influence
@@ -40,10 +40,16 @@ export default function Dock({
 
   return (
     <nav
+      data-mech="dock"
       className={`dock ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        background: 'var(--cg-bg, #0b0b0c)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--dock-base': `${baseSize}px`,
+      }}
     >
       {items.map((item, i) => {
         const Tag = item.href ? 'a' : 'button';
@@ -57,7 +63,11 @@ export default function Dock({
             aria-label={item.label}
           >
             <span className="dock__icon">{item.icon}</span>
-            {item.label && <span className="dock__label">{item.label}</span>}
+            {item.label && (
+              <span data-m="cap" className="dock__label">
+                {item.label}
+              </span>
+            )}
           </Tag>
         );
       })}

@@ -1,5 +1,59 @@
 import { useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='hover-preview-list'] {
+  --m-a: var(--hpl-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='hover-preview-list'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+[data-mech='hover-preview-list'] [data-m~='row']:is(:hover, :focus-visible) [data-m~='cap'] {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: none;
+  translate: 0 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export interface HoverPreviewItem {
   /** Big row text. Long titles wrap. */
   title: string;
@@ -77,26 +131,26 @@ interface Control {
 }
 
 const C = {
-  root: "relative box-border w-full max-w-full min-w-0 py-[clamp(20px,4vw,48px)] px-[clamp(14px,3.5vw,44px)] rounded-[24px] data-[previewing]:z-10 bg-[color:var(--hpl-bg)] text-[color:var(--hpl-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] isolate [--hpl-accent:var(--cg-accent,var(--hpl-accent-prop,#cdf24b))] [--hpl-ink:var(--cg-accent-text,#12150a)] [--hpl-focus:var(--cg-focus,var(--hpl-ui))] [--hpl-nudge:14px] motion-reduce:[--hpl-nudge:0px] [--hpl-glow:0_0_60px_-8px_color-mix(in_oklab,var(--hpl-accent)_45%,transparent)] data-[decoration=none]:[--hpl-glow:0_0_#0000] data-[theme=dark]:[--hpl-bg:var(--cg-bg,#0d0f0a)] data-[theme=dark]:[--hpl-fg:var(--cg-fg,#eff3e2)] data-[theme=dark]:[--hpl-muted:var(--cg-muted,#a2a891)] data-[theme=dark]:[--hpl-line:var(--cg-border,rgba(239,243,226,0.16))] data-[theme=dark]:[--hpl-ui:var(--hpl-accent)] data-[theme=dark]:[--hpl-drop:0_30px_60px_-20px_rgba(0,0,0,0.55)] data-[theme=dark]:[--hpl-edge:rgba(255,255,255,0.1)] data-[theme=light]:[--hpl-bg:var(--cg-bg,#f3f5ec)] data-[theme=light]:[--hpl-fg:var(--cg-fg,#151a0b)] data-[theme=light]:[--hpl-muted:var(--cg-muted,#565c48)] data-[theme=light]:[--hpl-line:var(--cg-border,rgba(21,26,11,0.16))] data-[theme=light]:[--hpl-ui:color-mix(in_oklab,var(--hpl-accent)_30%,#1a2200)] data-[theme=light]:[--hpl-drop:0_30px_60px_-22px_rgba(30,36,10,0.4)] data-[theme=light]:[--hpl-edge:rgba(21,26,11,0.12)] before:content-[''] before:absolute before:inset-0 before:z-[-1] before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(70%_55%_at_100%_0%,color-mix(in_oklab,var(--hpl-accent)_11%,transparent),transparent_70%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
+  root: "relative box-border w-full max-w-full min-w-0 py-[clamp(20px,4vw,48px)] px-[clamp(14px,3.5vw,44px)] rounded-[16px] data-[previewing]:z-10 bg-[color:var(--hpl-bg)] text-[color:var(--hpl-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] isolate [--hpl-accent:var(--cg-accent,var(--hpl-accent-prop,#ff5a1f))] [--hpl-ink:var(--cg-on-accent,oklch(from_var(--hpl-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [--hpl-focus:var(--cg-focus,var(--hpl-ui))] [--hpl-nudge:14px] motion-reduce:[--hpl-nudge:0px] [--hpl-glow:0_0_60px_-8px_color-mix(in_oklab,var(--hpl-accent)_45%,transparent)] data-[decoration=none]:[--hpl-glow:0_0_#0000] data-[theme=dark]:[--hpl-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--hpl-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--hpl-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--hpl-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--hpl-ui:var(--hpl-accent)] data-[theme=dark]:[--hpl-drop:0_30px_60px_-20px_rgba(0,0,0,0.55)] data-[theme=dark]:[--hpl-edge:rgba(255,255,255,0.1)] data-[theme=light]:[--hpl-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--hpl-fg:var(--cg-fg,#101011)] data-[theme=light]:[--hpl-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--hpl-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--hpl-ui:color-mix(in_oklab,var(--hpl-accent)_30%,#1a2200)] data-[theme=light]:[--hpl-drop:0_30px_60px_-22px_rgba(30,36,10,0.4)] data-[theme=light]:[--hpl-edge:rgba(21,26,11,0.12)] before:content-[''] before:absolute before:inset-0 before:z-[-1] before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(70%_55%_at_100%_0%,color-mix(in_oklab,var(--hpl-accent)_11%,transparent),transparent_70%)] data-[decoration=none]:before:hidden forced-colors:before:hidden",
   head: "grid gap-2.5 mb-[clamp(20px,3vw,36px)]",
-  eyebrow: "flex items-center gap-2.5 m-0 text-[color:var(--hpl-muted)] font-medium text-[12px] leading-[1.3] [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] tracking-[0.14em] uppercase before:content-[''] before:flex-none before:w-2 before:h-2 before:rounded-full before:bg-[color:var(--hpl-ui)] forced-colors:before:hidden",
-  heading: "m-0 [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(1.25rem,2.4vw,1.6rem)] font-semibold leading-[1.2] tracking-[-0.01em]",
+  eyebrow: "flex items-center gap-2.5 m-0 text-[color:var(--hpl-muted)] font-medium text-[13px] leading-[1.3] [font-family:Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] before:content-[''] before:flex-none before:w-2 before:h-2 before:rounded-full before:bg-[color:var(--hpl-ui)] forced-colors:before:hidden",
+  heading: "m-0 [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(1.25rem,2.4vw,1.6rem)] font-semibold leading-[1.2] tracking-[-0.01em]",
   list: "@container m-0 p-0 list-none border-t border-solid border-[color:var(--hpl-line)]",
   item: "m-0 border-b border-solid border-[color:var(--hpl-line)]",
-  row: "group/row relative isolate box-border grid grid-cols-[auto_minmax(0,1fr)_auto_auto] [grid-template-areas:'num_title_meta_end'] items-center gap-y-1.5 gap-x-[clamp(12px,2.4cqi,28px)] w-full min-h-11 m-0 py-[clamp(14px,2.4cqi,26px)] px-[clamp(8px,1.6cqi,18px)] overflow-hidden border-0 rounded-none [background:none] text-[color:var(--hpl-fg)] [font:inherit] text-left no-underline cursor-pointer [transition:color_.3s_ease] hover:text-[color:var(--hpl-ink)] hover:[--hpl-shift:var(--hpl-nudge)] focus-visible:text-[color:var(--hpl-ink)] focus-visible:[--hpl-shift:var(--hpl-nudge)] focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-[color:var(--hpl-focus)] forced-colors:focus-visible:outline-[color:Highlight] motion-reduce:[transition:none] @max-[560px]:grid-cols-[auto_minmax(0,1fr)_auto] @max-[560px]:[grid-template-areas:'num_title_end'_'num_meta_end'] before:content-[''] before:absolute before:inset-0 before:z-[-1] before:bg-[color:var(--hpl-accent)] before:[transform:scaleY(0)] before:origin-bottom before:[transition:transform_.42s_cubic-bezier(.7,0,.2,1)] hover:before:[transform:scaleY(1)] focus-visible:before:[transform:scaleY(1)] motion-reduce:before:[transition:none] forced-colors:before:hidden",
-  num: "[grid-area:num] self-start pt-[0.6em] text-[color:var(--hpl-muted)] font-medium text-[12px] leading-none [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] tabular-nums [transition:color_.3s_ease] group-hover/row:text-[color:var(--hpl-ink)] group-focus-visible/row:text-[color:var(--hpl-ink)] motion-reduce:[transition:none]",
-  title: "[grid-area:title] justify-self-start min-w-0 [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(1.6rem,6.6cqi,4.5rem)] font-semibold leading-none tracking-[-0.035em] [overflow-wrap:anywhere] [transform:translateX(var(--hpl-shift,0px))] [transition:transform_.45s_cubic-bezier(.2,.8,.2,1)] motion-reduce:[transition:none] forced-colors:group-hover/row:underline forced-colors:group-focus-visible/row:underline",
-  meta: "[grid-area:meta] min-w-0 max-w-[22ch] text-[color:var(--hpl-muted)] font-medium text-[12px] leading-[1.4] [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] tracking-[0.08em] text-right uppercase [overflow-wrap:anywhere] [transition:color_.3s_ease] group-hover/row:text-[color:var(--hpl-ink)] group-focus-visible/row:text-[color:var(--hpl-ink)] motion-reduce:[transition:none] @max-[560px]:max-w-none @max-[560px]:text-left",
+  row: "group/row relative isolate box-border grid grid-cols-[auto_minmax(0,1fr)_auto_auto] [grid-template-areas:'num_title_meta_end'] items-center gap-y-1.5 gap-x-[clamp(12px,2.4cqi,28px)] w-full min-h-11 m-0 py-[clamp(14px,2.4cqi,26px)] px-[clamp(8px,1.6cqi,18px)] overflow-hidden border-0 rounded-none [background:none] text-[color:var(--hpl-fg)] [font:inherit] text-left no-underline cursor-pointer [transition:color_.3s_ease] hover:text-[color:var(--hpl-ink)] hover:[--hpl-shift:var(--hpl-nudge)] focus-visible:text-[color:var(--hpl-ink)] focus-visible:[--hpl-shift:var(--hpl-nudge)] focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-3 focus-visible:outline-[color:var(--hpl-focus)] forced-colors:focus-visible:outline-[color:Highlight] motion-reduce:[transition:none] @max-[560px]:grid-cols-[auto_minmax(0,1fr)_auto] @max-[560px]:[grid-template-areas:'num_title_end'_'num_meta_end'] before:content-[''] before:absolute before:inset-0 before:z-[-1] before:bg-[color:var(--hpl-accent)] before:[transform:scaleY(0)] before:origin-bottom before:[transition:transform_.42s_cubic-bezier(0.7,0,0.2,1)] hover:before:[transform:scaleY(1)] focus-visible:before:[transform:scaleY(1)] motion-reduce:before:[transition:none] forced-colors:before:hidden",
+  num: "[grid-area:num] self-start pt-[0.6em] text-[color:var(--hpl-muted)] font-medium text-[13px] leading-none [font-family:Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] tabular-nums [transition:color_.3s_ease] group-hover/row:text-[color:var(--hpl-ink)] group-focus-visible/row:text-[color:var(--hpl-ink)] motion-reduce:[transition:none]",
+  title: "[grid-area:title] justify-self-start min-w-0 [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(1.6rem,6.6cqi,4.5rem)] font-semibold leading-none tracking-[-0.035em] [overflow-wrap:anywhere] [transform:translateX(var(--hpl-shift,0px))] [transition:transform_.45s_cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:[transition:none] forced-colors:group-hover/row:underline forced-colors:group-focus-visible/row:underline",
+  meta: "[grid-area:meta] min-w-0 max-w-[22ch] text-[color:var(--hpl-muted)] font-medium text-[13px] leading-[1.4] [font-family:Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] text-right [overflow-wrap:anywhere] [transition:color_.3s_ease] group-hover/row:text-[color:var(--hpl-ink)] group-focus-visible/row:text-[color:var(--hpl-ink)] motion-reduce:[transition:none] @max-[560px]:max-w-none @max-[560px]:text-left",
   thumb: "[grid-area:end] hidden w-[84px] aspect-[4/3] overflow-hidden rounded-[10px] bg-[color:color-mix(in_oklab,var(--hpl-accent)_22%,var(--hpl-bg))] pointer-coarse:block [@media(hover:none)]:block",
   thumbimg: "block w-full h-full object-cover",
-  mono: "grid place-items-center w-full h-full text-[color:var(--hpl-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[1.6rem] font-bold uppercase",
-  arrow: "[grid-area:end] w-[26px] h-[26px] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] [transform:rotate(-45deg)] [transition:transform_.4s_cubic-bezier(.2,.8,.2,1)] group-hover/row:[transform:rotate(0deg)] group-focus-visible/row:[transform:rotate(0deg)] motion-reduce:[transition:none] pointer-coarse:hidden [@media(hover:none)]:hidden",
+  mono: "grid place-items-center w-full h-full text-[color:var(--hpl-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[1.6rem] font-bold ",
+  arrow: "[grid-area:end] w-[26px] h-[26px] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] [transform:rotate(-45deg)] [transition:transform_.4s_cubic-bezier(0.2,0.8,0.2,1)] group-hover/row:[transform:rotate(0deg)] group-focus-visible/row:[transform:rotate(0deg)] motion-reduce:[transition:none] pointer-coarse:hidden [@media(hover:none)]:hidden",
   empty: "m-0 py-7 px-1 border-y border-solid border-[color:var(--hpl-line)] text-[color:var(--hpl-muted)]",
   preview: "group/preview absolute top-0 left-0 z-30 w-[min(var(--hpl-w,300px),62vw)] aspect-[4/3] pointer-events-none opacity-0 invisible [transform:translate3d(var(--hpl-x,0px),var(--hpl-y,0px),0)_rotate(var(--hpl-tilt,0deg))] [transition:opacity_.2s_ease,visibility_0s_linear_.2s] data-[show]:opacity-100 data-[show]:visible data-[show]:[transition:opacity_.2s_ease] pointer-coarse:hidden [@media(hover:none)]:hidden",
-  card: "relative w-full h-full overflow-hidden rounded-2xl bg-[color:color-mix(in_oklab,var(--hpl-accent)_24%,var(--hpl-bg))] [box-shadow:var(--hpl-drop),0_0_0_1px_var(--hpl-edge),var(--hpl-glow)] [transform:scale(.92)] [transition:transform_.35s_cubic-bezier(.2,.8,.2,1)] group-data-[show]/preview:[transform:none] motion-reduce:[transform:none] motion-reduce:[transition:none] forced-colors:border-2 forced-colors:border-solid forced-colors:border-[color:CanvasText]",
+  card: "relative w-full h-full overflow-hidden rounded-[16px] bg-[color:color-mix(in_oklab,var(--hpl-accent)_24%,var(--hpl-bg))] [box-shadow:var(--hpl-drop),0_0_0_1px_var(--hpl-edge),var(--hpl-glow)] [transform:scale(.92)] [transition:transform_.35s_cubic-bezier(0.2,0.8,0.2,1)] group-data-[show]/preview:[transform:none] motion-reduce:[transform:none] motion-reduce:[transition:none] forced-colors:border-2 forced-colors:border-solid forced-colors:border-[color:CanvasText]",
   pimg: "block w-full h-full object-cover [transition:opacity_.25s_ease] starting:opacity-0 motion-reduce:[transition:none]",
-  pmono: "grid place-items-center w-full h-full text-[color:var(--hpl-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[5rem] font-bold uppercase [transition:opacity_.25s_ease] starting:opacity-0 motion-reduce:[transition:none]",
-  chip: "absolute left-2.5 bottom-2.5 max-w-[calc(100%-20px)] py-[5px] px-[9px] rounded-full overflow-hidden bg-[color:var(--hpl-accent)] text-[color:var(--hpl-ink)] font-semibold text-[11px] leading-[1.2] [font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace] tracking-[0.06em] text-ellipsis uppercase whitespace-nowrap",
+  pmono: "grid place-items-center w-full h-full text-[color:var(--hpl-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[5rem] font-bold [transition:opacity_.25s_ease] starting:opacity-0 motion-reduce:[transition:none]",
+  chip: "absolute left-2.5 bottom-2.5 max-w-[calc(100%-20px)] py-[5px] px-[9px] rounded-[10px] overflow-hidden bg-[color:var(--hpl-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--hpl-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] font-semibold text-[13px] leading-[1.2] [font-family:Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] text-ellipsis whitespace-nowrap",
 };
 
 export default function HoverPreviewList({
@@ -108,8 +162,8 @@ export default function HoverPreviewList({
   emptyText = 'No projects to show yet.',
   onSelect,
   theme = 'dark',
-  accent = '#CDF24B',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: HoverPreviewListProps) {
   const [active, setActive] = useState(-1);
@@ -300,7 +354,7 @@ export default function HoverPreviewList({
   const total = items.length;
 
   return (
-    <section
+    <section data-mech="hover-preview-list"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={theme}
@@ -318,7 +372,7 @@ export default function HoverPreviewList({
           {items.map((item, i) => {
             const inner = (
               <>
-                <span className={C.num} aria-hidden="true">
+                <span data-m="cap" className={C.num} aria-hidden="true">
                   {pad(i + 1, total)}
                 </span>
                 <span className={C.title} data-title="">
@@ -336,11 +390,11 @@ export default function HoverPreviewList({
             return (
               <li key={i} className={C.item}>
                 {item.href ? (
-                  <a className={C.row} href={item.href} data-i={i} onClick={() => onSelect?.(item, i)}>
+                  <a data-m="row" className={C.row} href={item.href} data-i={i} onClick={() => onSelect?.(item, i)}>
                     {inner}
                   </a>
                 ) : (
-                  <button type="button" className={C.row} data-i={i} onClick={() => onSelect?.(item, i)}>
+                  <button data-m="row" type="button" className={C.row} data-i={i} onClick={() => onSelect?.(item, i)}>
                     {inner}
                   </button>
                 )}
@@ -352,7 +406,7 @@ export default function HoverPreviewList({
         <p className={C.empty}>{emptyText}</p>
       )}
       <div ref={previewRef} className={C.preview} aria-hidden="true">
-        <div className={C.card}>
+        <div data-m="drop" className={C.card}>
           {current &&
             (current.image ? (
               <img key={active} className={C.pimg} src={current.image} alt="" decoding="async" />
@@ -369,6 +423,6 @@ export default function HoverPreviewList({
           )}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

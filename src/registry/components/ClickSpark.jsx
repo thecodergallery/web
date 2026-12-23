@@ -7,7 +7,7 @@ import './ClickSpark.css';
  */
 export default function ClickSpark({
   children,
-  sparkColor = '#FF8A3D',
+  sparkColor = '#FF5A1F',
   sparkSize = 12, // length of each spark line
   sparkRadius = 22, // how far sparks travel
   sparkCount = 8,
@@ -90,7 +90,7 @@ export default function ClickSpark({
   };
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
       <canvas ref={canvasRef} className="click-spark__canvas" aria-hidden="true" />
       {children}
     </div>

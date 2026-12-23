@@ -54,7 +54,7 @@ export default function HowItWorksSteps({
   buttonHref = '#',
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const listRef = useRef(null);
@@ -68,8 +68,9 @@ export default function HowItWorksSteps({
     let raf = 0;
     const update = () => {
       raf = 0;
-      const box =
-        !(scroller instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : scroller.getBoundingClientRect();
+      const box = !(scroller instanceof HTMLElement)
+        ? { top: 0, height: window.innerHeight }
+        : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
       // the line starts when the list's top passes 85% of the view and is full when it reaches 35%
       const start = box.top + box.height * 0.85;
@@ -94,11 +95,34 @@ export default function HowItWorksSteps({
   }, [scrollContainer, steps.length]);
 
   return (
-    <section className={`how-it-works ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--hw-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      data-mech="how-it-works-steps"
+      className={`how-it-works ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--hw-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="how-it-works__inner">
         <header className="how-it-works__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="how-it-works__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="how-it-works__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="how-it-works__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="how-it-works__title"
+          >
+            {title}
+          </h2>
           {text && <p className="how-it-works__text">{text}</p>}
         </header>
 
@@ -108,22 +132,46 @@ export default function HowItWorksSteps({
           </li>
           {steps.map((s, i) => (
             <li key={i} className="how-it-works__step" data-on={i < lit || undefined} style={{ '--hw-i': i }}>
-              <div className="how-it-works__node">
-                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="how-it-works__num">{String(i + 1).padStart(2, '0')}</span>
+              <div data-m="key" className="how-it-works__node">
+                <span
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
+                  className="how-it-works__num"
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <svg className="how-it-works__check" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 12.5l4 4 8-9" />
                 </svg>
               </div>
-              <div className="how-it-works__card">
+              <div data-m="slab" className="how-it-works__card">
                 <div className="how-it-works__card-top">
                   {s.icon && ICONS[s.icon] && (
                     <svg className="how-it-works__icon" viewBox="0 0 24 24" aria-hidden="true">
                       <path d={ICONS[s.icon]} />
                     </svg>
                   )}
-                  {s.detail && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="how-it-works__detail">{s.detail}</span>}
+                  {s.detail && (
+                    <span
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
+                      className="how-it-works__detail"
+                    >
+                      {s.detail}
+                    </span>
+                  )}
                 </div>
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="how-it-works__step-title">{s.title}</h3>
+                <h3
+                  style={{
+                    fontFamily:
+                      'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                  }}
+                  className="how-it-works__step-title"
+                >
+                  {s.title}
+                </h3>
                 {s.text && <p className="how-it-works__step-text">{s.text}</p>}
               </div>
             </li>

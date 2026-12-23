@@ -11,6 +11,98 @@ import {
   type ReactNode,
 } from "react";
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='command-palette'] {
+  --m-a: var(--cmdk-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='command-palette'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Wheel: rows turn away at the top and bottom, like a drum. */
+@supports (animation-timeline: view()) {
+  [data-mech] [data-m~='wheel'] {
+    animation: m-wheel linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes m-wheel {
+  from {
+    transform: perspective(700px) rotateX(-58deg);
+    transform-origin: top;
+  }
+  16%,
+  84% {
+    transform: none;
+  }
+  to {
+    transform: perspective(700px) rotateX(58deg);
+    transform-origin: bottom;
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export interface CommandItem {
   /** Unique within its list. */
   id: string;
@@ -67,43 +159,43 @@ export interface CommandPaletteProps {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "[--cmdk-accent:var(--cg-accent,var(--cmdk-accent-prop,#e8552f))] [--cmdk-focus:var(--cg-focus,var(--cmdk-accent))] [--cmdk-ink:var(--cg-ink,#131316)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] data-[theme=dark]:[--cmdk-bg:var(--cg-card,#131316)] data-[theme=dark]:[--cmdk-fg:var(--cg-card-fg,var(--cg-fg,#f3f1ec))] data-[theme=dark]:[--cmdk-muted:var(--cg-muted,#9a978f)] data-[theme=dark]:[--cmdk-border:var(--cg-border,#2a2a2f)] data-[theme=dark]:[--cmdk-soft:color-mix(in_oklab,var(--cmdk-fg)_7%,var(--cmdk-bg))] data-[theme=dark]:[--cmdk-shadow:0_40px_90px_-30px_rgb(0_0_0/0.75)] data-[theme=light]:[--cmdk-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--cmdk-fg:var(--cg-card-fg,var(--cg-fg,#17171a))] data-[theme=light]:[--cmdk-muted:var(--cg-muted,#5f5c55)] data-[theme=light]:[--cmdk-border:var(--cg-border,#e3e0d8)] data-[theme=light]:[--cmdk-soft:color-mix(in_oklab,var(--cmdk-fg)_5%,var(--cmdk-bg))] data-[theme=light]:[--cmdk-shadow:0_40px_90px_-34px_rgb(40_30_20/0.4)]",
+  root: "[--cmdk-accent:var(--cg-accent,var(--cmdk-accent-prop,#ff5a1f))] [--cmdk-focus:var(--cg-focus,var(--cmdk-accent))] [--cmdk-ink:var(--cg-on-accent,oklch(from_var(--cmdk-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] data-[theme=dark]:[--cmdk-bg:var(--cg-card,#232328)] data-[theme=dark]:[--cmdk-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--cmdk-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--cmdk-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--cmdk-soft:color-mix(in_oklab,var(--cmdk-fg)_7%,var(--cmdk-bg))] data-[theme=dark]:[--cmdk-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=light]:[--cmdk-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--cmdk-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--cmdk-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--cmdk-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--cmdk-soft:color-mix(in_oklab,var(--cmdk-fg)_5%,var(--cmdk-bg))] data-[theme=light]:[--cmdk-shadow:0_6px_0_rgb(0_0_0_/_0.32)]",
   trigger:
-    "inline-flex items-center gap-2.5 min-h-11 max-w-full py-0 pr-2 pl-3.5 border border-[color:var(--cmdk-border)] rounded-xl bg-[color:var(--cmdk-bg)] text-[color:var(--cmdk-muted)] [font-family:inherit] text-[15px] cursor-pointer [transition:border-color_.2s_ease] hover:border-[color:color-mix(in_oklab,var(--cmdk-accent)_55%,var(--cmdk-border))] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]",
+    "inline-flex items-center gap-2.5 min-h-11 max-w-full py-0 pr-2 pl-3.5 border border-[color:var(--cmdk-border)] rounded-[10px] bg-[color:var(--cmdk-bg)] text-[color:var(--cmdk-muted)] [font-family:inherit] text-[15px] cursor-pointer [transition:border-color_.2s_ease] hover:border-[color:color-mix(in_oklab,var(--cmdk-accent)_55%,var(--cmdk-border))] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]",
   triggerLabel: "min-w-0 overflow-hidden text-ellipsis whitespace-nowrap mr-3",
-  kbd: "inline-grid place-items-center box-border h-[22px] px-1.5 border border-b-2 border-[color:var(--cmdk-border)] rounded-md bg-[color:var(--cmdk-bg)] text-[color:var(--cmdk-muted)] [font:500_11px/1_var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] forced-colors:group-aria-selected:text-[HighlightText] forced-colors:group-aria-selected:bg-[Highlight] forced-colors:group-aria-selected:border-[HighlightText]",
+  kbd: "inline-grid place-items-center box-border h-[22px] px-1.5 border border-b-2 border-[color:var(--cmdk-border)] rounded-[6px] bg-[color:var(--cmdk-bg)] text-[color:var(--cmdk-muted)] [font:500_13px/1_var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] forced-colors:group-aria-selected:text-[HighlightText] forced-colors:group-aria-selected:bg-[Highlight] forced-colors:group-aria-selected:border-[HighlightText]",
   kbdMin: "min-w-[22px]",
   triggerKeys: "min-w-[4.6em] ml-auto text-center",
   dialog:
     "box-border w-full max-w-none h-full max-h-none m-0 pt-[min(12vh,120px)] px-4 pb-4 border-0 bg-transparent text-[color:var(--cmdk-fg)] overflow-auto overscroll-contain backdrop:bg-[rgb(8_8_10/0.55)] backdrop:[backdrop-filter:blur(3px)]",
   inline: "w-[min(640px,100%)]",
   panel:
-    "relative box-border flex flex-col w-[min(640px,100%)] max-h-[min(560px,76vh)] @container overflow-hidden border border-[color:var(--cmdk-border)] rounded-[18px] bg-[color:var(--cmdk-bg)] text-[color:var(--cmdk-fg)] [box-shadow:var(--cmdk-shadow)] text-left data-[inline]:[box-shadow:none] data-[inline]:max-h-[520px] before:content-[''] before:absolute before:-top-px before:-left-px before:-right-px before:h-[120px] before:rounded-[inherit] before:bg-[radial-gradient(60%_100%_at_18%_0%,color-mix(in_oklab,var(--cmdk-accent)_22%,transparent),transparent_70%)] before:pointer-events-none data-[decoration=none]:before:hidden forced-colors:before:hidden",
+    "relative box-border flex flex-col w-[min(640px,100%)] max-h-[min(560px,76vh)] @container overflow-hidden border border-[color:var(--cmdk-border)] rounded-[16px] bg-[color:var(--cmdk-bg)] text-[color:var(--cmdk-fg)] [box-shadow:var(--cmdk-shadow)] text-left data-[inline]:[box-shadow:none] data-[inline]:max-h-[520px] before:content-[''] before:absolute before:-top-px before:-left-px before:-right-px before:h-[120px] before:rounded-[inherit] before:bg-[radial-gradient(60%_100%_at_18%_0%,color-mix(in_oklab,var(--cmdk-accent)_22%,transparent),transparent_70%)] before:pointer-events-none data-[decoration=none]:before:hidden forced-colors:before:hidden",
   panelDialog:
-    "mx-auto [transition:opacity_.22s_ease,transform_.32s_cubic-bezier(.2,.9,.2,1)] starting:opacity-0 starting:[transform:translateY(-10px)_scale(.985)] motion-reduce:[transition:none]",
-  head: "relative flex items-center gap-2.5 min-h-16 pr-3 pl-[18px] border-b border-[color:var(--cmdk-border)] after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-px after:h-0.5 after:bg-[color:var(--cmdk-accent)] after:[transform:scaleX(0)] after:origin-left after:[transition:transform_.45s_cubic-bezier(.2,.9,.2,1)] focus-within:after:[transform:scaleX(1)] motion-reduce:after:[transition:none] forced-colors:after:bg-[Highlight] @max-[440px]:pl-3.5",
+    "mx-auto [transition:opacity_.22s_ease,transform_.32s_cubic-bezier(0.2,0.8,0.2,1)] starting:opacity-0 starting:[transform:translateY(-10px)_scale(.985)] motion-reduce:[transition:none]",
+  head: "relative flex items-center gap-2.5 min-h-16 pr-3 pl-[18px] border-b border-[color:var(--cmdk-border)] after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-px after:h-0.5 after:bg-[color:var(--cmdk-accent)] after:[transform:scaleX(0)] after:origin-left after:[transition:transform_.45s_cubic-bezier(0.2,0.8,0.2,1)] focus-within:after:[transform:scaleX(1)] motion-reduce:after:[transition:none] forced-colors:after:bg-[Highlight] @max-[440px]:pl-3.5",
   search: "grid flex-none text-[color:var(--cmdk-muted)]",
   crumbs: "flex-none flex items-center gap-1 max-w-[46%] min-w-0",
   crumbRoot:
     "flex-none inline-grid place-items-center size-7 rounded-full bg-transparent text-[color:var(--cmdk-muted)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease] hover:text-[color:var(--cmdk-fg)] hover:bg-[color:var(--cmdk-soft)] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]",
   crumb:
     "flex-none inline-flex items-center min-h-11 min-w-0 p-0 border-0 rounded-[10px] bg-transparent [font-family:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]",
-  chip: "block py-[7px] px-2.5 rounded-lg bg-[color:var(--cmdk-accent)] text-[color:var(--cmdk-ink)] text-[13px] font-semibold leading-[1.2] whitespace-nowrap overflow-hidden text-ellipsis forced-colors:border forced-colors:border-[ButtonText]",
+  chip: "block py-[7px] px-2.5 rounded-[10px] bg-[color:var(--cmdk-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--cmdk-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] text-[13px] font-semibold leading-[1.2] whitespace-nowrap overflow-hidden text-ellipsis forced-colors:border forced-colors:border-[ButtonText]",
   input:
-    "flex-1 min-w-0 min-h-11 p-0 border-0 outline-none bg-transparent text-[color:var(--cmdk-fg)] [font-family:var(--cg-font-display,inherit)] text-[19px] tracking-[-0.01em] placeholder:text-[color:var(--cmdk-muted)] placeholder:opacity-100",
-  esc: "flex-none min-w-11 min-h-11 px-1.5 border-0 bg-transparent text-[color:var(--cmdk-muted)] [font:500_12px/1_var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] cursor-pointer rounded-[10px] hover:text-[color:var(--cmdk-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]",
+    "flex-1 min-w-0 min-h-11 p-0 border-0 outline-none bg-transparent text-[color:var(--cmdk-fg)] [font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[19px] tracking-[-0.01em] placeholder:text-[color:var(--cmdk-muted)] placeholder:opacity-100",
+  esc: "flex-none min-w-11 min-h-11 px-1.5 border-0 bg-transparent text-[color:var(--cmdk-muted)] [font:500_13px/1_var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] cursor-pointer rounded-[10px] hover:text-[color:var(--cmdk-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]",
   scroller:
     "relative flex-[1_1_auto] min-h-0 overflow-y-auto overscroll-contain p-2 [scrollbar-width:thin]",
   marker:
-    "absolute top-0 left-2 right-2 h-0 opacity-0 rounded-xl bg-[color-mix(in_oklab,var(--cmdk-accent)_15%,var(--cmdk-bg))] pointer-events-none [transition:transform_.26s_cubic-bezier(.2,.9,.2,1),height_.26s_cubic-bezier(.2,.9,.2,1)] motion-reduce:[transition:none] forced-colors:hidden before:content-[''] before:absolute before:left-0 before:top-3 before:bottom-3 before:w-[3px] before:rounded-[3px] before:bg-[color:var(--cmdk-accent)]",
-  page: "[transition:opacity_.2s_ease,transform_.2s_cubic-bezier(.2,.9,.2,1)] starting:opacity-0 data-[dir=fwd]:starting:[transform:translateX(14px)] data-[dir=back]:starting:[transform:translateX(-14px)] motion-reduce:[transition:none] motion-reduce:starting:[transform:none]",
+    "absolute top-0 left-2 right-2 h-0 opacity-0 rounded-[10px] bg-[color-mix(in_oklab,var(--cmdk-accent)_15%,var(--cmdk-bg))] pointer-events-none [transition:transform_.26s_cubic-bezier(0.2,0.8,0.2,1),height_.26s_cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:[transition:none] forced-colors:hidden before:content-[''] before:absolute before:left-0 before:top-3 before:bottom-3 before:w-[3px] before:rounded-[3px] before:bg-[color:var(--cmdk-accent)]",
+  page: "[transition:opacity_.2s_ease,transform_.2s_cubic-bezier(0.2,0.8,0.2,1)] starting:opacity-0 data-[dir=fwd]:starting:[transform:translateX(14px)] data-[dir=back]:starting:[transform:translateX(-14px)] motion-reduce:[transition:none] motion-reduce:starting:[transform:none]",
   list: "relative",
   group: "[&+&]:mt-1.5",
   heading:
-    "pt-2.5 px-3.5 pb-1.5 text-[color:var(--cmdk-muted)] [font:600_11px/1.2_var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] tracking-[0.14em] uppercase",
+    "pt-2.5 px-3.5 pb-1.5 text-[color:var(--cmdk-muted)] [font:600_13px/1.2_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] ",
   option:
-    "group flex items-center gap-3 min-h-12 py-2 pr-3 pl-4 rounded-xl cursor-pointer select-none [-webkit-tap-highlight-color:transparent] aria-disabled:cursor-not-allowed forced-colors:aria-selected:[forced-color-adjust:none] forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:text-[HighlightText] forced-colors:aria-disabled:text-[GrayText]",
-  icon: "grid place-items-center flex-none size-8 rounded-[9px] bg-[color:var(--cmdk-soft)] text-[color:var(--cmdk-muted)] [transition:color_.2s_ease] motion-reduce:[transition:none] group-aria-selected:text-[color:var(--cmdk-fg)] group-aria-disabled:line-through group-aria-disabled:decoration-1 group-aria-disabled:text-[color:var(--cmdk-muted)] forced-colors:group-aria-selected:bg-[Highlight] forced-colors:group-aria-selected:text-[HighlightText]",
+    "group flex items-center gap-3 min-h-12 py-2 pr-3 pl-4 rounded-[10px] cursor-pointer select-none [-webkit-tap-highlight-color:transparent] aria-disabled:cursor-not-allowed forced-colors:aria-selected:[forced-color-adjust:none] forced-colors:aria-selected:bg-[Highlight] forced-colors:aria-selected:text-[HighlightText] forced-colors:aria-disabled:text-[GrayText]",
+  icon: "grid place-items-center flex-none size-8 rounded-[10px] bg-[color:var(--cmdk-soft)] text-[color:var(--cmdk-muted)] [transition:color_.2s_ease] motion-reduce:[transition:none] group-aria-selected:text-[color:var(--cmdk-fg)] group-aria-disabled:line-through group-aria-disabled:decoration-1 group-aria-disabled:text-[color:var(--cmdk-muted)] forced-colors:group-aria-selected:bg-[Highlight] forced-colors:group-aria-selected:text-[HighlightText]",
   text: "flex flex-col gap-0.5 flex-1 min-w-0",
   label:
     "text-[15px] leading-[1.35] [overflow-wrap:anywhere] group-aria-disabled:line-through group-aria-disabled:decoration-1 group-aria-disabled:text-[color:var(--cmdk-muted)]",
@@ -115,7 +207,7 @@ const C = {
   empty:
     "grid gap-1 justify-items-center pt-10 px-4 pb-11 text-[color:var(--cmdk-muted)] text-[14px] text-center [overflow-wrap:anywhere]",
   emptyTitle: "text-[color:var(--cmdk-fg)] text-[16px] font-semibold",
-  foot: "flex flex-wrap items-center gap-x-[18px] gap-y-2 py-2.5 px-4 border-t border-[color:var(--cmdk-border)] text-[color:var(--cmdk-muted)] text-[12px]",
+  foot: "flex flex-wrap items-center gap-x-[18px] gap-y-2 py-2.5 px-4 border-t border-[color:var(--cmdk-border)] text-[color:var(--cmdk-muted)] text-[13px]",
   footItem: "inline-flex items-center gap-1 @max-[440px]:hidden",
   count: "inline-flex items-center gap-1 ml-auto tabular-nums",
   sr: "sr-only",
@@ -333,7 +425,7 @@ export default function CommandPalette({
   emptyText = "No results",
   closeOnSelect = true,
   theme = "dark",
-  accent = "#E8552F",
+  accent = '#FF5A1F',
   decoration = "default",
   className = "",
 }: CommandPaletteProps) {
@@ -559,7 +651,7 @@ export default function CommandPalette({
         {parent && (
           <div className={C.crumbs}>
             {stack.length > 1 && (
-              <button
+              <button data-m="key"
                 type="button"
                 className={C.crumbRoot}
                 onClick={() => goToDepth(0)}
@@ -606,7 +698,7 @@ export default function CommandPalette({
           onKeyDown={onKeyDown}
         />
         {!inline && (
-          <button
+          <button data-m="key"
             type="button"
             className={C.esc}
             onClick={() => change(false)}
@@ -648,7 +740,7 @@ export default function CommandPalette({
                     {g.matches.map((m) => {
                       const i = flat.indexOf(m);
                       return (
-                        <div
+                        <div data-m="wheel"
                           key={m.item.id}
                           id={optionId(i)}
                           role="option"
@@ -681,7 +773,7 @@ export default function CommandPalette({
                                 {", shortcut " + m.item.shortcut.join(" ")}
                               </span>
                               {m.item.shortcut.map((k, ki) => (
-                                <kbd
+                                <kbd data-m="cap"
                                   key={ki}
                                   className={C.kbd + " " + C.kbdMin}
                                   aria-hidden="true"
@@ -714,14 +806,14 @@ export default function CommandPalette({
       </div>
       <div className={C.foot} aria-hidden="true">
         <span className={C.footItem}>
-          <kbd className={C.kbd + " " + C.kbdMin}>↑</kbd>
-          <kbd className={C.kbd + " " + C.kbdMin}>↓</kbd> move
+          <kbd data-m="cap" className={C.kbd + " " + C.kbdMin}>↑</kbd>
+          <kbd data-m="cap" className={C.kbd + " " + C.kbdMin}>↓</kbd> move
         </span>
         <span className={C.footItem}>
-          <kbd className={C.kbd + " " + C.kbdMin}>↵</kbd> open
+          <kbd data-m="cap" className={C.kbd + " " + C.kbdMin}>↵</kbd> open
         </span>
         <span className={C.footItem}>
-          <kbd className={C.kbd + " " + C.kbdMin}>Esc</kbd>{" "}
+          <kbd data-m="cap" className={C.kbd + " " + C.kbdMin}>Esc</kbd>{" "}
           {query || inline ? "clear" : stack.length ? "back" : "close"}
         </span>
         <span className={C.count}>
@@ -740,16 +832,16 @@ export default function CommandPalette({
 
   if (inline) {
     return (
-      <div className={C.root + " " + C.inline} data-theme={theme} style={vars}>
+      <div data-mech="command-palette" className={C.root + " " + C.inline} data-theme={theme} style={vars}>
         {panel}
-      </div>
+      <style>{mech}</style></div>
     );
   }
 
   return (
     <>
       {trigger != null && (
-        <button
+        <button data-m="key" data-mech="command-palette"
           type="button"
           className={C.root + " " + C.trigger + " " + className}
           data-theme={theme}
@@ -767,13 +859,13 @@ export default function CommandPalette({
           </span>
           <span className={C.triggerLabel}>{trigger}</span>
           {shortcut && (
-            <kbd className={C.kbd + " " + C.triggerKeys} aria-hidden="true">
+            <kbd data-m="cap" className={C.kbd + " " + C.triggerKeys} aria-hidden="true">
               {keys}
             </kbd>
           )}
-        </button>
+        <style>{mech}</style></button>
       )}
-      <dialog
+      <dialog data-mech="command-palette"
         ref={dialogRef}
         className={C.root + " " + C.dialog}
         data-theme={theme}
@@ -804,7 +896,7 @@ export default function CommandPalette({
         }}
       >
         {visible && panel}
-      </dialog>
+      <style>{mech}</style></dialog>
     </>
   );
 }

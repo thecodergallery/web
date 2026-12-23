@@ -128,7 +128,7 @@ export default function KanbanBoard({
   note,
   listHeight = 460,
   theme = 'dark',
-  accent = '#93C79C',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: KanbanBoardProps) {
@@ -510,7 +510,7 @@ export default function KanbanBoard({
   const placeholder = <li key="__ph" className="cg-kanban__ph" aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />;
 
   return (
-    <div ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
+    <div data-mech="kanban-board" ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
       <div className="cg-kanban__head">
         <p className="cg-kanban__title" id={uid + '-title'}>
           {boardTitle}
@@ -532,7 +532,7 @@ export default function KanbanBoard({
             if (!dragged && k === here) items.push(placeholder);
             items.push(
               <li key={card.id} className="cg-kanban__item" data-kb-item={dragged ? undefined : ''} data-gone={dragged ? '' : undefined}>
-                <button
+                <button data-m="slab"
                   ref={(el) => {
                     if (el) cards.current.set(card.id, el);
                     else cards.current.delete(card.id);
@@ -557,7 +557,7 @@ export default function KanbanBoard({
                   <span className="cg-kanban__body">
                     <span className="cg-kanban__card-title">{card.title}</span>
                     {showNotes && card.note && <span className="cg-kanban__card-note">{card.note}</span>}
-                    {showTags && card.tag && <span className="cg-kanban__tag">{card.tag}</span>}
+                    {showTags && card.tag && <span data-m="cap" className="cg-kanban__tag">{card.tag}</span>}
                   </span>
                 </button>
               </li>,
@@ -567,7 +567,7 @@ export default function KanbanBoard({
           if (here >= 0 && here >= k) items.push(placeholder);
           const count = counted[c]?.cards.length ?? 0;
           return (
-            <section key={col.id} className="cg-kanban__col" data-kb-col={c} aria-labelledby={uid + '-c' + c + ' ' + uid + '-n' + c}>
+            <section data-m="well" key={col.id} className="cg-kanban__col" data-kb-col={c} aria-labelledby={uid + '-c' + c + ' ' + uid + '-n' + c}>
               <div className="cg-kanban__col-head">
                 <span className="cg-kanban__col-title" id={uid + '-c' + c}>
                   {col.title}
@@ -597,14 +597,14 @@ export default function KanbanBoard({
       </div>
       {ghost && (
         <div ref={ghostRef} className="cg-kanban__ghost" aria-hidden="true" style={{ width: ghost.w }}>
-          <span className="cg-kanban__card" data-ghost="">
+          <span data-m="slab" className="cg-kanban__card" data-ghost="">
             <span className="cg-kanban__grip">
               <Grip />
             </span>
             <span className="cg-kanban__body">
               <span className="cg-kanban__card-title">{ghost.card.title}</span>
               {showNotes && ghost.card.note && <span className="cg-kanban__card-note">{ghost.card.note}</span>}
-              {showTags && ghost.card.tag && <span className="cg-kanban__tag">{ghost.card.tag}</span>}
+              {showTags && ghost.card.tag && <span data-m="cap" className="cg-kanban__tag">{ghost.card.tag}</span>}
             </span>
           </span>
         </div>

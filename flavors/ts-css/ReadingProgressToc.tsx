@@ -1,6 +1,47 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import './ReadingProgressToc.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export interface TocSection {
   /** Stable key for the section's anchor (#…-key). Made from the heading when left out. */
   key?: string;
@@ -141,8 +182,8 @@ export default function ReadingProgressToc({
   stickyTop = 16,
   emptyText = 'Nothing to read here yet.',
   theme = 'dark',
-  accent = '#D6A33A',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: ReadingProgressTocProps) {
   const uid = useId();
@@ -288,12 +329,12 @@ export default function ReadingProgressToc({
   const now = sections[current];
 
   return (
-    <div ref={rootRef} className={'cg-rpt ' + className} data-theme={theme} data-decoration={decoration} data-progress={progress} style={vars}>
+    <div data-mech="reading-progress-toc" ref={rootRef} className={'cg-rpt ' + className} data-theme={theme} data-decoration={decoration} data-progress={progress} style={vars}>
       {decoration !== 'none' && <div className="cg-rpt__deco" aria-hidden="true" />}
       <div className="cg-rpt__layout" data-empty={n === 0 || undefined}>
         {n > 0 && (
           <nav className="cg-rpt__toc" aria-labelledby={tocHeadId + ' ' + titleId} data-open={open || undefined} onKeyDown={onNavKey}>
-            <button ref={toggleRef} type="button" className="cg-rpt__toggle" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((o) => !o)}>
+            <button data-m="key" ref={toggleRef} type="button" className="cg-rpt__toggle" aria-expanded={open} aria-controls={listId} onClick={() => setOpen((o) => !o)}>
               <span className="cg-rpt__toggle-text">
                 <span className="cg-rpt__toggle-label">{tocTitle}</span>
                 <span className="cg-rpt__toggle-now">{now ? now.label ?? now.heading : ''}</span>
@@ -304,7 +345,7 @@ export default function ReadingProgressToc({
               <svg className="cg-rpt__chev" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <path d="m5 8 5 5 5-5" />
               </svg>
-              <span className="cg-rpt__bar" aria-hidden="true">
+              <span data-m="gauge" className="cg-rpt__bar" aria-hidden="true">
                 <span className="cg-rpt__fill" />
               </span>
             </button>
@@ -320,20 +361,18 @@ export default function ReadingProgressToc({
                       <circle className="cg-rpt__ring-arc" cx="22" cy="22" r="18" pathLength={100} />
                     </svg>
                   )}
-                  <span ref={pctRef} className="cg-rpt__pct">
-                    0%
-                  </span>
+                  <span ref={pctRef} className="cg-rpt__pct"><MechDrum text={String("0%")} /></span>
                 </span>
               </div>
               {progress === 'bar' && (
-                <span className="cg-rpt__bar cg-rpt__bar--wide" aria-hidden="true">
+                <span data-m="gauge" className="cg-rpt__bar cg-rpt__bar--wide" aria-hidden="true">
                   <span className="cg-rpt__fill" />
                 </span>
               )}
               <ol ref={listRef} className="cg-rpt__list">
                 {sections.map((s, i) => (
                   <li key={ids[i]} className="cg-rpt__item" data-state={i < current ? 'read' : i === current ? 'active' : undefined}>
-                    <a
+                    <a data-m="row"
                       className="cg-rpt__link"
                       href={'#' + ids[i]}
                       aria-current={i === current ? 'location' : undefined}
@@ -343,7 +382,7 @@ export default function ReadingProgressToc({
                         setActive(i);
                       }}
                     >
-                      <span className="cg-rpt__num" aria-hidden="true">
+                      <span data-m="cap" className="cg-rpt__num" aria-hidden="true">
                         {pad2(i + 1)}
                       </span>
                       <span className="cg-rpt__label">{s.label ?? s.heading}</span>

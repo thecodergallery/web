@@ -43,10 +43,10 @@ export interface NewsletterSignupProps {
 }
 
 const FACES = [
-  ['AK', '#D98E6E'],
-  ['JM', '#8FA3B8'],
-  ['SR', '#D9C27A'],
-  ['LT', '#A99BC4'],
+  ['AK', '#c9c9cc'],
+  ['JM', '#a9a9b0'],
+  ['SR', '#e4e4e2'],
+  ['LT', '#8f8f98'],
 ] as const;
 const valid = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 
@@ -67,8 +67,8 @@ export default function NewsletterSignup({
   successTitle = "You're in.",
   successText = 'Check your inbox and confirm your address to get Thursday’s issue.',
   onSubscribe,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#FFAC57',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }: NewsletterSignupProps) {
   const id = useId();
@@ -100,16 +100,16 @@ export default function NewsletterSignup({
     status === 'invalid' ? 'That address doesn’t look right.' : status === 'error' ? 'Something went wrong. Please try again.' : note;
 
   return (
-    <section className={`newsletter-signup ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="newsletter-signup" className={`newsletter-signup ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="newsletter-signup__inner">
         <div className="newsletter-signup__card">
           <div className="newsletter-signup__main">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__eyebrow">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="newsletter-signup__title">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__eyebrow">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="newsletter-signup__title">{title}</h2>
             {text && <p className="newsletter-signup__text">{text}</p>}
 
             {status === 'done' ? (
-              <div className="newsletter-signup__done" role="status">
+              <div data-m="flap" className="newsletter-signup__done" role="status">
                 <svg className="newsletter-signup__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                   <circle cx="26" cy="26" r="24" />
                   <path d="M15 27l7 7 15-15" />
@@ -121,11 +121,11 @@ export default function NewsletterSignup({
               </div>
             ) : (
               <form className="newsletter-signup__form" onSubmit={submit} noValidate>
-                <div className="newsletter-signup__field" data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined} data-bad={status === 'invalid' || status === 'error' || undefined}>
+                <div data-m="well" className="newsletter-signup__field" data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined} data-bad={status === 'invalid' || status === 'error' || undefined}>
                   <label className="newsletter-signup__sr" htmlFor={`${id}-email`}>
                     Email address
                   </label>
-                  <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <input style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                     id={`${id}-email`}
                     className="newsletter-signup__input"
                     type="email"
@@ -139,7 +139,7 @@ export default function NewsletterSignup({
                       if (status === 'invalid' || status === 'error') setStatus('idle');
                     }}
                   />
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__button" type="submit" data-sending={status === 'sending' || undefined}>
+                  <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__button" type="submit" data-sending={status === 'sending' || undefined}>
                     <span className="newsletter-signup__button-label">{status === 'sending' ? 'Sending' : buttonLabel}</span>
                     <svg className="newsletter-signup__plane" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z" />
@@ -173,16 +173,16 @@ export default function NewsletterSignup({
 
           {issues.length > 0 && (
             <div className="newsletter-signup__issues">
-              <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__issues-label">{issuesLabel}</p>
+              <p style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__issues-label">{issuesLabel}</p>
               <ul className="newsletter-signup__list">
                 {issues.map((it, i) => (
                   <li key={i} className="newsletter-signup__issue">
-                    <a className="newsletter-signup__issue-link" href={it.href ?? '#'}>
-                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="newsletter-signup__issue-meta">
+                    <a data-m="row" className="newsletter-signup__issue-link" href={it.href ?? '#'}>
+                      <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__issue-meta">
                         <span>{it.number}</span>
                         {it.date && <span>{it.date}</span>}
                       </span>
-                      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="newsletter-signup__issue-title">{it.title}</span>
+                      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="newsletter-signup__issue-title">{it.title}</span>
                       <span className="newsletter-signup__issue-arrow" aria-hidden="true">
                         →
                       </span>

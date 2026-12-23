@@ -78,7 +78,7 @@ export default function Sidebar({
   theme = 'dark',
   mode = 'auto',
   workspaceName = 'Forma Studio',
-  radius = 18,
+  radius = 16,
   inboxCount = 8,
   taskCount = 3,
   showCounts = true,
@@ -89,7 +89,7 @@ export default function Sidebar({
   onWidthChange = undefined,
   onModeChange = undefined,
   width = 272,
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   items = sample,
   workspaces = [workspaceName.trim() || 'Workspace', 'North Labs', 'Personal'],
   account = 'Alex Morgan',
@@ -231,7 +231,7 @@ export default function Sidebar({
           if (!e.currentTarget.contains(e.relatedTarget)) peek('');
         }}
       >
-        <button
+        <button data-m="row"
           type="button"
           className="cgs-row"
           aria-label={item.label}
@@ -286,7 +286,7 @@ export default function Sidebar({
           >
             <div style={{ padding: '10px 8px' }}>{item.label}</div>
             {children.map((p) => (
-              <button type="button" className="cgs-row" key={p} onClick={() => navigate(p)}>
+              <button data-m="row" type="button" className="cgs-row" key={p} onClick={() => navigate(p)}>
                 {p}
               </button>
             ))}
@@ -295,7 +295,7 @@ export default function Sidebar({
         {!small && group && (open || query) && (
           <div style={{ marginLeft: 21, borderLeft: '1px solid ' + line, paddingLeft: 9 }}>
             {filtered.map((p) => (
-              <button
+              <button data-m="row"
                 type="button"
                 key={p}
                 className="cgs-row"
@@ -322,14 +322,14 @@ export default function Sidebar({
   );
   function section(text: string) {
     return (
-      <div style={{ height: 34, display: 'flex', alignItems: 'center', padding: '0 12px', color: muted, fontSize: 12 }}>
+      <div style={{ height: 34, display: 'flex', alignItems: 'center', padding: '0 12px', color: muted, fontSize: 13 }}>
         {small ? <span style={{ width: 18, borderTop: '1px solid ' + line }} /> : text}
       </div>
     );
   }
   const button: CSSProperties = { width: 30, padding: 6, height: 30, flexShrink: 0 };
   const handle = (
-    <button
+    <button data-m="row"
       type="button"
       className="cgs-row"
       ref={toggle}
@@ -345,10 +345,10 @@ export default function Sidebar({
     requestAnimationFrame(() => toggle.current?.focus());
   };
   return (
-    <div
+    <div data-mech="sidebar" data-theme={theme}
       ref={root}
       className={'cgs-root ' + className}
-      style={{ '--cgs-fill': fill, color: fg } as CSSProperties}
+      style={{ ['--m-accent-prop' as string]: accent,  '--cgs-fill': fill, color: fg } as CSSProperties}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           if (menu || searching || hover) {
@@ -369,7 +369,7 @@ export default function Sidebar({
       }}
     >
       {phone && !opened ? (
-        <button
+        <button data-m="row"
           ref={menuButton}
           type="button"
           className="cgs-row"
@@ -414,7 +414,7 @@ export default function Sidebar({
           }}
         >
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4 }} data-popup="">
-            <button
+            <button data-m="row"
               type="button"
               className="cgs-row"
               style={{ paddingLeft: 8, flex: 1, minWidth: 0 }}
@@ -432,9 +432,9 @@ export default function Sidebar({
             </button>
             {!small && handle}
             {menu === 'workspace' && (
-              <div className="cgs-menu" style={{ background: bg, borderColor: line, top: 43 }}>
+              <div data-m="hatch" className="cgs-menu" style={{ background: bg, borderColor: line, top: 43 }}>
                 {workspaces.map((w) => (
-                  <button
+                  <button data-m="row"
                     type="button"
                     className="cgs-row"
                     key={w}
@@ -477,7 +477,7 @@ export default function Sidebar({
                     padding: 0,
                   }}
                 />
-                {!query && <kbd style={{ whiteSpace: 'nowrap', fontSize: 11 }}>Ctrl K</kbd>}
+                {!query && <kbd data-m="cap" style={{ whiteSpace: 'nowrap', fontSize: 13 }}>Ctrl K</kbd>}
               </div>
             )
           )}
@@ -492,7 +492,7 @@ export default function Sidebar({
               style={{ position: 'relative', borderTop: '1px solid ' + line, paddingTop: 7, marginTop: 5 }}
               data-popup=""
             >
-              <button
+              <button data-m="row"
                 type="button"
                 className="cgs-row"
                 style={{ paddingLeft: 8, overflow: 'hidden' }}
@@ -504,7 +504,7 @@ export default function Sidebar({
                   style={{
                     ...chip,
                     borderRadius: '50%',
-                    fontSize: 11,
+                    fontSize: 13,
                     background: light ? '#f2f2f2' : '#1c1c1c',
                     color: light ? '#525252' : '#a3a3a3',
                   }}
@@ -523,9 +523,9 @@ export default function Sidebar({
                 )}
               </button>
               {menu === 'account' && (
-                <div className="cgs-menu" style={{ background: bg, borderColor: line, bottom: 42 }}>
+                <div data-m="hatch" className="cgs-menu" style={{ background: bg, borderColor: line, bottom: 42 }}>
                   {['Profile', 'Preferences'].map((p) => (
-                    <button type="button" key={p} className="cgs-row" onClick={() => navigate(p)}>
+                    <button data-m="row" type="button" key={p} className="cgs-row" onClick={() => navigate(p)}>
                       {p}
                     </button>
                   ))}
@@ -534,7 +534,7 @@ export default function Sidebar({
             </div>
           )}
           {resizable && !phone && (
-            <div
+            <div data-m="grip"
               role="separator"
               aria-label="Resize sidebar"
               aria-orientation="vertical"

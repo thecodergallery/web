@@ -18,13 +18,13 @@ export interface SplitTextProps {
 }
 
 const HIDDEN = {
-  bottom: 'opacity-0 [transform:translateY(0.6em)]',
-  top: 'opacity-0 [transform:translateY(-0.6em)]',
+  bottom: 'opacity-0 [transform:perspective(5em)_rotateX(-90deg)] origin-top',
+  top: 'opacity-0 [transform:perspective(5em)_rotateX(90deg)] origin-bottom',
   blur: 'opacity-0 [filter:blur(10px)] [transform:scale(1.15)]',
 };
 const SHOWN = 'opacity-100 [filter:none] [transform:none]';
 const PIECE =
-  'inline-block [transition-property:opacity,transform,filter] [transition-timing-function:cubic-bezier(0.2,0.65,0.3,1)] [will-change:opacity,transform] motion-reduce:opacity-100 motion-reduce:[filter:none] motion-reduce:[transform:none] motion-reduce:[transition:none]';
+  'inline-block [transition-property:opacity,transform,filter] [transition-timing-function:cubic-bezier(0.3,1.5,0.5,1)] [will-change:opacity,transform] motion-reduce:opacity-100 motion-reduce:[filter:none] motion-reduce:[transform:none] motion-reduce:[transition:none]';
 
 export default function SplitText({
   text = 'Hello, CoderGallery!',
@@ -69,7 +69,7 @@ export default function SplitText({
   const words = text.split(' ');
 
   return (
-    <Tag ref={ref} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`m-0 ${className}`}>
+    <Tag ref={ref} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`m-0 ${className}`}>
       <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{text}</span>
       {words.map((word, w) => (
         <span key={w} aria-hidden="true">

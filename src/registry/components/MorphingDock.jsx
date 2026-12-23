@@ -28,7 +28,7 @@ function glyph(i) {
 }
 export default function MorphingDock({
   items = undefined,
-  accent = '#3478f6',
+  accent = '#FF5A1F',
   duration = 360,
   closeOutside = true,
   theme = 'dark',
@@ -101,6 +101,7 @@ export default function MorphingDock({
             {seconds === 0 ? 'Session complete' : running ? 'In focus' : 'Focus session'}
           </span>
           <progress
+            data-m="gauge"
             aria-label="Time elapsed"
             max={1500}
             value={1500 - seconds}
@@ -108,6 +109,7 @@ export default function MorphingDock({
           />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-evenly' }}>
             <button
+              data-m="key"
               type="button"
               className="mdk-tool"
               aria-label="Reset timer"
@@ -119,6 +121,7 @@ export default function MorphingDock({
               ↺
             </button>
             <button
+              data-m="key"
               type="button"
               className="mdk-tool"
               style={{ background: 'white', color: '#111' }}
@@ -131,6 +134,7 @@ export default function MorphingDock({
               {running && seconds ? 'Ⅱ' : '▶'}
             </button>
             <button
+              data-m="key"
               type="button"
               className="mdk-tool"
               aria-label="Skip one minute"
@@ -277,15 +281,19 @@ export default function MorphingDock({
   }
   return (
     <div
+      data-mech="morphing-dock"
+      data-theme={theme}
       ref={root}
       className={'mdk-shell ' + className}
       style={{
+        ['--m-accent-prop']: accent,
         ...(light ? { background: '#fff', color: '#1c2026', borderColor: '#d9dce1', colorScheme: 'light' } : {}),
         width: active?.width ?? (active ? 320 : tools.length * 56 + 10),
         transitionDuration: duration + 'ms',
       }}
     >
       <div
+        data-m="drop"
         id={id}
         role="region"
         aria-label={active?.label}
@@ -311,6 +319,7 @@ export default function MorphingDock({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <strong style={{ fontSize: 18 }}>{active.label}</strong>
               <button
+                data-m="key"
                 type="button"
                 className="mdk-close"
                 style={{ color: 'inherit', background: light && (items || index !== 0) ? '#e3e6eb' : '#ffffff15' }}
@@ -327,6 +336,7 @@ export default function MorphingDock({
       <div className="mdk-bar" style={{ paddingTop: active ? 2 : 8 }}>
         {tools.map((item, i) => (
           <button
+            data-m="key"
             key={i}
             type="button"
             aria-label={item.label}

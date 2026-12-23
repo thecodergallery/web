@@ -1,7 +1,104 @@
 import { useId, useEffect, useState } from 'react';
 
-const STYLES = `[data-locations-hours]{--lh-bg:var(--cg-bg, #121210);--lh-fg:var(--cg-fg, #ece8df);--lh-muted:var(--cg-muted, rgba(236,232,223,0.62));--lh-line:var(--cg-border, rgba(236,232,223,0.14));--lh-card:var(--cg-card, #1b1b18);--lh-land:#1d1d1a;--lh-street:rgba(236,232,223,0.07);--lh-road:rgba(236,232,223,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:var(--cg-ink, #121210)}
-[data-locations-hours][data-theme='light']{--lh-bg:var(--cg-bg, #ebf7ed);--lh-fg:var(--cg-fg, #184028);--lh-muted:var(--cg-muted, rgba(18,18,16,0.62));--lh-line:var(--cg-border, rgba(18,18,16,0.12));--lh-card:var(--cg-card, #ffffff);--lh-land:#ebe6db;--lh-street:rgba(18,18,16,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='locations-hours'] {
+  --m-a: var(--lh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='locations-hours'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+[data-mech='locations-hours'] [data-m~='key'][aria-selected='true'] span {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-locations-hours]{--lh-bg:var(--cg-bg, #0b0b0c);--lh-fg:var(--cg-fg, #f4f4f5);--lh-muted:var(--cg-muted, #a3a3ab);--lh-line:var(--cg-border, #2f2f35);--lh-card:var(--cg-card, #232328);--lh-land:#1d1d1a;--lh-street:rgba(244, 244, 245,0.07);--lh-road:rgba(244, 244, 245,0.16);--lh-park:rgba(140,170,120,0.14);--lh-water:rgba(120,160,200,0.2);--lh-ink:var(--cg-on-accent,oklch(from_var(--lh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
+[data-locations-hours][data-theme='light']{--lh-bg:var(--cg-bg, #f0f0ef);--lh-fg:var(--cg-fg, #101011);--lh-muted:var(--cg-muted, #57575c);--lh-line:var(--cg-border, #d2d2d1);--lh-card:var(--cg-card, #ffffff);--lh-land:#ebe6db;--lh-street:rgba(16,16,17,0.06);--lh-road:rgba(255,255,255,0.95);--lh-park:rgba(120,160,100,0.22);--lh-water:rgba(110,160,205,0.32)}
 [data-lh-pin][data-on] [data-lh-marker]{fill:var(--lh-accent);stroke:var(--lh-ink)}
 [data-lh-pin][data-on] [data-lh-dot]{fill:var(--lh-ink)}
 [data-lh-pin]:hover [data-lh-marker]{stroke:var(--lh-fg)}
@@ -107,8 +204,8 @@ export default function LocationsHours({
   openLabel = 'Open now',
   closedLabel = 'Closed',
   twelveHour = false,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#92D4B0',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }) {
   const id = useId();
@@ -136,10 +233,14 @@ export default function LocationsHours({
 
   return (
     <section
+      data-mech="locations-hours"
       data-locations-hours=""
       className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lh-accent': `var(--cg-accent, ${accent})` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--lh-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
@@ -147,13 +248,16 @@ export default function LocationsHours({
           {eyebrow && (
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lh-muted)]"
+              className="[font-size:13px] text-[color:var(--lh-muted)]"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
             className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
           >
             {title}
@@ -168,7 +272,7 @@ export default function LocationsHours({
         <div data-lh-layout="" className="grid gap-[18px]">
           <div
             data-lh-map=""
-            className="relative aspect-[4/3] [border:1px_solid_var(--lh-line)] rounded-[24px] bg-[var(--lh-land)] overflow-hidden"
+            className="relative aspect-[4/3] [border:1px_solid_var(--lh-line)] rounded-[16px] bg-[var(--lh-land)] overflow-hidden"
           >
             <svg
               className="absolute inset-0 block w-full h-full"
@@ -240,7 +344,7 @@ export default function LocationsHours({
                       <circle data-lh-dot="" className="[fill:var(--lh-muted)]" cy="-17" r="3.6" />
                       {on && (
                         <text
-                          className="[fill:var(--lh-fg)] [font-size:11px] font-semibold [paint-order:stroke] [stroke:var(--lh-land)] [stroke-width:4px] [stroke-linejoin:round] motion-reduce:animate-none [animation:lh-in_0.5s_0.5s_both]"
+                          className="[fill:var(--lh-fg)] [font-size:13px] font-semibold [paint-order:stroke] [stroke:var(--lh-land)] [stroke-width:4px] [stroke-linejoin:round] motion-reduce:animate-none [animation:lh-in_0.5s_0.5s_both]"
                           y="-34"
                           textAnchor="middle"
                         >
@@ -286,7 +390,10 @@ export default function LocationsHours({
               >
                 {locations.map((l, i) => (
                   <button
-                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    data-m="key"
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
                     key={l.name}
                     type="button"
                     role="tab"
@@ -299,14 +406,15 @@ export default function LocationsHours({
                     onClick={() => setSel(i)}
                   >
                     <span className="[font-size:15px] font-semibold whitespace-nowrap">{l.name}</span>
-                    {l.area && <span className="[font-size:12px] opacity-[0.65] whitespace-nowrap">{l.area}</span>}
+                    {l.area && <span className="[font-size:13px] opacity-[0.65] whitespace-nowrap">{l.area}</span>}
                   </button>
                 ))}
               </div>
             )}
 
             <div
-              className="flex flex-col p-[clamp(22px,3cqi,32px)] [border:1px_solid_var(--lh-line)] rounded-[24px] bg-[var(--lh-card)] motion-reduce:animate-none [animation:lh-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_both]"
+              data-m="flap"
+              className="flex flex-col p-[clamp(22px,3cqi,32px)] [border:1px_solid_var(--lh-line)] rounded-[16px] bg-[var(--lh-card)] motion-reduce:animate-none [animation:lh-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_both]"
               key={sel}
               role="tabpanel"
               id={id + '-panel'}
@@ -314,14 +422,22 @@ export default function LocationsHours({
             >
               <div
                 data-lh-status=""
-                className="inline-flex items-center gap-[10px] self-start p-[7px_12px] rounded-full bg-[var(--lh-street)] text-[color:var(--lh-muted)] [font-size:13px]"
+                className="inline-flex items-center gap-[10px] self-start p-[7px_12px] rounded-[10px] bg-[var(--lh-street)] text-[color:var(--lh-muted)] [font-size:13px]"
                 data-open={st?.open || undefined}
               >
-                <span data-lh-led="" className="w-[8px] h-[8px] rounded-full bg-[var(--lh-muted)]" aria-hidden="true" />
+                <span
+                  data-m="lamp"
+                  data-lh-led=""
+                  className="w-[8px] h-[8px] rounded-full bg-[var(--lh-muted)]"
+                  aria-hidden="true"
+                />
                 {st ? st.text : 'Opening hours'}
               </div>
               <h3
-                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                style={{
+                  fontFamily:
+                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                }}
                 className="m-[18px_0_0] [font-size:clamp(1.5rem,3cqi,2rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
               >
                 {loc.name}
@@ -378,7 +494,7 @@ export default function LocationsHours({
               <div className="flex flex-wrap items-center gap-[12px_18px] mt-[22px]">
                 <a
                   data-lh-button=""
-                  className="inline-flex items-center gap-[10px] h-[46px] p-[0_20px] rounded-full bg-[var(--lh-accent)] text-[color:var(--lh-ink)] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.6,0.5,1)]"
+                  className="inline-flex items-center gap-[10px] h-[46px] p-[0_20px] rounded-[10px] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.5,0.5,1)] bg-[var(--lh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--lh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--lh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--lh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--lh-accent),#000_48%)] active:[translate:0_3px]"
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`}
                   target="_blank"
                   rel="noreferrer"
@@ -392,6 +508,7 @@ export default function LocationsHours({
           </div>
         </div>
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

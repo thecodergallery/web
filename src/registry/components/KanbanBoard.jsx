@@ -91,7 +91,7 @@ export default function KanbanBoard({
   note,
   listHeight = 460,
   theme = 'dark',
-  accent = '#93C79C',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }) {
@@ -484,13 +484,18 @@ export default function KanbanBoard({
   const keyHeld = held?.mode === 'key' ? held.id : '';
   const boardTitle = title ?? (sample ? 'Sprint board' : 'Board');
   const noteText = note ?? (sample ? 'Sample cards' : '');
-  const vars = { '--kb-radius': Math.max(0, radius) + 'px', '--kb-accent-prop': accent, '--kb-list-h': Math.max(160, listHeight) + 'px' };
+  const vars = {
+    '--kb-radius': Math.max(0, radius) + 'px',
+    '--kb-accent-prop': accent,
+    '--kb-list-h': Math.max(160, listHeight) + 'px',
+  };
   const placeholder = (
     <li key="__ph" className="cg-kanban__ph" aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />
   );
 
   return (
     <div
+      data-mech="kanban-board"
       ref={rootRef}
       className={'cg-kanban ' + className}
       data-theme={theme}
@@ -525,6 +530,7 @@ export default function KanbanBoard({
                 data-gone={dragged ? '' : undefined}
               >
                 <button
+                  data-m="slab"
                   ref={(el) => {
                     if (el) cards.current.set(card.id, el);
                     else cards.current.delete(card.id);
@@ -549,7 +555,11 @@ export default function KanbanBoard({
                   <span className="cg-kanban__body">
                     <span className="cg-kanban__card-title">{card.title}</span>
                     {showNotes && card.note && <span className="cg-kanban__card-note">{card.note}</span>}
-                    {showTags && card.tag && <span className="cg-kanban__tag">{card.tag}</span>}
+                    {showTags && card.tag && (
+                      <span data-m="cap" className="cg-kanban__tag">
+                        {card.tag}
+                      </span>
+                    )}
                   </span>
                 </button>
               </li>,
@@ -560,6 +570,7 @@ export default function KanbanBoard({
           const count = counted[c]?.cards.length ?? 0;
           return (
             <section
+              data-m="well"
               key={col.id}
               className="cg-kanban__col"
               data-kb-col={c}
@@ -594,14 +605,18 @@ export default function KanbanBoard({
       </div>
       {ghost && (
         <div ref={ghostRef} className="cg-kanban__ghost" aria-hidden="true" style={{ width: ghost.w }}>
-          <span className="cg-kanban__card" data-ghost="">
+          <span data-m="slab" className="cg-kanban__card" data-ghost="">
             <span className="cg-kanban__grip">
               <Grip />
             </span>
             <span className="cg-kanban__body">
               <span className="cg-kanban__card-title">{ghost.card.title}</span>
               {showNotes && ghost.card.note && <span className="cg-kanban__card-note">{ghost.card.note}</span>}
-              {showTags && ghost.card.tag && <span className="cg-kanban__tag">{ghost.card.tag}</span>}
+              {showTags && ghost.card.tag && (
+                <span data-m="cap" className="cg-kanban__tag">
+                  {ghost.card.tag}
+                </span>
+              )}
             </span>
           </span>
         </div>

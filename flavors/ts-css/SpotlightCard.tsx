@@ -32,12 +32,12 @@ export default function SpotlightCard({
   };
 
   return (
-    <div
+    <div data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}
       className={`spotlight-card ${className}`}
       {...rest}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', ...style, '--spot-color': `var(--cg-accent, ${spotlightColor})`, '--spot-size': `${size}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', ...style, '--spot-color': `var(--cg-accent, ${spotlightColor})`, '--spot-size': `${size}px` } as CSSProperties}
     >
       {children}
     </div>

@@ -40,8 +40,8 @@ const collection = [
   },
 ];
 export default function PassageGallery({
-  theme = 'light',
-  accent = '#e06b32',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Through the pass',
   depth = 320,
   size = 100,
@@ -156,6 +156,7 @@ export default function PassageGallery({
   if (!count) return null;
   return (
     <section
+      data-mech="passage-gallery"
       ref={root}
       className={'passage-gallery ' + className}
       data-theme={theme}
@@ -280,9 +281,7 @@ export default function PassageGallery({
                 type="button"
                 aria-label={'Show ' + item.title}
                 aria-pressed={i === active}
-                onClick={() =>
-                  step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))
-                }
+                onClick={() => step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))}
               >
                 {item.src ? <img alt="" src={item.src} /> : i + 1}
               </button>

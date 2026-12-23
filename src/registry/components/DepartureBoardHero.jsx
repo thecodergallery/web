@@ -13,7 +13,8 @@ function Flap({ target, stepMs }) {
     if (cur === target) return undefined;
     const id = setTimeout(() => {
       const i = CHARSET.indexOf(cur);
-      const jump = i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const jump =
+        i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       setPrev(cur);
       setCur(jump ? target : CHARSET[(i + 1) % CHARSET.length]);
       setN((x) => x + 1);
@@ -31,10 +32,16 @@ function Flap({ target, stepMs }) {
       </span>
       {n > 0 && (
         <>
-          <span key={`t${n}`} className="departure-hero__half departure-hero__half--top departure-hero__leaf departure-hero__leaf--top">
+          <span
+            key={`t${n}`}
+            className="departure-hero__half departure-hero__half--top departure-hero__leaf departure-hero__leaf--top"
+          >
             <span className="departure-hero__glyph">{prev}</span>
           </span>
-          <span key={`b${n}`} className="departure-hero__half departure-hero__half--bottom departure-hero__leaf departure-hero__leaf--bottom">
+          <span
+            key={`b${n}`}
+            className="departure-hero__half departure-hero__half--bottom departure-hero__leaf departure-hero__leaf--bottom"
+          >
             <span className="departure-hero__glyph">{cur}</span>
           </span>
         </>
@@ -64,9 +71,9 @@ export default function DepartureBoardHero({
   secondaryHref = '#',
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FFD553',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }) {
@@ -102,23 +109,40 @@ export default function DepartureBoardHero({
 
   return (
     <section
+      data-mech="departure-board-hero"
       ref={ref}
       className={`departure-hero ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--dh-accent': `var(--cg-accent, ${accent})`,
+        '--dh-h': height,
+        '--dh-step': `${stepMs}ms`,
+        '--dh-size': size,
+      }}
     >
       <div className="departure-hero__inner">
-        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="departure-hero__meta">
+        <div
+          style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+          className="departure-hero__meta"
+        >
           <span>{board}</span>
-          <i className="departure-hero__rule" aria-hidden="true" />
+          <i data-m="rail" className="departure-hero__rule" aria-hidden="true" />
           <span className="departure-hero__status">
-            <i className="departure-hero__dot" aria-hidden="true" />
+            <i data-m="lamp" className="departure-hero__dot" aria-hidden="true" />
             {status}
           </span>
           <span className="departure-hero__time">{time || '--:--'}</span>
         </div>
 
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="departure-hero__title">
+        <h1
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
+          className="departure-hero__title"
+        >
           <span className="departure-hero__lead">{lead}</span>
           <span className="departure-hero__sr" aria-live="polite">
             {word.toLowerCase()}
@@ -142,7 +166,7 @@ export default function DepartureBoardHero({
               </a>
             )}
             {secondaryLabel && (
-              <a className="departure-hero__btn departure-hero__btn--ghost" href={secondaryHref}>
+              <a data-m="key" className="departure-hero__btn departure-hero__btn--ghost" href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}

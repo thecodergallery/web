@@ -1,12 +1,12 @@
 /* WaitlistHero — particle hero. Colours: your props, then --cg-* theme variables, then the preset. */
 .cg-wl {
-  --wl-c1: var(--wl-c1-prop, var(--cg-accent, var(--wl-c1-preset, #d8e0ea)));
-  --wl-c2: var(--wl-c2-prop, var(--wl-c2-preset, #4fd2ff));
-  --wl-bg: var(--wl-bg-prop, var(--cg-bg, var(--wl-bg-preset, #05060a)));
-  --wl-on: var(--cg-accent-text, var(--wl-bg));
+  --wl-c1: var(--wl-c1-prop, var(--cg-accent, var(--wl-c1-preset, #ff5a1f)));
+  --wl-c2: var(--wl-c2-prop, var(--wl-c2-preset, #ffc400));
+  --wl-bg: var(--wl-bg-prop, var(--cg-bg, var(--wl-bg-preset, #0b0b0c)));
+  --wl-on: var(--cg-on-accent, oklch(from var(--wl-c1) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   --wl-focus: var(--cg-focus, var(--wl-c1));
-  --wl-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --wl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wl-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -17,22 +17,22 @@
   min-height: clamp(620px, 100svh, 940px);
   background: var(--wl-bg);
   color: var(--wl-fg);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
 .cg-wl[data-theme='dark'] {
-  --wl-fg: var(--cg-fg, #eef1f5);
-  --wl-muted: var(--cg-muted, #9aa3ae);
+  --wl-fg: var(--cg-fg, #f4f4f5);
+  --wl-muted: var(--cg-muted, #a3a3ab);
   --wl-line: color-mix(in oklab, var(--wl-fg) 16%, transparent);
   --wl-error: #ff8f85;
   --wl-glass: color-mix(in oklab, var(--wl-bg) 55%, transparent);
   --wl-shade: 0 22px 60px -26px rgb(0 0 0 / 0.85);
 }
 .cg-wl[data-theme='light'] {
-  --wl-fg: var(--cg-fg, #15171c);
-  --wl-muted: var(--cg-muted, #545b66);
+  --wl-fg: var(--cg-fg, #101011);
+  --wl-muted: var(--cg-muted, #57575c);
   --wl-line: color-mix(in oklab, var(--wl-fg) 18%, transparent);
   --wl-error: #b3261e;
   --wl-glass: color-mix(in oklab, var(--wl-bg) 62%, transparent);
@@ -116,8 +116,6 @@
   color: var(--wl-muted);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 .cg-wl__eyebrow::before {
   content: '';
@@ -125,12 +123,12 @@
   height: 6px;
   border-radius: 50%;
   background: var(--wl-c2);
-  box-shadow: 0 0 12px var(--wl-c2);
+  box-shadow: none;
 }
 .cg-wl__title {
   margin: 0.45em 0 0;
   max-width: 12ch;
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-size: clamp(2.05rem, 1.1rem + 4.3cqi, 4.75rem);
   font-weight: 600;
   line-height: 0.98;
@@ -150,7 +148,7 @@
 }
 .cg-wl__text,
 .cg-wl__title {
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 /* After joining, the number is the hero: the copy steps back so it never sits on top. */
 .cg-wl[data-state='success'] .cg-wl__text {
@@ -213,9 +211,7 @@
   color: var(--wl-muted);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
   text-align: left;
-  text-transform: uppercase;
 }
 .cg-wl__pill {
   display: flex;
@@ -223,7 +219,7 @@
   gap: 6px;
   padding: 6px;
   border: 1px solid var(--wl-line);
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--wl-glass);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
@@ -266,7 +262,7 @@
   gap: 0.5em;
   padding: 0.82rem 1.3rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--wl-c1);
   color: var(--wl-on);
   font: inherit;
@@ -274,14 +270,14 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 10px 34px -12px color-mix(in oklab, var(--wl-c1) 70%, transparent);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
   transition:
     transform 0.5s var(--wl-spring),
     box-shadow 0.4s var(--wl-ease);
 }
 .cg-wl__button:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 44px -12px color-mix(in oklab, var(--wl-c1) 90%, transparent);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 .cg-wl__button:active {
   transform: scale(0.97);
@@ -368,12 +364,10 @@
   color: var(--wl-c2);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 .cg-wl__done-title {
   margin: 0.45rem 0 0;
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -419,11 +413,9 @@
 .cg-wl__sample {
   padding: 0.3em 0.75em;
   border: 1px solid var(--wl-line);
-  border-radius: 999px;
+  border-radius: 10px;
   color: var(--wl-muted);
   font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .cg-wl__again {
   display: inline-flex;
@@ -457,7 +449,7 @@
   .cg-wl__pill {
     flex-direction: column;
     align-items: stretch;
-    border-radius: 22px;
+    border-radius: 16px;
   }
   .cg-wl__input {
     padding: 0.75rem 0.9rem;
@@ -490,5 +482,107 @@
   .cg-wl__pill,
   .cg-wl__button {
     border: 1px solid CanvasText;
+  }
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='waitlist-hero'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='waitlist-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+[data-mech='waitlist-hero'] [data-m~='key'][data-main] {
+  border-color: transparent;
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--m-a), #000 48%);
+}
+[data-mech='waitlist-hero'] [data-m~='key'][data-main]:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

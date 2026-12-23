@@ -1,6 +1,47 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from 'react';
 import './PodcastPlayer.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export interface PodcastChapter {
   /** Start time in seconds. */
   start: number;
@@ -174,7 +215,7 @@ export default function PodcastPlayer({
   unavailableText = 'Audio not available in this sample. Chapters and transcript still work: pick one to move through the episode.',
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }: PodcastPlayerProps) {
   const uid = useId();
@@ -438,7 +479,7 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
+    <section data-mech="podcast-player" ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
       <div className="cg-pp__inner">
         <header className="cg-pp__head">
           <div className="cg-pp__cover" aria-hidden={cover ? undefined : true}>
@@ -494,7 +535,7 @@ export default function PodcastPlayer({
             />
           )}
           <div className="cg-pp__top">
-            <button type="button" className="cg-pp__play" onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
+            <button data-m="key" data-main="" type="button" className="cg-pp__play" onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
               {playing ? (
                 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
                   <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
@@ -518,7 +559,7 @@ export default function PodcastPlayer({
                 )}
               </p>
               <p className="cg-pp__clock">
-                <span className="cg-pp__cur">{clock(at)}</span>
+                <span className="cg-pp__cur"><MechDrum text={String(clock(at))} /></span>
                 <span className="cg-pp__of"> / {clock(dur)}</span>
               </p>
             </div>
@@ -554,14 +595,14 @@ export default function PodcastPlayer({
           </div>
 
           <div className="cg-pp__controls">
-            <button type="button" className="cg-pp__btn" onClick={() => seek(exactTime() - 15)} disabled={dur <= 0} aria-label="Back 15 seconds">
+            <button data-m="key" type="button" className="cg-pp__btn" onClick={() => seek(exactTime() - 15)} disabled={dur <= 0} aria-label="Back 15 seconds">
               <svg {...ICON}>
                 <path d="M4 12a8 8 0 1 0 2.6-5.9" />
                 <path d="M4 3.5V8h4.5" />
               </svg>
               <span aria-hidden="true">15</span>
             </button>
-            <button type="button" className="cg-pp__btn" onClick={() => seek(exactTime() + 30)} disabled={dur <= 0} aria-label="Forward 30 seconds">
+            <button data-m="key" type="button" className="cg-pp__btn" onClick={() => seek(exactTime() + 30)} disabled={dur <= 0} aria-label="Forward 30 seconds">
               <span aria-hidden="true">30</span>
               <svg {...ICON}>
                 <path d="M20 12a8 8 0 1 1-2.6-5.9" />
@@ -572,7 +613,7 @@ export default function PodcastPlayer({
               <label htmlFor={speedId} className="cg-pp__speed-label">
                 Speed
               </label>
-              <select id={speedId} className="cg-pp__select" value={rate} onChange={(e) => setRate(Number(e.target.value))} disabled={!hasAudio}>
+              <select data-m="key" id={speedId} className="cg-pp__select" value={rate} onChange={(e) => setRate(Number(e.target.value))} disabled={!hasAudio}>
                 {speedList.map((s) => (
                   <option key={s} value={s}>
                     {s + '×'}
@@ -603,7 +644,7 @@ export default function PodcastPlayer({
                 {chaps.map((c, i) => (
                   <li key={i}>
                     <button type="button" className="cg-pp__chap" aria-current={i === chapAt ? 'true' : undefined} onClick={() => pickChapter(c)}>
-                      <span className="cg-pp__chap-n" aria-hidden="true">
+                      <span data-m="cap" className="cg-pp__chap-n" aria-hidden="true">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="cg-pp__chap-title">{c.title}</span>
@@ -621,7 +662,7 @@ export default function PodcastPlayer({
                 Transcript
               </h3>
               {lines.length > 0 && (
-                <button type="button" className="cg-pp__follow" aria-pressed={follow} onClick={() => setFollow((f) => !f)}>
+                <button data-m="key" type="button" className="cg-pp__follow" aria-pressed={follow} onClick={() => setFollow((f) => !f)}>
                   <span className="cg-pp__follow-box" aria-hidden="true" />
                   Follow playback
                 </button>
@@ -641,7 +682,7 @@ export default function PodcastPlayer({
               >
                 <ol ref={listRef} className="cg-pp__lines" aria-labelledby={trId} onKeyDown={onLinesKey}>
                   {lines.map((l, i) => (
-                    <li key={i} className="cg-pp__line" data-state={i === lineAt ? 'now' : i < lineAt ? 'past' : undefined}>
+                    <li data-m="wheel" key={i} className="cg-pp__line" data-state={i === lineAt ? 'now' : i < lineAt ? 'past' : undefined}>
                       <button
                         type="button"
                         ref={(el) => {

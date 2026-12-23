@@ -207,8 +207,8 @@ export default function CommandPalette({
   emptyText = 'No results',
   closeOnSelect = true,
   theme = 'dark',
-  accent = '#E8552F',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -406,6 +406,7 @@ export default function CommandPalette({
           <div className="cg-cmdk__crumbs">
             {stack.length > 1 && (
               <button
+                data-m="key"
                 type="button"
                 className="cg-cmdk__crumb-root"
                 onClick={() => goToDepth(0)}
@@ -445,7 +446,7 @@ export default function CommandPalette({
           onKeyDown={onKeyDown}
         />
         {!inline && (
-          <button type="button" className="cg-cmdk__esc" onClick={() => change(false)} aria-label="Close">
+          <button data-m="key" type="button" className="cg-cmdk__esc" onClick={() => change(false)} aria-label="Close">
             Esc
           </button>
         )}
@@ -474,6 +475,7 @@ export default function CommandPalette({
                       const i = flat.indexOf(m);
                       return (
                         <div
+                          data-m="wheel"
                           key={m.item.id}
                           id={optionId(i)}
                           role="option"
@@ -500,7 +502,7 @@ export default function CommandPalette({
                             <span className="cg-cmdk__keys">
                               <span className="cg-cmdk__sr">{', shortcut ' + m.item.shortcut.join(' ')}</span>
                               {m.item.shortcut.map((k, ki) => (
-                                <kbd key={ki} className="cg-cmdk__kbd" aria-hidden="true">
+                                <kbd data-m="cap" key={ki} className="cg-cmdk__kbd" aria-hidden="true">
                                   {k}
                                 </kbd>
                               ))}
@@ -529,14 +531,25 @@ export default function CommandPalette({
       </div>
       <div className="cg-cmdk__foot" aria-hidden="true">
         <span>
-          <kbd className="cg-cmdk__kbd">↑</kbd>
-          <kbd className="cg-cmdk__kbd">↓</kbd> move
+          <kbd data-m="cap" className="cg-cmdk__kbd">
+            ↑
+          </kbd>
+          <kbd data-m="cap" className="cg-cmdk__kbd">
+            ↓
+          </kbd>{' '}
+          move
         </span>
         <span>
-          <kbd className="cg-cmdk__kbd">↵</kbd> open
+          <kbd data-m="cap" className="cg-cmdk__kbd">
+            ↵
+          </kbd>{' '}
+          open
         </span>
         <span>
-          <kbd className="cg-cmdk__kbd">Esc</kbd> {query || inline ? 'clear' : stack.length ? 'back' : 'close'}
+          <kbd data-m="cap" className="cg-cmdk__kbd">
+            Esc
+          </kbd>{' '}
+          {query || inline ? 'clear' : stack.length ? 'back' : 'close'}
         </span>
         <span className="cg-cmdk__count">{count + (count === 1 ? ' result' : ' results')}</span>
       </div>
@@ -548,7 +561,7 @@ export default function CommandPalette({
 
   if (inline) {
     return (
-      <div className="cg-cmdk cg-cmdk--inline" data-theme={theme} style={vars}>
+      <div data-mech="command-palette" className="cg-cmdk cg-cmdk--inline" data-theme={theme} style={vars}>
         {panel}
       </div>
     );
@@ -558,6 +571,8 @@ export default function CommandPalette({
     <>
       {trigger != null && (
         <button
+          data-m="key"
+          data-mech="command-palette"
           type="button"
           className={'cg-cmdk cg-cmdk__trigger ' + className}
           data-theme={theme}
@@ -569,13 +584,14 @@ export default function CommandPalette({
           <span aria-hidden="true">{icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4')}</span>
           <span className="cg-cmdk__trigger-label">{trigger}</span>
           {shortcut && (
-            <kbd className="cg-cmdk__kbd cg-cmdk__trigger-keys" aria-hidden="true">
+            <kbd data-m="cap" className="cg-cmdk__kbd cg-cmdk__trigger-keys" aria-hidden="true">
               {keys}
             </kbd>
           )}
         </button>
       )}
       <dialog
+        data-mech="command-palette"
         ref={dialogRef}
         className="cg-cmdk cg-cmdk__dialog"
         data-theme={theme}

@@ -1,12 +1,70 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='bento-features'] {
+  --m-a: var(--bf-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='bento-features'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export type BentoDemo = 'search' | 'chart' | 'keys' | 'sync' | 'status';
 export type BentoFeature = { title: string; text?: string; demo?: BentoDemo | import('react').ReactNode; span?: number };
 
 const STYLES = `@container (min-width:620px){[data-bf-span]{grid-column:span min(2,var(--bf-span)) !important}}
 @container (min-width:760px){[data-bf-span]{grid-column:span var(--bf-span) !important}}
-[data-bento-features]{--bf-bg:var(--cg-bg, #071821);--bf-fg:var(--cg-fg, #f1faff);--bf-muted:var(--cg-muted, rgba(236,232,223,.62));--bf-line:var(--cg-border, rgba(236,232,223,.12));--bf-card:var(--cg-card, #1a1a17);--bf-screen:#22221e;--bf-soft:rgba(236,232,223,.16)}
-[data-bento-features][data-theme=light]{--bf-bg:var(--cg-bg, #f4f1ea);--bf-fg:var(--cg-fg, #121210);--bf-muted:var(--cg-muted, rgba(18,18,16,.62));--bf-line:var(--cg-border, rgba(18,18,16,.1));--bf-card:var(--cg-card, #fbfaf6);--bf-screen:var(--cg-paper, #ece8df);--bf-soft:rgba(18,18,16,.14)}
+[data-bento-features]{--bf-bg:var(--cg-bg, #0b0b0c);--bf-fg:var(--cg-fg, #f4f4f5);--bf-muted:var(--cg-muted, #a3a3ab);--bf-line:var(--cg-border, #2f2f35);--bf-card:var(--cg-card, #232328);--bf-screen:#22221e;--bf-soft:rgba(244, 244, 245,.16)}
+[data-bento-features][data-theme=light]{--bf-bg:var(--cg-bg, #f0f0ef);--bf-fg:var(--cg-fg, #101011);--bf-muted:var(--cg-muted, #57575c);--bf-line:var(--cg-border, #d2d2d1);--bf-card:var(--cg-card, #ffffff);--bf-screen:var(--cg-paper, #f4f4f5);--bf-soft:rgba(16,16,17,.14)}
 @container (min-width:620px){[data-bf-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-bf-card][data-wide]{grid-column:span 2}}
 @container (min-width:760px){[data-bf-grid]{grid-template-columns:repeat(6,minmax(0,1fr))}[data-bf-card]{grid-column:span 2}[data-bf-card][data-wide]{grid-column:span 4}}
 @container (min-width: 760px) {
@@ -23,7 +81,7 @@ const STYLES = `@container (min-width:620px){[data-bf-span]{grid-column:span min
 [data-bf-card][data-play] [data-bf-screen] *{animation-play-state:running!important}
 [data-bf-typed]{animation:bento-features-type 4.2s steps(19,end) infinite}
 [data-bf-result]{animation:bento-features-result 4.2s calc(var(--bf-i) * .08s) infinite}
-[data-bf-bar]{animation:bento-features-grow 3.2s calc(var(--bf-i) * .09s) cubic-bezier(.3,.7,.2,1) infinite}
+[data-bf-bar]{animation:bento-features-grow 3.2s calc(var(--bf-i) * .09s) cubic-bezier(0.2,0.8,0.2,1) infinite}
 [data-bf-palette]{animation:bento-features-palette 3.6s infinite}
 [data-bf-cap]{--bf-cap:var(--bf-fg);box-shadow:0 4px 0 color-mix(in srgb,var(--bf-cap) 55%,#000);animation:bento-features-press 3.6s infinite}
 [data-bf-cap][data-tone=accent]{--bf-cap:var(--bf-accent);animation-delay:.12s}
@@ -41,7 +99,7 @@ const STYLES = `@container (min-width:620px){[data-bf-span]{grid-column:span min
 @keyframes bento-features-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bf-accent) 70%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 @keyframes bento-features-scan{0%,60%,100%{transform:none}30%{transform:scaleY(.55)}}
 @media (prefers-reduced-motion:reduce){[data-bf-screen] *{animation:none!important}}
-[data-bento-features][data-theme='dark'] {--bf-card: var(--cg-card, #102632); background-image: var(--cg-decoration, radial-gradient(ellipse at top right,#144656,transparent 65%));}`;
+[data-bento-features][data-theme='dark'] {--bf-card: var(--cg-card, #232328); background-image: var(--cg-decoration, radial-gradient(ellipse at top right,#144656,transparent 65%));}`;
 
 const BARS = [38, 62, 46, 80, 56, 92, 70];
 const soft = 'border border-[color:var(--bf-soft)] bg-[var(--bf-card)]';
@@ -57,7 +115,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
     case 'search':
       return (
         <div className="grid w-[min(320px,86%)] gap-2">
-          <div className={`flex h-10 items-center gap-2.5 rounded-[10px] px-3.5 ${soft}`}>
+          <div data-m="well" className={`flex h-10 items-center gap-2.5 rounded-[10px] px-3.5 ${soft}`}>
             <svg
               className="h-[15px] w-[15px] flex-none text-[color:var(--bf-muted)]"
               viewBox="0 0 24 24"
@@ -80,7 +138,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
             <div
               key={r}
               data-bf-result
-              className={`flex h-[30px] items-center gap-2.5 rounded-lg px-3 ${i === 0 ? 'bg-[var(--bf-soft)] text-[color:var(--bf-fg)]' : 'text-[color:var(--bf-muted)]'}`}
+              className={`flex h-[30px] items-center gap-2.5 rounded-[10px] px-3 ${i === 0 ? 'bg-[var(--bf-soft)] text-[color:var(--bf-fg)]' : 'text-[color:var(--bf-muted)]'}`}
               style={{ '--bf-i': i } as CSSProperties}
             >
               <i className="h-1.5 w-1.5 rounded-full bg-[var(--bf-accent)]" />
@@ -107,23 +165,23 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
         <div className="grid justify-items-center gap-4">
           <div
             data-bf-palette
-            className={`grid w-[200px] rounded-xl p-1.5 ${soft} [&>span]:rounded-[7px] [&>span]:px-2.5 [&>span]:py-1.5 [&>span]:text-[color:var(--bf-muted)]`}
+            className={`grid w-[200px] rounded-[10px] p-1.5 ${soft} [&>span]:rounded-[6px] [&>span]:px-2.5 [&>span]:py-1.5 [&>span]:text-[color:var(--bf-muted)]`}
           >
             <span className="bg-[var(--bf-soft)] !text-[color:var(--bf-fg)]">Go to settings</span>
             <span>New project</span>
             <span>Invite people</span>
           </div>
           <div className="flex gap-2">
-            <kbd
+            <kbd data-m="cap"
               data-bf-cap
               className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-fg)] font-[inherit] text-base font-semibold text-[color:var(--bf-bg)]"
             >
               ⌘
             </kbd>
-            <kbd
+            <kbd data-m="cap"
               data-bf-cap
               data-tone="accent"
-              className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-accent)] font-[inherit] text-base font-semibold text-[var(--cg-ink,#121210)]"
+              className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-accent)] font-[inherit] text-base font-semibold text-[color:var(--cg-on-accent,oklch(from_var(--bf-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]"
             >
               K
             </kbd>
@@ -133,7 +191,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
     case 'sync':
       return (
         <div className="relative w-[min(280px,82%)]">
-          <div className={`grid gap-3 rounded-xl p-5 ${soft} [&>i]:h-2 [&>i]:rounded [&>i]:bg-[var(--bf-soft)]`}>
+          <div className={`grid gap-3 rounded-[10px] p-5 ${soft} [&>i]:h-2 [&>i]:rounded [&>i]:bg-[var(--bf-soft)]`}>
             <i style={{ width: '72%' }} />
             <i style={{ width: '90%' }} />
             <i style={{ width: '58%' }} />
@@ -141,11 +199,11 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
           </div>
           <span data-bf-cursor data-who="a" className="absolute left-[30%] top-[18px] flex items-start gap-0.5 whitespace-nowrap">
             {arrow}
-            <b className="mt-2.5 rounded-md bg-[var(--bf-tag)] px-[7px] py-[3px] text-[11px] font-semibold leading-[1.2] text-[var(--cg-ink,#121210)]">Ana</b>
+            <b className="mt-2.5 rounded-[6px] bg-[var(--bf-tag)] px-[7px] py-[3px] text-[13px] font-semibold leading-[1.2] text-[color:var(--cg-on-accent,oklch(from_var(--bf-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]">Ana</b>
           </span>
           <span data-bf-cursor data-who="b" className="absolute left-[62%] top-[70px] flex items-start gap-0.5 whitespace-nowrap">
             {arrow}
-            <b className="mt-2.5 rounded-md bg-[var(--bf-tag)] px-[7px] py-[3px] text-[11px] font-semibold leading-[1.2] text-[color:var(--bf-bg)]">Sam</b>
+            <b className="mt-2.5 rounded-[6px] bg-[var(--bf-tag)] px-[7px] py-[3px] text-[13px] font-semibold leading-[1.2] text-[color:var(--bf-bg)]">Sam</b>
           </span>
         </div>
       );
@@ -161,12 +219,12 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
               <i
                 key={i}
                 data-bf-tick
-                className={`flex-1 origin-bottom rounded-sm ${i === 19 ? 'bg-[#d9a441]' : 'bg-[var(--bf-accent)]'}`}
+                className={`flex-1 origin-bottom rounded-[2px] ${i === 19 ? 'bg-[#d9a441]' : 'bg-[var(--bf-accent)]'}`}
                 style={{ '--bf-i': i } as CSSProperties}
               />
             ))}
           </div>
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-[11px] text-[color:var(--bf-muted)]">99.98% uptime · last 30 days</span>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-[13px] text-[color:var(--bf-muted)]">99.98% uptime · last 30 days</span>
         </div>
       );
     default:
@@ -212,8 +270,8 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#45DEF5',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }: BentoFeaturesProps) {
   const desktop = columns === 'auto'
@@ -232,26 +290,26 @@ export default function BentoFeatures({
   }, []);
 
   return (
-    <section
+    <section data-mech="bento-features"
       ref={rootRef}
       data-bento-features=""
       className={`bg-[var(--bf-bg)] text-[color:var(--bf-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
         <header className="max-w-[640px]">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--bf-muted)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[13px] text-[color:var(--bf-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">{title}</h2>
           {text && <p className="mt-[18px] text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--bf-muted)]">{text}</p>}
         </header>
         <div data-bf-columns={desktop} style={{ '--bf-columns': desktop } as CSSProperties} data-bf-grid className="mt-[clamp(36px,5cqi,56px)] grid gap-3.5">
           {features.map((f, i) => (
-            <article
+            <article data-m="slab"
               key={i}
               data-bf-card
-              className="flex flex-col rounded-[22px] border border-[color:var(--bf-line)] bg-[var(--bf-card)] px-3.5 pb-[22px] pt-3.5 transition-[border-color] duration-[250ms]"
+              className="flex flex-col rounded-[16px] border border-[color:var(--bf-line)] bg-[var(--bf-card)] px-3.5 pb-[22px] pt-3.5 transition-[border-color] duration-[250ms]"
               data-wide={i === 0 || undefined}
               data-bf-span={f.span || undefined}
               style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } as CSSProperties : undefined}
@@ -262,18 +320,18 @@ export default function BentoFeatures({
               {typeof f.demo === 'string' && ['search','chart','keys','sync','status'].includes(f.demo) ? (
                 <div
                   data-bf-screen
-                  className="relative grid h-[190px] place-items-center overflow-hidden rounded-[14px] bg-[var(--bf-screen)] text-[13px]"
+                  className="relative grid h-[190px] place-items-center overflow-hidden rounded-[16px] bg-[var(--bf-screen)] text-[13px]"
                   aria-hidden="true"
                 >
                   <Demo kind={f.demo as BentoDemo} />
                 </div>
               ) : f.demo}
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="mx-2 mt-2 text-[15px] leading-normal text-[color:var(--bf-muted)]">{f.text}</p>}
             </article>
           ))}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

@@ -27,7 +27,7 @@ interface Spark {
 
 export default function ClickSpark({
   children,
-  sparkColor = '#FF8A3D',
+  sparkColor = '#FF5A1F',
   sparkSize = 12,
   sparkRadius = 22,
   sparkCount = 8,
@@ -113,7 +113,7 @@ export default function ClickSpark({
   };
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} onClick={handleClick} className={`relative h-full w-full ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`relative h-full w-full ${className}`}>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
       {children}
     </div>

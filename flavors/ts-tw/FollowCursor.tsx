@@ -39,8 +39,8 @@ const STATES = `[data-fc][data-active] [data-fc-part]{opacity:1}
 
 export default function FollowCursor({
   children,
-  color = '#ECE8DF',
-  labelColor = '#121210',
+  color = '#FF5A1F',
+  labelColor = '#101011',
   size = 34,
   dotSize = 6,
   smoothing = 0.18,
@@ -137,7 +137,7 @@ export default function FollowCursor({
       data-fc=""
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` } as CSSProperties}
     >
       <style>{STATES}</style>
       {children}
@@ -148,10 +148,10 @@ export default function FollowCursor({
         className={`${PART} grid h-[var(--fc-size)] w-[var(--fc-size)] place-items-center border border-[var(--fc-color)] [transition:opacity_0.25s_ease,background-color_0.25s_ease]`}
         aria-hidden="true"
       >
-        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
           ref={labelRef}
           data-fc-text=""
-          className="whitespace-nowrap font-mono text-[calc(var(--fc-size)*0.15)] uppercase tracking-[0.08em] text-[var(--fc-label)] opacity-0 [transition:opacity_0.2s_ease]"
+          className="whitespace-nowrap text-[calc(var(--fc-size)*0.15)] text-[var(--fc-label)] opacity-0 [transition:opacity_0.2s_ease]"
         />
       </div>
       <div ref={dotRef} data-fc-part="" data-fc-dot="" className={`${PART} h-[var(--fc-dot)] w-[var(--fc-dot)] bg-[var(--fc-color)]`} aria-hidden="true" />

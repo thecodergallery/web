@@ -22,7 +22,7 @@ export default function Aurora({
     <div
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--aurora-blur': `${blur}px`,
         '--aurora-opacity': opacity,
       }}

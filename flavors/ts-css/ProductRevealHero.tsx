@@ -10,7 +10,7 @@ function MockApp() {
       <aside className="reveal-hero__side">
         <i className="reveal-hero__logo" />
         {['Overview', 'Projects', 'Customers', 'Reports', 'Settings'].map((x, i) => (
-          <span key={x} className="reveal-hero__nav" data-on={i === 0 || undefined}>
+          <span data-m="row" key={x} className="reveal-hero__nav" data-on={i === 0 || undefined}>
             {x}
           </span>
         ))}
@@ -27,7 +27,7 @@ function MockApp() {
             ['Active users', '3,904', '+8%'],
             ['Churn', '1.2%', '−0.4%'],
           ].map(([k, v, d]) => (
-            <div key={k} className="reveal-hero__stat">
+            <div data-m="slab" key={k} className="reveal-hero__stat">
               <span>{k}</span>
               <strong>{v}</strong>
               <em>{d} this month</em>
@@ -86,9 +86,9 @@ export default function ProductRevealHero({
   secondaryLabel = 'Book a demo',
   secondaryHref = '#',
   length = 2, // screens of scrolling the reveal takes
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#B6BCFF',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   scrollContainer, // optional ref to a scrolling element
   className = '',
 }: ProductRevealHeroProps) {
@@ -156,16 +156,16 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="product-reveal-hero" ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={stageRef} className="reveal-hero__stage">
         <div ref={copyRef} className="reveal-hero__copy">
           {eyebrow && (
             <span className="reveal-hero__eyebrow">
-              <i className="reveal-hero__dot" aria-hidden="true" />
+              <i data-m="lamp" className="reveal-hero__dot" aria-hidden="true" />
               {eyebrow}
             </span>
           )}
-          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="reveal-hero__title">{title}</h1>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="reveal-hero__title">{title}</h1>
           {text && <p className="reveal-hero__text">{text}</p>}
           <div className="reveal-hero__actions">
             {primaryLabel && (
@@ -177,7 +177,7 @@ export default function ProductRevealHero({
               </a>
             )}
             {secondaryLabel && (
-              <a className="reveal-hero__btn reveal-hero__btn--ghost" href={secondaryHref}>
+              <a data-m="key" className="reveal-hero__btn reveal-hero__btn--ghost" href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}

@@ -13,7 +13,7 @@ export default function ZoomReveal({
   right = 'closer.',
   length = 2.5,
   startScale = 0.28,
-  radius = 24,
+  radius = 16,
   scrollContainer,
   className = '',
 }) {
@@ -86,7 +86,10 @@ export default function ZoomReveal({
   return (
     <div
       ref={outerRef}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
       className={`relative w-full ${className}`}
     >
       <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden [container-type:inline-size]" style={STAGE}>

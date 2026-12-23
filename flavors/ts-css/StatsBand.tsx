@@ -1,6 +1,47 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import './StatsBand.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export interface Stat {
   /** The number to count up to. */
   value: number;
@@ -62,7 +103,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#F8F966',
+  accent = '#FF5A1F',
   animate = true,
   showLabels = true,
   showTicks = true,
@@ -109,13 +150,13 @@ export default function StatsBand({
   }, [duration, animate]);
 
   return (
-    <section
+    <section data-mech="stats-band"
       ref={ref}
       className={`stats-band ${className}`}
       data-theme={theme}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--sb-accent': `var(--cg-accent, ${accent})`,
         } as CSSProperties
       }
@@ -125,14 +166,14 @@ export default function StatsBand({
           <div>
             {eyebrow && (
               <span
-                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 className="stats-band__eyebrow"
               >
                 {eyebrow}
               </span>
             )}
             <h2
-              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
               className="stats-band__title"
             >
               {title}
@@ -153,19 +194,17 @@ export default function StatsBand({
               <div key={i} className="stats-band__stat">
                 {showLabels && <dt className="stats-band__label">{s.label}</dt>}
                 <dd
-                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
                   className="stats-band__value"
                 >
                   <span className="stats-band__sr">{format(s, s.value)}</span>
                   <span
                     style={{
-                      fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))',
+                      fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
                     }}
                     className="stats-band__number"
                     aria-hidden="true"
-                  >
-                    {format(s, s.value * p)}
-                  </span>
+                  ><MechDrum text={format(s, s.value)} /></span>
                   {showTicks && ticks > 0 && (
                     <span className="stats-band__ticks" aria-hidden="true">
                       {Array.from({ length: ticks }, (_, k) => (

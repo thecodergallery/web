@@ -11,16 +11,18 @@
   display: inline-block;
   opacity: 0;
   transition-property: opacity, transform, filter;
-  transition-timing-function: cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
   will-change: opacity, transform;
 }
 
 .split-text--bottom .split-text__piece {
-  transform: translateY(0.6em);
+  transform: perspective(5em) rotateX(-90deg);
+  transform-origin: top;
 }
 
 .split-text--top .split-text__piece {
-  transform: translateY(-0.6em);
+  transform: perspective(5em) rotateX(90deg);
+  transform-origin: bottom;
 }
 
 .split-text--blur .split-text__piece {

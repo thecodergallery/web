@@ -1,20 +1,67 @@
 import type { CSSProperties } from 'react';
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='directory-404'] {
+  --m-a: var(--a);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='directory-404'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+[data-mech='directory-404'] nav a {
+  border: 1px solid var(--m-rim);
+  border-radius: 16px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 6px 0 var(--m-edge);
+  transition: translate 0.2s var(--m-snap), box-shadow 0.2s var(--m-snap);
+}
+[data-mech='directory-404'] nav a:hover {
+  box-shadow: 0 3px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech='directory-404'] nav a:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const styles = `.directory-404 {
   container-type: inline-size;
-  --bg: var(--cg-bg, #fff);
+  --bg: var(--cg-bg, #f0f0ef);
   --fg: var(--cg-fg, #101011);
-  --sub: var(--cg-muted, #54545a);
-  --line: var(--cg-border, #ddd);
+  --sub: var(--cg-muted, #57575c);
+  --line: var(--cg-border, #d2d2d1);
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  font: 16px/1.5 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   width: 100%;
 }
 .directory-404[data-theme='dark'] {
-  --bg: var(--cg-bg, #101010);
-  --fg: var(--cg-fg, #fafafa);
-  --sub: var(--cg-muted, #bdbdc4);
-  --line: var(--cg-border, #353535);
+  --bg: var(--cg-bg, #0b0b0c);
+  --fg: var(--cg-fg, #f4f4f5);
+  --sub: var(--cg-muted, #a3a3ab);
+  --line: var(--cg-border, #2f2f35);
 }
 .directory-404 * {
   box-sizing: border-box;
@@ -33,7 +80,7 @@ const styles = `.directory-404 {
   overflow-wrap: anywhere;
 }
 .directory-404 h1 {
-  font: 550 clamp(38px, 6.4cqw, 89px)/1.03 var(--cg-font-display, system-ui);
+  font: 550 clamp(38px, 6.4cqw, 89px)/1.03 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   letter-spacing: -0.066em;
   margin: 14px 0;
   text-wrap: balance;
@@ -45,7 +92,7 @@ const styles = `.directory-404 {
   font-size: clamp(15px, 1.8cqw, 19px);
 }
 .directory-404 small {
-  font: 12px monospace;
+  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.14em;
 }
 .directory-404 .home {
@@ -55,7 +102,7 @@ const styles = `.directory-404 {
   background: var(--fg);
   color: var(--bg);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 12px 22px;
   font-size: 14px;
   font-weight: 550;
@@ -73,21 +120,21 @@ const styles = `.directory-404 {
 }
 .directory-404 small {
   display: block;
-  font: 600 clamp(80px, 12cqw, 160px)/1 system-ui;
+  font: 600 clamp(80px, 12cqw, 160px)/1 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.09em;
 }
 .directory-404 h1 {
   font-size: clamp(26px, 3.2cqw, 46px);
 }
 .directory-404 code {
-  color: var(--a);
-  background: var(--fg);
+  color: inherit;
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
   padding: 4px 8px;
-  border-radius: 4px;
-  font: 13px monospace;
+  border-radius: 6px;
+  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .directory-404[data-theme='dark'] code {
-  background: #222;
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
 }
 .directory-404 nav {
   display: grid;
@@ -103,7 +150,7 @@ const styles = `.directory-404 {
   gap: 44px;
   border: 1px solid var(--line);
   padding: 20px;
-  border-radius: 14px;
+  border-radius: 16px;
   color: inherit;
   text-decoration: none;
   transition: transform 0.25s;
@@ -148,7 +195,22 @@ const styles = `.directory-404 {
     transition: none !important;
   }
 }
-`;
+
+/* Key: a solid edge that presses down. */
+.directory-404 .home,
+.directory-404 .home:hover {
+  border-color: transparent;
+  background: var(--a);
+  color: var(--cg-on-accent, oklch(from var(--a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--a), #000 48%);
+}
+.directory-404 .home:hover {
+  background: color-mix(in oklab, var(--a), #fff 10%);
+}
+.directory-404 .home:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--a), #000 48%);
+  translate: 0 3px;
+}`;
 export interface Directory404Props {
   theme?: 'light' | 'dark';
   accent?: string;
@@ -167,7 +229,7 @@ export interface Directory404Props {
 }
 export default function Directory404({
   theme = 'dark',
-  accent = '#ff985e',
+  accent = '#FF5A1F',
   title = 'Page missing.',
   message = 'This address may have changed. Try one of these destinations.',
   button = 'Back to home',
@@ -182,7 +244,7 @@ export default function Directory404({
   className = '',
 }: Directory404Props) {
   return (
-    <section
+    <section data-mech="directory-404"
       className={'directory-404 ' + className}
       data-theme={theme}
       style={{ '--a': 'var(--cg-accent,' + accent + ')', '--height': height + 'px' } as CSSProperties}
@@ -225,6 +287,6 @@ export default function Directory404({
           ))}
         </nav>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

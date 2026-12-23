@@ -1,10 +1,102 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
-const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #121210);--rm-fg:var(--cg-fg, #ece8df);--rm-muted:var(--cg-muted, rgba(236,232,223,0.62));--rm-line:var(--cg-border, rgba(236,232,223,0.14));--rm-soft:rgba(236,232,223,0.06)}
-[data-restaurant-menu][data-theme='light']{--rm-bg:var(--cg-bg, #fff3da);--rm-fg:var(--cg-fg, #4e1f19);--rm-muted:var(--cg-muted, rgba(18,18,16,0.62));--rm-line:var(--cg-border, rgba(18,18,16,0.14));--rm-soft:rgba(18,18,16,0.05)}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='restaurant-menu'] {
+  --m-a: var(--rm-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='restaurant-menu'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+[data-mech] [data-m~='gone'] {
+  display: none;
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #0b0b0c);--rm-fg:var(--cg-fg, #f4f4f5);--rm-muted:var(--cg-muted, #a3a3ab);--rm-line:var(--cg-border, #2f2f35);--rm-soft:rgba(244, 244, 245,0.06)}
+[data-restaurant-menu][data-theme='light']{--rm-bg:var(--cg-bg, #f0f0ef);--rm-fg:var(--cg-fg, #101011);--rm-muted:var(--cg-muted, #57575c);--rm-line:var(--cg-border, #d2d2d1);--rm-soft:rgba(16,16,17,0.05)}
 [data-rm-tab]{font:inherit;font-size:15px;font-weight:500}
 [data-rm-tab]:hover{color:var(--rm-fg)}
-[data-rm-tab][data-on]{color:var(--cg-ink, #121210)}
+[data-rm-tab][data-on]{color:var(--cg-on-accent, oklch(from var(--rm-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
 [data-rm-tab]:focus-visible{outline:2px solid var(--cg-focus,var(--rm-fg));outline-offset:2px}
 [data-rm-filter]{font:inherit;font-size:13px}
 [data-rm-filter]:hover{color:var(--rm-fg)}
@@ -14,13 +106,13 @@ const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #121210);--rm-fg:var
 [data-rm-item]{animation:restaurant-menu-in 0.5s cubic-bezier(0.2,0.8,0.2,1) backwards;animation-delay:calc(var(--rm-i) * 45ms)}
 @keyframes restaurant-menu-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 [data-rm-pick] svg{width:12px;height:12px;fill:currentColor}
-[data-rm-item][data-featured] [data-rm-name]{color:var(--rm-accent)}
+[data-rm-item][data-featured] [data-rm-name]{color:var(--rm-fg)}
 [data-rm-button]:hover{transform:translateY(-2px)}
 [data-rm-button]:focus-visible{outline:2px solid var(--rm-fg);outline-offset:3px}
 @container (min-width:760px){[data-rm-list]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-rm-bar]{flex-direction:row;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){[data-rm-item],[data-rm-empty]{animation:none}[data-rm-marker]{transition:none}}
 [data-restaurant-menu][data-theme='light'] {background-image: var(--cg-decoration, repeating-linear-gradient(90deg,transparent 0 26px,#bc80400b 26px 52px)); border-block: 6px double var(--rm-fg);}
-[data-restaurant-menu] h2, [data-restaurant-menu] h3 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
+[data-restaurant-menu] h2, [data-restaurant-menu] h3 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 600;}
 [data-restaurant-menu] h2 {letter-spacing: -.05em;}`;
 
 export interface MenuItem {
@@ -130,9 +222,9 @@ export default function RestaurantMenu({
   note = 'Please tell us about any allergies. Most dishes can be adapted.',
   buttonLabel = 'Book a table',
   buttonHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#F2AA6C',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }: RestaurantMenuProps) {
   const [tab, setTab] = useState(0);
@@ -165,35 +257,35 @@ export default function RestaurantMenu({
   };
 
   return (
-    <section
+    <section data-mech="restaurant-menu"
       data-restaurant-menu=""
       className={`[container-type:inline-size] bg-[var(--rm-bg)] text-[color:var(--rm-fg)] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header className="flex flex-col items-center gap-[16px] max-w-[720px] m-[0_auto_clamp(36px,5cqi,56px)] text-center">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--rm-muted)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--rm-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[30em] m-0 text-[color:var(--rm-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
 
         <div data-rm-bar="" className="flex flex-col items-center gap-[18px] mb-[12px]">
           <div
             ref={tabsRef}
-            className="relative flex max-w-[100%] p-[5px] [border:1px_solid_var(--rm-line)] rounded-full overflow-x-auto [scrollbar-width:none]"
+            className="relative flex max-w-[100%] p-[5px] [border:1px_solid_var(--rm-line)] rounded-[10px] overflow-x-auto [scrollbar-width:none]"
             role="tablist"
             aria-label="Menu sections"
             onKeyDown={onKey}
           >
             {categories.map((c, i) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 key={c.name}
                 type="button"
                 role="tab"
                 data-rm-tab=""
-                className="relative z-[1] p-[10px_18px] border-0 rounded-full bg-transparent text-[color:var(--rm-muted)] whitespace-nowrap cursor-pointer [transition:color_0.25s]"
+                className="relative z-[1] p-[10px_18px] border-0 rounded-[10px] bg-transparent text-[color:var(--rm-muted)] whitespace-nowrap cursor-pointer [transition:color_0.25s]"
                 aria-selected={i === tab}
                 tabIndex={i === tab ? 0 : -1}
                 data-on={i === tab || undefined}
@@ -202,9 +294,9 @@ export default function RestaurantMenu({
                 {c.name}
               </button>
             ))}
-            <span
+            <span data-m="gone"
               data-rm-marker=""
-              className="absolute top-[5px] bottom-[5px] left-[0] rounded-full bg-[var(--rm-accent)] [transition:transform_0.4s_cubic-bezier(0.3,1.3,0.5,1),width_0.4s_cubic-bezier(0.3,1.3,0.5,1)]"
+              className="absolute top-[5px] bottom-[5px] left-[0] rounded-full bg-[var(--rm-accent)] [transition:transform_0.4s_cubic-bezier(0.3,1.5,0.5,1),width_0.4s_cubic-bezier(0.3,1.5,0.5,1)]"
               aria-hidden="true"
               style={{ transform: `translateX(${marker.x}px)`, width: marker.w }}
             />
@@ -213,11 +305,11 @@ export default function RestaurantMenu({
           {filters && (
             <div className="flex flex-wrap justify-center gap-[8px]" role="group" aria-label="Dietary filters">
               {DIETS.map((d) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   key={d.key}
                   type="button"
                   data-rm-filter=""
-                  className="inline-flex items-center gap-[8px] p-[7px_14px] [border:1px_solid_var(--rm-line)] rounded-full bg-transparent text-[color:var(--rm-muted)] cursor-pointer [transition:color_0.2s,border-color_0.2s,background_0.2s]"
+                  className="inline-flex items-center gap-[8px] p-[7px_14px] [border:1px_solid_var(--rm-line)] rounded-[10px] bg-transparent text-[color:var(--rm-muted)] cursor-pointer [transition:color_0.2s,border-color_0.2s,background_0.2s]"
                   aria-pressed={want.includes(d.key)}
                   data-on={want.includes(d.key) || undefined}
                   onClick={() => toggle(d.key)}
@@ -236,12 +328,12 @@ export default function RestaurantMenu({
 
         <div className="min-h-[240px]" role="tabpanel" aria-label={cat?.name} key={`${tab}-${want.join()}`}>
           {cat?.note && (
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="m-[18px_0_0] text-[color:var(--rm-muted)] font-mono [font-size:12px] tracking-[0.1em] text-center uppercase">{cat.note}</p>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="m-[18px_0_0] text-[color:var(--rm-muted)] [font-size:13px] text-center ">{cat.note}</p>
           )}
           {shown.length ? (
             <ul data-rm-list="" className="grid [column-gap:56px] m-0 p-0 list-none">
               {shown.map((it, i) => (
-                <li
+                <li data-m="flap"
                   key={it.name}
                   data-rm-item=""
                   className="relative flex flex-col gap-[6px] p-[22px_0] [border-bottom:1px_solid_var(--rm-line)]"
@@ -249,11 +341,11 @@ export default function RestaurantMenu({
                   style={{ '--rm-i': i } as CSSProperties}
                 >
                   <div className="flex items-baseline gap-[12px]">
-                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} data-rm-name="" className="m-0 [font-size:clamp(1.1rem,2cqi,1.3rem)] font-semibold tracking-[-0.015em]">
+                    <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} data-rm-name="" className="m-0 [font-size:clamp(1.1rem,2cqi,1.3rem)] font-semibold tracking-[-0.015em]">
                       {it.name}
                     </h3>
                     <span className="flex-1 min-w-[24px] [border-bottom:2px_dotted_var(--rm-line)] [transform:translateY(-4px)]" aria-hidden="true" />
-                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="[font-size:clamp(1.05rem,1.8cqi,1.2rem)] font-semibold tabular-nums">{it.price}</span>
+                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:clamp(1.05rem,1.8cqi,1.2rem)] font-semibold tabular-nums">{it.price}</span>
                   </div>
                   {it.description && <p className="m-0 text-[color:var(--rm-muted)] [font-size:15px] leading-[1.5]">{it.description}</p>}
                   {(it.featured || (it.tags && it.tags.length > 0)) && (
@@ -261,7 +353,7 @@ export default function RestaurantMenu({
                       {it.featured && (
                         <span
                           data-rm-pick=""
-                          className="inline-flex items-center gap-[5px] p-[3px_9px_3px_7px] rounded-full bg-[var(--rm-accent)] text-[var(--cg-ink,#121210)] [font-size:11px] font-semibold"
+                          className="inline-flex items-center gap-[5px] p-[3px_9px_3px_7px] rounded-[10px] bg-[var(--rm-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rm-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [font-size:13px] font-semibold"
                         >
                           <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
@@ -271,7 +363,7 @@ export default function RestaurantMenu({
                       )}
                       {it.tags?.map((t) =>
                         TAGS[t] ? (
-                          <abbr style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                          <abbr style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                             key={t}
                             className="p-[2px_7px] [border:1px_solid_var(--rm-line)] rounded-[6px] text-[color:var(--rm-muted)] font-mono [font-size:10px] font-semibold tracking-[0.06em] no-underline [cursor:help]"
                             title={TAGS[t]}
@@ -301,7 +393,7 @@ export default function RestaurantMenu({
             {buttonLabel && (
               <a
                 data-rm-button=""
-                className="inline-flex items-center p-[13px_22px] rounded-full bg-[var(--rm-accent)] text-[var(--cg-ink,#121210)] [font-size:15px] font-semibold no-underline [transition:transform_0.2s]"
+                className="inline-flex items-center p-[13px_22px] rounded-[10px] [font-size:15px] font-semibold no-underline [transition:transform_0.2s] bg-[var(--rm-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rm-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--rm-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--rm-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--rm-accent),#000_48%)] active:[translate:0_3px]"
                 href={buttonHref}
               >
                 {buttonLabel}
@@ -310,6 +402,6 @@ export default function RestaurantMenu({
           </div>
         )}
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

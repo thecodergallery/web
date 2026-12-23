@@ -58,8 +58,8 @@ const collection: PrintItem[] = [
   },
 ];
 export default function DrumStrip({
-  theme = 'light',
-  accent = '#599f70',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Pacific roll',
   bend = 24,
   size = 100,
@@ -173,7 +173,7 @@ export default function DrumStrip({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section
+    <section data-mech="drum-strip"
       ref={root}
       className={'drum-strip ' + className}
       data-theme={theme}

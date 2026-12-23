@@ -44,7 +44,7 @@ export default function ContourCTA({
   levels = 14, // number of contour lines
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#CAFA69',
+  accent = '#FF5A1F',
   className = '',
 }: ContourCTAProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -76,7 +76,7 @@ export default function ContourCTA({
 
     const draw = () => {
       const { levels, speed } = opts.current;
-      const ink = getComputedStyle(card).getPropertyValue('--cc-lines').trim() || '#121210';
+      const ink = getComputedStyle(card).getPropertyValue('--cc-lines').trim() || '#101011';
       const cell = 12;
       const cols = Math.ceil(w / cell) + 1;
       const rows = Math.ceil(h / cell) + 1;
@@ -206,12 +206,12 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="contour-cta" className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
         <div className="contour-cta__copy">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="contour-cta__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="contour-cta__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="contour-cta__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="contour-cta__title">{title}</h2>
           {text && <p className="contour-cta__text">{text}</p>}
         </div>
         <div className="contour-cta__actions">

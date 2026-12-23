@@ -1,7 +1,71 @@
 import { useId, useState } from 'react';
 
-const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:var(--cg-fg, #ece8df);--nl-muted:var(--cg-muted, rgba(236,232,223,0.62));--nl-line:var(--cg-border, rgba(236,232,223,0.14));--nl-card:var(--cg-card, #1b1b18);--nl-field:var(--cg-ink, #121210);--nl-bad:#e0876a}
-[data-newsletter-signup][data-theme='light']{--nl-bg:var(--cg-bg, #ffe3b7);--nl-fg:var(--cg-fg, #4b301f);--nl-muted:var(--cg-muted, rgba(18,18,16,0.62));--nl-line:var(--cg-border, rgba(18,18,16,0.12));--nl-card:var(--cg-card, #ffffff);--nl-field:#f4f1ea;--nl-bad:#b5482a}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='newsletter-signup'] {
+  --m-a: var(--nl-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='newsletter-signup'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+[data-mech='newsletter-signup'] [data-m~='row']:active {
+  translate: 0 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #0b0b0c);--nl-fg:var(--cg-fg, #f4f4f5);--nl-muted:var(--cg-muted, #a3a3ab);--nl-line:var(--cg-border, #2f2f35);--nl-card:var(--cg-card, #232328);--nl-field:var(--cg-ink, #101011);--nl-bad:#e0876a}
+[data-newsletter-signup][data-theme='light']{--nl-bg:var(--cg-bg, #f0f0ef);--nl-fg:var(--cg-fg, #101011);--nl-muted:var(--cg-muted, #57575c);--nl-line:var(--cg-border, #d2d2d1);--nl-card:var(--cg-card, #ffffff);--nl-field:#f0f0ef;--nl-bad:#b5482a}
 [data-nl-field]:focus-within{outline:2px solid var(--cg-focus,var(--nl-fg));outline-offset:2px;border-color:var(--cg-focus,var(--nl-fg))}
 [data-nl-field][data-bad]{border-color:var(--nl-bad)}
 [data-nl-field][data-shake='a']{animation:newsletter-signup-shake-a 0.4s}
@@ -24,15 +88,15 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:v
 [data-nl-done-icon] path{stroke-dasharray:36;stroke-dashoffset:36;animation:newsletter-signup-draw 0.35s 0.6s forwards}
 @keyframes newsletter-signup-draw{to{stroke-dashoffset:0}}
 [data-nl-proof] strong{color:var(--nl-fg);font-weight:600}
-[data-nl-faces] i{display:grid;place-items:center;width:30px;height:30px;margin-left:-8px;border:2px solid var(--nl-card);border-radius:50%;color:var(--cg-ink, #121210);font-size:10px;font-style:normal;font-weight:700}
+[data-nl-faces] i{display:grid;place-items:center;width:30px;height:30px;margin-left:-8px;border:2px solid var(--nl-card);border-radius:50%;color:var(--cg-ink, #101011);font-size:10px;font-style:normal;font-weight:700}
 [data-nl-faces] i:first-child{margin-left:0}
 [data-nl-issue]:last-child{border-bottom:1px solid var(--nl-line)}
 [data-nl-issue-link]:hover [data-nl-issue-arrow],[data-nl-issue-link]:focus-visible [data-nl-issue-arrow]{opacity:1;transform:none}
 @container (min-width:720px){[data-nl-card]{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);align-items:center}}
 @media (prefers-reduced-motion:reduce){[data-nl-field][data-shake],[data-nl-done],[data-nl-button][data-sending] [data-nl-plane]{animation:none}[data-nl-done-icon] circle,[data-nl-done-icon] path{animation:none;stroke-dashoffset:0}}
-[data-newsletter-signup][data-theme='light'] {--nl-card: var(--cg-card, #fffaf1); --nl-field: #fff;}
-[data-newsletter-signup] h2 {font-family: Georgia,serif; font-weight: 400; font-style: italic;}
-[data-newsletter-signup][data-theme='light'] > div > div {border: 2px solid var(--nl-fg); border-radius: 8px; box-shadow: 7px 7px var(--nl-fg);}`;
+[data-newsletter-signup][data-theme='light'] {--nl-card: var(--cg-card, #ffffff); --nl-field: #fff;}
+[data-newsletter-signup] h2 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 600;}
+[data-newsletter-signup][data-theme='light'] > div > div {border: 2px solid var(--nl-fg); border-radius: 10px; box-shadow: 7px 7px var(--nl-fg);}`;
 
 /**
  * NewsletterSignup — a newsletter section. Your pitch and an email field on
@@ -43,10 +107,10 @@ const STYLES = `[data-newsletter-signup]{--nl-bg:var(--cg-bg, #121210);--nl-fg:v
  */
 
 const FACES = [
-  ['AK', '#D98E6E'],
-  ['JM', '#8FA3B8'],
-  ['SR', '#D9C27A'],
-  ['LT', '#A99BC4'],
+  ['AK', '#c9c9cc'],
+  ['JM', '#a9a9b0'],
+  ['SR', '#e4e4e2'],
+  ['LT', '#8f8f98'],
 ];
 const valid = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 
@@ -67,8 +131,8 @@ export default function NewsletterSignup({
   successTitle = "You're in.",
   successText = 'Check your inbox and confirm your address to get Thursday’s issue.',
   onSubscribe,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#FFAC57',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }) {
   const id = useId();
@@ -105,28 +169,35 @@ export default function NewsletterSignup({
 
   return (
     <section
+      data-mech="newsletter-signup"
       data-newsletter-signup=""
       className={`[container-type:inline-size] bg-[var(--nl-bg)] text-[color:var(--nl-fg)] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--nl-accent': `var(--cg-accent, ${accent})` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--nl-accent': `var(--cg-accent, ${accent})`,
+      }}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <div
           data-nl-card=""
-          className="grid gap-[clamp(32px,5cqi,64px)] p-[clamp(24px,5cqi,64px)] [border:1px_solid_var(--nl-line)] rounded-[32px] bg-[var(--nl-card)]"
+          className="grid gap-[clamp(32px,5cqi,64px)] p-[clamp(24px,5cqi,64px)] [border:1px_solid_var(--nl-line)] rounded-[16px] bg-[var(--nl-card)]"
         >
           <div className="flex flex-col items-start gap-[18px] min-w-[0]">
             {eyebrow && (
               <span
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nl-muted)]"
+                className="[font-size:13px] text-[color:var(--nl-muted)]"
               >
                 {eyebrow}
               </span>
             )}
             <h2
-              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              style={{
+                fontFamily:
+                  'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+              }}
               className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
             >
               {title}
@@ -139,8 +210,9 @@ export default function NewsletterSignup({
 
             {status === 'done' ? (
               <div
+                data-m="flap"
                 data-nl-done=""
-                className="flex items-center gap-[16px] w-full max-w-[480px] mt-[8px] p-[16px_18px] [border:1px_solid_var(--nl-line)] rounded-[22px] [animation:newsletter-signup-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
+                className="flex items-center gap-[16px] w-full max-w-[480px] mt-[8px] p-[16px_18px] [border:1px_solid_var(--nl-line)] rounded-[16px] [animation:newsletter-signup-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
                 role="status"
               >
                 <svg
@@ -162,8 +234,9 @@ export default function NewsletterSignup({
             ) : (
               <form className="flex flex-col gap-[10px] w-full max-w-[480px] mt-[8px]" onSubmit={submit} noValidate>
                 <div
+                  data-m="well"
                   data-nl-field=""
-                  className="flex items-center gap-[6px] p-[6px] [border:1px_solid_var(--nl-line)] rounded-full bg-[var(--nl-field)] [transition:border-color_0.2s]"
+                  className="flex items-center gap-[6px] p-[6px] [border:1px_solid_var(--nl-line)] rounded-[10px] bg-[var(--nl-field)] [transition:border-color_0.2s]"
                   data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined}
                   data-bad={status === 'invalid' || status === 'error' || undefined}
                 >
@@ -174,7 +247,9 @@ export default function NewsletterSignup({
                     Email address
                   </label>
                   <input
-                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
                     id={`${id}-email`}
                     data-nl-input=""
                     className="flex-1 min-w-[0] p-[10px_14px] border-0 bg-transparent text-inherit [outline:2px_solid_transparent]"
@@ -190,9 +265,11 @@ export default function NewsletterSignup({
                     }}
                   />
                   <button
-                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
                     data-nl-button=""
-                    className="relative inline-flex flex-none items-center gap-[8px] p-[12px_18px_12px_20px] border-0 rounded-full bg-[var(--nl-accent)] text-[var(--cg-ink,#121210)] cursor-pointer overflow-hidden [transition:transform_0.2s]"
+                    className="relative inline-flex flex-none items-center gap-[8px] p-[12px_18px_12px_20px] border-0 rounded-[10px] cursor-pointer overflow-hidden [transition:transform_0.2s] bg-[var(--nl-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--nl-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--nl-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--nl-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--nl-accent),#000_48%)] active:[translate:0_3px]"
                     type="submit"
                     data-sending={status === 'sending' || undefined}
                   >
@@ -245,7 +322,7 @@ export default function NewsletterSignup({
             <div className="flex flex-col gap-[14px] min-w-[0]">
               <p
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                className="m-0 font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nl-muted)]"
+                className="m-0 [font-size:13px] text-[color:var(--nl-muted)]"
               >
                 {issuesLabel}
               </p>
@@ -253,19 +330,23 @@ export default function NewsletterSignup({
                 {issues.map((it, i) => (
                   <li key={i} data-nl-issue="" className="[border-top:1px_solid_var(--nl-line)]">
                     <a
+                      data-m="row"
                       data-nl-issue-link=""
                       className="grid grid-cols-[minmax(0,1fr)_auto] gap-[6px_16px] p-[18px_4px] text-inherit no-underline"
                       href={it.href ?? '#'}
                     >
                       <span
                         style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                        className="flex gap-[12px] [grid-column:1/-1] font-mono [font-size:11px] tracking-[0.1em] uppercase text-[color:var(--nl-muted)]"
+                        className="flex gap-[12px] [grid-column:1/-1] [font-size:13px] text-[color:var(--nl-muted)]"
                       >
                         <span>{it.number}</span>
                         {it.date && <span>{it.date}</span>}
                       </span>
                       <span
-                        style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                        }}
                         className="[font-size:17px] font-medium leading-[1.35] tracking-[-0.01em]"
                       >
                         {it.title}
@@ -285,6 +366,7 @@ export default function NewsletterSignup({
           )}
         </div>
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

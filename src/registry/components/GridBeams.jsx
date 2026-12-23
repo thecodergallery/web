@@ -9,7 +9,7 @@ import './GridBeams.css';
 export default function GridBeams({
   cellSize = 48, // px
   beamCount = 8,
-  color = '#34D399',
+  color = '#FF5A1F',
   lineColor = 'rgba(255, 255, 255, 0.06)',
   speed = 1,
   className = '',
@@ -32,17 +32,19 @@ export default function GridBeams({
       lastCols = next.cols;
       lastRows = next.rows;
       if (!next.cols || !next.rows) return setBeams([]);
-      setBeams(Array.from({ length: beamCount }, (_, i) => {
-        const axis = i % 2 ? 'y' : 'x';
-        const max = axis === 'x' ? next.rows : next.cols;
-        return {
-          axis,
-          line: 1 + Math.floor(Math.random() * Math.max(1, max - 1)),
-          delay: Math.random() * 4,
-          duration: 2.5 + Math.random() * 3,
-          reverse: Math.random() > 0.5,
-        };
-      }));
+      setBeams(
+        Array.from({ length: beamCount }, (_, i) => {
+          const axis = i % 2 ? 'y' : 'x';
+          const max = axis === 'x' ? next.rows : next.cols;
+          return {
+            axis,
+            line: 1 + Math.floor(Math.random() * Math.max(1, max - 1)),
+            delay: Math.random() * 4,
+            duration: 2.5 + Math.random() * 3,
+            reverse: Math.random() > 0.5,
+          };
+        }),
+      );
     };
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -52,13 +54,20 @@ export default function GridBeams({
 
   return (
     <div
+      data-mech="grid-beams"
       ref={ref}
       className={`grid-beams ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--gb-cell': `${cellSize}px`,
+        '--gb-color': `var(--cg-accent, ${color})`,
+        '--gb-line': `var(--cg-border, ${lineColor})`,
+      }}
     >
       <div className="grid-beams__grid" aria-hidden="true">
         {beams.map((b, i) => (
           <span
+            data-m="step"
             key={i}
             className={`grid-beams__beam grid-beams__beam--${b.axis} ${b.reverse ? 'is-reverse' : ''}`}
             style={{

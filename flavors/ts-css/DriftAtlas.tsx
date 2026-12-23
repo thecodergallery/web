@@ -58,8 +58,8 @@ const collection: PrintItem[] = [
   },
 ];
 export default function DriftAtlas({
-  theme = 'light',
-  accent = '#468aff',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Wild places',
   parallax = 24,
   size = 100,
@@ -173,7 +173,7 @@ export default function DriftAtlas({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section
+    <section data-mech="drift-atlas"
       ref={root}
       className={'drift-atlas ' + className}
       data-theme={theme}

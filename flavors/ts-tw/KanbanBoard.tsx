@@ -1,5 +1,75 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='kanban-board'] {
+  --m-a: var(--kb-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='kanban-board'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+[data-mech='kanban-board'] [data-m~='slab'] {
+  box-shadow: 0 4px 0 var(--m-edge);
+}
+[data-mech='kanban-board'] [data-m~='slab']:hover {
+  box-shadow: 0 2px 0 var(--m-edge);
+  translate: 0 2px;
+}
+[data-mech='kanban-board'] [data-held],
+[data-mech='kanban-board'] [data-m~='slab'][data-ghost] {
+  box-shadow: 0 14px 0 var(--m-edge);
+  translate: 0 -8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export interface KanbanCard {
   /** Unique id, kept when the card moves. */
   id: string;
@@ -47,26 +117,26 @@ export interface KanbanBoardProps {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/kb relative box-border w-full max-w-full min-w-0 p-[clamp(14px,3vw,22px)] isolate border border-[color:var(--kb-border)] rounded-[var(--kb-radius)] bg-[color:var(--kb-bg)] text-[color:var(--kb-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--kb-accent:var(--cg-accent,var(--kb-accent-prop,#93c79c))] [--kb-strong:color-mix(in_oklab,var(--kb-accent)_50%,#0b2a16)] [--kb-focus:var(--cg-focus,var(--kb-ring))] [--kb-paper:var(--cg-paper,var(--kb-paper-default))] [--kb-ink:var(--cg-ink,var(--kb-fg))] [--kb-ink-muted:color-mix(in_oklab,var(--kb-ink)_72%,var(--kb-paper))] [--kb-tag-bg:color-mix(in_oklab,var(--kb-accent)_30%,var(--kb-paper))] [--kb-tag-fg:color-mix(in_oklab,var(--kb-accent)_22%,var(--kb-fg))] data-[theme=dark]:[--kb-bg:var(--cg-card,#101010)] data-[theme=dark]:[--kb-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--kb-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--kb-border:var(--cg-border,#353535)] data-[theme=dark]:[--kb-col:color-mix(in_oklab,var(--kb-bg)_94%,var(--kb-fg))] data-[theme=dark]:[--kb-paper-default:#242424] data-[theme=dark]:[--kb-paper-edge:#404040] data-[theme=dark]:[--kb-ring:var(--kb-accent)] data-[theme=dark]:[--kb-shadow:0_0_transparent] data-[theme=light]:[--kb-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--kb-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--kb-muted:var(--cg-muted,#606060)] data-[theme=light]:[--kb-border:var(--cg-border,#dddddd)] data-[theme=light]:[--kb-col:color-mix(in_oklab,var(--kb-bg)_93%,#555555)] data-[theme=light]:[--kb-paper-default:#ffffff] data-[theme=light]:[--kb-paper-edge:#dadada] data-[theme=light]:[--kb-ring:var(--kb-strong)] data-[theme=light]:[--kb-shadow:0_0_transparent] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden data-[dragging]:cursor-grabbing data-[dragging]:select-none",
+  root: "group/kb relative box-border w-full max-w-full min-w-0 p-[clamp(14px,3vw,22px)] isolate border border-[color:var(--kb-border)] rounded-[var(--kb-radius)] bg-[color:var(--kb-bg)] text-[color:var(--kb-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--kb-accent:var(--cg-accent,var(--kb-accent-prop,#ff5a1f))] [--kb-strong:color-mix(in_oklab,var(--kb-accent)_50%,#0b2a16)] [--kb-focus:var(--cg-focus,var(--kb-ring))] [--kb-paper:var(--cg-paper,var(--kb-paper-default))] [--kb-ink:var(--cg-ink,var(--kb-fg))] [--kb-ink-muted:color-mix(in_oklab,var(--kb-ink)_72%,var(--kb-paper))] [--kb-tag-bg:color-mix(in_oklab,var(--kb-accent)_30%,var(--kb-paper))] [--kb-tag-fg:color-mix(in_oklab,var(--kb-accent)_22%,var(--kb-fg))] data-[theme=dark]:[--kb-bg:var(--cg-card,#232328)] data-[theme=dark]:[--kb-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--kb-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--kb-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--kb-col:color-mix(in_oklab,var(--kb-bg)_94%,var(--kb-fg))] data-[theme=dark]:[--kb-paper-default:#242424] data-[theme=dark]:[--kb-paper-edge:#404040] data-[theme=dark]:[--kb-ring:var(--kb-accent)] data-[theme=dark]:[--kb-shadow:0_0_transparent] data-[theme=light]:[--kb-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--kb-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--kb-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--kb-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--kb-col:color-mix(in_oklab,var(--kb-bg)_93%,#555555)] data-[theme=light]:[--kb-paper-default:#ffffff] data-[theme=light]:[--kb-paper-edge:#dadada] data-[theme=light]:[--kb-ring:var(--kb-strong)] data-[theme=light]:[--kb-shadow:0_0_transparent] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden data-[dragging]:cursor-grabbing data-[dragging]:select-none",
   head: "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-3.5",
-  title: "m-0 min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]",
-  note: "py-1 px-[9px] border border-[color:var(--kb-border)] rounded-full text-[color:var(--kb-muted)] text-[11.5px] font-semibold tracking-[0.06em] leading-[1.2] uppercase",
+  title: "m-0 min-w-0 [font:600_clamp(17px,2.4vw,20px)/1.25_var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] tracking-[-0.01em] [overflow-wrap:anywhere]",
+  note: "py-1 px-[9px] border border-[color:var(--kb-border)] rounded-[10px] text-[color:var(--kb-muted)] text-[13px] font-semibold leading-[1.2] ",
   hint: "basis-full m-0 text-[color:var(--kb-muted)] text-[13px] leading-[1.45] [overflow-wrap:anywhere] data-[on]:text-[color:var(--kb-fg)] data-[on]:font-semibold data-[on]:before:content-[''] data-[on]:before:inline-block data-[on]:before:w-2 data-[on]:before:h-2 data-[on]:before:mr-2 data-[on]:before:rounded-full data-[on]:before:bg-[color:var(--kb-accent)] data-[on]:before:align-[0.05em]",
   board: "[contain:inline-size] flex items-start gap-3 min-w-0 pt-0.5 px-0.5 pb-2.5 overflow-x-auto [overscroll-behavior-x:contain] [scrollbar-width:thin]",
-  col: "relative flex-[1_0_min(210px,86%)] flex flex-col box-border min-w-0 pt-2.5 px-1.5 pb-1.5 border border-[color:var(--kb-border)] rounded-[14px] bg-[color:var(--kb-col)]",
+  col: "relative flex-[1_0_min(210px,86%)] flex flex-col box-border min-w-0 pt-2.5 px-1.5 pb-1.5 border border-[color:var(--kb-border)] rounded-[16px] bg-[color:var(--kb-col)]",
   colHead: "flex items-center justify-between gap-2.5 px-2 pt-0 pb-2",
   colTitle: "min-w-0 text-[14px] font-bold tracking-[0.01em] [overflow-wrap:anywhere]",
-  count: "flex-none min-w-[26px] py-[3px] px-2 box-border rounded-full bg-[color-mix(in_oklab,var(--kb-fg)_9%,transparent)] text-[color:var(--kb-fg)] text-[12px] font-bold tabular-nums leading-[1.2] text-center forced-colors:border forced-colors:border-[CanvasText]",
+  count: "flex-none min-w-[26px] py-[3px] px-2 box-border rounded-[10px] bg-[color-mix(in_oklab,var(--kb-fg)_9%,transparent)] text-[color:var(--kb-fg)] text-[13px] font-bold tabular-nums leading-[1.2] text-center forced-colors:border forced-colors:border-[CanvasText]",
   list: "grid content-start gap-2 max-h-[var(--kb-list-h)] m-0 p-[5px] overflow-y-auto list-none [scrollbar-width:thin]",
   item: "block min-w-0 data-[gone]:hidden",
   empty: "grid place-items-center min-h-[88px] mx-[5px] mt-0 mb-[5px] p-3 border-2 border-dashed border-[color:color-mix(in_oklab,var(--kb-muted)_55%,transparent)] rounded-[10px] text-[color:var(--kb-muted)] text-[13px] text-center",
   none: "flex-1 grid place-items-center min-h-[88px] m-0 p-3 border-2 border-dashed border-[color:color-mix(in_oklab,var(--kb-muted)_55%,transparent)] rounded-[10px] text-[color:var(--kb-muted)] text-[13px] text-center",
-  card: "grid grid-cols-[22px_minmax(0,1fr)] items-start box-border w-full min-h-14 m-0 pt-3 pr-3 pb-3 pl-1 border border-[color:var(--kb-paper-edge)] rounded-[10px] bg-[color:var(--kb-paper)]  group-data-[decoration=none]/kb:bg-none [box-shadow:var(--kb-shadow)] text-[color:var(--kb-ink)] [font:inherit] text-left cursor-grab select-none [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] [transition:transform_.18s_ease,box-shadow_.18s_ease] motion-reduce:[transition:none] hover:[box-shadow:var(--kb-shadow),0_0_0_1px_color-mix(in_oklab,var(--kb-accent)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--kb-focus)] data-[held]:border-[color:var(--kb-strong)] data-[held]:[box-shadow:inset_4px_0_0_var(--kb-strong),0_16px_26px_-14px_rgb(0_0_0/0.65)] data-[held]:[transform:rotate(-1.2deg)_translateY(-2px)] motion-reduce:data-[held]:[transform:none]! data-[ghost]:[box-shadow:0_24px_40px_-18px_rgb(0_0_0/0.7),0_0_0_2px_var(--kb-ring)] data-[ghost]:cursor-grabbing forced-colors:border-[ButtonText] forced-colors:data-[held]:border-[Highlight] forced-colors:data-[held]:border-2 forced-colors:data-[ghost]:border-[Highlight]",
+  card: "grid grid-cols-[22px_minmax(0,1fr)] items-start box-border w-full min-h-14 m-0 pt-3 pr-3 pb-3 pl-1 border border-[color:var(--kb-paper-edge)] rounded-[10px] bg-[color:var(--kb-paper)]  group-data-[decoration=none]/kb:bg-none [box-shadow:var(--kb-shadow)] text-[color:var(--kb-ink)] [font:inherit] text-left cursor-grab select-none [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent] [transition:transform_.18s_ease,box-shadow_.18s_ease] motion-reduce:[transition:none] hover:[box-shadow:var(--kb-shadow),0_0_0_1px_color-mix(in_oklab,var(--kb-accent)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--kb-focus)] data-[held]:border-[color:var(--kb-strong)] data-[held]:[box-shadow:0_6px_0_rgb(0_0_0_/_0.32),inset_4px_0_0_var(--kb-strong)] data-[held]:[transform:rotate(-1.2deg)_translateY(-2px)] motion-reduce:data-[held]:[transform:none]! data-[ghost]:[box-shadow:0_6px_0_rgb(0_0_0_/_0.32),0_0_0_2px_var(--kb-ring)] data-[ghost]:cursor-grabbing forced-colors:border-[ButtonText] forced-colors:data-[held]:border-[Highlight] forced-colors:data-[held]:border-2 forced-colors:data-[ghost]:border-[Highlight]",
   grip: "grid place-items-center self-stretch -my-3 py-3 px-0 text-[color:var(--kb-ink-muted)] fill-current touch-none cursor-grab",
   body: "grid gap-1 min-w-0",
   cardTitle: "text-[14.5px] font-semibold leading-[1.35] [overflow-wrap:anywhere]",
   cardNote: "text-[color:var(--kb-ink-muted)] text-[13px] leading-[1.4] [overflow-wrap:anywhere]",
-  tag: "justify-self-start mt-0.5 py-0.5 px-2 rounded-full bg-[color:var(--kb-tag-bg)] text-[color:var(--kb-tag-fg)] text-[11.5px] font-bold tracking-[0.02em] leading-[1.4] [overflow-wrap:anywhere] forced-colors:border forced-colors:border-[CanvasText]",
+  tag: "justify-self-start mt-0.5 py-0.5 px-2 rounded-[10px] bg-[color:var(--kb-tag-bg)] text-[color:var(--kb-tag-fg)] text-[13px] font-bold tracking-[0.02em] leading-[1.4] [overflow-wrap:anywhere] forced-colors:border forced-colors:border-[CanvasText]",
   ph: "box-border border-2 border-dashed border-[color:var(--kb-ring)] rounded-[10px] bg-[color-mix(in_oklab,var(--kb-accent)_12%,transparent)] forced-colors:border-[Highlight]",
   ghost: "absolute top-0 left-0 z-20 pointer-events-none will-change-transform",
   sr: "sr-only",
@@ -154,7 +224,7 @@ export default function KanbanBoard({
   note,
   listHeight = 460,
   theme = 'dark',
-  accent = '#93C79C',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: KanbanBoardProps) {
@@ -536,7 +606,7 @@ export default function KanbanBoard({
   const placeholder = <li key="__ph" className={C.ph} aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />;
 
   return (
-    <div ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
+    <div data-mech="kanban-board" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
       <div className={C.head}>
         <p className={C.title} id={uid + '-title'}>
           {boardTitle}
@@ -558,7 +628,7 @@ export default function KanbanBoard({
             if (!dragged && k === here) items.push(placeholder);
             items.push(
               <li key={card.id} className={C.item} data-kb-item={dragged ? undefined : ''} data-gone={dragged ? '' : undefined}>
-                <button
+                <button data-m="slab"
                   ref={(el) => {
                     if (el) cards.current.set(card.id, el);
                     else cards.current.delete(card.id);
@@ -583,7 +653,7 @@ export default function KanbanBoard({
                   <span className={C.body}>
                     <span className={C.cardTitle}>{card.title}</span>
                     {showNotes && card.note && <span className={C.cardNote}>{card.note}</span>}
-                    {showTags && card.tag && <span className={C.tag}>{card.tag}</span>}
+                    {showTags && card.tag && <span data-m="cap" className={C.tag}>{card.tag}</span>}
                   </span>
                 </button>
               </li>,
@@ -593,7 +663,7 @@ export default function KanbanBoard({
           if (here >= 0 && here >= k) items.push(placeholder);
           const count = counted[c]?.cards.length ?? 0;
           return (
-            <section key={col.id} className={C.col} data-kb-col={c} aria-labelledby={uid + '-c' + c + ' ' + uid + '-n' + c}>
+            <section data-m="well" key={col.id} className={C.col} data-kb-col={c} aria-labelledby={uid + '-c' + c + ' ' + uid + '-n' + c}>
               <div className={C.colHead}>
                 <span className={C.colTitle} id={uid + '-c' + c}>
                   {col.title}
@@ -623,14 +693,14 @@ export default function KanbanBoard({
       </div>
       {ghost && (
         <div ref={ghostRef} className={C.ghost} aria-hidden="true" style={{ width: ghost.w }}>
-          <span className={C.card} data-ghost="">
+          <span data-m="slab" className={C.card} data-ghost="">
             <span className={C.grip}>
               <Grip />
             </span>
             <span className={C.body}>
               <span className={C.cardTitle}>{ghost.card.title}</span>
               {showNotes && ghost.card.note && <span className={C.cardNote}>{ghost.card.note}</span>}
-              {showTags && ghost.card.tag && <span className={C.tag}>{ghost.card.tag}</span>}
+              {showTags && ghost.card.tag && <span data-m="cap" className={C.tag}>{ghost.card.tag}</span>}
             </span>
           </span>
         </div>
@@ -641,6 +711,6 @@ export default function KanbanBoard({
       <div className={C.sr} role="status" aria-live="polite" aria-atomic="true">
         {msg}
       </div>
-    </div>
+    <style>{mech}</style></div>
   );
 }

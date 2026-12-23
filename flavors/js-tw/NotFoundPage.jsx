@@ -1,7 +1,89 @@
 import { useRef } from 'react';
 
-const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #23104c);--nf-fg:var(--cg-fg, #fff7fb);--nf-muted:var(--cg-muted, rgba(236,232,223,0.62));--nf-line:var(--cg-border, rgba(236,232,223,0.14));--nf-soft:rgba(236,232,223,0.06);--nf-x:0;--nf-y:0}
-[data-not-found-page][data-theme='light']{--nf-bg:var(--cg-bg, #f4f1ea);--nf-fg:var(--cg-fg, #121210);--nf-muted:var(--cg-muted, rgba(18,18,16,0.62));--nf-line:var(--cg-border, rgba(18,18,16,0.14));--nf-soft:rgba(18,18,16,0.05)}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='not-found-page'] {
+  --m-a: var(--nf-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='not-found-page'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Seam: the split across a flap tile. */
+[data-mech] [data-m~='seam'] {
+  position: relative;
+}
+[data-mech] [data-m~='seam']::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: var(--m-ground);
+  opacity: 0.55;
+  pointer-events: none;
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #0b0b0c);--nf-fg:var(--cg-fg, #f4f4f5);--nf-muted:var(--cg-muted, #a3a3ab);--nf-line:var(--cg-border, #2f2f35);--nf-soft:rgba(244, 244, 245,0.06);--nf-x:0;--nf-y:0}
+[data-not-found-page][data-theme='light']{--nf-bg:var(--cg-bg, #f0f0ef);--nf-fg:var(--cg-fg, #101011);--nf-muted:var(--cg-muted, #57575c);--nf-line:var(--cg-border, #d2d2d1);--nf-soft:rgba(16,16,17,0.05)}
 [data-nf-digit][data-last]{animation-delay:0.12s}
 @keyframes not-found-page-rise{from{opacity:0;transform:translateY(0.3em)}}
 @keyframes not-found-page-draw{to{stroke-dashoffset:0}}
@@ -13,7 +95,7 @@ const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #23104c);--nf-fg:var(
 [data-nf-go]{font:inherit;font-size:14px;font-weight:600}
 [data-nf-go]:hover{background:var(--nf-line)}
 [data-nf-go]:focus-visible{outline:2px solid var(--cg-focus,var(--nf-fg));outline-offset:2px}
-[data-nf-primary],[data-nf-secondary]{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;transition:transform 0.2s,background 0.2s}
+[data-nf-primary],[data-nf-secondary]{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;transition:transform 0.2s,background 0.2s}
 [data-nf-primary] span{transition:transform 0.25s}
 [data-nf-primary]:hover span{transform:translateX(-3px)}
 [data-nf-secondary]:hover{background:var(--nf-soft)}
@@ -22,7 +104,11 @@ const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #23104c);--nf-fg:var(
 [data-nf-link]:hover{text-decoration-color:var(--nf-accent)}
 [data-nf-link]:focus-visible{outline:2px solid var(--cg-focus,var(--nf-fg));outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){[data-nf-digit],[data-nf-zero]{transform:none;animation:none;transition:none}[data-nf-o]{animation:none;stroke-dashoffset:0}[data-nf-moon-path]{animation:none}}
-[data-not-found-page][data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(ellipse at bottom,#763599,transparent 75%)),var(--cg-decoration, radial-gradient(#ffa1dd66 1px,transparent 1.5px)); background-size: auto,26px 26px;}`;
+[data-not-found-page][data-theme='dark'] {background-image: var(--cg-decoration, radial-gradient(ellipse at bottom,#763599,transparent 75%)),var(--cg-decoration, radial-gradient(#ffa1dd66 1px,transparent 1.5px)); background-size: auto,26px 26px;}
+/* Key: a solid edge that presses down. */
+[data-nf-primary],[data-nf-primary]:hover{border-color:transparent;background:var(--nf-accent);color:var(--cg-on-accent, oklch(from var(--nf-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));box-shadow:0 4px 0 color-mix(in oklab, var(--nf-accent), #000 48%);transform:none}
+[data-nf-primary]:hover{background:color-mix(in oklab,var(--nf-accent),#fff 10%)}
+[data-nf-primary]:active{box-shadow:0 1px 0 color-mix(in oklab, var(--nf-accent), #000 48%);translate:0 3px}`;
 
 /**
  * NotFoundPage — an animated "page not found" screen. A giant 404 whose zero
@@ -53,8 +139,8 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FF9BC0',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const rootRef = useRef(null);
@@ -81,12 +167,13 @@ export default function NotFoundPage({
 
   return (
     <section
+      data-mech="not-found-page"
       ref={rootRef}
       data-not-found-page=""
       className={`[container-type:inline-size] flex items-center bg-[var(--nf-bg)] text-[color:var(--nf-fg)] overflow-hidden ${className}`}
       data-theme={theme}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--nf-accent': `var(--cg-accent, ${accent})`,
         minHeight: height,
@@ -109,6 +196,7 @@ export default function NotFoundPage({
             }}
           >{`Error ${code}`}</span>
           <span
+            data-m="seam"
             data-nf-digit=""
             className="inline-block [transform:translate(calc(var(--nf-x)_*_-14px),calc(var(--nf-y)_*_-10px))] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)] [animation:not-found-page-rise_0.8s_cubic-bezier(0.2,0.8,0.2,1)_backwards]"
             aria-hidden="true"
@@ -145,6 +233,7 @@ export default function NotFoundPage({
             </svg>
           </span>
           <span
+            data-m="seam"
             data-nf-digit=""
             className="inline-block [transform:translate(calc(var(--nf-x)_*_-14px),calc(var(--nf-y)_*_-10px))] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)] [animation:not-found-page-rise_0.8s_cubic-bezier(0.2,0.8,0.2,1)_backwards]"
             data-last=""
@@ -155,7 +244,10 @@ export default function NotFoundPage({
         </p>
 
         <h1
-          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
           className="max-w-[14em] m-0 [font-size:clamp(1.8rem,5cqi,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]"
         >
           {title}
@@ -169,7 +261,7 @@ export default function NotFoundPage({
         {search && (
           <form
             data-nf-search=""
-            className="flex items-center gap-[6px] w-full max-w-[460px] mt-[28px] p-[6px_6px_6px_16px] [border:1px_solid_var(--nf-line)] rounded-full [transition:border-color_0.2s]"
+            className="flex items-center gap-[6px] w-full max-w-[460px] mt-[28px] p-[6px_6px_6px_16px] [border:1px_solid_var(--nf-line)] rounded-[10px] [transition:border-color_0.2s]"
             role="search"
             action={searchAction}
             method="get"
@@ -183,7 +275,8 @@ export default function NotFoundPage({
               <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
             </svg>
             <input
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              data-m="well"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               data-nf-input=""
               className="flex-1 min-w-[0] p-[10px_6px] border-0 bg-transparent text-inherit [outline:2px_solid_transparent]"
               type="search"
@@ -192,9 +285,10 @@ export default function NotFoundPage({
               aria-label={searchPlaceholder}
             />
             <button
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              data-m="key"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               data-nf-go=""
-              className="flex-none p-[10px_18px] border-0 rounded-full bg-[var(--nf-soft)] text-inherit cursor-pointer"
+              className="flex-none p-[10px_18px] border-0 rounded-[10px] bg-[var(--nf-soft)] text-inherit cursor-pointer"
               type="submit"
             >
               Search
@@ -204,13 +298,18 @@ export default function NotFoundPage({
 
         <div className="flex flex-wrap justify-center gap-[12px] mt-[20px]">
           {primaryLabel && (
-            <a data-nf-primary="" className="bg-[var(--nf-accent)] text-[var(--cg-ink,#121210)]" href={primaryHref}>
+            <a data-nf-primary="" href={primaryHref}>
               <span aria-hidden="true">←</span>
               {primaryLabel}
             </a>
           )}
           {secondaryLabel && (
-            <a data-nf-secondary="" className="[border:1px_solid_var(--nf-line)] text-inherit" href={secondaryHref}>
+            <a
+              data-m="key"
+              data-nf-secondary=""
+              className="[border:1px_solid_var(--nf-line)] text-inherit"
+              href={secondaryHref}
+            >
               {secondaryLabel}
             </a>
           )}
@@ -220,7 +319,7 @@ export default function NotFoundPage({
           <nav className="flex flex-col items-center gap-[12px] mt-[clamp(36px,6cqi,56px)]" aria-label={linksLabel}>
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--nf-muted)]"
+              className="[font-size:13px] text-[color:var(--nf-muted)]"
             >
               {linksLabel}
             </span>
@@ -240,6 +339,7 @@ export default function NotFoundPage({
           </nav>
         )}
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

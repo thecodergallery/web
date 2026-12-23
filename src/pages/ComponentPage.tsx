@@ -36,9 +36,24 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
       );
     case 'color':
       return (
-        <div className="flex items-center justify-between gap-3">
-          {label}
-          <ColorPicker value={String(value)} onChange={onChange} label={c.label} />
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            {label}
+            <ColorPicker value={String(value)} onChange={onChange} label={c.label} />
+          </div>
+          {c.presets && (
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={`${c.label} palettes`}>
+              {c.presets.map((p) => {
+                const on = String(value).toLowerCase() === p.value.toLowerCase();
+                return (
+                  <button key={p.value} type="button" onClick={() => onChange(p.value)} aria-pressed={on} className={`tab-h !px-3 !py-1 !text-[13px] ${on ? 'is-on' : ''}`}>
+                    <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-[3px]" style={{ background: p.value }} aria-hidden="true" />
+                    {p.name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       );
     case 'toggle':

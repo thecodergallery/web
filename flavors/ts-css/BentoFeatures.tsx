@@ -12,7 +12,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
     case 'search':
       return (
         <div className="bento-features__search">
-          <div className="bento-features__field">
+          <div data-m="well" className="bento-features__field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <circle cx="11" cy="11" r="6" />
               <path d="M20 20l-4.5-4.5" />
@@ -43,9 +43,9 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
             <span>New project</span>
             <span>Invite people</span>
           </div>
-          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="bento-features__caps">
-            <kbd>⌘</kbd>
-            <kbd>K</kbd>
+          <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="bento-features__caps">
+            <kbd data-m="cap">⌘</kbd>
+            <kbd data-m="cap">K</kbd>
           </div>
         </div>
       );
@@ -84,7 +84,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
               <i key={i} data-slow={i === 19 || undefined} style={{ '--bf-i': i } as CSSProperties} />
             ))}
           </div>
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="bento-features__pct">99.98% uptime · last 30 days</span>
+          <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="bento-features__pct">99.98% uptime · last 30 days</span>
         </div>
       );
     default:
@@ -130,8 +130,8 @@ export default function BentoFeatures({
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
   ],
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#45DEF5',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }: BentoFeaturesProps) {
   const desktop = columns === 'auto'
@@ -150,16 +150,16 @@ export default function BentoFeatures({
   }, []);
 
   return (
-    <section ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="bento-features" ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="bento-features__inner">
         <header className="bento-features__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="bento-features__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="bento-features__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="bento-features__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="bento-features__title">{title}</h2>
           {text && <p className="bento-features__text">{text}</p>}
         </header>
         <div data-bf-columns={desktop} style={{ '--bf-columns': desktop } as CSSProperties} className="bento-features__grid">
           {features.map((f, i) => (
-            <article
+            <article data-m="slab"
               key={i}
               className="bento-features__card"
               data-wide={i === 0 || undefined}
@@ -174,7 +174,7 @@ export default function BentoFeatures({
                   <Demo kind={f.demo as BentoDemo} />
                 </div>
               ) : f.demo}
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="bento-features__card-title">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="bento-features__card-title">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="bento-features__card-text">{f.text}</p>}
             </article>
           ))}

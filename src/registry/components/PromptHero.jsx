@@ -64,7 +64,7 @@ export default function PromptHero({
   sentText,
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -290,10 +290,11 @@ export default function PromptHero({
 
   return (
     <section
+      data-mech="prompt-hero"
       ref={rootRef}
       className={'cg-ph ' + className}
       data-theme={theme}
-     
+
       style={vars}
       aria-labelledby={titleId}
     >
@@ -315,6 +316,7 @@ export default function PromptHero({
               </label>
               {live ? (
                 <button
+                  data-m="key"
                   type="button"
                   className="cg-ph__pause"
                   data-paused={paused || undefined}
@@ -333,7 +335,7 @@ export default function PromptHero({
                 <span className="cg-ph__state">{stopped ? 'Your turn' : ghost ? 'Example' : ''}</span>
               )}
             </div>
-            <div className="cg-ph__field" data-ghost={ghost || undefined}>
+            <div data-m="well" className="cg-ph__field" data-ghost={ghost || undefined}>
               <textarea
                 ref={fieldRef}
                 id={fieldId}
@@ -391,8 +393,8 @@ export default function PromptHero({
               <ul className="cg-ph__chip-list">
                 {chips.map((s, k) => (
                   <li key={k}>
-                    <button type="button" className="cg-ph__chip" onClick={() => pick(k)}>
-                      <span className="cg-ph__num" aria-hidden="true">
+                    <button data-m="key" type="button" className="cg-ph__chip" onClick={() => pick(k)}>
+                      <span data-m="cap" className="cg-ph__num" aria-hidden="true">
                         {String(k + 1).padStart(2, '0')}
                       </span>
                       <span className="cg-ph__chip-text">{s.label ?? s.prompt}</span>
@@ -418,7 +420,7 @@ export default function PromptHero({
             ) : (
               <div ref={repliesRef} className="cg-ph__replies">
                 {list.map((s, k) => (
-                  <div key={k} className="cg-ph__reply" data-k={k} data-on={k === 0 ? '' : undefined}>
+                  <div data-m="hatch" key={k} className="cg-ph__reply" data-k={k} data-on={k === 0 ? '' : undefined}>
                     <p className="cg-ph__ask">
                       <span className="cg-ph__sr">Prompt: </span>
                       {s.prompt}

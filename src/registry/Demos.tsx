@@ -22,7 +22,7 @@ export function ScrollDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} className="h-full w-full overflow-y-auto px-8">
-      <div className="flex h-[60%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest text-white/40">Scroll inside this box ↓</div>
+      <div className="flex h-[60%] items-end justify-center pb-6 font-mono text-xs  text-white/40">Scroll inside this box ↓</div>
       <ScrollHighlight {...props} scrollContainer={ref} className="mx-auto max-w-2xl text-2xl font-medium leading-snug sm:text-4xl" />
       <div className="h-[80%]" />
     </div>
@@ -33,11 +33,11 @@ export function StackScrollDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} className="h-full w-full overflow-y-auto px-6">
-      <div className="flex h-[38%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest text-white/40">Scroll inside this box ↓</div>
+      <div className="flex h-[38%] items-end justify-center pb-6 font-mono text-xs  text-white/40">Scroll inside this box ↓</div>
       <StackScroll {...props} scrollContainer={ref} className="mx-auto max-w-xl">
         {deck.map((c) => (
           <div key={c.tag} className="flex h-[260px] flex-col justify-between p-8" style={{ background: c.bg, color: c.fg }}>
-            <span className="font-mono text-xs uppercase tracking-widest opacity-70">{c.tag}</span>
+            <span className="font-mono text-xs  opacity-70">{c.tag}</span>
             <div>
               <h3 className="text-4xl font-semibold leading-none tracking-tight">{c.title}</h3>
               <p className="mt-3 text-sm opacity-75">{c.text}</p>
@@ -56,17 +56,17 @@ export function ZoomRevealDemo(props: Values) {
     <div ref={ref} className="h-full w-full overflow-y-auto">
       <ZoomReveal {...props} scrollContainer={ref}>
         <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: SAGE, color: INK }}>
-          <span className="font-mono text-xs uppercase tracking-widest opacity-70">Scroll inside this box</span>
+          <span className="font-mono text-xs  opacity-70">Scroll inside this box</span>
           <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">Your story, full screen.</h2>
         </div>
       </ZoomReveal>
-      <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest text-white/40">The page carries on</div>
+      <div className="flex h-[60%] items-center justify-center font-mono text-xs  text-white/40">The page carries on</div>
     </div>
   );
 }
 
 /* Sections preview as a small scrolling page, in the section's own page colour. */
-const pageBg = (v: Values) => (v.theme === 'light' ? '#F4F1EA' : INK);
+const pageBg = (v: Values) => (v.theme === 'light' ? '#F0F0EF' : INK);
 export function SectionDemo({ v, center = false, transparent = false, children }: { transparent?: boolean; v: Values; center?: boolean; children: ReactNode }) {
   return (
     <div className="h-full w-full overflow-y-auto preview-scroll" style={transparent ? undefined : { background: pageBg(v) }}>
@@ -80,7 +80,7 @@ export function ProductRevealDemo(props: Values) {
   return (
     <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
       <ProductRevealHero {...props} scrollContainer={ref} />
-      <div className="flex h-[60%] items-center justify-center font-mono text-xs uppercase tracking-widest" style={{ color: props.theme === 'light' ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
+      <div className="flex h-[60%] items-center justify-center font-mono text-xs " style={{ color: props.theme === 'light' ? 'rgba(16,16,17,.65)' : 'rgba(244,244,245,.6)' }}>
         The page carries on
       </div>
     </div>
@@ -100,12 +100,12 @@ export function TimelineDemo(props: Values) {
 export function NavbarDemo(props: Values) {
   const ref = useRef<HTMLDivElement>(null);
   const light = props.theme === 'light';
-  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
+  const muted = light ? 'rgba(16,16,17,.08)' : 'rgba(244,244,245,.07)';
   return (
-    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : '#ECE8DF' }}>
+    <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : '#f4f4f5' }}>
       <MorphingNavbar {...props} scrollContainer={ref} />
       <div className="mx-auto flex max-w-3xl flex-col gap-6 px-6 pb-24 pt-20">
-        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Scroll inside this box</span>
+        <span className="font-mono text-xs  opacity-60">Scroll inside this box</span>
         <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Watch the bar turn into a pill.</h2>
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <div key={i} className="h-40 rounded-2xl" style={{ background: muted }} />
@@ -120,7 +120,7 @@ export function HowItWorksDemo(props: Values) {
   const light = props.theme === 'light';
   return (
     <div ref={ref} className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props) }}>
-      <div className="flex h-[55%] items-end justify-center pb-6 font-mono text-xs uppercase tracking-widest" style={{ color: light ? 'rgba(18,18,16,.45)' : 'rgba(236,232,223,.4)' }}>
+      <div className="flex h-[55%] items-end justify-center pb-6 font-mono text-xs " style={{ color: light ? 'rgba(16,16,17,.65)' : 'rgba(244,244,245,.6)' }}>
         Scroll inside this box ↓
       </div>
       <HowItWorksSteps {...props} scrollContainer={ref} />
@@ -141,11 +141,11 @@ export function TemplateDemo({ Page, ...props }: Values) {
 
 export function CookieDemo(props: Values) {
   const light = props.theme === 'light';
-  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
+  const muted = light ? 'rgba(16,16,17,.08)' : 'rgba(244,244,245,.07)';
   return (
     <div className="relative h-full w-full overflow-hidden" style={{ background: pageBg(props), color: light ? INK : BONE }}>
       <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
-        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
+        <span className="font-mono text-xs  opacity-60">Your page</span>
         <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">The banner slides up from the bottom.</h2>
         <div className="grid grid-cols-3 gap-4">
           {[0, 1, 2].map((i) => (
@@ -161,12 +161,12 @@ export function CookieDemo(props: Values) {
 const DEMO_END = new Date(Date.now() + (3 * 24 + 5) * 3600 * 1000).toISOString();
 export function AnnouncementDemo({ countdown, ...props }: Values) {
   const light = props.theme === 'light';
-  const muted = light ? 'rgba(18,18,16,.08)' : 'rgba(236,232,223,.07)';
+  const muted = light ? 'rgba(16,16,17,.08)' : 'rgba(244,244,245,.07)';
   return (
     <div className="h-full w-full overflow-y-auto preview-scroll" style={{ background: pageBg(props), color: light ? INK : BONE }}>
       <AnnouncementBar {...props} endsAt={countdown ? DEMO_END : ''} storageKey="" />
       <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 pt-14">
-        <span className="font-mono text-xs uppercase tracking-widest opacity-60">Your page</span>
+        <span className="font-mono text-xs  opacity-60">Your page</span>
         <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Point at the bar to pause it.</h2>
         <div className="grid grid-cols-3 gap-4">
           {[0, 1, 2].map((i) => (

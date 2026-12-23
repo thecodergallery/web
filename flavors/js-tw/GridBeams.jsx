@@ -1,5 +1,39 @@
 import { useEffect, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='grid-beams'] {
+  --m-a: var(--gb-color);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='grid-beams'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Carriages index along the grid. */
+[data-mech='grid-beams'] [data-m~='step'] {
+  animation-timing-function: steps(40);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * GridBeams — a fine grid with beams of light racing along its lines.
  * Beams snap to the grid and stay inside it. Tailwind CSS (v3 or v4).
@@ -62,10 +96,11 @@ export default function GridBeams({
 
   return (
     <div
+      data-mech="grid-beams"
       ref={ref}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--gb-cell': `${cellSize}px`,
         '--gb-color': `var(--cg-accent, ${color})`,
         '--gb-line': `var(--cg-border, ${lineColor})`,
@@ -78,9 +113,10 @@ export default function GridBeams({
           const angle = x ? (b.reverse ? 270 : 90) : b.reverse ? 0 : 180;
           return (
             <span
+              data-m="step"
               key={i}
               data-grid-beam=""
-              className="absolute opacity-0 shadow-[0_0_14px_1px_var(--gb-color)]"
+              className="absolute opacity-0 shadow-[none]"
               style={{
                 ...(x
                   ? { left: 0, top: b.line * cellSize, width: 160, height: 1.5 }
@@ -93,6 +129,7 @@ export default function GridBeams({
         })}
       </div>
       {children && <div className="relative h-full">{children}</div>}
+      <style>{mech}</style>
     </div>
   );
 }

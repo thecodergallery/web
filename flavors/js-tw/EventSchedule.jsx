@@ -1,5 +1,98 @@
 import { useId, useMemo, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='event-schedule'] {
+  --m-a: var(--evs-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='event-schedule'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Hatch: swings down on a hinge along its top edge. */
+[data-mech] [data-m~='hatch'] {
+  transform-origin: top;
+  animation: m-hatch 0.46s var(--m-snap);
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+[data-mech='event-schedule'] [data-m~='key'][aria-selected='true'] * {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * EventSchedule — a conference agenda section: a flat timeline to jump to a
  * time, day tabs, track filters, time slots with parallel sessions, and a
@@ -12,65 +105,65 @@ import { useId, useMemo, useRef, useState } from 'react';
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'group/evs relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--evs-bg)] text-[color:var(--evs-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--evs-accent:var(--cg-accent,var(--evs-accent-prop,#2563eb))] [--evs-strong:var(--cg-accent-text,color-mix(in_oklab,var(--evs-accent)_78%,var(--evs-fg)))] [--evs-focus:var(--cg-focus,var(--evs-fg))] [--evs-on-accent:var(--cg-paper,#ffffff)] [--evs-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--evs-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--evs-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--evs-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--evs-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--evs-border:var(--cg-border,#262626)] data-[theme=dark]:[--evs-control:#5e5e5e] data-[theme=dark]:[--evs-hover:rgb(255_255_255/0.04)] data-[theme=dark]:[--evs-warn:#d4a72c] data-[theme=light]:[--evs-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--evs-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--evs-muted:var(--cg-muted,#525252)] data-[theme=light]:[--evs-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--evs-control:#8f8f8f] data-[theme=light]:[--evs-hover:rgb(0_0_0/0.03)] data-[theme=light]:[--evs-warn:#946800] [&_*]:box-border',
+  root: 'group/evs relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--evs-bg)] text-[color:var(--evs-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--evs-accent:var(--cg-accent,var(--evs-accent-prop,#ff5a1f))] [--evs-strong:var(--cg-accent-text,color-mix(in_oklab,var(--evs-accent)_78%,var(--evs-fg)))] [--evs-focus:var(--cg-focus,var(--evs-fg))] [--evs-on-accent:var(--cg-paper,#f4f4f5)] [--evs-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--evs-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--evs-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--evs-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--evs-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--evs-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--evs-control:#5e5e5e] data-[theme=dark]:[--evs-hover:rgb(255_255_255/0.04)] data-[theme=dark]:[--evs-warn:#d4a72c] data-[theme=light]:[--evs-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--evs-fg:var(--cg-fg,#101011)] data-[theme=light]:[--evs-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--evs-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--evs-control:#8f8f8f] data-[theme=light]:[--evs-hover:rgb(0_0_0/0.03)] data-[theme=light]:[--evs-warn:#946800] [&_*]:box-border',
   head: 'grid gap-3.5 max-w-[760px] mb-8',
   kicker: 'flex flex-wrap items-center gap-x-3.5 gap-y-2',
   eyebrow:
     "inline-flex items-center gap-2.5 text-[color:var(--evs-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--evs-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
-  note: 'py-[3px] px-2.5 border border-[color:var(--evs-border)] rounded-full text-[color:var(--evs-muted)] text-[12px] leading-[1.4]',
+  note: 'py-[3px] px-2.5 border border-[color:var(--evs-border)] rounded-[10px] text-[color:var(--evs-muted)] text-[13px] leading-[1.4]',
   title:
     'm-0 [font-family:var(--evs-display)] text-[length:clamp(32px,5.6cqi,60px)] font-semibold leading-[1.04] tracking-[-0.035em] [overflow-wrap:anywhere]',
   text: 'm-0 max-w-[60ch] text-[color:var(--evs-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
   signal: 'mb-1 overflow-x-auto [scrollbar-width:thin] [&[hidden]]:hidden',
   stops: 'flex border-b border-[color:var(--evs-border)]',
-  stop: 'group/stop grid flex-[1_1_0] justify-items-center content-end gap-2 min-w-0 min-h-[72px] pt-0 px-0.5 pb-2.5 border-0 rounded-t-md bg-transparent text-[color:var(--evs-muted)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 motion-reduce:transition-none hover:bg-[color:var(--evs-hover)] hover:text-[color:var(--evs-fg)] data-[on]:bg-[color:var(--evs-hover)] data-[on]:text-[color:var(--evs-fg)] data-[current]:text-[color:var(--evs-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+  stop: 'group/stop grid flex-[1_1_0] justify-items-center content-end gap-2 min-w-0 min-h-[72px] pt-0 px-0.5 pb-2.5 border-0 rounded-t-[6px] bg-transparent text-[color:var(--evs-muted)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 motion-reduce:transition-none hover:bg-[color:var(--evs-hover)] hover:text-[color:var(--evs-fg)] data-[on]:bg-[color:var(--evs-hover)] data-[on]:text-[color:var(--evs-fg)] data-[current]:text-[color:var(--evs-fg)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
   tick: 'w-0.5 h-[calc(8px+var(--evs-n,1)*6px)] rounded-[1px] bg-[color:var(--evs-control)] group-data-[on]/stop:bg-[color:var(--evs-fg)] group-data-[current]/stop:w-1 group-data-[current]/stop:bg-[color:var(--evs-accent)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[CanvasText]',
   stopTime:
-    '[font:500_12px/1_var(--evs-mono)] tabular-nums whitespace-nowrap @max-[560px]:group-[:nth-child(even):not([data-current]):not([data-on])]/stop:invisible',
+    '[font:500_13px/1_var(--evs-mono)] tabular-nums whitespace-nowrap @max-[560px]:group-[:nth-child(even):not([data-current]):not([data-on])]/stop:invisible',
   readout:
     'min-h-[1.6em] mt-3 mb-7 mx-0 text-[color:var(--evs-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere] [&_strong]:mr-2 [&_strong]:text-[color:var(--evs-fg)] [&_strong]:font-semibold',
   days: 'flex gap-2 -mx-0.5 mt-0 mb-[18px] pt-0.5 px-0.5 pb-2 overflow-x-auto [contain:inline-size] [scrollbar-width:thin]',
-  day: 'group/day flex-none min-w-24 min-h-11 p-0 border-0 rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+  day: 'group/day flex-none min-w-24 min-h-11 p-0 border-0 rounded-[10px] bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] cursor-pointer [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
   ticket:
-    'grid justify-items-start gap-px h-full pt-3 pb-3 pl-3.5 pr-[18px] border border-[color:var(--evs-border)] rounded-lg text-left transition-[background-color,border-color,color] duration-150 motion-reduce:transition-none group-hover/day:border-[color:var(--evs-control)] group-aria-selected/day:border-[color:var(--evs-fg)] group-aria-selected/day:bg-[color:var(--evs-fg)] group-aria-selected/day:text-[color:var(--evs-bg)] forced-colors:group-aria-selected/day:[forced-color-adjust:none] forced-colors:group-aria-selected/day:bg-[Highlight] forced-colors:group-aria-selected/day:text-[HighlightText] forced-colors:group-aria-selected/day:border-[Highlight]',
-  wd: 'text-[12px] font-medium leading-[1.3]',
+    'grid justify-items-start gap-px h-full pt-3 pb-3 pl-3.5 pr-[18px] border border-[color:var(--evs-border)] rounded-[10px] text-left transition-[background-color,border-color,color] duration-150 motion-reduce:transition-none group-hover/day:border-[color:var(--evs-control)] group-aria-selected/day:border-[color:var(--evs-fg)] group-aria-selected/day:bg-[color:var(--evs-fg)] group-aria-selected/day:text-[color:var(--evs-bg)] forced-colors:group-aria-selected/day:[forced-color-adjust:none] forced-colors:group-aria-selected/day:bg-[Highlight] forced-colors:group-aria-selected/day:text-[HighlightText] forced-colors:group-aria-selected/day:border-[Highlight]',
+  wd: 'text-[13px] font-medium leading-[1.3]',
   dn: '[font-family:var(--evs-display)] text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums',
   mo: 'text-[13px] font-medium',
-  dl: 'mt-1 text-[color:var(--evs-muted)] text-[12px] group-aria-selected/day:text-inherit',
-  dstar: 'text-[color:var(--evs-strong)] [font:500_11.5px/1.3_var(--evs-mono)] group-aria-selected/day:text-inherit',
+  dl: 'mt-1 text-[color:var(--evs-muted)] text-[13px] group-aria-selected/day:text-inherit',
+  dstar: 'text-[color:var(--evs-strong)] [font:500_13px/1.3_var(--evs-mono)] group-aria-selected/day:text-inherit',
   tools:
     'flex flex-wrap items-center justify-between gap-x-4 gap-y-3 mb-6 pb-5 border-b border-[color:var(--evs-border)]',
   chips: 'flex flex-wrap gap-2 min-w-0',
-  chip: 'group/chip inline-flex items-center gap-2 max-w-full min-h-10 py-0 px-3.5 border border-[color:var(--evs-control)] rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
-  mine: 'group/mine inline-flex items-center gap-2 max-w-full min-h-10 py-0 px-3.5 border border-[color:var(--evs-control)] rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] @max-[560px]:w-full @max-[560px]:justify-center forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
+  chip: 'group/chip inline-flex items-center gap-2 max-w-full min-h-10 py-0 px-3.5 border border-[color:var(--evs-control)] rounded-[10px] bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
+  mine: 'group/mine inline-flex items-center gap-2 max-w-full min-h-10 py-0 px-3.5 border border-[color:var(--evs-control)] rounded-[10px] bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[14px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] @max-[560px]:w-full @max-[560px]:justify-center forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
   glyph: 'flex-none text-current',
   mineStar:
     'flex-none size-4 [&_path]:fill-transparent [&_path]:stroke-current [&_path]:[stroke-width:1.8] group-aria-pressed/mine:[&_path]:fill-current',
   saveStar:
     'size-5 [&_path]:fill-transparent [&_path]:stroke-current [&_path]:[stroke-width:1.8] [&_path]:transition-[fill] [&_path]:duration-150 group-aria-pressed/save:text-[color:var(--evs-accent)] group-aria-pressed/save:[&_path]:fill-current',
   count:
-    'inline-grid place-items-center min-w-[22px] h-[22px] py-0 px-1.5 rounded-full bg-[color:color-mix(in_oklab,currentColor_14%,transparent)] [font:600_12px/1_var(--evs-mono)] tabular-nums',
+    'inline-grid place-items-center min-w-[22px] h-[22px] py-0 px-1.5 rounded-[10px] bg-[color:color-mix(in_oklab,currentColor_14%,transparent)] [font:600_13px/1_var(--evs-mono)] tabular-nums',
   panel:
-    'min-w-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+    'min-w-0 rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
   dayhead:
     'flex flex-wrap items-baseline gap-x-3.5 gap-y-1 mt-0 mb-1.5 [font-family:var(--evs-display)] text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] [&_span]:text-[color:var(--evs-muted)] [&_span]:[font:500_13px/1.4_var(--evs-mono)] [&_span]:tracking-normal',
   slots: 'm-0 p-0 list-none',
   slotWrap:
-    'group/slot rounded-lg scroll-m-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
+    'group/slot rounded-[10px] scroll-m-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
   slot: 'grid grid-cols-[88px_minmax(0,1fr)] gap-5 py-[18px] px-0 border-t border-[color:var(--evs-border)] group-first/slot:border-t-0 @max-[560px]:grid-cols-[minmax(0,1fr)] @max-[560px]:gap-3',
-  at: 'grid content-start gap-1 m-0 pt-0.5 [&_time]:[font-family:var(--evs-display)] [&_time]:text-[22px] [&_time]:font-semibold [&_time]:leading-none [&_time]:tracking-[-0.02em] [&_time]:tabular-nums [&_span]:text-[color:var(--evs-muted)] [&_span]:[font:500_12px/1.3_var(--evs-mono)] @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:pt-0 @max-[560px]:[&_time]:text-[20px]',
+  at: 'grid content-start gap-1 m-0 pt-0.5 [&_time]:[font-family:var(--evs-display)] [&_time]:text-[22px] [&_time]:font-semibold [&_time]:leading-none [&_time]:tracking-[-0.02em] [&_time]:tabular-nums [&_span]:text-[color:var(--evs-muted)] [&_span]:[font:500_13px/1.3_var(--evs-mono)] @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:pt-0 @max-[560px]:[&_time]:text-[20px]',
   list: 'grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-3 min-w-0 m-0 p-0 list-none',
   session:
     'group/s relative grid grid-cols-[minmax(0,1fr)_76px] min-w-0 overflow-clip border border-[color:var(--evs-border)] rounded-[10px] bg-[color:var(--evs-bg)] transition-[border-color] duration-200 motion-reduce:transition-none data-[starred]:border-[color:var(--evs-control)] data-[starred]:[box-shadow:inset_2px_0_0_var(--evs-accent)] data-[live]:border-[color:var(--evs-fg)] @max-[560px]:grid-cols-[minmax(0,1fr)_70px] forced-colors:data-[starred]:outline-2 forced-colors:data-[starred]:outline-[Highlight] forced-colors:data-[starred]:-outline-offset-2',
   body: 'grid content-start gap-2 min-w-0 pt-4 pr-4 pb-3.5 pl-[18px] @max-[560px]:pt-3.5 @max-[560px]:pr-3 @max-[560px]:pb-3 @max-[560px]:pl-3.5',
-  meta: 'flex flex-wrap items-center gap-x-3 gap-y-1.5 m-0 text-[color:var(--evs-muted)] [font:500_12.5px/1.4_var(--evs-mono)]',
+  meta: 'flex flex-wrap items-center gap-x-3 gap-y-1.5 m-0 text-[color:var(--evs-muted)] [font:500_13px/1.4_var(--evs-mono)]',
   track:
-    'inline-flex items-center gap-1.5 text-[color:var(--evs-fg)] [font:600_12.5px/1.3_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [overflow-wrap:anywhere]',
+    'inline-flex items-center gap-1.5 text-[color:var(--evs-fg)] [font:600_13px/1.3_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [overflow-wrap:anywhere]',
   when: '',
   room: '[overflow-wrap:anywhere]',
-  live: "inline-flex items-center gap-1.5 py-0.5 px-2 rounded-full bg-[color:var(--evs-accent)] text-[color:var(--evs-on-accent)] [font:600_11px/1.4_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] before:content-[''] before:size-1.5 before:rounded-full before:bg-current forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+  live: "inline-flex items-center gap-1.5 py-0.5 px-2 rounded-full bg-[color:var(--evs-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--evs-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [font:600_13px/1.4_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] before:content-[''] before:size-1.5 before:rounded-full before:bg-current forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
   ended:
-    'inline-flex items-center gap-1.5 py-0.5 px-2 rounded-full border border-[color:var(--evs-border)] [font:600_11px/1.4_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)]',
+    'inline-flex items-center gap-1.5 py-0.5 px-2 rounded-[10px] border border-[color:var(--evs-border)] [font:600_13px/1.4_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)]',
   name: 'm-0 [font-family:var(--evs-display)] text-[17px] font-semibold leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere] [text-wrap:pretty] group-data-[past]/s:text-[color:var(--evs-muted)]',
   expand:
     'justify-self-start min-h-8 py-1 px-0 border-0 rounded bg-transparent text-[color:var(--evs-muted)] [font-family:inherit] text-[14px] leading-[1.4] text-left [overflow-wrap:anywhere] cursor-pointer hover:text-[color:var(--evs-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)]',
@@ -78,29 +171,29 @@ const C = {
   people:
     'flex flex-wrap gap-x-4 gap-y-2 mt-0.5 mb-0 p-0 list-none [&>li]:inline-flex [&>li]:items-center [&>li]:gap-[9px] [&>li]:min-w-0 [&>li]:text-[13.5px] [&>li]:leading-[1.3] [&>li]:[overflow-wrap:anywhere] [&>li>span:last-child]:grid [&>li>span:last-child]:min-w-0',
   avatar:
-    'grid flex-none place-items-center size-7 border border-[color:var(--evs-border)] rounded-full bg-[color:var(--evs-hover)] [font:600_11px/1_var(--evs-mono)] uppercase',
-  role: 'text-[color:var(--evs-muted)] text-[12px]',
+    'grid flex-none place-items-center size-7 border border-[color:var(--evs-border)] rounded-full bg-[color:var(--evs-hover)] [font:600_13px/1_var(--evs-mono)] ',
+  role: 'text-[color:var(--evs-muted)] text-[13px]',
   desc: 'm-0 text-[color:var(--evs-muted)] text-[14px] leading-[1.5] [overflow-wrap:anywhere]',
   clash:
-    'flex items-start gap-2 mt-0.5 mb-0 py-2 px-2.5 border border-[color:var(--evs-border)] rounded-lg text-[13px] leading-[1.4] [overflow-wrap:anywhere] [&_svg]:flex-none [&_svg]:mt-px [&_svg]:text-[color:var(--evs-warn)]',
+    'flex items-start gap-2 mt-0.5 mb-0 py-2 px-2.5 border border-[color:var(--evs-border)] rounded-[10px] text-[13px] leading-[1.4] [overflow-wrap:anywhere] [&_svg]:flex-none [&_svg]:mt-px [&_svg]:text-[color:var(--evs-warn)]',
   stub: 'grid grid-rows-[auto_1fr] justify-items-center items-end gap-2 pt-3.5 px-2 pb-3 border-l border-[color:var(--evs-border)]',
-  dur: 'self-start text-[color:var(--evs-muted)] [font:500_11.5px/1.3_var(--evs-mono)] text-center',
-  save: 'group/save grid justify-items-center content-center gap-[3px] w-[58px] min-h-[60px] pt-2 pb-1.5 px-0 border border-[color:var(--evs-control)] rounded-lg bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[12px] font-medium cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
+  dur: 'self-start text-[color:var(--evs-muted)] [font:500_13px/1.3_var(--evs-mono)] text-center',
+  save: 'group/save grid justify-items-center content-center gap-[3px] w-[58px] min-h-[60px] pt-2 pb-1.5 px-0 border border-[color:var(--evs-control)] rounded-[10px] bg-transparent text-[color:var(--evs-fg)] [font-family:inherit] text-[13px] font-medium cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:transition-none hover:border-[color:var(--evs-fg)] aria-pressed:border-[color:var(--evs-fg)] aria-pressed:bg-[color:var(--evs-fg)] aria-pressed:text-[color:var(--evs-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--evs-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]',
   hole: 'hidden',
   chad: 'hidden',
   saveText: 'leading-[1.2]',
   break: 'flex col-span-full items-center gap-3.5 min-h-11 text-[color:var(--evs-muted)]',
   breakRule: 'flex-[1_1_12px] min-w-3 border-t border-[color:var(--evs-border)]',
   breakText:
-    'flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 min-w-0 text-center [overflow-wrap:anywhere] [&_strong]:text-[color:var(--evs-fg)] [&_strong]:text-[14px] [&_strong]:font-semibold [&>span]:[font:500_12.5px/1.5_var(--evs-mono)]',
+    'flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 min-w-0 text-center [overflow-wrap:anywhere] [&_strong]:text-[color:var(--evs-fg)] [&_strong]:text-[14px] [&_strong]:font-semibold [&>span]:[font:500_13px/1.5_var(--evs-mono)]',
   now: 'flex items-center gap-2.5 m-0 py-2 px-0',
   nowTag:
-    'inline-flex flex-none gap-1.5 py-[3px] px-2.5 rounded-full bg-[color:var(--evs-accent)] text-[color:var(--evs-on-accent)] [font:600_12px/1.3_var(--evs-mono)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+    'inline-flex flex-none gap-1.5 py-[3px] px-2.5 rounded-[10px] bg-[color:var(--evs-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--evs-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [font:600_13px/1.3_var(--evs-mono)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
   nowLine:
     'flex-1 h-px bg-[color:var(--evs-accent)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[CanvasText]',
   empty: 'm-0 text-[color:var(--evs-muted)] text-[15px] leading-[1.55]',
   none: 'grid justify-items-start gap-3.5 mt-3.5 p-6 border border-[color:var(--evs-border)] rounded-[10px] [&_p]:m-0 [&_p]:text-[color:var(--evs-muted)] [&_p]:text-[15px] [&_p]:leading-[1.55]',
-  tz: 'mt-5 mb-0 text-[color:var(--evs-muted)] text-[12.5px] leading-[1.4]',
+  tz: 'mt-5 mb-0 text-[color:var(--evs-muted)] text-[13px] leading-[1.4]',
   sr: 'sr-only',
 };
 
@@ -394,7 +487,7 @@ export default function EventSchedule({
   defaultDay,
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -621,6 +714,7 @@ export default function EventSchedule({
     const clash = clashes.get(i.s.id);
     return (
       <li
+        data-m="slab"
         key={i.s.id}
         className={C.session}
         data-tone={i.tone}
@@ -648,6 +742,7 @@ export default function EventSchedule({
           </h4>
           {(i.s.description || !!i.s.speakers?.length) && (
             <button
+              data-m="key"
               type="button"
               className={C.expand}
               aria-expanded={expanded.includes(i.s.id)}
@@ -661,7 +756,7 @@ export default function EventSchedule({
                 : (i.s.speakers?.map((p) => p.name).join(', ') || 'Session details') + ' +'}
             </button>
           )}
-          <div className={C.more} id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
+          <div data-m="hatch" className={C.more} id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
             <div>
               {i.s.speakers && i.s.speakers.length > 0 && (
                 <ul className={C.people} aria-label="Speakers">
@@ -714,7 +809,13 @@ export default function EventSchedule({
   };
 
   return (
-    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section
+      data-mech="event-schedule"
+      className={C.root + ' ' + className}
+      data-theme={theme}
+      style={vars}
+      aria-labelledby={titleId}
+    >
       <header className={C.head}>
         <div className={C.kicker}>
           {kicker && <span className={C.eyebrow}>{kicker}</span>}
@@ -777,6 +878,7 @@ export default function EventSchedule({
               const n = items.filter((x) => x.day === d.date && !x.isBreak && starSet.has(x.s.id)).length;
               return (
                 <button
+                  data-m="key"
                   key={d.date}
                   ref={(el) => {
                     tabRefs.current[i] = el;
@@ -806,6 +908,7 @@ export default function EventSchedule({
             {usedTracks.length > 0 && (
               <div className={C.chips} role="group" aria-label="Filter by track">
                 <button
+                  data-m="key"
                   type="button"
                   className={C.chip}
                   aria-pressed={filter.length === 0}
@@ -818,6 +921,7 @@ export default function EventSchedule({
                   const on = filter.includes(t.id);
                   return (
                     <button
+                      data-m="key"
                       key={t.id}
                       type="button"
                       className={C.chip}
@@ -833,6 +937,7 @@ export default function EventSchedule({
               </div>
             )}
             <button
+              data-m="key"
               type="button"
               className={C.mine}
               aria-pressed={mine}
@@ -882,6 +987,7 @@ export default function EventSchedule({
                       </p>
                       {realCount > 0 && (mine || filter.length > 0) && (
                         <button
+                          data-m="key"
                           type="button"
                           className={C.chip}
                           onClick={() => {
@@ -926,6 +1032,7 @@ export default function EventSchedule({
       <p className={C.sr} role="status" aria-live="polite">
         {msg}
       </p>
+      <style>{mech}</style>
     </section>
   );
 }

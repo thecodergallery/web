@@ -9,9 +9,9 @@ const toggle = (s, i, on) => {
   return next;
 };
 // the side wall, dished cap and pressed state live on data attributes
-const STYLES = `[data-tk-key]{background:linear-gradient(150deg,#ffffff44,#00000017 64%,#ffffff44),var(--tk-color);box-shadow:inset 0 2px 2px #ffffffaf,inset 0 -2px 3px #0000001e,0 var(--tk-depth) 0 var(--tk-side),0 calc(var(--tk-depth) + 4px) 14px rgba(0,0,0,.28);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4);-webkit-tap-highlight-color:transparent}
+const STYLES = `[data-tk-key]{background:linear-gradient(150deg,#ffffff44,#00000017 64%,#ffffff44),var(--tk-color);box-shadow:inset 0 2px 2px #ffffffaf,inset 0 -2px 3px #0000001e,0 var(--tk-depth) 0 var(--tk-side),0 calc(var(--tk-depth) + 4px) 14px rgba(0,0,0,.28);transition:transform 90ms cubic-bezier(0.3,1.5,0.5,1),box-shadow 90ms cubic-bezier(0.3,1.5,0.5,1);-webkit-tap-highlight-color:transparent}
 [data-tk-key]::before{content:'';position:absolute;inset:6% 9% 12%;background:linear-gradient(155deg,#0000000b,#ffffff38),var(--tk-color);border-radius:calc(var(--tk-size)*.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08);pointer-events:none}
-[data-tk-key][data-down]{transform:translateY(calc(var(--tk-depth) - 1px));box-shadow:0 1px 0 var(--tk-side),0 2px 5px rgba(0,0,0,.25);transition-duration:40ms}
+[data-tk-key][data-down]{transform:translateY(calc(var(--tk-depth) - 1px));box-shadow:0 3px 0 rgb(0 0 0 / 0.32), 0 1px 0 var(--tk-side);transition-duration:40ms}
 @media (prefers-reduced-motion:reduce){[data-tk-key]{transition:none}}`;
 
 const matches = (k, e) =>
@@ -29,8 +29,8 @@ export default function TactileKeys({
   size = 64,
   depth = 7,
   gap = 10,
-  color = '#ECE8DF',
-  textColor = '#121210',
+  color = '#f4f4f5',
+  textColor = '#101011',
   sideColor = '',
   keyboard = true,
   onPress = null,
@@ -74,7 +74,7 @@ export default function TactileKeys({
     <div
       className={`inline-flex flex-wrap gap-[var(--tk-gap)] pb-[var(--tk-depth)] ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
@@ -92,7 +92,7 @@ export default function TactileKeys({
           className="relative h-[var(--tk-size)] cursor-pointer touch-manipulation rounded-[calc(var(--tk-size)*0.2)] border-0 bg-[var(--tk-color)] p-0 text-[length:calc(var(--tk-size)*0.34)] font-semibold text-[var(--tk-text)] [font-family:inherit] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--cg-focus,var(--cg-fg,CanvasText))] focus-visible:outline-offset-[calc(var(--tk-depth)_+_3px)]"
           data-down={down.has(i) || undefined}
           style={{
-            fontFamily: 'var(--cg-font-body, revert-layer)',
+            fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
             width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,
             '--tk-color': k.color,
             '--tk-text': k.textColor,

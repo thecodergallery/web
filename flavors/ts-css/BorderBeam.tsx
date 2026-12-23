@@ -20,17 +20,17 @@ export interface BorderBeamProps {
 
 export default function BorderBeam({
   children,
-  colors = ['#FF8A3D', '#FF3D8B'],
+  colors = ['#FF5A1F', '#FFC400'],
   duration = 4,
   borderWidth = 1.5,
-  radius = 20,
+  radius = 16,
   className = '',
 }: BorderBeamProps) {
   return (
-    <div
+    <div data-mech="border-beam"
       className={`border-beam ${className}`}
       style={
-        { fontFamily: 'var(--cg-font-body, revert-layer)',
+        { fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--bb-c1': `var(--cg-accent, ${colors[0]})`,
           '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
           '--bb-duration': `${duration}s`,
@@ -39,7 +39,7 @@ export default function BorderBeam({
         } as CSSProperties
       }
     >
-      <span className="border-beam__spin" aria-hidden="true" />
+      <span data-m="step" className="border-beam__spin" aria-hidden="true" />
       <div className="border-beam__content">{children}</div>
     </div>
   );

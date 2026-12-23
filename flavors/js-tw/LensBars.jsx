@@ -1,5 +1,135 @@
 import { useRef, useState, useEffect } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='lens-bars'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='lens-bars'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const sample = Array.from({ length: 365 }, (_, i) =>
   Math.round(
     38 +
@@ -15,7 +145,7 @@ export default function LensBars({
   values = sample,
   startDate = '2025-01-01',
   title = 'Signups',
-  accent = '#7397e8',
+  accent = '#FF5A1F',
   strength = 9,
   height = 184,
   theme = 'dark',
@@ -111,13 +241,16 @@ export default function LensBars({
   if (!count)
     return (
       <div
+        data-mech="lens-bars"
+        data-theme={theme}
         className={
-          'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-3xl bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
+          'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-[16px] bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
           className
         }
-        style={surface}
+        style={{ ...surface, ['--m-accent-prop']: accent }}
       >
         No daily values
+        <style>{mech}</style>
       </div>
     );
   function point(x) {
@@ -128,14 +261,16 @@ export default function LensBars({
   return (
     <div
       className={
-        'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-3xl bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
+        'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-[16px] bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
         className
       }
       style={surface}
     >
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
-      <div className="text-[28px] tracking-[-.055em] font-semibold m-0">{format.format(total)}</div>
-      <div style={{ fontSize: 12, color: muted }}>Last {count} days</div>
+      <div className="text-[28px] tracking-[-.055em] font-semibold m-0">
+        <MechDrum text={String(format.format(total))} />
+      </div>
+      <div style={{ fontSize: 13, color: muted }}>Last {count} days</div>
       <div style={{ height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13 }}>
         {current !== null && (
           <span>
@@ -196,7 +331,7 @@ export default function LensBars({
         )}
       </div>
       <div
-        className="flex justify-between flex-wrap gap-3 border-t border-white/15 pt-4 mt-[22px] text-xs text-[#b9b9b9]"
+        className="flex justify-between flex-wrap gap-3 border-t border-white/15 pt-4 mt-[22px] text-[13px] text-[#b9b9b9]"
         style={{ color: muted, borderColor: light ? '#e1e4ea' : undefined }}
       >
         <div>
@@ -206,6 +341,7 @@ export default function LensBars({
           </strong>
         </div>
         <button
+          data-m="slab"
           type="button"
           className="p-0 bg-transparent border-0 cursor-pointer text-inherit text-left"
           onPointerEnter={() => set(best)}
@@ -230,7 +366,7 @@ export default function LensBars({
               <small
                 style={{
                   color: change >= 0 ? (light ? '#067451' : '#40d9a4') : light ? '#ad312a' : '#ff918e',
-                  fontSize: 11,
+                  fontSize: 13,
                 }}
               >
                 {change >= 0 ? '↑' : '↓'} {Math.abs(change)}%

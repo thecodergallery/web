@@ -1,5 +1,83 @@
 import { useSyncExternalStore, useEffect, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='departure-board-hero'] {
+  --m-a: var(--dh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='departure-board-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+/* Rail: evenly spaced notches. */
+[data-mech] [data-m~='rail'] {
+  background: repeating-linear-gradient(90deg, var(--m-rim) 0 2px, transparent 2px 10px);
+}
+[data-mech] [data-m~='rail-y'] {
+  background: repeating-linear-gradient(var(--m-rim) 0 2px, transparent 2px 10px);
+}
+[data-mech='departure-board-hero'] [data-m~='rail'] {
+  height: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:!?-&/';
 
 const HALF =
@@ -51,8 +129,8 @@ function Flap({ target, stepMs }) {
 
 const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
 
-const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #121210);--dh-fg:var(--cg-fg, #ece8df);--dh-muted:var(--cg-muted, rgba(236,232,223,.62));--dh-line:var(--cg-border, rgba(236,232,223,.14));--dh-tile:var(--cg-card, #262622);--dh-tile-text:var(--cg-paper, #ece8df)}
-[data-departure-hero][data-theme=light]{--dh-bg:var(--cg-bg, #ffbe37);--dh-fg:var(--cg-fg, #191716);--dh-muted:var(--cg-muted, rgba(18,18,16,.62));--dh-line:var(--cg-border, rgba(18,18,16,.14));--dh-tile:var(--cg-card, #1b1b18);--dh-tile-text:#f4f1ea}
+const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(--cg-fg, #f4f4f5);--dh-muted:var(--cg-muted, #a3a3ab);--dh-line:var(--cg-border, #2f2f35);--dh-tile:var(--cg-card, #232328);--dh-tile-text:var(--cg-paper, #f4f4f5)}
+[data-departure-hero][data-theme=light]{--dh-bg:var(--cg-bg, #f0f0ef);--dh-fg:var(--cg-fg, #101011);--dh-muted:var(--cg-muted, #57575c);--dh-line:var(--cg-border, #d2d2d1);--dh-tile:var(--cg-card, #232328);--dh-tile-text:#f0f0ef}
 [data-dh-board]{font-size:min(10.5rem,calc((100cqi - clamp(40px,12cqi,144px)) / (var(--dh-size) * 0.9)))}
 [data-dh-tile]::after{content:'';position:absolute;left:0;right:0;top:50%;z-index:3;height:2px;margin-top:-1px;background:var(--dh-bg)}
 [data-dh-leaf=top]{animation:departure-hero-fall calc(var(--dh-step) / 2) ease-in both}
@@ -64,7 +142,7 @@ const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #121210);--dh-fg:var(
 @keyframes departure-hero-pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){[data-dh-leaf]{display:none}[data-dh-dot]{animation:none}}
 [data-departure-hero][data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: var(--cg-decoration, repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px)) 12;}
-[data-departure-hero] a {border-radius: 3px; font-family: ui-monospace,monospace;}`;
+[data-departure-hero] a {border-radius: 3px; font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;}`;
 
 /**
  * DepartureBoardHero — a full hero section built around an airport
@@ -86,9 +164,9 @@ export default function DepartureBoardHero({
   secondaryHref = '#',
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FFD553',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }) {
@@ -124,12 +202,13 @@ export default function DepartureBoardHero({
 
   return (
     <section
+      data-mech="departure-board-hero"
       ref={ref}
       data-departure-hero=""
       className={`relative flex min-h-[var(--dh-h,100svh)] items-center overflow-hidden bg-[var(--dh-bg)] text-[color:var(--dh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--dh-accent': `var(--cg-accent, ${accent})`,
         '--dh-h': height,
@@ -141,19 +220,27 @@ export default function DepartureBoardHero({
       <div className="mx-auto w-full max-w-[1240px] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,8cqi,112px)]">
         <div
           style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-          className="flex items-center gap-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--dh-muted)]"
+          className="flex items-center gap-3.5 text-[13px] text-[color:var(--dh-muted)]"
         >
           <span>{board}</span>
-          <i className="h-px flex-1 bg-[var(--dh-line)]" aria-hidden="true" />
+          <i data-m="rail" className="h-px flex-1 bg-[var(--dh-line)]" aria-hidden="true" />
           <span className="inline-flex items-center gap-2">
-            <i data-dh-dot className="h-[7px] w-[7px] rounded-full bg-[var(--dh-accent)]" aria-hidden="true" />
+            <i
+              data-m="lamp"
+              data-dh-dot
+              className="h-[7px] w-[7px] rounded-full bg-[var(--dh-accent)]"
+              aria-hidden="true"
+            />
             {status}
           </span>
           <span className="min-w-[5ch] text-right text-[color:var(--dh-fg)]">{time || '--:--'}</span>
         </div>
 
         <h1
-          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
           className="mb-0 mt-[clamp(36px,6cqi,72px)] font-semibold"
         >
           <span className="block text-[clamp(1.375rem,3.6cqi,2.75rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[color:var(--dh-muted)]">
@@ -183,7 +270,7 @@ export default function DepartureBoardHero({
           <div className="flex flex-wrap gap-3">
             {primaryLabel && (
               <a
-                className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-[var(--dh-accent)] px-6 text-[15px] font-medium text-[var(--cg-ink,#121210)] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--dh-fg)] hover:text-[color:var(--dh-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))]"
+                className="group inline-flex h-[50px] items-center gap-2.5 rounded-[10px] px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))] bg-[var(--dh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--dh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--dh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--dh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--dh-accent),#000_48%)] active:[translate:0_3px]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -197,7 +284,8 @@ export default function DepartureBoardHero({
             )}
             {secondaryLabel && (
               <a
-                className="inline-flex h-[50px] items-center rounded-full border border-[color:var(--dh-line)] px-6 text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--dh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))]"
+                data-m="key"
+                className="inline-flex h-[50px] items-center rounded-[10px] border border-[color:var(--dh-line)] px-6 text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--dh-fg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))]"
                 href={secondaryHref}
               >
                 {secondaryLabel}
@@ -206,6 +294,7 @@ export default function DepartureBoardHero({
           </div>
         </div>
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

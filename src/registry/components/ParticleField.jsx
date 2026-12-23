@@ -7,7 +7,7 @@ import './ParticleField.css';
  */
 export default function ParticleField({
   count = 90,
-  color = '#7DD3FC',
+  color = '#FF5A1F',
   linkDistance = 120, // px
   speed = 0.4,
   mouseRadius = 140, // px, 0 = no interaction
@@ -146,7 +146,7 @@ export default function ParticleField({
   }, [count, reduced]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={wrapRef} className={`particle-field ${className}`}>
+    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`particle-field ${className}`}>
       <canvas ref={canvasRef} className="particle-field__canvas" aria-hidden="true" />
       {children && <div className="particle-field__content">{children}</div>}
     </div>

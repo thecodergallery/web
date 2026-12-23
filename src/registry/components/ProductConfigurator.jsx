@@ -1,6 +1,52 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './ProductConfigurator.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 const toCents = (n) => (typeof n === 'number' && Number.isFinite(n) ? Math.round(n * 100) : 0);
 
 /**
@@ -170,8 +216,8 @@ export default function ProductConfigurator({
   onAddToCart,
   height,
   theme = 'dark',
-  accent = '#D99BC6',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -307,6 +353,7 @@ export default function ProductConfigurator({
 
   return (
     <section
+      data-mech="product-configurator"
       className={'cg-pcf ' + className}
       data-theme={theme}
       data-decoration={decoration}
@@ -416,7 +463,13 @@ export default function ProductConfigurator({
                 <span>{summary || 'No options chosen'}</span>
               </figcaption>
             </figure>
-            <button type="button" className="cg-pcf__ghost-btn" aria-pressed={lit} onClick={() => setLit((v) => !v)}>
+            <button
+              data-m="key"
+              type="button"
+              className="cg-pcf__ghost-btn"
+              aria-pressed={lit}
+              onClick={() => setLit((v) => !v)}
+            >
               <svg
                 viewBox="0 0 24 24"
                 width="18"
@@ -465,7 +518,7 @@ export default function ProductConfigurator({
                       const rid = uid + '-' + g.id + '-' + o.id;
                       const why = o.soldOut ? rid + '-why' : undefined;
                       return (
-                        <label key={o.id} className="cg-pcf__opt" data-sold={o.soldOut || undefined}>
+                        <label data-m="key" key={o.id} className="cg-pcf__opt" data-sold={o.soldOut || undefined}>
                           <input
                             className="cg-pcf__radio"
                             type="radio"
@@ -506,7 +559,7 @@ export default function ProductConfigurator({
             })}
 
             <div className="cg-pcf__total">
-              <dl className="cg-pcf__lines">
+              <dl data-m="hatch" className="cg-pcf__lines">
                 <div className="cg-pcf__line">
                   <dt>Base price</dt>
                   <dd>{fmt(price.base)}</dd>
@@ -529,7 +582,9 @@ export default function ProductConfigurator({
               </dl>
               <p className="cg-pcf__price">
                 <span className="cg-pcf__price-label">Total</span>
-                <span className="cg-pcf__price-num">{fmt(price.total)}</span>
+                <span className="cg-pcf__price-num">
+                  <MechDrum text={String(fmt(price.total))} />
+                </span>
               </p>
               {blocked && (
                 <p className="cg-pcf__blocked">
@@ -540,6 +595,8 @@ export default function ProductConfigurator({
                 </p>
               )}
               <button
+                data-m="key"
+                data-main=""
                 type="submit"
                 className="cg-pcf__cta"
                 disabled={blocked}

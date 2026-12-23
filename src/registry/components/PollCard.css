@@ -1,33 +1,33 @@
 .cg-poll {
-  --poll-accent: var(--cg-accent, var(--poll-accent-prop, #9b4dca));
+  --poll-accent: var(--cg-accent, var(--poll-accent-prop, #ff5a1f));
   --poll-focus: var(--cg-focus, var(--poll-accent));
-  --poll-on-accent: var(--cg-accent-text, #ffffff);
+  --poll-on-accent: var(--cg-on-accent, oklch(from var(--poll-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   box-sizing: border-box;
   width: min(560px, 100%);
   container-type: inline-size;
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
 }
 .cg-poll[data-theme='dark'] {
-  --poll-bg: var(--cg-card, #141218);
-  --poll-fg: var(--cg-card-fg, var(--cg-fg, #f3f1ec));
-  --poll-muted: var(--cg-muted, #a39fab);
-  --poll-border: var(--cg-border, #2b2733);
+  --poll-bg: var(--cg-card, #232328);
+  --poll-fg: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --poll-muted: var(--cg-muted, #a3a3ab);
+  --poll-border: var(--cg-border, #2f2f35);
   --poll-ink: color-mix(in oklab, var(--poll-accent) 65%, #ffffff);
   --poll-fill: color-mix(in oklab, var(--poll-accent) 24%, var(--poll-bg));
   --poll-fill-mine: color-mix(in oklab, var(--poll-accent) 34%, var(--poll-bg));
   --poll-soft: color-mix(in oklab, var(--poll-fg) 4%, var(--poll-bg));
-  --poll-shadow: 0 30px 70px -36px rgb(0 0 0 / 0.8);
+  --poll-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 .cg-poll[data-theme='light'] {
   --poll-bg: var(--cg-card, #ffffff);
-  --poll-fg: var(--cg-card-fg, var(--cg-fg, #17171a));
-  --poll-muted: var(--cg-muted, #5a5761);
-  --poll-border: var(--cg-border, #e4dfe9);
-  --poll-ink: color-mix(in oklab, var(--poll-accent) 80%, #000000);
+  --poll-fg: var(--cg-card-fg, var(--cg-fg, #101011));
+  --poll-muted: var(--cg-muted, #57575c);
+  --poll-border: var(--cg-border, #d2d2d1);
+  --poll-ink: color-mix(in oklab, var(--poll-accent) 50%, #000000);
   --poll-fill: color-mix(in oklab, var(--poll-accent) 14%, var(--poll-bg));
   --poll-fill-mine: color-mix(in oklab, var(--poll-accent) 24%, var(--poll-bg));
   --poll-soft: color-mix(in oklab, var(--poll-fg) 3%, var(--poll-bg));
-  --poll-shadow: 0 30px 70px -40px rgb(50 30 70 / 0.35);
+  --poll-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 
 .cg-poll__card {
@@ -37,7 +37,7 @@
   isolation: isolate;
   padding: clamp(18px, 5cqi, 28px);
   border: 1px solid var(--poll-border);
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--poll-bg);
   color: var(--poll-fg);
   box-shadow: var(--poll-shadow);
@@ -77,17 +77,15 @@
 }
 .cg-poll__eyebrow {
   color: var(--poll-ink);
-  font: 600 12px/1.3 var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 13px/1.3 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
 }
 .cg-poll__note {
   margin-left: auto;
   padding: 4px 10px;
   border: 1px solid var(--poll-border);
-  border-radius: 999px;
+  border-radius: 10px;
   color: var(--poll-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
 }
 
@@ -98,7 +96,7 @@
   margin: 0 0 18px;
   padding: 0;
   color: var(--poll-fg);
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-size: clamp(19px, 5.2cqi, 24px);
   font-weight: 650;
   line-height: 1.25;
@@ -133,7 +131,7 @@
   min-height: 54px;
   padding: 12px 16px;
   border: 1px solid var(--poll-border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--poll-soft);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -171,7 +169,7 @@
   border-radius: 50%;
   background: var(--poll-accent);
   transform: scale(0);
-  transition: transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .cg-poll__radio:checked {
   border-color: var(--poll-accent);
@@ -234,9 +232,9 @@
   margin-left: auto;
   padding: 0 22px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--poll-accent);
-  color: var(--poll-on-accent);
+  color: var(--cg-on-accent, oklch(from var(--poll-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   font-family: inherit;
   font-size: 15px;
   font-weight: 650;
@@ -293,7 +291,7 @@
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--poll-border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--poll-soft);
 }
 .cg-poll__bar[data-mine] {
@@ -332,7 +330,7 @@
 }
 .cg-poll__votes {
   color: var(--poll-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
@@ -342,7 +340,7 @@
   justify-self: start;
   gap: 5px;
   color: var(--poll-ink);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.02em;
   line-height: 1.3;
@@ -352,7 +350,7 @@
   margin: 0;
   padding: 22px 16px;
   border: 1px dashed var(--poll-border);
-  border-radius: 14px;
+  border-radius: 16px;
   color: var(--poll-muted);
   font-size: 14px;
   text-align: center;
@@ -429,5 +427,182 @@
   }
   .cg-poll__bar[data-mine] .cg-poll__fill {
     background: Highlight;
+  }
+}
+
+/* Key: a solid edge that presses down. */
+.cg-poll__button,
+.cg-poll__button:hover {
+  border-color: transparent;
+  background: var(--poll-accent);
+  color: var(--cg-on-accent, oklch(from var(--poll-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--poll-accent), #000 48%);
+}
+.cg-poll__button:hover {
+  background: color-mix(in oklab, var(--poll-accent), #fff 10%);
+}
+.cg-poll__button:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--poll-accent), #000 48%);
+  translate: 0 3px;
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='poll-card'] {
+  --m-a: var(--poll-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='poll-card'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Socket: a checkbox whose block snaps in. */
+[data-mech] [data-m~='socket'] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-well);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+[data-mech] [data-m~='socket']::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  background: var(--m-a);
+  transform: scale(0);
+  transition: transform 0.24s var(--m-snap);
+}
+[data-mech] [data-m~='socket']:checked::before {
+  transform: none;
+}
+/* Gauge: progress shown as separate ticks. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 8px;
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

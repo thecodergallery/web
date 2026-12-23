@@ -42,14 +42,14 @@ export default function ExpandingPanels({
   const [active, setActive] = useState(defaultIndex);
 
   return (
-    <div
+    <div data-mech="expanding-panels"
       className={`expanding-panels ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ep-height': `${height}px`, '--ep-gap': `${gap}px`, '--ep-duration': `${duration}ms` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ep-height': `${height}px`, '--ep-gap': `${gap}px`, '--ep-duration': `${duration}ms` } as CSSProperties}
     >
       {items.map((item, i) => {
         const open = i === active;
         return (
-          <div
+          <div data-m="door"
             key={i}
             className="expanding-panels__panel"
             data-open={open ? '' : undefined}
@@ -66,17 +66,17 @@ export default function ExpandingPanels({
               }
             }}
             style={{
-              background: item.image ? `center / cover no-repeat url(${item.image})` : `var(--cg-card, ${item.color || '#1B1B18'})`,
-              color: `var(--cg-fg, ${item.textColor || '#ECE8DF'})`,
+              background: item.image ? `center / cover no-repeat url(${item.image})` : `var(--cg-card, ${item.color || '#1b1b1f'})`,
+              color: `var(--cg-fg, ${item.textColor || '#f4f4f5'})`,
             }}
           >
             {item.image && <span className="expanding-panels__shade" aria-hidden="true" />}
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="expanding-panels__index">{String(i + 1).padStart(2, '0')}</span>
-            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="expanding-panels__spine" aria-hidden={open}>
+            <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="expanding-panels__index">{String(i + 1).padStart(2, '0')}</span>
+            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="expanding-panels__spine" aria-hidden={open}>
               {item.title}
             </span>
             <div className="expanding-panels__body" aria-hidden={!open}>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="expanding-panels__title">{item.title}</h3>
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="expanding-panels__title">{item.title}</h3>
               {item.subtitle && <p className="expanding-panels__subtitle">{item.subtitle}</p>}
               {item.content && <div className="expanding-panels__content">{item.content}</div>}
             </div>

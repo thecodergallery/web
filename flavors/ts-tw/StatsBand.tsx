@@ -1,22 +1,133 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='stats-band'] {
+  --m-a: var(--sb-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='stats-band'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const styles = `.stats-band {
-  --paper: var(--cg-bg, #fff);
-  --ink: var(--cg-fg, #101010);
-  --muted: var(--cg-muted, #595959);
-  --line: var(--cg-border, #ddd);
+  --paper: var(--cg-bg, #f0f0ef);
+  --ink: var(--cg-fg, #101011);
+  --muted: var(--cg-muted, #57575c);
+  --line: var(--cg-border, #d2d2d1);
   --a: var(--sb-accent);
   --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
   container-type: inline-size;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  font: 16px/1.5 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   overflow-wrap: anywhere;
 }
 .stats-band[data-theme='dark'] {
-  --paper: var(--cg-bg, #0b0b0b);
-  --ink: var(--cg-fg, #fafafa);
-  --muted: var(--cg-muted, #aaa);
-  --line: var(--cg-border, #333);
+  --paper: var(--cg-bg, #0b0b0c);
+  --ink: var(--cg-fg, #f4f4f5);
+  --muted: var(--cg-muted, #a3a3ab);
+  --line: var(--cg-border, #2f2f35);
 }
 .stats-band * {
   box-sizing: border-box;
@@ -43,7 +154,7 @@ const styles = `.stats-band {
   padding: clamp(20px, 4cqw, 60px);
 }
 .stats-band h2 {
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-weight: 650;
   font-size: clamp(32px, 5.2cqw, 68px);
   letter-spacing: -0.058em;
@@ -62,9 +173,7 @@ const styles = `.stats-band {
   display: flex;
   align-items: center;
   gap: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  font: 600 11px/1.4 monospace;
+  font: 600 13px/1.4 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   margin-bottom: 20px;
 }
 .stats-band__eyebrow:before,
@@ -211,7 +320,7 @@ export default function StatsBand({
   duration = 1800,
   ticks = 24,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#F8F966',
+  accent = '#FF5A1F',
   animate = true,
   showLabels = true,
   showTicks = true,
@@ -258,13 +367,13 @@ export default function StatsBand({
   }, [duration, animate]);
 
   return (
-    <section
+    <section data-mech="stats-band"
       ref={ref}
       className={`stats-band ${className}`}
       data-theme={theme}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--sb-accent': `var(--cg-accent, ${accent})`,
         } as CSSProperties
       }
@@ -275,14 +384,14 @@ export default function StatsBand({
           <div>
             {eyebrow && (
               <span
-                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 className="stats-band__eyebrow"
               >
                 {eyebrow}
               </span>
             )}
             <h2
-              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
               className="stats-band__title"
             >
               {title}
@@ -303,19 +412,17 @@ export default function StatsBand({
               <div key={i} className="stats-band__stat">
                 {showLabels && <dt className="stats-band__label">{s.label}</dt>}
                 <dd
-                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
                   className="stats-band__value"
                 >
                   <span className="stats-band__sr">{format(s, s.value)}</span>
                   <span
                     style={{
-                      fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))',
+                      fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
                     }}
                     className="stats-band__number"
                     aria-hidden="true"
-                  >
-                    {format(s, s.value * p)}
-                  </span>
+                  ><MechDrum text={format(s, s.value)} /></span>
                   {showTicks && ticks > 0 && (
                     <span className="stats-band__ticks" aria-hidden="true">
                       {Array.from({ length: ticks }, (_, k) => (
@@ -333,6 +440,6 @@ export default function StatsBand({
           })}
         </dl>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

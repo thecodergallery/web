@@ -1,19 +1,19 @@
 .blog-grid {
-  --bl-bg: var(--cg-bg, #121210);
-  --bl-fg: var(--cg-fg, #ece8df);
-  --bl-muted: var(--cg-muted, rgba(236, 232, 223, 0.62));
-  --bl-line: var(--cg-border, rgba(236, 232, 223, 0.14));
-  --bl-card: var(--cg-card, #1b1b18);
+  --bl-bg: var(--cg-bg, #0b0b0c);
+  --bl-fg: var(--cg-fg, #f4f4f5);
+  --bl-muted: var(--cg-muted, #a3a3ab);
+  --bl-line: var(--cg-border, #2f2f35);
+  --bl-card: var(--cg-card, #232328);
   container-type: inline-size;
   background: var(--bl-bg);
   color: var(--bl-fg);
 }
 
 .blog-grid[data-theme='light'] {
-  --bl-bg: var(--cg-bg, #f9f6ef);
-  --bl-fg: var(--cg-fg, #1d261f);
-  --bl-muted: var(--cg-muted, rgba(18, 18, 16, 0.62));
-  --bl-line: var(--cg-border, rgba(18, 18, 16, 0.12));
+  --bl-bg: var(--cg-bg, #f0f0ef);
+  --bl-fg: var(--cg-fg, #101011);
+  --bl-muted: var(--cg-muted, #57575c);
+  --bl-line: var(--cg-border, #d2d2d1);
   --bl-card: var(--cg-card, #ffffff);
 }
 
@@ -33,10 +33,8 @@
 }
 
 .blog-grid__eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
   color: var(--bl-muted);
 }
 
@@ -85,7 +83,7 @@
 .blog-grid__pill {
   padding: 8px 16px;
   border: 1px solid var(--bl-line);
-  border-radius: 999px;
+  border-radius: 10px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -104,7 +102,7 @@
 .blog-grid__pill[aria-pressed='true'] {
   border-color: var(--bl-accent);
   background: var(--bl-accent);
-  color: var(--cg-ink, #121210);
+  color: var(--cg-on-accent, oklch(from var(--bl-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
 }
 
 .blog-grid__pill:focus-visible {
@@ -139,7 +137,7 @@
   gap: clamp(20px, 3cqi, 40px);
   padding: clamp(14px, 2cqi, 20px);
   border: 1px solid var(--bl-line);
-  border-radius: 28px;
+  border-radius: 16px;
   background: var(--bl-card);
   color: inherit;
   text-decoration: none;
@@ -183,8 +181,8 @@
   height: 30px;
   border-radius: 50%;
   background: var(--t);
-  color: var(--cg-ink, #121210);
-  font-size: 11px;
+  color: var(--cg-ink, #101011);
+  font-size: 13px;
   font-style: normal;
   font-weight: 700;
 }
@@ -192,7 +190,7 @@
 .blog-grid__cover {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--t);
   overflow: hidden;
 }
@@ -222,7 +220,7 @@
   position: absolute;
   left: 7%;
   bottom: 2%;
-  color: var(--cg-ink, #121210);
+  color: var(--cg-ink, #101011);
   font-size: clamp(64px, 14cqi, 150px);
   font-weight: 700;
   line-height: 1;
@@ -232,7 +230,7 @@
 
 .blog-grid__art i {
   position: absolute;
-  background: var(--cg-ink, #121210);
+  background: var(--cg-ink, #101011);
   opacity: 0.12;
 }
 
@@ -258,7 +256,7 @@
   height: 80%;
   right: 10%;
   bottom: 0;
-  border-radius: 999px 999px 0 0;
+  border-radius: 10px 10px 0 0;
 }
 
 .blog-grid__art[data-shape='arch'] i:nth-child(2) {
@@ -266,7 +264,7 @@
   height: 46%;
   right: 20%;
   bottom: 0;
-  border-radius: 999px 999px 0 0;
+  border-radius: 10px 10px 0 0;
   opacity: 0.2;
 }
 
@@ -333,10 +331,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 14px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
   color: var(--bl-muted);
 }
 
@@ -412,7 +408,7 @@
 .blog-grid__card:focus-visible {
   outline: 2px solid var(--cg-focus,var(--bl-fg));
   outline-offset: 4px;
-  border-radius: 18px;
+  border-radius: 16px;
 }
 
 @container (min-width: 640px) {
@@ -444,5 +440,108 @@
   }
 }
 
-.blog-grid h2, .blog-grid h3 {font-family: Georgia,serif; font-weight: 500; line-height: 1.05;}
+.blog-grid h2, .blog-grid h3 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 500; line-height: 1.05;}
 .blog-grid h2 {letter-spacing: -.055em;}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='blog-grid'] {
+  --m-a: var(--bl-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='blog-grid'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

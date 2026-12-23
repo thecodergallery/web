@@ -95,7 +95,7 @@ function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
   if (kind === 'code')
     return (
       <div
-        style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+        style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
         className="feature-tabs__code"
       >
         {CODE.map(([indent, kw, rest], i) => (
@@ -109,7 +109,7 @@ function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
     <ul className="feature-tabs__tasks">
       {TASKS.map((t, i) => (
         <li key={i} style={{ '--d': i * 2 } as CSSProperties}>
-          <span className="feature-tabs__check" />
+          <span data-m="cap" className="feature-tabs__check" />
           {t}
         </li>
       ))}
@@ -145,8 +145,8 @@ export default function FeatureTabs({
   ],
   interval = 6,
   autoPlay = true,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#82B1FF',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   startTab = 1,
   pauseOnHover = true,
   showNumbers = true,
@@ -184,14 +184,14 @@ export default function FeatureTabs({
 
   if (!current) return null;
   return (
-    <section
+    <section data-mech="feature-tabs"
       className={`feature-tabs ${className}`}
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--ft-accent': `var(--cg-accent, ${accent})`,
           '--ft-interval': `${interval}s`,
         } as CSSProperties
@@ -205,14 +205,14 @@ export default function FeatureTabs({
         <header className="feature-tabs__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="feature-tabs__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
             className="feature-tabs__title"
           >
             {title}
@@ -222,8 +222,8 @@ export default function FeatureTabs({
         <div className="feature-tabs__body">
           <div className="feature-tabs__list" role="tablist" aria-orientation="horizontal" onKeyDown={onKey}>
             {features.map((f, i) => (
-              <button
-                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              <button data-m="key"
+                style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 key={i}
                 type="button"
                 role="tab"
@@ -237,7 +237,7 @@ export default function FeatureTabs({
               >
                 <span className="feature-tabs__tab-title">
                   <span
-                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                     className="feature-tabs__num"
                   >
                     {showNumbers && String(i + 1).padStart(2, '0')}
@@ -245,7 +245,7 @@ export default function FeatureTabs({
                   {f.title}
                 </span>
 
-                <span className="feature-tabs__bar">
+                <span data-m="gauge" className="feature-tabs__bar">
                   <span className="feature-tabs__fill" onAnimationEnd={() => go(i + 1)} />
                 </span>
               </button>
@@ -266,13 +266,13 @@ export default function FeatureTabs({
               <i />
               <i />
               <span
-                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
               >
                 {current.title}
               </span>
             </div>
             {showDetails && <p className="feature-tabs__detail">{current.text}</p>}
-            <div key={active} className="feature-tabs__view">
+            <div data-m="flap" key={active} className="feature-tabs__view">
               {current.image ? (
                 <img className="feature-tabs__img" src={current.image} alt="" />
               ) : (

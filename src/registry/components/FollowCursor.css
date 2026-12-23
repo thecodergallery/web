@@ -17,7 +17,7 @@
   left: 0;
   z-index: 10;
   pointer-events: none;
-  border-radius: 999px;
+  border-radius: 10px;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -60,10 +60,8 @@
 }
 
 .follow-cursor__label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   font-size: calc(var(--fc-size) * 0.15);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--fc-label);
   opacity: 0;

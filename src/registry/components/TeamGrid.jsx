@@ -9,7 +9,7 @@ import './TeamGrid.css';
  * Dark or light theme, flat colours. Zero dependencies.
  */
 
-const TONES = ['#D98E6E', '#8FA3B8', '#D9C27A', '#A99BC4', '#C9B8A6', '#9BB8B0'];
+const TONES = ['#c9c9cc', '#a9a9b0', '#e4e4e2', '#8f8f98', '#d6d6d3', '#b7b7bd'];
 const initials = (name) =>
   name
     .split(/\s+/)
@@ -35,8 +35,8 @@ export default function TeamGrid({
   hiringLabel = "We're hiring",
   hiringText = 'Four open roles across design and engineering.',
   hiringHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#FF9C78',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -65,18 +65,47 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section className={`team-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--tg-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      data-mech="team-grid"
+      className={`team-grid ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--tg-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="team-grid__inner">
         <header className="team-grid__head">
           <div>
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="team-grid__eyebrow">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="team-grid__title">{title}</h2>
+            {eyebrow && (
+              <span
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                className="team-grid__eyebrow"
+              >
+                {eyebrow}
+              </span>
+            )}
+            <h2
+              style={{
+                fontFamily:
+                  'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+              }}
+              className="team-grid__title"
+            >
+              {title}
+            </h2>
             {text && <p className="team-grid__text">{text}</p>}
           </div>
           {filters && teams.length > 1 && (
             <div className="team-grid__filters" role="group" aria-label="Filter by team">
               {['All', ...teams].map((t) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   key={t}
                   type="button"
                   className="team-grid__filter"
@@ -94,6 +123,7 @@ export default function TeamGrid({
             const body = (
               <>
                 <span
+                  data-m="seam flap"
                   className="team-grid__tile"
                   style={{ background: p.photo ? undefined : i === 0 ? accent : TONES[(i - 1) % TONES.length] }}
                 >
@@ -125,7 +155,7 @@ export default function TeamGrid({
           {hiringLabel && (
             <li className="team-grid__card" style={{ viewTransitionName: `${uid}-hiring` }}>
               <a className="team-grid__hiring" href={hiringHref}>
-                <span className="team-grid__plus" aria-hidden="true" />
+                <span data-m="cap" className="team-grid__plus" aria-hidden="true" />
                 <span className="team-grid__name">{hiringLabel}</span>
                 {hiringText && <span className="team-grid__role">{hiringText}</span>}
               </a>

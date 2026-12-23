@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 
 /** Two translucent ribbons of light. The crossing moves towards the pointer. */
 export default function SilkCurrent({
-  color = '#733AFF',
-  highlight = '#FF76DC',
-  background = '#0C0621',
+  color = '#FF5A1F',
+  highlight = '#FFC400',
+  background = '#0B0B0C',
   speed = 1,
   spread = 1,
   children,
@@ -132,7 +132,7 @@ export default function SilkCurrent({
     <div
       className={className}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         height: '100%',
         width: '100%',
         position: 'relative',

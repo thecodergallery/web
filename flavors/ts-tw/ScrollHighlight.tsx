@@ -62,7 +62,7 @@ export default function ScrollHighlight({
   }, [scrollContainer, start, end]);
 
   return (
-    <Tag ref={ref} className={`m-0 ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)', '--sh-p': 0, '--sh-n': words.length, '--sh-dim': dimOpacity } as CSSProperties}>
+    <Tag ref={ref} className={`m-0 ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)', '--sh-p': 0, '--sh-n': words.length, '--sh-dim': dimOpacity } as CSSProperties}>
       {words.map((w, i) => (
         <span key={i} className={WORD} style={{ '--i': i } as CSSProperties}>
           {w}{' '}

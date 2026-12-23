@@ -1,5 +1,184 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='moodboard-canvas'] {
+  --m-a: var(--mb-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='moodboard-canvas'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * MoodboardCanvas — a large board of pinned art, notes, swatches and type
  * specimens that you pan by dragging, with zoom buttons and a mini-map. It never
@@ -10,39 +189,39 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 're
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'group/mb @container relative box-border grid grid-cols-[minmax(0,1fr)] gap-3.5 w-full min-w-0 p-[clamp(14px,2.4vw,28px)] border border-solid border-[color:var(--mb-line)] rounded-[24px] bg-[color:var(--mb-bg)] text-[color:var(--mb-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--mb-accent:var(--cg-accent,var(--mb-accent-prop,#b7be6a))] [--mb-focus:var(--cg-focus,var(--mb-strong))] [--mb-h:min(var(--mb-h-prop,520px),80svh)] [--mb-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--mb-paper:#f1e7c9] [--mb-paper-ink:#2a2418] [--mb-paper-soft:#5a5040] data-[theme=dark]:[--mb-bg:var(--cg-bg,#10110f)] data-[theme=dark]:[--mb-fg:var(--cg-fg,#eef0e6)] data-[theme=dark]:[--mb-muted:var(--cg-muted,#a3a796)] data-[theme=dark]:[--mb-line:var(--cg-border,#2d3029)] data-[theme=dark]:[--mb-card:var(--cg-card,#1d1f1a)] data-[theme=dark]:[--mb-board:color-mix(in_srgb,var(--mb-card)_40%,var(--mb-bg))] data-[theme=dark]:[--mb-sheet:color-mix(in_srgb,var(--mb-card)_70%,var(--mb-bg))] data-[theme=dark]:[--mb-dot:color-mix(in_srgb,var(--mb-fg)_15%,transparent)] data-[theme=dark]:[--mb-strong:var(--mb-accent)] data-[theme=dark]:[--mb-ink:var(--cg-ink,#131316)] data-[theme=dark]:[--mb-shadow:0_2px_5px_rgb(0_0_0/0.5),0_24px_44px_-20px_rgb(0_0_0/0.85)] data-[theme=dark]:[--mb-shadow-lift:0_10px_14px_rgb(0_0_0/0.4),0_34px_54px_-18px_rgb(0_0_0/0.9)] data-[theme=dark]:[--mb-pin:#d6482f] data-[theme=dark]:[--mb-pin-shine:#ff9c84] data-[theme=light]:[--mb-bg:var(--cg-bg,#f4f3ec)] data-[theme=light]:[--mb-fg:var(--cg-fg,#1a1c16)] data-[theme=light]:[--mb-muted:var(--cg-muted,#5d6052)] data-[theme=light]:[--mb-line:var(--cg-border,#d9d6c8)] data-[theme=light]:[--mb-card:var(--cg-card,#ffffff)] data-[theme=light]:[--mb-board:color-mix(in_srgb,var(--mb-fg)_6%,var(--mb-bg))] data-[theme=light]:[--mb-sheet:color-mix(in_srgb,var(--mb-card)_55%,var(--mb-bg))] data-[theme=light]:[--mb-dot:color-mix(in_srgb,var(--mb-fg)_16%,transparent)] data-[theme=light]:[--mb-strong:color-mix(in_srgb,var(--mb-accent)_45%,var(--mb-fg))] data-[theme=light]:[--mb-ink:var(--cg-ink,#131316)] data-[theme=light]:[--mb-shadow:0_1px_3px_rgb(40_40_20/0.2),0_20px_36px_-20px_rgb(40_40_20/0.5)] data-[theme=light]:[--mb-shadow-lift:0_6px_10px_rgb(40_40_20/0.18),0_30px_46px_-18px_rgb(40_40_20/0.55)] data-[theme=light]:[--mb-pin:#c23f2a] data-[theme=light]:[--mb-pin-shine:#ff9c84]',
+  root: 'group/mb @container relative box-border grid grid-cols-[minmax(0,1fr)] gap-3.5 w-full min-w-0 p-[clamp(14px,2.4vw,28px)] border border-solid border-[color:var(--mb-line)] rounded-[16px] bg-[color:var(--mb-bg)] text-[color:var(--mb-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--mb-accent:var(--cg-accent,var(--mb-accent-prop,#ff5a1f))] [--mb-focus:var(--cg-focus,var(--mb-strong))] [--mb-h:min(var(--mb-h-prop,520px),80svh)] [--mb-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--mb-paper:#f1e7c9] [--mb-paper-ink:#2a2418] [--mb-paper-soft:#5a5040] data-[theme=dark]:[--mb-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--mb-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--mb-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--mb-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--mb-card:var(--cg-card,#232328)] data-[theme=dark]:[--mb-board:color-mix(in_srgb,var(--mb-card)_40%,var(--mb-bg))] data-[theme=dark]:[--mb-sheet:color-mix(in_srgb,var(--mb-card)_70%,var(--mb-bg))] data-[theme=dark]:[--mb-dot:color-mix(in_srgb,var(--mb-fg)_15%,transparent)] data-[theme=dark]:[--mb-strong:var(--mb-accent)] data-[theme=dark]:[--mb-ink:var(--cg-on-accent,oklch(from_var(--mb-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] data-[theme=dark]:[--mb-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=dark]:[--mb-shadow-lift:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=dark]:[--mb-pin:#d6482f] data-[theme=dark]:[--mb-pin-shine:#ff9c84] data-[theme=light]:[--mb-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--mb-fg:var(--cg-fg,#101011)] data-[theme=light]:[--mb-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--mb-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--mb-card:var(--cg-card,#ffffff)] data-[theme=light]:[--mb-board:color-mix(in_srgb,var(--mb-fg)_6%,var(--mb-bg))] data-[theme=light]:[--mb-sheet:color-mix(in_srgb,var(--mb-card)_55%,var(--mb-bg))] data-[theme=light]:[--mb-dot:color-mix(in_srgb,var(--mb-fg)_16%,transparent)] data-[theme=light]:[--mb-strong:color-mix(in_srgb,var(--mb-accent)_45%,var(--mb-fg))] data-[theme=light]:[--mb-ink:var(--cg-on-accent,oklch(from_var(--mb-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] data-[theme=light]:[--mb-shadow:0_6px_0_rgb(0_0_0_/_0.32),0_1px_3px_rgb(40_40_20/0.2)] data-[theme=light]:[--mb-shadow-lift:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=light]:[--mb-pin:#c23f2a] data-[theme=light]:[--mb-pin-shine:#ff9c84]',
   head: 'flex flex-wrap items-center justify-between gap-x-5 gap-y-3 min-w-0',
   heading: 'flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0',
   title:
-    'm-0 min-w-0 [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(21px,3.4cqi,30px)] font-[560] tracking-[-0.02em] leading-[1.15] [overflow-wrap:anywhere]',
-  pill: 'py-[5px] px-2.5 border border-solid border-[color:var(--mb-line)] rounded-full text-[color:var(--mb-muted)] [font:600_11px/1.2_var(--mb-mono)] tracking-[0.12em] uppercase [overflow-wrap:anywhere]',
+    'm-0 min-w-0 [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(21px,3.4cqi,30px)] font-[560] tracking-[-0.02em] leading-[1.15] [overflow-wrap:anywhere]',
+  pill: 'py-[5px] px-2.5 border border-solid border-[color:var(--mb-line)] rounded-[10px] text-[color:var(--mb-muted)] [font:600_13px/1.2_var(--mb-mono)] [overflow-wrap:anywhere]',
   tools: 'flex flex-wrap items-center gap-2 @max-[480px]:w-full',
-  btn: 'box-border inline-flex items-center justify-center gap-2 min-w-11 min-h-11 py-0 px-3.5 border border-solid border-[color:var(--mb-line)] rounded-xl bg-[color:var(--mb-card)] text-[color:var(--mb-fg)] [font:600_14px/1_var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease,color_.2s_ease] hover:border-[color:color-mix(in_srgb,var(--mb-strong)_60%,var(--mb-line))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mb-focus)] motion-reduce:[transition:none] forced-colors:border-[CanvasText]',
-  move: 'aria-pressed:border-[color:var(--mb-strong)] aria-pressed:bg-[color:var(--mb-accent)] aria-pressed:text-[color:var(--mb-ink)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:border-[Highlight] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]',
-  zoom: 'inline-flex items-center border border-solid border-[color:var(--mb-line)] rounded-xl bg-[color:var(--mb-card)] forced-colors:border-[CanvasText]',
+  btn: 'box-border inline-flex items-center justify-center gap-2 min-w-11 min-h-11 py-0 px-3.5 border border-solid border-[color:var(--mb-line)] rounded-[10px] bg-[color:var(--mb-card)] text-[color:var(--mb-fg)] [font:600_14px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease,color_.2s_ease] hover:border-[color:color-mix(in_srgb,var(--mb-strong)_60%,var(--mb-line))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mb-focus)] motion-reduce:[transition:none] forced-colors:border-[CanvasText]',
+  move: 'aria-pressed:border-[color:var(--mb-strong)] aria-pressed:bg-[color:var(--mb-accent)] aria-pressed:text-[color:var(--cg-on-accent,oklch(from_var(--mb-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:border-[Highlight] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText]',
+  zoom: 'inline-flex items-center border border-solid border-[color:var(--mb-line)] rounded-[10px] bg-[color:var(--mb-card)] forced-colors:border-[CanvasText]',
   zoomBtn:
-    'box-border inline-flex items-center justify-center w-11 min-h-11 p-0 border border-solid border-transparent rounded-xl bg-transparent text-[color:var(--mb-fg)] cursor-pointer [transition:color_.2s_ease] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mb-focus)] aria-disabled:text-[color:var(--mb-muted)] aria-disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:aria-disabled:text-[GrayText]',
+    'box-border inline-flex items-center justify-center w-11 min-h-11 p-0 border border-solid border-transparent rounded-[10px] bg-transparent text-[color:var(--mb-fg)] cursor-pointer [transition:color_.2s_ease] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mb-focus)] aria-disabled:text-[color:var(--mb-muted)] aria-disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:aria-disabled:text-[GrayText]',
   pct: 'min-w-[4.4ch] text-[color:var(--mb-fg)] [font:600_13px/1_var(--mb-mono)] tabular-nums text-center',
   stage: 'relative min-w-0',
   viewport:
-    'group/vp relative box-border h-[var(--mb-h)] overflow-auto [contain:inline-size] border border-solid border-[color:var(--mb-line)] rounded-[18px] bg-[color:var(--mb-board)] cursor-grab [-webkit-tap-highlight-color:transparent] group-data-[decoration=default]/mb:[background:radial-gradient(60%_70%_at_0%_0%,color-mix(in_srgb,var(--mb-accent)_16%,transparent),transparent_70%),radial-gradient(50%_60%_at_100%_100%,color-mix(in_srgb,var(--mb-accent)_9%,transparent),transparent_70%),var(--mb-board)] data-[ready]:overflow-hidden data-[ready]:[touch-action:pan-y_pinch-zoom] data-[ready]:data-[move]:[touch-action:none] data-[dragging]:cursor-grabbing data-[dragging]:select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mb-focus)] forced-colors:border-[CanvasText]',
+    'group/vp relative box-border h-[var(--mb-h)] overflow-auto [contain:inline-size] border border-solid border-[color:var(--mb-line)] rounded-[16px] bg-[color:var(--mb-board)] cursor-grab [-webkit-tap-highlight-color:transparent] group-data-[decoration=default]/mb:[background:radial-gradient(60%_70%_at_0%_0%,color-mix(in_srgb,var(--mb-accent)_16%,transparent),transparent_70%),radial-gradient(50%_60%_at_100%_100%,color-mix(in_srgb,var(--mb-accent)_9%,transparent),transparent_70%),var(--mb-board)] data-[ready]:overflow-hidden data-[ready]:[touch-action:pan-y_pinch-zoom] data-[ready]:data-[move]:[touch-action:none] data-[dragging]:cursor-grabbing data-[dragging]:select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mb-focus)] forced-colors:border-[CanvasText]',
   world:
-    'absolute top-0 left-0 m-0 p-0 list-none origin-[0_0] rounded-[28px] bg-[color:var(--mb-sheet)] [background-image:radial-gradient(circle,var(--mb-dot)_1.3px,transparent_1.8px)] [background-size:26px_26px] [box-shadow:inset_0_0_0_1px_var(--mb-line)] group-data-[glide]/vp:[transition:transform_.3s_cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:group-data-[glide]/vp:[transition:none]',
-  card: "absolute top-0 left-0 box-border flex flex-col w-[var(--w)] min-h-[var(--h)] p-2.5 border border-solid border-[color:var(--mb-line)] rounded-[10px] bg-[color:var(--mb-card)] text-[color:var(--mb-fg)] [box-shadow:var(--mb-shadow)] [transform:translate(var(--x),var(--y))_rotate(var(--r))] [transition:box-shadow_.25s_ease,transform_.25s_cubic-bezier(0.2,0.8,0.2,1)] [will-change:transform] hover:z-[1] hover:[box-shadow:var(--mb-shadow-lift)] hover:[transform:translate(var(--x),var(--y))_rotate(var(--r))_translateY(-5px)_scale(1.035)] group-data-[dragging]/vp:hover:[box-shadow:var(--mb-shadow)] group-data-[dragging]/vp:hover:[transform:translate(var(--x),var(--y))_rotate(var(--r))] motion-reduce:[transition:none] motion-reduce:hover:[transform:translate(var(--x),var(--y))_rotate(var(--r))] data-[kind=note]:p-0 data-[kind=note]:border-0 data-[kind=note]:bg-transparent data-[kind=note]:before:content-none before:content-[''] before:absolute before:-top-[7px] before:left-1/2 before:-ml-[6.5px] before:w-[13px] before:h-[13px] before:rounded-full before:[background:radial-gradient(circle_at_32%_30%,var(--mb-pin-shine),var(--mb-pin)_60%,color-mix(in_srgb,var(--mb-pin)_60%,#000)_100%)] before:[box-shadow:0_3px_4px_rgb(0_0_0/0.45)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText] forced-colors:border-[CanvasText]",
-  art: '[--mb-art-bg:color-mix(in_srgb,var(--tone)_16%,var(--mb-card))] block flex-none h-[132px] overflow-hidden rounded-[9px] bg-[color:var(--mb-art-bg)] text-[color:var(--tone)]',
+    'absolute top-0 left-0 m-0 p-0 list-none origin-[0_0] rounded-[16px] bg-[color:var(--mb-sheet)] [background-image:radial-gradient(circle,var(--mb-dot)_1.3px,transparent_1.8px)] [background-size:26px_26px] [box-shadow:inset_0_0_0_1px_var(--mb-line)] group-data-[glide]/vp:[transition:transform_.3s_cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:group-data-[glide]/vp:[transition:none]',
+  card: "absolute top-0 left-0 box-border flex flex-col w-[var(--w)] min-h-[var(--h)] p-2.5 border border-solid border-[color:var(--mb-line)] rounded-[10px] bg-[color:var(--mb-card)] text-[color:var(--mb-fg)] [box-shadow:var(--mb-shadow)] [transform:translate(var(--x),var(--y))_rotate(var(--r))] [transition:box-shadow_.25s_ease,transform_.25s_cubic-bezier(0.2,0.8,0.2,1)] [will-change:transform] hover:z-[1] hover:[box-shadow:var(--mb-shadow-lift)] hover:[transform:translate(var(--x),var(--y))_rotate(var(--r))_translateY(-5px)_scale(1.035)] group-data-[dragging]/vp:hover:[box-shadow:var(--mb-shadow)] group-data-[dragging]/vp:hover:[transform:translate(var(--x),var(--y))_rotate(var(--r))] motion-reduce:[transition:none] motion-reduce:hover:[transform:translate(var(--x),var(--y))_rotate(var(--r))] data-[kind=note]:p-0 data-[kind=note]:border-0 data-[kind=note]:bg-transparent data-[kind=note]:before:content-none before:content-[''] before:absolute before:-top-[7px] before:left-1/2 before:-ml-[6.5px] before:w-[13px] before:h-[13px] before:rounded-[10px] before:[background:radial-gradient(circle_at_32%_30%,var(--mb-pin-shine),var(--mb-pin)_60%,color-mix(in_srgb,var(--mb-pin)_60%,#000)_100%)] before:[box-shadow:0_3px_0_rgb(0_0_0_/_0.32)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText] forced-colors:border-[CanvasText]",
+  art: '[--mb-art-bg:color-mix(in_srgb,var(--tone)_16%,var(--mb-card))] block flex-none h-[132px] overflow-hidden rounded-[10px] bg-[color:var(--mb-art-bg)] text-[color:var(--tone)]',
   artSvg: 'block w-full h-full',
   artCut: '[fill:var(--mb-art-bg)]',
-  chip: 'block flex-none h-[92px] rounded-[9px] bg-[color:var(--tone)] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--mb-fg)_14%,transparent)]',
+  chip: 'block flex-none h-[92px] rounded-[10px] bg-[color:var(--tone)] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--mb-fg)_14%,transparent)]',
   specimen:
-    'grid flex-none place-items-center content-center gap-1 h-[116px] rounded-[9px] bg-[color:color-mix(in_srgb,var(--mb-accent)_14%,var(--mb-card))] text-[color:var(--mb-fg)] [font-family:var(--cg-font-display,Georgia,serif)] text-[58px] font-medium tracking-[-0.03em] leading-none',
-  glyphs: 'text-[color:var(--mb-muted)] [font:500_12px/1_var(--mb-mono)] tracking-[0.18em]',
+    'grid flex-none place-items-center content-center gap-1 h-[116px] rounded-[10px] bg-[color:color-mix(in_srgb,var(--mb-accent)_14%,var(--mb-card))] text-[color:var(--mb-fg)] [font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[58px] font-medium tracking-[-0.03em] leading-none',
+  glyphs: 'text-[color:var(--mb-muted)] [font:500_13px/1_var(--mb-mono)] tracking-[0.18em]',
   cap: 'grid gap-[3px] mt-2.5 mx-1 mb-0.5',
   name: '[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [line-clamp:2] overflow-hidden [overflow-wrap:anywhere] text-[14px] font-semibold leading-[1.3]',
-  text: '[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [line-clamp:3] overflow-hidden [overflow-wrap:anywhere] text-[color:var(--mb-muted)] text-[12.5px] leading-[1.4]',
-  note: 'relative box-border grid content-start gap-2 min-h-[var(--h)] pt-[26px] px-[18px] pb-[18px] rounded-[4px_4px_16px_4px] bg-[color:var(--mb-paper)] text-[color:var(--mb-paper-ink)] [box-shadow:var(--mb-shadow)] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
+  text: '[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] [line-clamp:3] overflow-hidden [overflow-wrap:anywhere] text-[color:var(--mb-muted)] text-[13px] leading-[1.4]',
+  note: 'relative box-border grid content-start gap-2 min-h-[var(--h)] pt-[26px] px-[18px] pb-[18px] rounded-[6px_4px_16px_4px] bg-[color:var(--mb-paper)] text-[color:var(--mb-paper-ink)] [box-shadow:var(--mb-shadow)] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
   tape: 'absolute -top-[9px] left-1/2 w-[72px] h-5 border border-solid border-[rgb(0_0_0/0.06)] bg-[rgb(255_255_255/0.42)] [transform:translateX(-50%)_rotate(-3deg)]',
   noteTitle:
-    '[font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[16px] font-[650] leading-[1.25] [overflow-wrap:anywhere]',
+    '[font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[16px] font-[650] leading-[1.25] [overflow-wrap:anywhere]',
   noteText:
     '[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:7] [line-clamp:7] overflow-hidden [overflow-wrap:anywhere] text-[color:var(--mb-paper-soft)] text-[14px] leading-[1.45]',
   empty:
@@ -290,8 +469,8 @@ export default function MoodboardCanvas({
   emptyText = 'This board is empty. Pin some cards to get started.',
   help = 'Drag to move the board. When it is focused, arrow keys move it, + and − zoom and 0 resets. On touch screens, turn on Move board first.',
   theme = 'dark',
-  accent = '#B7BE6A',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -509,6 +688,7 @@ export default function MoodboardCanvas({
 
   return (
     <section
+      data-mech="moodboard-canvas"
       className={C.root + ' ' + className}
       data-theme={theme}
       data-decoration={decoration}
@@ -523,28 +703,48 @@ export default function MoodboardCanvas({
           {note ? <span className={C.pill}>{note}</span> : null}
         </div>
         <div className={C.tools} role="group" aria-label="Board controls">
-          <button type="button" className={C.btn + ' ' + C.move} aria-pressed={move} onClick={() => setMove((m) => !m)}>
+          <button
+            data-m="key"
+            type="button"
+            className={C.btn + ' ' + C.move}
+            aria-pressed={move}
+            onClick={() => setMove((m) => !m)}
+          >
             {icon('M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3')}
             <span>Move board</span>
           </button>
           <span className={C.zoom}>
-            <button ref={outRef} type="button" className={C.zoomBtn} aria-label="Zoom out" onClick={zoomBy(0.8)}>
+            <button
+              data-m="key"
+              ref={outRef}
+              type="button"
+              className={C.zoomBtn}
+              aria-label="Zoom out"
+              onClick={zoomBy(0.8)}
+            >
               {icon('M5 12h14')}
             </button>
             <span ref={zoomTextRef} className={C.pct}>
-              100%
+              <MechDrum text={String('100%')} />
             </span>
-            <button ref={inRef} type="button" className={C.zoomBtn} aria-label="Zoom in" onClick={zoomBy(1.25)}>
+            <button
+              data-m="key"
+              ref={inRef}
+              type="button"
+              className={C.zoomBtn}
+              aria-label="Zoom in"
+              onClick={zoomBy(1.25)}
+            >
               {icon('M12 5v14M5 12h14')}
             </button>
           </span>
-          <button type="button" className={C.btn} onClick={() => ctl.current?.reset()}>
+          <button data-m="key" type="button" className={C.btn} onClick={() => ctl.current?.reset()}>
             {icon('M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5')}
             <span>Reset view</span>
           </button>
         </div>
       </header>
-      <div className={C.stage}>
+      <div data-m="well" className={C.stage}>
         <div
           ref={viewportRef}
           className={C.viewport}
@@ -565,6 +765,7 @@ export default function MoodboardCanvas({
           >
             {layout.items.map((item) => (
               <li
+                data-m="flap"
                 key={item.key}
                 className={C.card}
                 data-kind={item.kind}
@@ -604,6 +805,7 @@ export default function MoodboardCanvas({
         {help || 'Drag or use the arrow keys to move the board, + and − to zoom, 0 to reset.'}
       </p>
       <p ref={liveRef} className={C.sr} role="status" />
+      <style>{mech}</style>
     </section>
   );
 }

@@ -148,7 +148,7 @@ export default function ParticleField({
 
   return (
     <div
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
       ref={wrapRef}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
     >

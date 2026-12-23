@@ -26,7 +26,7 @@ export interface DockProps {
 
 export default function Dock({
   items = [],
-  decoration = 'default',
+  decoration = 'none',
   baseSize = 48,
   magnification = 78,
   distance = 140,
@@ -56,28 +56,28 @@ export default function Dock({
   };
 
   return (
-    <nav
+    <nav data-mech="dock"
       className={`dock ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-bg, rgba(23,29,36,0.7))', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', background: 'var(--cg-bg, #0b0b0c)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}
     >
       {items.map((item, i) => {
         const content = (
           <>
             <span className="dock__icon">{item.icon}</span>
-            {item.label && <span className="dock__label">{item.label}</span>}
+            {item.label && <span data-m="cap" className="dock__label">{item.label}</span>}
           </>
         );
         const setRef = (el: HTMLElement | null) => {
           refs.current[i] = el;
         };
         return item.href ? (
-          <a key={item.label || i} ref={setRef} className="dock__item" href={item.href} onClick={item.onClick} aria-label={item.label}>
+          <a data-m="key" key={item.label || i} ref={setRef} className="dock__item" href={item.href} onClick={item.onClick} aria-label={item.label}>
             {content}
           </a>
         ) : (
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={item.label || i} ref={setRef} type="button" className="dock__item" onClick={item.onClick} aria-label={item.label}>
+          <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={item.label || i} ref={setRef} type="button" className="dock__item" onClick={item.onClick} aria-label={item.label}>
             {content}
           </button>
         );

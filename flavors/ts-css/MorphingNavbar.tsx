@@ -74,7 +74,7 @@ export default function MorphingNavbar({
   threshold = 40,
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF5A1F',
   className = '',
 }: MorphingNavbarProps) {
   const rootRef = useRef<HTMLElement>(null);
@@ -139,18 +139,18 @@ export default function MorphingNavbar({
   const panel = menu >= 0 ? links[menu] : undefined;
 
   return (
-    <header
+    <header data-mech="morphing-navbar"
       ref={rootRef}
       className={`morphing-navbar ${className}`}
       data-theme={theme}
       data-mn-layout={mobileBreakpoint === 760 ? 'auto' : compact ? 'mobile' : 'desktop'}
       data-scrolled={scrolled || undefined}
       data-open={(panel?.items && true) || mobile || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--mn-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <div className="morphing-navbar__frame" onPointerLeave={(e) => e.pointerType !== 'touch' && release()}>
         <nav style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined} className="morphing-navbar__bar" aria-label="Main">
-          <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="morphing-navbar__brand" href={brandHref}>
+          <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="morphing-navbar__brand" href={brandHref}>
             {logo ?? <><i aria-hidden="true">{brand.charAt(0)}</i>
             {brand}</>}
           </a>
@@ -158,7 +158,7 @@ export default function MorphingNavbar({
             {links.map((l, i) => (
               <li key={l.label}>
                 {l.items?.length ? (
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                     type="button"
                     className="morphing-navbar__link"
                     aria-expanded={menu === i}
@@ -186,7 +186,7 @@ export default function MorphingNavbar({
           </ul>
           <div className="morphing-navbar__end">
             {signInLabel && (
-              <a className="morphing-navbar__signin" href={signInHref}>
+              <a data-m="key" className="morphing-navbar__signin" href={signInHref}>
                 {signInLabel}
               </a>
             )}
@@ -195,7 +195,7 @@ export default function MorphingNavbar({
                 {ctaLabel}
               </a>
             )}
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               type="button"
               className="morphing-navbar__burger"
               aria-label={mobile ? 'Close menu' : 'Open menu'}
@@ -212,14 +212,14 @@ export default function MorphingNavbar({
         {/* desktop dropdown */}
         <div className="morphing-navbar__panel" data-show={(panel?.items && true) || undefined} onPointerEnter={() => clearTimeout(closeTimer.current)}>
           {panel?.items && (
-            <div className="morphing-navbar__mega" key={menu}>
+            <div data-m="hatch" className="morphing-navbar__mega" key={menu}>
               <ul className="morphing-navbar__grid">
                 {panel.items.map((s) => (
                   <li key={s.title}>
-                    <a className="morphing-navbar__sub" href={s.href || '#'}>
+                    <a data-m="row" className="morphing-navbar__sub" href={s.href || '#'}>
                       <i aria-hidden="true">{s.title.charAt(0)}</i>
                       <span>
-                        <b style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{s.title}</b>
+                        <b style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}>{s.title}</b>
                         {s.text && <small>{s.text}</small>}
                       </span>
                     </a>
@@ -243,9 +243,9 @@ export default function MorphingNavbar({
             <div key={l.label} className="morphing-navbar__group">
               {l.items?.length ? (
                 <>
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="morphing-navbar__group-title">{l.label}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="morphing-navbar__group-title">{l.label}</span>
                   {l.items.map((s) => (
-                    <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} key={s.title} href={s.href || '#'} onClick={() => setMobile(false)}>
+                    <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} key={s.title} href={s.href || '#'} onClick={() => setMobile(false)}>
                       {s.title}
                     </a>
                   ))}

@@ -144,7 +144,7 @@ export default function TestimonialColumns({
   duration = 40,
   wallHeight = 620,
   theme = 'dark',
-  accent = '#d68b39',
+  accent = '#FF5A1F',
   featuredIndex = 1,
   direction = 'alternate',
   startPaused = false,
@@ -167,6 +167,7 @@ export default function TestimonialColumns({
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
     <section
+      data-mech="testimonial-columns"
       ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}
@@ -195,15 +196,7 @@ export default function TestimonialColumns({
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="99" fill="#101010" />
                 {Array.from({ length: 17 }, (_, i) => (
-                  <circle
-                    key={i}
-                    cx="100"
-                    cy="100"
-                    r={43 + i * 3.3}
-                    fill="none"
-                    stroke="#555"
-                    strokeWidth=".65"
-                  />
+                  <circle key={i} cx="100" cy="100" r={43 + i * 3.3} fill="none" stroke="#555" strokeWidth=".65" />
                 ))}
                 <circle cx="100" cy="100" r="38" fill="var(--a)" />
                 <circle cx="100" cy="100" r="5" />

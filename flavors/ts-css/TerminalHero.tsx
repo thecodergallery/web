@@ -66,8 +66,8 @@ export default function TerminalHero({
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#50F3AE',
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }: TerminalHeroProps) {
@@ -116,20 +116,20 @@ export default function TerminalHero({
   const done = still ? rows.length : line;
 
   return (
-    <section
+    <section data-mech="terminal-hero"
       className={`terminal-hero ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
     >
       <div className="terminal-hero__inner">
         <div className="terminal-hero__copy">
           {eyebrow && (
             <span className="terminal-hero__eyebrow">
-              <i className="terminal-hero__dot" aria-hidden="true" />
+              <i data-m="lamp" className="terminal-hero__dot" aria-hidden="true" />
               {eyebrow}
             </span>
           )}
-          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="terminal-hero__title">{title}</h1>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="terminal-hero__title">{title}</h1>
           {text && <p className="terminal-hero__text">{text}</p>}
           <div className="terminal-hero__actions">
             {primaryLabel && (
@@ -141,7 +141,7 @@ export default function TerminalHero({
               </a>
             )}
             {secondaryLabel && (
-              <a className="terminal-hero__btn terminal-hero__btn--ghost" href={secondaryHref}>
+              <a data-m="key" className="terminal-hero__btn terminal-hero__btn--ghost" href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}
@@ -150,7 +150,7 @@ export default function TerminalHero({
         </div>
 
         <div className="terminal-hero__stage">
-          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="terminal-hero__term">
+          <div data-m="slab" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={termRef} className="terminal-hero__term">
             <div className="terminal-hero__bar">
               <span className="terminal-hero__lights" aria-hidden="true">
                 <i />

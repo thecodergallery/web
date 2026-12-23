@@ -1,5 +1,108 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='waitlist-hero'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='waitlist-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+[data-mech='waitlist-hero'] [data-m~='key'][data-main] {
+  border-color: transparent;
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--m-a), #000 48%);
+}
+[data-mech='waitlist-hero'] [data-m~='key'][data-main]:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * WaitlistHero — a full hero filled with a living cloud of GPU particles.
  * The pointer scatters them, a click sends a shockwave through them, and when
@@ -12,64 +115,64 @@ import { useEffect, useId, useRef, useState } from 'react';
 // Class names are written out in full so Tailwind can find them.
 const C = {
   root:
-    'group/wl relative isolate overflow-clip @container grid box-border w-full min-h-[clamp(620px,100svh,940px)] bg-[color:var(--wl-bg)] text-[color:var(--wl-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [touch-action:pan-y] [-webkit-tap-highlight-color:transparent] ' +
-    '[--wl-c1:var(--wl-c1-prop,var(--cg-accent,var(--wl-c1-preset,#d8e0ea)))] [--wl-c2:var(--wl-c2-prop,var(--wl-c2-preset,#4fd2ff))] [--wl-bg:var(--wl-bg-prop,var(--cg-bg,var(--wl-bg-preset,#05060a)))] [--wl-on:var(--cg-accent-text,var(--wl-bg))] [--wl-focus:var(--cg-focus,var(--wl-c1))] ' +
-    'data-[theme=dark]:[--wl-fg:var(--cg-fg,#eef1f5)] data-[theme=dark]:[--wl-muted:var(--cg-muted,#9aa3ae)] data-[theme=dark]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_16%,transparent)] data-[theme=dark]:[--wl-error:#ff8f85] data-[theme=dark]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_55%,transparent)] data-[theme=dark]:[--wl-shade:0_22px_60px_-26px_rgb(0_0_0/0.85)] ' +
-    'data-[theme=light]:[--wl-fg:var(--cg-fg,#15171c)] data-[theme=light]:[--wl-muted:var(--cg-muted,#545b66)] data-[theme=light]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_18%,transparent)] data-[theme=light]:[--wl-error:#b3261e] data-[theme=light]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_62%,transparent)] data-[theme=light]:[--wl-shade:0_22px_60px_-30px_rgb(30_30_40/0.35)]',
+    'group/wl relative isolate overflow-clip @container grid box-border w-full min-h-[clamp(620px,100svh,940px)] bg-[color:var(--wl-bg)] text-[color:var(--wl-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [touch-action:pan-y] [-webkit-tap-highlight-color:transparent] ' +
+    '[--wl-c1:var(--wl-c1-prop,var(--cg-accent,var(--wl-c1-preset,#ff5a1f)))] [--wl-c2:var(--wl-c2-prop,var(--wl-c2-preset,#ffc400))] [--wl-bg:var(--wl-bg-prop,var(--cg-bg,var(--wl-bg-preset,#0b0b0c)))] [--wl-on:var(--cg-on-accent,oklch(from_var(--wl-c1)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [--wl-focus:var(--cg-focus,var(--wl-c1))] ' +
+    'data-[theme=dark]:[--wl-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--wl-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_16%,transparent)] data-[theme=dark]:[--wl-error:#ff8f85] data-[theme=dark]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_55%,transparent)] data-[theme=dark]:[--wl-shade:0_22px_60px_-26px_rgb(0_0_0/0.85)] ' +
+    'data-[theme=light]:[--wl-fg:var(--cg-fg,#101011)] data-[theme=light]:[--wl-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--wl-line:color-mix(in_oklab,var(--wl-fg)_18%,transparent)] data-[theme=light]:[--wl-error:#b3261e] data-[theme=light]:[--wl-glass:color-mix(in_oklab,var(--wl-bg)_62%,transparent)] data-[theme=light]:[--wl-shade:0_22px_60px_-30px_rgb(30_30_40/0.35)]',
   stage: 'absolute inset-0 z-0',
   canvas: 'absolute inset-0 block w-full h-full [&[hidden]]:hidden',
   still:
     'absolute inset-0 [background:radial-gradient(ellipse_36%_42%_at_60%_50%,color-mix(in_oklab,var(--wl-c2)_16%,transparent),transparent_70%),radial-gradient(circle,color-mix(in_oklab,var(--wl-c1)_75%,transparent)_0_1px,transparent_1.6px)_0_0/12px_12px] [mask:radial-gradient(ellipse_34%_40%_at_60%_50%,#000_15%,transparent_78%)] ' +
-    `[transition:opacity_.9s_cubic-bezier(.22,1,.36,1)] group-data-[renderer=webgl]/wl:opacity-0 group-data-[renderer=canvas]/wl:opacity-0 motion-reduce:[transition:none]!`,
+    `[transition:opacity_.9s_cubic-bezier(0.2,0.8,0.2,1)] group-data-[renderer=webgl]/wl:opacity-0 group-data-[renderer=canvas]/wl:opacity-0 motion-reduce:[transition:none]!`,
   frame:
     'relative z-[1] grid [grid-area:1/1] grid-rows-[auto_1fr_auto] gap-6 [padding:clamp(28px,5cqi,64px)_clamp(20px,5.5cqi,80px)_clamp(24px,4cqi,52px)] @max-[640px]:gap-4',
   copy:
     "relative self-start max-w-[min(36rem,100%)] before:content-[''] before:absolute before:[inset:-18%_-22%_-22%_-30%] before:-z-[1] before:pointer-events-none before:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--wl-bg)_72%,transparent),transparent)] " +
     'group-data-[theme=dark]/wl:group-data-[decoration=default]/wl:[text-shadow:0_1px_28px_var(--wl-bg),0_0_2px_var(--wl-bg)]',
   eyebrow:
-    "inline-flex items-center gap-[0.6em] m-0 text-[color:var(--wl-muted)] text-[0.75rem] font-medium tracking-[0.16em] uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[color:var(--wl-c2)] before:[box-shadow:0_0_12px_var(--wl-c2)]",
+    "inline-flex items-center gap-[0.6em] m-0 text-[color:var(--wl-muted)] text-[0.75rem] font-medium before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[color:var(--wl-c2)] before:[box-shadow:none]",
   title:
-    'mt-[0.45em] mx-0 mb-0 max-w-[12ch] [font-family:var(--cg-font-display,inherit)] text-[length:clamp(2.05rem,1.1rem+4.3cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.042em] [text-wrap:balance] [overflow-wrap:normal] break-normal [hyphens:manual] ' +
-    `[transition:opacity_.7s_cubic-bezier(.22,1,.36,1),transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-[.38] @max-[640px]:max-w-[14ch] motion-reduce:[transition:none]!`,
+    'mt-[0.45em] mx-0 mb-0 max-w-[12ch] [font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[length:clamp(2.05rem,1.1rem+4.3cqi,4.75rem)] font-semibold leading-[0.98] tracking-[-0.042em] [text-wrap:balance] [overflow-wrap:normal] break-normal [hyphens:manual] ' +
+    `[transition:opacity_.7s_cubic-bezier(0.2,0.8,0.2,1),transform_.9s_cubic-bezier(0.3,1.5,0.5,1)] group-data-[state=success]/wl:opacity-[.38] @max-[640px]:max-w-[14ch] motion-reduce:[transition:none]!`,
   text:
     'mt-[1.1em] mx-0 mb-0 max-w-[34ch] text-[color:var(--wl-muted)] text-[length:clamp(0.95rem,0.88rem+0.3cqi,1.08rem)] leading-[1.55] [text-wrap:pretty] ' +
-    `[transition:opacity_.7s_cubic-bezier(.22,1,.36,1),transform_.9s_cubic-bezier(.34,1.4,.64,1)] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:[transform:translateY(-8px)] @max-[640px]:text-[0.95rem] motion-reduce:[transition:none]!`,
+    `[transition:opacity_.7s_cubic-bezier(0.2,0.8,0.2,1),transform_.9s_cubic-bezier(0.3,1.5,0.5,1)] group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:[transform:translateY(-8px)] @max-[640px]:text-[0.95rem] motion-reduce:[transition:none]!`,
   dock: "relative self-end justify-self-center w-[min(100%,31rem)] text-center before:content-[''] before:absolute before:[inset:-34%_-14%_-26%] before:-z-[1] before:pointer-events-none before:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--wl-bg)_86%,transparent)_55%,transparent)]",
   faces: 'grid',
   faceForm:
-    `[grid-area:1/1] min-w-0 [transition:opacity_.55s_cubic-bezier(.22,1,.36,1),transform_.8s_cubic-bezier(.34,1.56,.64,1),filter_.55s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_0s] ` +
+    `[grid-area:1/1] min-w-0 [transition:opacity_.55s_cubic-bezier(0.2,0.8,0.2,1),transform_.8s_cubic-bezier(0.3,1.5,0.5,1),filter_.55s_cubic-bezier(0.2,0.8,0.2,1),visibility_0s_linear_0s] ` +
     'group-data-[state=success]/wl:opacity-0 group-data-[state=success]/wl:invisible group-data-[state=success]/wl:[transform:translateY(-10px)_scale(.96)] group-data-[state=success]/wl:blur-[8px] group-data-[state=success]/wl:[transition-delay:0s,0s,0s,.55s] ' +
     'motion-reduce:[transition:none]!',
   faceDone:
-    `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_cubic-bezier(.22,1,.36,1),transform_.8s_cubic-bezier(.34,1.56,.64,1),filter_.55s_cubic-bezier(.22,1,.36,1),visibility_0s_linear_0s] ` +
+    `[grid-area:1/1] min-w-0 self-end opacity-0 invisible [transform:translateY(16px)_scale(.98)] blur-[6px] [transition:opacity_.55s_cubic-bezier(0.2,0.8,0.2,1),transform_.8s_cubic-bezier(0.3,1.5,0.5,1),filter_.55s_cubic-bezier(0.2,0.8,0.2,1),visibility_0s_linear_0s] ` +
     'group-data-[state=success]/wl:opacity-100 group-data-[state=success]/wl:visible group-data-[state=success]/wl:[transform:none] group-data-[state=success]/wl:[filter:none] group-data-[state=success]/wl:[transition-delay:.9s,.9s,.9s,0s] ' +
     'motion-reduce:[transition:none]!',
   label:
-    'block mt-0 mr-0 mb-[0.55rem] ml-5 text-[color:var(--wl-muted)] text-[0.72rem] font-medium tracking-[0.14em] text-left uppercase @max-[400px]:ml-0 @max-[400px]:text-center',
+    'block mt-0 mr-0 mb-[0.55rem] ml-5 text-[color:var(--wl-muted)] text-[0.72rem] font-medium text-left @max-[400px]:ml-0 @max-[400px]:text-center',
   pill:
-    'flex items-center gap-1.5 p-1.5 border border-solid border-[color:var(--wl-line)] rounded-full bg-[color:var(--wl-glass)] backdrop-blur-[18px] backdrop-saturate-150 [box-shadow:inset_0_1px_0_color-mix(in_oklab,var(--wl-fg)_9%,transparent),var(--wl-shade)] ' +
-    `[transition:border-color_.3s_cubic-bezier(.22,1,.36,1),box-shadow_.3s_cubic-bezier(.22,1,.36,1)] focus-within:border-[color:color-mix(in_oklab,var(--wl-focus)_70%,transparent)] focus-within:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--wl-focus)_22%,transparent),var(--wl-shade)] data-[problem]:border-[color:var(--wl-error)] ` +
-    '@max-[400px]:flex-col @max-[400px]:items-stretch @max-[400px]:rounded-[22px] motion-reduce:[transition:none]! forced-colors:border-[CanvasText]',
+    'flex items-center gap-1.5 p-1.5 border border-solid border-[color:var(--wl-line)] rounded-[10px] bg-[color:var(--wl-glass)] backdrop-blur-[18px] backdrop-saturate-150 [box-shadow:inset_0_1px_0_color-mix(in_oklab,var(--wl-fg)_9%,transparent),var(--wl-shade)] ' +
+    `[transition:border-color_.3s_cubic-bezier(0.2,0.8,0.2,1),box-shadow_.3s_cubic-bezier(0.2,0.8,0.2,1)] focus-within:border-[color:color-mix(in_oklab,var(--wl-focus)_70%,transparent)] focus-within:[box-shadow:0_0_0_4px_color-mix(in_oklab,var(--wl-focus)_22%,transparent),var(--wl-shade)] data-[problem]:border-[color:var(--wl-error)] ` +
+    '@max-[400px]:flex-col @max-[400px]:items-stretch @max-[400px]:rounded-[16px] motion-reduce:[transition:none]! forced-colors:border-[CanvasText]',
   input:
     'flex-[1_1_auto] min-w-0 py-[0.78rem] pr-[0.4rem] pl-[1.15rem] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-base outline-none placeholder:text-[color:color-mix(in_oklab,var(--wl-muted)_85%,transparent)] @max-[400px]:py-3 @max-[400px]:px-[0.9rem] @max-[400px]:text-center',
   button:
-    'group/b relative inline-flex flex-none items-center justify-center gap-[0.5em] py-[0.82rem] px-[1.3rem] border-0 rounded-full bg-[color:var(--wl-c1)] text-[color:var(--wl-on)] [font:inherit] text-[0.95rem] font-semibold whitespace-nowrap cursor-pointer ' +
-    `[box-shadow:0_10px_34px_-12px_color-mix(in_oklab,var(--wl-c1)_70%,transparent)] [transition:transform_.5s_cubic-bezier(.34,1.56,.64,1),box-shadow_.4s_cubic-bezier(.22,1,.36,1)] hover:[transform:translateY(-1px)] hover:[box-shadow:0_14px_44px_-12px_color-mix(in_oklab,var(--wl-c1)_90%,transparent)] active:[transform:scale(.97)] active:[transition-duration:.12s] ` +
-    'focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)] data-[busy]:cursor-progress @max-[400px]:rounded-2xl motion-reduce:[transition:none]! forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
+    'group/b relative inline-flex flex-none items-center justify-center gap-[0.5em] py-[0.82rem] px-[1.3rem] border-0 rounded-[10px] bg-[color:var(--wl-c1)] text-[color:var(--wl-on)] [font:inherit] text-[0.95rem] font-semibold whitespace-nowrap cursor-pointer ' +
+    `[box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] [transition:transform_.5s_cubic-bezier(0.3,1.5,0.5,1),box-shadow_.4s_cubic-bezier(0.2,0.8,0.2,1)] hover:[transform:translateY(-1px)] hover:[box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] active:[transform:scale(.97)] active:[transition-duration:.12s] ` +
+    'focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)] data-[busy]:cursor-progress @max-[400px]:rounded-[16px] motion-reduce:[transition:none]! forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
   spin: 'hidden size-3.5 border-2 border-solid border-current border-r-transparent rounded-full animate-spin [animation-duration:.8s] group-data-[busy]/b:block motion-reduce:animate-none motion-reduce:border-dotted motion-reduce:border-r-current',
   msg: 'flex justify-center items-center gap-[0.45em] min-h-[1.4em] mt-3 mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.84rem] leading-[1.4] data-[problem]:text-[color:var(--wl-error)]',
   bang: 'inline-grid flex-none place-items-center w-[1.15em] h-[1.15em] border-[1.5px] border-solid border-current rounded-full text-[0.8em] font-bold',
   points:
     "flex flex-wrap justify-center gap-x-5 gap-y-[0.35rem] mt-[1.1rem] mx-0 mb-0 p-0 list-none text-[color:var(--wl-muted)] text-[0.78rem] [&>li]:inline-flex [&>li]:items-center [&>li]:gap-[0.5em] [&>li]:before:content-[''] [&>li]:before:w-1 [&>li]:before:h-1 [&>li]:before:rounded-full [&>li]:before:bg-[color:var(--wl-c2)]",
-  kicker: 'm-0 text-[color:var(--wl-c2)] text-[0.72rem] font-semibold tracking-[0.16em] uppercase',
+  kicker: 'm-0 text-[color:var(--wl-c2)] text-[0.72rem] font-semibold ',
   doneTitle:
-    'mt-[0.45rem] mx-0 mb-0 [font-family:var(--cg-font-display,inherit)] text-[1.3rem] font-semibold tracking-[-0.02em] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]',
+    'mt-[0.45rem] mx-0 mb-0 [font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[1.3rem] font-semibold tracking-[-0.02em] outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]',
   sr: 'sr-only',
   for: 'mt-[0.4rem] mx-0 mb-0 text-[color:var(--wl-muted)] text-[0.9rem] [overflow-wrap:anywhere] [&_strong]:text-[color:var(--wl-fg)] [&_strong]:font-medium',
   ticketText: 'max-w-[36ch] mt-[0.35rem] mx-auto mb-0 text-[color:var(--wl-muted)] text-[0.88rem] leading-[1.5]',
   after: 'flex flex-wrap justify-center items-center gap-x-4 gap-y-[0.6rem] mt-4',
   sample:
-    'py-[0.3em] px-[0.75em] border border-solid border-[color:var(--wl-line)] rounded-full text-[color:var(--wl-muted)] text-[0.7rem] tracking-[0.08em] uppercase',
+    'py-[0.3em] px-[0.75em] border border-solid border-[color:var(--wl-line)] rounded-[10px] text-[color:var(--wl-muted)] text-[0.7rem] ',
   again:
     'inline-flex items-center min-h-11 py-0 px-[0.2em] border-0 bg-transparent text-[color:var(--wl-fg)] [font:inherit] text-[0.88rem] underline [text-decoration-color:color-mix(in_oklab,var(--wl-fg)_40%,transparent)] underline-offset-[0.25em] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--wl-focus)]',
 };
@@ -78,8 +181,8 @@ export const WAITLIST_PRESETS = {
   stardust: {
     shape: 'nebula',
     theme: 'dark',
-    dark: { accent: '#D8E0EA', accent2: '#4FD2FF', background: '#05060A' },
-    light: { accent: '#1B1F27', accent2: '#0079B8', background: '#EEF0F3' },
+    dark: { accent: '#FF5A1F', accent2: '#FFC400', background: '#0B0B0C' },
+    light: { accent: '#FF5A1F', accent2: '#B3360B', background: '#F0F0EF' },
     count: 60000,
     particleSize: 1,
     depth: 0.6,
@@ -1156,7 +1259,7 @@ export default function WaitlistHero({
   height,
   theme,
   accent,
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -1426,6 +1529,7 @@ export default function WaitlistHero({
 
   return (
     <section
+      data-mech="waitlist-hero"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={mode}
@@ -1459,7 +1563,7 @@ export default function WaitlistHero({
               <label htmlFor={fieldId} className={C.label}>
                 {label}
               </label>
-              <div className={C.pill} data-problem={problem || undefined}>
+              <div data-m="well" className={C.pill} data-problem={problem || undefined}>
                 <input
                   ref={fieldRef}
                   id={fieldId}
@@ -1481,6 +1585,8 @@ export default function WaitlistHero({
                   }}
                 />
                 <button
+                  data-m="key"
+                  data-main=""
                   type="submit"
                   className={C.button}
                   aria-disabled={loading || undefined}
@@ -1507,7 +1613,7 @@ export default function WaitlistHero({
               )}
             </form>
 
-            <div className={C.faceDone} inert={!done}>
+            <div data-m="flap" className={C.faceDone} inert={!done}>
               <p className={C.kicker}>{stubLabel + ' · ' + ticketTitle}</p>
               <h2 ref={ticketHeadRef} tabIndex={-1} className={C.doneTitle}>
                 {shownPos !== undefined ? 'Your place in line' : 'You are on the list'}
@@ -1523,7 +1629,7 @@ export default function WaitlistHero({
                 <div className={C.after}>
                   {isSample && <span className={C.sample}>Sample number</span>}
                   {!controlled && (
-                    <button type="button" className={C.again} onClick={reset}>
+                    <button data-m="key" type="button" className={C.again} onClick={reset}>
                       Use a different email
                     </button>
                   )}
@@ -1536,6 +1642,7 @@ export default function WaitlistHero({
       <p className={C.sr} role="status" aria-live="polite">
         {announce}
       </p>
+      <style>{mech}</style>
     </section>
   );
 }

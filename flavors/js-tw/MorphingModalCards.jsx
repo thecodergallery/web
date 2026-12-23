@@ -1,5 +1,91 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='morphing-modal-cards'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='morphing-modal-cards'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const prints = [
   {
     title: 'Last light',
@@ -24,7 +110,7 @@ const prints = [
   },
 ];
 
-export default function MorphingModalCards({ items = prints, radius = 22, blur = 10, duration = 460, className = '' }) {
+export default function MorphingModalCards({ items = prints, radius = 16, blur = 10, duration = 460, className = '' }) {
   const [card, setCard] = useState(null);
   const id = useId();
   const dialog = useRef(null);
@@ -86,6 +172,7 @@ export default function MorphingModalCards({ items = prints, radius = 22, blur =
   }, [card]);
   return (
     <div
+      data-mech="morphing-modal-cards"
       className={
         'grid grid-cols-[repeat(auto-fit,minmax(min(100%,170px),1fr))] gap-[14px] w-full max-w-[840px] m-auto ' +
         className
@@ -93,6 +180,7 @@ export default function MorphingModalCards({ items = prints, radius = 22, blur =
     >
       {items.map((item, i) => (
         <button
+          data-m="slab"
           key={i}
           type="button"
           className="relative isolate overflow-hidden aspect-[4/5] bg-[#182332] border-0 p-0 cursor-pointer text-white text-left group"
@@ -109,12 +197,11 @@ export default function MorphingModalCards({ items = prints, radius = 22, blur =
             alt=""
           />
           <span className="absolute inset-x-0 bottom-0 px-[18px] pt-[75px] pb-5 bg-[linear-gradient(transparent,#080f19ed)] text-2xl font-semibold leading-tight tracking-tight">
-            <span className="block uppercase font-mono font-semibold text-[11px] leading-[2] tracking-[.15em]">
-              {item.label}
-            </span>
+            <span className="block font-semibold text-[13px] leading-[2] ">{item.label}</span>
             {item.title}
           </span>
           <span
+            data-m="cap"
             aria-hidden="true"
             className="absolute right-[14px] top-[14px] grid place-items-center rounded-full size-[38px] text-white bg-[#10182299] border border-solid border-white/40 text-2xl leading-none cursor-pointer p-0"
           >
@@ -139,6 +226,7 @@ export default function MorphingModalCards({ items = prints, radius = 22, blur =
           <div>
             <img className="block w-full h-[min(45dvh,360px)] object-cover" alt="" src={card.image} />
             <button
+              data-m="key"
               type="button"
               aria-label="Close"
               className="absolute right-[14px] top-[14px] grid place-items-center rounded-full size-[38px] text-white bg-[#10182299] border border-solid border-white/40 text-2xl leading-none cursor-pointer p-0"
@@ -147,9 +235,7 @@ export default function MorphingModalCards({ items = prints, radius = 22, blur =
               ×
             </button>
             <div style={{ padding: '24px 28px 30px' }}>
-              <span className="block uppercase font-mono font-semibold text-[11px] leading-[2] tracking-[.15em]">
-                {card.label}
-              </span>
+              <span className="block font-semibold text-[13px] leading-[2] ">{card.label}</span>
               <h2 id={id} style={{ fontSize: 32, lineHeight: 1.1, margin: '6px 0 12px' }}>
                 {card.title}
               </h2>
@@ -158,6 +244,7 @@ export default function MorphingModalCards({ items = prints, radius = 22, blur =
           </div>
         )}
       </dialog>
+      <style>{mech}</style>
     </div>
   );
 }

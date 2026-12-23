@@ -1,7 +1,150 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg-fg, #f2eee6);--vh-muted:var(--cg-muted, rgba(242,238,230,0.7));--vh-line:var(--cg-border, rgba(242,238,230,0.22));--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-ink, #121210)}
-[data-video-hero][data-theme='light']{--vh-bg:var(--cg-bg, #e9e4d8);--vh-fg:var(--cg-fg, #121210);--vh-muted:var(--cg-muted, rgba(18,18,16,0.7));--vh-line:var(--cg-border, rgba(18,18,16,0.2));--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='video-hero'] {
+  --m-a: var(--vh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='video-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0b0b0c);--vh-fg:var(--cg-fg, #f4f4f5);--vh-muted:var(--cg-muted, #a3a3ab);--vh-line:var(--cg-border, #2f2f35);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
+[data-video-hero][data-theme='light']{--vh-bg:var(--cg-bg, #f0f0ef);--vh-fg:var(--cg-fg, #101011);--vh-muted:var(--cg-muted, #57575c);--vh-line:var(--cg-border, #d2d2d1);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
 [data-vh-blob]:nth-child(1){top:5%;left:-5%;background:var(--vh-accent);opacity:0.55}
 [data-vh-blob]:nth-child(2){top:30%;right:-10%;background:#4d6a73;animation-duration:23s;animation-delay:-6s}
 [data-vh-blob]:nth-child(3){bottom:-20%;left:25%;background:#6b5a45;animation-duration:27s;animation-delay:-12s}
@@ -18,7 +161,7 @@ const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0e0e0c);--vh-fg:var(--cg
 [data-vh-primary]:hover{transform:translateY(-2px)}
 [data-vh-secondary]:hover{border-color:var(--vh-fg)}
 [data-vh-film]{font:inherit;font-size:15px;font-weight:500}
-[data-vh-film]:hover [data-vh-film-icon]{border-color:var(--vh-accent);background:var(--vh-accent);color:var(--vh-ink)}
+[data-vh-film]:hover [data-vh-film-icon]{border-color:var(--vh-accent);background:var(--vh-accent);color: var(--cg-on-accent, oklch(from var(--vh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
 [data-vh-stat]{animation:vh-fade 0.8s both;animation-delay:calc(0.9s + var(--vh-i) * 100ms)}
 [data-vh-toggle]:focus-visible{outline:2px solid var(--cg-focus,var(--vh-fg));outline-offset:3px}
 [data-vh-ring-fill][data-scene]{animation:vh-ring 11s linear infinite}
@@ -104,8 +247,8 @@ export default function VideoHero({
   ],
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#E8A13A',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }: VideoHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -172,12 +315,12 @@ export default function VideoHero({
   };
 
   return (
-    <section
+    <section data-mech="video-hero"
       data-video-hero=""
       className={`relative flex [container-type:inline-size] bg-[var(--vh-bg)] text-[color:var(--vh-fg)] overflow-hidden [isolation:isolate] ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="absolute inset-0 z-[-1]" aria-hidden="true">
@@ -213,14 +356,14 @@ export default function VideoHero({
       <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[1320px] mx-auto p-[clamp(110px,14cqi,160px)_clamp(20px,5cqi,56px)_clamp(24px,4cqi,44px)]">
         <div className="flex flex-col items-start gap-[20px] max-w-[var(--cg-hero-copy-width,980px)]">
           {eyebrow && (
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               data-vh-eyebrow=""
-              className="inline-flex items-center gap-[10px] font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--vh-muted)] [animation:vh-fade_0.8s_0.1s_both]"
+              className="inline-flex items-center gap-[10px] [font-size:13px] text-[color:var(--vh-muted)] [animation:vh-fade_0.8s_0.1s_both]"
             >
               {eyebrow}
             </span>
           )}
-          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:var(--cg-hero-title-size,clamp(2.5rem,10cqi,6.75rem))] [font-weight:var(--cg-hero-title-weight,600)] leading-[0.98] tracking-[-0.045em] [text-wrap:balance]" aria-label={title}>
+          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:var(--cg-hero-title-size,clamp(2.5rem,10cqi,6.75rem))] [font-weight:var(--cg-hero-title-weight,600)] leading-[0.98] tracking-[-0.045em] [text-wrap:balance]" aria-label={title}>
             {words.map((w, i) => (
               <span key={i} data-vh-word="" className="inline-block mr-[0.22em]" aria-hidden="true" style={{ '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined } as CSSProperties}>
                 {w}
@@ -239,7 +382,7 @@ export default function VideoHero({
             {primaryLabel && (
               <a
                 data-vh-primary=""
-                className="inline-flex items-center gap-[10px] h-[52px] p-[0_24px] rounded-full bg-[var(--vh-accent)] text-[color:var(--vh-ink)] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.6,0.5,1)]"
+                className="inline-flex items-center gap-[10px] h-[52px] p-[0_24px] rounded-[10px] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.5,0.5,1)] bg-[var(--vh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--vh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--vh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--vh-accent),#000_48%)] active:[translate:0_3px]"
                 href={primaryHref}
               >
                 {primaryLabel}
@@ -247,16 +390,16 @@ export default function VideoHero({
               </a>
             )}
             {secondaryLabel && (
-              <a
+              <a data-m="key"
                 data-vh-secondary=""
-                className="inline-flex items-center h-[52px] p-[0_22px] [border:1px_solid_var(--vh-line)] rounded-full text-inherit [font-size:15px] font-medium no-underline whitespace-nowrap [backdrop-filter:blur(10px)] [transition:border-color_0.25s]"
+                className="inline-flex items-center h-[52px] p-[0_22px] [border:1px_solid_var(--vh-line)] rounded-[10px] text-inherit [font-size:15px] font-medium no-underline whitespace-nowrap [backdrop-filter:blur(10px)] [transition:border-color_0.25s]"
                 href={secondaryHref}
               >
                 {secondaryLabel}
               </a>
             )}
             {showControls && full && filmLabel && (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 type="button"
                 data-vh-film=""
                 className="inline-flex items-center gap-[12px] h-[52px] p-[0_8px] border-0 bg-transparent text-inherit cursor-pointer"
@@ -283,13 +426,13 @@ export default function VideoHero({
               {stats.map((s, i) => (
                 <div key={s.label} data-vh-stat="" className="flex flex-col-reverse gap-[4px]" style={{ '--vh-i': i } as CSSProperties}>
                   <dt className="text-[color:var(--vh-muted)] [font-size:13px]">{s.label}</dt>
-                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.35rem,3cqi,2rem)] font-semibold tracking-[-0.03em] tabular-nums">{s.value}</dd>
+                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:clamp(1.35rem,3cqi,2rem)] font-semibold tracking-[-0.03em] tabular-nums"><MechDrum text={String(s.value)} /></dd>
                 </div>
               ))}
             </dl>
           )}
           {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             type="button"
             data-vh-toggle=""
             className="relative grid place-items-center flex-none w-[48px] h-[48px] p-0 border-0 rounded-full bg-transparent text-inherit cursor-pointer"
@@ -327,7 +470,7 @@ export default function VideoHero({
         >
           <video
             ref={filmRef}
-            className="w-full max-w-[1100px] [max-height:100%] rounded-[18px] bg-[#000] [outline:2px_solid_transparent]"
+            className="w-full max-w-[1100px] [max-height:100%] rounded-[16px] bg-[#000] [outline:2px_solid_transparent]"
             src={full}
             poster={poster || undefined}
             controls
@@ -335,9 +478,9 @@ export default function VideoHero({
             playsInline
             onClick={(e) => e.stopPropagation()}
           />
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             type="button"
-            className="absolute top-[18px] right-[18px] grid place-items-center w-[44px] h-[44px] [border:1px_solid_rgba(242,238,230,0.25)] rounded-full [background:rgba(14,14,12,0.6)] text-[var(--cg-paper,#f2eee6)] cursor-pointer"
+            className="absolute top-[18px] right-[18px] grid place-items-center w-[44px] h-[44px] [border:1px_solid_rgba(242,238,230,0.25)] rounded-full [background:rgba(14,14,12,0.6)] text-[var(--cg-paper,#f4f4f5)] cursor-pointer"
             onClick={() => setFilm(false)}
             aria-label="Close the film"
           >
@@ -347,6 +490,6 @@ export default function VideoHero({
           </button>
         </div>
       )}
-    </section>
+    <style>{mech}</style></section>
   );
 }
