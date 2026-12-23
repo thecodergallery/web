@@ -3078,7 +3078,20 @@ const commands = [
     ],
     preview: (v) => (
       <SectionDemo v={v}>
-        <NotFoundPage onSearch={undefined} {...v} height="100%" />
+        {/* Real pages only: search engines follow the links in this preview. */}
+        <NotFoundPage
+          onSearch={undefined}
+          {...v}
+          height="100%"
+          secondaryLabel="Browse components"
+          secondaryHref="/components"
+          links={[
+            { label: 'Learn', href: '/learn' },
+            { label: 'Playground', href: '/playground' },
+            { label: 'Blog', href: '/blog/' },
+            { label: 'Use with AI', href: '/ai' },
+          ]}
+        />
       </SectionDemo>
     ),
     usage: (v, d) => `import NotFoundPage from './NotFoundPage';

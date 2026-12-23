@@ -38,7 +38,11 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
   RewriteRule ^$ - [L]
+  # Folders never list. A missing file must reach the server's own 404 step: with R=404 here, LiteSpeed
+  # sends its built-in error page and skips ErrorDocument.
+  RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [R=404,L]
+  RewriteRule ^ - [L]
 </IfModule>
 
 <IfModule mod_headers.c>

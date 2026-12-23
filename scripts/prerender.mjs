@@ -88,6 +88,7 @@ fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(await catalog
     'RewriteRule ^(javascript|react|typescript)/?$ /learn/$1 [R=301,L]',
     'RewriteRule ^typescript/(?:syllabus|final-assessment)/?$ /learn/typescript [R=301,L]',
     'RewriteRule ^(?:course|courses|catalog|learning-paths|resources|interview-prep|mock-interview|coding-challenges)(?:/.*)?$ /learn? [R=301,L]',
+    'RewriteRule ^java/?$ /learn [R=301,L]',
     // Instagram short links (/go/<keyword>); the query string (utm_*) is kept
     `RewriteRule ^go/javascript/?$ ${first('javascript')} [R=301,L]`,
     `RewriteRule ^go/react/?$ ${first('react')} [R=301,L]`,
