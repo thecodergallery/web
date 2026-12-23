@@ -494,6 +494,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(javascript|react|typescript)/?$ /learn/$1 [R=301,L]
   RewriteRule ^typescript/(?:syllabus|final-assessment)/?$ /learn/typescript [R=301,L]
   RewriteRule ^(?:course|courses|catalog|learning-paths|resources|interview-prep|mock-interview|coding-challenges)(?:/.*)?$ /learn? [R=301,L]
+  RewriteRule ^java/?$ /learn [R=301,L]
   RewriteRule ^go/javascript/?$ /learn/javascript/what-is-javascript [R=301,L]
   RewriteRule ^go/react/?$ /learn/react/what-is-react [R=301,L]
   RewriteRule ^go/typescript/?$ /learn/typescript/why-typescript [R=301,L]
@@ -515,7 +516,11 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
   RewriteRule ^$ - [L]
+  # Folders never list. A missing file must reach the server's own 404 step: with R=404 here, LiteSpeed
+  # sends its built-in error page and skips ErrorDocument.
+  RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [R=404,L]
+  RewriteRule ^ - [L]
 </IfModule>
 
 <IfModule mod_headers.c>
