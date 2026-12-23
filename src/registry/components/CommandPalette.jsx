@@ -66,7 +66,12 @@ const SAMPLE_COMMANDS = [
     items: [
       { id: 'dark', label: 'Dark', group: 'Theme' },
       { id: 'light', label: 'Light', group: 'Theme' },
-      { id: 'system', label: 'Match my system', group: 'Theme', keywords: ['auto', 'os'] },
+      {
+        id: 'system',
+        label: 'Match my system',
+        group: 'Theme',
+        keywords: ['auto', 'os'],
+      },
     ],
   },
   {
@@ -143,7 +148,12 @@ function search(list, query) {
       continue;
     }
     const extra = [item.hint ?? '', ...(item.keywords ?? [])].map((w) => fuzzy(q, w)).filter((m) => m !== null);
-    if (extra.length) found.push({ item, score: Math.max(...extra.map((m) => m.score)), marks: [] });
+    if (extra.length)
+      found.push({
+        item,
+        score: Math.max(...extra.map((m) => m.score)),
+        marks: [],
+      });
   }
   return found.sort((a, b) => b.score - a.score);
 }
@@ -207,6 +217,8 @@ export default function CommandPalette({
   const [query, setQuery] = useState('');
   const [stack, setStack] = useState([]);
   const [active, setActive] = useState(0);
+  // Which way the page transition slides: forward into a page, back out of one.
+  const [dir, setDir] = useState('fwd');
   // Mac shows ⌘, everything else Ctrl. The server and the first client render say Ctrl, so hydration matches.
   const mac = useSyncExternalStore(noop, isMac, () => false);
   const dialogRef = useRef(null);
@@ -327,6 +339,7 @@ export default function CommandPalette({
   const choose = (item) => {
     if (item.disabled) return;
     if (item.items) {
+      setDir('fwd');
       setStack((s) => [...s, item]);
       setQuery('');
       setActive(0);
@@ -343,12 +356,14 @@ export default function CommandPalette({
     if (item.href && !item.onSelect && !onSelect) window.location.assign(item.href);
   };
 
-  const back = () => {
-    setStack((s) => s.slice(0, -1));
+  const goToDepth = (depth) => {
+    setDir('back');
+    setStack((s) => s.slice(0, depth));
     setQuery('');
     setActive(0);
     inputRef.current?.focus();
   };
+  const back = () => goToDepth(stack.length - 1);
 
   const onKeyDown = (e) => {
     if (e.nativeEvent.isComposing) return;
@@ -388,12 +403,24 @@ export default function CommandPalette({
           {icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4')}
         </span>
         {parent && (
-          <button type="button" className="cg-cmdk__crumb" onClick={back} aria-label={'Back from ' + parent.label}>
-            <span className="cg-cmdk__chip">
-              <span aria-hidden="true">‹ </span>
-              {parent.label}
-            </span>
-          </button>
+          <div className="cg-cmdk__crumbs">
+            {stack.length > 1 && (
+              <button
+                type="button"
+                className="cg-cmdk__crumb-root"
+                onClick={() => goToDepth(0)}
+                aria-label="Back to start"
+              >
+                <span aria-hidden="true">…</span>
+              </button>
+            )}
+            <button type="button" className="cg-cmdk__crumb" onClick={back} aria-label={'Back from ' + parent.label}>
+              <span className="cg-cmdk__chip">
+                <span aria-hidden="true">‹ </span>
+                {parent.label}
+              </span>
+            </button>
+          </div>
         )}
         <input
           ref={inputRef}
@@ -425,78 +452,80 @@ export default function CommandPalette({
       </div>
       <div ref={scrollerRef} className="cg-cmdk__scroller">
         <div ref={markerRef} className="cg-cmdk__marker" aria-hidden="true" />
-        {count > 0 ? (
-          <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className="cg-cmdk__list">
-            {groups.map((g, gi) => {
-              const head = uid + '-g' + gi;
-              return (
-                <div
-                  key={g.name || gi}
-                  role="group"
-                  aria-labelledby={g.name ? head : undefined}
-                  aria-label={g.name ? undefined : 'Results'}
-                  className="cg-cmdk__group"
-                >
-                  {g.name && (
-                    <div id={head} className="cg-cmdk__heading" aria-hidden="true">
-                      {g.name}
-                    </div>
-                  )}
-                  {g.matches.map((m) => {
-                    const i = flat.indexOf(m);
-                    return (
-                      <div
-                        key={m.item.id}
-                        id={optionId(i)}
-                        role="option"
-                        aria-selected={i === current}
-                        aria-disabled={m.item.disabled || undefined}
-                        data-index={i}
-                        className="cg-cmdk__option"
-                        onPointerMove={() => i !== current && enabled(i) && setActive(i)}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => choose(m.item)}
-                      >
-                        {m.item.icon != null && (
-                          <span className="cg-cmdk__icon" aria-hidden="true">
-                            {m.item.icon}
-                          </span>
-                        )}
-                        <span className="cg-cmdk__text">
-                          <span className="cg-cmdk__label">
-                            <Highlight text={m.item.label} marks={m.marks} />
-                          </span>
-                          {m.item.hint && <span className="cg-cmdk__hint">{m.item.hint}</span>}
-                        </span>
-                        {m.item.shortcut && (
-                          <span className="cg-cmdk__keys">
-                            <span className="cg-cmdk__sr">{', shortcut ' + m.item.shortcut.join(' ')}</span>
-                            {m.item.shortcut.map((k, ki) => (
-                              <kbd key={ki} className="cg-cmdk__kbd" aria-hidden="true">
-                                {k}
-                              </kbd>
-                            ))}
-                          </span>
-                        )}
-                        {m.item.items && (
-                          <span className="cg-cmdk__more">
-                            <span className="cg-cmdk__sr">, opens more choices</span>
-                            <span aria-hidden="true">›</span>
-                          </span>
-                        )}
+        <div key={stack.map((s) => s.id).join('/')} data-dir={dir} className="cg-cmdk__page">
+          {count > 0 ? (
+            <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className="cg-cmdk__list">
+              {groups.map((g, gi) => {
+                const head = uid + '-g' + gi;
+                return (
+                  <div
+                    key={g.name || gi}
+                    role="group"
+                    aria-labelledby={g.name ? head : undefined}
+                    aria-label={g.name ? undefined : 'Results'}
+                    className="cg-cmdk__group"
+                  >
+                    {g.name && (
+                      <div id={head} className="cg-cmdk__heading" aria-hidden="true">
+                        {g.name}
                       </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="cg-cmdk__empty">
-            <strong>{emptyText}</strong>
-            {query && <span>for “{query}”</span>}
-          </div>
-        )}
+                    )}
+                    {g.matches.map((m) => {
+                      const i = flat.indexOf(m);
+                      return (
+                        <div
+                          key={m.item.id}
+                          id={optionId(i)}
+                          role="option"
+                          aria-selected={i === current}
+                          aria-disabled={m.item.disabled || undefined}
+                          data-index={i}
+                          className="cg-cmdk__option"
+                          onPointerMove={() => i !== current && enabled(i) && setActive(i)}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => choose(m.item)}
+                        >
+                          {m.item.icon != null && (
+                            <span className="cg-cmdk__icon" aria-hidden="true">
+                              {m.item.icon}
+                            </span>
+                          )}
+                          <span className="cg-cmdk__text">
+                            <span className="cg-cmdk__label">
+                              <Highlight text={m.item.label} marks={m.marks} />
+                            </span>
+                            {m.item.hint && <span className="cg-cmdk__hint">{m.item.hint}</span>}
+                          </span>
+                          {m.item.shortcut && (
+                            <span className="cg-cmdk__keys">
+                              <span className="cg-cmdk__sr">{', shortcut ' + m.item.shortcut.join(' ')}</span>
+                              {m.item.shortcut.map((k, ki) => (
+                                <kbd key={ki} className="cg-cmdk__kbd" aria-hidden="true">
+                                  {k}
+                                </kbd>
+                              ))}
+                            </span>
+                          )}
+                          {m.item.items && (
+                            <span className="cg-cmdk__more">
+                              <span className="cg-cmdk__sr">, opens more choices</span>
+                              <span aria-hidden="true">›</span>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="cg-cmdk__empty">
+              <strong>{emptyText}</strong>
+              {query && <span>for “{query}”</span>}
+            </div>
+          )}
+        </div>
       </div>
       <div className="cg-cmdk__foot" aria-hidden="true">
         <span>

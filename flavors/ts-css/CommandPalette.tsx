@@ -1,5 +1,16 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
-import './CommandPalette.css';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import "./CommandPalette.css";
 
 export interface CommandItem {
   /** Unique within its list. */
@@ -49,9 +60,9 @@ export interface CommandPaletteProps {
   label?: string;
   emptyText?: string;
   closeOnSelect?: boolean;
-  theme?: 'dark' | 'light';
+  theme?: "dark" | "light";
   accent?: string;
-  decoration?: 'default' | 'none';
+  decoration?: "default" | "none";
   className?: string;
 }
 
@@ -62,45 +73,133 @@ interface Match {
 }
 
 const icon = (d: string) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
     <path d={d} />
   </svg>
 );
 
 /** Sample commands: replace them with your own. */
 const SAMPLE_COMMANDS: CommandItem[] = [
-  { id: 'home', label: 'Home', group: 'Go to', hint: 'Back to the start page', shortcut: ['G', 'H'], icon: icon('M4 11 12 4l8 7M6 10v10h12V10') },
-  { id: 'components', label: 'Components', group: 'Go to', keywords: ['library', 'browse'], shortcut: ['G', 'C'], icon: icon('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z') },
-  { id: 'templates', label: 'Templates', group: 'Go to', hint: 'Whole pages built from sections', icon: icon('M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z') },
-  { id: 'changelog', label: 'Changelog', group: 'Go to', keywords: ['releases', 'news'], icon: icon('M6 4h12v16H6zM9 8h6M9 12h6M9 16h3') },
   {
-    id: 'theme', label: 'Change theme', group: 'Actions', hint: 'Dark, light or system', keywords: ['appearance', 'mode'], icon: icon('M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z'),
+    id: "home",
+    label: "Home",
+    group: "Go to",
+    hint: "Back to the start page",
+    shortcut: ["G", "H"],
+    icon: icon("M4 11 12 4l8 7M6 10v10h12V10"),
+  },
+  {
+    id: "components",
+    label: "Components",
+    group: "Go to",
+    keywords: ["library", "browse"],
+    shortcut: ["G", "C"],
+    icon: icon("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"),
+  },
+  {
+    id: "templates",
+    label: "Templates",
+    group: "Go to",
+    hint: "Whole pages built from sections",
+    icon: icon("M4 4h16v6H4zM4 14h7v6H4zM15 14h5v6h-5z"),
+  },
+  {
+    id: "changelog",
+    label: "Changelog",
+    group: "Go to",
+    keywords: ["releases", "news"],
+    icon: icon("M6 4h12v16H6zM9 8h6M9 12h6M9 16h3"),
+  },
+  {
+    id: "theme",
+    label: "Change theme",
+    group: "Actions",
+    hint: "Dark, light or system",
+    keywords: ["appearance", "mode"],
+    icon: icon("M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"),
     items: [
-      { id: 'dark', label: 'Dark', group: 'Theme' },
-      { id: 'light', label: 'Light', group: 'Theme' },
-      { id: 'system', label: 'Match my system', group: 'Theme', keywords: ['auto', 'os'] },
+      { id: "dark", label: "Dark", group: "Theme" },
+      { id: "light", label: "Light", group: "Theme" },
+      {
+        id: "system",
+        label: "Match my system",
+        group: "Theme",
+        keywords: ["auto", "os"],
+      },
     ],
   },
-  { id: 'copy', label: 'Copy install command', group: 'Actions', keywords: ['shadcn', 'npx'], shortcut: ['⇧', 'C'], icon: icon('M9 9h11v11H9zM5 15V4h11') },
-  { id: 'invite', label: 'Invite a teammate', group: 'Actions', hint: 'Sends an email invite', icon: icon('M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M16 11h6') },
-  { id: 'export', label: 'Export as ZIP', group: 'Actions', disabled: true, hint: 'Available on the Team plan', icon: icon('M12 3v12m0 0 4-4m-4 4-4-4M4 19h16') },
-  { id: 'shortcuts', label: 'Keyboard shortcuts', group: 'Help', keywords: ['keys', 'hotkeys'], shortcut: ['?'], icon: icon('M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8') },
-  { id: 'support', label: 'Contact support', group: 'Help', hint: 'We reply within a day', icon: icon('M4 5h16v11H8l-4 4z') },
+  {
+    id: "copy",
+    label: "Copy install command",
+    group: "Actions",
+    keywords: ["shadcn", "npx"],
+    shortcut: ["⇧", "C"],
+    icon: icon("M9 9h11v11H9zM5 15V4h11"),
+  },
+  {
+    id: "invite",
+    label: "Invite a teammate",
+    group: "Actions",
+    hint: "Sends an email invite",
+    icon: icon(
+      "M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M16 11h6",
+    ),
+  },
+  {
+    id: "export",
+    label: "Export as ZIP",
+    group: "Actions",
+    disabled: true,
+    hint: "Available on the Team plan",
+    icon: icon("M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"),
+  },
+  {
+    id: "shortcuts",
+    label: "Keyboard shortcuts",
+    group: "Help",
+    keywords: ["keys", "hotkeys"],
+    shortcut: ["?"],
+    icon: icon("M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8"),
+  },
+  {
+    id: "support",
+    label: "Contact support",
+    group: "Help",
+    hint: "We reply within a day",
+    icon: icon("M4 5h16v11H8l-4 4z"),
+  },
 ];
 
 /** Subsequence match: consecutive letters and word starts score higher. */
-function fuzzy(query: string, text: string): { score: number; marks: number[] } | null {
+function fuzzy(
+  query: string,
+  text: string,
+): { score: number; marks: number[] } | null {
   const q = query.toLowerCase();
   const t = text.toLowerCase();
   const marks: number[] = [];
   let score = 0;
   let from = 0;
   for (const ch of q) {
-    if (ch === ' ') continue;
+    if (ch === " ") continue;
     const at = t.indexOf(ch, from);
     if (at < 0) return null;
-    const start = at === 0 || /[\s\-_/.]/.test(t[at - 1] ?? '');
-    score += 1 + (marks.length && marks[marks.length - 1] === at - 1 ? 4 : 0) + (start ? 3 : 0) - Math.min(at - from, 6) * 0.15;
+    const start = at === 0 || /[\s\-_/.]/.test(t[at - 1] ?? "");
+    score +=
+      1 +
+      (marks.length && marks[marks.length - 1] === at - 1 ? 4 : 0) +
+      (start ? 3 : 0) -
+      Math.min(at - from, 6) * 0.15;
     marks.push(at);
     from = at + 1;
   }
@@ -117,24 +216,41 @@ function search(list: CommandItem[], query: string): Match[] {
       found.push({ item, score: own.score + 10, marks: own.marks });
       continue;
     }
-    const extra = [item.hint ?? '', ...(item.keywords ?? [])].map((w) => fuzzy(q, w)).filter((m) => m !== null);
-    if (extra.length) found.push({ item, score: Math.max(...extra.map((m) => m.score)), marks: [] });
+    const extra = [item.hint ?? "", ...(item.keywords ?? [])]
+      .map((w) => fuzzy(q, w))
+      .filter((m) => m !== null);
+    if (extra.length)
+      found.push({
+        item,
+        score: Math.max(...extra.map((m) => m.score)),
+        marks: [],
+      });
   }
   return found.sort((a, b) => b.score - a.score);
 }
 
 const noop = () => () => {};
-const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const isMac = () =>
+  /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 function Highlight({ text, marks }: { text: string; marks: number[] }) {
   if (!marks.length) return <>{text}</>;
   const set = new Set(marks);
   const parts: ReactNode[] = [];
-  let run = '';
+  let run = "";
   let on = false;
   const flush = (key: number) => {
-    if (run) parts.push(on ? <span key={key} className="cg-cmdk__match">{run}</span> : run);
-    run = '';
+    if (run)
+      parts.push(
+        on ? (
+          <span key={key} className="cg-cmdk__match">
+            {run}
+          </span>
+        ) : (
+          run
+        ),
+      );
+    run = "";
   };
   for (let i = 0; i < text.length; i++) {
     if (set.has(i) !== on) {
@@ -147,6 +263,7 @@ function Highlight({ text, marks }: { text: string; marks: number[] }) {
   return <>{parts}</>;
 }
 
+/** @param {Record<string, any>} props */
 export default function CommandPalette({
   items = SAMPLE_COMMANDS,
   onSelect,
@@ -155,23 +272,25 @@ export default function CommandPalette({
   onOpenChange,
   inline = false,
   shortcut = true,
-  hotkey = 'k',
-  trigger = 'Search',
-  placeholder = 'Type a command or search…',
-  label = 'Command palette',
-  emptyText = 'No results',
+  hotkey = "k",
+  trigger = "Search",
+  placeholder = "Type a command or search…",
+  label = "Command palette",
+  emptyText = "No results",
   closeOnSelect = true,
-  theme = 'dark',
-  accent = '#E8552F',
-  decoration = 'default',
-  className = '',
+  theme = "dark",
+  accent = "#E8552F",
+  decoration = "default",
+  className = "",
 }: CommandPaletteProps) {
   const uid = useId();
   const [local, setLocal] = useState(defaultOpen);
   const visible = inline || (open ?? local);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [stack, setStack] = useState<CommandItem[]>([]);
   const [active, setActive] = useState(0);
+  // Which way the page transition slides: forward into a page, back out of one.
+  const [dir, setDir] = useState<"fwd" | "back">("fwd");
   // Mac shows ⌘, everything else Ctrl. The server and the first client render say Ctrl, so hydration matches.
   const mac = useSyncExternalStore(noop, isMac, () => false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -180,11 +299,14 @@ export default function CommandPalette({
   const markerRef = useRef<HTMLDivElement>(null);
   const visibleRef = useRef(visible);
 
-  const page = useMemo(() => (stack.length ? stack[stack.length - 1]!.items ?? [] : items), [stack, items]);
+  const page = useMemo(
+    () => (stack.length ? (stack[stack.length - 1]!.items ?? []) : items),
+    [stack, items],
+  );
   const groups = useMemo(() => {
     const out: { name: string; matches: Match[] }[] = [];
     for (const m of search(page, query)) {
-      const name = m.item.group ?? '';
+      const name = m.item.group ?? "";
       let g = out.find((x) => x.name === name);
       if (!g) out.push((g = { name, matches: [] }));
       g.matches.push(m);
@@ -195,12 +317,12 @@ export default function CommandPalette({
   const enabled = (i: number) => !!flat[i] && !flat[i]!.item.disabled;
   const firstEnabled = flat.findIndex((m) => !m.item.disabled);
   const current = enabled(active) ? active : firstEnabled;
-  const optionId = (i: number) => uid + '-o' + i;
-  const listId = uid + '-list';
+  const optionId = (i: number) => uid + "-o" + i;
+  const listId = uid + "-list";
 
   const change = (next: boolean) => {
     if (!next) {
-      setQuery('');
+      setQuery("");
       setStack([]);
     }
     if (open === undefined) setLocal(next);
@@ -223,7 +345,8 @@ export default function CommandPalette({
     inputRef.current?.focus();
     return () => {
       if (dialog.open) dialog.close();
-      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+      if (previous instanceof HTMLElement && previous.isConnected)
+        previous.focus();
     };
   }, [visible, inline]);
 
@@ -231,14 +354,21 @@ export default function CommandPalette({
   useEffect(() => {
     if (!shortcut) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.defaultPrevented || e.isComposing || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        !(e.metaKey || e.ctrlKey) ||
+        e.altKey ||
+        e.shiftKey
+      )
+        return;
       if (e.key.toLowerCase() !== hotkey.toLowerCase()) return;
       e.preventDefault();
       if (inline) inputRef.current?.focus();
       else changeRef.current(!visibleRef.current);
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [shortcut, hotkey, inline]);
   // Glide the marker to the active row. Runs when the row changes, never per frame.
   useLayoutEffect(() => {
@@ -246,20 +376,28 @@ export default function CommandPalette({
     const marker = markerRef.current;
     if (!scroller || !marker) return;
     const place = () => {
-      const row = current >= 0 ? scroller.querySelector<HTMLElement>('[data-index="' + current + '"]') : null;
+      const row =
+        current >= 0
+          ? scroller.querySelector<HTMLElement>(
+              '[data-index="' + current + '"]',
+            )
+          : null;
       if (!row) {
-        marker.style.opacity = '0';
+        marker.style.opacity = "0";
         return;
       }
-      const top = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-      const jump = marker.style.opacity !== '1';
-      if (jump) marker.style.transition = 'none';
-      marker.style.transform = 'translateY(' + top + 'px)';
-      marker.style.height = row.offsetHeight + 'px';
-      marker.style.opacity = '1';
+      const top =
+        row.getBoundingClientRect().top -
+        scroller.getBoundingClientRect().top +
+        scroller.scrollTop;
+      const jump = marker.style.opacity !== "1";
+      if (jump) marker.style.transition = "none";
+      marker.style.transform = "translateY(" + top + "px)";
+      marker.style.height = row.offsetHeight + "px";
+      marker.style.opacity = "1";
       if (jump) {
         void marker.offsetHeight;
-        marker.style.transition = '';
+        marker.style.transition = "";
       }
     };
     place();
@@ -270,11 +408,20 @@ export default function CommandPalette({
 
   const reveal = (i: number) => {
     const scroller = scrollerRef.current;
-    const row = scroller?.querySelector<HTMLElement>('[data-index="' + i + '"]');
+    const row = scroller?.querySelector<HTMLElement>(
+      '[data-index="' + i + '"]',
+    );
     if (!scroller || !row) return;
-    const top = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    const top =
+      row.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top +
+      scroller.scrollTop;
     if (top < scroller.scrollTop) scroller.scrollTop = top - 8;
-    else if (top + row.offsetHeight > scroller.scrollTop + scroller.clientHeight) scroller.scrollTop = top + row.offsetHeight - scroller.clientHeight + 8;
+    else if (
+      top + row.offsetHeight >
+      scroller.scrollTop + scroller.clientHeight
+    )
+      scroller.scrollTop = top + row.offsetHeight - scroller.clientHeight + 8;
   };
 
   const move = (step: number) => {
@@ -291,8 +438,9 @@ export default function CommandPalette({
   const choose = (item: CommandItem) => {
     if (item.disabled) return;
     if (item.items) {
+      setDir("fwd");
       setStack((s) => [...s, item]);
-      setQuery('');
+      setQuery("");
       setActive(0);
       inputRef.current?.focus();
       return;
@@ -301,66 +449,90 @@ export default function CommandPalette({
     onSelect?.(item);
     if (closeOnSelect && !inline) change(false);
     else {
-      setQuery('');
+      setQuery("");
       setStack([]);
     }
-    if (item.href && !item.onSelect && !onSelect) window.location.assign(item.href);
+    if (item.href && !item.onSelect && !onSelect)
+      window.location.assign(item.href);
   };
 
-  const back = () => {
-    setStack((s) => s.slice(0, -1));
-    setQuery('');
+  const goToDepth = (depth: number) => {
+    setDir("back");
+    setStack((s) => s.slice(0, depth));
+    setQuery("");
     setActive(0);
     inputRef.current?.focus();
   };
+  const back = () => goToDepth(stack.length - 1);
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      move(e.key === 'ArrowDown' ? 1 : -1);
-    } else if (e.key === 'Enter') {
+      move(e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "Enter") {
       const m = flat[current];
       if (m) {
         e.preventDefault();
         choose(m.item);
       }
-    } else if (e.key === 'Backspace' && !query && stack.length) {
+    } else if (e.key === "Backspace" && !query && stack.length) {
       e.preventDefault();
       back();
-    } else if (e.key === 'Escape' && (query || stack.length)) {
+    } else if (e.key === "Escape" && (query || stack.length)) {
       // Clear, then go back a page; with nothing left, Escape closes the dialog natively.
       e.preventDefault();
-      if (query) setQuery('');
+      if (query) setQuery("");
       else back();
     }
   };
 
   const count = flat.length;
-  const keys = (mac ? '⌘' : 'Ctrl') + ' ' + hotkey.toUpperCase();
-  const vars = { '--cmdk-accent-prop': accent } as CSSProperties;
+  const keys = (mac ? "⌘" : "Ctrl") + " " + hotkey.toUpperCase();
+  const vars = { "--cmdk-accent-prop": accent } as CSSProperties;
   const parent = stack[stack.length - 1];
 
   const panel = (
-    <div className={'cg-cmdk__panel' + (inline ? ' ' + className : '')} data-decoration={decoration} data-inline={inline || undefined}>
+    <div
+      className={"cg-cmdk__panel" + (inline ? " " + className : "")}
+      data-decoration={decoration}
+      data-inline={inline || undefined}
+    >
       <div className="cg-cmdk__head">
         <span className="cg-cmdk__search" aria-hidden="true">
-          {icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4')}
+          {icon("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4")}
         </span>
         {parent && (
-          <button type="button" className="cg-cmdk__crumb" onClick={back} aria-label={'Back from ' + parent.label}>
-            <span className="cg-cmdk__chip">
-              <span aria-hidden="true">‹ </span>
-              {parent.label}
-            </span>
-          </button>
+          <div className="cg-cmdk__crumbs">
+            {stack.length > 1 && (
+              <button
+                type="button"
+                className="cg-cmdk__crumb-root"
+                onClick={() => goToDepth(0)}
+                aria-label="Back to start"
+              >
+                <span aria-hidden="true">…</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="cg-cmdk__crumb"
+              onClick={back}
+              aria-label={"Back from " + parent.label}
+            >
+              <span className="cg-cmdk__chip">
+                <span aria-hidden="true">‹ </span>
+                {parent.label}
+              </span>
+            </button>
+          </div>
         )}
         <input
           ref={inputRef}
           className="cg-cmdk__input"
           type="text"
           role="combobox"
-          aria-label={parent ? label + ': ' + parent.label : label}
+          aria-label={parent ? label + ": " + parent.label : label}
           aria-expanded={count > 0}
           aria-controls={count > 0 ? listId : undefined}
           aria-autocomplete="list"
@@ -368,7 +540,9 @@ export default function CommandPalette({
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
-          placeholder={parent ? 'Search ' + parent.label.toLowerCase() + '…' : placeholder}
+          placeholder={
+            parent ? "Search " + parent.label.toLowerCase() + "…" : placeholder
+          }
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -378,79 +552,119 @@ export default function CommandPalette({
           onKeyDown={onKeyDown}
         />
         {!inline && (
-          <button type="button" className="cg-cmdk__esc" onClick={() => change(false)} aria-label="Close">
+          <button
+            type="button"
+            className="cg-cmdk__esc"
+            onClick={() => change(false)}
+            aria-label="Close"
+          >
             Esc
           </button>
         )}
       </div>
       <div ref={scrollerRef} className="cg-cmdk__scroller">
         <div ref={markerRef} className="cg-cmdk__marker" aria-hidden="true" />
-        {count > 0 ? (
-          <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className="cg-cmdk__list">
-            {groups.map((g, gi) => {
-              const head = uid + '-g' + gi;
-              return (
-                <div key={g.name || gi} role="group" aria-labelledby={g.name ? head : undefined} aria-label={g.name ? undefined : 'Results'} className="cg-cmdk__group">
-                  {g.name && (
-                    <div id={head} className="cg-cmdk__heading" aria-hidden="true">
-                      {g.name}
-                    </div>
-                  )}
-                  {g.matches.map((m) => {
-                    const i = flat.indexOf(m);
-                    return (
+        <div
+          key={stack.map((s) => s.id).join("/")}
+          data-dir={dir}
+          className="cg-cmdk__page"
+        >
+          {count > 0 ? (
+            <div
+              id={listId}
+              role="listbox"
+              aria-label={parent ? parent.label : label}
+              className="cg-cmdk__list"
+            >
+              {groups.map((g, gi) => {
+                const head = uid + "-g" + gi;
+                return (
+                  <div
+                    key={g.name || gi}
+                    role="group"
+                    aria-labelledby={g.name ? head : undefined}
+                    aria-label={g.name ? undefined : "Results"}
+                    className="cg-cmdk__group"
+                  >
+                    {g.name && (
                       <div
-                        key={m.item.id}
-                        id={optionId(i)}
-                        role="option"
-                        aria-selected={i === current}
-                        aria-disabled={m.item.disabled || undefined}
-                        data-index={i}
-                        className="cg-cmdk__option"
-                        onPointerMove={() => i !== current && enabled(i) && setActive(i)}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => choose(m.item)}
+                        id={head}
+                        className="cg-cmdk__heading"
+                        aria-hidden="true"
                       >
-                        {m.item.icon != null && (
-                          <span className="cg-cmdk__icon" aria-hidden="true">
-                            {m.item.icon}
-                          </span>
-                        )}
-                        <span className="cg-cmdk__text">
-                          <span className="cg-cmdk__label">
-                            <Highlight text={m.item.label} marks={m.marks} />
-                          </span>
-                          {m.item.hint && <span className="cg-cmdk__hint">{m.item.hint}</span>}
-                        </span>
-                        {m.item.shortcut && (
-                          <span className="cg-cmdk__keys">
-                            <span className="cg-cmdk__sr">{', shortcut ' + m.item.shortcut.join(' ')}</span>
-                            {m.item.shortcut.map((k, ki) => (
-                              <kbd key={ki} className="cg-cmdk__kbd" aria-hidden="true">
-                                {k}
-                              </kbd>
-                            ))}
-                          </span>
-                        )}
-                        {m.item.items && (
-                          <span className="cg-cmdk__more">
-                            <span className="cg-cmdk__sr">, opens more choices</span>
-                            <span aria-hidden="true">›</span>
-                          </span>
-                        )}
+                        {g.name}
                       </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="cg-cmdk__empty">
-            <strong>{emptyText}</strong>
-            {query && <span>for “{query}”</span>}
-          </div>
-        )}
+                    )}
+                    {g.matches.map((m) => {
+                      const i = flat.indexOf(m);
+                      return (
+                        <div
+                          key={m.item.id}
+                          id={optionId(i)}
+                          role="option"
+                          aria-selected={i === current}
+                          aria-disabled={m.item.disabled || undefined}
+                          data-index={i}
+                          className="cg-cmdk__option"
+                          onPointerMove={() =>
+                            i !== current && enabled(i) && setActive(i)
+                          }
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => choose(m.item)}
+                        >
+                          {m.item.icon != null && (
+                            <span className="cg-cmdk__icon" aria-hidden="true">
+                              {m.item.icon}
+                            </span>
+                          )}
+                          <span className="cg-cmdk__text">
+                            <span className="cg-cmdk__label">
+                              <Highlight text={m.item.label} marks={m.marks} />
+                            </span>
+                            {m.item.hint && (
+                              <span className="cg-cmdk__hint">
+                                {m.item.hint}
+                              </span>
+                            )}
+                          </span>
+                          {m.item.shortcut && (
+                            <span className="cg-cmdk__keys">
+                              <span className="cg-cmdk__sr">
+                                {", shortcut " + m.item.shortcut.join(" ")}
+                              </span>
+                              {m.item.shortcut.map((k, ki) => (
+                                <kbd
+                                  key={ki}
+                                  className="cg-cmdk__kbd"
+                                  aria-hidden="true"
+                                >
+                                  {k}
+                                </kbd>
+                              ))}
+                            </span>
+                          )}
+                          {m.item.items && (
+                            <span className="cg-cmdk__more">
+                              <span className="cg-cmdk__sr">
+                                , opens more choices
+                              </span>
+                              <span aria-hidden="true">›</span>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="cg-cmdk__empty">
+              <strong>{emptyText}</strong>
+              {query && <span>for “{query}”</span>}
+            </div>
+          )}
+        </div>
       </div>
       <div className="cg-cmdk__foot" aria-hidden="true">
         <span>
@@ -461,12 +675,19 @@ export default function CommandPalette({
           <kbd className="cg-cmdk__kbd">↵</kbd> open
         </span>
         <span>
-          <kbd className="cg-cmdk__kbd">Esc</kbd> {query || inline ? 'clear' : stack.length ? 'back' : 'close'}
+          <kbd className="cg-cmdk__kbd">Esc</kbd>{" "}
+          {query || inline ? "clear" : stack.length ? "back" : "close"}
         </span>
-        <span className="cg-cmdk__count">{count + (count === 1 ? ' result' : ' results')}</span>
+        <span className="cg-cmdk__count">
+          {count + (count === 1 ? " result" : " results")}
+        </span>
       </div>
       <div className="cg-cmdk__sr" role="status" aria-live="polite">
-        {query ? (count ? count + (count === 1 ? ' result' : ' results') : emptyText) : ''}
+        {query
+          ? count
+            ? count + (count === 1 ? " result" : " results")
+            : emptyText
+          : ""}
       </div>
     </div>
   );
@@ -482,11 +703,28 @@ export default function CommandPalette({
   return (
     <>
       {trigger != null && (
-        <button type="button" className={'cg-cmdk cg-cmdk__trigger ' + className} data-theme={theme} style={vars} aria-haspopup="dialog" aria-keyshortcuts={shortcut ? (mac ? 'Meta+' : 'Control+') + hotkey.toUpperCase() : undefined} onClick={() => change(true)}>
-          <span aria-hidden="true">{icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4')}</span>
+        <button
+          type="button"
+          className={"cg-cmdk cg-cmdk__trigger " + className}
+          data-theme={theme}
+          style={vars}
+          aria-haspopup="dialog"
+          aria-keyshortcuts={
+            shortcut
+              ? (mac ? "Meta+" : "Control+") + hotkey.toUpperCase()
+              : undefined
+          }
+          onClick={() => change(true)}
+        >
+          <span aria-hidden="true">
+            {icon("M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4")}
+          </span>
           <span className="cg-cmdk__trigger-label">{trigger}</span>
           {shortcut && (
-            <kbd className="cg-cmdk__kbd cg-cmdk__trigger-keys" aria-hidden="true">
+            <kbd
+              className="cg-cmdk__kbd cg-cmdk__trigger-keys"
+              aria-hidden="true"
+            >
               {keys}
             </kbd>
           )}
@@ -505,8 +743,12 @@ export default function CommandPalette({
           if (e.target === e.currentTarget) change(false);
         }}
         onKeyDown={(e) => {
-          if (e.key !== 'Tab') return;
-          const nodes = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button,input')).filter((el) => !el.matches(':disabled') && el.getClientRects().length);
+          if (e.key !== "Tab") return;
+          const nodes = Array.from(
+            e.currentTarget.querySelectorAll<HTMLElement>("button,input"),
+          ).filter(
+            (el) => !el.matches(":disabled") && el.getClientRects().length,
+          );
           const first = nodes[0];
           const last = nodes[nodes.length - 1];
           if (e.shiftKey && document.activeElement === first) {

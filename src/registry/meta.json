@@ -115,6 +115,8 @@
     { "slug": "typewriter", "name": "Typewriter", "file": "Typewriter", "category": "Text Animations", "isNew": true, "tagline": "Types a phrase, holds it, deletes it and types the next, with a blinking caret." },
     { "slug": "split-flap", "name": "Split Flap", "file": "SplitFlap", "category": "Text Animations", "isNew": true, "tagline": "An airport departure board. Each tile flips through the alphabet to land on its letter." },
     { "slug": "elastic-letters", "name": "Elastic Letters", "file": "ElasticLetters", "category": "Text Animations", "isNew": true, "tagline": "Every letter hangs on a spring. Push them with the cursor and they wobble back." },
+    { "slug": "card", "name": "Card", "file": "Card", "category": "Cards & UI", "isNew": true, "tagline": "A surface that groups related content, with a header, sections and a tinted footer." },
+    { "slug": "color-picker", "name": "Color Picker", "file": "ColorPicker", "category": "Cards & UI", "isNew": true, "tagline": "A saturation area, hue and alpha sliders, hex/rgb/hsl/oklch and presets." },
     { "slug": "spotlight-card", "name": "Spotlight Card", "file": "SpotlightCard", "category": "Cards & UI", "tagline": "A card with a soft glow and border light that follow your cursor." },
     { "slug": "tilt-card", "name": "Tilt Card", "file": "TiltCard", "category": "Cards & UI", "isNew": true, "tagline": "A 3D card that tilts toward the cursor with a moving glare." },
     { "slug": "border-beam", "name": "Border Beam", "file": "BorderBeam", "category": "Cards & UI", "isNew": true, "tagline": "A card whose border carries a travelling beam of light." },
