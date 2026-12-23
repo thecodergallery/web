@@ -57,11 +57,12 @@ It reads the shared `--cg-*` variables first, so a buyer's palette still wins.
 ## How parts are wired
 - The root element carries `data-mech="<slug>"`. Elements carry `data-m` with one or more part names: `key`, `slab`, `well`, `lever`, `knob`, `hatch`, `flap`, `seam`, `drop`, `gauge`, `fader`, `socket`, `cap`, `wheel`, `rail`, `lamp`, `grip`.
 - The same CSS works in all four flavours, because it reads `data-m` and real states (`aria-selected`, `aria-pressed`, `:checked`) instead of class names.
+- **New components:** leave `data-mech` off the root and nest every part rule under the component's own class, as `RelayBoard.css` does. The older rules match `[data-mech] [data-m]` anywhere on the page and would override yours.
 - `docs/mechanical-parts.css` is the reference copy of every part. A component contains only the parts it uses.
 - Changing numbers use the small `MechDrum` function that sits in the component file. It gives screen readers the plain text.
 
 ## Status
-All 119 components have the shared look, and all interactive ones have working parts.
+All 130 components have the shared look, and all interactive ones have working parts.
 
 Kept as ambient motion on purpose, because stepping them looked broken: aurora, liquid-gradient, silk-current, light-rays, flow-field, particle-field, wave-lines, contour-map, signal-map, kinetic-knot, and the effects elastic-letters, scramble-text, scroll-highlight, mask-reveal-text, proximity-type, magnet, click-spark, follow-cursor, tile-trail, zoom-reveal, card-stack, terminal.
 
