@@ -52,6 +52,7 @@ Sections stacked on a page must line up. Use these exact values and do not inven
 
 - Headings start 76px from the left at 1280px wide and 20px at 390px.
 - A full-bleed root without an inner wrapper uses `max(x, calc((100% - max) / 2 + x))` for its side padding.
+- Mechanical panels add this spacing only when they span the page. In a column or grid it is 0, so the parent sets the gaps. Setting `--cg-section-x` or `--cg-section-y` always wins.
 - Mechanical panels are 860px wide and centred. Narrow ones (quiz, weather) and the year heatmap keep their own width. Their title is an `h2` at 26px.
 - Heroes set their own headline size. Centred sections stay centred.
 - Every section has an `id` prop on its root.
