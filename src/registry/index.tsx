@@ -64,7 +64,6 @@ import DotMatrix from './components/DotMatrix.jsx';
 import ElasticLetters from './components/ElasticLetters.jsx';
 import ExpandingPanels from './components/ExpandingPanels.jsx';
 import FollowCursor from './components/FollowCursor.jsx';
-import GlyphField from './components/GlyphField.jsx';
 import GlyphHero from './components/GlyphHero.jsx';
 import GridBeams from './components/GridBeams.jsx';
 import LiquidGradient from './components/LiquidGradient.jsx';
@@ -4563,37 +4562,6 @@ const items = [
   <article className="card">Two</article>
   <article className="card">Three</article>
 </StackScroll>`,
-  },
-  'glyph-field': {
-    fullBleed: true,
-    defaults: { color: '#89ff96', chars: ' .:-=+*#%@', cellSize: 14, speed: 1, radius: 140, ripple: true },
-    controls: [
-      { prop: 'color', type: 'color', label: 'Glyph colour' },
-      { prop: 'chars', type: 'text', label: 'Characters (light to dense)' },
-      { prop: 'cellSize', type: 'range', label: 'Cell size (px)', min: 8, max: 32, step: 1 },
-      { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 3, step: 0.1 },
-      { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 0, max: 320, step: 10 },
-      { prop: 'ripple', type: 'toggle', label: 'Ripple on click' },
-    ],
-    props: [
-      ['color', 'string', "'currentColor'", 'Glyph colour. The default follows your text colour, so it works in light and dark mode.'],
-      ['chars', 'string', "' .:-=+*#%@'", 'The characters, from lightest to densest. A space leaves the cell empty.'],
-      ['cellSize', 'number', '14', 'Size of each character cell in px.'],
-      ['speed', 'number', '1', 'Wave speed multiplier. 0 holds still.'],
-      ['radius', 'number', '140', 'Cursor reach in px. 0 turns it off.'],
-      ['ripple', 'boolean', 'true', 'A click sends a ring rippling through the field.'],
-      kids(), common,
-    ],
-    preview: (v) => (
-      <GlyphField {...v} className="bg-[#091b1a]">{null}</GlyphField>
-    ),
-    usage: (v) => `import GlyphField from './GlyphField';
-
-<section style={{ height: 600, background: '#091b1a' }}>
-  <GlyphField${changed(v, {}, [], '    ')}>
-    <h1>Your hero</h1>
-  </GlyphField>
-</section>`,
   },
   'contour-map': {
     fullBleed: true,
