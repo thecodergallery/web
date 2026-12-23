@@ -7,21 +7,22 @@ import './ZoomReveal.css';
  * your content fills the screen. Clipped, not scaled, so text stays
  * sharp. Works with the page or any scrolling box. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function ZoomReveal({
   children,
   left = 'Look',
   right = 'closer.',
-  length = 2.5, // screens of scrolling the scene takes
-  startScale = 0.28, // size of the window at the start, 0–1
-  radius = 16, // corner radius at the start, px
-  scrollContainer, // optional ref to a scrolling element
+  length = 2.5,
+  startScale = 0.28,
+  radius = 16,
+  scrollContainer,
   id,
   className = '',
 }) {
   const outerRef = useRef(null);
   const stageRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ length, startScale, radius });
   const refresh = useRef(null);
   useEffect(() => {
     opts.current = { length, startScale, radius };
@@ -34,16 +35,19 @@ export default function ZoomReveal({
     const box = scrollContainer?.current ?? null;
     const target = box ?? window;
     let raf = 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const update = () => {
       raf = 0;
-      const { length, startScale, radius } = opts.current;
+      const { startScale, radius } = opts.current;
+      const length = still.matches ? 1 : opts.current.length;
       const vh = box ? box.clientHeight : window.innerHeight;
       const H = Math.max(1, vh * length);
       if (Math.abs(outer.offsetHeight - H) > 1) outer.style.height = `${H}px`;
       stage.style.height = `${vh}px`;
       const top = outer.getBoundingClientRect().top - (box ? box.getBoundingClientRect().top : 0);
-      const raw = Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
+      // Without motion the scene is simply open.
+      const raw = still.matches ? 1 : Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
       const p = raw * raw * (3 - 2 * raw); // ease in and out
       const s = startScale + (1 - startScale) * p;
       const W = stage.clientWidth;
@@ -59,6 +63,7 @@ export default function ZoomReveal({
     };
     update();
     refresh.current = queue;
+    still.addEventListener('change', queue);
     target.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     const ro = new ResizeObserver(queue);
@@ -66,6 +71,7 @@ export default function ZoomReveal({
     return () => {
       cancelAnimationFrame(raf);
       refresh.current = null;
+      still.removeEventListener('change', queue);
       target.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
       ro.disconnect();
@@ -78,11 +84,35 @@ export default function ZoomReveal({
   }, [length, startScale, radius]);
 
   return (
-    <div id={id} ref={outerRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`zoom-reveal ${className}`}>
+    <div
+      id={id}
+      ref={outerRef}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
+      className={`zoom-reveal ${className}`}
+    >
       <div ref={stageRef} className="zoom-reveal__stage">
         <div className="zoom-reveal__words" aria-hidden="true">
-          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="zoom-reveal__word zoom-reveal__word--left">{left}</span>
-          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="zoom-reveal__word zoom-reveal__word--right">{right}</span>
+          <span
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="zoom-reveal__word zoom-reveal__word--left"
+          >
+            {left}
+          </span>
+          <span
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="zoom-reveal__word zoom-reveal__word--right"
+          >
+            {right}
+          </span>
         </div>
         <span className="zoom-reveal__sr">{`${left} ${right}`}</span>
         <div className="zoom-reveal__window">{children}</div>

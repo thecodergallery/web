@@ -195,25 +195,21 @@ export default function VelocityMarquee({
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         color: 'var(--cg-fg, revert-layer)',
+        display: 'flex',
+        alignItems: 'center',
       }}
       className={`relative w-full ${className}`}
     >
       <div
         data-vm-window=""
-        className="overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
+        className="flex-1 min-w-0 overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
       >
         <div data-m="belt" ref={trackRef} className="flex w-max will-change-transform">
           {copy('a')}
           {copy('b')}
         </div>
       </div>
-      {showPause && (
-        <PauseButton
-          held={held}
-          onToggle={() => setHeld((h) => !h)}
-          style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', border: 0 }}
-        />
-      )}
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ margin: '0 8px' }} />}
       <style>{mech}</style>
     </div>
   );

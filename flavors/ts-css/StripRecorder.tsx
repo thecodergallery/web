@@ -117,6 +117,8 @@ export default function StripRecorder({
     onIndexChange?.(i);
   };
   const marks = [1, 0.75, 0.5, 0.25, 0].map((n) => low + (top - low) * n);
+  // As many decimals as the lines of the scale really need.
+  const places = [0, 1, 2].find((n) => marks.every((m) => Math.abs(m * 10 ** n - Math.round(m * 10 ** n)) < 1e-6)) ?? 3;
   return (
     <section id={id}
       className={`strip-recorder ${className}`}
@@ -181,7 +183,7 @@ export default function StripRecorder({
         <div className="sr-chart">
           <div className="sr-scale" aria-hidden="true">
             {marks.map((m) => (
-              <span key={m}>{print(m, top < 5 ? 1 : 0)}</span>
+              <span key={m}>{print(m, places)}</span>
             ))}
           </div>
           <div

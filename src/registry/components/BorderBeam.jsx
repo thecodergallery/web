@@ -14,6 +14,7 @@ export default function BorderBeam({
   borderWidth = 1.5,
   radius = 16,
   id,
+  paused = false,
   className = '',
 }) {
   return (
@@ -31,7 +32,12 @@ export default function BorderBeam({
         '--bb-radius': `${radius}px`,
       }}
     >
-      <span data-m="step" className="border-beam__spin" aria-hidden="true" />
+      <span
+        data-m="step"
+        className="border-beam__spin"
+        style={paused ? { animationPlayState: 'paused' } : undefined}
+        aria-hidden="true"
+      />
       <div className="border-beam__content">{children}</div>
     </div>
   );

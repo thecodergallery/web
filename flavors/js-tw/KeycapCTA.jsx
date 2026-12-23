@@ -1,7 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='keycap-cta'] {
   --m-a: var(--kc-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -57,6 +87,23 @@ const STYLES = `[data-keycap-cta]{--kc-bg:var(--cg-bg, #0b0b0c);--kc-fg:var(--cg
  * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function KeycapCTA({
   eyebrow = 'Ready when you are',
@@ -69,6 +116,7 @@ export default function KeycapCTA({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
   const chars = Array.from(String(word).toUpperCase());
   const letters = chars.filter((c) => c !== ' ');
@@ -80,9 +128,10 @@ export default function KeycapCTA({
   const [down, setDown] = useState(() => new Set());
   const [enter, setEnter] = useState(false);
   const [armed, setArmed] = useState(false);
-  const live = useRef({ chars, letters, armed, keyboard });
+  const [held, setHeld] = useState(false);
+  const live = useRef({ chars, letters, armed, keyboard, held });
   useEffect(() => {
-    live.current = { chars, letters, armed, keyboard };
+    live.current = { chars, letters, armed, keyboard, held };
   });
 
   const press = (i, on) =>
@@ -105,7 +154,7 @@ export default function KeycapCTA({
 
     // now and then a ripple runs along the keys
     const wave = () => {
-      if (!visible || still || performance.now() - touched < 6000) return;
+      if (!visible || still || live.current.held || performance.now() - touched < 6000) return;
       live.current.chars.forEach((c, i) => {
         if (c === ' ') return;
         timers.push(setTimeout(() => press(i, true), i * 85));
@@ -137,6 +186,11 @@ export default function KeycapCTA({
       }
       const k = e.key.length === 1 ? e.key.toUpperCase() : '';
       if (!k) return;
+      // The gap between the words may be typed too, and must not scroll the page away.
+      if (k === ' ') {
+        if (progress > 0 && free) e.preventDefault();
+        return;
+      }
       chars.forEach((c, i) => c === k && press(i, true));
       progress = k === letters[progress] ? progress + 1 : k === letters[0] ? 1 : 0;
       if (progress >= letters.length) {
@@ -177,6 +231,7 @@ export default function KeycapCTA({
       data-theme={theme}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        position: 'relative',
         '--kc-accent': `var(--cg-accent, ${accent})`,
         '--kc-units': units,
       }}
@@ -251,6 +306,13 @@ export default function KeycapCTA({
           </p>
         )}
       </div>
+      {showPause && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 16 }}
+        />
+      )}
       <style>{mech}</style>
     </section>
   );

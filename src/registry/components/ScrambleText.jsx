@@ -5,6 +5,7 @@ import './ScrambleText.css';
  * ScrambleText — text that decrypts itself, left to right, out of random
  * glyphs. Plays when it scrolls into view and/or on hover. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function ScrambleText({
   text = 'Decrypting the future',
   trigger = 'both', // 'view' | 'hover' | 'both'

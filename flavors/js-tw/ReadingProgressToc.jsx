@@ -183,7 +183,7 @@ const C = {
   root: 'group/rpt @container relative box-border block w-full min-w-0 isolate rounded-[16px] bg-[color:var(--rpt-bg)] text-[color:var(--rpt-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--rpt-accent:var(--cg-accent,var(--rpt-accent-prop,#ff5a1f))] [--rpt-focus:var(--cg-focus,var(--rpt-strong))] [--rpt-top:var(--rpt-top-prop,16px)] [--rpt-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--rpt-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--rpt-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--rpt-body:color-mix(in_srgb,var(--rpt-fg)_84%,var(--rpt-bg))] data-[theme=dark]:[--rpt-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--rpt-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--rpt-card:var(--cg-card,#232328)] data-[theme=dark]:[--rpt-strong:var(--rpt-accent)] data-[theme=dark]:[--rpt-on-strong:var(--cg-ink,#101011)] data-[theme=dark]:[--rpt-track:color-mix(in_srgb,var(--rpt-fg)_14%,var(--rpt-bg))] data-[theme=dark]:[--rpt-glow:color-mix(in_srgb,var(--rpt-accent)_22%,transparent)] data-[theme=dark]:[--rpt-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=light]:[--rpt-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--rpt-fg:var(--cg-fg,#101011)] data-[theme=light]:[--rpt-body:color-mix(in_srgb,var(--rpt-fg)_88%,var(--rpt-bg))] data-[theme=light]:[--rpt-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--rpt-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--rpt-card:var(--cg-card,#ffffff)] data-[theme=light]:[--rpt-strong:color-mix(in_srgb,var(--rpt-accent)_40%,var(--rpt-fg))] data-[theme=light]:[--rpt-on-strong:var(--cg-paper,#f4f4f5)] data-[theme=light]:[--rpt-track:color-mix(in_srgb,var(--rpt-fg)_12%,var(--rpt-bg))] data-[theme=light]:[--rpt-glow:color-mix(in_srgb,var(--rpt-accent)_26%,transparent)] data-[theme=light]:[--rpt-shadow:0_6px_0_rgb(0_0_0_/_0.32)]',
   deco: "absolute inset-0 -z-1 rounded-[inherit] overflow-hidden pointer-events-none forced-colors:hidden before:content-[''] before:absolute before:-top-[160px] before:-left-[120px] before:w-[520px] before:h-[420px] before:max-w-[120%] before:[background:radial-gradient(closest-side,var(--rpt-glow),transparent)] after:content-[''] after:absolute after:-right-[140px] after:-bottom-[160px] after:w-[420px] after:h-[360px] after:max-w-full after:[background:radial-gradient(closest-side,color-mix(in_srgb,var(--rpt-accent)_10%,transparent),transparent)]",
   layout:
-    'box-border block p-[clamp(16px,4cqi,56px)] @min-[760px]:grid @min-[760px]:grid-cols-[minmax(190px,260px)_minmax(0,1fr)] @min-[760px]:gap-[clamp(32px,5cqi,72px)] @min-[760px]:data-[empty]:grid-cols-[minmax(0,1fr)]',
+    'box-border block py-[var(--cg-section-y,clamp(16px,4cqi,56px))] px-[var(--cg-section-x,max(clamp(20px,5vw,56px),calc((100%-1128px)/2)))] @min-[760px]:grid @min-[760px]:grid-cols-[minmax(190px,260px)_minmax(0,1fr)] @min-[760px]:gap-[clamp(32px,5cqi,72px)] @min-[760px]:data-[empty]:grid-cols-[minmax(0,1fr)]',
   toc: 'group/toc sticky top-[var(--rpt-top)] z-[2] mt-0 mx-0 mb-7 @min-[760px]:self-start @min-[760px]:m-0',
   toggle:
     'relative box-border grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 w-full min-h-[60px] pt-2.5 pr-3.5 pb-[13px] pl-4 overflow-hidden border border-solid border-[color:color-mix(in_srgb,var(--rpt-fg)_22%,var(--rpt-card))] rounded-[16px] bg-[color:var(--rpt-card)] text-[color:var(--rpt-fg)] [box-shadow:var(--rpt-shadow)] [font:inherit] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--rpt-focus)] @min-[760px]:hidden forced-colors:border-[ButtonText]',
@@ -380,6 +380,19 @@ export default function ReadingProgressToc({
       height = r.height;
       viewH = box ? box.clientHeight : window.innerHeight;
     };
+    // The section under the reading line, 30% down the view. The page's end can stop before the last headings get there,
+    // so over the last view of scrolling the line moves down to the bottom.
+    const spot = () => {
+      const frame = box ? box.getBoundingClientRect().top : 0;
+      const scroller = box ?? document.documentElement;
+      const left = scroller.scrollHeight - viewH - pos();
+      const line = frame + viewH * (0.3 + 0.7 * Math.max(0, 1 - Math.max(0, left) / (viewH * 0.6)));
+      let at = 0;
+      parts.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= line) at = i;
+      });
+      return at;
+    };
     const write = () => {
       raf = 0;
       // 0 when the article top crosses 40% of the view, 1 when its end reaches the bottom of the view.
@@ -389,7 +402,8 @@ export default function ReadingProgressToc({
       lastP = p;
       root.style.setProperty('--rpt-p', p.toFixed(4));
       if (pctRef.current) pctRef.current.textContent = Math.round(p * 100) + '%';
-      if (p >= 0.999 && parts.length) pick(parts.length - 1);
+      // At the very end of a short last stretch the headings cannot reach the reading line: share out what is left.
+      if (parts.length) pick(spot());
     };
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(write);
@@ -411,9 +425,7 @@ export default function ReadingProgressToc({
       (entries) => {
         for (const e of entries) seen.set(e.target, e.isIntersecting);
         measure();
-        if (lastP >= 0.999 && parts.length) return pick(parts.length - 1);
-        const i = parts.findIndex((s) => seen.get(s));
-        if (i >= 0) pick(i);
+        if (parts.length) pick(spot());
       },
       { root: box, rootMargin: '-12% 0px -55% 0px', threshold: 0 },
     );

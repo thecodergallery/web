@@ -131,7 +131,7 @@ const styles = `.faq-stack {
   display: flex;
   align-items: center;
   gap: 9px;
-  font: 600 13px/1.4 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
+  font: 600 13px/1.4 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   margin-bottom: 20px;
 }
 .faq-stack__eyebrow:before,

@@ -252,7 +252,7 @@ function Card({ c, i, total, readLabel }) {
             {c.results.map((r, k) => (
               <div key={k} className="flex flex-col-reverse justify-end gap-[6px]">
                 <dt className="text-[color:var(--csh-muted)] [font-size:14px] leading-[1.4]">{r.label}</dt>
-                <dd className="m-0 [font-size:clamp(2rem,4.6cqi,3.2rem)] font-semibold tabular-nums leading-none tracking-[-0.05em] whitespace-nowrap">
+                <dd className="m-0 [font-size:clamp(1.75rem,3.4cqi,2.6rem)] font-semibold tabular-nums leading-none tracking-[-0.05em] whitespace-nowrap">
                   <MechDrum text={format(r, r.value)} />
                 </dd>
               </div>
@@ -380,6 +380,40 @@ export default function CaseStudyShowcase({
   id,
   className = '',
 }) {
+  const listRef = useRef(null);
+  // A card taller than the screen must not stick, or its lower part would never show.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !stack) return;
+    const cards = Array.from(list.children);
+    const fit = () =>
+      cards.forEach(
+        (card, i) => (card.style.position = card.offsetHeight + 48 + i * 14 > window.innerHeight ? 'relative' : ''),
+      );
+    fit();
+    const ro = new ResizeObserver(fit);
+    cards.forEach((card) => ro.observe(card));
+    window.addEventListener('resize', fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', fit);
+      cards.forEach((card) => (card.style.position = ''));
+    };
+  }, [stack, cases.length]);
+  // Keyboard focus inside a covered card brings that card back into view.
+  const uncover = (e) => {
+    const list = listRef.current;
+    const at = e.target.getBoundingClientRect();
+    const hit = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+    if (!list || !e.target.matches(':focus-visible') || !hit || e.target.contains(hit) || hit.contains(e.target))
+      return;
+    const cards = Array.from(list.children);
+    const i = cards.findIndex((card) => card.contains(e.target));
+    if (i < 0) return;
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    const before = cards.slice(0, i).reduce((sum, card) => sum + card.offsetHeight + gap, 0);
+    window.scrollBy({ top: list.getBoundingClientRect().top + before - 24 - i * 14, behavior: 'instant' });
+  };
   return (
     <section
       id={id}
@@ -433,7 +467,7 @@ export default function CaseStudyShowcase({
             )}
           </div>
         </header>
-        <div className="grid gap-[clamp(20px,3cqi,32px)]">
+        <div ref={listRef} onFocus={uncover} className="grid gap-[clamp(20px,3cqi,32px)]">
           {cases.map((c, i) => (
             <Card key={i} c={c} i={i} total={cases.length} readLabel={readLabel} />
           ))}

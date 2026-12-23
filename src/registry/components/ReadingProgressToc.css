@@ -76,7 +76,7 @@
 .cg-rpt__layout {
   box-sizing: border-box;
   display: block;
-  padding: clamp(16px, 4cqi, 56px);
+  padding: var(--cg-section-y, clamp(16px, 4cqi, 56px)) var(--cg-section-x, max(clamp(20px, 5vw, 56px), calc((100% - 1128px) / 2)));
 }
 
 /* Contents: narrow layout first (a folded bar that stays at the top) */

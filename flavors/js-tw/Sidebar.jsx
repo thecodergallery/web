@@ -163,11 +163,13 @@ export default function Sidebar({
     phone = mode === 'phone' || (mode === 'auto' && narrow),
     mini = rail && !phone,
     light = theme === 'light';
-  const line = light ? '#e5e5e5' : '#262626',
-    muted = light ? '#525252' : '#a3a3a3',
-    fg = light ? '#0a0a0a' : '#f5f5f5',
-    bg = light ? '#fff' : '#0a0a0a',
-    fill = light ? '#f2f2f2' : '#1c1c1c';
+  const line = `var(--cg-border, ${light ? '#e5e5e5' : '#262626'})`,
+    muted = `var(--cg-muted, ${light ? '#525252' : '#a3a3a3'})`,
+    fg = `var(--cg-fg, ${light ? '#0a0a0a' : '#f5f5f5'})`,
+    bg = `var(--cg-bg, ${light ? '#fff' : '#0a0a0a'})`,
+    fill = `color-mix(in oklab, ${bg}, ${fg} 8%)`,
+    tint = `var(--cg-accent, ${accent})`,
+    onTint = `var(--cg-on-accent, oklch(from ${tint} clamp(0, (0.64 - l) * 1000, 1) 0 0))`;
   const clamp = (v) => Math.max(222, Math.min(372, v));
   const actual = held && !phone ? size : mini ? 60 : clamp(size);
   useEffect(() => {
@@ -207,6 +209,21 @@ export default function Sidebar({
     document.addEventListener('pointerdown', outside);
     return () => document.removeEventListener('pointerdown', outside);
   }, []);
+  // Ctrl K works from anywhere on the page, unless something else already used it.
+  useEffect(() => {
+    if (!showSearch) return;
+    const quick = (e) => {
+      if (e.defaultPrevented || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return;
+      e.preventDefault();
+      show(true);
+      fold(false);
+      find(true);
+      popup('');
+      requestAnimationFrame(() => search.current?.focus());
+    };
+    window.addEventListener('keydown', quick);
+    return () => window.removeEventListener('keydown', quick);
+  }, [showSearch]);
   function dismiss() {
     popup('');
     peek('');
@@ -229,6 +246,7 @@ export default function Sidebar({
       requestAnimationFrame(() => menuButton.current?.focus());
     } else {
       fold(!rail);
+      requestAnimationFrame(() => toggle.current?.focus());
       onModeChange?.(rail ? 'open' : 'rail');
     }
   }
@@ -240,8 +258,8 @@ export default function Sidebar({
     height: 26,
     flexShrink: 0,
     borderRadius: 8,
-    background: accent,
-    color: '#fff',
+    background: tint,
+    color: onTint,
   };
   const row = (item) => {
     const children = item.pages ?? [],
@@ -300,8 +318,8 @@ export default function Sidebar({
                 padding: '0 3px',
                 textAlign: 'center',
                 borderRadius: 7,
-                background: small ? accent : line,
-                color: small ? 'white' : fg,
+                background: small ? tint : line,
+                color: small ? onTint : fg,
                 position: small ? 'absolute' : 'static',
                 right: 0,
                 top: 0,
@@ -419,13 +437,6 @@ export default function Sidebar({
             toggle.current?.focus();
           } else if (phone) collapse();
         }
-        if (showSearch && (e.metaKey || e.ctrlKey) && e.key === 'k') {
-          e.preventDefault();
-          show(true);
-          fold(false);
-          find(true);
-          popup('');
-        }
       }}
       onPointerDown={(e) => {
         if (!e.target.closest('[data-popup]')) popup('');
@@ -513,6 +524,7 @@ export default function Sidebar({
                       switchTo(w);
                       onWorkspaceChange?.(w);
                       dismiss();
+                      root.current?.querySelector('[aria-label="Switch workspace"]')?.focus();
                     }}
                   >
                     {w}
@@ -610,7 +622,10 @@ export default function Sidebar({
                       type="button"
                       key={p}
                       className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
-                      onClick={() => navigate(p)}
+                      onClick={() => {
+                        navigate(p);
+                        if (!phone) root.current?.querySelector('[aria-label="Account"]')?.focus();
+                      }}
                     >
                       {p}
                     </button>

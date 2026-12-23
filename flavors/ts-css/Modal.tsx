@@ -137,7 +137,7 @@ export default function Modal({
             {title}
           </strong>
           <button
-            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+            style={{ minWidth: 40, minHeight: 40, margin: '-6px -8px -6px 0', fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             type="button"
             aria-label="Close dialog"
             onClick={() => change(false)}

@@ -40,12 +40,18 @@ export default function SilkCurrent({
       target = 0,
       shift = 0;
     let visible = false;
+    // Light adds up to white on a pale base, so there the ribbons are laid on like ink.
+    let blend: GlobalCompositeOperation | '' = '';
     const draw = () => {
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = base;
       ctx.fillRect(0, 0, width, height);
-      ctx.globalCompositeOperation = 'lighter';
+      if (!blend) {
+        const [r = 0, g = 0, b = 0] = ctx.getImageData(0, 0, 1, 1).data;
+        blend = r * 0.3 + g * 0.59 + b * 0.11 > 150 ? 'multiply' : 'lighter';
+      }
+      ctx.globalCompositeOperation = blend;
       const glow = ctx.createRadialGradient(width * 0.53, height * 0.5, 0, width * 0.53, height * 0.5, width * 0.64);
       glow.addColorStop(0, inkColor);
       glow.addColorStop(1, base);

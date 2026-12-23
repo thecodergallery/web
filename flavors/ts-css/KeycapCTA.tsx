@@ -11,6 +11,8 @@ const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isCo
  * Dark or light theme, flat colours. Zero dependencies.
  */
 export interface KeycapCTAProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small label above the keys. */
   eyebrow?: string;
   /** Letters on the keys. Keys after a space use the accent colour. */
@@ -31,6 +33,17 @@ export interface KeycapCTAProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function KeycapCTA({
   eyebrow = 'Ready when you are',
   word = 'SHIP IT', // the keys; a space starts the accent word
@@ -42,6 +55,7 @@ export default function KeycapCTA({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: KeycapCTAProps) {
   const chars = Array.from(String(word).toUpperCase());
   const letters = chars.filter((c) => c !== ' ');
@@ -53,9 +67,10 @@ export default function KeycapCTA({
   const [down, setDown] = useState(() => new Set<number>());
   const [enter, setEnter] = useState(false);
   const [armed, setArmed] = useState(false);
-  const live = useRef({ chars, letters, armed, keyboard });
+  const [held, setHeld] = useState(false);
+  const live = useRef({ chars, letters, armed, keyboard, held });
   useEffect(() => {
-    live.current = { chars, letters, armed, keyboard };
+    live.current = { chars, letters, armed, keyboard, held };
   });
 
   const press = (i: number, on: boolean) =>
@@ -78,7 +93,7 @@ export default function KeycapCTA({
 
     // now and then a ripple runs along the keys
     const wave = () => {
-      if (!visible || still || performance.now() - touched < 6000) return;
+      if (!visible || still || live.current.held || performance.now() - touched < 6000) return;
       live.current.chars.forEach((c, i) => {
         if (c === ' ') return;
         timers.push(setTimeout(() => press(i, true), i * 85));
@@ -108,6 +123,11 @@ export default function KeycapCTA({
       }
       const k = e.key.length === 1 ? e.key.toUpperCase() : '';
       if (!k) return;
+      // The gap between the words may be typed too, and must not scroll the page away.
+      if (k === ' ') {
+        if (progress > 0 && free) e.preventDefault();
+        return;
+      }
       chars.forEach((c, i) => c === k && press(i, true));
       progress = k === letters[progress] ? progress + 1 : k === letters[0] ? 1 : 0;
       if (progress >= letters.length) {
@@ -143,7 +163,7 @@ export default function KeycapCTA({
       ref={rootRef}
       className={`keycap-cta ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', position: 'relative', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
     >
       <div className="keycap-cta__inner">
         {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="keycap-cta__eyebrow">{eyebrow}</span>}
@@ -181,6 +201,7 @@ export default function KeycapCTA({
           </p>
         )}
       </div>
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 16 }} />}
     </section>
   );
 }

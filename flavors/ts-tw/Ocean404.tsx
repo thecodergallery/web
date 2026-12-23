@@ -1,5 +1,38 @@
-import type { CSSProperties } from 'react';
-const styles = `.ocean-404 {
+import { useState, type CSSProperties } from 'react';
+const styles = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+.ocean-404[data-held] * {
+  animation-play-state: paused !important;
+}
+.ocean-404 {
   container-type: inline-size;
   --bg: var(--cg-bg, #f0f0ef);
   --fg: var(--cg-fg, #101011);
@@ -68,7 +101,7 @@ const styles = `.ocean-404 {
   transform: translateX(-4px);
 }
 .ocean-404 a:focus-visible {
-  outline: 3px solid var(--cg-focus, var(--a));
+  outline: 3px solid var(--cg-focus, var(--fg));
   outline-offset: 4px;
 }
 .ocean-404 .layout > div {
@@ -125,6 +158,8 @@ const styles = `.ocean-404 {
   translate: 0 3px;
 }`;
 export interface Ocean404Props {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   theme?: 'light' | 'dark';
   accent?: string;
   title?: string;
@@ -140,6 +175,17 @@ export interface Ocean404Props {
   id?: string;
   className?: string;
 }
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function Ocean404({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -154,14 +200,18 @@ export default function Ocean404({
   speed = 12,
   id,
   className = '',
+  showPause = true,
 }: Ocean404Props) {
+  const [held, setHeld] = useState(false);
   return (
     <section id={id}
       className={'ocean-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}
+      data-held={held || undefined}
       style={
         {
+          position: 'relative',
           '--a': 'var(--cg-accent,' + accent + ')',
           '--height': height + 'px',
           '--cycle': speed + 's',
@@ -237,6 +287,7 @@ export default function Ocean404({
           )}
         </div>
       </div>
+      {showPause && animate && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }} />}
     </section>
   );
 }

@@ -235,6 +235,19 @@ export default function ReadingProgressToc({
       height = r.height;
       viewH = box ? box.clientHeight : window.innerHeight;
     };
+    // The section under the reading line, 30% down the view. The page's end can stop before the last headings get there,
+    // so over the last view of scrolling the line moves down to the bottom.
+    const spot = () => {
+      const frame = box ? box.getBoundingClientRect().top : 0;
+      const scroller = box ?? document.documentElement;
+      const left = scroller.scrollHeight - viewH - pos();
+      const line = frame + viewH * (0.3 + 0.7 * Math.max(0, 1 - Math.max(0, left) / (viewH * 0.6)));
+      let at = 0;
+      parts.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= line) at = i;
+      });
+      return at;
+    };
     const write = () => {
       raf = 0;
       // 0 when the article top crosses 40% of the view, 1 when its end reaches the bottom of the view.
@@ -244,7 +257,8 @@ export default function ReadingProgressToc({
       lastP = p;
       root.style.setProperty('--rpt-p', p.toFixed(4));
       if (pctRef.current) pctRef.current.textContent = Math.round(p * 100) + '%';
-      if (p >= 0.999 && parts.length) pick(parts.length - 1);
+      // At the very end of a short last stretch the headings cannot reach the reading line: share out what is left.
+      if (parts.length) pick(spot());
     };
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(write);
@@ -266,9 +280,7 @@ export default function ReadingProgressToc({
       (entries) => {
         for (const e of entries) seen.set(e.target, e.isIntersecting);
         measure();
-        if (lastP >= 0.999 && parts.length) return pick(parts.length - 1);
-        const i = parts.findIndex((s) => seen.get(s));
-        if (i >= 0) pick(i);
+        if (parts.length) pick(spot());
       },
       { root: box, rootMargin: '-12% 0px -55% 0px', threshold: 0 },
     );

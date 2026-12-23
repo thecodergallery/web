@@ -129,6 +129,7 @@ export default function VideoHero({
   const videoRef = useRef<HTMLVideoElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
   const filmRef = useRef<HTMLVideoElement>(null);
+  const playerRef = useRef<HTMLDialogElement>(null);
   const [paused, setPaused] = useState(false);
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -171,11 +172,16 @@ export default function VideoHero({
     if (!film) return;
     const v = videoRef.current;
     v?.pause();
+    const opener = document.activeElement;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    const player = playerRef.current;
+    if (player && !player.open) player.showModal();
+    page.style.overflow = 'hidden';
     filmRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFilm(false);
-    window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('keydown', onKey);
+      page.style.overflow = before;
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
       if (v && !paused) v.play().catch(() => {});
     };
   }, [film, paused]);
@@ -276,14 +282,14 @@ export default function VideoHero({
       </div>
 
       {film && full && (
-        <div className="video-hero__player" role="dialog" aria-modal="true" aria-label={filmLabel} onClick={() => setFilm(false)}>
+        <dialog ref={playerRef} className="video-hero__player" aria-label={filmLabel} onClose={() => setFilm(false)} onClick={() => setFilm(false)}>
           <video ref={filmRef} className="video-hero__player-video" src={full} poster={poster || undefined} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} />
           <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="video-hero__close" onClick={() => setFilm(false)} aria-label="Close the film">
             <svg className="video-hero__close-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 6l12 12 M18 6L6 18" />
             </svg>
           </button>
-        </div>
+        </dialog>
       )}
     </section>
   );

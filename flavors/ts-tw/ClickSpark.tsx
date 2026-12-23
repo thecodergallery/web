@@ -110,10 +110,12 @@ export default function ClickSpark({
 
   const handleClick = (e: MouseEvent<HTMLDivElement>) => {
     const wrap = wrapRef.current;
-    if (!wrap) return;
+    if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = wrap.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    // A click from the keyboard has no pointer position: spark from the middle of the control.
+    const from = e.detail === 0 && e.target instanceof Element ? e.target.getBoundingClientRect() : null;
+    const x = (from ? from.left + from.width / 2 : e.clientX) - rect.left;
+    const y = (from ? from.top + from.height / 2 : e.clientY) - rect.top;
     place();
     const start = performance.now();
     for (let i = 0; i < sparkCount; i++) {

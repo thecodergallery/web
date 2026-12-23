@@ -66,7 +66,7 @@ export default function VideoHero({
   primaryHref = '#',
   secondaryLabel = 'See our projects',
   secondaryHref = '#',
-  images = /** @type {(string | {src:string, focus?:string})[]} */ ([]),
+  images = [],
   slideshow = false,
   interval = 5000,
   showControls = true,
@@ -91,6 +91,7 @@ export default function VideoHero({
   const videoRef = useRef(null);
   const ringRef = useRef(null);
   const filmRef = useRef(null);
+  const playerRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -112,6 +113,7 @@ export default function VideoHero({
       const frame = requestAnimationFrame(() => setPaused(true));
       return () => cancelAnimationFrame(frame);
     }
+    return undefined;
   }, []);
 
   // the ring around the pause button follows the video
@@ -132,11 +134,16 @@ export default function VideoHero({
     if (!film) return;
     const v = videoRef.current;
     v?.pause();
+    const opener = document.activeElement;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    const player = playerRef.current;
+    if (player && !player.open) player.showModal();
+    page.style.overflow = 'hidden';
     filmRef.current?.focus();
-    const onKey = (e) => e.key === 'Escape' && setFilm(false);
-    window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('keydown', onKey);
+      page.style.overflow = before;
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
       if (v && !paused) v.play().catch(() => {});
     };
   }, [film, paused]);
@@ -151,7 +158,8 @@ export default function VideoHero({
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="video-hero"
       className={`video-hero ${className}`}
       data-theme={theme}
@@ -316,11 +324,11 @@ export default function VideoHero({
       </div>
 
       {film && full && (
-        <div
+        <dialog
+          ref={playerRef}
           className="video-hero__player"
-          role="dialog"
-          aria-modal="true"
           aria-label={filmLabel}
+          onClose={() => setFilm(false)}
           onClick={() => setFilm(false)}
         >
           <video
@@ -345,7 +353,7 @@ export default function VideoHero({
               <path d="M6 6l12 12 M18 6L6 18" />
             </svg>
           </button>
-        </div>
+        </dialog>
       )}
     </section>
   );

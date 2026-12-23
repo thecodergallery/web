@@ -4,6 +4,7 @@
   vertical-align: bottom;
   overflow: hidden;
   padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
   transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 

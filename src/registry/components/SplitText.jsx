@@ -5,6 +5,7 @@ import './SplitText.css';
  * SplitText — reveals text letter-by-letter (or word-by-word)
  * when it scrolls into view. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function SplitText({
   text = 'Hello, CoderGallery!',
   splitBy = 'chars', // 'chars' | 'words'

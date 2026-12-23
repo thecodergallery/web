@@ -366,6 +366,11 @@ export default function MorphingDock({
               if (i === 2) mark(false);
               last.current = e.currentTarget;
               select(index === i ? -1 : i);
+              // Opened from the keyboard: go to the panel, which stands before the buttons.
+              if (e.detail === 0 && index !== i)
+                requestAnimationFrame(() =>
+                  content.current?.querySelector('textarea, input, a[href], button')?.focus(),
+                );
             }}
           >
             {i === index ? glyph(5) : item.icon}

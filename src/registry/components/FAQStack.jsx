@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
 import './FAQStack.css';
+
+// A reference drawer of staggered catalogue slips.
 /** @param {Record<string, any>} props */
 export default function FAQStack({
   eyebrow = 'The Bindery',
@@ -16,7 +18,7 @@ export default function FAQStack({
     {
       question: 'What should I send for an estimate?',
       answer:
-        'Send three photographs in daylight. Show us the cover, the open book and the damaged area beside a ruler. We\u2019ll reply within two working days.',
+        'Send three photographs in daylight. Show us the cover, the open book and the damaged area beside a ruler. We’ll reply within two working days.',
     },
     {
       question: 'How do I choose a bookcloth?',
@@ -26,7 +28,7 @@ export default function FAQStack({
     {
       question: 'Will you keep the handwritten notes?',
       answer:
-        'Always. We record inscriptions, pressed flowers and loose notes on arrival. Anything we can\u2019t safely reattach goes into an acid-free envelope.',
+        'Always. We record inscriptions, pressed flowers and loose notes on arrival. Anything we can’t safely reattach goes into an acid-free envelope.',
     },
     {
       question: 'How long does a repair take?',
@@ -46,11 +48,11 @@ export default function FAQStack({
   showImage = true,
   showContact = true,
   showIndex = true,
-  limit = void 0,
+  limit = undefined,
   id: anchor,
   className = '',
 }) {
-  if (limit !== void 0) items = items.slice(0, Math.max(1, limit));
+  if (limit !== undefined) items = items.slice(0, Math.max(1, limit));
   const id = useId();
   const [query, setQuery] = useState('');
   const matches = items.map((item) =>
@@ -60,7 +62,8 @@ export default function FAQStack({
   );
   const [open, setOpen] = useState(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}
@@ -128,7 +131,7 @@ export default function FAQStack({
                     <span className="fs-tab">{String(i + 1).padStart(2, '0')}</span>
                     {item.question}
                     <span data-m="cap" aria-hidden="true" className="fs-mark">
-                      {on ? '\u2212' : '+'}
+                      {on ? '−' : '+'}
                     </span>
                   </button>
                 </h3>
@@ -136,7 +139,7 @@ export default function FAQStack({
                   data-m="hatchx"
                   className="fs-answer"
                   role="region"
-                  inert={!on || void 0}
+                  inert={!on || undefined}
                   aria-labelledby={id + 'q' + i}
                   id={id + 'a' + i}
                 >

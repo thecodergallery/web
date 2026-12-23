@@ -72,6 +72,11 @@ const mech = `/* Pause button for content that moves by itself. */
     display: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  [data-mech='announcement-bar'] [data-cg-pause][data-cg-pause] {
+    display: inline-grid;
+  }
+}
 /* A closed bar keeps nothing in the tab order. */
 [data-mech='announcement-bar'][data-closed] > div {
   visibility: hidden;
@@ -294,7 +299,6 @@ export default function AnnouncementBar({
 
   useEffect(() => {
     if (messages.length < 2 || hold || held || closed) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setTimeout(() => setI((n) => (n + 1) % messages.length), interval);
     return () => clearTimeout(t);
   }, [i, hold, held, closed, interval, messages.length]);
@@ -314,7 +318,14 @@ export default function AnnouncementBar({
     };
   }, [endsAt]);
 
+  const root = useRef<HTMLDivElement>(null);
   const close = () => {
+    // Keyboard: carry on with the next control on the page.
+    if (document.activeElement?.matches(':focus-visible')) {
+      const stops = Array.from(document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex="0"]'));
+      const next = stops.find((el) => !root.current?.contains(el) && !!(root.current!.compareDocumentPosition(el) & 4) && el.offsetParent && !(el as HTMLButtonElement).disabled);
+      next?.focus({ preventScroll: true });
+    }
     setClosed(true);
     if (!storageKey) return;
     try {
@@ -333,7 +344,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div id={id} data-mech="announcement-bar"
+    <div ref={root} id={id} data-mech="announcement-bar"
       data-announcement-bar=""
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}
       data-theme={theme}

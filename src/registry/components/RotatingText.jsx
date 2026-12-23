@@ -51,6 +51,18 @@ export default function RotatingText({
         width,
       }}
     >
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {words.join(', ')}
+      </span>
       <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
         {word}
       </span>
@@ -62,19 +74,6 @@ export default function RotatingText({
         key={index}
         className="rotating-text__word"
       >
-        <span
-          style={{
-            position: 'absolute',
-            width: 1,
-            height: 1,
-            padding: 0,
-            overflow: 'hidden',
-            clipPath: 'inset(50%)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {word}
-        </span>
         {Array.from(word).map((ch, i) => (
           <span
             key={i}

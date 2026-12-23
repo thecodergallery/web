@@ -1,4 +1,21 @@
+import { useState } from 'react';
 import './EventHorizon404.css';
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 /** @param {Record<string, any>} props */
 export default function EventHorizon404({
@@ -15,13 +32,18 @@ export default function EventHorizon404({
   speed = 12,
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   return (
-    <section id={id}
+    <section
+      id={id}
       className={'event-horizon-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}
+      data-held={held || undefined}
       style={{
+        position: 'relative',
         '--a': 'var(--cg-accent,' + accent + ')',
         '--height': height + 'px',
         '--cycle': speed + 's',
@@ -55,14 +77,7 @@ export default function EventHorizon404({
               />
             ))}
             {Array.from({ length: 60 }, (_, i) => (
-              <circle
-                key={i}
-                cx="240"
-                cy="200"
-                r={73 + i * 1.4}
-                opacity={0.5 * Math.exp(-i / 11)}
-                strokeWidth="2"
-              />
+              <circle key={i} cx="240" cy="200" r={73 + i * 1.4} opacity={0.5 * Math.exp(-i / 11)} strokeWidth="2" />
             ))}
             <circle cx="240" cy="200" r="74" fill="#050506" strokeWidth="2" />
             {Array.from({ length: 22 }, (_, i) => (
@@ -71,6 +86,13 @@ export default function EventHorizon404({
           </g>
         </svg>
       </div>
+      {showPause && animate && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }}
+        />
+      )}
     </section>
   );
 }

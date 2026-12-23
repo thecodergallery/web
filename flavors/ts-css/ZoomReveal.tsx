@@ -50,16 +50,19 @@ export default function ZoomReveal({
     const box = scrollContainer?.current ?? null;
     const target: HTMLElement | Window = box ?? window;
     let raf = 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const update = () => {
       raf = 0;
-      const { length, startScale, radius } = opts.current;
+      const { startScale, radius } = opts.current;
+      const length = still.matches ? 1 : opts.current.length;
       const vh = box ? box.clientHeight : window.innerHeight;
       const H = Math.max(1, vh * length);
       if (Math.abs(outer.offsetHeight - H) > 1) outer.style.height = `${H}px`;
       stage.style.height = `${vh}px`;
       const top = outer.getBoundingClientRect().top - (box ? box.getBoundingClientRect().top : 0);
-      const raw = Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
+      // Without motion the scene is simply open.
+      const raw = still.matches ? 1 : Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
       const p = raw * raw * (3 - 2 * raw); // ease in and out
       const s = startScale + (1 - startScale) * p;
       const W = stage.clientWidth;
@@ -75,6 +78,7 @@ export default function ZoomReveal({
     };
     update();
     refresh.current = queue;
+    still.addEventListener('change', queue);
     target.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     const ro = new ResizeObserver(queue);
@@ -82,6 +86,7 @@ export default function ZoomReveal({
     return () => {
       cancelAnimationFrame(raf);
       refresh.current = null;
+      still.removeEventListener('change', queue);
       target.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
       ro.disconnect();

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState } from 'react';
 import './SplitFlap.css';
 
 const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:!?-&/';
@@ -55,6 +55,23 @@ function Flap({ target, stepMs }) {
  * Font size sets the tile size. Zero dependencies.
  */
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function SplitFlap({
   words = ['DEPARTING', 'ON TIME', 'BOARDING'],
@@ -63,28 +80,34 @@ export default function SplitFlap({
   length = 0,
   tileColor,
   textColor,
+  paused = false,
   className = '',
+  showPause = true,
 }) {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
+  const [seen, setSeen] = useState(false);
+  if (active && !seen) setSeen(true);
   const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(false);
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const list = words.length ? words.map((w) => String(w).toUpperCase()) : [''];
   const size = length || Math.max(...list.map((w) => w.length));
   const word = list[index % list.length];
-  const shown = (active ? word : '').padEnd(size, ' ').slice(0, size);
+  const shown = (seen ? word : '').padEnd(size, ' ').slice(0, size);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setActive(true), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { threshold: 0.3 });
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!active || list.length < 2) return undefined;
+    if (!active || held || paused || reduced || list.length < 2) return undefined;
     // the longest a tile can take to land, plus the hold
     const id = setTimeout(() => setIndex((i) => (i + 1) % list.length), CHARSET.length * stepMs + interval);
     return () => clearTimeout(id);
-  }, [active, index, list.length, stepMs, interval]);
+  }, [active, held, paused, reduced, index, list.length, stepMs, interval]);
 
   return (
     <span
@@ -98,14 +121,27 @@ export default function SplitFlap({
         '--sf-step': `${stepMs}ms`,
       }}
     >
-      <span className="split-flap__sr" aria-live="polite">
-        {word}
-      </span>
+      <span className="split-flap__sr">{list.join(', ')}</span>
       <span className="split-flap__board" aria-hidden="true">
         {Array.from(shown).map((c, i) => (
           <Flap key={i} target={c} stepMs={stepMs} />
         ))}
       </span>
+      {showPause && !paused && !reduced && list.length > 1 && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ marginLeft: 12, verticalAlign: 'middle' }}
+        />
+      )}
     </span>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

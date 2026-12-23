@@ -24,6 +24,7 @@ export default function SpotlightCard({ children, spotlightColor, size = 380, id
       data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}
+      onPointerDown={handleMove}
       className={`spotlight-card ${className}`}
       {...rest}
       style={{

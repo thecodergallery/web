@@ -78,6 +78,8 @@ export default function TactileKeys({
     if (!keyboard) return undefined;
     const set = (i: number, on: boolean) => setDown((s) => toggle(s, i, on));
     const onDown = (e: KeyboardEvent) => {
+      // A focused key answers Enter and Space itself.
+      if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element && e.target.closest('button, a')) return;
       if (e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       const { list, onPress } = live.current;
       list.forEach((k, i) => {
@@ -106,9 +108,10 @@ export default function TactileKeys({
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
+        rowGap: gap + depth,
         '--tk-color': color ?? 'var(--cg-card, #f4f4f5)',
         '--tk-text': textColor ?? 'var(--cg-fg, #101011)',
-        '--tk-side': sideColor || `color-mix(in srgb, ${color} 68%, #000)`,
+        '--tk-side': sideColor || 'color-mix(in srgb, var(--tk-color) 68%, #000)',
       } as CSSProperties}
     >
       <style>{STYLES}</style>

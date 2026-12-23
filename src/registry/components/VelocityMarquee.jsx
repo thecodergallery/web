@@ -111,6 +111,8 @@ export default function VelocityMarquee({
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         color: 'var(--cg-fg, revert-layer)',
+        display: 'flex',
+        alignItems: 'center',
       }}
       className={`velocity-marquee ${className}`}
     >
@@ -120,13 +122,7 @@ export default function VelocityMarquee({
           {copy('b')}
         </div>
       </div>
-      {showPause && (
-        <PauseButton
-          held={held}
-          onToggle={() => setHeld((h) => !h)}
-          style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', border: 0 }}
-        />
-      )}
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ margin: '0 8px' }} />}
     </div>
   );
 }

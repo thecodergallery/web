@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FocusEvent } from 'react';
 import './CaseStudyShowcase.css';
 
 // The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
@@ -266,6 +266,36 @@ export default function CaseStudyShowcase({
   id,
   className = '',
 }: CaseStudyShowcaseProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  // A card taller than the screen must not stick, or its lower part would never show.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !stack) return;
+    const cards = Array.from(list.children) as HTMLElement[];
+    const fit = () => cards.forEach((card, i) => (card.style.position = card.offsetHeight + 48 + i * 14 > window.innerHeight ? 'relative' : ''));
+    fit();
+    const ro = new ResizeObserver(fit);
+    cards.forEach((card) => ro.observe(card));
+    window.addEventListener('resize', fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', fit);
+      cards.forEach((card) => (card.style.position = ''));
+    };
+  }, [stack, cases.length]);
+  // Keyboard focus inside a covered card brings that card back into view.
+  const uncover = (e: FocusEvent<HTMLDivElement>) => {
+    const list = listRef.current;
+    const at = e.target.getBoundingClientRect();
+    const hit = document.elementFromPoint(at.left + at.width / 2, at.top + at.height / 2);
+    if (!list || !e.target.matches(':focus-visible') || !hit || e.target.contains(hit) || hit.contains(e.target)) return;
+    const cards = Array.from(list.children) as HTMLElement[];
+    const i = cards.findIndex((card) => card.contains(e.target));
+    if (i < 0) return;
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    const before = cards.slice(0, i).reduce((sum, card) => sum + card.offsetHeight + gap, 0);
+    window.scrollBy({ top: list.getBoundingClientRect().top + before - 24 - i * 14, behavior: 'instant' });
+  };
   return (
     <section id={id} data-mech="case-study-showcase" className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="case-showcase__inner">
@@ -284,7 +314,7 @@ export default function CaseStudyShowcase({
             )}
           </div>
         </header>
-        <div className="case-showcase__list">
+        <div ref={listRef} onFocus={uncover} className="case-showcase__list">
           {cases.map((c, i) => (
             <Card key={i} c={c} i={i} total={cases.length} readLabel={readLabel} />
           ))}

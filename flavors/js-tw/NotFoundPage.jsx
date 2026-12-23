@@ -1,7 +1,40 @@
-import { useRef } from 'react';
+import { useState, useRef } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+[data-mech='not-found-page'][data-held] * {
+  animation-play-state: paused !important;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='not-found-page'] {
   --m-a: var(--nf-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -118,6 +151,23 @@ const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #0b0b0c);--nf-fg:var(
  * dependencies.
  */
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function NotFoundPage({
   code = '404',
@@ -144,7 +194,9 @@ export default function NotFoundPage({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   const rootRef = useRef(null);
   const [a, , b] = code.split('');
 
@@ -171,6 +223,7 @@ export default function NotFoundPage({
     <section
       id={id}
       data-mech="not-found-page"
+      data-held={held || undefined}
       ref={rootRef}
       data-not-found-page=""
       className={`[container-type:inline-size] flex items-center bg-[var(--nf-bg)] text-[color:var(--nf-fg)] overflow-hidden ${className}`}
@@ -342,6 +395,13 @@ export default function NotFoundPage({
           </nav>
         )}
       </div>
+      {showPause && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }}
+        />
+      )}
       <style>{mech}</style>
     </section>
   );

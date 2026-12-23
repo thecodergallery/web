@@ -75,7 +75,8 @@ export default function SpotlightCard({
     <div id={id} data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}
-      className={`group relative isolate overflow-hidden rounded-[16px] border border-white/[0.08] bg-[color:var(--cg-card,#232328)] p-7 ${className}`}
+      onPointerDown={handleMove}
+      className={`group relative isolate overflow-hidden rounded-[16px] border border-[color:var(--cg-border,rgb(255_255_255_/_0.08))] bg-[color:var(--cg-card,#232328)] p-7 ${className}`}
       {...rest}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--spot-x': '50%', '--spot-y': '50%', ...style, '--spot-color': spotlightColor ?? 'color-mix(in srgb, var(--cg-accent, #ff5a1f) 22%, transparent)', '--spot-size': `${size}px` } as CSSProperties}
     >

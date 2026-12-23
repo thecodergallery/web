@@ -286,7 +286,7 @@
   gap: 4px;
   box-sizing: border-box;
   width: max-content;
-  max-width: min(240px, calc(50% - 14px));
+  max-width: min(240px, calc(100% - 28px));
   padding: 7px 10px;
   border: 1px solid var(--chrev-border);
   border-radius: 10px;
@@ -309,7 +309,7 @@
 }
 .cg-chrev__tip-name {
   color: var(--chrev-muted);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 .cg-chrev__tip-value {
   font-weight: 600;

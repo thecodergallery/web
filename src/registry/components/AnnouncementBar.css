@@ -352,3 +352,8 @@
   visibility: hidden;
   transition: visibility 0s 0.45s;
 }
+@media (prefers-reduced-motion: reduce) {
+  [data-mech='announcement-bar'] [data-cg-pause][data-cg-pause] {
+    display: inline-grid;
+  }
+}

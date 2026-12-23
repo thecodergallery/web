@@ -1,4 +1,38 @@
-const styles = `.eclipse-404 {
+import { useState } from 'react';
+const styles = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+.eclipse-404[data-held] * {
+  animation-play-state: paused !important;
+}
+.eclipse-404 {
   container-type: inline-size;
   --bg: var(--cg-bg, #f0f0ef);
   --fg: var(--cg-fg, #101011);
@@ -67,7 +101,7 @@ const styles = `.eclipse-404 {
   transform: translateX(-4px);
 }
 .eclipse-404 a:focus-visible {
-  outline: 3px solid var(--cg-focus, var(--a));
+  outline: 3px solid var(--cg-focus, var(--fg));
   outline-offset: 4px;
 }
 .eclipse-404 .orb {
@@ -109,6 +143,23 @@ const styles = `.eclipse-404 {
   box-shadow: 0 1px 0 color-mix(in oklab, var(--a), #000 48%);
   translate: 0 3px;
 }`;
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function Eclipse404({
   theme = 'dark',
@@ -124,14 +175,18 @@ export default function Eclipse404({
   speed = 12,
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   return (
     <section
       id={id}
       className={'eclipse-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}
+      data-held={held || undefined}
       style={{
+        position: 'relative',
         '--a': 'var(--cg-accent,' + accent + ')',
         '--height': height + 'px',
         '--cycle': speed + 's',
@@ -180,6 +235,13 @@ export default function Eclipse404({
           )}
         </div>
       </div>
+      {showPause && animate && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }}
+        />
+      )}
     </section>
   );
 }

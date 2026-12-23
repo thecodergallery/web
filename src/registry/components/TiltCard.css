@@ -4,6 +4,8 @@
 }
 
 .tilt-card {
+  box-sizing: border-box;
+  height: 100%;
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   --tilt-scale: 1;

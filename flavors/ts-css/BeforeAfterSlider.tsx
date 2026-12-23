@@ -106,6 +106,7 @@ export default function BeforeAfterSlider({
 }: BeforeAfterSliderProps) {
   const frame = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
+  const finger = useRef<{ x: number; y: number } | null>(null);
   const [pos, setPos] = useState(clamp(start));
   const [dragging, setDragging] = useState(false);
 
@@ -154,14 +155,28 @@ export default function BeforeAfterSlider({
   };
   const down = (e: PointerEvent<HTMLDivElement>) => {
     touched.current = true;
+    // A finger may be about to scroll the page: wait until it moves sideways, or taps.
+    if (e.pointerType === 'touch') {
+      finger.current = { x: e.clientX, y: e.clientY };
+      return;
+    }
     setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     moveTo(e.clientX);
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
-    if (dragging) moveTo(e.clientX);
+    if (finger.current !== null && Math.abs(e.clientX - finger.current.x) > 6) {
+      finger.current = null;
+      setDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+      moveTo(e.clientX);
+    } else if (dragging) moveTo(e.clientX);
   };
-  const up = () => setDragging(false);
+  const up = (e: PointerEvent<HTMLDivElement>) => {
+    if (finger.current && e.type === 'pointerup' && Math.abs(e.clientY - finger.current.y) < 6) moveTo(e.clientX);
+    finger.current = null;
+    setDragging(false);
+  };
   const key = (e: KeyboardEvent<HTMLButtonElement>) => {
     const steps: Record<string, number> = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20 };
     let next: number | null = null;

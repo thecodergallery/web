@@ -116,6 +116,7 @@ export default function ToastStack({
   const timedKey = visible.map((t) => t.id + '\u0000' + (timed(t) ? (t.duration ?? duration) : 0)).join('\u0001');
 
   const regionRef = useRef(null);
+  const cameFrom = useRef(null);
   const listRef = useRef(null);
   const triggerRef = useRef(null);
   const politeRef = useRef(null);
@@ -205,7 +206,7 @@ export default function ToastStack({
         target.focus();
         pendingFocus.current = null;
       } else if (!id) {
-        (triggerRef.current ?? regionRef.current)?.focus();
+        (triggerRef.current ?? (cameFrom.current?.isConnected ? cameFrom.current : regionRef.current))?.focus();
         pendingFocus.current = null;
       }
     }
@@ -394,7 +395,11 @@ export default function ToastStack({
         data-x={x}
         onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(true)}
         onPointerLeave={(e) => e.pointerType !== 'touch' && setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(e) => {
+          if (e.relatedTarget instanceof HTMLElement && !e.currentTarget.contains(e.relatedTarget))
+            cameFrom.current = e.relatedTarget;
+          setFocused(true);
+        }}
         onBlur={(e) => {
           if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setFocused(false);
         }}

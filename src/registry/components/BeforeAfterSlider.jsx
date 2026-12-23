@@ -91,6 +91,7 @@ export default function BeforeAfterSlider({
 }) {
   const frame = useRef(null);
   const touched = useRef(false);
+  const finger = useRef(null);
   const [pos, setPos] = useState(clamp(start));
   const [dragging, setDragging] = useState(false);
 
@@ -139,14 +140,28 @@ export default function BeforeAfterSlider({
   };
   const down = (e) => {
     touched.current = true;
+    // A finger may be about to scroll the page: wait until it moves sideways, or taps.
+    if (e.pointerType === 'touch') {
+      finger.current = { x: e.clientX, y: e.clientY };
+      return;
+    }
     setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     moveTo(e.clientX);
   };
   const move = (e) => {
-    if (dragging) moveTo(e.clientX);
+    if (finger.current !== null && Math.abs(e.clientX - finger.current.x) > 6) {
+      finger.current = null;
+      setDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+      moveTo(e.clientX);
+    } else if (dragging) moveTo(e.clientX);
   };
-  const up = () => setDragging(false);
+  const up = (e) => {
+    if (finger.current && e.type === 'pointerup' && Math.abs(e.clientY - finger.current.y) < 6) moveTo(e.clientX);
+    finger.current = null;
+    setDragging(false);
+  };
   const key = (e) => {
     const steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20 };
     let next = null;
@@ -160,7 +175,8 @@ export default function BeforeAfterSlider({
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="before-after-slider"
       className={`before-after ${className}`}
       data-theme={theme}
