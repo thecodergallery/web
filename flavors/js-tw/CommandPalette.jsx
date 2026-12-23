@@ -25,8 +25,11 @@ const C = {
     'mx-auto [transition:opacity_.22s_ease,transform_.32s_cubic-bezier(.2,.9,.2,1)] starting:opacity-0 starting:[transform:translateY(-10px)_scale(.985)] motion-reduce:[transition:none]',
   head: "relative flex items-center gap-2.5 min-h-16 pr-3 pl-[18px] border-b border-[color:var(--cmdk-border)] after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-px after:h-0.5 after:bg-[color:var(--cmdk-accent)] after:[transform:scaleX(0)] after:origin-left after:[transition:transform_.45s_cubic-bezier(.2,.9,.2,1)] focus-within:after:[transform:scaleX(1)] motion-reduce:after:[transition:none] forced-colors:after:bg-[Highlight] @max-[440px]:pl-3.5",
   search: 'grid flex-none text-[color:var(--cmdk-muted)]',
+  crumbs: 'flex-none flex items-center gap-1 max-w-[46%] min-w-0',
+  crumbRoot:
+    'flex-none inline-grid place-items-center size-7 rounded-full bg-transparent text-[color:var(--cmdk-muted)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease] hover:text-[color:var(--cmdk-fg)] hover:bg-[color:var(--cmdk-soft)] motion-reduce:[transition:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]',
   crumb:
-    'flex-none inline-flex items-center min-h-11 max-w-[40%] p-0 border-0 rounded-[10px] bg-transparent [font-family:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]',
+    'flex-none inline-flex items-center min-h-11 min-w-0 p-0 border-0 rounded-[10px] bg-transparent [font-family:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cmdk-focus)]',
   chip: 'block py-[7px] px-2.5 rounded-lg bg-[color:var(--cmdk-accent)] text-[color:var(--cmdk-ink)] text-[13px] font-semibold leading-[1.2] whitespace-nowrap overflow-hidden text-ellipsis forced-colors:border forced-colors:border-[ButtonText]',
   input:
     'flex-1 min-w-0 min-h-11 p-0 border-0 outline-none bg-transparent text-[color:var(--cmdk-fg)] [font-family:var(--cg-font-display,inherit)] text-[19px] tracking-[-0.01em] placeholder:text-[color:var(--cmdk-muted)] placeholder:opacity-100',
@@ -34,6 +37,7 @@ const C = {
   scroller: 'relative flex-[1_1_auto] min-h-0 overflow-y-auto overscroll-contain p-2 [scrollbar-width:thin]',
   marker:
     "absolute top-0 left-2 right-2 h-0 opacity-0 rounded-xl bg-[color-mix(in_oklab,var(--cmdk-accent)_15%,var(--cmdk-bg))] pointer-events-none [transition:transform_.26s_cubic-bezier(.2,.9,.2,1),height_.26s_cubic-bezier(.2,.9,.2,1)] motion-reduce:[transition:none] forced-colors:hidden before:content-[''] before:absolute before:left-0 before:top-3 before:bottom-3 before:w-[3px] before:rounded-[3px] before:bg-[color:var(--cmdk-accent)]",
+  page: '[transition:opacity_.2s_ease,transform_.2s_cubic-bezier(.2,.9,.2,1)] starting:opacity-0 data-[dir=fwd]:starting:[transform:translateX(14px)] data-[dir=back]:starting:[transform:translateX(-14px)] motion-reduce:[transition:none] motion-reduce:starting:[transform:none]',
   list: 'relative',
   group: '[&+&]:mt-1.5',
   heading:
@@ -115,7 +119,12 @@ const SAMPLE_COMMANDS = [
     items: [
       { id: 'dark', label: 'Dark', group: 'Theme' },
       { id: 'light', label: 'Light', group: 'Theme' },
-      { id: 'system', label: 'Match my system', group: 'Theme', keywords: ['auto', 'os'] },
+      {
+        id: 'system',
+        label: 'Match my system',
+        group: 'Theme',
+        keywords: ['auto', 'os'],
+      },
     ],
   },
   {
@@ -192,7 +201,12 @@ function search(list, query) {
       continue;
     }
     const extra = [item.hint ?? '', ...(item.keywords ?? [])].map((w) => fuzzy(q, w)).filter((m) => m !== null);
-    if (extra.length) found.push({ item, score: Math.max(...extra.map((m) => m.score)), marks: [] });
+    if (extra.length)
+      found.push({
+        item,
+        score: Math.max(...extra.map((m) => m.score)),
+        marks: [],
+      });
   }
   return found.sort((a, b) => b.score - a.score);
 }
@@ -255,6 +269,8 @@ export default function CommandPalette({
   const [query, setQuery] = useState('');
   const [stack, setStack] = useState([]);
   const [active, setActive] = useState(0);
+  // Which way the page transition slides: forward into a page, back out of one.
+  const [dir, setDir] = useState('fwd');
   // Mac shows ⌘, everything else Ctrl. The server and the first client render say Ctrl, so hydration matches.
   const mac = useSyncExternalStore(noop, isMac, () => false);
   const dialogRef = useRef(null);
@@ -375,6 +391,7 @@ export default function CommandPalette({
   const choose = (item) => {
     if (item.disabled) return;
     if (item.items) {
+      setDir('fwd');
       setStack((s) => [...s, item]);
       setQuery('');
       setActive(0);
@@ -391,12 +408,14 @@ export default function CommandPalette({
     if (item.href && !item.onSelect && !onSelect) window.location.assign(item.href);
   };
 
-  const back = () => {
-    setStack((s) => s.slice(0, -1));
+  const goToDepth = (depth) => {
+    setDir('back');
+    setStack((s) => s.slice(0, depth));
     setQuery('');
     setActive(0);
     inputRef.current?.focus();
   };
+  const back = () => goToDepth(stack.length - 1);
 
   const onKeyDown = (e) => {
     if (e.nativeEvent.isComposing) return;
@@ -436,12 +455,19 @@ export default function CommandPalette({
           {icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4')}
         </span>
         {parent && (
-          <button type="button" className={C.crumb} onClick={back} aria-label={'Back from ' + parent.label}>
-            <span className={C.chip}>
-              <span aria-hidden="true">‹ </span>
-              {parent.label}
-            </span>
-          </button>
+          <div className={C.crumbs}>
+            {stack.length > 1 && (
+              <button type="button" className={C.crumbRoot} onClick={() => goToDepth(0)} aria-label="Back to start">
+                <span aria-hidden="true">…</span>
+              </button>
+            )}
+            <button type="button" className={C.crumb} onClick={back} aria-label={'Back from ' + parent.label}>
+              <span className={C.chip}>
+                <span aria-hidden="true">‹ </span>
+                {parent.label}
+              </span>
+            </button>
+          </div>
         )}
         <input
           ref={inputRef}
@@ -473,78 +499,80 @@ export default function CommandPalette({
       </div>
       <div ref={scrollerRef} className={C.scroller}>
         <div ref={markerRef} className={C.marker} aria-hidden="true" />
-        {count > 0 ? (
-          <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className={C.list}>
-            {groups.map((g, gi) => {
-              const head = uid + '-g' + gi;
-              return (
-                <div
-                  key={g.name || gi}
-                  role="group"
-                  aria-labelledby={g.name ? head : undefined}
-                  aria-label={g.name ? undefined : 'Results'}
-                  className={C.group}
-                >
-                  {g.name && (
-                    <div id={head} className={C.heading} aria-hidden="true">
-                      {g.name}
-                    </div>
-                  )}
-                  {g.matches.map((m) => {
-                    const i = flat.indexOf(m);
-                    return (
-                      <div
-                        key={m.item.id}
-                        id={optionId(i)}
-                        role="option"
-                        aria-selected={i === current}
-                        aria-disabled={m.item.disabled || undefined}
-                        data-index={i}
-                        className={C.option}
-                        onPointerMove={() => i !== current && enabled(i) && setActive(i)}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={() => choose(m.item)}
-                      >
-                        {m.item.icon != null && (
-                          <span className={C.icon} aria-hidden="true">
-                            {m.item.icon}
-                          </span>
-                        )}
-                        <span className={C.text}>
-                          <span className={C.label}>
-                            <Highlight text={m.item.label} marks={m.marks} />
-                          </span>
-                          {m.item.hint && <span className={C.hint}>{m.item.hint}</span>}
-                        </span>
-                        {m.item.shortcut && (
-                          <span className={C.keys}>
-                            <span className={C.sr}>{', shortcut ' + m.item.shortcut.join(' ')}</span>
-                            {m.item.shortcut.map((k, ki) => (
-                              <kbd key={ki} className={C.kbd + ' ' + C.kbdMin} aria-hidden="true">
-                                {k}
-                              </kbd>
-                            ))}
-                          </span>
-                        )}
-                        {m.item.items && (
-                          <span className={C.more}>
-                            <span className={C.sr}>, opens more choices</span>
-                            <span aria-hidden="true">›</span>
-                          </span>
-                        )}
+        <div key={stack.map((s) => s.id).join('/')} data-dir={dir} className={C.page}>
+          {count > 0 ? (
+            <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className={C.list}>
+              {groups.map((g, gi) => {
+                const head = uid + '-g' + gi;
+                return (
+                  <div
+                    key={g.name || gi}
+                    role="group"
+                    aria-labelledby={g.name ? head : undefined}
+                    aria-label={g.name ? undefined : 'Results'}
+                    className={C.group}
+                  >
+                    {g.name && (
+                      <div id={head} className={C.heading} aria-hidden="true">
+                        {g.name}
                       </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className={C.empty}>
-            <strong className={C.emptyTitle}>{emptyText}</strong>
-            {query && <span>for “{query}”</span>}
-          </div>
-        )}
+                    )}
+                    {g.matches.map((m) => {
+                      const i = flat.indexOf(m);
+                      return (
+                        <div
+                          key={m.item.id}
+                          id={optionId(i)}
+                          role="option"
+                          aria-selected={i === current}
+                          aria-disabled={m.item.disabled || undefined}
+                          data-index={i}
+                          className={C.option}
+                          onPointerMove={() => i !== current && enabled(i) && setActive(i)}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => choose(m.item)}
+                        >
+                          {m.item.icon != null && (
+                            <span className={C.icon} aria-hidden="true">
+                              {m.item.icon}
+                            </span>
+                          )}
+                          <span className={C.text}>
+                            <span className={C.label}>
+                              <Highlight text={m.item.label} marks={m.marks} />
+                            </span>
+                            {m.item.hint && <span className={C.hint}>{m.item.hint}</span>}
+                          </span>
+                          {m.item.shortcut && (
+                            <span className={C.keys}>
+                              <span className={C.sr}>{', shortcut ' + m.item.shortcut.join(' ')}</span>
+                              {m.item.shortcut.map((k, ki) => (
+                                <kbd key={ki} className={C.kbd + ' ' + C.kbdMin} aria-hidden="true">
+                                  {k}
+                                </kbd>
+                              ))}
+                            </span>
+                          )}
+                          {m.item.items && (
+                            <span className={C.more}>
+                              <span className={C.sr}>, opens more choices</span>
+                              <span aria-hidden="true">›</span>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className={C.empty}>
+              <strong className={C.emptyTitle}>{emptyText}</strong>
+              {query && <span>for “{query}”</span>}
+            </div>
+          )}
+        </div>
       </div>
       <div className={C.foot} aria-hidden="true">
         <span className={C.footItem}>

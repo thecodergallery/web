@@ -92,6 +92,8 @@ import ScrambleText from './components/ScrambleText.jsx';
 import ShinyText from './components/ShinyText.jsx';
 import SplitFlap from './components/SplitFlap.jsx';
 import SplitText from './components/SplitText.jsx';
+import Card, { CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardSection, CardFooter, CardLink } from './components/Card.jsx';
+import ColorPicker from './components/ColorPicker.jsx';
 import SpotlightCard from './components/SpotlightCard.jsx';
 import TactileKeys from './components/TactileKeys.jsx';
 import Terminal from './components/Terminal.jsx';
@@ -3591,6 +3593,86 @@ export default function Home() {
     phrases={${JSON.stringify(String(v.phrases).split(',').map((w: string) => w.trim()).filter(Boolean))}}${changed(v, d, ['phrases'], '    ')}
   />
 </h1>`,
+  },
+  card: {
+    defaults: { variant: 'default' },
+    controls: [{ prop: 'variant', type: 'select', label: 'Variant', options: ['default', 'plain', 'bare'] }],
+    props: [
+      kids('CardHeader, CardContent, CardSection and CardFooter.'),
+      ['variant', "'default' | 'plain' | 'bare'", "'default'", 'plain drops the surface (fill, border, corner, shadow) and keeps the padding and gap, for a card inside a frame of its own. bare drops the padding too.'],
+      ['as', 'ElementType', "'div'", "Render as a different element, e.g. 'article' or 'li'."],
+      common,
+    ],
+    preview: (v) => (
+      <Card variant={v.variant} className="w-[min(340px,88vw)]">
+        <CardHeader>
+          <CardTitle>
+            <CardLink href="#">Kino Team</CardLink>
+          </CardTitle>
+          <CardDescription>Billed yearly, renews on 12 January</CardDescription>
+          <CardAction>
+            <span style={{ fontSize: 11, fontWeight: 600, padding: '3px 8px', borderRadius: 999, background: 'var(--card-accent)', color: '#111' }}>Active</span>
+          </CardAction>
+        </CardHeader>
+        <CardContent>8 of 10 seats used</CardContent>
+        <CardSection className="border-t border-[color:var(--card-border)]">
+          <div style={{ padding: '10px 22px', fontSize: 13, opacity: 0.7 }}>4 of 10 seats taken</div>
+        </CardSection>
+        <CardFooter>
+          <span style={{ fontSize: 13, opacity: 0.7 }}>$480 a year</span>
+        </CardFooter>
+      </Card>
+    ),
+    usage: (v) => `import Card, {
+  CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardSection, CardFooter, CardLink,
+} from './Card';
+
+<Card variant="${v.variant}">
+  <CardHeader>
+    <CardTitle><CardLink href="/team">Kino Team</CardLink></CardTitle>
+    <CardDescription>Billed yearly, renews on 12 January</CardDescription>
+    <CardAction><span className="badge">Active</span></CardAction>
+  </CardHeader>
+  <CardContent>8 of 10 seats used</CardContent>
+  <CardSection>4 of 10 seats taken</CardSection>
+  <CardFooter>$480 a year</CardFooter>
+</Card>`,
+  },
+  'color-picker': {
+    defaults: { defaultValue: '#6E8BFF', defaultFormat: 'hex', showEyeDropper: true, showFormat: true, disabled: false },
+    controls: [
+      { prop: 'defaultFormat', type: 'select', label: 'Format', options: ['hex', 'rgb', 'hsl', 'oklch'] },
+      { prop: 'showEyeDropper', type: 'toggle', label: 'Eyedropper' },
+      { prop: 'showFormat', type: 'toggle', label: 'Format switcher' },
+      { prop: 'disabled', type: 'toggle', label: 'Disabled' },
+    ],
+    props: [
+      ['value', 'string', '—', 'The colour, in any CSS format. Omit to let it hold its own state.'],
+      ['defaultValue', 'string', "'#6E8BFF'", 'Starting colour, when it holds its own state.'],
+      ['onChange', '(value: string) => void', '—', 'Called on every change, each step of a drag included, with the colour written in `format`.'],
+      ['format', "'hex' | 'rgb' | 'hsl' | 'oklch'", '—', 'How the value is written. Omit to let the format switcher hold it.'],
+      ['defaultFormat', "'hex' | 'rgb' | 'hsl' | 'oklch'", "'hex'", 'Starting format.'],
+      ['presets', 'string[]', '7 swatches', 'Preset swatches before the picker.'],
+      ['showFormat', 'boolean', 'true', 'Hide the format switcher.'],
+      ['showEyeDropper', 'boolean', 'true', 'Hide the eyedropper (it only shows in browsers that support it).'],
+      ['disabled', 'boolean', 'false', 'Disable every control.'],
+      common,
+    ],
+    preview: (v) => (
+      <ColorPicker
+        defaultValue={v.defaultValue}
+        defaultFormat={v.defaultFormat}
+        showEyeDropper={v.showEyeDropper}
+        showFormat={v.showFormat}
+        disabled={v.disabled}
+      />
+    ),
+    usage: (v, d) => `import ColorPicker from './ColorPicker';
+
+<ColorPicker
+  defaultValue="${v.defaultValue}"
+  defaultFormat="${v.defaultFormat}"${changed(v, d, ['defaultValue', 'defaultFormat'])}
+/>`,
   },
   'spotlight-card': {
     defaults: { spotlightColor: '#8B7CFF', size: 380 },
