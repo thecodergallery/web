@@ -257,8 +257,8 @@ body:has(.quick-search[open]) {
   gap: 15px;
 }
 .main-action:hover {
-  background: var(--h-blue);
-  color: #fff;
+  background: var(--h-fill);
+  color: var(--h-on-fill);
   transform: translateY(-2px);
 }
 .cg-home :is(.main-action, .alt-action):active {
@@ -297,7 +297,7 @@ a:hover > .hm-arrow { translate: 4px 0; }
 .js .hm-end:not([data-in]) .hm-mask > span { transform: translateY(108%); }
 
 /* The one glow. Used three times: hero, AI scene, ending. */
-.hm-glow { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, var(--tone, var(--h-blue)), transparent); opacity: var(--glow); }
+.hm-glow { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, var(--tone, var(--h-fill)), transparent); opacity: var(--glow); }
 
 
 /* Footer wordmark: each letter lifts and fills as you pass over it. */
@@ -316,7 +316,7 @@ a:hover > .hm-arrow { translate: 4px 0; }
   transition: color 0.9s, transform 0.9s var(--ease);
 }
 .foot-word span:hover {
-  color: var(--h-blue);
+  color: var(--h-fill);
   transform: translateY(-6%);
   transition-duration: 0.08s, 0.3s;
 }

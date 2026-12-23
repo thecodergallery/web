@@ -27,7 +27,7 @@
 .hc-code pre { overflow-x: auto; scrollbar-width: none; font: 15px/1 'Geist Mono', monospace; }
 .hc-code code { display: block; white-space: normal; }
 .hc-row { display: block; height: 30px; line-height: 30px; padding-inline: 24px; white-space: pre; border-left: 2px solid transparent; }
-.hc-row[data-now] { background: #ffffff0b; border-left-color: #6684ff; }
+.hc-row[data-now] { background: #ffffff0b; border-left-color: #ff5a1f; }
 .hc-k { color: #ff9ecb; } .hc-t { color: #8fb0ff; } .hc-p { color: #c9c9d2; } .hc-v { color: #ffd27a; }
 .hc-caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -4px; background: #fff; animation: hm-blink 1s steps(1) infinite; }
 .hc-foot { display: flex; gap: 6px; padding-inline: 16px; }
@@ -126,12 +126,12 @@
 .hm-courses li { border-bottom: 1px solid var(--h-line-2); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i) * 90ms + .1s); }
 .js section:not([data-in]) > .hm-courses li { opacity: 0; transform: translateY(32px); }
 .hm-courses a { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2fr) auto; align-items: center; gap: 20px; padding: clamp(18px, 2.3vw, 34px) 8px; color: var(--h-muted); overflow: hidden; transition: color .3s, padding .5s var(--ease); isolation: isolate; }
-.hm-courses a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--h-blue); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+.hm-courses a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--h-fill); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
 .hm-courses strong { font-size: clamp(1.9rem, 4.2vw, 3.7rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; color: var(--h-ink); transition: color .3s; }
 .hm-courses i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--h-line-2); color: var(--h-ink); transition: rotate .5s var(--ease), color .3s; }
-.hm-courses a:is(:hover, :focus-visible) { color: #fff; padding-inline: 28px; }
+.hm-courses a:is(:hover, :focus-visible) { color: var(--h-on-fill); padding-inline: 28px; }
 .hm-courses a:is(:hover, :focus-visible)::before { transform: none; }
-.hm-courses a:is(:hover, :focus-visible) :is(strong, i) { color: #fff; }
+.hm-courses a:is(:hover, :focus-visible) :is(strong, i) { color: var(--h-on-fill); }
 .hm-courses a:is(:hover, :focus-visible) i { rotate: 45deg; }
 
 /* Questions */
