@@ -21,7 +21,7 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import SpotlightCard from './SpotlightCard';
 
-<SpotlightCard spotlightColor="#8B7CFF38" size={380}>
+<SpotlightCard spotlightColor="#FF5A1F38" size={380}>
   <h3>Move your cursor</h3>
   <p>The glow follows your pointer.</p>
 </SpotlightCard>

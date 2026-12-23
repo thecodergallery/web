@@ -30,7 +30,7 @@ import KineticKnot from './KineticKnot';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | string | '#103CFF' | Surface colour in hex. |
+| color | string | '#FF5A1F' | Surface colour in hex. |
 | folds | number | 216 | Number of fins around the curve. |
 | speed | number | 1 | Motion speed. Set to zero to hold the pose. |
 | interactive | boolean | true | Enable dragging and arrow keys. |

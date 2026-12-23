@@ -22,11 +22,11 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 import TactileKeys from './TactileKeys';
 
 <TactileKeys
-  keys={[{"label":"⌘","code":"Meta","aria":"Command"},"K",{"label":"↵","code":"Enter","aria":"Enter","color":"#ff5925","textColor":"#fff"}]}
+  keys={[{"label":"⌘","code":"Meta","aria":"Command"},"K",{"label":"↵","code":"Enter","aria":"Enter","color":"#ff5a1f","textColor":"#101011"}]}
   size={84}
   depth={13}
   gap={8}
-  color="#f9f8f6"
+  color="#f4f4f5"
   textColor="#222224"
   keyboard
   onPress={(key) => console.log(key)}

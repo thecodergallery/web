@@ -41,8 +41,8 @@ import GlyphHero from './GlyphHero';
 | chars | string | ' .:-+*#%@' | Glyphs from light to dense. |
 | cellSize | number | 14 | Px per glyph. |
 | speed | number | 1 | Animation speed. 0 stops it. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#FF78B3' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | height | string | '100svh' | Minimum height of the section. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

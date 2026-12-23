@@ -47,7 +47,7 @@ import CodeDiff, { diffLines } from './CodeDiff';
 | note | string | 'Sample code' with the sample | Pill in the header. Empty hides it. |
 | label | string | 'Changes to <filename>' | Accessible name of the code regions. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#3366FF' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | decoration | 'default' \| 'none' | 'default' | none removes the glow and hairline. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

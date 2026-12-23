@@ -21,8 +21,8 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import Aurora from './Aurora';
 
-<section style={{ height: 600, background: '#0C1014' }}>
-  <Aurora colors={['#17FFBA', '#06A0FF', '#7749FF']} speed={1} blur={66} opacity={0.9}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
+  <Aurora colors={['#FF5A1F', '#B3360B', '#FFC400']} speed={1} blur={66} opacity={0.9}>
     <h1>Your hero</h1>
   </Aurora>
 </section>

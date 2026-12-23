@@ -44,7 +44,7 @@ import NewsletterSignup from './NewsletterSignup';
 | successTitle | string | "You're in." | Heading shown after subscribing. |
 | successText | string | — | Text shown after subscribing. |
 | onSubscribe | (email) => void \| Promise | — | Gets the address. Throw to show an error. Without it the form only pretends. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#FFAC57' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

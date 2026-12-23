@@ -54,7 +54,7 @@ const commands = [
 | emptyText | string | 'No results' | Shown when nothing matches. |
 | closeOnSelect | boolean | true | Close the dialog after a command runs. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#E8552F' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes on the trigger (on the panel when inline). |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |

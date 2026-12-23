@@ -32,7 +32,7 @@ import ShinyText from './ShinyText';
 | --- | --- | --- | --- |
 | text | string | 'Shiny text' | The text to display. |
 | speed | number | 3 | Seconds per sweep. Lower is faster. |
-| baseColor | string | '#8A93A0' | Resting text colour. |
+| baseColor | string | '#8A8A93' | Resting text colour. |
 | shineColor | string | '#FFFFFF' | Colour of the light sweep. |
 | disabled | boolean | false | Pause the animation. |
 | className | string | '' | Extra classes for size, font and colour. |

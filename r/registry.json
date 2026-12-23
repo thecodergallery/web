@@ -4889,7 +4889,7 @@
       "name": "odometer-pricing",
       "type": "registry:component",
       "title": "Odometer Pricing",
-      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "description": "Pricing plans as big keys: the one you pick stays pressed in. Throw the Monthly / Yearly lever and every price rolls on its number drums.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/odometer-pricing",
       "categories": [
@@ -4913,7 +4913,7 @@
       "name": "odometer-pricing-ts",
       "type": "registry:component",
       "title": "Odometer Pricing (TypeScript + CSS)",
-      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "description": "Pricing plans as big keys: the one you pick stays pressed in. Throw the Monthly / Yearly lever and every price rolls on its number drums.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/odometer-pricing",
       "categories": [
@@ -4937,7 +4937,7 @@
       "name": "odometer-pricing-tw",
       "type": "registry:component",
       "title": "Odometer Pricing (JavaScript + Tailwind CSS)",
-      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "description": "Pricing plans as big keys: the one you pick stays pressed in. Throw the Monthly / Yearly lever and every price rolls on its number drums.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/odometer-pricing",
       "categories": [
@@ -4956,7 +4956,7 @@
       "name": "odometer-pricing-ts-tw",
       "type": "registry:component",
       "title": "Odometer Pricing (TypeScript + Tailwind CSS)",
-      "description": "Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.",
+      "description": "Pricing plans as big keys: the one you pick stays pressed in. Throw the Monthly / Yearly lever and every price rolls on its number drums.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/odometer-pricing",
       "categories": [

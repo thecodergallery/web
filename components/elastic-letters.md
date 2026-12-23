@@ -21,7 +21,7 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import ElasticLetters from './ElasticLetters';
 
-<div style={{ background: '#d5fa57', color: '#191e06', padding: '4rem 1rem', textAlign: 'center' }}>
+<div style={{ background: '#0B0B0C', color: '#F4F4F5', padding: '4rem 1rem', textAlign: 'center' }}>
   <div style={{
     fontSize: 'clamp(2rem, 16vw, 6.5rem)', letterSpacing: '-.08em',
     fontWeight: 700, transform: 'skew(-9deg) rotate(-7deg)',

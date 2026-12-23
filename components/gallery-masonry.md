@@ -46,7 +46,7 @@ import GalleryMasonry from './GalleryMasonry';
 | images | GalleryImage[] | 10 artworks | { src?, alt?, title, category?, ratio?, color?, meta?, cta? }. Without src a flat artwork stands in. |
 | filters | boolean | true | Category pills made from the pictures' categories. |
 | allLabel | string | 'All' | Label of the pill that shows everything. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#DDB7AF' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

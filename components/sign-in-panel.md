@@ -45,8 +45,8 @@ import SignInPanel from './SignInPanel';
 | termsHref | string | '#' | Where the terms link goes. |
 | onSubmit | (values) => void \| Promise | — | Gets { mode, name, email, password }. Throw an Error to show its message. Without it the form only pretends. |
 | onProvider | (provider) => void | — | Called with the provider name when a social button is pressed. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#B69AFF' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |

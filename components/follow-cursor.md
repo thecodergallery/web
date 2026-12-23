@@ -32,7 +32,7 @@ import FollowCursor from './FollowCursor';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | children | ReactNode | — | The area that gets the custom cursor. Add data-cursor="View" to any element to show a label. |
-| color | string | '#ECE8DF' | Ring and dot colour. |
+| color | string | '#FF5A1F' | Ring and dot colour. |
 | labelColor | string | '#121210' | Text colour inside the ring when it shows a label. |
 | size | number | 34 | Ring diameter in px. |
 | dotSize | number | 6 | Dot diameter in px. |

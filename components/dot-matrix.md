@@ -21,9 +21,9 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import DotMatrix from './DotMatrix';
 
-<section style={{ height: 600, background: '#edeeff' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <DotMatrix
-    color="#5873ff"
+    color="#FF5A1F"
     gap={15}
     dotSize={2.5}
     radius={150}

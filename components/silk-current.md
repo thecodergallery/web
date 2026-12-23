@@ -30,9 +30,9 @@ import SilkCurrent from './SilkCurrent';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | string | '#733AFF' | Main ribbon colour. |
-| highlight | string | '#FF76DC' | Colour of the crossing strands. |
-| background | string | '#0C0621' | Base colour beneath the ribbons. |
+| color | string | '#FF5A1F' | Main ribbon colour. |
+| highlight | string | '#FFC400' | Colour of the crossing strands. |
+| background | string | '#0B0B0C' | Base colour beneath the ribbons. |
 | speed | number | 1 | Animation speed. Zero freezes the ribbons. |
 | spread | number | 1 | Distance between light strands. |
 | children | ReactNode | — | Content shown on top. |

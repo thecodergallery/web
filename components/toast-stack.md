@@ -56,6 +56,6 @@ function App() {
 | demo | boolean | true | Show the “Show a toast” button when uncontrolled. |
 | label | string | 'Notifications' | Accessible name of the notification region. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#A78BFA' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

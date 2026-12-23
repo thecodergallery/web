@@ -43,7 +43,7 @@ import FlowField from './FlowField';
 | height | number \| string | 520 | Minimum height (px or any CSS length). |
 | pauseLabel | string | 'Pause background animation' | Accessible name of the pause button. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#9BF26B' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | decoration | 'default' \| 'none' | 'default' | none removes the corner glows. |
 | children | ReactNode | — | Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone. |
 | className | string | '' | Extra classes for size, font and colour. |

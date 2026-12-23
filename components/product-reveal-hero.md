@@ -40,8 +40,8 @@ import ProductRevealHero from './ProductRevealHero';
 | secondaryHref | string | '#' | Second button link. |
 | length | number | 2 | Screens of scrolling the reveal takes. |
 | scrollContainer | RefObject | window | Optional scrolling element. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#B6BCFF' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |

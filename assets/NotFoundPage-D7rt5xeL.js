@@ -1,0 +1,177 @@
+var e=`import { useRef } from 'react';
+import './NotFoundPage.css';
+
+/**
+ * NotFoundPage — an animated "page not found" screen. A giant 404 whose zero
+ * is a drawn ring with a small moon going round it, leaning gently toward
+ * the cursor, then a search box, a way home and a few popular pages. Sizes
+ * itself to its own width. Dark or light theme. Zero
+ * dependencies.
+ */
+
+export default function NotFoundPage({
+  code = '404',
+  title = 'This page took a wrong turn.',
+  text = 'It may have moved, or the link had a typo. Try a search, or head back home.',
+  search = true,
+  searchPlaceholder = 'Search the site',
+  searchAction = '/search',
+  onSearch,
+  primaryLabel = 'Back to home',
+  primaryHref = '/',
+  secondaryLabel = 'Contact us',
+  secondaryHref = '/contact',
+  links = [
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Help centre', href: '/help' },
+    { label: 'Careers', href: '/careers' },
+  ],
+  linksLabel = 'Popular pages',
+  height = '100svh',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
+  className = '',
+}) {
+  const rootRef = useRef(null);
+  const [a, , b] = code.split('');
+
+  const lean = (e) => {
+    const el = rootRef.current;
+    if (!el || e.pointerType === 'touch') return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--nf-x', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    el.style.setProperty('--nf-y', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+  };
+  const rest = () => {
+    rootRef.current?.style.setProperty('--nf-x', '0');
+    rootRef.current?.style.setProperty('--nf-y', '0');
+  };
+
+  const submit = (e) => {
+    if (!onSearch) return;
+    e.preventDefault();
+    const q = new FormData(e.currentTarget).get('q');
+    onSearch(String(q ?? '').trim());
+  };
+
+  return (
+    <section
+      data-mech="not-found-page"
+      ref={rootRef}
+      className={\`not-found-page \${className}\`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--nf-accent': \`var(--cg-accent, \${accent})\`,
+        minHeight: height,
+      }}
+      onPointerMove={lean}
+      onPointerLeave={rest}
+    >
+      <div className="not-found-page__inner">
+        <p className="not-found-page__code">
+          <span
+            style={{
+              position: 'absolute',
+              width: 1,
+              height: 1,
+              padding: 0,
+              overflow: 'hidden',
+              clipPath: 'inset(50%)',
+              whiteSpace: 'nowrap',
+            }}
+          >{\`Error \${code}\`}</span>
+          <span data-m="seam" className="not-found-page__digit" aria-hidden="true">
+            {a}
+          </span>
+          <span className="not-found-page__zero" aria-hidden="true">
+            <svg viewBox="0 0 120 140" className="not-found-page__ring">
+              <ellipse className="not-found-page__orbit" cx="60" cy="70" rx="56" ry="66" />
+              <ellipse className="not-found-page__o" cx="60" cy="70" rx="34" ry="46" />
+              <g className="not-found-page__moon-path">
+                <circle className="not-found-page__moon" cx="60" cy="4" r="7" />
+              </g>
+            </svg>
+          </span>
+          <span data-m="seam" className="not-found-page__digit" data-last="" aria-hidden="true">
+            {b}
+          </span>
+        </p>
+
+        <h1
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
+          className="not-found-page__title"
+        >
+          {title}
+        </h1>
+        {text && <p className="not-found-page__text">{text}</p>}
+
+        {search && (
+          <form className="not-found-page__search" role="search" action={searchAction} method="get" onSubmit={submit}>
+            <svg className="not-found-page__search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
+            </svg>
+            <input
+              data-m="well"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="not-found-page__input"
+              type="search"
+              name="q"
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
+            />
+            <button
+              data-m="key"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="not-found-page__go"
+              type="submit"
+            >
+              Search
+            </button>
+          </form>
+        )}
+
+        <div className="not-found-page__actions">
+          {primaryLabel && (
+            <a className="not-found-page__primary" href={primaryHref}>
+              <span aria-hidden="true">←</span>
+              {primaryLabel}
+            </a>
+          )}
+          {secondaryLabel && (
+            <a data-m="key" className="not-found-page__secondary" href={secondaryHref}>
+              {secondaryLabel}
+            </a>
+          )}
+        </div>
+
+        {links.length > 0 && (
+          <nav className="not-found-page__links" aria-label={linksLabel}>
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="not-found-page__links-label"
+            >
+              {linksLabel}
+            </span>
+            <ul className="not-found-page__list">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a className="not-found-page__link" href={l.href}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </section>
+  );
+}
+`;export{e as default};

@@ -21,7 +21,8 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import ComparisonTable from './ComparisonTable';
 
-<ComparisonTable />
+<ComparisonTable
+  theme={"dark"} />
 ```
 
 ## Props
@@ -41,7 +42,7 @@ import ComparisonTable from './ComparisonTable';
 | rows | { feature, values }[] | 7 rows | One value per column: true shows a tick, false a dash, text shows as is. |
 | ctaLabel | string | 'Start free' | Button under your column. Empty hides it. |
 | ctaHref | string | '#' | Where the button goes. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#BBED97' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

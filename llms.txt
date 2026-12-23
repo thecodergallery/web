@@ -41,7 +41,7 @@
 - [Keycap CTA](https://codergallery.com/components/keycap-cta.md): A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up.
 - [Orbit Hero](https://codergallery.com/components/orbit-hero.md): A centred hero inside three slow rings of app icons. Point at one and the orbit stops to show its name.
 - [Bento Features](https://codergallery.com/components/bento-features.md): A bento grid of feature cards, each with a small live demo that plays while you point at it.
-- [Odometer Pricing](https://codergallery.com/components/odometer-pricing.md): Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.
+- [Odometer Pricing](https://codergallery.com/components/odometer-pricing.md): Pricing plans as big keys: the one you pick stays pressed in. Throw the Monthly / Yearly lever and every price rolls on its number drums.
 - [Testimonial Columns](https://codergallery.com/components/testimonial-columns.md): A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.
 - [Scroll Timeline](https://codergallery.com/components/scroll-timeline.md): A roadmap or changelog whose line draws itself as you scroll, lighting up each step it reaches.
 - [FAQ Stack](https://codergallery.com/components/faq-stack.md): Search questions and answers, then expand one or several numbered entries.

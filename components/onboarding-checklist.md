@@ -64,7 +64,7 @@ export function GettingStarted() {
 | note | string | 'Sample steps' with the sample | Pill next to the eyebrow. Empty hides it. |
 | emptyText | string | 'No steps yet.' | Shown when steps is empty. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#FFDD33' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | decoration | 'default' \| 'none' | 'default' | none removes the glow, hairline and finish burst. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

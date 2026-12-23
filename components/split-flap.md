@@ -26,8 +26,8 @@ import SplitFlap from './SplitFlap';
     words={["TOKYO","PARIS","SEOUL"]}
     interval={3200}
     stepMs={60}
-    tileColor="#222323"
-    textColor="#FFBB38"
+    tileColor="#1D1D21"
+    textColor="#F4F4F5"
   />
 </div>
 ```

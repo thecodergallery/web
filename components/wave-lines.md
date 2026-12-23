@@ -21,9 +21,9 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import WaveLines from './WaveLines';
 
-<section style={{ height: 600, background: '#fff2dc' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <WaveLines
-    color="#FC6747"
+    color="#FF5A1F"
     lines={56}
     amplitude={34}
     speed={1}

@@ -22,7 +22,7 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 import ColorPicker from './ColorPicker';
 
 <ColorPicker
-  defaultValue="#6E8BFF"
+  defaultValue="#FF5A1F"
   defaultFormat="hex"
 />
 ```
@@ -32,7 +32,7 @@ import ColorPicker from './ColorPicker';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | value | string | — | The colour, in any CSS format. Omit to let it hold its own state. |
-| defaultValue | string | '#6E8BFF' | Starting colour, when it holds its own state. |
+| defaultValue | string | '#FF5A1F' | Starting colour, when it holds its own state. |
 | onChange | (value: string) => void | — | Called on every change, each step of a drag included, with the colour written in `format`. |
 | format | 'hex' \| 'rgb' \| 'hsl' \| 'oklch' | — | How the value is written. Omit to let the format switcher hold it. |
 | defaultFormat | 'hex' \| 'rgb' \| 'hsl' \| 'oklch' | 'hex' | Starting format. |

@@ -21,7 +21,7 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import BorderBeam from './BorderBeam';
 
-<BorderBeam colors={['#FF8A3D', '#FF3D8B']} duration={4} borderWidth={1.5} radius={20}>
+<BorderBeam colors={['#FF5A1F', '#FFC400']} duration={4} borderWidth={1.5} radius={20}>
   <div style={{ padding: 28 }}>Your content</div>
 </BorderBeam>
 ```
@@ -31,7 +31,7 @@ import BorderBeam from './BorderBeam';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | children | ReactNode | — | Card content. |
-| colors | string[] | ['#FF8A3D','#FF3D8B'] | Beam gradient colours. |
+| colors | string[] | ['#FF5A1F','#FFC400'] | Beam gradient colours. |
 | duration | number | 4 | Seconds per lap. |
 | borderWidth | number | 1.5 | Border width in px. |
 | radius | number | 20 | Corner radius in px. |

@@ -21,7 +21,8 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import FeatureTabs from './FeatureTabs';
 
-<FeatureTabs />
+<FeatureTabs
+  theme={"dark"} />
 ```
 
 ## Props
@@ -39,7 +40,7 @@ import FeatureTabs from './FeatureTabs';
 | features | Feature[] | 4 tabs | { title, text, visual?, image? }. visual is 'tasks', 'chart', 'chat' or 'code'; image is your own screenshot. |
 | interval | number | 6 | Seconds each tab stays before the next one. |
 | autoPlay | boolean | true | Move to the next tab on its own. Pauses while you point at the section. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#82B1FF' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

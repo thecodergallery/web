@@ -1,0 +1,119 @@
+var e=`import './Card.css';
+
+const C = {
+  root: 'cg-card',
+  header: 'cg-card__header',
+  headerText: 'cg-card__header-text',
+  title: 'cg-card__title',
+  description: 'cg-card__description',
+  action: 'cg-card__action',
+  content: 'cg-card__content',
+  section: 'cg-card__section',
+  footer: 'cg-card__footer',
+  link: 'cg-card__link',
+};
+
+/**
+ * Card — a surface that groups related content, with a header, body
+ * sections and a tinted footer. A CardLink in the title stretches its hit
+ * area over the whole card. Zero dependencies.
+ */
+export default function Card({
+  variant = 'default',
+  as: As = 'div',
+  children,
+  theme = 'dark',
+  accent = undefined,
+  className = '',
+  style = undefined,
+  ...rest
+}) {
+  return (
+    <As
+      data-mech="card"
+      data-theme={theme}
+      data-variant={variant}
+      data-slot="card"
+      className={C.root + ' ' + className}
+      style={{ ...(accent ? { '--card-accent': accent } : null), ...style }}
+      {...rest}
+    >
+      {children}
+    </As>
+  );
+}
+
+/** The title, description and an action. Give it \`border-b\` to rule it off from what follows. */
+export function CardHeader({ children, className = '', ...rest }) {
+  return (
+    <div data-slot="card-header" className={C.header + ' ' + className} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+/** An \`<h3>\` by default, as a card usually sits under a section's \`<h2>\`. */
+export function CardTitle({ as: As = 'h3', children, className = '', ...rest }) {
+  return (
+    <div className={C.headerText}>
+      <As data-slot="card-title" className={C.title + ' ' + className} {...rest}>
+        {children}
+      </As>
+    </div>
+  );
+}
+
+/** Muted text under the title. */
+export function CardDescription({ children, className = '', ...rest }) {
+  return (
+    <p data-slot="card-description" className={C.description + ' ' + className} {...rest}>
+      {children}
+    </p>
+  );
+}
+
+/** A badge, a button or a menu at the end of the header's first row. */
+export function CardAction({ children, className = '', ...rest }) {
+  return (
+    <div data-slot="card-action" className={C.action + ' ' + className} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+/** What the card holds, inside the card's side padding. */
+export function CardContent({ children, className = '', ...rest }) {
+  return (
+    <div data-slot="card-content" className={C.content + ' ' + className} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+/** What runs to the card's edges: a picture, a list of rows, a table. First or last, it takes the card's corner. */
+export function CardSection({ children, className = '', ...rest }) {
+  return (
+    <div data-slot="card-section" className={C.section + ' ' + className} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+/** A tinted row under a border. Last in the card, it reaches the bottom edge. */
+export function CardFooter({ children, className = '', ...rest }) {
+  return (
+    <div data-slot="card-footer" className={C.footer + ' ' + className} {...rest}>
+      {children}
+    </div>
+  );
+}
+
+/** An \`<a>\` around the title's text. Its hit area covers the whole card, and it draws the card's hover border and focus ring. */
+export function CardLink({ as: As = 'a', children, className = '', ...rest }) {
+  return (
+    <As data-slot="card-link" className={C.link + ' ' + className} {...rest}>
+      {children}
+    </As>
+  );
+}
+`;export{e as default};

@@ -21,9 +21,9 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 ```jsx
 import ContourMap from './ContourMap';
 
-<section style={{ height: 600, background: '#bcdbac' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <ContourMap
-    color="#254638"
+    color="#FF5A1F"
     levels={14}
     detail={12}
     speed={1}

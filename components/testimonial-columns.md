@@ -22,9 +22,7 @@ The first command adds JavaScript with plain CSS, the second TypeScript with Tai
 import TestimonialColumns from './TestimonialColumns';
 
 <TestimonialColumns
-  columns={3}
-  theme={"light"}
-  accent={"#F3A35E"} />
+  columns={3} />
 ```
 
 ## Props
@@ -43,7 +41,7 @@ import TestimonialColumns from './TestimonialColumns';
 | testimonials | { quote, name, role? }[] | 7 quotes | Dealt out over the columns. Six or more look best. |
 | duration | number | 40 | Seconds for one loop of the first column. The others move at their own pace. |
 | wallHeight | number | 620 | Height of the moving wall in pixels. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#F3A35E' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

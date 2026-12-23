@@ -24,7 +24,7 @@ import FAQStack from './FAQStack';
 <FAQStack
   title={"Questions, answered."}
   contactLabel={"Ask us anything"}
-  accent={"#91DAAC"} />
+  theme={"dark"} />
 ```
 
 ## Props
@@ -43,7 +43,7 @@ import FAQStack from './FAQStack';
 | items | { question, answer }[] | 5 questions | The questions and answers. |
 | multiple | boolean | false | Let more than one answer stay open. |
 | defaultOpen | number | 0 | Which answer starts open. -1 closes all. |
-| theme | 'dark' \| 'light' | 'light' | Colour theme. |
-| accent | string | '#91DAAC' | Accent colour for dots, highlights and buttons. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

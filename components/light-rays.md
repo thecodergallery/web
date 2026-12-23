@@ -42,7 +42,7 @@ import LightRays from './LightRays';
 | height | number \| string | 560 | Minimum height (px or any CSS length). |
 | pauseLabel | string | 'Pause background animation' | Accessible name of the pause button. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#FFC56B' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | decoration | 'default' \| 'none' | 'default' | none removes the source glow and the sky gradient. |
 | children | ReactNode | — | Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone. |
 | className | string | '' | Extra classes for size, font and colour. |

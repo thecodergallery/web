@@ -44,6 +44,6 @@ import Terminal from './Terminal';
 | typeSpeed | number | 42 | Ms per letter while typing. |
 | lineDelay | number | 420 | Ms between lines. |
 | loop | boolean | true | Start over after the last line. |
-| accent | string | '#B3C7A6' | Prompt and success colour. |
+| accent | string | '#FF5A1F' | Prompt and success colour. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

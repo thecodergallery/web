@@ -56,7 +56,7 @@ import HorizontalShowcase from './HorizontalShowcase';
 | height | string | '100svh' | Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height. |
 | scrollContainer | RefObject<HTMLElement> | found by itself | The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#ff643c' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |

@@ -48,6 +48,6 @@ import VideoTestimonials from './VideoTestimonials';
 | emptyText | string | 'No testimonials yet.' | Shown when items is empty. |
 | height | string | — | Minimum height of the section, e.g. '100svh'. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#2563EB' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

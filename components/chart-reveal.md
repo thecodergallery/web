@@ -48,6 +48,6 @@ import ChartReveal from './ChartReveal';
 | format | (value: number) => string | compact en-US (9.4K) | Formats every value: axis, readout, live region and table. |
 | height | number | 240 | Plot height in px (min 120). Width follows the container. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#4CB8FF' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

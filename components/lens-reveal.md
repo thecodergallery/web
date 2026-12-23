@@ -44,7 +44,7 @@ import LensReveal from './LensReveal';
 | label | string | the two labels | Accessible name of the picture. |
 | hint | string | how-to line | Help text under the picture, also its accessible description. Empty hides it. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
-| accent | string | '#B9A7FF' | Accent colour for dots, highlights and buttons. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |

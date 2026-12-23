@@ -23,8 +23,8 @@ import LiquidGradient from './LiquidGradient';
 
 <section style={{ height: '100vh' }}>
   <LiquidGradient
-    colors={['#FF8A3D', '#FF3D8B', '#7C5CFF']}
-    background="#0C1014"
+    colors={['#FF5A1F', '#B3360B', '#FFC400']}
+    background="#0B0B0C"
     speed={1}
     grain={0.08}
   >
@@ -37,8 +37,8 @@ import LiquidGradient from './LiquidGradient';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| colors | string[] | ['#FF8A3D','#FF3D8B','#7C5CFF'] | Three hex colours that flow together. |
-| background | string | '#0C1014' | Base colour under the light. |
+| colors | string[] | ['#FF5A1F','#B3360B','#FFC400'] | Three hex colours that flow together. |
+| background | string | '#0B0B0C' | Base colour under the light. |
 | speed | number | 1 | Flow speed multiplier. |
 | grain | number | 0.08 | Film grain amount (0–0.25). |
 | interactive | boolean | true | Drift gently toward the cursor. |
