@@ -6,6 +6,8 @@ DirectoryIndex index.html index.php
 # /learn is both learn.html and the learn/ folder: don't redirect it to /learn/
 DirectorySlash Off
 ErrorDocument 404 /404.html
+AddType "text/markdown; charset=utf-8" .md
+AddDefaultCharset utf-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -502,6 +504,20 @@ ErrorDocument 404 /404.html
   RewriteRule ^go(?:/.*)?$ /links [R=301,L]
   RewriteRule ^(?:login|signup|forgot-password|reset-password|dashboard|profile|certificate|final-test|admin|verify|credential|u|products|revine|privacy)(?:/.*)?$ /? [R=302,L]
 
+  # Category filters became pages of their own
+  RewriteCond %{QUERY_STRING} ^category=Sections$
+  RewriteRule ^components(?:\.html)?/?$ /components/sections? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^category=Templates$
+  RewriteRule ^components(?:\.html)?/?$ /components/templates? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^category=Backgrounds$
+  RewriteRule ^components(?:\.html)?/?$ /components/backgrounds? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^category=Text(?:%20|\+)Animations$
+  RewriteRule ^components(?:\.html)?/?$ /components/text-animations? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^category=Cards(?:%20|\+)%26(?:%20|\+)UI$
+  RewriteRule ^components(?:\.html)?/?$ /components/cards-ui? [R=301,L]
+  RewriteCond %{QUERY_STRING} ^category=Scroll(?:%20|\+)%26(?:%20|\+)Cursor$
+  RewriteRule ^components(?:\.html)?/?$ /components/scroll-cursor? [R=301,L]
+
   # One URL per page: /learn/ and /learn.html -> /learn
   RewriteRule ^(.+)/$ /$1 [L,R=301]
   RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]
@@ -516,11 +532,8 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
   RewriteRule ^$ - [L]
-  # Folders never list. A missing file must reach the server's own 404 step: with R=404 here, LiteSpeed
-  # sends its built-in error page and skips ErrorDocument.
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [R=404,L]
-  RewriteRule ^ - [L]
+  # Everything else, folders included: our own 404 page, sent with a 404 status by 404.php
+  RewriteRule ^ /404.php [L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -532,7 +545,11 @@ ErrorDocument 404 /404.html
     Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
-  <FilesMatch "\.(html|xml|txt)$">
+  <FilesMatch "\.(html|xml|txt|md)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Markdown copies are for AI tools; the HTML page is the one to index
+  <FilesMatch "\.md$">
+    Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>

@@ -1,0 +1,178 @@
+# CoderGallery
+
+> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 132 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
+
+- Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
+- Install any component with the shadcn CLI: `npx shadcn@latest add https://codergallery.com/r/<slug>.json`. Add -ts, -tw or -ts-tw after the slug for the other versions.
+- AI editors can search and install components through the free MCP server at https://mcp.codergallery.com/mcp.
+- No account is needed for the components, the MCP server or the lessons.
+
+## Start here
+
+- [Use with AI (MCP server)](https://codergallery.com/ai.md): set up the MCP server in Claude Code, Cursor, Codex, VS Code or Lovable
+- [Installation](https://codergallery.com/components/installation): shadcn CLI, manual copy or AI editor
+- [Theming](https://codergallery.com/components/theming): shared --cg-* colour and font variables
+- [Component catalog (JSON)](https://codergallery.com/r/catalog.json): every component with props and usage
+- [All components in one file](https://codergallery.com/llms-full.txt): props and usage as Markdown
+
+## React page sections
+
+- [Product Configurator](https://codergallery.com/components/product-configurator.md): Pick colour, material and size in native radio groups: a drawn product preview recolours and resizes while the price and summary update.
+- [Podcast Player](https://codergallery.com/components/podcast-player.md): An episode section: a big waveform player over native audio, chapters, playback speed and a transcript that follows along line by line.
+- [Careers Board](https://codergallery.com/components/careers-board.md): An open-roles section: search with highlighter matches, team and location chips, a remote-only switch, roles grouped by team with native expandable details and an apply link.
+- [Event Schedule](https://codergallery.com/components/event-schedule.md): A conference agenda section: a timeline to jump to any time, day tabs, track filters, parallel sessions by time slot, and a Save star that builds My schedule and flags clashes.
+- [Eclipse 404](https://codergallery.com/components/eclipse-404.md): A floating lunar landscape with a drifting satellite.
+- [Video Testimonials](https://codergallery.com/components/video-testimonials.md): A wall of portrait film frames: pick one and it lifts off the wall into a captioned player with the transcript beside it, one video at a time.
+- [Horizontal Showcase](https://codergallery.com/components/horizontal-showcase.md): Scrolling down the page slides a reel of project cards sideways; on phones and with reduced motion it is a plain stacked list.
+- [Globe Reach](https://codergallery.com/components/globe-reach.md): A dotted canvas globe with accent arcs between cities: drag it or turn it with the arrow keys, with every city and route also listed as text.
+- [Ocean 404](https://codergallery.com/components/ocean-404.md): Watch schools of fish pass through three submarine windows.
+- [Status Board](https://codergallery.com/components/status-board.md): A status page section: overall banner, a daily uptime skyline per service with keyboard, hover and tap details, and the incident history, every status shown by icon and text.
+- [Usage Pricing](https://codergallery.com/components/usage-pricing.md): A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.
+- [Waitlist Hero](https://codergallery.com/components/waitlist-hero.md): A hero whose email form is printed on an admission ticket: join, and your place in line prints onto it as the stub tears away.
+- [Grotto 404](https://codergallery.com/components/grotto-404.md): A ceiling of flickering fireflies above a still underground lake.
+- [Prompt Hero](https://codergallery.com/components/prompt-hero.md): A hero with a big AI prompt box: sample prompts type themselves in and a sample reply answers below, until the visitor starts typing.
+- [Directory 404](https://codergallery.com/components/directory-404.md): A missing route with a grid of alternate destinations.
+- [Event Horizon 404](https://codergallery.com/components/event-horizon-404.md): A rotating accretion disk drawn with fine orbital lines.
+- [Terminal Hero](https://codergallery.com/components/terminal-hero.md): A hero section: your headline and buttons beside a terminal that replays the install, command by command.
+- [Departure Board Hero](https://codergallery.com/components/departure-board-hero.md): A hero with a giant split-flap headline that flips through your words, under a live departures clock.
+- [Glyph Hero](https://codergallery.com/components/glyph-hero.md): A centred hero with an email signup over a living ASCII field that clears behind the headline.
+- [Product Reveal Hero](https://codergallery.com/components/product-reveal-hero.md): A launch hero: scroll and your product screenshot grows from under the headline until it fills the screen.
+- [Contour CTA Banner](https://codergallery.com/components/contour-cta.md): A bold call-to-action banner over a slowly shifting topographic map. The cursor raises a hill.
+- [Keycap CTA](https://codergallery.com/components/keycap-cta.md): A call to action spelled out in 3D keycaps. Type the word and the Enter key lights up.
+- [Orbit Hero](https://codergallery.com/components/orbit-hero.md): A centred hero inside three slow rings of app icons. Point at one and the orbit stops to show its name.
+- [Bento Features](https://codergallery.com/components/bento-features.md): A bento grid of feature cards, each with a small live demo that plays while you point at it.
+- [Odometer Pricing](https://codergallery.com/components/odometer-pricing.md): Three pricing plans with a Monthly / Yearly switch. Flip it and every price rolls like a mileage counter.
+- [Testimonial Columns](https://codergallery.com/components/testimonial-columns.md): A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.
+- [Scroll Timeline](https://codergallery.com/components/scroll-timeline.md): A roadmap or changelog whose line draws itself as you scroll, lighting up each step it reaches.
+- [FAQ Stack](https://codergallery.com/components/faq-stack.md): Search questions and answers, then expand one or several numbered entries.
+- [Morphing Navbar](https://codergallery.com/components/morphing-navbar.md): A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.
+- [Wordmark Footer](https://codergallery.com/components/wordmark-footer.md): A footer that ends in your brand name, page-wide. The letters lift away from the cursor.
+- [Logo Marquee](https://codergallery.com/components/logo-marquee.md): A "trusted by" wall of wordmarks gliding past in two rows. Point at a logo and it lights up while the rest step back.
+- [Stats Band](https://codergallery.com/components/stats-band.md): Four big figures that count up when the section scrolls into view, each over a row of ticks that light up as it climbs.
+- [Feature Tabs](https://codergallery.com/components/feature-tabs.md): Horizontal tabs with timed progress and animated previews for each feature.
+- [Comparison Table](https://codergallery.com/components/comparison-table.md): Compare products side by side or show only the features where they differ.
+- [Contact Section](https://codergallery.com/components/contact-section.md): A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.
+- [Team Grid](https://codergallery.com/components/team-grid.md): People cards with bold initials or portraits. Filter by team and the cards glide to their new places.
+- [Case Study Showcase](https://codergallery.com/components/case-study-showcase.md): Project cards with a screenshot, services and results that count up. On wide screens they stack as you scroll.
+- [Before and After Slider](https://codergallery.com/components/before-after-slider.md): Drag a handle to wipe between an old site and its redesign. It sweeps once by itself when it comes into view.
+- [Integrations Grid](https://codergallery.com/components/integrations-grid.md): App tiles wired to your logo, with pulses running along the wires. Each connection lights up in turn with its description.
+- [Newsletter Signup](https://codergallery.com/components/newsletter-signup.md): An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.
+- [Blog Grid](https://codergallery.com/components/blog-grid.md): Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.
+- [Changelog](https://codergallery.com/components/changelog.md): Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.
+- [Sign-in Panel](https://codergallery.com/components/sign-in-panel.md): A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.
+- [How It Works Steps](https://codergallery.com/components/how-it-works-steps.md): Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.
+- [Booking Widget](https://codergallery.com/components/booking-widget.md): An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.
+- [Restaurant Menu](https://codergallery.com/components/restaurant-menu.md): A menu with sliding category tabs, vegetarian, vegan and gluten free filters, and dotted lines to each price.
+- [Gallery Masonry](https://codergallery.com/components/gallery-masonry.md): Pictures of any shape in a masonry grid with category pills, and a full-size view you can arrow through.
+- [404 Page](https://codergallery.com/components/not-found-page.md): A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon going round it, plus search and links.
+- [Cookie Banner](https://codergallery.com/components/cookie-banner.md): A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.
+- [Services Grid](https://codergallery.com/components/services-grid.md): Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.
+- [Locations and Hours](https://codergallery.com/components/locations-hours.md): A drawn map that glides to each of your places, with a live open now line, the week's hours and directions.
+- [Video Hero](https://codergallery.com/components/video-hero.md): A full-height hero over a looping video. The headline rises word by word and a ring shows how far the film has played.
+- [Announcement Bar](https://codergallery.com/components/announcement-bar.md): A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.
+
+## React website templates
+
+- [SaaS Landing Page](https://codergallery.com/components/saas-template.md): An editorial landing page for a software product, with its own sections: a big serif hero over a live flow canvas, a manifesto that lights up as you scroll, a pinned three-step story, a working feature grid, a live run counter, pricing with a usage slider, quotes, FAQ and a crosshair call to action.
+- [Agency Website](https://codergallery.com/components/agency-template.md): A whole editorial site for a design studio, with real photos: a live-clock navbar, a hero photo that opens to the edges as you scroll, a statement that lights up word by word, a case grid with a View cursor, services with a crossfading photo, the team, quotes and a full-width wordmark footer.
+- [Local Business Website](https://codergallery.com/components/local-business-template.md): A whole site for a neighbourhood business, shown as a wood-fired restaurant with real photos: a live open-now bar, a headline with photos set inside the words, a spinning Book a table badge, dish marquees, a menu that shows each dish as you hover, a sideways night timeline, reviews, a photo wall, a booking card tied to the opening hours and a drawn map.
+- [Law Firm Website](https://codergallery.com/components/law-firm-template.md): A whole site for a law firm, typeset like a fine legal document, with real photos: a table-of-contents menu, a full-width hero with a turning wax seal, a statement whose redactions lift as you scroll, practice areas that open like clauses, case files with outcome stamps, a pinned how-we-work story, the partners, a journal and a consultation form with live office hours.
+- [Dental Clinic Website](https://codergallery.com/components/dental-clinic-template.md): A whole site for a calm modern dental studio, with its own sections: a photo hero that opens to full width, a treatment finder, a pinned studio tour, a live shade guide, honest fees, reviews, a day and time booking picker and live hours.
+- [Construction Website](https://codergallery.com/components/construction-template.md): A whole site for a general contractor, drawn like a set of building plans: a navbar with a live elevation readout, a hero on a structural grid, services that open up, filtered projects with a drawing title block, a tower that rises floor by floor as you scroll, a drawing-to-built slider, a live safety record and a quote sheet that prices the job as you choose.
+- [Portfolio Website](https://codergallery.com/components/portfolio-template.md): A personal site for an independent designer, with its own sections: a navbar with local time and when you are free, a full-width name hero with a portrait lens, stacking case studies, a filterable work index with a photo that follows the cursor, a desk story, services with a process line, a draggable lab, kind words, writing and a contact page with open months and a brief form.
+- [Fitness Studio Website](https://codergallery.com/components/fitness-studio-template.md): A whole site for a bold fitness studio, with its own sections: a navbar that shows the class on right now, a full-screen hero that plays like a film, a disciplines band, programs with an intensity meter, a weekly class schedule with day tabs, filters, spots left and booking, coaches on cards that turn over, results that count up, monthly or yearly memberships, the space, member quotes and a free-week sign-up.
+- [Beauty Salon Website](https://codergallery.com/components/beauty-salon-template.md): A whole site for a calm, high-end salon and spa, with its own sections: a navbar with a live open-now note, an editorial hero in arched frames that shows the next free chair, a treatment menu with Hair, Skin, Nails and Spa tabs and prices, a before-and-after slider, a booking desk with artist, day and time slots, the artists, rituals and membership, a lookbook, guest reviews and a gift card you set the amount of.
+- [Travel Agency Website](https://codergallery.com/components/travel-agency-template.md): A whole site for an independent travel agency, with its own sections: a route rail down the left edge whose stops fill in as you scroll, a hero of tall destination photos that widen to show the best months and starting price beside a Where, When, Who search, trip cards with style filters, a day-by-day plan with a drawn route, a 12-month best-time grid, a trip cost builder, the planners, a traveller journal, a step-by-step enquiry and a postcard footer.
+- [Hotel Website](https://codergallery.com/components/hotel-template.md): A whole site for a small boutique hotel, with its own sections: a floating concierge card that keeps your stay and opens a lift-style directory, a hero whose headline is the booking form, rooms and suites with drawn floor plans, a two-month calendar with a price on every night, a folio with taxes, what is open in the house right now, extras that add to the total, a walking-minutes guide, guest scores and an arrival guide in the footer.
+- [Event & Conference Website](https://codergallery.com/components/event-template.md): A whole site for a two-day conference, with its own sections: divider tabs down the right edge like a printed programme, a festival-poster lineup whose names open a speaker badge, a live countdown and early-bird bar, speakers by topic, the agenda as a rooms-by-time board with a time slider, ticket tiers with a team discount and a receipt, a venue plan you can pick rooms on, sponsors by tier, a question index and a save-the-date ticket stub with Add to calendar.
+
+## React animated backgrounds
+
+- [Light Rays](https://codergallery.com/components/light-rays.md): Soft volumetric shafts of light that sway slowly from a source while dust drifts through the beams, built from gradients with no WebGL.
+- [Flow Field](https://codergallery.com/components/flow-field.md): Thousands of fine streaks drifting along a smooth curl-noise current, leaving soft trails and parting around your pointer.
+- [Silk Current](https://codergallery.com/components/silk-current.md): Two flowing ribbons of light that bend toward your pointer.
+- [Liquid Gradient](https://codergallery.com/components/liquid-gradient.md): A flowing, film-grain gradient painted on the GPU. Follows the cursor like liquid.
+- [Particle Field](https://codergallery.com/components/particle-field.md): A living constellation: particles drift, link up and scatter away from the cursor.
+- [Grid Beams](https://codergallery.com/components/grid-beams.md): A blueprint grid with beams of light racing along its lines. Pure CSS.
+- [Aurora](https://codergallery.com/components/aurora.md): Soft, slowly drifting colour light for hero sections. Pure CSS, zero JavaScript cost.
+- [Dot Matrix](https://codergallery.com/components/dot-matrix.md): A halftone dot grid that breathes in slow waves and swells around the cursor.
+- [Wave Lines](https://codergallery.com/components/wave-lines.md): Layered contour lines that roll like a calm sea and bend away from the cursor.
+- [Glyph Field](https://codergallery.com/components/glyph-field.md): A living field of ASCII characters. Waves drift through it and a click sends a ripple.
+- [Contour Map](https://codergallery.com/components/contour-map.md): A slowly shifting topographic map in contour lines. The cursor raises a hill under it.
+
+## React text animations
+
+- [Mask Reveal Text](https://codergallery.com/components/mask-reveal-text.md): Large text that surfaces through a sweeping band of light as it scrolls into view, readable at every moment and in every theme.
+- [Proximity Type](https://codergallery.com/components/proximity-type.md): A big heading whose letters gain weight and width as your cursor or finger comes near, on variable fonts, with a graceful fallback and no reflow.
+- [Split Text](https://codergallery.com/components/split-text.md): Letters rise into place, one by one, as the heading scrolls into view.
+- [Shiny Text](https://codergallery.com/components/shiny-text.md): A light sweep glides across your text, perfect for badges and CTAs.
+- [Scramble Text](https://codergallery.com/components/scramble-text.md): Text that decrypts itself out of random glyphs, on scroll, on hover, or both.
+- [Rotating Text](https://codergallery.com/components/rotating-text.md): Cycles through words with a staggered letter roll and a smooth width change.
+- [Number Ticker](https://codergallery.com/components/number-ticker.md): An odometer: every digit rolls into place on its own reel when it comes into view.
+- [Typewriter](https://codergallery.com/components/typewriter.md): Types a phrase, holds it, deletes it and types the next, with a blinking caret.
+- [Split Flap](https://codergallery.com/components/split-flap.md): An airport departure board. Each tile flips through the alphabet to land on its letter.
+- [Elastic Letters](https://codergallery.com/components/elastic-letters.md): Every letter hangs on a spring. Push them with the cursor and they wobble back.
+
+## React cards and UI components
+
+- [Command Palette](https://codergallery.com/components/command-palette.md): Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.
+- [Orbit Prints](https://codergallery.com/components/orbit-prints.md): Turn a rising arc of framed prints by dragging or using the arrow keys.
+- [Sidebar](https://codergallery.com/components/sidebar.md): Drag a workspace sidebar into an icon rail, search nested pages or swipe the mobile drawer closed.
+- [Signal Map](https://codergallery.com/components/signal-map.md): Send animated signals between cities on a dotted world map. Select a city to launch a burst.
+- [Morphing Dock](https://codergallery.com/components/morphing-dock.md): Switch between a focus timer, tasks, reminders, notes and colors in a dock that resizes around each tool.
+- [Pinboard Editions](https://codergallery.com/components/pinboard-editions.md): Fan out a pinned set of prints and rotate the stack with a swipe.
+- [Lens Bars](https://codergallery.com/components/lens-bars.md): Explore daily values through a moving lens. Scrub the chart, step through dates with arrow keys or jump to the peak.
+- [Morphing Modal Cards](https://codergallery.com/components/morphing-modal-cards.md): Open a landscape print in a spring-animated dialog, then watch it fold back into the grid.
+- [Poll Card](https://codergallery.com/components/poll-card.md): A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.
+- [Drift Atlas](https://codergallery.com/components/drift-atlas.md): Explore a floating collection with pointer parallax and keyboard navigation.
+- [Product Tour](https://codergallery.com/components/product-tour.md): A guided tour over an app screen: a rose-gold spotlight cut-out glides between steps while a non-modal popover explains each one, with Next, Back, Skip, a step counter and Esc to leave.
+- [Code Diff](https://codergallery.com/components/code-diff.md): A before/after code viewer with unified and side-by-side views, folded unchanged lines, + and − markers that never rely on colour, and a copy-the-new-version button.
+- [Onboarding Checklist](https://codergallery.com/components/onboarding-checklist.md): A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.
+- [Passage Gallery](https://codergallery.com/components/passage-gallery.md): Travel through a perspective corridor of prints using the wheel, touch or keys.
+- [Drum Strip](https://codergallery.com/components/drum-strip.md): Spin an endless curved strip of prints and pause on a favourite.
+- [Kanban Board](https://codergallery.com/components/kanban-board.md): Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.
+- [Chart Reveal](https://codergallery.com/components/chart-reveal.md): An SVG area, line or bar chart that draws itself in when it scrolls into view, with a scrub cursor for mouse, touch and keyboard and a hidden data table for screen readers.
+- [Step Form](https://codergallery.com/components/step-form.md): A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.
+- [Upload Dropzone](https://codergallery.com/components/upload-dropzone.md): A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.
+- [Toast Stack](https://codergallery.com/components/toast-stack.md): Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.
+- [Code Tabs](https://codergallery.com/components/code-tabs.md): A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.
+- [Carousel](https://codergallery.com/components/carousel.md): A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.
+- [Modal](https://codergallery.com/components/modal.md): A native dialog with focus trapping, Escape dismissal and a configurable trigger.
+- [Kinetic Knot](https://codergallery.com/components/kinetic-knot.md): A sculptural trefoil built from hundreds of rotating fins. Drag to turn it or use the arrow keys.
+- [Card](https://codergallery.com/components/card.md): A surface that groups related content, with a header, sections and a tinted footer.
+- [Color Picker](https://codergallery.com/components/color-picker.md): A saturation area, hue and alpha sliders, hex/rgb/hsl/oklch and presets.
+- [Spotlight Card](https://codergallery.com/components/spotlight-card.md): A card with a soft glow and border light that follow your cursor.
+- [Tilt Card](https://codergallery.com/components/tilt-card.md): A 3D card that tilts toward the cursor with a moving glare.
+- [Border Beam](https://codergallery.com/components/border-beam.md): A card whose border carries a travelling beam of light.
+- [Dock](https://codergallery.com/components/dock.md): A macOS-style dock: icons swell as the cursor passes, with labels on hover.
+- [Card Stack](https://codergallery.com/components/card-stack.md): A deck of cards. Throw the top one away and it tucks in at the back.
+- [Expanding Panels](https://codergallery.com/components/expanding-panels.md): A row of panels: the active one opens wide, the rest fold into slim spines.
+- [Tactile Keys](https://codergallery.com/components/tactile-keys.md): Chunky 3D keycaps that press down when you click them or type on your keyboard.
+- [Terminal](https://codergallery.com/components/terminal.md): A terminal window that replays a session: commands type themselves, output lands line by line.
+
+## React scroll and cursor effects
+
+- [Moodboard Canvas](https://codergallery.com/components/moodboard-canvas.md): A big board of pinned art, notes, swatches and type you pan by dragging or with the arrow keys, with zoom buttons and a mini-map, and it never takes over the mouse wheel.
+- [Reading Progress TOC](https://codergallery.com/components/reading-progress-toc.md): An article layout with a sticky table of contents that highlights the section you are reading, ticks off the ones you passed and fills a progress ring as you go.
+- [Hover Preview List](https://codergallery.com/components/hover-preview-list.md): A big typographic list of projects where pointing at a row floats its image beside the cursor, keyboard focus shows it too, and touch screens get the images inline.
+- [Lens Reveal](https://codergallery.com/components/lens-reveal.md): A round lens that follows your cursor, finger or arrow keys over one picture and shows a second one underneath, with optional zoom.
+- [Magnet](https://codergallery.com/components/magnet.md): Buttons and icons that lean toward the cursor, then spring back.
+- [Click Spark](https://codergallery.com/components/click-spark.md): Bursts of sparks wherever you click. Canvas based, idle when nothing moves.
+- [Velocity Marquee](https://codergallery.com/components/velocity-marquee.md): An endless marquee that speeds up and flips direction with your scroll.
+- [Scroll Highlight](https://codergallery.com/components/scroll-highlight.md): A paragraph that lights up word by word as you scroll through it.
+- [Follow Cursor](https://codergallery.com/components/follow-cursor.md): A custom cursor: a dot, a trailing ring that grows over links, and hover labels.
+- [Stack Scroll](https://codergallery.com/components/stack-scroll.md): Cards pin as you scroll and pile up like a deck, each one sliding over the last.
+- [Tile Trail](https://codergallery.com/components/tile-trail.md): A quiet grid that lights up tile by tile under the cursor and fades back behind it.
+- [Zoom Reveal](https://codergallery.com/components/zoom-reveal.md): Two words part as you scroll and a small window opens up until it fills the screen.
+
+## Free courses
+
+- [Learn JavaScript](https://codergallery.com/learn/javascript): 74 lessons. Build interactive web apps with the world's most popular programming language.
+- [Learn React](https://codergallery.com/learn/react): 45 lessons. Build fast, component-based user interfaces with hooks, state, and routing.
+- [Learn TypeScript](https://codergallery.com/learn/typescript): 37 lessons. Catch bugs early and write safer JavaScript with static types and generics.
+- [Playground](https://codergallery.com/playground): run JavaScript, React and TypeScript in the browser
+
+## Optional
+
+- [Blog](https://codergallery.com/blog/): articles on React, Next.js, JavaScript and AI coding tools
+- [Source code](https://github.com/thecodergallery/web): GitHub repository, MIT license

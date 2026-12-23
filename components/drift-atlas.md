@@ -1,0 +1,44 @@
+# Drift Atlas
+
+Explore a floating collection with pointer parallax and keyboard navigation.
+
+Drift Atlas is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/drift-atlas
+- Category: Cards & UI
+
+## Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/drift-atlas.json
+npx shadcn@latest add https://codergallery.com/r/drift-atlas-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+## Usage
+
+```jsx
+import DriftAtlas from './DriftAtlas';
+
+<DriftAtlas />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| theme | 'light' \| 'dark' | light | Theme for the gallery. |
+| accent | string | #468aff | Accent for the gallery. |
+| title | string | Wild places | Heading for the gallery. |
+| parallax | number | 24 | Parallax for the gallery. |
+| size | number | 100 | Scale (%) for the gallery. |
+| radius | number | 8 | Corner radius for the gallery. |
+| speed | number | 550 | Motion (ms) for the gallery. |
+| showLabels | boolean | true | Captions for the gallery. |
+| showControls | boolean | true | Navigation for the gallery. |
+| autoPlay | boolean | false | Autoplay for the gallery. |
+| interval | number | 4 | Interval (s) for the gallery. |
+| items | PrintItem[] | Nine prints | Replace artwork with image URLs and accessible titles. |
+| className | string | — | Extra classes on the root. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
