@@ -1,26 +1,43 @@
 /* Homepage. Shared tokens (type, colour, radius, easing) are in src/index.css under .cg-home. */
 .hm { padding-top: var(--nav-h); overflow: clip; }
 .hm-section { padding-block: clamp(72px, 10vw, 152px); }
-/* Hero */
-.hm-hero { position: relative; isolation: isolate; --mx: 0; --my: 0; }
-.hm-hero-glow { z-index: -1; width: min(92vw, 1180px); aspect-ratio: 1; right: -14%; top: 50%; translate: calc(var(--mx) * 24px) calc(-50% + var(--my) * 18px); }
-.hm-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-height: min(calc(100svh - var(--nav-h)), 860px); padding-block: 48px 56px; }
-.hm-hero-copy { position: relative; z-index: 2; grid-area: 1 / 1; pointer-events: none; }
-.hm-hero-copy > * { pointer-events: auto; }
-.hm-hero-copy .hm-display { pointer-events: none; font-size: clamp(3rem, 6.1vw, 5.9rem); }
-.hm-hero-copy .hm-lead { margin-top: 28px; }
-.hm-knot { grid-area: 1 / 1; justify-self: end; width: min(56%, 740px); margin-right: -4%; perspective: 1100px; animation: hm-knot 1.5s var(--ease) both .1s; }
-@keyframes hm-knot { from { opacity: 0; transform: scale(.86) rotate(-8deg); } }
-.hm-knot-stage { position: relative; aspect-ratio: 1.08; transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px), 0) rotateY(calc(var(--mx) * 13deg)) rotateX(calc(var(--my) * -11deg)); }
-.hm-tools { position: absolute; z-index: 3; right: var(--gutter); bottom: 36px; display: flex; align-items: center; gap: 4px; padding: 5px 5px 5px 18px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--h-surface) 82%, transparent); border: 1px solid var(--h-line-2); backdrop-filter: blur(16px); font-size: 14px; }
-.hm-tools strong { font-weight: 550; margin-right: 6px; white-space: nowrap; }
-.hm-tools > div { display: flex; }
-.hm-tools button, .hm-tools > a { display: grid; place-items: center; min-width: 36px; height: 40px; border-radius: var(--r-pill); transition: background-color .2s; }
-.hm-tools button > span:only-child { width: 16px; height: 16px; border-radius: 50%; transition: scale .3s var(--ease), box-shadow .2s; }
-.hm-tools button[aria-pressed='true'] > span { box-shadow: 0 0 0 2px var(--h-surface), 0 0 0 4px currentColor; }
-.hm-tools button:hover > span:only-child { scale: 1.25; }
-.hm-tools > a:hover, .hm-tools > button:hover { background: var(--h-sunk); }
-.hm-tools .hm-tool-copy { display: flex; align-items: center; gap: 8px; padding-inline: 14px; font-weight: 500; white-space: nowrap; }
+/* Hero: centred copy, then a window where code types and the live component follows. */
+.hc { position: relative; padding-top: clamp(44px, 5vw, 72px); }
+.hc-copy { position: relative; z-index: 1; display: grid; justify-items: center; text-align: center; padding-inline: var(--gutter); }
+.hc-copy .hm-display { font-size: clamp(2.6rem, 6vw, 5.6rem); line-height: 1; text-wrap: balance; }
+.hc-copy .hm-mask > span { animation: hm-line 1s var(--ease) both; }
+.hc-copy .hm-mask:nth-child(2) > span { animation-delay: .11s; }
+.hc-copy .hm-lead { margin-top: 20px; max-width: 54ch; text-wrap: balance; }
+.hc-copy .hm-actions { justify-content: center; margin-top: 28px; }
+.hc-search { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 8px 0 18px; border-radius: var(--r-pill); border: 1px solid var(--h-line-2); background: var(--h-surface); color: var(--h-muted); font-size: 16px; transition: border-color .2s, color .2s; }
+.hc-search:hover { color: var(--h-ink); border-color: var(--h-muted); }
+.hc-search kbd { margin-left: 28px; padding: 5px 10px; border-radius: var(--r-pill); background: var(--h-sunk); font: 500 13px 'Geist Mono', monospace; }
+.hc-demo { position: relative; isolation: isolate; margin-top: clamp(36px, 3.8vw, 56px); max-width: 1240px; }
+.hc-glow { z-index: -1; left: 50%; top: -34%; width: min(110vw, 1240px); aspect-ratio: 1.7; translate: -50%; }
+.hc-window { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--h-line-2); background: #0d0d10; color: #ededf0; box-shadow: 0 50px 120px -50px #000b; }
+.hc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; border-bottom: 1px solid #ffffff14; }
+.hc-bar > div { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.hc-bar > div button { flex: none; height: 36px; padding-inline: 15px; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; color: #9b9ba6; transition: color .2s, background-color .2s; }
+.hc-bar > div button:hover { color: #fff; }
+.hc-bar > div button[aria-pressed='true'] { color: #fff; background: #ffffff1a; }
+.hc-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #c9c9d2; transition: background-color .2s; }
+.hc-icon:hover { background: #ffffff1a; }
+.hc-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: clamp(360px, 32vw, 440px); }
+.hc-code { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 22px 0 14px; }
+.hc-code pre { overflow-x: auto; scrollbar-width: none; font: 15px/1 'Geist Mono', monospace; }
+.hc-code code { display: block; white-space: normal; }
+.hc-row { display: block; height: 30px; line-height: 30px; padding-inline: 24px; white-space: pre; border-left: 2px solid transparent; }
+.hc-row[data-now] { background: #ffffff0b; border-left-color: #6684ff; }
+.hc-k { color: #ff9ecb; } .hc-t { color: #8fb0ff; } .hc-p { color: #c9c9d2; } .hc-v { color: #ffd27a; }
+.hc-caret { display: inline-block; width: 2px; height: 18px; margin-left: 1px; vertical-align: -4px; background: #fff; animation: hm-blink 1s steps(1) infinite; }
+.hc-foot { display: flex; gap: 6px; padding-inline: 16px; }
+.hc-copybtn { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 16px; border-radius: var(--r-pill); background: #ffffff14; font-size: 14px; font-weight: 500; transition: background-color .2s; }
+.hc-copybtn:hover { background: #ffffff26; }
+.hc-stage { position: relative; overflow: hidden; margin: 0 8px 8px 0; border-radius: calc(var(--r-lg) - 8px); background: #17171b; }
+.hc-live { position: absolute; inset: 0; animation: hc-in .8s var(--ease); }
+.hc-live > * { width: 100%; height: 100%; min-height: 0; }
+@keyframes hc-in { from { opacity: 0; transform: scale(1.06); } }
+.hc-hint { position: absolute; left: 14px; bottom: 14px; padding: 7px 14px; border-radius: var(--r-pill); background: #0a0a0ad9; color: #fff; font-size: 14px; font-weight: 500; pointer-events: none; }
 
 /* Wall: a tilted plane of rows that drift, and slide a little further as you scroll. */
 .hm-wall { position: relative; padding-top: clamp(56px, 7vw, 112px); --p: .4; }
@@ -153,13 +170,14 @@
   .hm-courses a > span:first-of-type { display: none; }
 }
 @media (max-width: 740px) {
-  .hm-hero-grid { min-height: 0; padding-block: 28px 32px; }
-  .hm-hero-copy, .hm-knot { grid-area: auto; }
-  .hm-knot { justify-self: center; width: min(108%, 470px); margin: -8px 0 -4px; }
-  .hm-hero-glow { right: -40%; top: 68%; width: 175vw; }
-  .hm-tools { position: static; justify-self: center; }
-  .hm-tools strong { display: none; }
-  .hm-tools { padding-left: 5px; }
+  .hc-body { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .hc-stage { order: -1; height: 270px; margin: 8px 8px 0; }
+  .hc-code { gap: 18px; padding-top: 16px; }
+  .hc-code pre { font-size: 14px; }
+  .hc-row { padding-inline: 18px; height: 27px; line-height: 27px; }
+  .hc-glow { top: -16%; }
+  .hc-search { justify-content: center; padding-right: 18px; }
+  .hc-search kbd { display: none; }
   .hm-actions > * { flex: 1 1 auto; }
   .hm-bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h'; }
   .hm-piece-stage { height: 250px; }
