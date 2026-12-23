@@ -15,7 +15,7 @@ export interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {
 
 export default function SpotlightCard({
   children,
-  spotlightColor = 'rgba(255, 138, 61, 0.22)',
+  spotlightColor = 'rgba(255, 90, 31, 0.22)',
   size = 380,
   className = '',
   style,

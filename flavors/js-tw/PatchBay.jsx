@@ -293,6 +293,7 @@ const styles = `/* Patch Bay: CoderGallery Mechanical. Tools plug into your prod
   }
   & .pb-hub b {
     max-width: 6em;
+    min-width: min-content;
     font: 650 18px/1.15 var(--m-display);
     text-align: center;
   }
@@ -334,6 +335,14 @@ const styles = `/* Patch Bay: CoderGallery Mechanical. Tools plug into your prod
     & .pb-hub b {
       max-width: 3.4em;
       font-size: 15px;
+    }
+    /* A long name runs up the unit, so the cables keep their room. */
+    & .pb-hub[data-long] b {
+      max-width: none;
+      padding-block: 14px;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      white-space: nowrap;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -529,7 +538,7 @@ export default function PatchBay({
         </div>
         <div ref={bay} className="pb-bay">
           {side('in', left)}
-          <div className="pb-hub">
+          <div className="pb-hub" data-long={hub.split(/\s+/).some((word) => word.length > 7) || undefined}>
             <span className="pb-ports" aria-hidden="true">
               {left.map((t) => (
                 <i key={t.name} data-on={isOn('in', t) || undefined} />

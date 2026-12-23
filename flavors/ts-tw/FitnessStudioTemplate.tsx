@@ -39,11 +39,11 @@ export interface FitnessStudioTemplateProps {
   /** Set to 'none' to drop the decorative gradients. */
   decoration?: 'default' | 'none';
   /** Optional video file for the hero background. Without it the hero plays a photo reel. */
-  videoSrc?: string;
+  videoSrc?: string | undefined;
   /** Load Big Shoulders Display and Manrope from Google Fonts. */
   fonts?: boolean;
   /** Optional scrolling element. Defaults to the window. */
-  scrollContainer?: RefObject<HTMLElement | null>;
+  scrollContainer?: RefObject<HTMLElement | null> | undefined;
   className?: string;
 }
 
@@ -514,9 +514,9 @@ function Count({
   scrollContainer,
 }: {
   value: number;
-  decimals?: number;
-  suffix?: string;
-  scrollContainer?: RefObject<HTMLElement | null>;
+  decimals?: number | undefined;
+  suffix?: string | undefined;
+  scrollContainer?: RefObject<HTMLElement | null> | undefined;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(value);
@@ -619,7 +619,7 @@ function Timecode() {
 }
 
 /** The film dialog: a short reel of the studio with play, pause and chapters. */
-function Film({ open, onClose, videoSrc }: { open: boolean; onClose: () => void; videoSrc?: string }) {
+function Film({ open, onClose, videoSrc }: { open: boolean; onClose: () => void; videoSrc?: string | undefined }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [chapter, setChapter] = useState(0);
   const [playing, setPlaying] = useState(true);

@@ -120,7 +120,7 @@ export interface GalleryImage {
   /** Height divided by width, such as 1.25 for a tall picture. Used for the stand-in artwork and to hold space while images load. */
   ratio?: number;
   /** Background colour of the stand-in artwork. */
-  color?: string;
+  color?: string | undefined;
 }
 
 /**
@@ -155,7 +155,7 @@ export interface GalleryMasonryProps {
 const PALETTE = ['#c9c9cc', '#c9c9cc', '#f4f4f5', '#a9a9b0', '#e4e4e2', '#8f8f98', '#2a2a2f'];
 
 /** A flat stand-in artwork, so the gallery looks finished before you add photos. */
-function Art({ i, ratio, color }: { i: number; ratio: number; color?: string }) {
+function Art({ i, ratio, color }: { i: number; ratio: number; color?: string | undefined }) {
   const w = 300;
   const h = Math.round(w * ratio);
   const bg = color || PALETTE[i % PALETTE.length];
@@ -332,7 +332,7 @@ export default function GalleryMasonry({
       <dialog
         ref={dialogRef}
         data-gm-dialog=""
-        className="w-[min(1000px,100vw_-_32px)] max-w-[none] [max-height:calc(100vh_-_32px)] p-0 [border:1px_solid_var(--gm-line)] rounded-[16px] bg-[var(--gm-card)] text-[color:var(--gm-fg)] overflow-hidden"
+        className="m-auto w-[min(1000px,100vw_-_32px)] max-w-[none] [max-height:calc(100vh_-_32px)] p-0 [border:1px_solid_var(--gm-line)] rounded-[16px] bg-[var(--gm-card)] text-[color:var(--gm-fg)] overflow-hidden"
         aria-label={current?.title}
         onClose={() => setOpen(null)}
         onClick={(e) => {

@@ -29,6 +29,8 @@ jobs:
         run: npm run typecheck:flavors
       - name: Lint
         run: npm run lint
+      - name: Props tables match the code
+        run: npm run check:props
       # build = sandbox runtime, flavour generation (js-tw), registry JSON, vite client + SSR, prerender.
       - name: Build
         run: npm run build

@@ -1,48 +1,405 @@
 import { useEffect, useId, useRef, type CSSProperties, type RefObject, useState } from 'react';
 
-// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
-const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
-
-/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
-function MechDrum({ text }: { text: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      setOn(true);
-      io.disconnect();
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const chars = Array.from(text);
-  return (
-    <span ref={ref} data-drum="">
-      <span data-drum-text="">{text}</span>
-      {chars.map((c, i) =>
-        c >= '0' && c <= '9' ? (
-          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
-            <span data-drum-wheel="">
-              {WHEEL.map((n, k) => (
-                <span key={k}>{n}</span>
-              ))}
-            </span>
-          </span>
-        ) : (
-          <span key={'t' + (chars.length - i)} aria-hidden="true">
-            {c}
-          </span>
-        ),
-      )}
-    </span>
-  );
+// Scoped styles, container queries and motion.
+const styles = `.cg-hs {
+  --hs-accent: var(--cg-accent, var(--hs-accent-prop, #ff5a1f));
+  --hs-focus: var(--cg-focus, var(--hs-accent));
+  --hs-vh: var(--hs-vh-prop, var(--hs-vh-js, 100svh));
+  --hs-pad: clamp(20px, 5cqi, 72px);
+  --hs-gap: clamp(16px, 2.2cqi, 32px);
+  --hs-card: clamp(260px, 32cqi, 420px);
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  container: hs / inline-size;
+  isolation: isolate;
+  color: var(--hs-fg);
+  background:
+    radial-gradient(70% 50% at 100% 0%, var(--hs-glow), transparent 70%),
+    linear-gradient(180deg, transparent 60%, var(--hs-glow-2)),
+    var(--hs-bg);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
+}
+.cg-hs[data-theme='dark'] {
+  --hs-bg: var(--cg-bg, #0b0b0c);
+  --hs-fg: var(--cg-fg, #f4f4f5);
+  --hs-muted: var(--cg-muted, #a3a3ab);
+  --hs-card-bg: var(--cg-card, #232328);
+  --hs-card-fg: var(--cg-card-fg, var(--hs-fg));
+  --hs-line: var(--cg-border, #2f2f35);
+  --hs-strong: color-mix(in oklab, var(--hs-accent) 88%, #fff);
+  --hs-glow: color-mix(in oklab, var(--hs-accent) 13%, transparent);
+  --hs-glow-2: color-mix(in oklab, var(--hs-accent) 6%, transparent);
+  --hs-ph-a: color-mix(in oklab, var(--hs-accent) 34%, var(--hs-card-bg));
+  --hs-ph-b: color-mix(in oklab, var(--hs-accent) 6%, var(--hs-card-bg));
+}
+.cg-hs[data-theme='light'] {
+  --hs-bg: var(--cg-bg, #f0f0ef);
+  --hs-fg: var(--cg-fg, #101011);
+  --hs-muted: var(--cg-muted, #57575c);
+  --hs-card-bg: var(--cg-card, #ffffff);
+  --hs-card-fg: var(--cg-card-fg, var(--hs-fg));
+  --hs-line: var(--cg-border, #d2d2d1);
+  --hs-strong: color-mix(in oklab, var(--hs-accent) 32%, #1b1916);
+  --hs-glow: color-mix(in oklab, var(--hs-accent) 30%, transparent);
+  --hs-glow-2: color-mix(in oklab, var(--hs-accent) 14%, transparent);
+  --hs-ph-a: color-mix(in oklab, var(--hs-accent) 72%, #fff);
+  --hs-ph-b: color-mix(in oklab, var(--hs-accent) 22%, #fff);
+}
+.cg-hs[data-decoration='none'] {
+  background: var(--hs-bg);
 }
 
-// Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+/* Header: headline on the left, text, link and progress on the right. */
+.cg-hs__head {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 48px;
+  align-items: end;
+  padding: clamp(48px, 7cqi, 96px) var(--hs-pad) clamp(24px, 3cqi, 40px);
+}
+.cg-hs__intro,
+.cg-hs__aside {
+  min-width: 0;
+}
+.cg-hs__eyebrow {
+  margin: 0 0 14px;
+  color: var(--hs-strong);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.cg-hs__title {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--hs-fg);
+  font-family: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
+  font-size: clamp(32px, 5cqi, 64px);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.cg-hs__text {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--hs-muted);
+  font-size: clamp(15px, 1.5cqi, 17px);
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.cg-hs__all {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--hs-strong);
+  color: var(--hs-fg);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.cg-hs__arrow {
+  flex: none;
+  color: var(--hs-strong);
+  transition: transform 0.25s ease;
+}
+.cg-hs__all:hover .cg-hs__arrow {
+  transform: translateX(3px);
+}
+.cg-hs__all:focus-visible {
+  outline: 2px solid var(--hs-focus);
+  outline-offset: 3px;
+}
+.cg-hs__progress {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--hs-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cg-hs__count {
+  flex: none;
+  color: var(--hs-fg);
+}
+.cg-hs__bar {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 48px;
+  max-width: 220px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--hs-line);
+}
+.cg-hs__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hs-strong);
+  transform: scaleX(var(--hs-p, 0));
+  transform-origin: 0 50%;
+}
+.cg-hs__cue {
+  flex: none;
+}
+
+/* Stacked layout: the default, for narrow containers and reduced motion. */
+.cg-hs__reel {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--hs-gap);
+  margin: 0;
+  padding: 0 var(--hs-pad) clamp(48px, 7cqi, 96px);
+  list-style: none;
+}
+.cg-hs__item {
+  position: relative;
+  min-width: 0;
+}
+.cg-hs__card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hs-line);
+  border-radius: 6px;
+  background: var(--hs-card-bg);
+  color: var(--hs-card-fg);
+  text-decoration: none;
+}
+a.cg-hs__card:focus-visible {
+  outline: 2px solid var(--hs-focus);
+  outline-offset: 3px;
+}
+.cg-hs__media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--hs-ph-b);
+}
+.cg-hs__shift {
+  position: absolute;
+  inset: 0;
+}
+.cg-hs__img,
+.cg-hs__ph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cg-hs__img {
+  object-fit: cover;
+}
+.cg-hs__ph {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 20% 0%, color-mix(in oklab, var(--hs-accent) 24%, transparent), transparent 60%),
+    linear-gradient(calc(150deg + var(--i, 0) * 41deg), var(--hs-ph-a), var(--hs-ph-b) 78%);
+}
+.cg-hs[data-decoration='none'] .cg-hs__ph {
+  background: var(--hs-ph-b);
+}
+.cg-hs__num {
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  color: var(--hs-card-fg);
+  font-family: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
+  font-size: clamp(56px, 7cqi, 96px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+a.cg-hs__card:hover .cg-hs__img,
+a.cg-hs__card:hover .cg-hs__ph,
+a.cg-hs__card:focus-visible .cg-hs__img,
+a.cg-hs__card:focus-visible .cg-hs__ph {
+  transform: scale(1.05);
+}
+.cg-hs__cap {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 16px 52px 18px 18px;
+  border-top: 1px solid var(--hs-line);
+}
+.cg-hs__meta {
+  color: var(--hs-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cg-hs__name {
+  margin: 0;
+  color: var(--hs-card-fg);
+  font-family: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
+  font-size: clamp(19px, 2cqi, 24px);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cg-hs__go {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--hs-strong);
+  transition: transform 0.25s ease;
+}
+a.cg-hs__card:hover .cg-hs__go,
+a.cg-hs__card:focus-visible .cg-hs__go {
+  transform: translate(2px, -2px);
+}
+.cg-hs__empty {
+  margin: 0;
+  padding: 0 var(--hs-pad) clamp(48px, 7cqi, 96px);
+  color: var(--hs-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@container hs (min-width: 768px) {
+  .cg-hs__head {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+/* Reel layout: wide containers with motion allowed. The pinned view stays while the reel travels. */
+@media (prefers-reduced-motion: no-preference) {
+  @container hs (min-width: 768px) {
+    .cg-hs__track {
+      --hs-run: max(0px, calc(var(--hs-pad) * 2 + var(--hs-n, 0) * var(--hs-card) + (var(--hs-n, 0) - 1) * var(--hs-gap) - 100cqi));
+      height: calc(var(--hs-vh) + var(--hs-run));
+    }
+    .cg-hs__pin {
+      position: sticky;
+      top: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      height: var(--hs-vh);
+      overflow: hidden;
+      overflow: clip;
+    }
+    /* Before the script runs (or without it), the reel can still be scrolled sideways by hand. */
+    .cg-hs__pin:not([data-ready]) {
+      overflow-x: auto;
+    }
+    .cg-hs__head {
+      padding-top: clamp(32px, 5cqi, 72px);
+    }
+    .cg-hs__progress {
+      display: flex;
+    }
+    .cg-hs__reel {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      min-height: 0;
+      padding-top: 4px;
+      padding-bottom: clamp(24px, 4cqi, 56px);
+      transform: translate3d(calc(var(--hs-p, 0) * var(--hs-run) * -1), 0, 0);
+      will-change: transform;
+    }
+    .cg-hs__item {
+      flex: none;
+      width: var(--hs-card);
+      height: min(100%, calc(var(--hs-card) * 1.35));
+    }
+    .cg-hs__media {
+      aspect-ratio: auto;
+      min-height: 40%;
+    }
+    /* Images drift a little against the reel. */
+    .cg-hs__shift {
+      inset: 0 -8%;
+      transform: translate3d(clamp(-6%, calc((var(--hs-p, 0) - var(--hs-at, 0)) * -9%), 6%), 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-hs__img,
+  .cg-hs__ph,
+  .cg-hs__go,
+  .cg-hs__arrow {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cg-hs {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .cg-hs__eyebrow,
+  .cg-hs__title,
+  .cg-hs__text,
+  .cg-hs__progress,
+  .cg-hs__count,
+  .cg-hs__meta,
+  .cg-hs__name,
+  .cg-hs__num,
+  .cg-hs__empty {
+    color: CanvasText;
+  }
+  .cg-hs__all,
+  .cg-hs__arrow {
+    border-color: LinkText;
+    color: LinkText;
+  }
+  .cg-hs__bar {
+    background: GrayText;
+  }
+  .cg-hs__fill {
+    background: CanvasText;
+  }
+  .cg-hs__card {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .cg-hs__go {
+    color: LinkText;
+  }
+  .cg-hs__ph {
+    background: Canvas;
+  }
+  .cg-hs__cap {
+    border-top-color: CanvasText;
+  }
+}
+
+.cg-hs[data-format] .cg-hs__pin{--hs-card:min(68cqi,940px)}
+.cg-hs[data-format=portrait] .cg-hs__pin{--hs-card:min(35cqi,500px)}
+.cg-hs[data-format] .cg-hs__media{isolation:isolate;box-shadow:0 0 50px color-mix(in srgb,var(--hs-accent) calc(var(--strength)*40%),transparent)}
+.cg-hs[data-format] .cg-hs__shift{inset:-6% -10%;transform:skewX(var(--slant,0deg)) scale(var(--zoom,1));filter:var(--bend,none)}
+.cg-hs[data-format] .cg-hs__media:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--noise);opacity:calc(.48 * var(--texture));mix-blend-mode:overlay}
+.cg-hs[data-format] .cg-hs__card{border-radius:0}
+.cg-hs[data-format] .cg-hs__title{font-weight:500;letter-spacing:-.07em}
+.cg-hs[data-format] .cg-hs__img{transition:transform .85s cubic-bezier(0.3,1.5,0.5,1)}
+@container hs (max-width:767px){.cg-hs[data-format=portrait] .cg-hs__media{aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.cg-hs[data-format] .cg-hs__img{transform:none!important;transition:none}}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='horizontal-showcase'] {
   --m-a: var(--hs-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -165,12 +522,53 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
   }
 }`;
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * HorizontalShowcase — a section where scrolling down the page slides a reel
  * of project cards sideways. The section pins while its reel travels, so the
  * page scroll itself drives it: no wheel hijacking, and keyboard scrolling
  * and Tab both work. On narrow containers (under 768px) and with reduced
- * motion it is a plain stacked list. Tailwind CSS. Zero dependencies.
+ * motion it is a plain stacked list. Zero dependencies.
  */
 export interface ShowcaseProject {
   /** Project name (h3). */
@@ -179,7 +577,7 @@ export interface ShowcaseProject {
   tag?: string;
   /** Year or date shown next to the tag. */
   year?: string | number;
-  /** Image URL. Without it the card shows a numbered gradient. */
+  /** Image URL. Without it the card shows a layered illustration. */
   image?: string;
   /** Alt text of the image. Leave empty when the title already says it all. */
   imageAlt?: string;
@@ -211,6 +609,14 @@ export interface HorizontalShowcaseProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  mode?: 'wide' | 'portrait';
+  secondary?: string;
+  split?: number;
+  speed?: number;
+  intensity?: number;
+  response?: number;
+  glow?: number;
+  grain?: number;
   className?: string;
 }
 
@@ -223,40 +629,6 @@ const SAMPLE_PROJECTS: ShowcaseProject[] = [
   { title: 'Lumen Dental', tag: 'Sample · Clinic website', year: 2024, href: '#' },
 ];
 
-const C = {
-  root: "group/hs @container/hs relative box-border block w-full max-w-full min-w-0 isolate text-[color:var(--hs-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--hs-accent:var(--cg-accent,var(--hs-accent-prop,#ff5a1f))] [--hs-focus:var(--cg-focus,var(--hs-accent))] [--hs-vh:var(--hs-vh-prop,var(--hs-vh-js,100svh))] [--hs-pad:clamp(20px,5cqi,72px)] [--hs-gap:clamp(16px,2.2cqi,32px)] [--hs-card:clamp(260px,32cqi,420px)] [background:radial-gradient(70%_50%_at_100%_0%,var(--hs-glow),transparent_70%),linear-gradient(180deg,transparent_60%,var(--hs-glow-2)),var(--hs-bg)] data-[theme=dark]:[--hs-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--hs-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--hs-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--hs-card-bg:var(--cg-card,#232328)] data-[theme=dark]:[--hs-card-fg:var(--cg-card-fg,var(--hs-fg))] data-[theme=dark]:[--hs-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--hs-strong:color-mix(in_oklab,var(--hs-accent)_88%,#fff)] data-[theme=dark]:[--hs-glow:color-mix(in_oklab,var(--hs-accent)_13%,transparent)] data-[theme=dark]:[--hs-glow-2:color-mix(in_oklab,var(--hs-accent)_6%,transparent)] data-[theme=dark]:[--hs-ph-a:color-mix(in_oklab,var(--hs-accent)_34%,var(--hs-card-bg))] data-[theme=dark]:[--hs-ph-b:color-mix(in_oklab,var(--hs-accent)_6%,var(--hs-card-bg))] data-[theme=light]:[--hs-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--hs-fg:var(--cg-fg,#101011)] data-[theme=light]:[--hs-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--hs-card-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--hs-card-fg:var(--cg-card-fg,var(--hs-fg))] data-[theme=light]:[--hs-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--hs-strong:color-mix(in_oklab,var(--hs-accent)_32%,#1b1916)] data-[theme=light]:[--hs-glow:color-mix(in_oklab,var(--hs-accent)_30%,transparent)] data-[theme=light]:[--hs-glow-2:color-mix(in_oklab,var(--hs-accent)_14%,transparent)] data-[theme=light]:[--hs-ph-a:color-mix(in_oklab,var(--hs-accent)_72%,#fff)] data-[theme=light]:[--hs-ph-b:color-mix(in_oklab,var(--hs-accent)_22%,#fff)] data-[decoration=none]:[background:var(--hs-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
-  static: "block",
-  track: "motion-safe:@min-[768px]/hs:[--hs-run:max(0px,calc(var(--hs-pad)_*_2_+_var(--hs-n,0)_*_var(--hs-card)_+_(var(--hs-n,0)_-_1)_*_var(--hs-gap)_-_100cqi))] motion-safe:@min-[768px]/hs:h-[calc(var(--hs-vh)_+_var(--hs-run))]",
-  pin: "motion-safe:@min-[768px]/hs:sticky motion-safe:@min-[768px]/hs:top-0 motion-safe:@min-[768px]/hs:grid motion-safe:@min-[768px]/hs:grid-rows-[auto_minmax(0,1fr)] motion-safe:@min-[768px]/hs:grid-cols-[minmax(0,1fr)] motion-safe:@min-[768px]/hs:h-[var(--hs-vh)] motion-safe:@min-[768px]/hs:overflow-hidden motion-safe:@min-[768px]/hs:supports-[overflow:clip]:overflow-clip motion-safe:@min-[768px]/hs:not-data-[ready]:overflow-x-auto",
-  head: "box-border grid grid-cols-[minmax(0,1fr)] gap-y-[18px] gap-x-12 items-end [padding:clamp(48px,7cqi,96px)_var(--hs-pad)_clamp(24px,3cqi,40px)] @min-[768px]/hs:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] motion-safe:@min-[768px]/hs:pt-[clamp(32px,5cqi,72px)]",
-  intro: "min-w-0",
-  aside: "min-w-0",
-  eyebrow: "mt-0 mx-0 mb-[14px] text-[color:var(--hs-strong)] text-[13px] font-semibold leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
-  title: "max-w-[18ch] m-0 text-[color:var(--hs-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5cqi,64px)] font-[560] tracking-[-0.03em] leading-[1.02] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
-  text: "max-w-[46ch] m-0 text-[color:var(--hs-muted)] text-[length:clamp(15px,1.5cqi,17px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
-  all: "group/all box-border inline-flex items-center gap-2.5 min-h-11 mt-[14px] py-0 px-0.5 border-b border-solid border-[color:var(--hs-strong)] text-[color:var(--hs-fg)] text-[15px] font-semibold no-underline [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--hs-focus)] forced-colors:border-[LinkText] forced-colors:text-[LinkText]",
-  arrow: "flex-none text-[color:var(--hs-strong)] [transition:transform_.25s_ease] group-hover/all:[transform:translateX(3px)] motion-reduce:[transition:none] forced-colors:text-[LinkText]",
-  progress: "hidden items-center gap-3.5 mt-[18px] text-[color:var(--hs-muted)] text-[13px] [font-variant-numeric:tabular-nums] motion-safe:@min-[768px]/hs:flex forced-colors:text-[CanvasText]",
-  count: "flex-none text-[color:var(--hs-fg)] forced-colors:text-[CanvasText]",
-  bar: "relative flex-[1_1_auto] min-w-12 max-w-[220px] h-0.5 overflow-hidden bg-[color:var(--hs-line)] forced-colors:bg-[GrayText]",
-  fill: "absolute inset-0 bg-[color:var(--hs-strong)] [transform:scaleX(var(--hs-p,0))] origin-[0_50%] forced-colors:bg-[CanvasText]",
-  cue: "flex-none",
-  reel: "box-border grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[var(--hs-gap)] m-0 [padding:0_var(--hs-pad)_clamp(48px,7cqi,96px)] list-none motion-safe:@min-[768px]/hs:flex motion-safe:@min-[768px]/hs:items-center motion-safe:@min-[768px]/hs:w-max motion-safe:@min-[768px]/hs:min-h-0 motion-safe:@min-[768px]/hs:pt-1 motion-safe:@min-[768px]/hs:pb-[clamp(24px,4cqi,56px)] motion-safe:@min-[768px]/hs:[transform:translate3d(calc(var(--hs-p,0)_*_var(--hs-run)_*_-1),0,0)] motion-safe:@min-[768px]/hs:will-change-transform",
-  item: "relative min-w-0 motion-safe:@min-[768px]/hs:flex-none motion-safe:@min-[768px]/hs:w-[var(--hs-card)] motion-safe:@min-[768px]/hs:h-[min(100%,calc(var(--hs-card)_*_1.35))]",
-  card: "box-border flex flex-col h-full overflow-hidden border border-solid border-[color:var(--hs-line)] rounded-[6px] bg-[color:var(--hs-card-bg)] text-[color:var(--hs-card-fg)] no-underline forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]",
-  link: "group/card focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--hs-focus)]",
-  media: "relative flex-[1_1_auto] min-h-0 aspect-[4/3] overflow-hidden bg-[color:var(--hs-ph-b)] motion-safe:@min-[768px]/hs:aspect-auto motion-safe:@min-[768px]/hs:min-h-[40%]",
-  shift: "absolute inset-0 motion-safe:@min-[768px]/hs:[inset:0_-8%] motion-safe:@min-[768px]/hs:[transform:translate3d(clamp(-6%,calc((var(--hs-p,0)_-_var(--hs-at,0))_*_-9%),6%),0,0)]",
-  img: "block w-full h-full object-cover [transition:transform_.7s_cubic-bezier(0.2,0.8,0.2,1)] group-hover/card:[transform:scale(1.05)] group-focus-visible/card:[transform:scale(1.05)] motion-reduce:[transition:none]",
-  ph: "relative block w-full h-full [transition:transform_.7s_cubic-bezier(0.2,0.8,0.2,1)] [background:radial-gradient(120%_90%_at_20%_0%,color-mix(in_oklab,var(--hs-accent)_24%,transparent),transparent_60%),linear-gradient(calc(150deg_+_var(--i,0)_*_41deg),var(--hs-ph-a),var(--hs-ph-b)_78%)] group-data-[decoration=none]/hs:[background:var(--hs-ph-b)] group-hover/card:[transform:scale(1.05)] group-focus-visible/card:[transform:scale(1.05)] motion-reduce:[transition:none] forced-colors:[background:Canvas]",
-  num: "absolute bottom-3 left-[18px] text-[color:var(--hs-card-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(56px,7cqi,96px)] font-medium [font-variant-numeric:tabular-nums] tracking-[-0.05em] leading-none forced-colors:text-[CanvasText]",
-  cap: "relative grid gap-1.5 pt-4 pr-[52px] pb-[18px] pl-[18px] border-t border-solid border-[color:var(--hs-line)] forced-colors:border-t-[CanvasText]",
-  meta: "text-[color:var(--hs-muted)] text-[13px] [font-variant-numeric:tabular-nums] leading-[1.5] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
-  name: "m-0 text-[color:var(--hs-card-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(19px,2cqi,24px)] font-[560] tracking-[-0.015em] leading-[1.2] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
-  go: "absolute top-4 right-4 text-[color:var(--hs-strong)] [transition:transform_.25s_ease] group-hover/card:[transform:translate(2px,-2px)] group-focus-visible/card:[transform:translate(2px,-2px)] motion-reduce:[transition:none] forced-colors:text-[LinkText]",
-  empty: "m-0 [padding:0_var(--hs-pad)_clamp(48px,7cqi,96px)] text-[color:var(--hs-muted)] text-[15px] leading-[1.6] forced-colors:text-[CanvasText]",
-};
-
 const pad2 = (n: number) => (n < 10 ? '0' + n : String(n));
 
 function findScroller(el: HTMLElement): HTMLElement | null {
@@ -264,7 +636,8 @@ function findScroller(el: HTMLElement): HTMLElement | null {
   while (node && node !== document.body && node !== document.documentElement) {
     const oy = getComputedStyle(node).overflowY;
     // overflow-x: hidden alone also computes overflow-y to auto: only count boxes that really scroll.
-    if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 1) return node;
+    if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 1)
+      return node;
     node = node.parentElement;
   }
   return null;
@@ -272,8 +645,8 @@ function findScroller(el: HTMLElement): HTMLElement | null {
 
 export default function HorizontalShowcase({
   eyebrow = 'Selected work (sample)',
-  title = 'Projects we are proud to put our name on.',
-  text = 'Keep scrolling: the reel slides sideways while the page scrolls down. Every card opens its case study.',
+  title = 'Selected work.',
+  text = 'Scroll to explore the collection.',
   projects = SAMPLE_PROJECTS,
   allLabel = 'All projects',
   allHref = '#',
@@ -284,9 +657,18 @@ export default function HorizontalShowcase({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  mode = 'wide',
+  secondary = '#23ccef',
+  split = 9,
+  speed = 1,
+  intensity = 1,
+  response = 1,
+  glow = 0.6,
+  grain = 0.25,
   className = '',
 }: HorizontalShowcaseProps) {
   const uid = useId();
+  const filterId = 'bend' + uid.replace(/[^a-z0-9]/gi, '');
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -310,6 +692,40 @@ export default function HorizontalShowcase({
     let onScreen = true;
     let shownIndex = -1;
 
+    const map = root.querySelector('feImage');
+    const bend = root.querySelector('feDisplacementMap');
+    const offsets = root.querySelectorAll('feOffset');
+    // A narrow red-channel parabola bends the middle more than the edges.
+    const strip = document.createElement('canvas');
+    strip.width = 1;
+    strip.height = 128;
+    const pen = strip.getContext('2d')!;
+    for (let k = 0; k < 128; k++) {
+      pen.fillStyle = 'rgb(' + Math.round(255 * (1 - (k / 64 - 1) ** 2)) + ',128,0)';
+      pen.fillRect(0, k, 1, 1);
+    }
+    map?.setAttribute('href', strip.toDataURL());
+    strip.width = 128;
+    for (let j = 0; j < 16384; j++) {
+      pen.fillStyle = Math.random() < 0.5 ? 'white' : 'black';
+      pen.fillRect(j % 128, Math.floor(j / 128), 1, 1);
+    }
+    root.style.setProperty('--noise', 'url(' + strip.toDataURL() + ')');
+    let last = performance.now(),
+      prev = box?.scrollTop ?? window.scrollY,
+      velocity = 0,
+      impulse = 0,
+      pointer = 0;
+    const aim = (e: PointerEvent) => {
+      pointer = (e.clientX / window.innerWidth - 0.5) * response * 0.52;
+      queue();
+    };
+    const leave = () => {
+      pointer = 0;
+      queue();
+    };
+    root.addEventListener('pointermove', aim);
+    root.addEventListener('pointerleave', leave);
     const viewTop = () => (box ? box.getBoundingClientRect().top : 0);
     const update = () => {
       raf = 0;
@@ -318,6 +734,28 @@ export default function HorizontalShowcase({
         const top = track.getBoundingClientRect().top - viewTop();
         p = Math.min(1, Math.max(0, -top / run));
       }
+
+      const now = performance.now(),
+        elapsed = Math.min(2, Math.max(0.25, (now - last) * 0.06));
+      last = now;
+      const scroll = box?.scrollTop ?? window.scrollY;
+      const goal = motion.matches ? 0 : Math.tanh((scroll - prev) / (34 * elapsed) + pointer);
+      const scrollChanged = prev !== scroll;
+      prev = scroll;
+      const step = Math.min(1.5, elapsed * speed);
+      impulse = (impulse + (goal - velocity) * 0.14 * step) * Math.pow(0.55, step);
+      velocity += impulse * step;
+      if (motion.matches || Math.abs(goal - velocity) + Math.abs(impulse) < 0.001) {
+        velocity = goal;
+        impulse = 0;
+      } else queue();
+      if (scrollChanged && !motion.matches) queue();
+      const strength = velocity * intensity;
+      root.style.setProperty('--slant', -5 * strength + 'deg');
+      root.style.setProperty('--zoom', String(1 + 0.08 * Math.abs(strength)));
+      root.style.setProperty('--bend', Math.abs(strength) > 0.002 ? 'url(#' + filterId + ')' : 'none');
+      bend?.setAttribute('scale', String(strength * 48));
+      offsets.forEach((o, j) => o.setAttribute('dx', String((j ? 1 : -1) * strength * split)));
       root.style.setProperty('--hs-p', p.toFixed(4));
       const i = n > 1 ? Math.round(p * (n - 1)) : 0;
       if (i !== shownIndex && countRef.current) {
@@ -340,7 +778,7 @@ export default function HorizontalShowcase({
         track.style.removeProperty('--hs-run');
       }
       root.setAttribute('data-mode', reelMode ? 'reel' : 'stack');
-      update();
+      queue();
     };
 
     // Tab onto a card that is off to the side: scroll the page to where the reel shows it.
@@ -386,6 +824,8 @@ export default function HorizontalShowcase({
     return () => {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      root.removeEventListener('pointermove', aim);
+      root.removeEventListener('pointerleave', leave);
       ro.disconnect();
       io.disconnect();
       target.removeEventListener('scroll', queue);
@@ -398,36 +838,55 @@ export default function HorizontalShowcase({
       root.style.removeProperty('--hs-vh-js');
       track.style.removeProperty('--hs-run');
     };
-  }, [scrollContainer, n]);
+  }, [scrollContainer, n, intensity, speed, response, split, filterId, mode]);
 
   const titleId = uid + '-title';
-  const vars = { '--hs-accent-prop': accent, '--hs-n': n, '--hs-vh-prop': height } as CSSProperties;
+  const vars = {
+    '--texture': grain,
+    '--strength': glow,
+    '--second': secondary,
+    '--hs-accent-prop': accent,
+    '--hs-n': n,
+    '--hs-vh-prop': height,
+  } as CSSProperties;
 
   const head = (
-    <header className={C.head}>
-      <div className={C.intro}>
-        {eyebrow ? <p className={C.eyebrow}>{eyebrow}</p> : null}
-        <h2 id={titleId} className={C.title}>
+    <header className="cg-hs__head">
+      <div className="cg-hs__intro">
+        {eyebrow ? <p className="cg-hs__eyebrow">{eyebrow}</p> : null}
+        <h2 id={titleId} className="cg-hs__title">
           {title}
         </h2>
       </div>
-      <div className={C.aside}>
-        {text ? <p className={C.text}>{text}</p> : null}
+      <div className="cg-hs__aside">
+        {text ? <p className="cg-hs__text">{text}</p> : null}
         {allLabel ? (
-          <a data-m="key" className={C.all} href={allHref}>
+          <a data-m="key" className="cg-hs__all" href={allHref}>
             <span>{allLabel}</span>
-            <svg className={C.arrow} viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <svg
+              className="cg-hs__arrow"
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
               <path d="M4 10h12M11 5l5 5-5 5" />
             </svg>
           </a>
         ) : null}
         {n > 1 ? (
-          <div className={C.progress} aria-hidden="true">
-            <span ref={countRef} className={C.count}><MechDrum text={String('01 / ' + pad2(n))} /></span>
-            <span data-m="gauge" className={C.bar}>
-              <span className={C.fill} />
+          <div className="cg-hs__progress" aria-hidden="true">
+            <span ref={countRef} className="cg-hs__count"><MechDrum text={String('01 / ' + pad2(n))} /></span>
+            <span data-m="gauge" className="cg-hs__bar">
+              <span className="cg-hs__fill" />
             </span>
-            <span className={C.cue}>{scrollHint}</span>
+            <span className="cg-hs__cue">{scrollHint}</span>
           </div>
         ) : null}
       </div>
@@ -435,37 +894,116 @@ export default function HorizontalShowcase({
   );
 
   return (
-    <section data-mech="horizontal-showcase" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section data-mech="horizontal-showcase" data-format={mode}
+      ref={rootRef}
+      className={'cg-hs ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+      aria-labelledby={titleId}
+    >
+      <style>{styles}</style>
+      <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          <filter id={filterId} colorInterpolationFilters="sRGB">
+            <feImage preserveAspectRatio="none" result="map" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="map"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              scale="0"
+              result="curved"
+            />
+            <feColorMatrix in="curved" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" />
+            <feOffset result="red" />
+            <feColorMatrix in="curved" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" />
+            <feOffset result="cyan" />
+            <feBlend in="red" in2="cyan" mode="screen" />
+          </filter>
+        </defs>
+      </svg>
       {n === 0 ? (
-        <div className={C.static}>
+        <div className="cg-hs__static">
           {head}
-          <p className={C.empty}>{emptyText}</p>
+          <p className="cg-hs__empty">{emptyText}</p>
         </div>
       ) : (
-        <div ref={trackRef} className={C.track}>
-          <div ref={pinRef} className={C.pin}>
+        <div ref={trackRef} className="cg-hs__track">
+          <div ref={pinRef} className="cg-hs__pin">
             {head}
-            <ul ref={reelRef} className={C.reel}>
+            <ul ref={reelRef} className="cg-hs__reel">
               {projects.map((p, i) => {
                 const meta = [p.tag, p.year].filter((x) => x !== undefined && x !== '').join(' · ');
                 const body = (
                   <>
-                    <div className={C.media}>
-                      <div className={C.shift}>
+                    <div className="cg-hs__media">
+                      <div className="cg-hs__shift">
                         {p.image ? (
-                          <img className={C.img} src={p.image} alt={p.imageAlt ?? ''} loading="lazy" decoding="async" />
+                          <img
+                            className="cg-hs__img"
+                            src={p.image}
+                            alt={p.imageAlt ?? ''}
+                            loading="lazy"
+                            decoding="async"
+                          />
                         ) : (
-                          <span className={C.ph} aria-hidden="true">
-                            <span className={C.num}>{pad2(i + 1)}</span>
-                          </span>
+                          <svg
+                            viewBox="0 0 800 520"
+                            preserveAspectRatio="xMidYMid slice"
+                            className="cg-hs__img"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <linearGradient id={filterId + 'foil' + i} x2="100%" y2="35%">
+                                <stop stopColor="#100f12" />
+                                <stop offset=".24" stopColor={i % 2 ? 'var(--second)' : 'var(--hs-accent)'} />
+                                <stop offset=".49" stopColor="#fff1df" />
+                                <stop offset=".59" stopColor={i % 2 ? 'var(--second)' : 'var(--hs-accent)'} />
+                                <stop offset="1" stopColor="#121014" />
+                              </linearGradient>
+                            </defs>
+                            <rect width="800" height="520" fill={i % 2 ? 'var(--second)' : 'var(--hs-accent)'} />
+                            <g transform={'translate(400 260) rotate(' + (-32 + i * 29) + ')'}>
+                              {Array.from({ length: 74 }, (_, k) => {
+                                const t = k / 73,
+                                  rad = 92 + 65 * Math.sin(t * 6.28 + i) + 40 * Math.cos(t * 9 + i);
+                                return (
+                                  <ellipse
+                                    key={k}
+                                    cx={Math.sin(t * 6.28 + i) * 62}
+                                    cy={210 - t * 420}
+                                    rx={Math.max(42, rad + 44)}
+                                    ry={45 + i * 6}
+                                    transform={'rotate(' + i * 35 * t + ')'}
+                                    stroke="#161316"
+                                    strokeWidth="2"
+                                    fill={'url(#' + filterId + 'foil' + i + ')'}
+                                  />
+                                );
+                              })}
+                            </g>
+                          </svg>
                         )}
                       </div>
                     </div>
-                    <div className={C.cap}>
-                      {meta ? <span className={C.meta}>{meta}</span> : null}
-                      <h3 className={C.name}>{p.title}</h3>
+                    <div className="cg-hs__cap">
+                      {meta ? <span className="cg-hs__meta">{meta}</span> : null}
+                      <h3 className="cg-hs__name">{p.title}</h3>
                       {p.href ? (
-                        <svg className={C.go} viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                        <svg
+                          className="cg-hs__go"
+                          viewBox="0 0 20 20"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
                           <path d="M6 14 14 6M7 6h7v7" />
                         </svg>
                       ) : null}
@@ -474,13 +1012,13 @@ export default function HorizontalShowcase({
                 );
                 const itemVars = { '--i': i, '--hs-at': n > 1 ? i / (n - 1) : 0 } as CSSProperties;
                 return (
-                  <li key={i} className={C.item} style={itemVars}>
+                  <li key={i} className="cg-hs__item" style={itemVars}>
                     {p.href ? (
-                      <a data-m="slab" className={C.card + ' ' + C.link} href={p.href}>
+                      <a data-m="slab" className="cg-hs__card" href={p.href}>
                         {body}
                       </a>
                     ) : (
-                      <div data-m="slab" className={C.card}>{body}</div>
+                      <div data-m="slab" className="cg-hs__card">{body}</div>
                     )}
                   </li>
                 );
@@ -489,6 +1027,7 @@ export default function HorizontalShowcase({
           </div>
         </div>
       )}
-    <style>{mech}</style></section>
+    </section>
   );
 }
+

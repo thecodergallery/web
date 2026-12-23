@@ -52,7 +52,7 @@ Rules enforced by `scripts/build-registry.mjs`: a component may import only `rea
 - [ ] Checked in all four palettes (orange, blue, yellow, green)
 - [ ] Rich live controls and a complete props table
 - [ ] All 4 flavours present; `js-tw` regenerated and committed
-- [ ] `npm run typecheck`, `typecheck:flavors`, `lint` and `build` pass; working tree clean after build
+- [ ] `npm run typecheck`, `typecheck:flavors`, `lint`, `check:props` and `build` pass; working tree clean after build
 - [ ] Keyboard, focus, ARIA, reduced motion done; contrast OK
 - [ ] No console errors or warnings, no leaks on unmount
 - [ ] Docs page and install command work; registry JSON valid
@@ -60,7 +60,7 @@ Rules enforced by `scripts/build-registry.mjs`: a component may import only `rea
 - [ ] PR says what was verified, what was NOT verified, and how to roll back
 
 ## 7. What CI does and does not cover
-CI (`.github/workflows/ci.yml`) runs: typecheck (site + flavours), lint, the full build (generation, registry, SSR, prerender), and a clean-tree check for generated files. It runs `scripts/check-gallery.mjs` as a non-blocking step because two search-ranking assertions in it are out of date.
+CI (`.github/workflows/ci.yml`) runs: typecheck (site + flavours), lint, the props tables against the code, the full build (generation, registry, SSR, prerender), and a clean-tree check for generated files. It runs `scripts/check-gallery.mjs` as a non-blocking step because two search-ranking assertions in it are out of date.
 CI does NOT run a real browser, so these remain manual or local: axe accessibility, keyboard behaviour, hydration in Next.js 16, overflow at 320/390/768/1440, reduced-motion and forced-colours, screenshots. The scripts for this are in `checks/` (see `checks/README.md`, paths inside need adjusting). Do not claim a component passed these unless you ran them.
 
 ## 8. Release

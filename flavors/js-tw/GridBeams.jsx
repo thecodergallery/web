@@ -50,7 +50,7 @@ const GRID =
 export default function GridBeams({
   cellSize = 48,
   beamCount = 8,
-  color = '#FF8A3D',
+  color = '#FF5A1F',
   lineColor = 'rgba(255, 255, 255, 0.06)',
   speed = 1,
   className = '',

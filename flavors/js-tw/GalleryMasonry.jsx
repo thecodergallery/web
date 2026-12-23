@@ -386,7 +386,7 @@ export default function GalleryMasonry({
       <dialog
         ref={dialogRef}
         data-gm-dialog=""
-        className="w-[min(1000px,100vw_-_32px)] max-w-[none] [max-height:calc(100vh_-_32px)] p-0 [border:1px_solid_var(--gm-line)] rounded-[16px] bg-[var(--gm-card)] text-[color:var(--gm-fg)] overflow-hidden"
+        className="m-auto w-[min(1000px,100vw_-_32px)] max-w-[none] [max-height:calc(100vh_-_32px)] p-0 [border:1px_solid_var(--gm-line)] rounded-[16px] bg-[var(--gm-card)] text-[color:var(--gm-fg)] overflow-hidden"
         aria-label={current?.title}
         onClose={() => setOpen(null)}
         onClick={(e) => {

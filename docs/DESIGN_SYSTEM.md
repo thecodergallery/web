@@ -66,4 +66,4 @@ All 130 components have the shared look, and all interactive ones have working p
 
 Kept as ambient motion on purpose, because stepping them looked broken: aurora, liquid-gradient, silk-current, light-rays, flow-field, particle-field, wave-lines, contour-map, signal-map, kinetic-knot, and the effects elastic-letters, scramble-text, scroll-highlight, mask-reveal-text, proximity-type, magnet, click-spark, follow-cursor, tile-trail, zoom-reveal, card-stack, terminal.
 
-Known difference between flavours, older than this system: `booking-widget` and `horizontal-showcase` have a richer TS + CSS version than the other three.
+`booking-widget` and `horizontal-showcase` predate the nested root class. Edit their TS + CSS file and stylesheet, then run `node scripts/sync-component.mjs <File> <slug> --embed`.

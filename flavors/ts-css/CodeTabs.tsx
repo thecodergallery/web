@@ -15,7 +15,7 @@ export interface CodeTab {
   label: string;
   /** The code. Copied exactly as written. */
   code?: string;
-  /** js, jsx, ts, tsx, css, json, sh, bash, shell or text. Picks the colouring and the label. */
+  /** js, jsx, ts, tsx, python, css, json, sh, bash, shell or text. Picks the colouring and the label. */
   language?: string;
   /** Shown above the code, e.g. 'src/Button.tsx'. */
   filename?: string;
@@ -44,6 +44,10 @@ export interface CodeTabsProps {
   lineNumbers?: boolean;
   /** Limit the height (px); longer code scrolls. */
   maxHeight?: number;
+  /** Heading above the tabs. Empty hides it. */
+  title?: string;
+  /** Line under the heading. */
+  text?: string;
   /** Accessible name of the tab list. */
   label?: string;
   theme?: 'dark' | 'light';
@@ -115,6 +119,10 @@ const JS_WORDS = new Set(
   'import export from default function return const let var if else for while do switch case break continue new class extends super this typeof instanceof in of as async await yield try catch finally throw interface type enum implements null undefined true false void delete static readonly public private protected keyof satisfies'.split(' '),
 );
 
+const PY_WORDS = new Set(
+  'False None True and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return self try while with yield'.split(' '),
+);
+
 const RX = {
   ws: /\s+/y,
   slash: /\/\/[^\n]*/y,
@@ -131,6 +139,8 @@ const RX = {
   shVar: /\$\{?\w+\}?/y,
   flag: /--?[\w-]+/y,
   shWord: /[^\s'"#$|&;<>()]+/y,
+  pyStr: /[rRbBfFuU]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?)/y,
+  pyAt: /@[\w.]+/y,
   jsonNum: /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y,
 };
 
@@ -144,10 +154,11 @@ const nextChar = (s: string, i: number) => {
   return s[i] ?? '';
 };
 
-type Family = 'js' | 'css' | 'sh' | 'json' | 'text';
+type Family = 'js' | 'py' | 'css' | 'sh' | 'json' | 'text';
 const familyOf = (lang = ''): Family => {
   const l = lang.toLowerCase();
   if (/^(js|jsx|ts|tsx|mjs|cjs|javascript|typescript)$/.test(l)) return 'js';
+  if (/^(py|python|python3)$/.test(l)) return 'py';
   if (/^(css|scss|less)$/.test(l)) return 'css';
   if (/^(sh|bash|zsh|shell|console|terminal)$/.test(l)) return 'sh';
   if (/^(json|json5|jsonc)$/.test(l)) return 'json';
@@ -188,6 +199,21 @@ function tokenize(code: string, lang?: string): CodeToken[][] {
         push(m, attr ? 'prop' : JS_WORDS.has(m) ? 'keyword' : nextChar(code, end) === '(' ? 'fn' : before || /^[A-Z]/.test(m) ? 'type' : 'plain');
       } else if ((m = take(RX.num, code, i))) push(m, 'number');
       else push((m = ch), 'punct');
+    } else if (fam === 'py') {
+      if ((m = take(RX.hash, code, i))) push(m, 'comment');
+      else if ((m = take(RX.pyStr, code, i))) push(m, 'string');
+      else if (wasStart && (m = take(RX.pyAt, code, i))) push(m, 'fn');
+      else if ((m = take(RX.ident, code, i))) {
+        const end = i + m.length;
+        const named = parens > 0 && /^\s*=(?!=)/.test(code.slice(end));
+        push(m, PY_WORDS.has(m) ? 'keyword' : named ? 'prop' : nextChar(code, end) === '(' ? 'fn' : /^[A-Z]/.test(m) ? 'type' : 'plain');
+      } else if ((m = take(RX.num, code, i))) push(m, 'number');
+      else {
+        m = ch;
+        if (ch === '(') parens++;
+        else if (ch === ')') parens = Math.max(0, parens - 1);
+        push(m, 'punct');
+      }
     } else if (fam === 'css') {
       if ((m = take(RX.block, code, i))) push(m, 'comment');
       else if ((m = take(RX.str, code, i))) push(m, 'string');
@@ -238,13 +264,16 @@ function tokenize(code: string, lang?: string): CodeToken[][] {
   return lines;
 }
 
-const LANG_NAMES: Record<Family, string> = { js: 'JavaScript', css: 'CSS', sh: 'Shell', json: 'JSON', text: 'Text' };
+const LANG_NAMES: Record<Family, string> = { js: 'JavaScript', py: 'Python', css: 'CSS', sh: 'Shell', json: 'JSON', text: 'Text' };
 const langLabel = (lang?: string) => {
   const l = (lang ?? '').toLowerCase();
   if (l === 'ts' || l === 'typescript') return 'TypeScript';
   if (l === 'tsx') return 'TSX';
   if (l === 'jsx') return 'JSX';
-  return lang ? LANG_NAMES[familyOf(lang)] : '';
+  if (!lang) return '';
+  const fam = familyOf(l);
+  // A language without colouring still gets its own name on the badge.
+  return fam === 'text' && !/^(text|txt|plain|plaintext)$/.test(l) ? lang.charAt(0).toUpperCase() + lang.slice(1) : LANG_NAMES[fam];
 };
 
 const noop = () => () => {};
@@ -267,6 +296,8 @@ export default function CodeTabs({
   onTabChange,
   lineNumbers = true,
   maxHeight,
+  title = '',
+  text = '',
   label = 'Code examples',
   theme = 'dark',
   accent = '#FF5A1F',
@@ -393,6 +424,12 @@ export default function CodeTabs({
 
   return (
     <div data-mech="code-tabs" className={'cg-ctabs ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+      {(title || text) && (
+        <div className="cg-ctabs__head">
+          {title && <h2 className="cg-ctabs__title">{title}</h2>}
+          {text && <p className="cg-ctabs__text">{text}</p>}
+        </div>
+      )}
       <div className="cg-ctabs__bar">
         <div ref={listRef} className="cg-ctabs__tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
           {tabs.map((tab, i) => (

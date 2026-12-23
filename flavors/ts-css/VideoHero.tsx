@@ -68,7 +68,7 @@ export interface VideoHeroProps {
   secondaryLabel?: string;
   secondaryHref?: string;
   /** The background video (mp4 or webm), muted and looping. Empty plays the moving light. */
-  images?: (string | { src: string; focus?: string })[];
+  images?: (string | { src: string; focus?: string; alt?: string })[];
   slideshow?: boolean;
   interval?: number;
   showControls?: boolean;
@@ -193,14 +193,14 @@ export default function VideoHero({
       data-paused={paused || undefined}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
     >
-      <div className="video-hero__media" aria-hidden="true">
+      <div className="video-hero__media">
         {count ? (
           <img className="video-hero__video" fetchPriority={priority ? 'high' : undefined} loading={priority ? 'eager' : undefined} decoding="async" src={typeof image === 'string' ? image : image.src}
-            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt={typeof image === 'string' ? '' : (image.alt ?? '')} />
         ) : src ? (
-          <video ref={videoRef} className="video-hero__video" src={src} poster={poster || undefined} autoPlay muted loop playsInline />
+          <video ref={videoRef} aria-hidden="true" tabIndex={-1} className="video-hero__video" src={src} poster={poster || undefined} autoPlay muted loop playsInline />
         ) : (
-          <div className="video-hero__scene" style={{display: 'var(--cg-decoration, block)'}}>
+          <div className="video-hero__scene" aria-hidden="true" style={{display: 'var(--cg-decoration, block)'}}>
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />

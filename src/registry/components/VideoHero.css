@@ -1,8 +1,9 @@
+/* The words sit on a photo or film, not on the page. theme decides if they are light or dark: the page palette only tints them. */
 .video-hero {
-  --vh-bg: var(--cg-bg, #0b0b0c);
-  --vh-fg: var(--cg-fg, #f4f4f5);
-  --vh-muted: var(--cg-muted, #a3a3ab);
-  --vh-line: var(--cg-border, #2f2f35);
+  --vh-bg: oklab(from var(--cg-bg, #0b0b0c) min(l, 0.24) a b);
+  --vh-fg: oklab(from var(--cg-fg, #f4f4f5) max(l, 0.93) a b);
+  --vh-muted: oklab(from var(--cg-muted, #a3a3ab) max(l, 0.84) a b);
+  --vh-line: oklab(from var(--cg-border, #2f2f35) min(l, 0.45) a b);
   --vh-shade: var(--cg-hero-shade, linear-gradient(180deg, rgba(14, 14, 12, 0.35) 0%, rgba(14, 14, 12, 0.1) 35%, rgba(14, 14, 12, 0.82) 100%));
   --vh-ink: var(--cg-on-accent, oklch(from var(--vh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   position: relative;
@@ -15,10 +16,10 @@
 }
 
 .video-hero[data-theme='light'] {
-  --vh-bg: var(--cg-bg, #f0f0ef);
-  --vh-fg: var(--cg-fg, #101011);
-  --vh-muted: var(--cg-muted, #57575c);
-  --vh-line: var(--cg-border, #d2d2d1);
+  --vh-bg: oklab(from var(--cg-bg, #f0f0ef) max(l, 0.9) a b);
+  --vh-fg: oklab(from var(--cg-fg, #101011) min(l, 0.3) a b);
+  --vh-muted: oklab(from var(--cg-muted, #57575c) min(l, 0.42) a b);
+  --vh-line: oklab(from var(--cg-border, #d2d2d1) max(l, 0.75) a b);
   --vh-shade: var(--cg-hero-shade, linear-gradient(180deg, rgba(244, 241, 234, 0.3) 0%, rgba(244, 241, 234, 0.15) 35%, rgba(244, 241, 234, 0.92) 100%));
 }
 
@@ -503,19 +504,19 @@
 [data-mech='video-hero'] {
   --m-a: var(--vh-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
-  --m-ground: var(--cg-bg, #0b0b0c);
-  --m-face: var(--cg-card, #232328);
-  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
-  --m-rim: var(--cg-border, #3a3a41);
+  --m-ground: oklab(from var(--cg-bg, #0b0b0c) min(l, 0.24) a b);
+  --m-face: oklab(from var(--cg-card, #232328) min(l, 0.32) a b);
+  --m-ink: oklab(from var(--cg-card-fg, var(--cg-fg, #f4f4f5)) max(l, 0.93) a b);
+  --m-rim: oklab(from var(--cg-border, #3a3a41) min(l, 0.45) a b);
   --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
   --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
   --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 [data-mech='video-hero'][data-theme='light'] {
-  --m-ground: var(--cg-bg, #f0f0ef);
-  --m-face: var(--cg-card, #ffffff);
-  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
-  --m-rim: var(--cg-border, #cfcfce);
+  --m-ground: oklab(from var(--cg-bg, #f0f0ef) max(l, 0.9) a b);
+  --m-face: oklab(from var(--cg-card, #ffffff) max(l, 0.93) a b);
+  --m-ink: oklab(from var(--cg-card-fg, var(--cg-fg, #101011)) min(l, 0.3) a b);
+  --m-rim: oklab(from var(--cg-border, #cfcfce) max(l, 0.75) a b);
   --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
   --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
 }

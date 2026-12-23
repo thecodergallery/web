@@ -208,7 +208,9 @@
   font-size: 13px;
 }
 
+/* Resets such as Tailwind's set margin: 0, which pins a dialog to the top left. */
 .gallery-masonry__dialog {
+  margin: auto;
   width: min(1000px, 100vw - 32px);
   max-width: none;
   max-height: calc(100vh - 32px);
