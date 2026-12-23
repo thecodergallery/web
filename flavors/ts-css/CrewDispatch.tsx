@@ -32,6 +32,8 @@ function useRunning(ref: RefObject<HTMLElement | null>, paused: boolean) {
 }
 
 export interface CrewDispatchProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   title?: string;
   /** The request typed into the field. */
   prompt?: string;
@@ -57,6 +59,17 @@ export interface CrewDispatchProps {
 }
 
 // One request goes in, and a job ticket prints for everyone who will work on it.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function CrewDispatch({
   title = 'One request, a whole crew',
   prompt = 'Find out why sign-ups fell last week',
@@ -74,6 +87,7 @@ export default function CrewDispatch({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }: CrewDispatchProps) {
   const root = useRef<HTMLElement>(null);
   const field = useId();
@@ -85,7 +99,8 @@ export default function CrewDispatch({
   const [out, setOut] = useState(team.length);
   const [down, setDown] = useState(false);
   const [run, setRun] = useState(0);
-  const running = useRunning(root, paused);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held);
   const auto = own === null;
   const started = useRef(false);
 
@@ -139,6 +154,7 @@ export default function CrewDispatch({
       <div data-panel="">
         <div data-head="">
           <h2>{title}</h2>
+          {showPause && auto && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
         </div>
         <form
           className="cd-form"

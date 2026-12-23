@@ -69,8 +69,8 @@ export default function SplitFlap({
   interval = 3200,
   stepMs = 60,
   length = 0,
-  tileColor = '#1b1b1f',
-  textColor = '#f4f4f5',
+  tileColor,
+  textColor,
   className = '',
 }: SplitFlapProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -98,7 +98,7 @@ export default function SplitFlap({
     <span
       ref={ref}
       className={`split-flap ${className}`}
-      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': `var(--cg-card, ${tileColor})`, '--sf-text': `var(--cg-fg, ${textColor})`, '--sf-step': `${stepMs}ms` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': tileColor ?? 'var(--cg-card, #1b1b1f)', '--sf-text': textColor ?? 'var(--cg-fg, #f4f4f5)', '--sf-step': `${stepMs}ms` } as CSSProperties}
     >
       <span className="split-flap__sr" aria-live="polite">
         {word}

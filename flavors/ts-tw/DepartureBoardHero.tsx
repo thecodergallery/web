@@ -1,7 +1,40 @@
 import { useSyncExternalStore, useEffect, useRef, useState, type CSSProperties } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+[data-mech='departure-board-hero'][data-held] [data-m~='lamp'] {
+  animation-play-state: paused;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='departure-board-hero'] {
   --m-a: var(--dh-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -150,6 +183,8 @@ const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(
  * colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface DepartureBoardHeroProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** The line above the board. */
   lead?: string;
   /** Words the board flips through. */
@@ -181,6 +216,17 @@ export interface DepartureBoardHeroProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function DepartureBoardHero({
   lead = 'Your team is cleared to',
   words = ['SHIP', 'LAUNCH', 'GROW', 'SCALE'],
@@ -199,10 +245,12 @@ export default function DepartureBoardHero({
   height = '100svh', // min height of the section
   id: anchor,
   className = '',
+  showPause = true,
 }: DepartureBoardHeroProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
+  const [held, setHeld] = useState(false);
   const [index, setIndex] = useState(0);
   const [time, setTime] = useState('');
   const list = words.length ? words.map((w) => String(w).toUpperCase()) : [''];
@@ -224,14 +272,14 @@ export default function DepartureBoardHero({
   }, []);
 
   useEffect(() => {
-    if (reduced || !active || list.length < 2) return undefined;
+    if (reduced || held || !active || list.length < 2) return undefined;
     // the longest a tile can take to land, plus the hold
     const id = setTimeout(() => setIndex((i) => (i + 1) % list.length), CHARSET.length * stepMs + interval);
     return () => clearTimeout(id);
-  }, [reduced, active, index, list.length, stepMs, interval]);
+  }, [reduced, held, active, index, list.length, stepMs, interval]);
 
   return (
-    <section id={anchor} data-mech="departure-board-hero"
+    <section id={anchor} data-mech="departure-board-hero" data-held={held || undefined}
       ref={ref}
       data-departure-hero="" className={`relative flex min-h-[var(--dh-h,100svh)] items-center overflow-hidden bg-[var(--dh-bg)] text-[color:var(--dh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
@@ -247,6 +295,7 @@ export default function DepartureBoardHero({
             {status}
           </span>
           <span className="min-w-[5ch] text-right text-[color:var(--dh-fg)]">{time || '--:--'}</span>
+          {showPause && list.length > 1 && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
         </div>
 
         <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-[clamp(36px,6cqi,72px)] font-semibold">

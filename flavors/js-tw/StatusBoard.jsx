@@ -85,7 +85,7 @@ const C = {
   desc: '-mt-1 mb-0 text-[color:var(--stb-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]',
   stripWrap: 'relative min-w-0',
   strip:
-    'flex items-end gap-0.5 box-border h-11 pt-1.5 pb-1 rounded-[6px] cursor-default touch-pan-y [-webkit-tap-highlight-color:transparent] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--stb-focus)] @max-[640px]:gap-[1.5px]',
+    'flex items-end gap-0.5 box-border h-11 pt-1.5 pb-1 rounded-[6px] cursor-default touch-pan-y [-webkit-tap-highlight-color:transparent] focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--stb-focus)] @max-[640px]:gap-[1.5px]',
   tip: "absolute bottom-[calc(100%+10px)] left-0 z-[5] grid gap-1 box-border w-max max-w-[min(280px,100%)] py-2.5 px-3 border border-[color:var(--stb-border)] rounded-[10px] bg-[color:var(--stb-raised)] [box-shadow:var(--stb-shadow)] pointer-events-none after:content-[''] after:absolute after:-bottom-1.5 after:left-[var(--stb-arrow,50%)] after:size-2.5 after:border-r after:border-b after:border-[color:var(--stb-border)] after:bg-[color:var(--stb-raised)] after:[transform:translateX(-50%)_rotate(45deg)]",
   tipDate: 'text-[color:var(--stb-muted)] text-[13px] leading-[1.3] tabular-nums',
   tipStatus:

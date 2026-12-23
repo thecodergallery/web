@@ -458,6 +458,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#DC6B46',
@@ -466,6 +467,8 @@ export default function AgencyTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -656,8 +659,8 @@ export default function AgencyTemplate({
             ))}
           </nav>
           <div className="flex flex-wrap justify-between [gap:12px] [font-size:14px] [opacity:0.75]">
-            <a data-ag-overlay-mail="" href="mailto:hello@studioatlas.co" tabIndex={menu ? 0 : -1}>
-              hello@studioatlas.co
+            <a data-ag-overlay-mail="" href={`mailto:${EMAIL}`} tabIndex={menu ? 0 : -1}>
+              {EMAIL}
             </a>
             <span>{OFFICES.map((o) => o.city).join(' · ')}</span>
           </div>
@@ -1327,9 +1330,9 @@ export default function AgencyTemplate({
               <a
                 data-ag-text-link=""
                 className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
-                href="mailto:hello@studioatlas.co"
+                href={`mailto:${EMAIL}`}
               >
-                hello@studioatlas.co
+                {EMAIL}
               </a>
               <a
                 data-ag-text-link=""

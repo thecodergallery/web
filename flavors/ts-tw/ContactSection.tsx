@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useId, useState, type CSSProperties, type FormEvent } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -195,6 +195,12 @@ export default function ContactSection({
   const [values, setValues] = useState(EMPTY);
   const [topic, setTopic] = useState(topics[0] ?? '');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef<HTMLElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === 'sent' && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const set = (k: keyof typeof EMPTY) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
   const submit = async (e: FormEvent) => {
@@ -217,7 +223,7 @@ export default function ContactSection({
   };
 
   return (
-    <section id={anchor} data-mech="contact-section"
+    <section ref={boxRef} id={anchor} data-mech="contact-section"
       data-contact-section=""
       className={`[container-type:inline-size] bg-[var(--cs-bg)] text-[color:var(--cs-fg)] ${className}`}
       data-theme={theme}
@@ -255,7 +261,7 @@ export default function ContactSection({
             <div data-m="flap"
               data-cs-done=""
               className="flex flex-col items-start justify-center min-h-[360px] [animation:cs-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)]"
-              role="status"
+              ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status"
             >
               <svg
                 data-cs-done-icon=""
@@ -268,7 +274,7 @@ export default function ContactSection({
               </svg>
               <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-[24px_0_0] [font-size:clamp(1.75rem,3.6cqi,2.5rem)] font-semibold tracking-[-0.03em]">{successTitle}</h3>
               <p className="max-w-[24em] m-[12px_0_0] text-[color:var(--cs-muted)] leading-[1.55]">{successText}</p>
-              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" data-cs-again="" className="mt-[28px] p-0 bg-transparent text-inherit cursor-pointer" onClick={() => setStatus('idle')}>
+              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" data-cs-again="" className="mt-[28px] p-0 bg-transparent text-inherit cursor-pointer" onClick={() => { setStatus('idle'); requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>('form input, form textarea')?.focus()); }}>
                 Send another
               </button>
             </div>

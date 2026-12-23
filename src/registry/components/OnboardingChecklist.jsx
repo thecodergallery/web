@@ -188,14 +188,15 @@ export default function OnboardingChecklist({
   const vars = { '--onb-accent-prop': accent };
 
   return (
-    <div id={id}
+    <div
+      id={id}
       data-mech="onboarding-checklist"
       ref={rootRef}
       className={'cg-onb ' + className}
       data-theme={theme}
       data-decoration={decoration}
       style={vars}
-      tabIndex={phase === 'gone' ? -1 : undefined}
+      tabIndex={-1}
     >
       <section
         className="cg-onb__card"

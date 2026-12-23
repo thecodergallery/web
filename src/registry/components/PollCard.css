@@ -1,6 +1,6 @@
 .cg-poll {
   --poll-accent: var(--cg-accent, var(--poll-accent-prop, #ff5a1f));
-  --poll-focus: var(--cg-focus, var(--poll-accent));
+  --poll-focus: var(--cg-focus, var(--poll-fg));
   --poll-on-accent: var(--cg-on-accent, oklch(from var(--poll-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   box-sizing: border-box;
   width: min(560px, 100%);

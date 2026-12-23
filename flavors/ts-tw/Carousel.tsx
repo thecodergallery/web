@@ -245,7 +245,7 @@ export default function Carousel({
         data-variant={variant}
         data-dragging={dragging || undefined}
         className={
-          'relative overflow-hidden rounded-[16px] touch-pan-y outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--cg-accent,#ff5a1f)] ' +
+          'relative overflow-hidden rounded-[16px] touch-pan-y focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--cg-fg,currentColor))] motion-reduce:[&_*]:[transition:none!important] ' +
           (variant === 'stacked' ? 'aspect-video' : 'aspect-video')
         }
         style={{ background: bg, cursor: draggable && count > 1 ? (dragging ? 'grabbing' : 'grab') : undefined }}

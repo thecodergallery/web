@@ -1,5 +1,40 @@
+import { useState } from 'react';
+
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+[data-mech='logo-marquee'][data-held] [data-m~='belt'] > ul {
+  animation-play-state: paused;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='logo-marquee'] {
   --m-a: var(--lm-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -63,6 +98,23 @@ const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #0b0b0c);--lm-fg:var(--
  * width. Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function LogoMarquee({
   eyebrow = 'Trusted by',
@@ -89,7 +141,9 @@ export default function LogoMarquee({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   const half = Math.ceil(logos.length / 2);
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
@@ -97,11 +151,13 @@ export default function LogoMarquee({
     <section
       id={id}
       data-mech="logo-marquee"
+      data-held={held || undefined}
       data-logo-marquee=""
       className={`[container-type:inline-size] overflow-hidden bg-[var(--lm-bg)] text-[color:var(--lm-fg)] ${className}`}
       data-theme={theme}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        position: 'relative',
         '--lm-accent': `var(--cg-accent, ${accent})`,
         '--lm-speed': `${speed}s`,
       }}
@@ -177,6 +233,13 @@ export default function LogoMarquee({
           ))}
         </div>
       </div>
+      {showPause && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 14 }}
+        />
+      )}
       <style>{mech}</style>
     </section>
   );

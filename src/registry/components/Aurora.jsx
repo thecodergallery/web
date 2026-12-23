@@ -4,26 +4,27 @@ import './Aurora.css';
  * Aurora — soft, slowly drifting colour light for hero sections.
  * Fills its parent. Pure CSS animation. Zero dependencies.
  */
-export default function Aurora({
-  colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
-  speed = 1, // 1 = default, 2 = twice as fast
-  blur = 80, // px
-  opacity = 0.4,
-  className = '',
-  children,
-}) {
+
+const AURORA = ['#FF8A3D', '#FF3D8B', '#7C5CFF'];
+
+/** @param {Record<string, any>} props */
+export default function Aurora({ colors, speed = 1, blur = 80, opacity = 0.4, className = '', children }) {
   return (
     <div
       className={`aurora ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--aurora-blur': `${blur}px`,
+        '--aurora-opacity': opacity,
+      }}
     >
       <div className="aurora__layer" aria-hidden="true">
-        {colors.slice(0, 3).map((color, i) => (
+        {(colors ?? AURORA).slice(0, 3).map((color, i) => (
           <span
             key={i}
             className={`aurora__blob aurora__blob--${i + 1}`}
             style={{
-              background: `var(--cg-accent, ${color})`,
+              background: colors ? color : `var(--cg-accent, ${color})`,
               animationDuration: `${(16 + i * 5) / speed}s`,
             }}
           />

@@ -358,6 +358,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#DC6B46',
@@ -366,6 +367,8 @@ export default function AgencyTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -532,8 +535,8 @@ export default function AgencyTemplate({
             ))}
           </nav>
           <div className="agency-template__overlay-foot">
-            <a className="agency-template__overlay-mail" href="mailto:hello@studioatlas.co" tabIndex={menu ? 0 : -1}>
-              hello@studioatlas.co
+            <a className="agency-template__overlay-mail" href={`mailto:${EMAIL}`} tabIndex={menu ? 0 : -1}>
+              {EMAIL}
             </a>
             <span>{OFFICES.map((o) => o.city).join(' · ')}</span>
           </div>
@@ -958,8 +961,8 @@ export default function AgencyTemplate({
               <span>Say hello</span>
             </a>
             <div className="agency-template__contact-direct">
-              <a className="agency-template__text-link" href="mailto:hello@studioatlas.co">
-                hello@studioatlas.co
+              <a className="agency-template__text-link" href={`mailto:${EMAIL}`}>
+                {EMAIL}
               </a>
               <a className="agency-template__text-link" href="tel:+351210000000">
                 +351 21 000 0000

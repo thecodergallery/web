@@ -59,6 +59,8 @@ export interface Announcement {
  * flat colours. Zero dependencies.
  */
 export interface AnnouncementBarProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** The messages, in order: { tag?, text, linkLabel?, href? }. */
   messages?: Announcement[];
   /** Milliseconds each message stays. */
@@ -84,6 +86,17 @@ export interface AnnouncementBarProps {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function AnnouncementBar({
   messages = [
     { tag: 'New', text: 'Evening appointments now on Wednesdays until 8pm.', linkLabel: 'Book a time', href: '#' },
@@ -101,9 +114,11 @@ export default function AnnouncementBar({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: AnnouncementBarProps) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
+  const [held, setHeld] = useState(false);
   const [closed, setClosed] = useState(false);
   const [left, setLeft] = useState<number | null>(null); // ms to the end date, after mount
 
@@ -122,11 +137,11 @@ export default function AnnouncementBar({
   }, [storageKey]);
 
   useEffect(() => {
-    if (messages.length < 2 || hold || closed) return;
+    if (messages.length < 2 || hold || held || closed) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setTimeout(() => setI((n) => (n + 1) % messages.length), interval);
     return () => clearTimeout(t);
-  }, [i, hold, closed, interval, messages.length]);
+  }, [i, hold, held, closed, interval, messages.length]);
 
   useEffect(() => {
     const end = endsAt ? new Date(endsAt).getTime() : NaN;
@@ -168,7 +183,7 @@ export default function AnnouncementBar({
           className="announcement-bar__inner"
           onPointerEnter={() => setHold(true)}
           onPointerLeave={() => setHold(false)}
-          onFocus={() => setHold(true)}
+          onFocus={(e) => setHold(!(e.target as HTMLElement).closest('[data-cg-pause]'))}
           onBlur={() => setHold(false)}
         >
           <div className="announcement-bar__track" aria-live="polite">
@@ -200,6 +215,7 @@ export default function AnnouncementBar({
             </div>
           )}
 
+          {showPause && messages.length > 1 && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ width: 30, height: 30, border: 0 }} />}
           {dismissible && (
             <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="announcement-bar__close" onClick={close} aria-label="Close announcement">
               <svg className="announcement-bar__close-icon" viewBox="0 0 24 24" aria-hidden="true">

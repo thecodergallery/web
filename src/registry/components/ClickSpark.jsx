@@ -5,14 +5,15 @@ import './ClickSpark.css';
  * ClickSpark — bursts of sparks wherever you click inside it.
  * Canvas based, only animates while sparks are alive. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function ClickSpark({
   children,
-  sparkColor = '#FF5A1F',
-  sparkSize = 12, // length of each spark line
-  sparkRadius = 22, // how far sparks travel
+  sparkColor,
+  sparkSize = 12,
+  sparkRadius = 22,
   sparkCount = 8,
-  duration = 450, // ms
+  duration = 450,
   id,
   className = '',
 }) {
@@ -21,7 +22,7 @@ export default function ClickSpark({
   const sparks = useRef([]);
   const frame = useRef(0);
   const origin = useRef({ left: 0, top: 0, dpr: 1 });
-  const opts = useRef({});
+  const opts = useRef({ sparkColor, sparkSize, sparkRadius, duration });
   useEffect(() => {
     opts.current = { sparkColor, sparkSize, sparkRadius, duration };
   });
@@ -50,15 +51,15 @@ export default function ClickSpark({
 
   const draw = (now) => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
     const { left, top, dpr } = origin.current;
     const { sparkColor, sparkSize, sparkRadius, duration } = opts.current;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr, 0, 0, dpr, -left * dpr, -top * dpr);
-    ctx.strokeStyle = getComputedStyle(ctx.canvas).getPropertyValue('--cg-accent').trim() || sparkColor;
+    ctx.strokeStyle = sparkColor ?? (getComputedStyle(ctx.canvas).getPropertyValue('--cg-accent').trim() || '#FF5A1F');
     ctx.lineWidth = 2;
     ctx.lineCap = 'round';
 
@@ -88,7 +89,9 @@ export default function ClickSpark({
   };
 
   const handleClick = (e) => {
-    const rect = wrapRef.current.getBoundingClientRect();
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     place();
@@ -100,7 +103,13 @@ export default function ClickSpark({
   };
 
   return (
-    <div id={id} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
+    <div
+      id={id}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+      ref={wrapRef}
+      onClick={handleClick}
+      className={`click-spark ${className}`}
+    >
       <canvas ref={canvasRef} className="click-spark__canvas" aria-hidden="true" />
       {children}
     </div>

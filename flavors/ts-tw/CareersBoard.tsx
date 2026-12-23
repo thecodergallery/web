@@ -412,13 +412,16 @@ export default function CareersBoard({
     setTick((t) => t + 1);
     fn();
   };
-  const clearAll = () =>
+  const clearAll = () => {
+    // The clear button disappears, so carry on from the search field.
+    document.getElementById(searchId)?.focus();
     change(() => {
       setQuery('');
       setTeamSel([]);
       setPlaceSel([]);
       setRemoteOnly(false);
     });
+  };
   const toggleIn = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
   const vars = { '--crb-accent-prop': accent, minHeight: height } as CSSProperties;

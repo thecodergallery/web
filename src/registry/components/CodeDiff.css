@@ -1,6 +1,6 @@
 .cg-cdiff {
   --cdiff-accent: var(--cg-accent, var(--cdiff-accent-prop, #ff5a1f));
-  --cdiff-focus: var(--cg-focus, var(--cdiff-accent));
+  --cdiff-focus: var(--cg-focus, var(--cdiff-fg));
   --cdiff-mono: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   box-sizing: border-box;
   container-type: inline-size;

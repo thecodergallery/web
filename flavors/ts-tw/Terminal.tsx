@@ -3,7 +3,37 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 // "$ " starts a command, "✓ " a success line, "# " a quiet note; anything else is output
 type Row = { kind: 'cmd' | 'ok' | 'dim' | 'out'; text: string };
 
-const KEYFRAMES = `@keyframes terminal-blink{50%{opacity:0}}
+const KEYFRAMES = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+@keyframes terminal-blink{50%{opacity:0}}
 [data-term-caret]{animation:terminal-blink 1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){[data-term-caret]{animation:none}}`;
 
@@ -23,6 +53,8 @@ const parse = (line: string): Row => {
  * from the start, so nothing jumps. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface TerminalProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Session lines. "$ " starts a command, "✓ " a success line, "# " a quiet note. */
   lines?: string[];
   title?: string;
@@ -37,6 +69,17 @@ export interface TerminalProps {
   /** Anchor for links such as #pricing. */
   id?: string;
   className?: string;
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 export default function Terminal({
@@ -57,10 +100,12 @@ export default function Terminal({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }: TerminalProps) {
   const rows = lines.map(parse);
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
+  const [held, setHeld] = useState(false);
   const [line, setLine] = useState(0); // lines fully shown
   const [chars, setChars] = useState(0); // letters typed of the current command
   const [still, setStill] = useState(false);
@@ -76,7 +121,7 @@ export default function Terminal({
   }, []);
 
   useEffect(() => {
-    if (!active || still) return undefined;
+    if (!active || still || held) return undefined;
     let id: ReturnType<typeof setTimeout> | undefined;
     if (line >= lines.length) {
       if (loop)
@@ -99,7 +144,7 @@ export default function Terminal({
       }
     }
     return () => clearTimeout(id);
-  }, [active, still, line, chars, lines, loop, typeSpeed, lineDelay]);
+  }, [active, still, held, line, chars, lines, loop, typeSpeed, lineDelay]);
 
   const done = still ? rows.length : line;
 
@@ -113,6 +158,7 @@ export default function Terminal({
           <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#f4f4f5)]/[0.16]" />
         </span>
         <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="absolute left-1/2 -translate-x-1/2 font-mono text-[13px] font-medium leading-none tracking-[0.04em] opacity-75">{title}</span>
+        {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto', width: 28, height: 28, border: 0 }} />}
       </div>
       <pre className="sr-only">{lines.join('\n')}</pre>
       <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="px-5 pb-[22px] pt-[18px] font-mono text-[13.5px] leading-[1.75]" aria-hidden="true">

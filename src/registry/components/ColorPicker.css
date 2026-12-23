@@ -133,6 +133,16 @@
   box-shadow: 0 3px 0 rgb(0 0 0 / 0.32);
 }
 
+.cg-cp__area:focus-visible,
+.cg-cp__hue:focus-visible,
+.cg-cp__alpha:focus-visible {
+  outline: 2px solid var(--cg-focus, var(--cp-fg));
+  outline-offset: 5px;
+}
+.cg-cp__area:focus-visible {
+  outline-offset: 2px;
+}
+
 .cg-cp__hue:focus-visible::-webkit-slider-thumb,
 .cg-cp__alpha:focus-visible::-webkit-slider-thumb {
   box-shadow:
@@ -179,7 +189,7 @@
 }
 
 .cg-cp__input:focus-visible {
-  outline: 2px solid var(--cp-accent);
+  outline: 2px solid var(--cg-focus, var(--cp-fg));
   outline-offset: 1px;
 }
 
@@ -197,7 +207,7 @@
 }
 
 .cg-cp__format:focus-visible {
-  outline: 2px solid var(--cp-accent);
+  outline: 2px solid var(--cg-focus, var(--cp-fg));
   outline-offset: 1px;
 }
 
@@ -219,7 +229,7 @@
 }
 
 .cg-cp__icon-btn:focus-visible {
-  outline: 2px solid var(--cp-accent);
+  outline: 2px solid var(--cg-focus, var(--cp-fg));
   outline-offset: 1px;
 }
 
@@ -243,7 +253,7 @@
 }
 
 .cg-cp__swatch:focus-visible {
-  outline: 2px solid var(--cp-accent);
+  outline: 2px solid var(--cg-focus, var(--cp-fg));
   outline-offset: 2px;
 }
 

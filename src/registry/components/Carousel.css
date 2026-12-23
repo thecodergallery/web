@@ -11,11 +11,17 @@
   border-radius: 16px;
   aspect-ratio: 16 / 9;
   touch-action: pan-y;
-  outline: none;
 }
 
 .cg-carousel__viewport:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--cg-accent, #ff5a1f);
+  outline: 2px solid var(--cg-focus, var(--cg-fg, currentColor));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-carousel__viewport * {
+    transition: none !important;
+  }
 }
 
 .cg-carousel__img {

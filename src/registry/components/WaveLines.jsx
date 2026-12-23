@@ -6,20 +6,22 @@ import './WaveLines.css';
  * away from the cursor. Canvas based, pauses off screen. Uses the text
  * colour by default, so it fits light and dark themes. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function WaveLines({
-  color = 'currentColor',
+  color,
   lines = 22,
-  amplitude = 18, // px
+  amplitude = 18,
   speed = 1,
   lineWidth = 1,
-  radius = 160, // cursor reach in px, 0 = off
+  radius = 160,
   className = '',
   children,
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ color, lines, amplitude, speed, lineWidth, radius });
   useEffect(() => {
     opts.current = { color, lines, amplitude, speed, lineWidth, radius };
   });
@@ -27,7 +29,8 @@ export default function WaveLines({
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!wrap || !canvas || !ctx) return;
     const still = reduced;
     let w = 0;
     let h = 0;
@@ -41,7 +44,10 @@ export default function WaveLines({
     const draw = () => {
       const { color, lines, amplitude, speed, lineWidth, radius } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink =
+        color === 'currentColor'
+          ? style.color
+          : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = ink;
@@ -139,7 +145,11 @@ export default function WaveLines({
   }, [reduced]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`wave-lines ${className}`}>
+    <div
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+      ref={wrapRef}
+      className={`wave-lines ${className}`}
+    >
       <canvas ref={canvasRef} className="wave-lines__canvas" aria-hidden="true" />
       {children && <div className="wave-lines__content">{children}</div>}
     </div>

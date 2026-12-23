@@ -1,6 +1,6 @@
 .cg-cmdk {
   --cmdk-accent: var(--cg-accent, var(--cmdk-accent-prop, #ff5a1f));
-  --cmdk-focus: var(--cg-focus, var(--cmdk-accent));
+  --cmdk-focus: var(--cg-focus, var(--cmdk-fg));
   --cmdk-ink: var(--cg-on-accent, oklch(from var(--cmdk-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
 }

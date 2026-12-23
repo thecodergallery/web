@@ -1,6 +1,6 @@
 .cg-ctabs {
   --ctabs-accent: var(--cg-accent, var(--ctabs-accent-prop, #ff5a1f));
-  --ctabs-focus: var(--cg-focus, var(--ctabs-accent));
+  --ctabs-focus: var(--cg-focus, var(--ctabs-fg));
   --ctabs-mono: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   position: relative;
   box-sizing: border-box;

@@ -1,6 +1,6 @@
 .cg-ffield {
   --ff-accent: var(--cg-accent, var(--ff-accent-prop, #ff5a1f));
-  --ff-focus: var(--cg-focus, var(--ff-accent));
+  --ff-focus: var(--cg-focus, var(--ff-fg));
   position: relative;
   box-sizing: border-box;
   display: grid;

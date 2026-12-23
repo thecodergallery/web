@@ -231,7 +231,7 @@ const styles = `.orbit-prints {
 }
 .orbit-prints :focus-visible,
 .orbit-prints:focus-visible {
-  outline: 2px solid var(--cg-focus, var(--accent));
+  outline: 2px solid var(--cg-focus, var(--ink));
   outline-offset: -2px;
 }
 .orbit-prints footer {

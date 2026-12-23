@@ -33,6 +33,8 @@ import './PortfolioTemplate.css';
 export interface PortfolioTemplateProps {
   /** Your name, used in the navbar, the hero and the footer. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** Hide decorative background gradients with 'none'. */
@@ -86,7 +88,6 @@ function srcSet(id: string, max = 2400) {
     .join(', ');
 }
 
-const EMAIL = 'hello@adareyes.design';
 const ZONE = 'Europe/Lisbon';
 const CITY = 'Lisbon';
 
@@ -493,6 +494,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#AA97F6',
@@ -501,6 +503,8 @@ export default function PortfolioTemplate({
   onSubmit,
   className = '',
 }: PortfolioTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -1148,7 +1152,7 @@ export default function PortfolioTemplate({
           {QUOTES.map((q, i) => (
             <figure key={q.name} data-on={i === quote ? '' : undefined} aria-hidden={i !== quote}>
               <blockquote>
-                <p>“{q.text}”</p>
+                <p>“{q.text.replace(/^Ada /, `${first} `)}”</p>
               </blockquote>
               <figcaption>
                 <img src={photo(q.image, 120, 120)} alt="" loading="lazy" />

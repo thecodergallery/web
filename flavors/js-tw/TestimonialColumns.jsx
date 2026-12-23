@@ -333,8 +333,7 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
     >
       <button
         type="button"
-        aria-label={'Pause track ' + (index + 1)}
-        aria-pressed={paused}
+        aria-label={(paused ? 'Play' : 'Pause') + ' track ' + (index + 1)}
         onClick={() => {
           setPaused(!paused);
           setFocused(false);

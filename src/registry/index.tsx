@@ -1733,6 +1733,7 @@ const steps = [
       { prop: "title", type: "text", label: "Heading" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["title", "string", "'One request, a whole crew'", "Heading."],
       ["prompt", "string", "sample request", "The request typed into the field."],
       ["crew", "CrewMember[]", "3 sample members", "{ role, job, tools }. One to four tickets with up to three tools each."],
@@ -1762,6 +1763,7 @@ const steps = [
       { prop: "text", type: "text", label: "Text" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["title", "string", "'Pick a model'", "Heading."],
       ["text", "string", "'Turn the knob…'", "Line under the heading. Empty hides it."],
       ["models", "DialModel[]", "6 sample models", "{ name, note, scores }. Two to eight stops. scores holds up to three numbers from 0 to 10."],
@@ -1793,6 +1795,7 @@ const steps = [
       { prop: "sendLabel", type: "text", label: "Send label" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["label", "string", "'Message'", "Label of the text field."],
       ["lines", "string[]", "3 sample lines", "Lines the deck types by itself, one after another."],
       ["layout", "'qwerty' | 'qwertz' | 'azerty'", "'qwerty'", "Keyboard layout."],
@@ -2327,7 +2330,7 @@ const commands = [
       { prop: 'interactive', type: 'toggle', label: 'Drag to rotate' },
     ],
     props: [
-      ['color', 'string', "'#FF5A1F'", 'Surface colour in hex.'],
+      ['color', 'string', 'follows --cg-accent', 'Surface colour in hex.'],
       ['folds', 'number', '216', 'Number of fins around the curve.'],
       ['speed', 'number', '1', 'Motion speed. Set to zero to hold the pose.'],
       ['interactive', 'boolean', 'true', 'Enable dragging and arrow keys.'],
@@ -2351,9 +2354,9 @@ const commands = [
       { prop: 'spread', type: 'range', label: 'Spread', min: .1, max: 2, step: .05 },
     ],
     props: [
-      ['color', 'string', "'#FF5A1F'", 'Main ribbon colour.'],
-      ['highlight', 'string', "'#FFC400'", 'Colour of the crossing strands.'],
-      ['background', 'string', "'#0B0B0C'", 'Base colour beneath the ribbons.'],
+      ['color', 'string', 'follows --cg-accent', 'Main ribbon colour.'],
+      ['highlight', 'string', 'follows --cg-accent', 'Colour of the crossing strands.'],
+      ['background', 'string', 'follows --cg-bg', 'Base colour beneath the ribbons.'],
       ['speed', 'number', '1', 'Animation speed. Zero freezes the ribbons.'],
       ['spread', 'number', '1', 'Distance between light strands.'],
       kids(), common,
@@ -2376,6 +2379,8 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['loop', 'boolean', 'true', 'Types the session again when it ends.'],
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Version 2.0 is out'", 'Small pill above the headline.'],
       ['title', 'string', "'Ship your next idea tonight.'", 'The headline.'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
@@ -2414,6 +2419,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['lead', 'string', "'Your team is cleared to'", 'The line above the board.'],
       ['words', 'string[]', "['SHIP', 'LAUNCH', 'GROW', 'SCALE']", 'Words the board flips through.'],
       ['board', 'string', "'Departures'", 'Label at the top left.'],
@@ -2759,6 +2765,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["fontFamily","string","per logo","Override wordmark typefaces."],
       ["showMarks","boolean","true","Show symbols beside the names."],
       ['eyebrow', 'string', "'Trusted by'", 'Small label above the heading.'],
@@ -2843,6 +2850,7 @@ const commands = [
       {"prop":"showChrome","label":"Window toolbar","type":"toggle"},
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["startTab","number","1","Starting tab."],
       ["pauseOnHover","boolean","true","Pause on hover."],
       ["showNumbers","boolean","true","Tab numbers."],
@@ -3668,6 +3676,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["background","string","theme","Bar background colour."],
       ["foreground","string","theme","Bar text colour."],
       ['messages', 'Announcement[]', '3 messages', '{ tag?, text, linkLabel?, href? }. They take turns.'],
@@ -3719,6 +3728,7 @@ export default function Home() {
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Studio Atlas'", 'Name shown in the navbar and the big footer wordmark.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Colour theme for every section.'],
       ['accent', 'string', "'#DC6B46'", 'One accent colour for every section.'],
       ['fonts', 'boolean', 'true', 'Load Instrument Serif and Inter Tight from Google Fonts. Set false to use your own.'],
@@ -3782,6 +3792,7 @@ export default function Home() {
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Porcelain'", 'Clinic name in the navbar, the booking note and the big footer wordmark.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Porcelain white, or deep navy.'],
       ['accent', 'string', "'#2B4BD8'", 'One accent colour for buttons, the smile line and the plan card.'],
       ['fonts', 'boolean', 'true', 'Load Funnel Display and Funnel Sans from Google Fonts. Set false to use your own.'],
@@ -3803,6 +3814,7 @@ export default function Home() {
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Halvard Build'", 'Company name, used in the navbar, the copy and the big footer wordmark.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Light is concrete and paper, dark is graphite.'],
       ['accent', 'string', "'#FF5B1F'", 'One accent colour for the crane, dimension lines and buttons. Text on it turns dark or light by itself.'],
       ['fonts', 'boolean', 'true', 'Load Archivo and JetBrains Mono from Google Fonts. Set false to use your own.'],
@@ -3824,6 +3836,7 @@ export default function Home() {
     controls: [{ prop: 'brand', type: 'text', label: 'Name' }, ...sectionCommon],
     props: [
       ['brand', 'string', "'Ada Reyes'", 'Your name: the monogram in the navbar, the big hero name you look through, and the footer.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Soft lilac paper, or deep ink.'],
       ['accent', 'string', "'#AA97F6'", 'One accent colour for the lens ring, the highlight word, the open months and the buttons.'],
       ['fonts', 'boolean', 'true', 'Load Bricolage Grotesque and IBM Plex Mono from Google Fonts. Set false to use your own.'],
@@ -3871,6 +3884,7 @@ export default function Home() {
     ],
     props: [
       ['brand', 'string', "'Aurelle'", 'Salon name in the navbar, the hero ring, the gift card, the map and the big footer wordmark.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Warm ivory, or deep espresso. The booking summary, featured ritual and footer keep their dark panels.'],
       ['accent', 'string', "'#C98B7E'", 'One accent colour for buttons, the slider handle, highlights and the gift card glow. Text on it turns dark or light by itself.'],
       ['currency', 'string', "'$'", 'Currency sign shown before every price.'],
@@ -3897,6 +3911,7 @@ export default function Home() {
     ],
     props: [
       ['brand', 'string', "'Maren'", 'Hotel name in the concierge card, the hero letterhead, the front desk and the footer.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Linen paper, or night slate. The folio and the footer keep their dark panels.'],
       ['accent', 'string', "'#2F5D4A'", 'One accent colour for buttons, your chosen nights, the current floor and highlights. Text on it turns dark or light by itself.'],
       ['currency', 'string', "'$'", 'Currency sign shown before every price.'],
@@ -3923,6 +3938,7 @@ export default function Home() {
     ],
     props: [
       ['brand', 'string', "'Offset'", 'Event name in the tabs, the hero masthead, the copy and the ticket stub.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Warm paper, or charcoal.'],
       ['accent', 'string', "'#C73E1D'", 'One accent colour for the Tickets tab, buttons, the time line and highlights. Text on it turns dark or light by itself.'],
       ['currency', 'string', "'€'", 'Currency sign shown before every price.'],
@@ -3950,6 +3966,7 @@ export default function Home() {
     ],
     props: [
       ['brand', 'string', "'Meridian'", 'Agency name in the top line, the postcard, its stamp and postmark, and the legal line.'],
+      ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
       ['theme', "'dark' | 'light'", "'light'", 'Warm chalk paper, or deep night ink.'],
       ['accent', 'string', "'#1E6B66'", 'One accent colour for the route rail, the drawn route, selected states and buttons. Text on it turns dark or light by itself.'],
       ['currency', 'string', "'$'", 'Currency sign shown before every price.'],
@@ -4100,15 +4117,15 @@ export default function Home() {
       { prop: 'interactive', type: 'toggle', label: 'Follow cursor' },
     ],
     props: [
-      ['colors', 'string[]', "['#FF5A1F','#B3360B','#FFC400']", 'Three hex colours that flow together.'],
-      ['background', 'string', "'#0B0B0C'", 'Base colour under the light.'],
+      ['colors', 'string[]', 'follows --cg-accent', 'Three hex colours that flow together. They win over the page palette.'],
+      ['background', 'string', 'follows --cg-bg', 'Base colour under the light.'],
       ['speed', 'number', '1', 'Flow speed multiplier.'],
       ['grain', 'number', '0.08', 'Film grain amount (0–0.25).'],
       ['interactive', 'boolean', 'true', 'Drift gently toward the cursor.'],
       kids(), common,
     ],
     preview: (v) => (
-      <LiquidGradient colors={[v.color1, v.color2, v.color3]} background={v.background} speed={v.speed} grain={v.grain} interactive={v.interactive}>{null}</LiquidGradient>
+      <LiquidGradient colors={v.color1 && [v.color1, v.color2, v.color3]} background={v.background} speed={v.speed} grain={v.grain} interactive={v.interactive}>{null}</LiquidGradient>
     ),
     usage: (v) => `import LiquidGradient from './LiquidGradient';
 
@@ -4135,7 +4152,7 @@ export default function Home() {
     ],
     props: [
       ['count', 'number', '90', 'Number of particles.'],
-      ['color', 'string', "'#FF5A1F'", 'Particle and line colour.'],
+      ['color', 'string', 'follows --cg-accent', 'Particle and line colour.'],
       ['linkDistance', 'number', '120', 'Max px between linked particles.'],
       ['speed', 'number', '0.4', 'Drift speed.'],
       ['mouseRadius', 'number', '140', 'Cursor push radius in px. 0 turns it off.'],
@@ -4164,8 +4181,8 @@ export default function Home() {
     props: [
       ['cellSize', 'number', '48', 'Grid cell size in px.'],
       ['beamCount', 'number', '8', 'How many beams are running.'],
-      ['color', 'string', "'#FF5A1F'", 'Beam colour.'],
-      ['lineColor', 'string', "'rgba(255,255,255,0.06)'", 'Grid line colour.'],
+      ['color', 'string', 'follows --cg-accent', 'Beam colour.'],
+      ['lineColor', 'string', 'follows --cg-border', 'Grid line colour.'],
       ['speed', 'number', '1', 'Speed multiplier.'],
       kids(), common,
     ],
@@ -4192,14 +4209,14 @@ export default function Home() {
       { prop: 'opacity', type: 'range', label: 'Opacity', min: 0.1, max: 1, step: 0.05 },
     ],
     props: [
-      ['colors', 'string[]', "['#FF8A3D','#FF3D8B','#7C5CFF']", 'Up to three colours.'],
+      ['colors', 'string[]', 'follows --cg-accent', 'Up to three colours. They win over the page palette.'],
       ['speed', 'number', '1', 'Drift speed multiplier.'],
       ['blur', 'number', '80', 'Blur radius in px.'],
       ['opacity', 'number', "0.4", 'Strength of the light.'],
       kids(), common,
     ],
     preview: (v) => (
-      <Aurora colors={[v.color1, v.color2, v.color3]} speed={v.speed} blur={v.blur} opacity={v.opacity}>{null}</Aurora>
+      <Aurora colors={v.color1 && [v.color1, v.color2, v.color3]} speed={v.speed} blur={v.blur} opacity={v.opacity}>{null}</Aurora>
     ),
     usage: (v) => `import Aurora from './Aurora';
 
@@ -4221,7 +4238,7 @@ export default function Home() {
       { prop: 'wave', type: 'toggle', label: 'Wave' },
     ],
     props: [
-      ['color', 'string', "'currentColor'", 'Dot colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['color', 'string', 'follows --cg-accent', 'Dot colour. Without a page accent it follows your text colour, so it works in light and dark mode.'],
       ['gap', 'number', '22', 'Space between dots in px.'],
       ['dotSize', 'number', '1.4', 'Resting dot radius in px.'],
       ['radius', 'number', '150', 'Cursor reach in px. 0 turns it off.'],
@@ -4252,7 +4269,7 @@ export default function Home() {
       { prop: 'radius', type: 'range', label: 'Cursor reach (px)', min: 0, max: 320, step: 10 },
     ],
     props: [
-      ['color', 'string', "'currentColor'", 'Line colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['color', 'string', 'follows --cg-accent', 'Line colour. Without a page accent it follows your text colour, so it works in light and dark mode.'],
       ['lines', 'number', '22', 'Number of lines.'],
       ['amplitude', 'number', '18', 'Height of the swell in px.'],
       ['speed', 'number', '1', 'Speed multiplier.'],
@@ -4314,8 +4331,8 @@ export default function Home() {
     props: [
       ['text', 'string', "'Shiny text'", 'The text to display.'],
       ['speed', 'number', '3', 'Seconds per sweep. Lower is faster.'],
-      ['baseColor', 'string', "'#8A8A93'", 'Resting text colour.'],
-      ['shineColor', 'string', "'#FFFFFF'", 'Colour of the light sweep.'],
+      ['baseColor', 'string', 'follows --cg-fg', 'Resting text colour.'],
+      ['shineColor', 'string', 'follows --cg-accent', 'Colour of the light sweep.'],
       ['disabled', 'boolean', 'false', 'Pause the animation.'],
       common,
     ],
@@ -4367,6 +4384,7 @@ export default function Home() {
       { prop: 'stagger', type: 'range', label: 'Letter stagger (ms)', min: 0, max: 100, step: 5 },
     ],
     props: [
+      ['paused', 'boolean', 'false', 'Stops the motion. Connect it to a pause button of your own.'],
       ['words', 'string[]', "['websites','products','brands']", 'Words to cycle through.'],
       ['interval', 'number', '2200', 'Milliseconds each word stays.'],
       ['stagger', 'number', '30', 'Milliseconds between letters.'],
@@ -4442,6 +4460,7 @@ export default function Home() {
       { prop: 'pause', type: 'range', label: 'Hold (ms)', min: 300, max: 5000, step: 100 },
     ],
     props: [
+      ['paused', 'boolean', 'false', 'Stops the motion. Connect it to a pause button of your own.'],
       ['phrases', 'string[]', "['Hello, world.', …]", 'Phrases to type, in order.'],
       ['typeSpeed', 'number', '70', 'Milliseconds per letter while typing (with a little human jitter).'],
       ['deleteSpeed', 'number', '35', 'Milliseconds per letter while deleting.'],
@@ -4564,7 +4583,7 @@ export default function Home() {
     ],
     props: [
       kids('Card content.'),
-      ['spotlightColor', 'string', "'rgba(255, 90, 31, 0.22)'", 'Any CSS colour. Use some transparency for a softer glow.'],
+      ['spotlightColor', 'string', '--cg-accent at 22%', 'Any CSS colour. Use some transparency for a softer glow.'],
       ['size', 'number', '380', 'Diameter of the glow in px.'],
       common,
     ],
@@ -4642,7 +4661,7 @@ export default function Home() {
       common,
     ],
     preview: (v) => (
-      <BorderBeam colors={[v.color1, v.color2]} duration={v.duration} borderWidth={v.borderWidth} radius={v.radius}>
+      <BorderBeam colors={v.color1 && [v.color1, v.color2]} duration={v.duration} borderWidth={v.borderWidth} radius={v.radius}>
         <div className="w-[min(360px,84vw)] p-7">
           <div className="font-mono text-xs  text-white/50">Pro plan</div>
           <div className="mt-2 text-3xl font-semibold">Coming soon</div>
@@ -4791,7 +4810,7 @@ const items = [
     ],
     props: [
       kids('The area that sparks when clicked.'),
-      ['sparkColor', 'string', "'#FF5A1F'", 'Spark colour.'],
+      ['sparkColor', 'string', 'follows --cg-accent', 'Spark colour.'],
       ['sparkSize', 'number', '12', 'Length of each spark line.'],
       ['sparkRadius', 'number', '22', 'How far sparks travel in px.'],
       ['sparkCount', 'number', '8', 'Sparks per click.'],
@@ -4819,6 +4838,7 @@ const items = [
       { prop: 'pauseOnHover', type: 'toggle', label: 'Pause on hover' },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       kids('Items to repeat.'),
       ['speed', 'number', '60', 'Pixels per second at rest.'],
       ['velocityFactor', 'number', '4', 'How much page scrolling boosts it.'],
@@ -4886,8 +4906,8 @@ const items = [
     ],
     props: [
       kids('The area that gets the custom cursor. Add data-cursor="View" to any element to show a label.'),
-      ['color', 'string', "'#FF5A1F'", 'Ring and dot colour.'],
-      ['labelColor', 'string', "'#101011'", 'Text colour inside the ring when it shows a label.'],
+      ['color', 'string', 'follows --cg-accent', 'Ring and dot colour.'],
+      ['labelColor', 'string', 'follows --cg-on-accent', 'Text colour inside the ring when it shows a label.'],
       ['size', 'number', '34', 'Ring diameter in px.'],
       ['dotSize', 'number', '6', 'Dot diameter in px.'],
       ['smoothing', 'number', '0.18', '0–1. Lower trails further behind.'],
@@ -4958,7 +4978,7 @@ const items = [
       { prop: 'indexEvery', type: 'range', label: 'Bold every Nth line', min: 0, max: 8, step: 1 },
     ],
     props: [
-      ['color', 'string', "'currentColor'", 'Line colour. The default follows your text colour, so it works in light and dark mode.'],
+      ['color', 'string', 'follows --cg-accent', 'Line colour. Without a page accent it follows your text colour, so it works in light and dark mode.'],
       ['levels', 'number', '14', 'How many contour lines.'],
       ['detail', 'number', '12', 'Px between samples. Lower is smoother but costs more.'],
       ['speed', 'number', '1', 'How fast the land shifts. 0 holds still.'],
@@ -4991,8 +5011,8 @@ const items = [
       ['interval', 'number', '3200', 'Ms a word stays after its tiles land.'],
       ['stepMs', 'number', '60', 'Ms per flip of a tile.'],
       ['length', 'number', '0', 'Number of tiles. 0 fits the longest word.'],
-      ['tileColor', 'string', "'#1b1b1f'", 'Tile colour.'],
-      ['textColor', 'string', "'#f4f4f5'", 'Letter colour.'],
+      ['tileColor', 'string', 'follows --cg-card', 'Tile colour.'],
+      ['textColor', 'string', 'follows --cg-fg', 'Letter colour.'],
       common,
     ],
     fullBleed: true,
@@ -5056,8 +5076,8 @@ const items = [
       ['size', 'number', '64', 'Size of a 1-unit key in px.'],
       ['depth', 'number', '7', 'Height of the side wall in px.'],
       ['gap', 'number', '10', 'Space between keys in px.'],
-      ['color', 'string', "'#f4f4f5'", 'Key colour.'],
-      ['textColor', 'string', "'#101011'", 'Label colour.'],
+      ['color', 'string', 'follows --cg-card', 'Key colour.'],
+      ['textColor', 'string', 'follows --cg-fg', 'Label colour.'],
       ['sideColor', 'string', 'darker color', 'Side wall colour.'],
       ['keyboard', 'boolean', 'true', 'Press the matching key when it is typed on the keyboard.'],
       ['onPress', '(key: string) => void', '—', 'Called with the label or code of each key pressed.'],
@@ -5091,6 +5111,7 @@ const items = [
       { prop: 'loop', type: 'toggle', label: 'Loop' },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['lines', 'string[]', 'a Vite setup', 'The session. "$ " starts a command, "✓ " a success line, "# " a quiet note; anything else is output.'],
       ['title', 'string', "'zsh'", 'Window title.'],
       ['prompt', 'string', "'$'", 'Prompt shown before commands.'],
@@ -5128,7 +5149,7 @@ ${v.lines.map((l: string) => `    ${JSON.stringify(l)},`).join('\n')}
       { prop: 'grid', type: 'toggle', label: 'Grid lines' },
     ],
     props: [
-      ['color', 'string', "'currentColor'", 'Tile colour. The default follows your text colour.'],
+      ['color', 'string', 'follows --cg-accent', 'Tile colour. Without a page accent it follows your text colour.'],
       ['cellSize', 'number', '32', 'Tile size in px.'],
       ['gap', 'number', '3', 'Px between lit tiles.'],
       ['duration', 'number', '900', 'Ms a tile takes to fade out.'],

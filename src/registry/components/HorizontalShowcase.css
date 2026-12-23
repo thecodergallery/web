@@ -1,6 +1,6 @@
 .cg-hs {
   --hs-accent: var(--cg-accent, var(--hs-accent-prop, #ff5a1f));
-  --hs-focus: var(--cg-focus, var(--hs-accent));
+  --hs-focus: var(--cg-focus, var(--hs-fg));
   --hs-vh: var(--hs-vh-prop, var(--hs-vh-js, 100svh));
   --hs-pad: max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100cqi - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   --hs-gap: clamp(16px, 2.2cqi, 32px);

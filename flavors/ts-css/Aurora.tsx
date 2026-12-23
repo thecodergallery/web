@@ -17,8 +17,10 @@ export interface AuroraProps {
   children?: ReactNode;
 }
 
+const AURORA = ['#FF8A3D', '#FF3D8B', '#7C5CFF'];
+
 export default function Aurora({
-  colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
+  colors,
   speed = 1,
   blur = 80,
   opacity = 0.4,
@@ -31,12 +33,12 @@ export default function Aurora({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity } as CSSProperties}
     >
       <div className="aurora__layer" aria-hidden="true">
-        {colors.slice(0, 3).map((color, i) => (
+        {(colors ?? AURORA).slice(0, 3).map((color, i) => (
           <span
             key={i}
             className={`aurora__blob aurora__blob--${i + 1}`}
             style={{
-              background: `var(--cg-accent, ${color})`,
+              background: colors ? color : `var(--cg-accent, ${color})`,
               animationDuration: `${(16 + i * 5) / speed}s`,
             }}
           />

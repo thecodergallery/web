@@ -299,6 +299,37 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
       background: Highlight;
     }
   }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }`;
 
 // True while the component is on screen, in a visible tab, and motion is welcome.
@@ -324,6 +355,23 @@ function useRunning(ref, paused) {
 }
 
 // One request goes in, and a job ticket prints for everyone who will work on it.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function CrewDispatch({
   title = 'One request, a whole crew',
@@ -342,6 +390,7 @@ export default function CrewDispatch({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const root = useRef(null);
   const field = useId();
@@ -353,7 +402,8 @@ export default function CrewDispatch({
   const [out, setOut] = useState(team.length);
   const [down, setDown] = useState(false);
   const [run, setRun] = useState(0);
-  const running = useRunning(root, paused);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held);
   const auto = own === null;
   const started = useRef(false);
 
@@ -409,6 +459,7 @@ export default function CrewDispatch({
       <div data-panel="">
         <div data-head="">
           <h2>{title}</h2>
+          {showPause && auto && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
         </div>
         <form
           className="cd-form"

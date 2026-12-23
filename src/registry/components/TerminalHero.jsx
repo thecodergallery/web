@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './TerminalHero.css';
 
 // "$ " starts a command, "✓ " a success line, "# " a quiet note; anything else is output
+
 const parse = (line) => {
   if (line.startsWith('$ ')) return { kind: 'cmd', text: line.slice(2) };
   if (line.startsWith('✓ ')) return { kind: 'ok', text: line.slice(2) };
@@ -15,6 +16,24 @@ const parse = (line) => {
  * command. Stacks on phones (it sizes itself to its own width, not the
  * window's). Dark or light theme. Zero dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function TerminalHero({
   eyebrow = 'Version 2.0 is out',
@@ -36,17 +55,20 @@ export default function TerminalHero({
   ],
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
+  loop = true,
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const rows = lines.map(parse);
   const termRef = useRef(null);
   const [active, setActive] = useState(false);
   const [still, setStill] = useState(false);
+  const [held, setHeld] = useState(false);
   const [line, setLine] = useState(0); // lines fully shown
   const [chars, setChars] = useState(0); // letters typed of the current command
 
@@ -61,9 +83,10 @@ export default function TerminalHero({
   }, []);
 
   useEffect(() => {
-    if (!active || still) return undefined;
+    if (!active || still || held) return undefined;
     let id;
     if (line >= lines.length) {
+      if (!loop) return undefined;
       id = setTimeout(() => {
         setLine(0);
         setChars(0);
@@ -83,13 +106,15 @@ export default function TerminalHero({
       }
     }
     return () => clearTimeout(id);
-  }, [active, still, line, chars, lines, typeSpeed]);
+  }, [active, still, held, line, chars, lines, typeSpeed, loop]);
 
   const done = still ? rows.length : line;
 
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="terminal-hero"
+      data-held={held || undefined}
       className={`terminal-hero ${className}`}
       data-theme={theme}
       style={{
@@ -149,6 +174,13 @@ export default function TerminalHero({
                 <i />
               </span>
               <span className="terminal-hero__name">{terminalTitle}</span>
+              {showPause && (
+                <PauseButton
+                  held={held}
+                  onToggle={() => setHeld((h) => !h)}
+                  style={{ marginLeft: 'auto', width: 28, height: 28, border: 0 }}
+                />
+              )}
             </div>
             <pre className="terminal-hero__sr">{lines.join('\n')}</pre>
             <div className="terminal-hero__body" aria-hidden="true">

@@ -17,7 +17,7 @@ export interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {
 
 export default function SpotlightCard({
   children,
-  spotlightColor = 'rgba(255, 90, 31, 0.22)',
+  spotlightColor,
   size = 380,
   id,
   className = '',
@@ -40,7 +40,7 @@ export default function SpotlightCard({
       onPointerMove={handleMove}
       className={`spotlight-card ${className}`}
       {...rest}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', ...style, '--spot-color': `var(--cg-accent, ${spotlightColor})`, '--spot-size': `${size}px` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', ...style, '--spot-color': spotlightColor ?? 'color-mix(in srgb, var(--cg-accent, #ff5a1f) 22%, transparent)', '--spot-size': `${size}px` } as CSSProperties}
     >
       {children}
     </div>

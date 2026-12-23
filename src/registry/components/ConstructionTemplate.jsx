@@ -70,7 +70,6 @@ function Pic({ id, alt, max = 2000, sizes = '100vw', eager = false, className = 
 
 const LICENCE = 'Licensed general contractor · BC 48120';
 const PHONE = '+1 604 555 0142';
-const EMAIL = 'build@example.com';
 const SITES_LIVE = 14;
 
 /** Grid-line letters, as on a structural plan. Each nav link gets one. */
@@ -767,6 +766,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#FF5B1F',
@@ -775,6 +775,8 @@ export default function ConstructionTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `build@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

@@ -18,6 +18,8 @@ const parse = (line: string): Row => {
  * from the start, so nothing jumps. Zero dependencies.
  */
 export interface TerminalProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Session lines. "$ " starts a command, "✓ " a success line, "# " a quiet note. */
   lines?: string[];
   title?: string;
@@ -32,6 +34,17 @@ export interface TerminalProps {
   /** Anchor for links such as #pricing. */
   id?: string;
   className?: string;
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 export default function Terminal({
@@ -52,10 +65,12 @@ export default function Terminal({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }: TerminalProps) {
   const rows = lines.map(parse);
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
+  const [held, setHeld] = useState(false);
   const [line, setLine] = useState(0); // lines fully shown
   const [chars, setChars] = useState(0); // letters typed of the current command
   const [still, setStill] = useState(false);
@@ -71,7 +86,7 @@ export default function Terminal({
   }, []);
 
   useEffect(() => {
-    if (!active || still) return undefined;
+    if (!active || still || held) return undefined;
     let id: ReturnType<typeof setTimeout> | undefined;
     if (line >= lines.length) {
       if (loop)
@@ -94,7 +109,7 @@ export default function Terminal({
       }
     }
     return () => clearTimeout(id);
-  }, [active, still, line, chars, lines, loop, typeSpeed, lineDelay]);
+  }, [active, still, held, line, chars, lines, loop, typeSpeed, lineDelay]);
 
   const done = still ? rows.length : line;
 
@@ -107,6 +122,7 @@ export default function Terminal({
           <i />
         </span>
         <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="terminal__title">{title}</span>
+        {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto', width: 28, height: 28, border: 0 }} />}
       </div>
       <pre className="terminal__sr">{lines.join('\n')}</pre>
       <div className="terminal__body" aria-hidden="true">

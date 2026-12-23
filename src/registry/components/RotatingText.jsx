@@ -5,22 +5,34 @@ import './RotatingText.css';
  * RotatingText — cycles through words with a staggered letter roll
  * and a smooth width change. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function RotatingText({
   words = ['websites', 'products', 'brands'],
-  interval = 2200, // ms each word stays
-  stagger = 30, // ms between letters
+  interval = 2200,
+  stagger = 30,
+  paused = false,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const rootRef = useRef(null);
+  const [seen, setSeen] = useState(true);
+  // Rests while it is off screen.
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const io = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting));
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState('auto');
   const measureRef = useRef(null);
 
   useEffect(() => {
-    if (reduced || words.length < 2) return;
+    if (reduced || paused || !seen || words.length < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [reduced, words.length, interval]);
+  }, [reduced, paused, seen, words.length, interval]);
 
   useLayoutEffect(() => {
     if (measureRef.current) setWidth(`${measureRef.current.offsetWidth}px`);
@@ -29,12 +41,40 @@ export default function RotatingText({
   const word = words[index % words.length] || '';
 
   return (
-    <span className={`rotating-text ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)', width }}>
+    <span
+      ref={rootRef}
+      className={`rotating-text ${className}`}
+      style={{
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+        color: 'var(--cg-fg, revert-layer)',
+        width,
+      }}
+    >
       <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
         {word}
       </span>
-      <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} key={index} className="rotating-text__word">
-        <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{word}</span>
+      <span
+        style={{
+          fontFamily:
+            'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+        }}
+        key={index}
+        className="rotating-text__word"
+      >
+        <span
+          style={{
+            position: 'absolute',
+            width: 1,
+            height: 1,
+            padding: 0,
+            overflow: 'hidden',
+            clipPath: 'inset(50%)',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {word}
+        </span>
         {Array.from(word).map((ch, i) => (
           <span
             key={i}

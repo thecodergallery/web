@@ -800,6 +800,9 @@ export default function LawFirmTemplate({
   onSubmit,
   className = '',
 }: LawFirmTemplateProps) {
+  // The founding partners take their surnames from the firm's name: "Hale & Mercer".
+  const [one, two] = brand.split(/\s*(?:&|\+|,|\band\b)\s*/);
+  const founders = one && two ? [`Eleanor ${one}`, `James ${two}`] : ['Eleanor Hale', 'James Mercer'];
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -1273,7 +1276,7 @@ export default function LawFirmTemplate({
               data-lw-marginalia=""
               className="[max-width:28ch] [margin-top:22px] [padding-left:14px] [border-left:1px_solid_var(--lw-accent)] [font-size:15px] [font-style:italic] [line-height:1.55] [color:var(--lw-muted)]"
             >
-              Founded by Eleanor Hale and James Mercer in a two-room office above a bakery on Queen Street.
+              Founded by {founders.join(' and ')} in a two-room office above a bakery on Queen Street.
             </p>
           </aside>
           <div data-lw-firm-body="">
@@ -1741,7 +1744,7 @@ export default function LawFirmTemplate({
             data-lw-people=""
             className="[display:grid] [grid-template-columns:repeat(2,_minmax(0,_1fr))] [gap:clamp(30px,_3cqi,_48px)_clamp(14px,_2cqi,_32px)] [padding:0_var(--lw-gutter)]"
           >
-            {COUNSEL.map((c, i) => (
+            {COUNSEL.map((c, i) => ({ ...c, name: founders[i] ?? c.name })).map((c, i) => (
               <li key={c.name} data-lw-person="" data-reveal style={{ '--lw-i': i } as CSSProperties}>
                 <figure
                   data-lw-portrait=""

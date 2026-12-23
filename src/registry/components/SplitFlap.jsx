@@ -13,7 +13,8 @@ function Flap({ target, stepMs }) {
     if (cur === target) return undefined;
     const id = setTimeout(() => {
       const i = CHARSET.indexOf(cur);
-      const jump = i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const jump =
+        i < 0 || CHARSET.indexOf(target) < 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const next = jump ? target : CHARSET[(i + 1) % CHARSET.length];
       setPrev(jump ? target : cur);
       setCur(next);
@@ -35,7 +36,10 @@ function Flap({ target, stepMs }) {
           <span key={`t${n}`} className="split-flap__half split-flap__half--top split-flap__leaf split-flap__leaf--top">
             <span className="split-flap__glyph">{prev}</span>
           </span>
-          <span key={`b${n}`} className="split-flap__half split-flap__half--bottom split-flap__leaf split-flap__leaf--bottom">
+          <span
+            key={`b${n}`}
+            className="split-flap__half split-flap__half--bottom split-flap__leaf split-flap__leaf--bottom"
+          >
             <span className="split-flap__glyph">{cur}</span>
           </span>
         </>
@@ -50,13 +54,15 @@ function Flap({ target, stepMs }) {
  * board moves on to the next word. Starts when it scrolls into view.
  * Font size sets the tile size. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function SplitFlap({
   words = ['DEPARTING', 'ON TIME', 'BOARDING'],
-  interval = 3200, // ms a word stays after it lands
-  stepMs = 60, // ms per flip
-  length = 0, // tiles; 0 = the longest word
-  tileColor = '#1b1b1f',
-  textColor = '#f4f4f5',
+  interval = 3200,
+  stepMs = 60,
+  length = 0,
+  tileColor,
+  textColor,
   className = '',
 }) {
   const ref = useRef(null);
@@ -84,7 +90,13 @@ export default function SplitFlap({
     <span
       ref={ref}
       className={`split-flap ${className}`}
-      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': `var(--cg-card, ${tileColor})`, '--sf-text': `var(--cg-fg, ${textColor})`, '--sf-step': `${stepMs}ms` }}
+      style={{
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+        '--sf-tile': tileColor ?? 'var(--cg-card, #1b1b1f)',
+        '--sf-text': textColor ?? 'var(--cg-fg, #f4f4f5)',
+        '--sf-step': `${stepMs}ms`,
+      }}
     >
       <span className="split-flap__sr" aria-live="polite">
         {word}

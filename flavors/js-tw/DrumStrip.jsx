@@ -231,7 +231,7 @@ const styles = `.drum-strip {
 }
 .drum-strip :focus-visible,
 .drum-strip:focus-visible {
-  outline: 2px solid var(--cg-focus, var(--accent));
+  outline: 2px solid var(--cg-focus, var(--ink));
   outline-offset: -2px;
 }
 .drum-strip footer {

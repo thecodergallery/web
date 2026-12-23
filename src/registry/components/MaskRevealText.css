@@ -1,6 +1,6 @@
 .cg-mrt {
   --mrt-accent: var(--cg-accent, var(--mrt-accent-prop, #ff5a1f));
-  --mrt-focus: var(--cg-focus, var(--mrt-accent));
+  --mrt-focus: var(--cg-focus, var(--mrt-fg));
   position: relative;
   box-sizing: border-box;
   display: grid;

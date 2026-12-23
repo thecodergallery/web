@@ -150,7 +150,7 @@ const C = {
   yaxis: 'relative h-[var(--chrev-h)] text-[color:var(--chrev-muted)] text-[13px] tabular-nums text-right',
   sizer: 'block invisible h-0 overflow-hidden whitespace-nowrap',
   ytick: 'absolute right-0 -translate-y-1/2 whitespace-nowrap leading-none',
-  plot: 'relative h-[var(--chrev-h)] min-w-0 rounded-[10px] touch-pan-y cursor-crosshair outline-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--chrev-focus)]',
+  plot: 'relative h-[var(--chrev-h)] min-w-0 rounded-[10px] touch-pan-y cursor-crosshair [-webkit-tap-highlight-color:transparent] focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--chrev-focus)]',
   svg: 'block w-full overflow-visible',
   empty:
     'grid place-items-center h-[var(--chrev-h)] m-0 border border-dashed border-[color:var(--chrev-border)] rounded-[10px] text-[color:var(--chrev-muted)] text-[14px]',

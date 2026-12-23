@@ -21,7 +21,7 @@ export interface WaveLinesProps {
 }
 
 export default function WaveLines({
-  color = 'currentColor',
+  color,
   lines = 22,
   amplitude = 18,
   speed = 1,
@@ -56,7 +56,7 @@ export default function WaveLines({
     const draw = () => {
       const { color, lines, amplitude, speed, lineWidth, radius } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink = color === 'currentColor' ? style.color : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = ink;

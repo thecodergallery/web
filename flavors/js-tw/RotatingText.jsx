@@ -12,18 +12,28 @@ export default function RotatingText({
   words = ['websites', 'products', 'brands'],
   interval = 2200,
   stagger = 30,
+  paused = false,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const rootRef = useRef(null);
+  const [seen, setSeen] = useState(true);
+  // Rests while it is off screen.
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const io = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting));
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState('auto');
   const measureRef = useRef(null);
 
   useEffect(() => {
-    if (reduced || words.length < 2) return;
+    if (reduced || paused || !seen || words.length < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [reduced, words.length, interval]);
+  }, [reduced, paused, seen, words.length, interval]);
 
   useLayoutEffect(() => {
     if (measureRef.current) setWidth(`${measureRef.current.offsetWidth}px`);
@@ -33,6 +43,7 @@ export default function RotatingText({
 
   return (
     <span
+      ref={rootRef}
       className={`relative inline-flex overflow-hidden pb-[0.08em] align-bottom [transition:width_0.5s_cubic-bezier(0.2,0.8,0.2,1)] ${className}`}
       style={{
         fontFamily:

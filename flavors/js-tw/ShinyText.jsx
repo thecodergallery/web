@@ -43,8 +43,8 @@ const KEYFRAMES = `@keyframes shiny-text-sweep{from{background-position:100% 0}t
 export default function ShinyText({
   text = 'Shiny text',
   speed = 3,
-  baseColor = '#8A8A93',
-  shineColor = '#FFFFFF',
+  baseColor,
+  shineColor,
   disabled = false,
   className = '',
 }) {
@@ -56,7 +56,10 @@ export default function ShinyText({
       style={{
         fontFamily:
           'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-        ...{ '--shiny-base': `var(--cg-fg, ${baseColor})`, '--shiny-shine': `var(--cg-accent, ${shineColor})` },
+        ...{
+          '--shiny-base': baseColor ?? 'var(--cg-fg, #8A8A93)',
+          '--shiny-shine': shineColor ?? 'var(--cg-accent, #FFFFFF)',
+        },
         ...(disabled ? { backgroundPosition: '0 0' } : { animation: `shiny-text-sweep ${speed}s linear infinite` }),
       }}
     >

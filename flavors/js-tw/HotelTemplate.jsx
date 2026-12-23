@@ -53,7 +53,6 @@ function photo(id, w, h, focusY) {
 
 const PHONE = '+351 220 145 300';
 const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-const EMAIL = 'desk@maren.example';
 const ZONE = 'Europe/Lisbon';
 const STREET = '18 Harbour Row';
 const TOWN = 'Old Town, 4050-112';
@@ -712,6 +711,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function HotelTemplate({
   brand = 'Maren',
+  email = '',
   theme = 'light',
   accent = '#2F5D4A',
   currency = '$',
@@ -720,6 +720,8 @@ export default function HotelTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `desk@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

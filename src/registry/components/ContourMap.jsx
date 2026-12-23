@@ -2,7 +2,30 @@ import { useSyncExternalStore, useEffect, useRef } from 'react';
 import './ContourMap.css';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
-const CASES = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
+const CASES = [
+  [],
+  [[3, 2]],
+  [[2, 1]],
+  [[3, 1]],
+  [[0, 1]],
+  [
+    [3, 0],
+    [2, 1],
+  ],
+  [[0, 2]],
+  [[3, 0]],
+  [[3, 0]],
+  [[0, 2]],
+  [
+    [0, 1],
+    [3, 2],
+  ],
+  [[0, 1]],
+  [[3, 1]],
+  [[2, 1]],
+  [[3, 2]],
+  [],
+];
 
 /**
  * ContourMap — a topographic map that slowly shifts, drawn as contour
@@ -10,21 +33,23 @@ const CASES = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0
  * The cursor raises a hill under it. Canvas based, pauses off screen.
  * Uses the text colour by default. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function ContourMap({
-  color = 'currentColor',
-  levels = 14, // number of contour lines
-  detail = 12, // px per sample, lower is smoother and heavier
+  color,
+  levels = 14,
+  detail = 12,
   speed = 1,
   lineWidth = 1,
-  radius = 180, // size of the cursor hill in px, 0 = off
-  indexEvery = 5, // every Nth line is drawn bolder, 0 = off
+  radius = 180,
+  indexEvery = 5,
   className = '',
   children,
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ color, levels, detail, speed, lineWidth, radius, indexEvery });
   useEffect(() => {
     opts.current = { color, levels, detail, speed, lineWidth, radius, indexEvery };
   });
@@ -32,7 +57,8 @@ export default function ContourMap({
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!wrap || !canvas || !ctx) return;
     const still = reduced;
     let w = 0;
     let h = 0;
@@ -47,7 +73,10 @@ export default function ContourMap({
     const draw = () => {
       const { color, levels, detail, speed, lineWidth, radius, indexEvery } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink =
+        color === 'currentColor'
+          ? style.color
+          : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       const cell = Math.max(4, detail);
       const cols = Math.ceil(w / cell) + 1;
       const rows = Math.ceil(h / cell) + 1;
@@ -173,7 +202,11 @@ export default function ContourMap({
   }, [reduced]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`contour-map ${className}`}>
+    <div
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+      ref={wrapRef}
+      className={`contour-map ${className}`}
+    >
       <canvas ref={canvasRef} className="contour-map__canvas" aria-hidden="true" />
       {children && <div className="contour-map__content">{children}</div>}
     </div>

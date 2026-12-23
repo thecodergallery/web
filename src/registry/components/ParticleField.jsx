@@ -5,19 +5,21 @@ import './ParticleField.css';
  * ParticleField — drifting particles that link up when close and
  * scatter away from the cursor. Canvas based. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function ParticleField({
   count = 90,
-  color = '#FF5A1F',
-  linkDistance = 120, // px
+  color,
+  linkDistance = 120,
   speed = 0.4,
-  mouseRadius = 140, // px, 0 = no interaction
+  mouseRadius = 140,
   className = '',
   children,
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ color, linkDistance, speed, mouseRadius });
   useEffect(() => {
     opts.current = { color, linkDistance, speed, mouseRadius };
   });
@@ -25,7 +27,8 @@ export default function ParticleField({
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!wrap || !canvas || !ctx) return;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -36,8 +39,8 @@ export default function ParticleField({
       parts = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5),
-        vy: (Math.random() - 0.5),
+        vx: Math.random() - 0.5,
+        vy: Math.random() - 0.5,
         r: Math.random() * 1.6 + 0.6,
       }));
     };
@@ -76,8 +79,8 @@ export default function ParticleField({
     const tick = () => {
       if (!reduced) raf = requestAnimationFrame(tick);
       if (!visible && !reduced) return;
-      const { color: fallback, linkDistance, speed, mouseRadius } = opts.current;
-      const color = getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || fallback;
+      const { color: chosen, linkDistance, speed, mouseRadius } = opts.current;
+      const color = chosen ?? (getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || '#FF5A1F');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = color;
@@ -146,7 +149,11 @@ export default function ParticleField({
   }, [count, reduced]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`particle-field ${className}`}>
+    <div
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+      ref={wrapRef}
+      className={`particle-field ${className}`}
+    >
       <canvas ref={canvasRef} className="particle-field__canvas" aria-hidden="true" />
       {children && <div className="particle-field__content">{children}</div>}
     </div>

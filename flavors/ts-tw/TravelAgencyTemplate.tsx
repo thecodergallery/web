@@ -26,6 +26,8 @@ const STYLES = `.travel-template{--md-bg: var(--cg-bg, #f3f1ea);--md-paper: var(
 export interface TravelAgencyTemplateProps {
   /** Agency name in the top line, the rail, the postcard and the legal line. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Warm chalk paper, or deep night ink. */
   theme?: 'dark' | 'light';
   /** One accent colour for the route, selected states and buttons. */
@@ -72,7 +74,6 @@ function photo(id: string, w: number, h?: number, faces = false) {
 
 const PHONE = '+1 (604) 555-0176';
 const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-const EMAIL = 'plan@meridian.example';
 const ZONE = 'America/Vancouver';
 const ADDRESS = ['12 Chart House Lane', 'Gastown, Vancouver', 'BC V6B 1A1, Canada'];
 
@@ -903,6 +904,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function TravelAgencyTemplate({
   brand = 'Meridian',
+  email = '',
   theme = 'light',
   accent = '#1E6B66',
   decoration = 'default',
@@ -912,6 +914,8 @@ export default function TravelAgencyTemplate({
   onSubmit,
   className = '',
 }: TravelAgencyTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `plan@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

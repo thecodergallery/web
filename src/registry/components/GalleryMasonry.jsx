@@ -129,7 +129,8 @@ export default function GalleryMasonry({
   const current = open !== null ? images[open] : null;
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="gallery-masonry"
       className={`gallery-masonry ${className}`}
       data-theme={theme}
@@ -289,8 +290,8 @@ export default function GalleryMasonry({
         }}
       >
         {current && open !== null && (
-          <div data-m="drop" className="gallery-masonry__view" key={open}>
-            <div className="gallery-masonry__big" style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
+          <div data-m="drop" className="gallery-masonry__view">
+            <div className="gallery-masonry__big" key={open} style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
               {current.src ? (
                 <img className="gallery-masonry__img" src={current.src} alt={current.alt ?? current.title} />
               ) : (

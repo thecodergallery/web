@@ -11,6 +11,8 @@ export interface RotatingTextProps {
   interval?: number;
   /** Ms between letters. */
   stagger?: number;
+  /** Stops the motion. Connect it to a pause button of your own. */
+  paused?: boolean;
   className?: string;
 }
 
@@ -18,18 +20,28 @@ export default function RotatingText({
   words = ['websites', 'products', 'brands'],
   interval = 2200,
   stagger = 30,
+  paused = false,
   className = '',
 }: RotatingTextProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const rootRef = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(true);
+  // Rests while it is off screen.
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const io = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting));
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState('auto');
   const measureRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (reduced || words.length < 2) return;
+    if (reduced || paused || !seen || words.length < 2) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);
     return () => clearInterval(id);
-  }, [reduced, words.length, interval]);
+  }, [reduced, paused, seen, words.length, interval]);
 
   useLayoutEffect(() => {
     if (measureRef.current) setWidth(`${measureRef.current.offsetWidth}px`);
@@ -38,7 +50,7 @@ export default function RotatingText({
   const word = words[index % words.length] || '';
 
   return (
-    <span className={`rotating-text ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)', width }}>
+    <span ref={rootRef} className={`rotating-text ${className}`} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)', width }}>
       <span ref={measureRef} className="rotating-text__measure" aria-hidden="true">
         {word}
       </span>

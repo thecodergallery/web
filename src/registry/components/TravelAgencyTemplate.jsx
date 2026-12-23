@@ -47,7 +47,6 @@ function photo(id, w, h, faces = false) {
 
 const PHONE = '+1 (604) 555-0176';
 const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-const EMAIL = 'plan@meridian.example';
 const ZONE = 'America/Vancouver';
 const ADDRESS = ['12 Chart House Lane', 'Gastown, Vancouver', 'BC V6B 1A1, Canada'];
 
@@ -961,6 +960,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function TravelAgencyTemplate({
   brand = 'Meridian',
+  email = '',
   theme = 'light',
   accent = '#1E6B66',
   decoration = 'default',
@@ -970,6 +970,8 @@ export default function TravelAgencyTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `plan@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

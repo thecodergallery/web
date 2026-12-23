@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useRef, useEffect, useId, useState } from 'react';
 import './SignInPanel.css';
 
 /**
@@ -70,6 +70,13 @@ export default function SignInPanel({
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef(null);
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (status === 'done' && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const [q, setQ] = useState(0);
 
   const [previous, remember] = useState(initialMode);
@@ -114,7 +121,9 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section id={anchor}
+    <section
+      ref={boxRef}
+      id={anchor}
       data-mech="sign-in-panel"
       className={`sign-in-panel ${className}`}
       data-theme={theme}
@@ -165,7 +174,14 @@ export default function SignInPanel({
 
           <div className="sign-in-panel__panel">
             {status === 'done' ? (
-              <div data-m="flap" className="sign-in-panel__done" role="status">
+              <div
+                data-m="flap"
+                className="sign-in-panel__done"
+                ref={doneRef}
+                tabIndex={-1}
+                style={{ outline: 'none' }}
+                role="status"
+              >
                 <svg className="sign-in-panel__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                   <circle cx="26" cy="26" r="24" />
                   <path d="M15 27l7 7 15-15" />
@@ -190,7 +206,10 @@ export default function SignInPanel({
                   }}
                   type="button"
                   className="sign-in-panel__text-button"
-                  onClick={() => switchTo(mode)}
+                  onClick={() => {
+                    switchTo(mode);
+                    requestAnimationFrame(() => boxRef.current?.querySelector('form input')?.focus());
+                  }}
                 >
                   Back to the form
                 </button>

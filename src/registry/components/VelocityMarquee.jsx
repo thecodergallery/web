@@ -1,32 +1,53 @@
-import { useSyncExternalStore, useEffect, useRef } from 'react';
+import { useState, useSyncExternalStore, useEffect, useRef } from 'react';
 import './VelocityMarquee.css';
 
 /**
  * VelocityMarquee — an endless marquee that speeds up and flips
  * direction with your scroll. Fades at the edges. Zero dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function VelocityMarquee({
   children,
-  speed = 60, // px per second at rest
-  velocityFactor = 4, // how much scrolling boosts it
-  direction = 'left', // 'left' | 'right'
+  speed = 60,
+  velocityFactor = 4,
+  direction = 'left',
   pauseOnHover = true,
-  gap = 40, // px between items
+  gap = 40,
   id,
   className = '',
+  showPause = true,
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const [held, setHeld] = useState(false);
   const wrapRef = useRef(null);
   const trackRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ speed, velocityFactor, direction, pauseOnHover, held });
   useEffect(() => {
-    opts.current = { speed, velocityFactor, direction, pauseOnHover };
+    opts.current = { speed, velocityFactor, direction, pauseOnHover, held };
   });
 
   useEffect(() => {
     const track = trackRef.current;
     const wrap = wrapRef.current;
+    if (!track || !wrap) return;
     if (reduced) {
       track.style.transform = 'none';
       return;
@@ -55,7 +76,7 @@ export default function VelocityMarquee({
       boost += ((Math.abs(dy) * o.velocityFactor) / 20 - boost) * 0.08;
 
       const base = o.direction === 'left' ? 1 : -1;
-      const paused = o.pauseOnHover && hovered;
+      const paused = o.held || (o.pauseOnHover && hovered);
       const v = paused ? 0 : o.speed * (1 + boost) * base * dir;
 
       const half = track.scrollWidth / 2; // the content is rendered twice
@@ -83,7 +104,8 @@ export default function VelocityMarquee({
   );
 
   return (
-    <div id={id}
+    <div
+      id={id}
       data-mech="velocity-marquee"
       ref={wrapRef}
       style={{
@@ -92,10 +114,19 @@ export default function VelocityMarquee({
       }}
       className={`velocity-marquee ${className}`}
     >
-      <div data-m="belt" ref={trackRef} className="velocity-marquee__track">
-        {copy('a')}
-        {copy('b')}
+      <div data-vm-window="" className="velocity-marquee__window">
+        <div data-m="belt" ref={trackRef} className="velocity-marquee__track">
+          {copy('a')}
+          {copy('b')}
+        </div>
       </div>
+      {showPause && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', border: 0 }}
+        />
+      )}
     </div>
   );
 }

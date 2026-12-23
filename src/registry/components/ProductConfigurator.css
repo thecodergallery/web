@@ -25,7 +25,7 @@
   --pcf-card: var(--cg-card, #232328);
   --pcf-border: var(--cg-border, #2f2f35);
   --pcf-mark: var(--pcf-accent);
-  --pcf-focus: var(--cg-focus, var(--pcf-accent));
+  --pcf-focus: var(--cg-focus, var(--pcf-fg));
   --pcf-wall: #231d27;
   --pcf-floor: #2c2431;
 }

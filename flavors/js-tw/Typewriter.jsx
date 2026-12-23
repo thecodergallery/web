@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useEffect, useState } from 'react';
+import { useRef, useSyncExternalStore, useEffect, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -63,9 +63,19 @@ export default function Typewriter({
   loop = true,
   caret = 'bar',
   as: Tag = 'span',
+  paused = false,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const rootRef = useRef(null);
+  const [seen, setSeen] = useState(true);
+  // Rests while it is off screen.
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const io = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting));
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -74,7 +84,7 @@ export default function Typewriter({
 
   useEffect(() => {
     if (!phrases.length) return;
-    if (reduced) return;
+    if (reduced || paused || !seen) return;
     const last = index % phrases.length === phrases.length - 1;
     let id;
     if (!deleting && length < chars.length) {
@@ -90,10 +100,24 @@ export default function Typewriter({
       }, typeSpeed * 3);
     }
     return () => clearTimeout(id);
-  }, [reduced, length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
+  }, [
+    reduced,
+    paused,
+    seen,
+    length,
+    deleting,
+    index,
+    chars.length,
+    phrases.length,
+    typeSpeed,
+    deleteSpeed,
+    pause,
+    loop,
+  ]);
 
   return (
     <Tag
+      ref={rootRef}
       data-mech="typewriter"
       style={{
         fontFamily:

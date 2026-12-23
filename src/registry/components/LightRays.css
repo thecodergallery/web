@@ -1,6 +1,6 @@
 .cg-lrays {
   --lr-accent: var(--cg-accent, var(--lr-accent-prop, #ff5a1f));
-  --lr-focus: var(--cg-focus, var(--lr-accent));
+  --lr-focus: var(--cg-focus, var(--lr-fg));
   position: relative;
   box-sizing: border-box;
   display: grid;

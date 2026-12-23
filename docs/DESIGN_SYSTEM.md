@@ -31,6 +31,9 @@ A page uses one. The default is orange.
 - Everything else is neutral. The accent marks what is on, selected or the main action.
 - Never use the accent as text or as the only sign of a state: orange, yellow and green are too light on a light page.
 - Text on the accent picks black or white by itself through `--m-on`. `--cg-on-accent` overrides it.
+- A colour the user passes as a prop wins over the page tokens. Leave the default `undefined`, then use the token, then the built-in colour. (`accent` stays the exception: the page accent wins.)
+- Content that moves by itself for more than five seconds has a pause button (`showPause`, `[data-cg-pause]`), hidden under reduced motion.
+- When a button or form is replaced by a message, focus moves to the message instead of falling back to the page.
 
 ## Tokens
 Each component is self-contained, so the `--m-*` block at the top of `OdometerPricing.css` is copied in unchanged.

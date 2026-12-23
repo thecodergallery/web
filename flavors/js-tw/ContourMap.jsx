@@ -35,7 +35,7 @@ const CASES = [
 
 /** @param {Record<string, any>} props */
 export default function ContourMap({
-  color = 'currentColor',
+  color,
   levels = 14,
   detail = 12,
   speed = 1,
@@ -72,7 +72,10 @@ export default function ContourMap({
     const draw = () => {
       const { color, levels, detail, speed, lineWidth, radius, indexEvery } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink =
+        color === 'currentColor'
+          ? style.color
+          : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       const cell = Math.max(4, detail);
       const cols = Math.ceil(w / cell) + 1;
       const rows = Math.ceil(h / cell) + 1;

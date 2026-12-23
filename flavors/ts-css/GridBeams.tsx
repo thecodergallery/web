@@ -28,8 +28,8 @@ interface Beam {
 export default function GridBeams({
   cellSize = 48,
   beamCount = 8,
-  color = '#FF5A1F',
-  lineColor = 'rgba(255, 255, 255, 0.06)',
+  color,
+  lineColor,
   speed = 1,
   className = '',
   children,
@@ -74,7 +74,7 @@ export default function GridBeams({
     <div data-mech="grid-beams"
       ref={ref}
       className={`grid-beams ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gb-cell': `${cellSize}px`, '--gb-color': color ?? 'var(--cg-accent, #FF5A1F)', '--gb-line': lineColor ?? 'var(--cg-border, rgba(255, 255, 255, 0.06))' } as CSSProperties}
     >
       <div className="grid-beams__grid" aria-hidden="true">
         {beams.map((b, i) => (

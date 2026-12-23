@@ -1,6 +1,6 @@
 .cg-pxt {
   --pxt-accent: var(--cg-accent, var(--pxt-accent-prop, #ff5a1f));
-  --pxt-focus: var(--cg-focus, var(--pxt-accent));
+  --pxt-focus: var(--cg-focus, var(--pxt-fg));
   --pxt-font: var(--pxt-font-prop, var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
   position: relative;
   box-sizing: border-box;
