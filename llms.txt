@@ -1,6 +1,6 @@
 # CoderGallery
 
-> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 132 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
+> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 131 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
 - Install any component with the shadcn CLI: `npx shadcn@latest add https://codergallery.com/r/<slug>.json`. Add -ts, -tw or -ts-tw after the slug for the other versions.
@@ -97,7 +97,6 @@
 - [Aurora](https://codergallery.com/components/aurora.md): Soft, slowly drifting colour light for hero sections. Pure CSS, zero JavaScript cost.
 - [Dot Matrix](https://codergallery.com/components/dot-matrix.md): A halftone dot grid that breathes in slow waves and swells around the cursor.
 - [Wave Lines](https://codergallery.com/components/wave-lines.md): Layered contour lines that roll like a calm sea and bend away from the cursor.
-- [Glyph Field](https://codergallery.com/components/glyph-field.md): A living field of ASCII characters. Waves drift through it and a click sends a ripple.
 - [Contour Map](https://codergallery.com/components/contour-map.md): A slowly shifting topographic map in contour lines. The cursor raises a hill under it.
 
 ## React text animations

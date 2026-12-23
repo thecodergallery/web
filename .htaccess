@@ -505,6 +505,7 @@ AddDefaultCharset utf-8
   RewriteRule ^(?:login|signup|forgot-password|reset-password|dashboard|profile|certificate|final-test|admin|verify|credential|u|products|revine|privacy)(?:/.*)?$ /? [R=302,L]
 
   # Category filters became pages of their own
+  RewriteRule ^components/glyph-field(?:\.html)?/?$ /components/backgrounds [R=301,L]
   RewriteCond %{QUERY_STRING} ^category=Sections$
   RewriteRule ^components(?:\.html)?/?$ /components/sections? [R=301,L]
   RewriteCond %{QUERY_STRING} ^category=Templates$
