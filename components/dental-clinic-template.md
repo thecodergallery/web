@@ -37,5 +37,6 @@ export default function Home() {
 | fonts | boolean | true | Load Funnel Display and Funnel Sans from Google Fonts. Set false to use your own. |
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
+| onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |

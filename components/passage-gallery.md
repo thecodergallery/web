@@ -1,6 +1,6 @@
 # Passage Gallery
 
-Travel through a perspective corridor of prints using the wheel, touch or keys.
+Travel through a perspective corridor of prints with a swipe, the arrow keys or the buttons.
 
 Passage Gallery is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
 

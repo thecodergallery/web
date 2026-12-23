@@ -41,6 +41,7 @@ import Directory404 from './Directory404';
 | docs | string | /components/introduction | Docs URL for the error page. |
 | journal | string | /blog/ | Journal URL for the error page. |
 | contact | string | /links | Links URL for the error page. |
+| destinations | { label, href, icon? }[] | — | Your own cards instead of the four built-in ones. icon is an SVG path on a 24 by 24 grid. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

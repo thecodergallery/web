@@ -31,7 +31,8 @@ import BorderBeam from './BorderBeam';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | children | ReactNode | — | Card content. |
-| colors | string[] | ['#FF5A1F','#FFC400'] | Beam gradient colours. |
+| colors | string[] | follows --cg-accent | One or two beam colours. They win over the page palette. |
+| theme | 'dark' \| 'light' | 'dark' | Colours of the card. The page palette wins when it is set. |
 | duration | number | 4 | Seconds per lap. |
 | borderWidth | number | 1.5 | Border width in px. |
 | radius | number | 16 | Corner radius in px. |

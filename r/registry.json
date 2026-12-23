@@ -2071,7 +2071,7 @@
       "name": "passage-gallery",
       "type": "registry:component",
       "title": "Passage Gallery",
-      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "description": "Travel through a perspective corridor of prints with a swipe, the arrow keys or the buttons.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/passage-gallery",
       "categories": [
@@ -2095,7 +2095,7 @@
       "name": "passage-gallery-ts",
       "type": "registry:component",
       "title": "Passage Gallery (TypeScript + CSS)",
-      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "description": "Travel through a perspective corridor of prints with a swipe, the arrow keys or the buttons.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/passage-gallery",
       "categories": [
@@ -2119,7 +2119,7 @@
       "name": "passage-gallery-tw",
       "type": "registry:component",
       "title": "Passage Gallery (JavaScript + Tailwind CSS)",
-      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "description": "Travel through a perspective corridor of prints with a swipe, the arrow keys or the buttons.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/passage-gallery",
       "categories": [
@@ -2138,7 +2138,7 @@
       "name": "passage-gallery-ts-tw",
       "type": "registry:component",
       "title": "Passage Gallery (TypeScript + Tailwind CSS)",
-      "description": "Travel through a perspective corridor of prints using the wheel, touch or keys.",
+      "description": "Travel through a perspective corridor of prints with a swipe, the arrow keys or the buttons.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/passage-gallery",
       "categories": [
