@@ -227,18 +227,24 @@ function useReveal(root) {
       items.forEach((i) => i.setAttribute('data-shown', ''));
       return;
     }
+    // A fully clipped element never counts as on screen, so its parent is watched for it.
+    const watch = new Map();
+    items.forEach((i) => {
+      const seen = getComputedStyle(i).clipPath !== 'none' && i.parentElement ? i.parentElement : i;
+      watch.set(seen, [...(watch.get(seen) ?? []), i]);
+    });
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.setAttribute('data-shown', '');
+            watch.get(e.target)?.forEach((i) => i.setAttribute('data-shown', ''));
             io.unobserve(e.target);
           }
         });
       },
       { threshold: 0.12 },
     );
-    items.forEach((i) => io.observe(i));
+    watch.forEach((_, seen) => io.observe(seen));
     return () => io.disconnect();
   }, [root]);
 }
@@ -259,7 +265,9 @@ function useScrollProgress(root, scrollContainer, onScrolled) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const view = !(target instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
+      const view = !(target instanceof HTMLElement)
+        ? { top: 0, height: window.innerHeight }
+        : target.getBoundingClientRect();
       onScrolled((!(target instanceof HTMLElement) ? window.scrollY : target.scrollTop) > 24);
       items.forEach((item) => {
         if (still.matches) {
@@ -315,7 +323,12 @@ function Wordmark({ text }) {
     document.fonts?.ready.then(fit);
   }, [text]);
   return (
-    <svg style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__wordmark" viewBox={box} aria-hidden="true">
+    <svg
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+      className="agency-template__wordmark"
+      viewBox={box}
+      aria-hidden="true"
+    >
       <text ref={ref} x="0" y="0">
         {text}
       </text>
@@ -323,6 +336,26 @@ function Wordmark({ text }) {
   );
 }
 
+/** Reads the typed fields of a form: the field name (or its label) and its value. Choices made with buttons are added by the page. */
+function readForm(form) {
+  const values = {};
+  for (const el of Array.from(form?.elements ?? [])) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement))
+      continue;
+    // Sliders and unnamed lists hold the page's own numbers and keys. The page adds the readable value itself.
+    if (el.type === 'range' || (el instanceof HTMLSelectElement && !el.name)) continue;
+    if (el.type === 'radio' || (el instanceof HTMLInputElement && el.type === 'checkbox' && !el.checked)) continue;
+    const key =
+      el.name ||
+      (el.type === 'email'
+        ? 'email'
+        : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
+    if (key) values[key] = el.value;
+  }
+  return values;
+}
+
+/** @param {Record<string, any>} props */
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   theme = 'light',
@@ -330,9 +363,41 @@ export default function AgencyTemplate({
   accent = '#DC6B46',
   fonts = true,
   scrollContainer,
+  onSubmit,
   className = '',
 }) {
   const root = useRef(null);
+  // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
+  const [notice, setNotice] = useState('');
+  const sending = useRef(false);
+  const deliver = async (name, form, chosen, done) => {
+    if (sending.current) return;
+    const place = form?.parentElement;
+    const values = { ...readForm(form), ...chosen };
+    setNotice('');
+    if (onSubmit) {
+      sending.current = true;
+      try {
+        await onSubmit(name, values);
+      } catch {
+        setNotice('That did not go through. Please try again.');
+        return;
+      } finally {
+        sending.current = false;
+      }
+    } else setNotice('Demo form: nothing was sent. Connect it with the onSubmit prop.');
+    done();
+    // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
+    window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const answer = place?.querySelector('[role="status"]');
+      if (!answer) return;
+      answer.tabIndex = -1;
+      answer.style.outline = 'none';
+      answer.focus({ preventScroll: true });
+    }, 80);
+  };
+
   const work = useRef(null);
   const magnet = useRef(null);
   const [scrolled, setScrolled] = useState(false);
@@ -377,7 +442,7 @@ export default function AgencyTemplate({
   const toggleKind = (k) => setKinds((list) => (list.includes(k) ? list.filter((x) => x !== k) : [...list, k]));
   const send = (e) => {
     e.preventDefault();
-    setSent(true);
+    void deliver('contact', e.currentTarget, { help: kinds.join(', '), budget }, () => setSent(true));
   };
 
   const go = () => setMenu(false);
@@ -399,11 +464,30 @@ export default function AgencyTemplate({
   ];
 
   return (
-    <div ref={root} className={`agency-template ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ag-accent': `var(--cg-accent, ${accent})` }}>
+    <div
+      ref={root}
+      className={`agency-template ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--ag-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <header className="agency-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
-        <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__brand" href="#top" onClick={go}>
+        <a
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="agency-template__brand"
+          href="#top"
+          onClick={go}
+        >
           {brand}
-          <sup style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__brand-mark">®</sup>
+          <sup
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__brand-mark"
+          >
+            ®
+          </sup>
         </a>
         <nav className="agency-template__links" aria-label="Sections">
           {links.map((l, i) => (
@@ -420,7 +504,8 @@ export default function AgencyTemplate({
         <a className="agency-template__cta" href="#contact">
           Start a project
         </a>
-        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        <button
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           className="agency-template__menu-btn"
           type="button"
           aria-expanded={menu}
@@ -462,7 +547,10 @@ export default function AgencyTemplate({
           <span>{OFFICES.map((o) => o.city).join(' / ')}</span>
           <span>Since 2014</span>
         </div>
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__hero-title">
+        <h1
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="agency-template__hero-title"
+        >
           <span className="agency-template__line">
             <span className="agency-template__line-inner" style={{ '--ag-i': 0 }}>
               Design that makes
@@ -470,12 +558,19 @@ export default function AgencyTemplate({
           </span>
           <span className="agency-template__line">
             <span className="agency-template__line-inner" style={{ '--ag-i': 1 }}>
-              people <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">feel</em> something
+              people{' '}
+              <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">
+                feel
+              </em>{' '}
+              something
             </span>
           </span>
         </h1>
         <div className="agency-template__hero-row">
-          <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__hero-text">
+          <p
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__hero-text"
+          >
             {brand} builds brands, websites and films for companies that would rather be remembered than liked.
           </p>
           <a className="agency-template__hero-link" href="#work">
@@ -498,7 +593,12 @@ export default function AgencyTemplate({
             <span>Moss & Co identity review</span>
           </figcaption>
           <a className="agency-template__badge" href="#contact" aria-label="Start a project">
-            <svg style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__badge-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <svg
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="agency-template__badge-ring"
+              viewBox="0 0 120 120"
+              aria-hidden="true"
+            >
               <defs>
                 <path id="agency-template-circle" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0" />
               </defs>
@@ -519,7 +619,11 @@ export default function AgencyTemplate({
         <span className="agency-template__label">(02) The studio</span>
         <p className="agency-template__statement" data-scroll="" style={{ '--ag-n': words.length }}>
           {words.map((w, i) => (
-            <span key={i} className="agency-template__word" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--ag-i': i }}>
+            <span
+              key={i}
+              className="agency-template__word"
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--ag-i': i }}
+            >
               {w}{' '}
             </span>
           ))}
@@ -537,8 +641,14 @@ export default function AgencyTemplate({
       <section id="work" className="agency-template__section">
         <div className="agency-template__head">
           <span className="agency-template__label">(03) Selected work</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__title">
-            Recent <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">projects</em>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__title"
+          >
+            Recent{' '}
+            <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">
+              projects
+            </em>
             <sup className="agency-template__count">{pad(PROJECTS.length)}</sup>
           </h2>
         </div>
@@ -581,16 +691,26 @@ export default function AgencyTemplate({
       <section id="services" className="agency-template__services">
         <div className="agency-template__head">
           <span className="agency-template__label">(04) What we do</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__title">
-            Four ways <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">we help</em>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__title"
+          >
+            Four ways{' '}
+            <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">
+              we help
+            </em>
           </h2>
         </div>
         <div className="agency-template__services-grid">
           <div className="agency-template__service-list">
             {SERVICES.map((sv, i) => (
               <div key={sv.name} className="agency-template__service" data-on={service === i || undefined}>
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__service-heading">
-                  <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="agency-template__service-heading"
+                >
+                  <button
+                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                     className="agency-template__service-btn"
                     type="button"
                     id={`agency-template-service-${i}`}
@@ -655,16 +775,29 @@ export default function AgencyTemplate({
       <section className="agency-template__section">
         <div className="agency-template__head">
           <span className="agency-template__label">(05) How we work</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__title">
-            Eleven weeks, <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">no surprises</em>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__title"
+          >
+            Eleven weeks,{' '}
+            <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">
+              no surprises
+            </em>
           </h2>
         </div>
         <ol className="agency-template__process" data-scroll="">
           {PROCESS.map((p, i) => (
             <li key={p.title} className="agency-template__step" data-reveal="" style={{ '--ag-i': i }}>
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__step-num">{pad(i + 1)}</span>
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__step-num">
+                {pad(i + 1)}
+              </span>
               <span className="agency-template__step-time">{p.time}</span>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__step-title">{p.title}</h3>
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="agency-template__step-title"
+              >
+                {p.title}
+              </h3>
               <p className="agency-template__step-text">{p.text}</p>
             </li>
           ))}
@@ -688,8 +821,14 @@ export default function AgencyTemplate({
           </figure>
           <div className="agency-template__studio-copy">
             <span className="agency-template__label">(06) People</span>
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__title">
-              Small on <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">purpose</em>
+            <h2
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="agency-template__title"
+            >
+              Small on{' '}
+              <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">
+                purpose
+              </em>
             </h2>
             <p className="agency-template__studio-text">
               No account managers and no hand-offs. The people you meet on the first call are the people who design your
@@ -732,7 +871,10 @@ export default function AgencyTemplate({
             loading="lazy"
             decoding="async"
           />
-          <blockquote style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__quote-text">
+          <blockquote
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="agency-template__quote-text"
+          >
             <p>“{q.text}”</p>
             <footer className="agency-template__quote-by">
               <strong>{q.name}</strong>
@@ -750,10 +892,22 @@ export default function AgencyTemplate({
               style={{ width: `${((quote + 1) / QUOTES.length) * 100}%` }}
             />
           </span>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__arrow" type="button" onClick={() => step(-1)} aria-label="Previous quote">
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="agency-template__arrow"
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous quote"
+          >
             ←
           </button>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__arrow" type="button" onClick={() => step(1)} aria-label="Next quote">
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="agency-template__arrow"
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next quote"
+          >
             →
           </button>
         </div>
@@ -762,7 +916,12 @@ export default function AgencyTemplate({
       <section className="agency-template__section">
         <div className="agency-template__head">
           <span className="agency-template__label">(08) Recognition</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__title">Awards</h2>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__title"
+          >
+            Awards
+          </h2>
         </div>
         <ul className="agency-template__awards">
           {AWARDS.map((a) => (
@@ -779,8 +938,14 @@ export default function AgencyTemplate({
       <section id="contact" className="agency-template__contact">
         <div className="agency-template__contact-copy">
           <span className="agency-template__label">(09) Contact</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="agency-template__contact-title">
-            Have an idea? <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">Let us talk.</em>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="agency-template__contact-title"
+          >
+            Have an idea?{' '}
+            <em style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__serif">
+              Let us talk.
+            </em>
           </h2>
           <div className="agency-template__contact-row">
             <a
@@ -805,7 +970,9 @@ export default function AgencyTemplate({
         </div>
         {sent ? (
           <div className="agency-template__sent" role="status">
-            <strong style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__sent-title">Thank you.</strong>
+            <strong style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__sent-title">
+              Thank you.
+            </strong>
             <span>We will write back within two working days.</span>
           </div>
         ) : (
@@ -813,7 +980,8 @@ export default function AgencyTemplate({
             <fieldset className="agency-template__chips">
               <legend className="agency-template__chips-label">I need help with</legend>
               {KINDS.map((k) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={k}
                   className="agency-template__chip"
                   type="button"
@@ -828,21 +996,39 @@ export default function AgencyTemplate({
             <div className="agency-template__fields">
               <label className="agency-template__field">
                 <span className="agency-template__field-label">Name</span>
-                <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__input" required autoComplete="name" />
+                <input
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  className="agency-template__input"
+                  required
+                  name="name"
+                  autoComplete="name"
+                />
               </label>
               <label className="agency-template__field">
                 <span className="agency-template__field-label">Email</span>
-                <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__input" type="email" required autoComplete="email" />
+                <input
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  className="agency-template__input"
+                  type="email"
+                  required
+                  autoComplete="email"
+                />
               </label>
             </div>
             <label className="agency-template__field">
               <span className="agency-template__field-label">About the project</span>
-              <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__input" rows={3} />
+              <textarea
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="agency-template__input"
+                name="message"
+                rows={3}
+              />
             </label>
             <fieldset className="agency-template__chips">
               <legend className="agency-template__chips-label">Budget</legend>
               {BUDGETS.map((b) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   key={b}
                   className="agency-template__chip"
                   type="button"
@@ -854,7 +1040,11 @@ export default function AgencyTemplate({
                 </button>
               ))}
             </fieldset>
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="agency-template__submit" type="submit">
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="agency-template__submit"
+              type="submit"
+            >
               Send message <span aria-hidden="true">→</span>
             </button>
           </form>
@@ -898,6 +1088,54 @@ export default function AgencyTemplate({
           </a>
         </div>
       </footer>
+      <div
+        role="status"
+        style={{
+          position: 'fixed',
+          insetInline: 16,
+          bottom: 16,
+          zIndex: 90,
+          display: 'flex',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+        }}
+      >
+        {notice && (
+          <p
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              margin: 0,
+              padding: '10px 10px 10px 16px',
+              borderRadius: 10,
+              background: '#16161a',
+              color: '#fff',
+              font: '500 14px/1.4 system-ui, sans-serif',
+              pointerEvents: 'auto',
+            }}
+          >
+            {notice}
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              style={{
+                flex: 'none',
+                minHeight: 32,
+                padding: '0 12px',
+                border: 0,
+                borderRadius: 6,
+                background: '#fff',
+                color: '#16161a',
+                font: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              Close
+            </button>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

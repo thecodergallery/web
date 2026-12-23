@@ -48,6 +48,11 @@ export interface ConstructionTemplateProps {
   fonts?: boolean;
   /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /**
+   * Called for every form on the page with the form's name and its values. Return a promise to wait for your server and
+   * throw to show an error. Without it the page says that nothing was sent.
+   */
+  onSubmit?: (form: string, values: Record<string, string>) => void | Promise<void>;
   className?: string;
 }
 
@@ -691,6 +696,20 @@ function Tower({ progress }: { progress: number }) {
   );
 }
 
+/** Reads the typed fields of a form: the field name (or its label) and its value. Choices made with buttons are added by the page. */
+function readForm(form: HTMLFormElement | null) {
+  const values: Record<string, string> = {};
+  for (const el of Array.from(form?.elements ?? [])) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
+    // Sliders and unnamed lists hold the page's own numbers and keys. The page adds the readable value itself.
+    if (el.type === 'range' || (el instanceof HTMLSelectElement && !el.name)) continue;
+    if (el.type === 'radio' || (el instanceof HTMLInputElement && el.type === 'checkbox' && !el.checked)) continue;
+    const key = el.name || (el.type === 'email' ? 'email' : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
+    if (key) values[key] = el.value;
+  }
+  return values;
+}
+
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
   theme = 'light',
@@ -698,9 +717,41 @@ export default function ConstructionTemplate({
   accent = '#FF5B1F',
   fonts = true,
   scrollContainer,
+  onSubmit,
   className = '',
 }: ConstructionTemplateProps) {
   const root = useRef<HTMLDivElement>(null);
+  // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
+  const [notice, setNotice] = useState('');
+  const sending = useRef(false);
+  const deliver = async (name: string, form: HTMLFormElement | null, chosen: Record<string, string>, done: () => void) => {
+    if (sending.current) return;
+    const place = form?.parentElement;
+    const values = { ...readForm(form), ...chosen };
+    setNotice('');
+    if (onSubmit) {
+      sending.current = true;
+      try {
+        await onSubmit(name, values);
+      } catch {
+        setNotice('That did not go through. Please try again.');
+        return;
+      } finally {
+        sending.current = false;
+      }
+    } else setNotice('Demo form: nothing was sent. Connect it with the onSubmit prop.');
+    done();
+    // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
+    window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const answer = place?.querySelector<HTMLElement>('[role="status"]');
+      if (!answer) return;
+      answer.tabIndex = -1;
+      answer.style.outline = 'none';
+      answer.focus({ preventScroll: true });
+    }, 80);
+  };
+
   const elevation = useRef<HTMLSpanElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -789,7 +840,16 @@ export default function ConstructionTemplate({
   const weeks = Math.round(type.pace[1] + (area / 1000) * type.pace[0] * (0.85 + factor * 0.15));
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(`Q-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`);
+    const reference = `Q-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const chosen = {
+      project: type.name,
+      area: String(area),
+      finish: FINISHES[finish]!.name,
+      start: STARTS[start]!,
+      estimate: `${Math.round(low)} to ${Math.round(high)}`,
+      reference,
+    };
+    void deliver('quote', e.currentTarget, chosen, () => setSent(reference));
   };
 
   return (
@@ -1457,6 +1517,25 @@ export default function ConstructionTemplate({
           </a>
         </div>
       </footer>
+      <div
+        role="status"
+        style={{ position: 'fixed', insetInline: 16, bottom: 16, zIndex: 90, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}
+      >
+        {notice && (
+          <p
+            style={{ display: 'flex', alignItems: 'center', gap: 12, margin: 0, padding: '10px 10px 10px 16px', borderRadius: 10, background: '#16161a', color: '#fff', font: '500 14px/1.4 system-ui, sans-serif', pointerEvents: 'auto' }}
+          >
+            {notice}
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              style={{ flex: 'none', minHeight: 32, padding: '0 12px', border: 0, borderRadius: 6, background: '#fff', color: '#16161a', font: 'inherit', cursor: 'pointer' }}
+            >
+              Close
+            </button>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

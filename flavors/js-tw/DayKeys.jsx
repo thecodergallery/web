@@ -28,7 +28,10 @@ const styles = `/* Day Keys: CoderGallery Mechanical. A calendar heatmap where b
   container-type: inline-size;
   width: 100%;
   box-sizing: border-box;
-  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
+  /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
+  --m-wide: calc((100% - 100vw + 40px) * 999);
+  padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
+    var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -500,7 +503,7 @@ export default function DayKeys({
             </p>
           </div>
           <div className="dk-now" data-m="well">
-            <MechDrum text={String(now?.amount ?? 0).padStart(String(most).length, '0')} />
+            <MechDrum text={String(now?.amount ?? 0)} />
             <span>
               {now?.amount === 1 ? units[0] : units[1]}
               <b>{long(now)}</b>

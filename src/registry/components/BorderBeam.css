@@ -4,7 +4,7 @@
   isolation: isolate;
   padding: var(--bb-width);
   border-radius: var(--bb-radius);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--m-rim);
 }
 
 /* a big rotating conic gradient, clipped to the border by the content box */
@@ -30,7 +30,8 @@
   position: relative;
   height: 100%;
   border-radius: calc(var(--bb-radius) - var(--bb-width));
-  background: #17171a;
+  background: var(--m-face);
+  color: var(--m-ink);
 }
 
 @keyframes border-beam-spin {

@@ -28,7 +28,10 @@ const styles = `/* Piston Bars: CoderGallery Mechanical. A bar chart of pistons 
   container-type: inline-size;
   width: 100%;
   box-sizing: border-box;
-  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
+  /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
+  --m-wide: calc((100% - 100vw + 40px) * 999);
+  padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
+    var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -429,7 +432,6 @@ export default function PistonBars({
   const at = Math.min(picked, Math.max(0, list.length - 1));
   const top = Math.max(1, goal, ...totals) * 1.06;
   const now = list[at];
-  const width = Math.max(...totals, 0).toLocaleString('en-US').length;
   const pick = (i) => {
     setPicked(i);
     const bar = list[i];
@@ -451,7 +453,7 @@ export default function PistonBars({
             <h2>{title}</h2>
             {now && (
               <p className="pi-total">
-                <MechDrum text={(totals[at] ?? 0).toLocaleString('en-US').padStart(width, '0')} />
+                <MechDrum text={(totals[at] ?? 0).toLocaleString('en-US')} />
                 <span>
                   {unit} in {now.label}
                 </span>

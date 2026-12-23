@@ -960,6 +960,7 @@
   gap: 8px;
 }
 .travel-template__table-wrap {
+  position: relative; /* keeps the hidden labels inside the scroller */
   overflow-x: auto;
   border: 1px solid var(--md-line);
   background: var(--md-paper);

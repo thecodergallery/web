@@ -171,7 +171,7 @@ export default function TickDial({
                 })}
               </svg>
               <span className="ti-centre">
-                <MechDrum text={`${String(share(list[at])).padStart(2, '0')}%`} />
+                <MechDrum text={`${share(list[at])}%`} />
                 <span>{list[at]?.name}</span>
               </span>
             </div>

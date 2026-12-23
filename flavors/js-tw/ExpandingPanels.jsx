@@ -100,14 +100,26 @@ export default function ExpandingPanels({
             style={{
               background: item.image
                 ? `center / cover no-repeat url(${item.image})`
-                : `var(--cg-card, ${item.color || '#1b1b1f'})`,
-              color: `var(--cg-fg, ${item.textColor || '#f4f4f5'})`,
+                : item.color || 'var(--cg-card, #1b1b1f)',
+              // On a photo the shade is dark whatever the page theme, so the words stay light.
+              color:
+                item.textColor ||
+                (item.image
+                  ? '#f4f4f5'
+                  : item.color
+                    ? `oklch(from ${item.color} clamp(0, (0.64 - l) * 1000, 1) 0 0)`
+                    : 'var(--cg-card-fg, var(--cg-fg, #f4f4f5))'),
             }}
           >
-            {item.image && <span className="absolute inset-0 bg-[rgba(10,10,9,0.45)]" aria-hidden="true" />}
+            {item.image && (
+              <span
+                className="absolute inset-0 [background:linear-gradient(to_top,rgba(10,10,9,0.82),rgba(10,10,9,0.62)_60%)]"
+                aria-hidden="true"
+              />
+            )}
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="absolute left-[18px] top-[18px] font-mono text-[13px] opacity-[0.85] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0"
+              className="absolute left-[18px] top-[18px] font-mono text-[13px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0"
             >
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -135,7 +147,7 @@ export default function ExpandingPanels({
                 {item.title}
               </h3>
               {item.subtitle && (
-                <p className="mb-0 mt-2 max-w-[36ch] text-[14px] leading-normal opacity-75">{item.subtitle}</p>
+                <p className="mb-0 mt-2 max-w-[36ch] text-[14px] leading-normal opacity-90">{item.subtitle}</p>
               )}
               {item.content && <div className="mt-3.5">{item.content}</div>}
             </div>

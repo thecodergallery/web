@@ -111,7 +111,6 @@ export default function StripRecorder({
     values
       .map((v, i) => (i === 0 ? `M${x(0)} ${y(v)}` : shape === 'step' ? `H${x(i)}V${y(v)}` : `L${x(i)} ${y(v)}`))
       .join('');
-  const width = Math.max(...pens.map((s) => Math.max(...s.values.map((v) => print(Math.abs(v), decimals).length))), 1);
   const move = (i: number) => {
     if (i === at || i < 0 || i > last) return;
     setIndex(i);
@@ -165,7 +164,7 @@ export default function StripRecorder({
                   <span className="sr-value">
                     {value < 0 && '-'}
                     {prefix}
-                    <MechDrum text={print(Math.abs(value), decimals).padStart(width, '0')} />
+                    <MechDrum text={print(Math.abs(value), decimals)} />
                     {unit && <small>{unit}</small>}
                   </span>
                   {showChange && (

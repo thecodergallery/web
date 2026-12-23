@@ -57,7 +57,7 @@ const STYLES = `[data-wordmark-footer]{--wf-bg:var(--cg-bg, #0b0b0c);--wf-fg:var
 [data-wordmark-footer] a:hover{color:var(--wf-accent)}
 [data-wordmark-footer] a:focus-visible{outline:2px solid var(--cg-focus,var(--wf-fg));outline-offset:3px;border-radius:3px}
 [data-wf-word]{font-size:calc((100cqi - 5cqi) / (var(--wf-n) * .58))}
-[data-wf-letter]{color:color-mix(in srgb,var(--wf-accent) var(--wf-t,0%),var(--wf-fg));transform:translateY(calc(var(--wf-up,0) * -1em));will-change:transform}`;
+[data-wf-letter]{pointer-events:none;color:color-mix(in srgb,var(--wf-accent) var(--wf-t,0%),var(--wf-fg));transform:translateY(calc(var(--wf-up,0) * -1em));will-change:transform}`;
 
 /**
  * WordmarkFooter — a site footer that ends in your brand name, set as big

@@ -401,7 +401,11 @@ function FlowCanvas({ brand, reduce }) {
       <span className="saas-template__corner" data-c="tr" aria-hidden="true" />
       <span className="saas-template__corner" data-c="bl" aria-hidden="true" />
       <span className="saas-template__corner" data-c="br" aria-hidden="true" />
-      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__canvas-bar" aria-hidden="true">
+      <div
+        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        className="saas-template__canvas-bar"
+        aria-hidden="true"
+      >
         <span className="saas-template__canvas-path">
           {brand.toLowerCase()} / flows / <b>order-follow-up</b>
         </span>
@@ -449,7 +453,9 @@ function FlowCanvas({ brand, reduce }) {
                 data-kind={n.id}
                 style={{ left: `${(x / vw) * 100}%`, top: `${(y / vh) * 100}%` }}
               >
-                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__node-app">{n.app}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__node-app">
+                  {n.app}
+                </span>
                 <span className="saas-template__node-label">{n.label}</span>
               </div>
             );
@@ -486,7 +492,11 @@ function StepVisual({ step, brand }) {
         </span>
         <ul className="saas-template__apps">
           {APPS.map((a, i) => (
-            <li key={a} className="saas-template__app" style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ss-i': i }}>
+            <li
+              key={a}
+              className="saas-template__app"
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ss-i': i }}
+            >
               {a}
             </li>
           ))}
@@ -503,9 +513,13 @@ function StepVisual({ step, brand }) {
           ['Then', 'Email the customer', 'Gmail'],
         ].map(([k, t, a], i) => (
           <div key={t} className="saas-template__block" style={{ '--ss-i': i }}>
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__block-k">{k}</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__block-k">
+              {k}
+            </span>
             <span className="saas-template__block-t">{t}</span>
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__block-a">{a}</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__block-a">
+              {a}
+            </span>
           </div>
         ))}
         <span className="saas-template__cursor" />
@@ -514,8 +528,12 @@ function StepVisual({ step, brand }) {
   return (
     <div className="saas-template__vis saas-template__vis-chart">
       <div className="saas-template__chart-head">
-        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__chart-num">1,284</span>
-        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__chart-cap">hours given back this quarter</span>
+        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__chart-num">
+          1,284
+        </span>
+        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__chart-cap">
+          hours given back this quarter
+        </span>
       </div>
       <svg className="saas-template__chart" viewBox="0 0 300 120" preserveAspectRatio="none">
         <path className="saas-template__chart-grid" d="M0 30H300M0 60H300M0 90H300" />
@@ -574,7 +592,11 @@ function Typer({ reduce }) {
       </p>
       <ol className="saas-template__chips" data-on={done || undefined}>
         {['Shopify · order shipped', 'If tag is VIP', 'Twilio · send text'].map((c, i) => (
-          <li key={c} className="saas-template__chip" style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ss-i': i }}>
+          <li
+            key={c}
+            className="saas-template__chip"
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ss-i': i }}
+          >
             {c}
           </li>
         ))}
@@ -589,7 +611,11 @@ function Approval() {
     <div className="saas-template__approval" data-state={state}>
       <div className="saas-template__approval-top">
         <span className="saas-template__approval-title">Refund $640 to order #4790</span>
-        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__approval-state" role="status">
+        <span
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          className="saas-template__approval-state"
+          role="status"
+        >
           {state === 'wait'
             ? 'Waiting on Maya'
             : state === 'yes'
@@ -599,15 +625,31 @@ function Approval() {
       </div>
       {state === 'wait' ? (
         <div className="saas-template__approval-actions">
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="saas-template__mini" data-primary="" onClick={() => setState('yes')}>
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            type="button"
+            className="saas-template__mini"
+            data-primary=""
+            onClick={() => setState('yes')}
+          >
             Approve
           </button>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="saas-template__mini" onClick={() => setState('no')}>
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            type="button"
+            className="saas-template__mini"
+            onClick={() => setState('no')}
+          >
             Decline
           </button>
         </div>
       ) : (
-        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="saas-template__mini" onClick={() => setState('wait')}>
+        <button
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          type="button"
+          className="saas-template__mini"
+          onClick={() => setState('wait')}
+        >
           Reset demo
         </button>
       )}
@@ -621,9 +663,21 @@ function Regions() {
     r === 'eu' ? { city: 'Frankfurt', at: '50.11° N, 8.68° E' } : { city: 'Virginia', at: '38.03° N, 78.48° W' };
   return (
     <div className="saas-template__regions">
-      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__seg" role="group" aria-label="Data region">
+      <div
+        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        className="saas-template__seg"
+        role="group"
+        aria-label="Data region"
+      >
         {['eu', 'us'].map((k) => (
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={k} type="button" aria-pressed={r === k} data-on={r === k || undefined} onClick={() => setR(k)}>
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            key={k}
+            type="button"
+            aria-pressed={r === k}
+            data-on={r === k || undefined}
+            onClick={() => setR(k)}
+          >
             {k.toUpperCase()}
           </button>
         ))}
@@ -649,6 +703,26 @@ function Ticker({ start }) {
 
 /* =================================================================== page */
 
+/** Reads the typed fields of a form: the field name (or its label) and its value. Choices made with buttons are added by the page. */
+function readForm(form) {
+  const values = {};
+  for (const el of Array.from(form?.elements ?? [])) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement))
+      continue;
+    // Sliders and unnamed lists hold the page's own numbers and keys. The page adds the readable value itself.
+    if (el.type === 'range' || (el instanceof HTMLSelectElement && !el.name)) continue;
+    if (el.type === 'radio' || (el instanceof HTMLInputElement && el.type === 'checkbox' && !el.checked)) continue;
+    const key =
+      el.name ||
+      (el.type === 'email'
+        ? 'email'
+        : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
+    if (key) values[key] = el.value;
+  }
+  return values;
+}
+
+/** @param {Record<string, any>} props */
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'
@@ -656,9 +730,41 @@ export default function SaasTemplate({
   accent = '#C8F25A',
   loadFonts = true,
   scrollContainer,
+  onSubmit,
   className = '',
 }) {
   const root = useRef(null);
+  // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
+  const [notice, setNotice] = useState('');
+  const sending = useRef(false);
+  const deliver = async (name, form, chosen, done) => {
+    if (sending.current) return;
+    const place = form?.parentElement;
+    const values = { ...readForm(form), ...chosen };
+    setNotice('');
+    if (onSubmit) {
+      sending.current = true;
+      try {
+        await onSubmit(name, values);
+      } catch {
+        setNotice('That did not go through. Please try again.');
+        return;
+      } finally {
+        sending.current = false;
+      }
+    } else setNotice('Demo form: nothing was sent. Connect it with the onSubmit prop.');
+    done();
+    // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
+    window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const answer = place?.querySelector('[role="status"]');
+      if (!answer) return;
+      answer.tabIndex = -1;
+      answer.style.outline = 'none';
+      answer.focus({ preventScroll: true });
+    }, 80);
+  };
+
   const progress = useRef(null);
   const manifesto = useRef(null);
   const stepRefs = useRef([]);
@@ -735,7 +841,7 @@ export default function SaasTemplate({
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
-          if (e.isIntersecting) setStep(Number(e.target.dataset.step));
+          if (e.isIntersecting) setStep(Number(e.target.dataset['step']));
         }),
       { root: scrollContainer?.current ?? null, rootMargin: '-45% 0px -45% 0px' },
     );
@@ -752,7 +858,7 @@ export default function SaasTemplate({
 
   const sign = (e) => {
     e.preventDefault();
-    setSigned(true);
+    void deliver('signup', e.currentTarget, {}, () => setSigned(true));
   };
 
   const aim = (e) => {
@@ -786,19 +892,36 @@ export default function SaasTemplate({
       data-theme={theme}
       data-ready={ready || undefined}
       data-reduce={reduce || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ss-accent': `var(--cg-accent, ${accent})`, '--ss-on-accent': onAccent(accent) }}
+      style={{
+        fontFamily: 'var(--cg-font-body, revert-layer)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--ss-accent': `var(--cg-accent, ${accent})`,
+        '--ss-on-accent': onAccent(accent),
+      }}
     >
       {/* ------------------------------------------------------------ navbar */}
-      <header style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
+      <header
+        style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+        className="saas-template__nav"
+        data-scrolled={scrolled || undefined}
+        data-open={menu || undefined}
+      >
         <div className="saas-template__nav-inner">
-          <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__brand" href="#top" onClick={go}>
+          <a
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__brand"
+            href="#top"
+            onClick={go}
+          >
             <Mark />
             {brand}
           </a>
           <nav className="saas-template__links" aria-label="Main">
             {LINKS.map((l, i) => (
               <a key={l.href} className="saas-template__link" href={l.href} onClick={go} style={{ '--ss-i': i }}>
-                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__link-n">0{i + 1}</span>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__link-n">
+                  0{i + 1}
+                </span>
                 {l.label}
               </a>
             ))}
@@ -810,7 +933,8 @@ export default function SaasTemplate({
             Start free
             <Arrow />
           </a>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             className="saas-template__burger"
             type="button"
             aria-expanded={menu}
@@ -829,25 +953,41 @@ export default function SaasTemplate({
         <div className="saas-template__hero-grid">
           <a className="saas-template__news" href="#features">
             <span className="saas-template__live-dot" aria-hidden="true" />
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__news-tag">New</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__news-tag">
+              New
+            </span>
             Flows 2.0: steps you write in plain English
             <Arrow />
           </a>
-          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h1">
+          <h1
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__h1"
+          >
             {['The', 'quiet', 'engine'].map((w, i) => (
-              <span key={w} className="saas-template__word" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--ss-i': i }}>
+              <span
+                key={w}
+                className="saas-template__word"
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--ss-i': i }}
+              >
                 <span>{w}</span>
               </span>
             ))}
             <br />
             {['behind', 'busy', 'teams.'].map((w, i) => (
-              <span key={w} className="saas-template__word" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--ss-i': i + 3 }}>
+              <span
+                key={w}
+                className="saas-template__word"
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--ss-i': i + 3 }}
+              >
                 <span>{w === 'busy' ? <em>{w}</em> : w}</span>
               </span>
             ))}
           </h1>
           <div className="saas-template__hero-side">
-            <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__lede">
+            <p
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__lede"
+            >
               {brand} connects the apps you already use and runs the repeat work between them, every order, ticket and
               sign-up, so your people can do the work that needs a person.
             </p>
@@ -861,7 +1001,8 @@ export default function SaasTemplate({
                 <label className="saas-template__sr" htmlFor="saas-template-email">
                   Work email
                 </label>
-                <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <input
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   id="saas-template-email"
                   className="saas-template__input"
                   type="email"
@@ -869,17 +1010,27 @@ export default function SaasTemplate({
                   placeholder="you@company.com"
                   autoComplete="email"
                 />
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__btn" type="submit">
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  className="saas-template__btn"
+                  type="submit"
+                >
                   Start free
                   <Arrow />
                 </button>
               </form>
             )}
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__fine">Free for 5 flows · No card · Cancel any time</p>
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__fine">
+              Free for 5 flows · No card · Cancel any time
+            </p>
           </div>
           <dl className="saas-template__facts">
             {HERO_FACTS.map((f) => (
-              <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={f.k} className="saas-template__fact">
+              <div
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                key={f.k}
+                className="saas-template__fact"
+              >
                 <dt>{f.k}</dt>
                 <dd>{f.v}</dd>
               </div>
@@ -893,10 +1044,17 @@ export default function SaasTemplate({
 
       {/* ------------------------------------------------------------- marks */}
       <section className="saas-template__marks" aria-label="Teams using it">
-        <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Running 12 million flows a day for</p>
+        <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+          Running 12 million flows a day for
+        </p>
         <ul className="saas-template__marks-row">
           {MARKS.map((m) => (
-            <li style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={m.name} className="saas-template__brandmark" data-style={m.style}>
+            <li
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              key={m.name}
+              className="saas-template__brandmark"
+              data-style={m.style}
+            >
               {m.name}
             </li>
           ))}
@@ -905,8 +1063,14 @@ export default function SaasTemplate({
 
       {/* --------------------------------------------------------- manifesto */}
       <section className="saas-template__manifesto" aria-label="Why it exists">
-        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Why {brand}</span>
-        <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={manifesto} className="saas-template__manifesto-text">
+        <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+          Why {brand}
+        </span>
+        <p
+          style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          ref={manifesto}
+          className="saas-template__manifesto-text"
+        >
           {words.map((w, i) => (
             <span key={i}>{w} </span>
           ))}
@@ -916,8 +1080,13 @@ export default function SaasTemplate({
       {/* -------------------------------------------------------- how it works */}
       <section id="how" className="saas-template__how">
         <div className="saas-template__section-head" data-reveal="">
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">How it works</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h2">
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+            How it works
+          </span>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__h2"
+          >
             Three steps. <em>Then it runs itself.</em>
           </h2>
         </div>
@@ -948,8 +1117,15 @@ export default function SaasTemplate({
                 <div className="saas-template__step-vis" aria-hidden="true">
                   <StepVisual step={i} brand={brand} />
                 </div>
-                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__step-n">{s.n}</span>
-                <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h3">{s.title}</h3>
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__step-n">
+                  {s.n}
+                </span>
+                <h3
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="saas-template__h3"
+                >
+                  {s.title}
+                </h3>
                 <p className="saas-template__body">{s.text}</p>
               </li>
             ))}
@@ -960,8 +1136,13 @@ export default function SaasTemplate({
       {/* ---------------------------------------------------------- features */}
       <section id="features" className="saas-template__features">
         <div className="saas-template__section-head" data-reveal="">
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Features</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h2">
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+            Features
+          </span>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__h2"
+          >
             Built for the <em>boring</em> parts.
           </h2>
           <p className="saas-template__body">
@@ -970,16 +1151,30 @@ export default function SaasTemplate({
         </div>
         <div className="saas-template__spec">
           <article className="saas-template__cell" data-span="2" data-reveal="">
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">01</span>
-            <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h4">Write a step in plain English</h3>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">
+              01
+            </span>
+            <h3
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__h4"
+            >
+              Write a step in plain English
+            </h3>
             <p className="saas-template__cell-text">
               Type what should happen. {brand} turns it into steps you can check before they run.
             </p>
             <Typer reduce={reduce} />
           </article>
           <article className="saas-template__cell" data-reveal="">
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">02</span>
-            <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h4">Retries that explain themselves</h3>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">
+              02
+            </span>
+            <h3
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__h4"
+            >
+              Retries that explain themselves
+            </h3>
             <ol style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__retries">
               <li data-r="fail">
                 <span>Try 1</span>
@@ -999,13 +1194,27 @@ export default function SaasTemplate({
             </ol>
           </article>
           <article className="saas-template__cell" data-reveal="">
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">03</span>
-            <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h4">Approvals for the big ones</h3>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">
+              03
+            </span>
+            <h3
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__h4"
+            >
+              Approvals for the big ones
+            </h3>
             <Approval />
           </article>
           <article className="saas-template__cell" data-reveal="">
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">04</span>
-            <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h4">An audit log kept for a year</h3>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">
+              04
+            </span>
+            <h3
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__h4"
+            >
+              An audit log kept for a year
+            </h3>
             <ol style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__audit">
               {AUDIT.map(([t, e, w]) => (
                 <li key={t}>
@@ -1017,8 +1226,15 @@ export default function SaasTemplate({
             </ol>
           </article>
           <article className="saas-template__cell" data-reveal="">
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">05</span>
-            <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h4">Your region, your rules</h3>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__cell-n">
+              05
+            </span>
+            <h3
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__h4"
+            >
+              Your region, your rules
+            </h3>
             <p className="saas-template__cell-text">Pick where your data lives. It never leaves.</p>
             <Regions />
           </article>
@@ -1041,7 +1257,12 @@ export default function SaasTemplate({
             ['4,800', 'teams run their busywork here'],
             ['212ms', 'median time from trigger to done'],
           ].map(([v, k]) => (
-            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={k} className="saas-template__proof-cell" data-reveal="">
+            <div
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              key={k}
+              className="saas-template__proof-cell"
+              data-reveal=""
+            >
               <dd>{v}</dd>
               <dt>{k}</dt>
             </div>
@@ -1052,14 +1273,27 @@ export default function SaasTemplate({
       {/* ----------------------------------------------------------- pricing */}
       <section id="pricing" className="saas-template__pricing">
         <div className="saas-template__section-head" data-reveal="">
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Pricing</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h2">
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+            Pricing
+          </span>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__h2"
+          >
             Pay for runs, <em>not seats.</em>
           </h2>
         </div>
-        <div style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__price-controls" data-reveal="">
+        <div
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="saas-template__price-controls"
+          data-reveal=""
+        >
           <div className="saas-template__usage">
-            <label style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__usage-label" htmlFor="saas-template-runs">
+            <label
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="saas-template__usage-label"
+              htmlFor="saas-template-runs"
+            >
               Runs a month <output htmlFor="saas-template-runs">{fmt(runs)}</output>
             </label>
             <input
@@ -1071,17 +1305,31 @@ export default function SaasTemplate({
               step={1}
               value={stop}
               aria-valuetext={`${runs.toLocaleString('en-US')} runs a month`}
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ss-p': `${(stop / (STOPS.length - 1)) * 100}%` }}
+              style={{
+                fontFamily: 'var(--cg-font-body, revert-layer)',
+                '--ss-p': `${(stop / (STOPS.length - 1)) * 100}%`,
+              }}
               onChange={(e) => setStop(Number(e.target.value))}
             />
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__ticks" aria-hidden="true">
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="saas-template__ticks"
+              aria-hidden="true"
+            >
               {STOPS.map((s) => (
                 <span key={s}>{fmt(s)}</span>
               ))}
             </span>
           </div>
-          <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__seg" data-wide="" role="group" aria-label="Billing period">
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <div
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="saas-template__seg"
+            data-wide=""
+            role="group"
+            aria-label="Billing period"
+          >
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
               type="button"
               aria-pressed={!yearly}
               data-on={!yearly || undefined}
@@ -1089,7 +1337,13 @@ export default function SaasTemplate({
             >
               Monthly
             </button>
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-pressed={yearly} data-on={yearly || undefined} onClick={() => setYearly(true)}>
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              type="button"
+              aria-pressed={yearly}
+              data-on={yearly || undefined}
+              onClick={() => setYearly(true)}
+            >
               Yearly <span className="saas-template__save">−20%</span>
             </button>
           </div>
@@ -1100,17 +1354,39 @@ export default function SaasTemplate({
             return (
               <article key={p.name} className="saas-template__plan" data-fit={i === fit || undefined} data-reveal="">
                 <div className="saas-template__plan-top">
-                  <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__plan-name">{p.name}</h3>
-                  {i === fit && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__fit">Fits {fmt(runs)} runs</span>}
+                  <h3
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    className="saas-template__plan-name"
+                  >
+                    {p.name}
+                  </h3>
+                  {i === fit && (
+                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__fit">
+                      Fits {fmt(runs)} runs
+                    </span>
+                  )}
                 </div>
                 <p className="saas-template__plan-text">{p.text}</p>
-                <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__price">
-                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__price-clip">
-                    <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__price-num" key={`${p.name}-${price}`}>
+                <p
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                  className="saas-template__price"
+                >
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    className="saas-template__price-clip"
+                  >
+                    <span
+                      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                      className="saas-template__price-num"
+                      key={`${p.name}-${price}`}
+                    >
                       ${price}
                     </span>
                   </span>
-                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__price-per">
+                  <span
+                    style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                    className="saas-template__price-per"
+                  >
                     {price === 0 ? 'for good' : yearly ? 'a month, billed yearly' : 'a month'}
                   </span>
                 </p>
@@ -1142,9 +1418,12 @@ export default function SaasTemplate({
           }}
         >
           <div className="saas-template__who" role="tablist" aria-label="Customers">
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Customers</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+              Customers
+            </span>
             {QUOTES.map((x, i) => (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={x.name}
                 type="button"
                 role="tab"
@@ -1174,10 +1453,21 @@ export default function SaasTemplate({
             aria-labelledby={`saas-template-tab-${quote}`}
             key={quote}
           >
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__quote-metric">{q.metric}</span>
-            <blockquote style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__quote-text">“{q.text}”</blockquote>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__quote-metric">
+              {q.metric}
+            </span>
+            <blockquote
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="saas-template__quote-text"
+            >
+              “{q.text}”
+            </blockquote>
             <figcaption className="saas-template__quote-by">
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__avatar" aria-hidden="true">
+              <span
+                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                className="saas-template__avatar"
+                aria-hidden="true"
+              >
                 {q.name
                   .split(' ')
                   .map((w) => w[0])
@@ -1192,8 +1482,13 @@ export default function SaasTemplate({
       {/* --------------------------------------------------------------- faq */}
       <section id="faq" className="saas-template__faq">
         <div className="saas-template__faq-head" data-reveal="">
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">FAQ</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__h2">
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+            FAQ
+          </span>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__h2"
+          >
             Questions, <em>answered.</em>
           </h2>
           <a className="saas-template__text-link" href="#top">
@@ -1203,15 +1498,21 @@ export default function SaasTemplate({
         <ul className="saas-template__faq-list">
           {FAQ.map((f, i) => (
             <li key={f.q} className="saas-template__faq-item" data-open={open === i || undefined}>
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__faq-h">
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="saas-template__faq-h"
+              >
+                <button
+                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   type="button"
                   id={`saas-template-q-${i}`}
                   aria-expanded={open === i}
                   aria-controls={`saas-template-a-${i}`}
                   onClick={() => setOpen(open === i ? -1 : i)}
                 >
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__faq-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__faq-n">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   {f.q}
                   <span className="saas-template__plus" aria-hidden="true" />
                 </button>
@@ -1239,7 +1540,12 @@ export default function SaasTemplate({
           <span className="saas-template__corner" data-c="bl" aria-hidden="true" />
           <span className="saas-template__corner" data-c="br" aria-hidden="true" />
           <span className="saas-template__crosshair" aria-hidden="true" />
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={readout} className="saas-template__readout" aria-hidden="true">
+          <span
+            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            ref={readout}
+            className="saas-template__readout"
+            aria-hidden="true"
+          >
             x 0000 y 000
           </span>
           <svg
@@ -1250,8 +1556,13 @@ export default function SaasTemplate({
           >
             <path pathLength={1} d="M0 160 C180 160 220 60 380 60 S600 150 760 120 S920 40 1000 40" />
           </svg>
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Ready when you are</span>
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__finale-title">
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">
+            Ready when you are
+          </span>
+          <h2
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            className="saas-template__finale-title"
+          >
             Hand {brand} <em>the busywork.</em>
           </h2>
           <p className="saas-template__body">
@@ -1273,19 +1584,33 @@ export default function SaasTemplate({
       <footer className="saas-template__footer">
         <div className="saas-template__footer-grid">
           <div className="saas-template__footer-about">
-            <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__brand">
+            <span
+              style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+              className="saas-template__brand"
+            >
               <Mark />
               {brand}
             </span>
-            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__fine">Automation for teams who would rather be doing something else.</p>
-            <a style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__status" href="#top">
+            <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__fine">
+              Automation for teams who would rather be doing something else.
+            </p>
+            <a
+              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="saas-template__status"
+              href="#top"
+            >
               <span className="saas-template__live-dot" aria-hidden="true" />
               All systems normal
             </a>
           </div>
           {FOOTER.map((c) => (
             <div key={c.title} className="saas-template__footer-col">
-              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__label">{c.title}</h3>
+              <h3
+                style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+                className="saas-template__label"
+              >
+                {c.title}
+              </h3>
               {c.links.map((l) => (
                 <a key={l} className="saas-template__footer-link" href="#top">
                   {l}
@@ -1303,10 +1628,62 @@ export default function SaasTemplate({
             Back to top ↑
           </a>
         </div>
-        <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="saas-template__wordmark" aria-hidden="true">
+        <p
+          style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+          className="saas-template__wordmark"
+          aria-hidden="true"
+        >
           {brand}
         </p>
       </footer>
+      <div
+        role="status"
+        style={{
+          position: 'fixed',
+          insetInline: 16,
+          bottom: 16,
+          zIndex: 90,
+          display: 'flex',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+        }}
+      >
+        {notice && (
+          <p
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              margin: 0,
+              padding: '10px 10px 10px 16px',
+              borderRadius: 10,
+              background: '#16161a',
+              color: '#fff',
+              font: '500 14px/1.4 system-ui, sans-serif',
+              pointerEvents: 'auto',
+            }}
+          >
+            {notice}
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              style={{
+                flex: 'none',
+                minHeight: 32,
+                padding: '0 12px',
+                border: 0,
+                borderRadius: 6,
+                background: '#fff',
+                color: '#16161a',
+                font: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              Close
+            </button>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

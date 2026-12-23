@@ -21,11 +21,11 @@
   cursor: default;
 }
 
-/* flat shade so text stays readable on photos */
+/* shade so text stays readable on photos */
 .expanding-panels__shade {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 9, 0.45);
+  background: linear-gradient(to top, rgba(10, 10, 9, 0.82), rgba(10, 10, 9, 0.62) 60%);
 }
 
 .expanding-panels__index {
@@ -34,7 +34,7 @@
   left: 18px;
   font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .expanding-panels__spine {
@@ -87,7 +87,7 @@
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.5;
-  opacity: 0.75;
+  opacity: 0.9;
   max-width: 36ch;
 }
 

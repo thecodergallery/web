@@ -286,7 +286,7 @@ export default function FlipDotWeather({
         {hour && (
           <div className="fw-now">
             <p className="fw-temp">
-              <MechDrum text={String(show(hour.temp)).padStart(2, '0')} />
+              <MechDrum text={String(show(hour.temp))} />
               <span>°{unit}</span>
             </p>
             {!!readings.length && (
