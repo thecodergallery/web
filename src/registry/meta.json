@@ -105,7 +105,6 @@
     { "slug": "aurora", "name": "Aurora", "file": "Aurora", "category": "Backgrounds", "tagline": "Soft, slowly drifting colour light for hero sections. Pure CSS, zero JavaScript cost." },
     { "slug": "dot-matrix", "name": "Dot Matrix", "file": "DotMatrix", "category": "Backgrounds", "isNew": true, "tagline": "A halftone dot grid that breathes in slow waves and swells around the cursor." },
     { "slug": "wave-lines", "name": "Wave Lines", "file": "WaveLines", "category": "Backgrounds", "isNew": true, "tagline": "Layered contour lines that roll like a calm sea and bend away from the cursor." },
-    { "slug": "glyph-field", "name": "Glyph Field", "file": "GlyphField", "category": "Backgrounds", "isNew": true, "tagline": "A living field of ASCII characters. Waves drift through it and a click sends a ripple." },
     { "slug": "contour-map", "name": "Contour Map", "file": "ContourMap", "category": "Backgrounds", "isNew": true, "tagline": "A slowly shifting topographic map in contour lines. The cursor raises a hill under it." },
     { "slug": "split-text", "name": "Split Text", "file": "SplitText", "category": "Text Animations", "tagline": "Letters rise into place, one by one, as the heading scrolls into view." },
     { "slug": "shiny-text", "name": "Shiny Text", "file": "ShinyText", "category": "Text Animations", "tagline": "A light sweep glides across your text, perfect for badges and CTAs." },
