@@ -79,6 +79,8 @@ export interface DepartureBoardHeroProps {
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -98,6 +100,7 @@ export default function DepartureBoardHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }: DepartureBoardHeroProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -131,7 +134,7 @@ export default function DepartureBoardHero({
   }, [reduced, active, index, list.length, stepMs, interval]);
 
   return (
-    <section data-mech="departure-board-hero"
+    <section id={anchor} data-mech="departure-board-hero"
       ref={ref}
       className={`departure-hero ${className}`}
       data-theme={theme}

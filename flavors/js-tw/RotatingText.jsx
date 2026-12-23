@@ -7,6 +7,7 @@ import { useSyncExternalStore, useEffect, useLayoutEffect, useRef, useState } fr
 const KEYFRAMES = `@keyframes rotating-text-in{from{transform:perspective(5em) rotateX(-90deg);transform-origin:top;opacity:0}to{transform:none;opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){[data-rotating-char]{animation:none!important}}`;
 
+/** @param {Record<string, any>} props */
 export default function RotatingText({
   words = ['websites', 'products', 'brands'],
   interval = 2200,

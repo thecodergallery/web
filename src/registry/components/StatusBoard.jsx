@@ -194,6 +194,7 @@ export default function StatusBoard({
   incidentLimit = 10,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -393,7 +394,7 @@ export default function StatusBoard({
   };
 
   return (
-    <section
+    <section id={id}
       data-mech="status-board"
       className={'cg-stb ' + className}
       data-theme={theme}

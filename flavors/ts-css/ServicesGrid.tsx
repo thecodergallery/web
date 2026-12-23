@@ -49,6 +49,8 @@ export interface ServicesGridProps {
   /** Accent colour for the featured card, ticks and arrows. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -144,6 +146,7 @@ export default function ServicesGrid({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: ServicesGridProps) {
   const ref = useRef<HTMLElement>(null);
@@ -187,7 +190,7 @@ export default function ServicesGrid({
   };
 
   return (
-    <section data-mech="services-grid" ref={ref} className={`services-grid ${className}`} data-theme={theme} data-in={shown || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="services-grid" ref={ref} className={`services-grid ${className}`} data-theme={theme} data-in={shown || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--sg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="services-grid__inner">
         <header className="services-grid__head">
           <div className="services-grid__copy">

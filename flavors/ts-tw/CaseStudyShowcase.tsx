@@ -206,6 +206,8 @@ export interface CaseStudyShowcaseProps {
   theme?: 'dark' | 'light';
   /** Accent colour for links and highlights. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -396,10 +398,11 @@ export default function CaseStudyShowcase({
   stack = true,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: CaseStudyShowcaseProps) {
   return (
-    <section data-mech="case-study-showcase"
+    <section id={id} data-mech="case-study-showcase"
       data-case-showcase=""
       className={`[container-type:inline-size] bg-[var(--csh-bg)] text-[color:var(--csh-fg)] ${className}`}
       data-theme={theme}
@@ -407,11 +410,11 @@ export default function CaseStudyShowcase({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-csh-head="" className="grid gap-[20px] mb-[clamp(36px,5cqi,64px)]">
           <div>
             {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--csh-muted)]">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[13em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[13em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           </div>
           <div className="flex flex-col items-start gap-[18px]">
             {text && <p className="max-w-[26em] m-0 text-[color:var(--csh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}

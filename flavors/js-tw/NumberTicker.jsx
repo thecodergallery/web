@@ -56,6 +56,7 @@ const format = (value, decimals, separator) => {
  * value changes. Inherits your font and colour. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function NumberTicker({
   value = 12480,
   decimals = 0,

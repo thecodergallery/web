@@ -38,6 +38,8 @@ export interface ChangelogProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the current version and New badges. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -109,6 +111,7 @@ export default function Changelog({
   nav = true,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: ChangelogProps) {
   const uid = useId().replace(/:/g, '');
@@ -147,7 +150,7 @@ export default function Changelog({
   }, [releases.length]);
 
   return (
-    <section data-mech="changelog" className={`changelog ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="changelog" className={`changelog ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="changelog__inner">
         <header className="changelog__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="changelog__eyebrow">{eyebrow}</span>}

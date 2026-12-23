@@ -151,6 +151,8 @@ export interface CookieBannerProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the main button and switches. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -179,6 +181,7 @@ export default function CookieBanner({
   onConsent,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: CookieBannerProps) {
   const id = useId();
@@ -222,7 +225,7 @@ export default function CookieBanner({
   const all = (on: boolean) => Object.fromEntries(categories.map((c) => [c.key, on || !!c.required]));
 
   return (
-    <div data-mech="cookie-banner"
+    <div id={anchor} data-mech="cookie-banner"
       data-cookie-banner=""
       className={`[container-type:inline-size] absolute left-[16px] right-[16px] bottom-[16px] z-[1000] flex flex-col items-stretch text-[color:var(--ck-fg)] pointer-events-none ${className}`}
       data-theme={theme}

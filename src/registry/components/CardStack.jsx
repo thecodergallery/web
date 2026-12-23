@@ -6,6 +6,7 @@ import './CardStack.css';
  * press Enter / arrow keys) and it flies off, then tucks in at the back.
  * Your children are the cards. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function CardStack({
   children,
   offset = 14, // px each card sits below the one in front
@@ -13,6 +14,7 @@ export default function CardStack({
   rotate = 2, // degrees the cards behind fan out
   visible = 3, // cards shown behind each other
   threshold = 90, // px of drag that throws a card
+  id,
   className = '',
 }) {
   const cards = Children.toArray(children);
@@ -71,7 +73,7 @@ export default function CardStack({
   };
 
   return (
-    <div
+    <div id={id}
       className={`card-stack ${className}`}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
       role="group"

@@ -74,11 +74,11 @@ const styles = `.drift-atlas {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 22px 4cqw;
+  padding: 22px max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100% - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   flex-wrap: wrap;
 }
 .drift-atlas h2 {
-  font: 600 clamp(24px, 4.5cqw, 60px)/1.06 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
+  font: 600 var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem))/1.06 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   letter-spacing: -0.055em;
   margin: 0;
 }
@@ -236,7 +236,7 @@ const styles = `.drift-atlas {
 }
 .drift-atlas footer {
   border-top: 1px solid var(--rule);
-  margin-inline: 4cqw;
+  margin-inline: max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100% - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   padding-inline: 0;
 }
 .drift-atlas footer b {
@@ -289,6 +289,7 @@ const collection = [
     src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85',
   },
 ];
+/** @param {Record<string, any>} props */
 export default function DriftAtlas({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -302,6 +303,7 @@ export default function DriftAtlas({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }) {
   const [index, set] = useState(2);
@@ -406,6 +408,7 @@ export default function DriftAtlas({
   if (!count) return null;
   return (
     <section
+      id={id}
       data-mech="drift-atlas"
       ref={root}
       className={'drift-atlas ' + className}

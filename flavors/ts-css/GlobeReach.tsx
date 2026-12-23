@@ -113,6 +113,8 @@ export interface GlobeReachProps {
   accent?: string;
   /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -220,6 +222,7 @@ export default function GlobeReach({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: GlobeReachProps) {
   const uid = useId();
@@ -776,7 +779,7 @@ export default function GlobeReach({
   const vars = { '--gr-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section data-mech="globe-reach" ref={rootRef} className={'cg-gr ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section id={id} data-mech="globe-reach" ref={rootRef} className={'cg-gr ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className="cg-gr__inner">
         <div className="cg-gr__copy">
           {eyebrow ? <p className="cg-gr__eyebrow">{eyebrow}</p> : null}

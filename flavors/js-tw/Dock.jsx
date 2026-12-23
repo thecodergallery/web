@@ -85,12 +85,14 @@ const ITEM =
 const LABEL =
   'pointer-events-none absolute bottom-[calc(100%_+_10px)] left-1/2 whitespace-nowrap rounded-[6px] bg-[#edeff2] px-[9px] py-1 text-[13px] font-semibold text-[#0c1014] opacity-0 [translate:-50%_4px] [transition:opacity_0.15s,translate_0.15s] group-hover:opacity-100 group-hover:[translate:-50%_0] group-focus-visible:opacity-100 group-focus-visible:[translate:-50%_0]';
 
+/** @param {Record<string, any>} props */
 export default function Dock({
   items = [],
   decoration = 'none',
   baseSize = 48,
   magnification = 78,
   distance = 140,
+  id,
   className = '',
 }) {
   const refs = useRef([]);
@@ -118,6 +120,7 @@ export default function Dock({
 
   return (
     <nav
+      id={id}
       data-mech="dock"
       className={`inline-flex h-[calc(var(--dock-base)_+_20px)] items-end gap-2.5 rounded-[16px] border border-white/10 bg-[rgba(23,29,36,0.7)] px-3 py-2.5 shadow-[0_6px_0_rgb(0_0_0_/_0.32)] backdrop-blur-[16px] ${className}`}
       onPointerMove={onMove}

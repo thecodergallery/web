@@ -10,6 +10,7 @@ const TARGETS = '[data-cursor], a, button, [role="button"], input, textarea, sel
  * data-cursor="View" attribute. Mouse only; touch keeps the normal
  * behaviour. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function FollowCursor({
   children,
   color = '#FF5A1F',
@@ -20,6 +21,7 @@ export default function FollowCursor({
   hoverScale = 1.8,
   blend = false, // mix-blend-mode: difference, inverts what's under it
   hideCursor = true,
+  id,
   className = '',
 }) {
   const wrapRef = useRef(null);
@@ -103,7 +105,7 @@ export default function FollowCursor({
   }, []);
 
   return (
-    <div
+    <div id={id}
       ref={wrapRef}
       className={`follow-cursor ${className}`}
       data-blend={blend ? '' : undefined}

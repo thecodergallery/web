@@ -672,6 +672,7 @@ function Ticker({ start }) {
 
 /* =================================================================== page */
 
+/** @param {Record<string, any>} props */
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'

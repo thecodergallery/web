@@ -91,6 +91,8 @@ export interface MorphingDockProps {
   duration?: number;
   closeOutside?: boolean;
   theme?: 'light' | 'dark';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const paths = [
@@ -124,6 +126,7 @@ export default function MorphingDock({
   duration = 360,
   closeOutside = true,
   theme = 'dark',
+  id: anchor,
   className = '',
 }: MorphingDockProps) {
   const light = theme === 'light';
@@ -368,7 +371,7 @@ export default function MorphingDock({
     last.current?.focus();
   }
   return (
-    <div data-mech="morphing-dock" data-theme={theme}
+    <div id={anchor} data-mech="morphing-dock" data-theme={theme}
       ref={root}
       className={
         'box-border max-w-full bg-[#1d1d1f] text-[#fafafa] border border-white/15 rounded-[16px] shadow-none text-[15px] leading-normal text-left motion-safe:transition-[width] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:!transition-none ' +

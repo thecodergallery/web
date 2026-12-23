@@ -1092,6 +1092,7 @@ export default function WaitlistHero({
   theme,
   accent,
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -1360,7 +1361,7 @@ export default function WaitlistHero({
   };
 
   return (
-    <section
+    <section id={id}
       data-mech="waitlist-hero"
       ref={rootRef}
       className={'cg-wl ' + className}

@@ -792,6 +792,7 @@ const Arrow = () => (
 );
 
 /* ── The page ────────────────────────────────────────── */
+/** @param {Record<string, any>} props */
 export default function EventTemplate({
   brand = 'Offset',
   theme = 'light',

@@ -120,6 +120,7 @@ export default function StepForm({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -395,7 +396,7 @@ export default function StepForm({
   };
 
   return (
-    <div
+    <div id={anchor}
       data-mech="step-form"
       className={'cg-step ' + className}
       data-theme={theme}

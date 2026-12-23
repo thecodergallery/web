@@ -133,6 +133,8 @@ export interface Grotto404Props {
   showCode?: boolean;
   animate?: boolean;
   speed?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 export default function Grotto404({
@@ -147,10 +149,11 @@ export default function Grotto404({
   showCode = true,
   animate = true,
   speed = 12,
+  id,
   className = '',
 }: Grotto404Props) {
   return (
-    <section
+    <section id={id}
       className={'grotto-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}

@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
  * sharp. Works with the page or any scrolling box. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ZoomReveal({
   children,
   left = 'Look',
@@ -15,6 +16,7 @@ export default function ZoomReveal({
   startScale = 0.28,
   radius = 16,
   scrollContainer,
+  id,
   className = '',
 }) {
   const STAGE = {
@@ -85,6 +87,7 @@ export default function ZoomReveal({
 
   return (
     <div
+      id={id}
       ref={outerRef}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

@@ -120,6 +120,7 @@ const wire = (c, r) => {
   return `M${x} ${y}C${mx} ${y} ${mx} 150 250 150`;
 };
 
+/** @param {Record<string, any>} props */
 export default function IntegrationsGrid({
   eyebrow = 'Integrations',
   title = 'Plugs into the tools you already use.',
@@ -145,6 +146,7 @@ export default function IntegrationsGrid({
   linkHref = '#',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const list = apps.slice(0, SPOTS.length);
@@ -161,6 +163,7 @@ export default function IntegrationsGrid({
 
   return (
     <section
+      id={id}
       data-mech="integrations-grid"
       data-integrations-grid=""
       className={`[container-type:inline-size] bg-[var(--ig-bg)] text-[color:var(--ig-fg)] ${className}`}
@@ -173,7 +176,7 @@ export default function IntegrationsGrid({
       <style>{STYLES}</style>
       <div
         data-ig-inner=""
-        className="grid gap-[clamp(36px,5cqi,64px)] max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]"
+        className="grid gap-[clamp(36px,5cqi,64px)] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]"
       >
         <header className="flex flex-col items-start gap-[18px]">
           {eyebrow && (
@@ -189,7 +192,7 @@ export default function IntegrationsGrid({
               fontFamily:
                 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
             }}
-            className="max-w-[12em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            className="max-w-[12em] m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
           >
             {title}
           </h2>

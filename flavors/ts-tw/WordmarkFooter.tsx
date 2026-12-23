@@ -87,6 +87,8 @@ export interface WordmarkFooterProps {
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -105,6 +107,7 @@ export default function WordmarkFooter({
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: WordmarkFooterProps) {
   // The default note's year starts at the year this was written and updates after mount, so server rendering
@@ -219,7 +222,7 @@ export default function WordmarkFooter({
   }, [word, wordSize, clip]);
 
   return (
-    <footer data-mech="wordmark-footer"
+    <footer id={id} data-mech="wordmark-footer"
       ref={rootRef}
       data-wordmark-footer=""
       className={`overflow-hidden bg-[var(--wf-bg)] text-[color:var(--wf-fg)] [container-type:inline-size] ${className}`}
@@ -227,7 +230,7 @@ export default function WordmarkFooter({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--wf-accent': `var(--cg-accent, ${accent})`, '--wf-n': letters.length } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] pt-[clamp(56px,8cqi,100px)]">
+      <div className="mx-auto max-w-[var(--cg-section-max,1240px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] pt-[clamp(56px,8cqi,100px)]">
         <div data-wf-top className="grid gap-11">
           {tagline && (
             <p className="m-0 max-w-[22em] text-[clamp(1.25rem,2.2cqi,1.625rem)] font-medium leading-[1.35] tracking-[-0.015em] [text-wrap:balance]">

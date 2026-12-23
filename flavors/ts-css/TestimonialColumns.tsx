@@ -25,6 +25,8 @@ export interface TestimonialColumnsProps {
   theme?: 'dark' | 'light';
   /** Section accent. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -194,6 +196,7 @@ export default function TestimonialColumns({
   startPaused = false,
   showRoles = true,
   showPortrait = true,
+  id,
   className = '',
 }: TestimonialColumnsProps) {
   const root = useRef<HTMLElement>(null);
@@ -211,7 +214,7 @@ export default function TestimonialColumns({
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
-    <section data-mech="testimonial-columns"
+    <section id={id} data-mech="testimonial-columns"
       ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}

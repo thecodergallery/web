@@ -39,6 +39,7 @@ const collection = [
     src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85',
   },
 ];
+/** @param {Record<string, any>} props */
 export default function PassageGallery({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -52,6 +53,7 @@ export default function PassageGallery({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }) {
   const [index, set] = useState(0);
@@ -155,7 +157,7 @@ export default function PassageGallery({
   }, [speed, step, active, count]);
   if (!count) return null;
   return (
-    <section
+    <section id={id}
       data-mech="passage-gallery"
       ref={root}
       className={'passage-gallery ' + className}

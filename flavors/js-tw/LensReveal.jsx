@@ -252,6 +252,7 @@ const C = {
   sr: 'sr-only',
 };
 
+/** @param {Record<string, any>} props */
 export default function LensReveal({
   base = SAMPLE_BASE,
   reveal = SAMPLE_REVEAL,
@@ -268,6 +269,7 @@ export default function LensReveal({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const lo = Math.max(48, Math.min(minSize, maxSize));
@@ -465,6 +467,7 @@ export default function LensReveal({
 
   return (
     <div
+      id={id}
       data-mech="lens-reveal"
       className={C.root + ' ' + className}
       data-theme={theme}

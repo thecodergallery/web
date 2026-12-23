@@ -166,6 +166,7 @@ const C = {
   chip: 'absolute left-2.5 bottom-2.5 max-w-[calc(100%-20px)] py-[5px] px-[9px] rounded-[10px] overflow-hidden bg-[color:var(--hpl-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--hpl-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] font-semibold text-[13px] leading-[1.2] [font-family:Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace] text-ellipsis whitespace-nowrap',
 };
 
+/** @param {Record<string, any>} props */
 export default function HoverPreviewList({
   items = SAMPLE_ITEMS,
   eyebrow = 'Selected work · sample data',
@@ -177,6 +178,7 @@ export default function HoverPreviewList({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const [active, setActive] = useState(-1);
@@ -368,6 +370,7 @@ export default function HoverPreviewList({
 
   return (
     <section
+      id={id}
       data-mech="hover-preview-list"
       ref={rootRef}
       className={C.root + ' ' + className}

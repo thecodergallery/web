@@ -389,6 +389,7 @@ const C = {
   sr: 'sr-only',
 };
 
+/** @param {Record<string, any>} props */
 export default function CodeDiff({
   before,
   after,
@@ -404,6 +405,7 @@ export default function CodeDiff({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -583,6 +585,7 @@ export default function CodeDiff({
 
   return (
     <div
+      id={id}
       data-mech="code-diff"
       className={C.root + ' ' + className}
       data-theme={theme}

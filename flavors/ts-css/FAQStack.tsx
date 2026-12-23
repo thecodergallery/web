@@ -25,6 +25,8 @@ export interface FAQStackProps {
   theme?: 'dark' | 'light';
   /** Section accent. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -75,6 +77,7 @@ export default function FAQStack({
   showContact = true,
   showIndex = true,
   limit = undefined,
+  id: anchor,
   className = '',
 }: FAQStackProps) {
   if (limit !== undefined) items = items.slice(0, Math.max(1, limit));
@@ -89,7 +92,7 @@ export default function FAQStack({
     defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : [],
   );
   return (
-    <section data-mech="faq-stack"
+    <section id={anchor} data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}
       style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}

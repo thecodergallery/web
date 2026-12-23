@@ -132,6 +132,7 @@ const TAGS = { v: 'Vegetarian', vg: 'Vegan', gf: 'Gluten free', spicy: 'Spicy' }
 // vegan dishes are vegetarian too
 const fits = (it, want) => want.every((w) => it.tags?.includes(w) || (w === 'v' && it.tags?.includes('vg')));
 
+/** @param {Record<string, any>} props */
 export default function RestaurantMenu({
   eyebrow = 'The menu',
   title = 'Made in our kitchen, every day.',
@@ -204,6 +205,7 @@ export default function RestaurantMenu({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [tab, setTab] = useState(0);
@@ -237,6 +239,7 @@ export default function RestaurantMenu({
 
   return (
     <section
+      id={id}
       data-mech="restaurant-menu"
       data-restaurant-menu=""
       className={`[container-type:inline-size] bg-[var(--rm-bg)] text-[color:var(--rm-fg)] ${className}`}
@@ -248,7 +251,7 @@ export default function RestaurantMenu({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header className="flex flex-col items-center gap-[16px] max-w-[720px] m-[0_auto_clamp(36px,5cqi,56px)] text-center">
           {eyebrow && (
             <span
@@ -263,7 +266,7 @@ export default function RestaurantMenu({
               fontFamily:
                 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
             }}
-            className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
           >
             {title}
           </h2>

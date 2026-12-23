@@ -101,6 +101,7 @@ export default function HorizontalShowcase({
   response = 1,
   glow = 0.6,
   grain = 0.25,
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -333,6 +334,7 @@ export default function HorizontalShowcase({
 
   return (
     <section
+      id={id}
       data-mech="horizontal-showcase"
       data-format={mode}
       ref={rootRef}

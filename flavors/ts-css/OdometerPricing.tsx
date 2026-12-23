@@ -62,6 +62,8 @@ export interface OdometerPricingProps {
   decoration?: 'default' | 'none';
   /** Accent for the lever, lamps and the picked plan. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -103,6 +105,7 @@ export default function OdometerPricing({
   onPlanChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: OdometerPricingProps) {
   const group = useId();
@@ -115,7 +118,7 @@ export default function OdometerPricing({
   );
   const [touched, setTouched] = useState(false);
   return (
-    <section
+    <section id={id}
       className={`odometer-pricing ${className}`}
       data-theme={theme}
       style={{ '--m-accent-prop': accent, '--op-count': Math.min(plans.length, 4) } as CSSProperties}

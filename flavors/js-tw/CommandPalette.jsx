@@ -336,6 +336,7 @@ function Highlight({ text, marks }) {
   return <>{parts}</>;
 }
 
+/** @param {Record<string, any>} props */
 export default function CommandPalette({
   items = SAMPLE_COMMANDS,
   onSelect,

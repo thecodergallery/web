@@ -19,6 +19,8 @@ export interface TileTrailProps {
   brush?: number;
   /** Faint grid lines. */
   grid?: boolean;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
   children?: ReactNode;
 }
@@ -30,6 +32,7 @@ export default function TileTrail({
   duration = 900,
   brush = 1,
   grid = true,
+  id: anchor,
   className = '',
   children,
 }: TileTrailProps) {
@@ -164,7 +167,7 @@ export default function TileTrail({
   }, [color, cellSize, grid]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`relative isolate h-full w-full overflow-hidden ${className}`}>
+    <div id={anchor} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`relative isolate h-full w-full overflow-hidden ${className}`}>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
       {children && <div className="relative h-full">{children}</div>}
     </div>

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import './FAQStack.css';
+/** @param {Record<string, any>} props */
 export default function FAQStack({
   eyebrow = 'The Bindery',
   title = 'Ask the bindery.',
@@ -46,6 +47,7 @@ export default function FAQStack({
   showContact = true,
   showIndex = true,
   limit = void 0,
+  id: anchor,
   className = '',
 }) {
   if (limit !== void 0) items = items.slice(0, Math.max(1, limit));
@@ -58,7 +60,7 @@ export default function FAQStack({
   );
   const [open, setOpen] = useState(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
   return (
-    <section
+    <section id={anchor}
       data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}

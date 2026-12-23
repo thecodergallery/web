@@ -149,6 +149,8 @@ export interface UploadDropzoneProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -270,6 +272,7 @@ export default function UploadDropzone({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }: UploadDropzoneProps) {
   const uid = useId();
@@ -467,7 +470,7 @@ export default function UploadDropzone({
     it.status === 'uploading' ? it.progress + '%' : it.status === 'queued' ? 'Waiting' : it.status === 'done' ? 'Uploaded' : it.status === 'canceled' ? 'Canceled' : (it.error ?? 'Failed');
 
   return (
-    <div data-mech="upload-dropzone" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div id={anchor} data-mech="upload-dropzone" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       <div className={C.zone} data-dragging={dragging || undefined} data-disabled={disabled || undefined} onDragEnter={onDrag} onDragOver={onDrag} onDragLeave={onDrag} onDrop={onDrop}>
         <input
           ref={inputRef}

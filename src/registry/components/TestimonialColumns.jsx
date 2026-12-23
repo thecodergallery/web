@@ -135,6 +135,7 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
     </div>
   );
 }
+/** @param {Record<string, any>} props */
 export default function TestimonialColumns({
   eyebrow = 'Studio journals',
   title = 'Room 04',
@@ -150,6 +151,7 @@ export default function TestimonialColumns({
   startPaused = false,
   showRoles = true,
   showPortrait = true,
+  id,
   className = '',
 }) {
   const root = useRef(null);
@@ -166,7 +168,7 @@ export default function TestimonialColumns({
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
-    <section
+    <section id={id}
       data-mech="testimonial-columns"
       ref={root}
       className={`testimonial-columns ${className}`}

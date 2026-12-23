@@ -40,6 +40,8 @@ export interface IntegrationsGridProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the middle tile and the pulses. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -82,6 +84,7 @@ export default function IntegrationsGrid({
   linkHref = '#',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: IntegrationsGridProps) {
   const list = apps.slice(0, SPOTS.length);
@@ -97,7 +100,7 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section data-mech="integrations-grid" className={`integrations-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="integrations-grid" className={`integrations-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="integrations-grid__inner">
         <header className="integrations-grid__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="integrations-grid__eyebrow">{eyebrow}</span>}

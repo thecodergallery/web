@@ -168,6 +168,8 @@ export interface TeamGridProps {
   theme?: 'dark' | 'light';
   /** Accent colour. It also tints the first tile. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -201,6 +203,7 @@ export default function TeamGrid({
   hiringHref = '#',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: TeamGridProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -229,18 +232,18 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section data-mech="team-grid"
+    <section id={id} data-mech="team-grid"
       data-team-grid=""
       className={`[container-type:inline-size] bg-[var(--tg-bg)] text-[color:var(--tg-fg)] ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--tg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-tg-head="" className="grid gap-[28px] mb-[clamp(36px,5cqi,64px)]">
           <div>
             {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--tg-muted)]">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[12em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
             {text && <p className="max-w-[28em] m-[18px_0_0] text-[color:var(--tg-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {filters && teams.length > 1 && (

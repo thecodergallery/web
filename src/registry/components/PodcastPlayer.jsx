@@ -230,6 +230,7 @@ export default function PodcastPlayer({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -514,7 +515,7 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section
+    <section id={id}
       data-mech="podcast-player"
       ref={rootRef}
       className={'cg-pp ' + className}

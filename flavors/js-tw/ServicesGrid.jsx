@@ -143,6 +143,7 @@ const ICONS = {
   calendar: 'M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5',
 };
 
+/** @param {Record<string, any>} props */
 export default function ServicesGrid({
   eyebrow = 'Services',
   title = 'Everything your home needs, under one roof.',
@@ -212,6 +213,7 @@ export default function ServicesGrid({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const ref = useRef(null);
@@ -256,6 +258,7 @@ export default function ServicesGrid({
 
   return (
     <section
+      id={id}
       data-mech="services-grid"
       ref={ref}
       data-services-grid=""
@@ -269,7 +272,7 @@ export default function ServicesGrid({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-sg-head="" className="flex flex-col items-start gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[720px]">
             {eyebrow && (
@@ -285,7 +288,7 @@ export default function ServicesGrid({
                 fontFamily:
                   'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
               }}
-              className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
+              className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
             >
               {title}
             </h2>

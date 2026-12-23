@@ -14,6 +14,8 @@ export interface Directory404Props {
   docs?: string;
   journal?: string;
   contact?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 export default function Directory404({
@@ -30,10 +32,11 @@ export default function Directory404({
   docs = '/components/introduction',
   journal = '/blog/',
   contact = '/links',
+  id,
   className = '',
 }: Directory404Props) {
   return (
-    <section data-mech="directory-404"
+    <section id={id} data-mech="directory-404"
       className={'directory-404 ' + className}
       data-theme={theme}
       style={{ '--a': 'var(--cg-accent,' + accent + ')', '--height': height + 'px' } as CSSProperties}

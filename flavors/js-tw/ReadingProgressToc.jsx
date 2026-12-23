@@ -318,6 +318,7 @@ function findScroller(el) {
   return null;
 }
 
+/** @param {Record<string, any>} props */
 export default function ReadingProgressToc({
   eyebrow = 'Sample text',
   title = 'Designing pages people finish reading',
@@ -330,6 +331,7 @@ export default function ReadingProgressToc({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -477,6 +479,7 @@ export default function ReadingProgressToc({
 
   return (
     <div
+      id={id}
       data-mech="reading-progress-toc"
       ref={rootRef}
       className={C.root + ' ' + className}

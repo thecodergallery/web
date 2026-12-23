@@ -40,6 +40,7 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
  * depth. Your children are the cards. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function StackScroll({
   children,
   top = 80,
@@ -48,6 +49,7 @@ export default function StackScroll({
   scaleStep = 0.05,
   dim = 0.12,
   scrollContainer,
+  id,
   className = '',
 }) {
   const ref = useRef(null);
@@ -100,6 +102,7 @@ export default function StackScroll({
 
   return (
     <div
+      id={id}
       data-mech="stack-scroll"
       ref={ref}
       className={`flex flex-col gap-[var(--ss-gap)] ${className}`}

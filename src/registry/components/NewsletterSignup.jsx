@@ -17,6 +17,7 @@ const FACES = [
 ];
 const valid = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 
+/** @param {Record<string, any>} props */
 export default function NewsletterSignup({
   eyebrow = 'Newsletter',
   title = 'Good ideas, once a week.',
@@ -36,6 +37,7 @@ export default function NewsletterSignup({
   onSubscribe,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -71,7 +73,7 @@ export default function NewsletterSignup({
         : note;
 
   return (
-    <section
+    <section id={anchor}
       data-mech="newsletter-signup"
       className={`newsletter-signup ${className}`}
       data-theme={theme}

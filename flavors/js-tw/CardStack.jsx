@@ -6,6 +6,7 @@ import { Children, useEffect, useRef, useState } from 'react';
  * Your children are the cards. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function CardStack({
   children,
   offset = 14,
@@ -13,6 +14,7 @@ export default function CardStack({
   rotate = 2,
   visible = 3,
   threshold = 90,
+  id,
   className = '',
 }) {
   const cards = Children.toArray(children);
@@ -73,6 +75,7 @@ export default function CardStack({
 
   return (
     <div
+      id={id}
       className={`relative isolate grid ${className}`}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

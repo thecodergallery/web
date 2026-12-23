@@ -194,14 +194,14 @@ const styles = `.scroll-timeline {
   outline-offset: -2px;
 }
 .scroll-timeline__inner {
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: auto;
-  padding: clamp(20px, 4cqw, 60px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 .scroll-timeline h2 {
   font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
-  font-weight: 650;
-  font-size: clamp(32px, 5.2cqw, 68px);
+  font-weight: 600;
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   letter-spacing: -0.058em;
   line-height: 1.02;
   max-width: 22ch;
@@ -326,6 +326,7 @@ const styles = `.scroll-timeline {
  * theme, flat colours. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ScrollTimeline({
   eyebrow = 'Roadmap',
   title = 'From first idea to a product people love.',
@@ -365,6 +366,7 @@ export default function ScrollTimeline({
   showDetails = true,
   reverse = false,
   showProgress = true,
+  id,
   className = '',
 }) {
   if (reverse) entries = [...entries].reverse();
@@ -409,6 +411,7 @@ export default function ScrollTimeline({
 
   return (
     <section
+      id={id}
       data-mech="scroll-timeline"
       className={`scroll-timeline ${className}`}
       data-theme={theme}

@@ -29,6 +29,8 @@ export interface WordmarkFooterProps {
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -47,6 +49,7 @@ export default function WordmarkFooter({
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: WordmarkFooterProps) {
   // The default note's year starts at the year this was written and updates after mount, so server rendering
@@ -161,7 +164,7 @@ export default function WordmarkFooter({
   }, [word, wordSize, clip]);
 
   return (
-    <footer data-mech="wordmark-footer"
+    <footer id={id} data-mech="wordmark-footer"
       ref={rootRef}
       className={`wordmark-footer ${className}`}
       data-theme={theme}

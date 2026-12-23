@@ -1,5 +1,6 @@
 import './Grotto404.css';
 
+/** @param {Record<string, any>} props */
 export default function Grotto404({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -12,10 +13,11 @@ export default function Grotto404({
   showCode = true,
   animate = true,
   speed = 12,
+  id,
   className = '',
 }) {
   return (
-    <section
+    <section id={id}
       className={'grotto-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}

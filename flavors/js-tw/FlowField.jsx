@@ -164,6 +164,7 @@ function DefaultCopy() {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function FlowField({
   density = 16,
   maxParticles = 4000,

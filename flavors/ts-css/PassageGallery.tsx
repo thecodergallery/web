@@ -19,6 +19,8 @@ export interface PassageGalleryProps {
   autoPlay?: boolean;
   interval?: number;
   items?: PrintItem[];
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const collection: PrintItem[] = [
@@ -72,6 +74,7 @@ export default function PassageGallery({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }: PassageGalleryProps) {
   const [index, set] = useState(0);
@@ -175,7 +178,7 @@ export default function PassageGallery({
   }, [speed, step, active, count]);
   if (!count) return null;
   return (
-    <section data-mech="passage-gallery"
+    <section id={id} data-mech="passage-gallery"
       ref={root}
       className={'passage-gallery ' + className}
       data-theme={theme}

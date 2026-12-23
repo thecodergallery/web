@@ -203,6 +203,7 @@ const GAP = 10;
 const PEEK = 10;
 const LEAVE_MS = 260;
 
+/** @param {Record<string, any>} props */
 export default function ToastStack({
   radius = 16,
   showProgress = true,
@@ -221,6 +222,7 @@ export default function ToastStack({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const controlled = toasts !== undefined;
@@ -486,6 +488,7 @@ export default function ToastStack({
 
   return (
     <div
+      id={anchor}
       data-mech="toast-stack"
       className={C.root + ' ' + className}
       data-theme={theme}

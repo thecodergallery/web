@@ -76,14 +76,14 @@ const styles = `.testimonial-columns {
 }
 .testimonial-columns__inner,
 .testimonial-columns .tc-room {
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: auto;
-  padding: clamp(20px, 4cqw, 60px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 .testimonial-columns h2 {
   font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
-  font-weight: 650;
-  font-size: clamp(32px, 5.2cqw, 68px);
+  font-weight: 600;
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   letter-spacing: -0.058em;
   line-height: 1.02;
   max-width: 22ch;
@@ -131,7 +131,7 @@ const styles = `.testimonial-columns {
   margin: 0;
 }
 .tc-room header h2 {
-  font-size: clamp(40px, 7cqw, 90px);
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
 }
 .tc-mix {
   align-items: stretch;
@@ -260,6 +260,8 @@ export interface TestimonialColumnsProps {
   theme?: 'dark' | 'light';
   /** Section accent. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -429,6 +431,7 @@ export default function TestimonialColumns({
   startPaused = false,
   showRoles = true,
   showPortrait = true,
+  id,
   className = '',
 }: TestimonialColumnsProps) {
   const root = useRef<HTMLElement>(null);
@@ -446,7 +449,7 @@ export default function TestimonialColumns({
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
-    <section data-mech="testimonial-columns"
+    <section id={id} data-mech="testimonial-columns"
       ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}

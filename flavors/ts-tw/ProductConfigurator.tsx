@@ -288,6 +288,8 @@ export interface ProductConfiguratorProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -423,6 +425,7 @@ export default function ProductConfigurator({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: ProductConfiguratorProps) {
   const uid = useId();
@@ -530,7 +533,7 @@ export default function ProductConfigurator({
   const previewLabel = 'Preview of the ' + (name || 'product') + (summary ? ': ' + summary : '');
 
   return (
-    <section data-mech="product-configurator" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={name ? titleId : undefined} aria-label={name ? undefined : 'Product configurator'}>
+    <section id={id} data-mech="product-configurator" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={name ? titleId : undefined} aria-label={name ? undefined : 'Product configurator'}>
       <div className={C.glow} aria-hidden="true" />
       <div className={C.inner}>
         <div className={C.grid}>

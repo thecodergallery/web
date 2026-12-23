@@ -57,6 +57,8 @@ export interface BookingWidgetProps {
   response?: number;
   glow?: number;
   grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -97,6 +99,7 @@ export default function BookingWidget({
   response = 1,
   glow = 0.6,
   grain = 0.25,
+  id,
   className = '',
 }: BookingWidgetProps) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.
@@ -380,7 +383,7 @@ export default function BookingWidget({
   if (!s) return null;
 
   return (
-    <section data-mech="booking-widget"
+    <section id={id} data-mech="booking-widget"
       className={`booking-widget ${className}`}
       data-theme={theme}
       style={

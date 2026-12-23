@@ -5,6 +5,7 @@ import { useSyncExternalStore, useEffect, useRef } from 'react';
  * scatter away from the cursor. Canvas based. Tailwind CSS. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ParticleField({
   count = 90,
   color = '#FF5A1F',

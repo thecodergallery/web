@@ -49,6 +49,8 @@ export interface VelocityMarqueeProps {
   pauseOnHover?: boolean;
   /** Px between items. */
   gap?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -59,6 +61,7 @@ export default function VelocityMarquee({
   direction = 'left',
   pauseOnHover = true,
   gap = 40,
+  id,
   className = '',
 }: VelocityMarqueeProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -130,7 +133,7 @@ export default function VelocityMarquee({
   );
 
   return (
-    <div data-mech="velocity-marquee" ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`relative w-full overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] ${className}`}>
+    <div id={id} data-mech="velocity-marquee" ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`relative w-full overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] ${className}`}>
       <div data-m="belt" ref={trackRef} className="flex w-max will-change-transform">
         {copy('a')}
         {copy('b')}

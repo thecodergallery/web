@@ -19,6 +19,8 @@ export interface OrbitPrintsProps {
   autoPlay?: boolean;
   interval?: number;
   items?: PrintItem[];
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const collection: PrintItem[] = [
@@ -72,6 +74,7 @@ export default function OrbitPrints({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }: OrbitPrintsProps) {
   const [index, set] = useState(0);
@@ -175,7 +178,7 @@ export default function OrbitPrints({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section data-mech="orbit-prints"
+    <section id={id} data-mech="orbit-prints"
       ref={root}
       className={'orbit-prints ' + className}
       data-theme={theme}

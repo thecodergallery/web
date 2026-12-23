@@ -9,6 +9,7 @@ import './WordmarkFooter.css';
  * Dark or light theme, flat colours. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function WordmarkFooter({
   word = 'Northwind',
   tagline = 'Tools for small teams who make big things. Made with care, somewhere between two time zones.',
@@ -30,6 +31,7 @@ export default function WordmarkFooter({
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   // The default note's year starts at the year this was written and updates after mount, so server rendering
@@ -144,7 +146,7 @@ export default function WordmarkFooter({
   }, [word, wordSize, clip]);
 
   return (
-    <footer
+    <footer id={id}
       data-mech="wordmark-footer"
       ref={rootRef}
       className={`wordmark-footer ${className}`}

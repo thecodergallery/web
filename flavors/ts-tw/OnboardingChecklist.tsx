@@ -154,6 +154,8 @@ export interface OnboardingChecklistProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -246,6 +248,7 @@ export default function OnboardingChecklist({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: OnboardingChecklistProps) {
   const uid = useId();
@@ -333,7 +336,7 @@ export default function OnboardingChecklist({
   const vars = { '--onb-accent-prop': accent } as CSSProperties;
 
   return (
-    <div data-mech="onboarding-checklist" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={phase === 'gone' ? -1 : undefined}>
+    <div id={id} data-mech="onboarding-checklist" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={phase === 'gone' ? -1 : undefined}>
       <section className={C.card} aria-labelledby={titleId} data-complete={complete || undefined} data-leaving={phase === 'leaving' || undefined} hidden={phase === 'gone'}>
         <div className={C.head}>
           <div ref={ringRef} className={C.ring} aria-hidden="true">

@@ -47,6 +47,7 @@ export default function BookingWidget({
   response = 1,
   glow = 0.6,
   grain = 0.25,
+  id,
   className = '',
 }) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.
@@ -330,6 +331,7 @@ export default function BookingWidget({
 
   return (
     <section
+      id={id}
       data-mech="booking-widget"
       className={`booking-widget ${className}`}
       data-theme={theme}

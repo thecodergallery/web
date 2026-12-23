@@ -140,7 +140,7 @@ const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(
 @keyframes departure-hero-pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){[data-dh-leaf]{display:none}[data-dh-dot]{animation:none}}
 [data-departure-hero][data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: var(--cg-decoration, repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px)) 12;}
-[data-departure-hero] a {border-radius: 3px; font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;}`;
+[data-departure-hero] a {border-radius: 10px;}`;
 
 /**
  * DepartureBoardHero — a full hero section built around an airport
@@ -176,6 +176,8 @@ export interface DepartureBoardHeroProps {
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -195,6 +197,7 @@ export default function DepartureBoardHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }: DepartureBoardHeroProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -228,7 +231,7 @@ export default function DepartureBoardHero({
   }, [reduced, active, index, list.length, stepMs, interval]);
 
   return (
-    <section data-mech="departure-board-hero"
+    <section id={anchor} data-mech="departure-board-hero"
       ref={ref}
       data-departure-hero="" className={`relative flex min-h-[var(--dh-h,100svh)] items-center overflow-hidden bg-[var(--dh-bg)] text-[color:var(--dh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}

@@ -59,6 +59,7 @@ export default function StripRecorder({
   onIndexChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const pens = series.slice(0, 4);
@@ -85,6 +86,7 @@ export default function StripRecorder({
   const marks = [1, 0.75, 0.5, 0.25, 0].map((n) => low + (top - low) * n);
   return (
     <section
+      id={id}
       className={`strip-recorder ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -98,7 +100,7 @@ export default function StripRecorder({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           <span className="sr-time" data-m="well">

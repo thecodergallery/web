@@ -66,6 +66,7 @@ export default function OdometerPricing({
   onPlanChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const group = useId();
@@ -79,6 +80,7 @@ export default function OdometerPricing({
   const [touched, setTouched] = useState(false);
   return (
     <section
+      id={id}
       className={`odometer-pricing ${className}`}
       data-theme={theme}
       style={{ '--m-accent-prop': accent, '--op-count': Math.min(plans.length, 4) }}

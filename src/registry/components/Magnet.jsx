@@ -5,11 +5,13 @@ import './Magnet.css';
  * Magnet — pulls its children toward the cursor when the cursor
  * comes near, then springs back. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function Magnet({
   children,
   strength = 0.35, // 0 = no pull, 1 = follows the cursor
   padding = 80, // px around the element that activates the pull
   disabled = false,
+  id,
   className = '',
 }) {
   const wrapRef = useRef(null);
@@ -56,7 +58,7 @@ export default function Magnet({
   }, [strength, padding, disabled]);
 
   return (
-    <div ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`magnet ${className}`}>
+    <div id={id} ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`magnet ${className}`}>
       <div ref={innerRef} className="magnet__inner">
         {children}
       </div>

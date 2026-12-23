@@ -29,6 +29,8 @@ export interface TerminalProps {
   loop?: boolean;
   /** Prompt and success colour. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -48,6 +50,7 @@ export default function Terminal({
   lineDelay = 420,
   loop = true,
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: TerminalProps) {
   const rows = lines.map(parse);
@@ -96,7 +99,7 @@ export default function Terminal({
   const done = still ? rows.length : line;
 
   return (
-    <div ref={ref} className={`terminal ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div id={anchor} ref={ref} className={`terminal ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="terminal__bar">
         <span className="terminal__dots" aria-hidden="true">
           <i />

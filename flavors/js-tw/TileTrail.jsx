@@ -7,6 +7,7 @@ import { useSyncExternalStore, useEffect, useRef } from 'react';
  * Canvas based, idle when nothing moves. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function TileTrail({
   color = 'currentColor',
   cellSize = 32,
@@ -14,6 +15,7 @@ export default function TileTrail({
   duration = 900,
   brush = 1,
   grid = true,
+  id: anchor,
   className = '',
   children,
 }) {
@@ -150,6 +152,7 @@ export default function TileTrail({
 
   return (
     <div
+      id={anchor}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
       ref={wrapRef}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}

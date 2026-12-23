@@ -1,5 +1,6 @@
 import './EventHorizon404.css';
 
+/** @param {Record<string, any>} props */
 export default function EventHorizon404({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -12,10 +13,11 @@ export default function EventHorizon404({
   showCode = true,
   animate = true,
   speed = 12,
+  id,
   className = '',
 }) {
   return (
-    <section
+    <section id={id}
       className={'event-horizon-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}

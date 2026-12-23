@@ -63,6 +63,7 @@ const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #0b0b0c);--lm-fg:var(--
  * width. Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function LogoMarquee({
   eyebrow = 'Trusted by',
   title = 'Over 4,000 teams build with us every day.',
@@ -86,6 +87,7 @@ export default function LogoMarquee({
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const half = Math.ceil(logos.length / 2);
@@ -93,6 +95,7 @@ export default function LogoMarquee({
 
   return (
     <section
+      id={id}
       data-mech="logo-marquee"
       data-logo-marquee=""
       className={`[container-type:inline-size] overflow-hidden bg-[var(--lm-bg)] text-[color:var(--lm-fg)] ${className}`}

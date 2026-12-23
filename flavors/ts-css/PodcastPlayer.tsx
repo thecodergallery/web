@@ -98,6 +98,8 @@ export interface PodcastPlayerProps {
   accent?: string;
   /** @deprecated Has no effect: the player no longer draws a glow or cover rings. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -216,6 +218,7 @@ export default function PodcastPlayer({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: PodcastPlayerProps) {
   const uid = useId();
@@ -479,7 +482,7 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section data-mech="podcast-player" ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
+    <section id={id} data-mech="podcast-player" ref={rootRef} className={'cg-pp ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
       <div className="cg-pp__inner">
         <header className="cg-pp__head">
           <div className="cg-pp__cover" aria-hidden={cover ? undefined : true}>

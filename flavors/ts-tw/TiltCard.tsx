@@ -46,6 +46,8 @@ export interface TiltCardProps {
   scale?: number;
   glare?: boolean;
   glareOpacity?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -60,6 +62,7 @@ export default function TiltCard({
   scale = 1.03,
   glare = true,
   glareOpacity = 0.35,
+  id,
   className = '',
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -89,7 +92,7 @@ export default function TiltCard({
   };
 
   return (
-    <div data-mech="tilt-card" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`inline-block [perspective:900px] ${className}`}>
+    <div id={id} data-mech="tilt-card" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`inline-block [perspective:900px] ${className}`}>
       <div data-m="base"
         ref={ref}
         data-active={active}

@@ -39,6 +39,7 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
   }
 }`;
 
+/** @param {Record<string, any>} props */
 export default function Modal({
   open,
   onOpenChange,

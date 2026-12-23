@@ -65,6 +65,7 @@ export default function DayKeys({
   onPick,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const scroller = useRef(null);
@@ -126,6 +127,7 @@ export default function DayKeys({
   const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
   return (
     <section
+      id={anchor}
       className={`day-keys ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -134,7 +136,7 @@ export default function DayKeys({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             <p>
               {say(total)} in {year}
             </p>

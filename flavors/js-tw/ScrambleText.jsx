@@ -5,6 +5,7 @@ import { useSyncExternalStore, useCallback, useEffect, useRef, useState } from '
  * glyphs. Plays when it scrolls into view and/or on hover. Tailwind CSS. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ScrambleText({
   text = 'Decrypting the future',
   trigger = 'both',

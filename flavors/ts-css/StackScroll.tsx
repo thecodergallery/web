@@ -21,6 +21,8 @@ export interface StackScrollProps {
   dim?: number;
   /** Optional scrolling element (defaults to the page). */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -32,6 +34,7 @@ export default function StackScroll({
   scaleStep = 0.05,
   dim = 0.12,
   scrollContainer,
+  id,
   className = '',
 }: StackScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -83,7 +86,7 @@ export default function StackScroll({
   }, [scrollContainer, top, offset, scaleStep, dim, cards.length]);
 
   return (
-    <div data-mech="stack-scroll" ref={ref} className={`stack-scroll ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` } as CSSProperties}>
+    <div id={id} data-mech="stack-scroll" ref={ref} className={`stack-scroll ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` } as CSSProperties}>
       {cards.map((card, i) => (
         <div key={i} className="stack-scroll__item" style={{ top: `${top + i * offset}px` }}>
           <div data-m="plate" className="stack-scroll__card">{card}</div>

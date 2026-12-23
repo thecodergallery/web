@@ -76,6 +76,8 @@ export interface RelayBoardProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -96,6 +98,7 @@ export default function RelayBoard({
   onSignal,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: RelayBoardProps) {
   const root = useRef<HTMLElement>(null);
@@ -125,7 +128,7 @@ export default function RelayBoard({
   const now = crew[at];
   const centre = ((at + 0.5) / Math.max(1, crew.length)) * 100;
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`relay-board ${className}`}
       data-theme={theme}
@@ -144,7 +147,7 @@ export default function RelayBoard({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           {showCount && (

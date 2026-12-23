@@ -15,6 +15,7 @@ function Value({ v }) {
     );
   return <span className="comparison-table__note">{v}</span>;
 }
+/** @param {Record<string, any>} props */
 export default function ComparisonTable({
   eyebrow = 'Compare',
   title = 'Everything they charge extra for, included.',
@@ -40,6 +41,7 @@ export default function ComparisonTable({
   showThird = true,
   showButton = true,
   rowCount = void 0,
+  id,
   className = '',
 }) {
   columns = columns.map((label, i) => [product, competitor, thirdName][i] ?? label);
@@ -59,7 +61,7 @@ export default function ComparisonTable({
     return () => io.disconnect();
   }, []);
   return (
-    <section
+    <section id={id}
       data-mech="comparison-table"
       className={`comparison-table ${className}`}
       data-theme={theme}

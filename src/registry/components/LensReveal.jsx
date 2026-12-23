@@ -136,6 +136,7 @@ export default function LensReveal({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const lo = Math.max(48, Math.min(minSize, maxSize));
@@ -332,7 +333,7 @@ export default function LensReveal({
   const mag = clamp(magnify, 1, 4);
 
   return (
-    <div
+    <div id={id}
       data-mech="lens-reveal"
       className={'cg-lens ' + className}
       data-theme={theme}

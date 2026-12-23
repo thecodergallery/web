@@ -315,6 +315,7 @@ const ICON_OK = 'M5 12.5 10 17l9-10';
 const ICON_ALERT = 'M12 8v5M12 16.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z';
 const ICON_DOWN = 'm6 9 6 6 6-6';
 
+/** @param {Record<string, any>} props */
 export default function StepForm({
   radius = 16,
   steps = SAMPLE_STEPS,
@@ -331,6 +332,7 @@ export default function StepForm({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -607,6 +609,7 @@ export default function StepForm({
 
   return (
     <div
+      id={anchor}
       data-mech="step-form"
       className={C.root + ' ' + className}
       data-theme={theme}

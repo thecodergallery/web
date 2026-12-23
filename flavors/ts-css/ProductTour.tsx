@@ -80,6 +80,8 @@ export interface ProductTourProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -245,6 +247,7 @@ export default function ProductTour({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: ProductTourProps) {
   const uid = useId();
@@ -488,7 +491,7 @@ export default function ProductTour({
   const progress = { transform: 'scaleX(' + (active ? (index + 1) / count : 0) + ')' } as CSSProperties;
 
   return (
-    <section data-mech="product-tour"
+    <section id={id} data-mech="product-tour"
       ref={rootRef}
       className={'cg-tour ' + className}
       data-theme={theme}

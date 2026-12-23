@@ -141,6 +141,7 @@ const sample = Array.from({ length: 365 }, (_, i) =>
 );
 const format = new Intl.NumberFormat('en-US');
 const calendar = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+/** @param {Record<string, any>} props */
 export default function LensBars({
   values = sample,
   startDate = '2025-01-01',
@@ -149,6 +150,7 @@ export default function LensBars({
   strength = 9,
   height = 184,
   theme = 'dark',
+  id,
   className = '',
 }) {
   const light = theme === 'light';
@@ -260,12 +262,14 @@ export default function LensBars({
   const value = current ?? count - 1;
   return (
     <div
+      id={id}
       className={
         'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-[16px] bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
         className
       }
       style={surface}
     >
+      <style>{mech}</style>
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
       <div className="text-[28px] tracking-[-.055em] font-semibold m-0">
         <MechDrum text={String(format.format(total))} />

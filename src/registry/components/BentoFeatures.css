@@ -22,9 +22,9 @@
 }
 
 .bento-features__inner {
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
-  padding: clamp(64px, 9cqi, 120px) clamp(20px, 5cqi, 56px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 
 .bento-features__head {
@@ -39,7 +39,7 @@
 
 .bento-features__title {
   margin: 18px 0 0;
-  font-size: clamp(2rem, 5cqi, 3.5rem);
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;

@@ -114,6 +114,7 @@ const FACES = [
 ];
 const valid = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
 
+/** @param {Record<string, any>} props */
 export default function NewsletterSignup({
   eyebrow = 'Newsletter',
   title = 'Good ideas, once a week.',
@@ -133,6 +134,7 @@ export default function NewsletterSignup({
   onSubscribe,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -169,6 +171,7 @@ export default function NewsletterSignup({
 
   return (
     <section
+      id={anchor}
       data-mech="newsletter-signup"
       data-newsletter-signup=""
       className={`[container-type:inline-size] bg-[var(--nl-bg)] text-[color:var(--nl-fg)] ${className}`}
@@ -179,7 +182,7 @@ export default function NewsletterSignup({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <div
           data-nl-card=""
           className="grid gap-[clamp(32px,5cqi,64px)] p-[clamp(24px,5cqi,64px)] [border:1px_solid_var(--nl-line)] rounded-[16px] bg-[var(--nl-card)]"
@@ -198,7 +201,7 @@ export default function NewsletterSignup({
                 fontFamily:
                   'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
               }}
-              className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+              className="max-w-[11em] m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
             >
               {title}
             </h2>

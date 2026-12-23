@@ -214,6 +214,8 @@ export interface GlobeReachProps {
   accent?: string;
   /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -244,11 +246,11 @@ interface View {
 }
 
 const C = {
-  root: "group/gr relative box-border grid content-center w-full max-w-full min-w-0 [padding:clamp(48px,8vw,112px)_clamp(20px,5vw,64px)] overflow-hidden isolate @container text-[color:var(--gr-fg)] bg-[color:var(--gr-bg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--gr-accent:var(--cg-accent,var(--gr-accent-prop,#ff5a1f))] [--gr-focus:var(--cg-focus,var(--gr-fg))] [--gr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--gr-accent)_78%,var(--gr-fg)))] data-[theme=dark]:[--gr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--gr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--gr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--gr-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--gr-control:#5e5e5e] data-[theme=dark]:[--gr-hover:rgb(255_255_255/0.04)] data-[theme=light]:[--gr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--gr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--gr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--gr-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--gr-control:#8f8f8f] data-[theme=light]:[--gr-hover:rgb(0_0_0/0.03)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
-  inner: "grid grid-cols-[minmax(0,1fr)] [grid-template-areas:'copy'_'globe'_'lists'] [gap:clamp(28px,4vw,48px)_clamp(32px,5vw,72px)] w-full max-w-[1200px] min-w-0 mx-auto my-0 @min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] @min-[860px]:[grid-template-areas:'copy_globe'_'lists_globe'] @min-[860px]:items-start",
+  root: "group/gr relative box-border grid content-center w-full max-w-full min-w-0 [padding:var(--cg-section-y,clamp(64px,9cqi,120px))_max(var(--cg-section-x,clamp(20px,5cqi,56px)),calc((100%_-_var(--cg-section-max,1240px))_/_2_+_var(--cg-section-x,clamp(20px,5cqi,56px))))] overflow-hidden isolate @container text-[color:var(--gr-fg)] bg-[color:var(--gr-bg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--gr-accent:var(--cg-accent,var(--gr-accent-prop,#ff5a1f))] [--gr-focus:var(--cg-focus,var(--gr-fg))] [--gr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--gr-accent)_78%,var(--gr-fg)))] data-[theme=dark]:[--gr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--gr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--gr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--gr-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--gr-control:#5e5e5e] data-[theme=dark]:[--gr-hover:rgb(255_255_255/0.04)] data-[theme=light]:[--gr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--gr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--gr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--gr-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--gr-control:#8f8f8f] data-[theme=light]:[--gr-hover:rgb(0_0_0/0.03)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
+  inner: "grid grid-cols-[minmax(0,1fr)] [grid-template-areas:'copy'_'globe'_'lists'] [gap:clamp(28px,4vw,48px)_clamp(32px,5vw,72px)] w-full max-w-none min-w-0 mx-auto my-0 @min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] @min-[860px]:[grid-template-areas:'copy_globe'_'lists_globe'] @min-[860px]:items-start",
   copy: "[grid-area:copy] min-w-0",
   eyebrow: "flex items-center gap-2.5 mt-0 mx-0 mb-4 text-[color:var(--gr-muted)] text-[14px] font-medium leading-[1.4] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--gr-accent)] forced-colors:text-[CanvasText] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
-  title: "m-0 text-[color:var(--gr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5vw,58px)] font-semibold tracking-[-0.03em] leading-[1.04] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
+  title: "m-0 text-[color:var(--gr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:var(--cg-title-size,clamp(2.2rem,5.4cqi,3.75rem))] font-semibold tracking-[-0.03em] leading-[1.04] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   text: "max-w-[52ch] mt-[18px] mx-0 mb-0 text-[color:var(--gr-muted)] text-[length:clamp(15px,1.6vw,18px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   globe: "relative [grid-area:globe] min-w-0 @min-[860px]:self-center",
   stage: "relative box-border w-full max-w-[620px] aspect-square mx-auto my-0 rounded-full cursor-grab group-data-[dragging]/gr:cursor-grabbing [touch-action:pan-y] select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--gr-focus)] before:content-[''] before:absolute before:inset-[8%] before:rounded-full before:pointer-events-none before:[background:transparent] before:[box-shadow:inset_0_0_0_1px_var(--gr-line)] after:content-[''] after:absolute after:inset-[8%] after:rounded-full after:pointer-events-none after:opacity-55 after:[background:radial-gradient(circle,color-mix(in_oklab,var(--gr-fg)_35%,transparent)_1px,transparent_1.6px)_0_0/10px_10px] after:[mask:radial-gradient(circle_at_50%_50%,#000_40%,transparent_72%)] group-data-[ready]/gr:after:hidden forced-colors:before:[background:Canvas] forced-colors:before:[box-shadow:none] forced-colors:before:border forced-colors:before:border-solid forced-colors:before:border-[CanvasText] forced-colors:after:hidden",
@@ -350,6 +352,7 @@ export default function GlobeReach({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: GlobeReachProps) {
   const uid = useId();
@@ -906,7 +909,7 @@ export default function GlobeReach({
   const vars = { '--gr-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section data-mech="globe-reach" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section id={id} data-mech="globe-reach" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className={C.inner}>
         <div className={C.copy}>
           {eyebrow ? <p className={C.eyebrow}>{eyebrow}</p> : null}

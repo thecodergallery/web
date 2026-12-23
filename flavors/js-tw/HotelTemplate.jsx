@@ -690,6 +690,7 @@ function Plan({ room }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function HotelTemplate({
   brand = 'Maren',
   theme = 'light',

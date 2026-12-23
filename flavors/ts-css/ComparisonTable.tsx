@@ -38,6 +38,8 @@ export interface ComparisonTableProps {
   theme?: 'dark' | 'light';
   /** Accent colour for your column. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -81,6 +83,7 @@ export default function ComparisonTable({
   showThird = true,
   showButton = true,
   rowCount = undefined,
+  id,
   className = '',
 }: ComparisonTableProps) {
   columns = columns.map((label, i) => [product, competitor, thirdName][i] ?? label);
@@ -102,7 +105,7 @@ export default function ComparisonTable({
   }, []);
 
   return (
-    <section data-mech="comparison-table"
+    <section id={id} data-mech="comparison-table"
       className={`comparison-table ${className}`}
       data-theme={theme}
       style={

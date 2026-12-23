@@ -40,6 +40,7 @@ export default function CrewDispatch({
   onSend,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const root = useRef(null);
@@ -97,6 +98,7 @@ export default function CrewDispatch({
   const value = own ?? prompt.slice(0, typed);
   return (
     <section
+      id={anchor}
       ref={root}
       className={`crew-dispatch ${className}`}
       data-theme={theme}
@@ -105,7 +107,7 @@ export default function CrewDispatch({
     >
       <div data-panel="">
         <div data-head="">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
         </div>
         <form
           className="cd-form"
@@ -148,7 +150,7 @@ export default function CrewDispatch({
                 <span className="cd-no" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h4>{member.role}</h4>
+                <h3>{member.role}</h3>
                 <p>{member.job}</p>
                 {!!member.tools?.length && (
                   <ul aria-label="Tools">

@@ -6,6 +6,7 @@ import './ExpandingPanels.css';
  * the others fold into slim spines with vertical titles. Opens on hover,
  * focus or click. Stacks vertically on small screens. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function ExpandingPanels({
   items = [], // { title, subtitle?, content?, color?, textColor?, image? }[]
   defaultIndex = 0,
@@ -13,12 +14,13 @@ export default function ExpandingPanels({
   height = 380, // px
   gap = 8, // px
   duration = 700, // ms
+  id,
   className = '',
 }) {
   const [active, setActive] = useState(defaultIndex);
 
   return (
-    <div
+    <div id={id}
       data-mech="expanding-panels"
       className={`expanding-panels ${className}`}
       style={{

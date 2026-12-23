@@ -747,6 +747,7 @@ function Tower({ progress }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
   theme = 'light',

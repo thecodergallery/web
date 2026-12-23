@@ -17,6 +17,8 @@ for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith('.tsx'))) {
   const noTypes = src.replace(/^(?:\/\*\*[^\n]*\*\/\n)?(?:export )?(?:interface|type) \w+[^=\n]*?(?:\{[^]*?^\}|=[^;]*;)\n/gm, '');
   let js = transform(noTypes, { transforms: ['typescript', 'jsx'], jsxRuntime: 'preserve', disableESTransforms: true, filePath: f }).code;
   js = js.replace(/^import \{\s*\} from 'react';\n/m, '');
+  // Props are optional: say so for TypeScript projects that import the JS version.
+  js = js.replace(/^export default function/m, '/** @param {Record<string, any>} props */\nexport default function');
   js = await prettier.format(js, { parser: 'babel', singleQuote: true, printWidth: 120 });
   fs.writeFileSync(path.join(OUT, f.replace(/\.tsx$/, '.jsx')), js);
   n++;

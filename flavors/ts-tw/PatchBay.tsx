@@ -27,6 +27,8 @@ const styles = `/* Patch Bay: CoderGallery Mechanical. Tools plug into your prod
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Patch Bay: CoderGallery Mechanical. Tools plug into your prod
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -89,7 +91,7 @@ const styles = `/* Patch Bay: CoderGallery Mechanical. Tools plug into your prod
     gap: 12px 24px;
     margin-bottom: clamp(18px, 3.4cqi, 28px);
   }
-  & [data-head] h3 {
+  & [data-head] h2 {
     font: 600 clamp(20px, 3.4cqi, 26px) / 1.15 var(--m-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -448,6 +450,8 @@ export interface PatchBayProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -463,6 +467,7 @@ export default function PatchBay({
   onChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: PatchBayProps) {
   const root = useRef<HTMLElement>(null);
@@ -544,7 +549,7 @@ export default function PatchBay({
   };
 
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`patch-bay-tw ${className}`}
       data-theme={theme}
@@ -556,7 +561,7 @@ export default function PatchBay({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           <div className="pb-count" role="status">

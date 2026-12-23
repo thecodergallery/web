@@ -41,6 +41,8 @@ export interface GalleryMasonryProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the pills and focus rings. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -112,6 +114,7 @@ export default function GalleryMasonry({
   allLabel = 'All',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: GalleryMasonryProps) {
   const [filter, setFilter] = useState<string | null>(null);
@@ -138,7 +141,7 @@ export default function GalleryMasonry({
   const current = open !== null ? images[open] : null;
 
   return (
-    <section data-mech="gallery-masonry" className={`gallery-masonry ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="gallery-masonry" className={`gallery-masonry ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="gallery-masonry__inner">
         <header className="gallery-masonry__head">
           <div className="gallery-masonry__intro">

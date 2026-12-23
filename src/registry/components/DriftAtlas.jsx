@@ -39,6 +39,7 @@ const collection = [
     src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=85',
   },
 ];
+/** @param {Record<string, any>} props */
 export default function DriftAtlas({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -52,6 +53,7 @@ export default function DriftAtlas({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }) {
   const [index, set] = useState(2);
@@ -155,7 +157,7 @@ export default function DriftAtlas({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section
+    <section id={id}
       data-mech="drift-atlas"
       ref={root}
       className={'drift-atlas ' + className}

@@ -92,6 +92,7 @@ export default function OnboardingChecklist({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -187,7 +188,7 @@ export default function OnboardingChecklist({
   const vars = { '--onb-accent-prop': accent };
 
   return (
-    <div
+    <div id={id}
       data-mech="onboarding-checklist"
       ref={rootRef}
       className={'cg-onb ' + className}

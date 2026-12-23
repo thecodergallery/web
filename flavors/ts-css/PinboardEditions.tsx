@@ -20,6 +20,8 @@ export interface PinboardEditionsProps {
   interval?: number;
   expanded?: boolean;
   items?: PrintItem[];
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const collection: PrintItem[] = [
@@ -74,6 +76,7 @@ export default function PinboardEditions({
   interval = 4,
   expanded = true,
   items = collection,
+  id,
   className = '',
 }: PinboardEditionsProps) {
   const [index, set] = useState(1);
@@ -177,7 +180,7 @@ export default function PinboardEditions({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section data-mech="pinboard-editions"
+    <section id={id} data-mech="pinboard-editions"
       ref={root}
       className={'pinboard-editions ' + className}
       data-theme={theme}

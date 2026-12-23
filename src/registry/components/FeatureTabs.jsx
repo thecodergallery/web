@@ -74,6 +74,7 @@ function Visual({ kind }) {
     </ul>
   );
 }
+/** @param {Record<string, any>} props */
 export default function FeatureTabs({
   eyebrow = 'Features',
   title = 'One workspace. Every part of the launch.',
@@ -110,6 +111,7 @@ export default function FeatureTabs({
   showNumbers = true,
   showDetails = true,
   showChrome = true,
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -140,7 +142,7 @@ export default function FeatureTabs({
   };
   if (!current) return null;
   return (
-    <section
+    <section id={anchor}
       data-mech="feature-tabs"
       className={`feature-tabs ${className}`}
       data-theme={theme}

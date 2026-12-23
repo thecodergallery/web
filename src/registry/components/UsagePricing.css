@@ -14,7 +14,7 @@
   container-type: inline-size;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(20px, 5vw, 64px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100% - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   background: var(--upr-bg);
   color: var(--upr-fg);
   font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
@@ -80,7 +80,7 @@
 .cg-upr__title {
   margin: 0;
   font-family: var(--upr-display);
-  font-size: clamp(30px, 5.2cqi, 52px);
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.4cqi, 3.75rem));
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;

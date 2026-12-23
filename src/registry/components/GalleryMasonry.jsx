@@ -77,6 +77,7 @@ function Art({ i, ratio, color }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function GalleryMasonry({
   eyebrow = 'Our work',
   title = 'Spaces we have built.',
@@ -101,6 +102,7 @@ export default function GalleryMasonry({
   allLabel = 'All',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [filter, setFilter] = useState(null);
@@ -127,7 +129,7 @@ export default function GalleryMasonry({
   const current = open !== null ? images[open] : null;
 
   return (
-    <section
+    <section id={id}
       data-mech="gallery-masonry"
       className={`gallery-masonry ${className}`}
       data-theme={theme}

@@ -43,6 +43,8 @@ export interface KanbanBoardProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -130,6 +132,7 @@ export default function KanbanBoard({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }: KanbanBoardProps) {
   const uid = useId();
@@ -510,7 +513,7 @@ export default function KanbanBoard({
   const placeholder = <li key="__ph" className="cg-kanban__ph" aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />;
 
   return (
-    <div data-mech="kanban-board" ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
+    <div id={anchor} data-mech="kanban-board" ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
       <div className="cg-kanban__head">
         <p className="cg-kanban__title" id={uid + '-title'}>
           {boardTitle}

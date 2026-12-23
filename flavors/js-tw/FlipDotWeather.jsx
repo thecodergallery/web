@@ -27,6 +27,8 @@ const styles = `/* Flip-dot Weather: CoderGallery Mechanical. A board of discs t
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Flip-dot Weather: CoderGallery Mechanical. A board of discs t
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -89,7 +91,7 @@ const styles = `/* Flip-dot Weather: CoderGallery Mechanical. A board of discs t
     gap: 12px 24px;
     margin-bottom: clamp(18px, 3.4cqi, 28px);
   }
-  & [data-head] h3 {
+  & [data-head] h2 {
     font: 600 clamp(20px, 3.4cqi, 26px) / 1.15 var(--m-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -460,6 +462,7 @@ function useRunning(ref, paused) {
 }
 
 // The weather on a flip-dot board, like the signs on old buses. Every dot is a disc that turns over.
+/** @param {Record<string, any>} props */
 export default function FlipDotWeather({
   place = 'Harbour Street',
   hours = [
@@ -481,6 +484,7 @@ export default function FlipDotWeather({
   paused = false,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const root = useRef(null);
@@ -571,6 +575,7 @@ export default function FlipDotWeather({
   const words = hour?.label ?? LABELS[scene];
   return (
     <section
+      id={id}
       ref={root}
       className={`flip-dot-weather-tw ${className}`}
       data-theme={theme}
@@ -581,7 +586,7 @@ export default function FlipDotWeather({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{place}</h3>
+            <h2>{place}</h2>
             <p role="status">{words}</p>
           </div>
           <button

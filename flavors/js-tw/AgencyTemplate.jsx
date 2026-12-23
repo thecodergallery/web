@@ -430,6 +430,7 @@ function Wordmark({ text }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   theme = 'light',

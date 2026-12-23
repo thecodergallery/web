@@ -81,6 +81,8 @@ export interface LogoMarqueeProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the logo you point at. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -94,13 +96,14 @@ export default function LogoMarquee({
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: LogoMarqueeProps) {
   const half = Math.ceil(logos.length / 2);
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
   return (
-    <section data-mech="logo-marquee"
+    <section id={id} data-mech="logo-marquee"
       data-logo-marquee=""
       className={`[container-type:inline-size] overflow-hidden bg-[var(--lm-bg)] text-[color:var(--lm-fg)] ${className}`}
       data-theme={theme}

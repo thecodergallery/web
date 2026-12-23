@@ -16,6 +16,7 @@ export default function Carousel({
   label = 'Slides',
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [index, setIndex] = useState(0);
@@ -113,7 +114,7 @@ export default function Carousel({
     );
 
   return (
-    <section
+    <section id={id}
       data-mech="carousel"
       data-theme={theme}
       aria-roledescription="carousel"

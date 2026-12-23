@@ -100,6 +100,7 @@ const C = {
     'justify-self-end inline-flex items-center gap-2 min-w-11 min-h-11 px-4 py-0 border border-[color:var(--pxt-line)] rounded-[10px] bg-transparent text-[color:var(--pxt-muted)] [font:500_14px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,border-color_.2s_ease] hover:text-[color:var(--pxt-fg)] hover:border-[color:var(--pxt-hot)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pxt-focus)] motion-reduce:invisible motion-reduce:[transition:none] forced-colors:border-[color:ButtonText] forced-colors:text-[color:ButtonText]',
 };
 
+/** @param {Record<string, any>} props */
 export default function ProximityType({
   text = 'Letters lean in when you come close',
   as: Tag = 'h2',

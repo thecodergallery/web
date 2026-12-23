@@ -53,6 +53,8 @@ export interface PistonBarsProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -80,6 +82,7 @@ export default function PistonBars({
   onPick,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: PistonBarsProps) {
   const group = useId();
@@ -97,7 +100,7 @@ export default function PistonBars({
     if (bar) onPick?.(bar, i);
   };
   return (
-    <section
+    <section id={id}
       className={`piston-bars ${className}`}
       data-theme={theme}
       data-variant={variant}
@@ -107,7 +110,7 @@ export default function PistonBars({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {now && (
               <p className="pi-total">
                 <MechDrum text={(totals[at] ?? 0).toLocaleString('en-US').padStart(width, '0')} />

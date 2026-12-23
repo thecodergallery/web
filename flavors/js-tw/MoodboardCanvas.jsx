@@ -459,6 +459,7 @@ const icon = (d) => (
   </svg>
 );
 
+/** @param {Record<string, any>} props */
 export default function MoodboardCanvas({
   title = 'Spring campaign moodboard',
   note = 'Sample board',
@@ -471,6 +472,7 @@ export default function MoodboardCanvas({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -688,6 +690,7 @@ export default function MoodboardCanvas({
 
   return (
     <section
+      id={id}
       data-mech="moodboard-canvas"
       className={C.root + ' ' + className}
       data-theme={theme}

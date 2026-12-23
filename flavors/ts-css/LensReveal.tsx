@@ -87,6 +87,8 @@ export interface LensRevealProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -137,6 +139,7 @@ export default function LensReveal({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: LensRevealProps) {
   const lo = Math.max(48, Math.min(minSize, maxSize));
@@ -328,7 +331,7 @@ export default function LensReveal({
   const mag = clamp(magnify, 1, 4);
 
   return (
-    <div data-mech="lens-reveal" className={'cg-lens ' + className} data-theme={theme} data-decoration={decoration} style={{ '--lr-accent-prop': accent } as CSSProperties}>
+    <div id={id} data-mech="lens-reveal" className={'cg-lens ' + className} data-theme={theme} data-decoration={decoration} style={{ '--lr-accent-prop': accent } as CSSProperties}>
       <div
         ref={stageRef}
         className="cg-lens__stage"

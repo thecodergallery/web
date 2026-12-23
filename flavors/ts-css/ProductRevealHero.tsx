@@ -73,6 +73,8 @@ export interface ProductRevealHeroProps {
   accent?: string;
   /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -90,6 +92,7 @@ export default function ProductRevealHero({
   decoration = 'none',
   accent = '#FF5A1F',
   scrollContainer, // optional ref to a scrolling element
+  id,
   className = '',
 }: ProductRevealHeroProps) {
   const outerRef = useRef<HTMLElement>(null);
@@ -156,7 +159,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section data-mech="product-reveal-hero" ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="product-reveal-hero" ref={outerRef} className={`reveal-hero ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={stageRef} className="reveal-hero__stage">
         <div ref={copyRef} className="reveal-hero__copy">
           {eyebrow && (

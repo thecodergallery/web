@@ -39,6 +39,8 @@ export interface NewsletterSignupProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the button and highlights. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -69,6 +71,7 @@ export default function NewsletterSignup({
   onSubscribe,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: NewsletterSignupProps) {
   const id = useId();
@@ -100,7 +103,7 @@ export default function NewsletterSignup({
     status === 'invalid' ? 'That address doesn’t look right.' : status === 'error' ? 'Something went wrong. Please try again.' : note;
 
   return (
-    <section data-mech="newsletter-signup" className={`newsletter-signup ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={anchor} data-mech="newsletter-signup" className={`newsletter-signup ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="newsletter-signup__inner">
         <div className="newsletter-signup__card">
           <div className="newsletter-signup__main">

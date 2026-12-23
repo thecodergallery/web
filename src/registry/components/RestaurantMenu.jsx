@@ -18,6 +18,7 @@ const TAGS = { v: 'Vegetarian', vg: 'Vegan', gf: 'Gluten free', spicy: 'Spicy' }
 // vegan dishes are vegetarian too
 const fits = (it, want) => want.every((w) => it.tags?.includes(w) || (w === 'v' && it.tags?.includes('vg')));
 
+/** @param {Record<string, any>} props */
 export default function RestaurantMenu({
   eyebrow = 'The menu',
   title = 'Made in our kitchen, every day.',
@@ -90,6 +91,7 @@ export default function RestaurantMenu({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [tab, setTab] = useState(0);
@@ -122,7 +124,7 @@ export default function RestaurantMenu({
   };
 
   return (
-    <section
+    <section id={id}
       data-mech="restaurant-menu"
       className={`restaurant-menu ${className}`}
       data-theme={theme}

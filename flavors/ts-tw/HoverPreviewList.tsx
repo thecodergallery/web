@@ -90,6 +90,8 @@ export interface HoverPreviewListProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -164,6 +166,7 @@ export default function HoverPreviewList({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: HoverPreviewListProps) {
   const [active, setActive] = useState(-1);
@@ -354,7 +357,7 @@ export default function HoverPreviewList({
   const total = items.length;
 
   return (
-    <section data-mech="hover-preview-list"
+    <section id={id} data-mech="hover-preview-list"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={theme}

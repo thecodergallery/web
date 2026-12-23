@@ -133,6 +133,8 @@ export interface LensBarsProps {
   strength?: number;
   height?: number;
   theme?: 'light' | 'dark';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const sample = Array.from({ length: 365 }, (_, i) =>
@@ -154,6 +156,7 @@ export default function LensBars({
   strength = 9,
   height = 184,
   theme = 'dark',
+  id,
   className = '',
 }: LensBarsProps) {
   const light = theme === 'light';
@@ -261,13 +264,14 @@ export default function LensBars({
   }
   const value = current ?? count - 1;
   return (
-    <div
+    <div id={id}
       className={
         'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-[16px] bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
         className
       }
       style={surface}
     >
+      <style>{mech}</style>
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
       <div className="text-[28px] tracking-[-.055em] font-semibold m-0"><MechDrum text={String(format.format(total))} /></div>
       <div style={{ fontSize: 13, color: muted }}>Last {count} days</div>

@@ -47,6 +47,8 @@ Rules that keep a page consistent:
 - Load the two fonts at page level (e.g. @fontsource or Google Fonts) and name them in --cg-font-display and --cg-font-body.
 - \`decoration="none"\` removes decorative gradients and glows. Readability shading stays.
 - Video hero only (optional): --cg-hero-title-size, --cg-hero-title-weight, --cg-hero-copy-width and --cg-hero-shade (a full background value, e.g. a left-to-right gradient when the copy sits on the left).
+- Sections line up by themselves: the same page width, side and top spacing and heading size. To change them for the whole page, set --cg-section-max (1240px), --cg-section-x, --cg-section-y and --cg-title-size on :root.
+- Sections take an \`id\` for anchor links. With a sticky navbar, add \`html { scroll-padding-top: 96px; }\`.
 - Style through props and these variables. Do not write CSS that targets component class names or edit component files; if a prop is missing, keep the default.`;
 
 // The usual order of a landing page, with the CoderGallery sections that fit each step.

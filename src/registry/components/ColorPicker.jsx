@@ -163,6 +163,7 @@ const DEFAULT_PRESETS = ['#FF5A1F', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', 
  * typed value in hex, rgb, hsl or oklch, and presets. Reads any CSS colour.
  * Plain CSS gradients, zero dependencies besides React.
  */
+/** @param {Record<string, any>} props */
 export default function ColorPicker({
   value = undefined,
   defaultValue = '#FF5A1F',
@@ -176,6 +177,7 @@ export default function ColorPicker({
   label = 'Colour',
   disabled = false,
   theme = 'dark',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -273,7 +275,7 @@ export default function ColorPicker({
   };
 
   return (
-    <div
+    <div id={id}
       data-mech="color-picker"
       data-theme={theme}
       data-disabled={disabled || undefined}

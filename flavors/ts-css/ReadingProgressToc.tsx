@@ -82,6 +82,8 @@ export interface ReadingProgressTocProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -184,6 +186,7 @@ export default function ReadingProgressToc({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: ReadingProgressTocProps) {
   const uid = useId();
@@ -329,7 +332,7 @@ export default function ReadingProgressToc({
   const now = sections[current];
 
   return (
-    <div data-mech="reading-progress-toc" ref={rootRef} className={'cg-rpt ' + className} data-theme={theme} data-decoration={decoration} data-progress={progress} style={vars}>
+    <div id={id} data-mech="reading-progress-toc" ref={rootRef} className={'cg-rpt ' + className} data-theme={theme} data-decoration={decoration} data-progress={progress} style={vars}>
       {decoration !== 'none' && <div className="cg-rpt__deco" aria-hidden="true" />}
       <div className="cg-rpt__layout" data-empty={n === 0 || undefined}>
         {n > 0 && (

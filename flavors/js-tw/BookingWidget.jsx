@@ -29,9 +29,9 @@ const styles = `.booking-widget {
 .booking-widget__inner {
   display: grid;
   gap: clamp(36px, 5cqi, 64px);
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
-  padding: clamp(64px, 9cqi, 120px) clamp(20px, 5cqi, 56px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 
 .booking-widget__intro {
@@ -51,7 +51,7 @@ const styles = `.booking-widget {
 .booking-widget__title {
   max-width: 11em;
   margin: 0;
-  font-size: clamp(2.2rem, 5.2cqi, 3.75rem);
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -551,10 +551,10 @@ const styles = `.booking-widget {
 }
 
 .booking-widget[data-theme='light'] {background-image: var(--cg-decoration, radial-gradient(ellipse at 30% 0%,#f6fffc,transparent 75%));}
-.booking-widget h2 {letter-spacing: -.06em; font-weight: 550;}
+.booking-widget h2 {letter-spacing: -.06em;}
 
 .booking-widget:has(canvas){font-family:var(--cg-font-body,Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)!important}
-.booking-widget__inner:has(canvas){max-width:1500px;align-items:center;padding:clamp(20px,4cqi,60px);gap:24px;grid-template-columns:minmax(0,1fr)}
+.booking-widget__inner:has(canvas){align-items:center;gap:24px;grid-template-columns:minmax(0,1fr)}
 .booking-widget__dial{width:100%;max-width:560px;margin:auto;text-align:center;min-width:0}
 .booking-widget__dial canvas{display:block;width:100%;aspect-ratio:1;color:var(--bk-accent);cursor:pointer;mask-image:radial-gradient(closest-side,#000 94%,transparent 100%)}
 .booking-widget__dial figcaption{font-size:13px;color:var(--bk-muted)}
@@ -691,6 +691,7 @@ const demoTaken = (d, t) => {
   return h % 3 === 0;
 };
 
+/** @param {Record<string, any>} props */
 export default function BookingWidget({
   eyebrow = 'Book online',
   title = 'Book a visit.',
@@ -720,6 +721,7 @@ export default function BookingWidget({
   response = 1,
   glow = 0.6,
   grain = 0.25,
+  id,
   className = '',
 }) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.
@@ -1003,6 +1005,7 @@ export default function BookingWidget({
 
   return (
     <section
+      id={id}
       data-mech="booking-widget"
       className={`booking-widget ${className}`}
       data-theme={theme}

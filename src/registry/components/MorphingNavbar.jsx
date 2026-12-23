@@ -9,6 +9,7 @@ import './MorphingNavbar.css';
  * flat colours. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function MorphingNavbar({
   logo = undefined,
   transparentAtTop = false,
@@ -46,6 +47,7 @@ export default function MorphingNavbar({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const rootRef = useRef(null);
@@ -111,7 +113,7 @@ export default function MorphingNavbar({
   const panel = menu >= 0 ? links[menu] : undefined;
 
   return (
-    <header
+    <header id={id}
       data-mech="morphing-navbar"
       ref={rootRef}
       className={`morphing-navbar ${className}`}

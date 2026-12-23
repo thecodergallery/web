@@ -230,6 +230,8 @@ export interface SignInPanelProps {
   /** Accent colour for the panel and the button. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -275,6 +277,7 @@ export default function SignInPanel({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: SignInPanelProps) {
   const id = useId();
@@ -327,7 +330,7 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section data-mech="sign-in-panel"
+    <section id={anchor} data-mech="sign-in-panel"
       data-sign-in-panel=""
       className={`[container-type:inline-size] bg-[var(--si-bg)] text-[color:var(--si-fg)] ${className}`}
       data-theme={theme}

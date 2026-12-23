@@ -281,7 +281,7 @@
 }
 
 .departure-hero[data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: var(--cg-decoration, repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px)) 12;}
-.departure-hero a {border-radius: 3px; font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;}
+.departure-hero a {border-radius: 10px;}
 
 /* Key: a solid edge that presses down. */
 .departure-hero__btn--primary,

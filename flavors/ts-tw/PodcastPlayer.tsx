@@ -237,6 +237,8 @@ export interface PodcastPlayerProps {
   accent?: string;
   /** @deprecated Has no effect: the player no longer draws a glow or cover rings. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -289,8 +291,8 @@ const SAMPLE_TRANSCRIPT: PodcastTranscriptLine[] = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/pp relative isolate overflow-clip grid content-center box-border w-full py-[clamp(40px,7vw,96px)] px-[clamp(16px,5vw,64px)] bg-[color:var(--pp-bg)] text-[color:var(--pp-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--pp-accent:var(--cg-accent,var(--pp-accent-prop,#ff5a1f))] [--pp-ease:cubic-bezier(0.2,0.8,0.2,1)] [--pp-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--pp-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--pp-focus:var(--cg-focus,var(--pp-fg))] data-[theme=dark]:[--pp-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--pp-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--pp-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--pp-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--pp-control:#5e5e5e] data-[theme=dark]:[--pp-bar:#4a4a4a] data-[theme=dark]:[--pp-tint:rgb(255_255_255/0.04)] data-[theme=dark]:[--pp-art:#171717] data-[theme=light]:[--pp-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--pp-fg:var(--cg-fg,#101011)] data-[theme=light]:[--pp-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--pp-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--pp-control:#8f8f8f] data-[theme=light]:[--pp-bar:#c4c4c4] data-[theme=light]:[--pp-tint:rgb(0_0_0/0.035)] data-[theme=light]:[--pp-art:#f5f5f5] [&_*]:box-border",
-  inner: "@container w-full max-w-[1120px] mx-auto",
+  root: "group/pp relative isolate overflow-clip grid content-center box-border w-full [padding:var(--cg-section-y,clamp(64px,9cqi,120px))_max(var(--cg-section-x,clamp(20px,5cqi,56px)),calc((100%_-_var(--cg-section-max,1240px))_/_2_+_var(--cg-section-x,clamp(20px,5cqi,56px))))] bg-[color:var(--pp-bg)] text-[color:var(--pp-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--pp-accent:var(--cg-accent,var(--pp-accent-prop,#ff5a1f))] [--pp-ease:cubic-bezier(0.2,0.8,0.2,1)] [--pp-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--pp-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--pp-focus:var(--cg-focus,var(--pp-fg))] data-[theme=dark]:[--pp-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--pp-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--pp-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--pp-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--pp-control:#5e5e5e] data-[theme=dark]:[--pp-bar:#4a4a4a] data-[theme=dark]:[--pp-tint:rgb(255_255_255/0.04)] data-[theme=dark]:[--pp-art:#171717] data-[theme=light]:[--pp-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--pp-fg:var(--cg-fg,#101011)] data-[theme=light]:[--pp-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--pp-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--pp-control:#8f8f8f] data-[theme=light]:[--pp-bar:#c4c4c4] data-[theme=light]:[--pp-tint:rgb(0_0_0/0.035)] data-[theme=light]:[--pp-art:#f5f5f5] [&_*]:box-border",
+  inner: "@container w-full max-w-none mx-auto",
   head: "grid gap-y-6 gap-x-10 mb-[clamp(28px,4cqi,40px)] @min-[640px]:grid-cols-[clamp(140px,20cqi,200px)_minmax(0,1fr)] @min-[640px]:items-end",
   cover: "relative w-[min(100%,200px)] aspect-square overflow-clip border border-solid border-[color:var(--pp-border)] rounded-[10px] bg-[color:var(--pp-art)] @container @min-[640px]:w-full forced-colors:border-[CanvasText]",
   img: "absolute inset-0 w-full h-full object-cover",
@@ -301,7 +303,7 @@ const C = {
   kicker: "flex flex-wrap items-center gap-y-2 gap-x-3 mt-0 mx-0 mb-3.5",
   eyebrow: "py-0.5 px-2 border border-solid border-[color:var(--pp-border)] rounded-[6px] text-[color:var(--pp-muted)] text-[13px] font-medium leading-[1.5] [overflow-wrap:anywhere] forced-colors:border-[CanvasText]",
   show: "text-[color:var(--pp-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere]",
-  title: "m-0 max-w-[22ch] [font-family:var(--pp-display)] text-[length:clamp(30px,5cqi,52px)] font-semibold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] [overflow-wrap:anywhere]",
+  title: "m-0 max-w-[22ch] [font-family:var(--pp-display)] text-[length:var(--cg-title-size,clamp(2.2rem,5.4cqi,3.75rem))] font-semibold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] [overflow-wrap:anywhere]",
   meta: "flex flex-wrap gap-y-1 gap-x-0 mt-3.5 mb-0 mx-0 text-[color:var(--pp-muted)] text-[14px] leading-[1.4] tabular-nums [&>span+span]:before:content-['·'] [&>span+span]:before:mx-2",
   people: "mt-3 mb-0 mx-0 text-[15px] font-medium [overflow-wrap:anywhere]",
   desc: "max-w-[62ch] mt-1.5 mb-0 mx-0 text-[color:var(--pp-muted)] text-[15px] leading-[1.6] [overflow-wrap:anywhere]",
@@ -424,6 +426,7 @@ export default function PodcastPlayer({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: PodcastPlayerProps) {
   const uid = useId();
@@ -687,7 +690,7 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section data-mech="podcast-player" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
+    <section id={id} data-mech="podcast-player" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-playing={playing || undefined} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : show || 'Podcast episode'}>
       <div className={C.inner}>
         <header className={C.head}>
           <div className={C.cover} aria-hidden={cover ? undefined : true}>

@@ -50,6 +50,7 @@ function MechDrum({ text }) {
 const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const format = (s, v) =>
   `${s.prefix ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
+/** @param {Record<string, any>} props */
 export default function StatsBand({
   eyebrow = 'By the numbers',
   title = 'Small team. Serious results.',
@@ -71,6 +72,7 @@ export default function StatsBand({
   metricCount = void 0,
   firstLabel = void 0,
   firstValue = void 0,
+  id,
   className = '',
 }) {
   if (metricCount !== void 0) stats = stats.slice(0, Math.max(1, metricCount));
@@ -107,7 +109,7 @@ export default function StatsBand({
     };
   }, [duration, animate]);
   return (
-    <section
+    <section id={id}
       data-mech="stats-band"
       ref={ref}
       className={`stats-band ${className}`}

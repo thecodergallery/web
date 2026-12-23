@@ -136,6 +136,7 @@ export default function GlobeReach({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -722,7 +723,7 @@ export default function GlobeReach({
   const vars = { '--gr-accent-prop': accent, minHeight: height };
 
   return (
-    <section
+    <section id={id}
       data-mech="globe-reach"
       ref={rootRef}
       className={'cg-gr ' + className}

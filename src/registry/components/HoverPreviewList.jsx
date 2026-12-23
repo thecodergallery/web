@@ -95,6 +95,7 @@ export default function HoverPreviewList({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const [active, setActive] = useState(-1);
@@ -285,7 +286,7 @@ export default function HoverPreviewList({
   const total = items.length;
 
   return (
-    <section
+    <section id={id}
       data-mech="hover-preview-list"
       ref={rootRef}
       className={'cg-hpl ' + className}

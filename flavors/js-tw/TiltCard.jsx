@@ -45,12 +45,14 @@ const CARD =
 const GLARE =
   'pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 mix-blend-overlay [transition:opacity_0.4s] group-data-[active=true]:opacity-100 [background:radial-gradient(circle_at_var(--glare-x,50%)_var(--glare-y,50%),rgba(255,255,255,var(--glare-opacity)),transparent_55%)]';
 
+/** @param {Record<string, any>} props */
 export default function TiltCard({
   children,
   maxTilt = 12,
   scale = 1.03,
   glare = true,
   glareOpacity = 0.35,
+  id,
   className = '',
 }) {
   const ref = useRef(null);
@@ -81,6 +83,7 @@ export default function TiltCard({
 
   return (
     <div
+      id={id}
       data-mech="tilt-card"
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

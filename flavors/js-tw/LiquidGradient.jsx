@@ -33,6 +33,7 @@ const hexToRgb = (hex) => {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
 
+/** @param {Record<string, any>} props */
 export default function LiquidGradient({
   colors = ['#FF5A1F', '#B3360B', '#FFC400'],
   background = '#0B0B0C',

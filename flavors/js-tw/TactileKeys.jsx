@@ -24,6 +24,7 @@ const matches = (k, e) =>
  * a key code and a width in key units. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function TactileKeys({
   keys = ['C', 'O', 'D', 'E'],
   size = 64,
@@ -34,6 +35,7 @@ export default function TactileKeys({
   sideColor = '',
   keyboard = true,
   onPress = null,
+  id,
   className = '',
 }) {
   const list = keys.map(norm);
@@ -72,6 +74,7 @@ export default function TactileKeys({
 
   return (
     <div
+      id={id}
       className={`inline-flex flex-wrap gap-[var(--tk-gap)] pb-[var(--tk-depth)] ${className}`}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

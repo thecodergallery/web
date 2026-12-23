@@ -19,6 +19,8 @@ export interface DriftAtlasProps {
   autoPlay?: boolean;
   interval?: number;
   items?: PrintItem[];
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const collection: PrintItem[] = [
@@ -72,6 +74,7 @@ export default function DriftAtlas({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }: DriftAtlasProps) {
   const [index, set] = useState(2);
@@ -175,7 +178,7 @@ export default function DriftAtlas({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section data-mech="drift-atlas"
+    <section id={id} data-mech="drift-atlas"
       ref={root}
       className={'drift-atlas ' + className}
       data-theme={theme}

@@ -151,18 +151,20 @@ export interface CareersBoardProps {
   accent?: string;
   /** @deprecated Has no effect: the board no longer draws a decorative background. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--crb-accent:var(--cg-accent,var(--crb-accent-prop,#ff5a1f))] [--crb-strong:var(--cg-accent-text,color-mix(in_oklab,var(--crb-accent)_78%,var(--crb-fg)))] [--crb-focus:var(--cg-focus,var(--crb-fg))] [--crb-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--crb-motion:1] motion-reduce:[--crb-motion:0] data-[theme=dark]:[--crb-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--crb-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--crb-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--crb-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--crb-control:#5e5e5e] data-[theme=dark]:[--crb-hover:rgb(255_255_255/0.03)] data-[theme=dark]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_34%,transparent)] data-[theme=light]:[--crb-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--crb-fg:var(--cg-fg,#101011)] data-[theme=light]:[--crb-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--crb-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--crb-control:#8f8f8f] data-[theme=light]:[--crb-hover:rgb(0_0_0/0.025)] data-[theme=light]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_22%,transparent)]",
+  root: "relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] [padding:var(--cg-section-y,clamp(64px,9cqi,120px))_max(var(--cg-section-x,clamp(20px,5cqi,56px)),calc((100%_-_var(--cg-section-max,1240px))_/_2_+_var(--cg-section-x,clamp(20px,5cqi,56px))))] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--crb-accent:var(--cg-accent,var(--crb-accent-prop,#ff5a1f))] [--crb-strong:var(--cg-accent-text,color-mix(in_oklab,var(--crb-accent)_78%,var(--crb-fg)))] [--crb-focus:var(--cg-focus,var(--crb-fg))] [--crb-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--crb-motion:1] motion-reduce:[--crb-motion:0] data-[theme=dark]:[--crb-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--crb-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--crb-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--crb-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--crb-control:#5e5e5e] data-[theme=dark]:[--crb-hover:rgb(255_255_255/0.03)] data-[theme=dark]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_34%,transparent)] data-[theme=light]:[--crb-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--crb-fg:var(--cg-fg,#101011)] data-[theme=light]:[--crb-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--crb-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--crb-control:#8f8f8f] data-[theme=light]:[--crb-hover:rgb(0_0_0/0.025)] data-[theme=light]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_22%,transparent)]",
   head: "grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-5 mb-10 @max-[560px]:grid-cols-[minmax(0,1fr)]",
   intro: "grid gap-3.5 min-w-0 max-w-[720px]",
   kicker: "flex flex-wrap items-center gap-x-3.5 gap-y-2",
   eyebrow: "inline-flex items-center gap-2.5 text-[color:var(--crb-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-1.5 before:rounded-full before:bg-[color:var(--crb-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   note: "py-0.5 px-2 border border-[color:var(--crb-border)] rounded-[6px] text-[color:var(--crb-muted)] text-[13px] font-medium leading-[1.5]",
-  title: "m-0 [font-family:var(--crb-display)] text-[length:clamp(30px,4.6cqi,48px)] font-semibold leading-[1.08] tracking-[-0.03em] [overflow-wrap:anywhere]",
+  title: "m-0 [font-family:var(--crb-display)] text-[length:var(--cg-title-size,clamp(2.2rem,5.4cqi,3.75rem))] font-semibold leading-[1.08] tracking-[-0.03em] [overflow-wrap:anywhere]",
   text: "m-0 max-w-[58ch] text-[color:var(--crb-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]",
   total: "grid justify-items-end gap-1 m-0 text-right @max-[560px]:flex @max-[560px]:flex-wrap @max-[560px]:items-baseline @max-[560px]:gap-x-2.5 @max-[560px]:gap-y-1 @max-[560px]:text-left",
   totalNum: "text-[color:var(--crb-fg)] [font-family:var(--crb-display)] text-[length:clamp(40px,6cqi,60px)] font-semibold leading-none tracking-[-0.04em] tabular-nums",
@@ -345,6 +347,7 @@ export default function CareersBoard({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: CareersBoardProps) {
   const uid = useId();
@@ -424,7 +427,7 @@ export default function CareersBoard({
   const groups = teamList.map((t) => ({ team: t, list: matches.filter((r) => r.team === t.name) })).filter((g) => g.list.length > 0);
 
   return (
-    <section data-mech="careers-board" className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section id={anchor} data-mech="careers-board" className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className={C.head}>
         <div className={C.intro}>
           <div className={C.kicker}>

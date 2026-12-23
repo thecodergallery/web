@@ -59,6 +59,7 @@ const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute:
  * to its own width, so it works from phones up. Dark or light theme, flat
  * colours. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function DepartureBoardHero({
   lead = 'Your team is cleared to',
   words = ['SHIP', 'LAUNCH', 'GROW', 'SCALE'],
@@ -75,6 +76,7 @@ export default function DepartureBoardHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -108,7 +110,7 @@ export default function DepartureBoardHero({
   }, [reduced, active, index, list.length, stepMs, interval]);
 
   return (
-    <section
+    <section id={anchor}
       data-mech="departure-board-hero"
       ref={ref}
       className={`departure-hero ${className}`}

@@ -52,6 +52,7 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
  * focus or click. Stacks vertically on small screens. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ExpandingPanels({
   items = [],
   defaultIndex = 0,
@@ -59,12 +60,14 @@ export default function ExpandingPanels({
   height = 380,
   gap = 8,
   duration = 700,
+  id,
   className = '',
 }) {
   const [active, setActive] = useState(defaultIndex);
 
   return (
     <div
+      id={id}
       data-mech="expanding-panels"
       className={`flex h-[var(--ep-height)] w-full gap-[var(--ep-gap)] max-sm:flex-col ${className}`}
       style={{

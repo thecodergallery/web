@@ -57,6 +57,7 @@ function MechDrum({ text }) {
  * Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function VideoHero({
   eyebrow = 'Builders since 1998',
   title = 'We build the places you live in.',
@@ -84,6 +85,7 @@ export default function VideoHero({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const videoRef = useRef(null);
@@ -149,7 +151,7 @@ export default function VideoHero({
   };
 
   return (
-    <section
+    <section id={id}
       data-mech="video-hero"
       className={`video-hero ${className}`}
       data-theme={theme}

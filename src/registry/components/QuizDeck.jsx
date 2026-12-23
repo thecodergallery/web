@@ -64,6 +64,7 @@ export default function QuizDeck({
   onComplete,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const group = useId();
@@ -123,6 +124,7 @@ export default function QuizDeck({
   const lampText = { now: 'current', in: 'answered', right: 'right', wrong: 'wrong' };
   return (
     <section
+      id={anchor}
       className={`quiz-deck ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -130,7 +132,7 @@ export default function QuizDeck({
     >
       <div data-panel="">
         <div data-head="">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
           {seconds > 0 && !done && (
             <span className="qd-clock" role="timer" aria-label={`${left} seconds left`}>
               <MechDrum text={String(left).padStart(2, '0')} />
@@ -173,12 +175,12 @@ export default function QuizDeck({
               setPick(i);
             }}
           >
-            <h4 ref={heading} tabIndex={-1} id={`${group}q`}>
+            <h3 ref={heading} tabIndex={-1} id={`${group}q`}>
               <small>
                 {at + 1} of {total}
               </small>
               {now.question}
-            </h4>
+            </h3>
             <div className="qd-options" role="radiogroup" aria-labelledby={`${group}q`}>
               {now.options.slice(0, 9).map((option, i) => {
                 const mark = !locked ? undefined : i === now.answer ? 'right' : i === picks[at] ? 'wrong' : 'off';
@@ -221,14 +223,14 @@ export default function QuizDeck({
         )}
         {done && (
           <div className="qd-score">
-            <h4 ref={heading} tabIndex={-1}>
+            <h3 ref={heading} tabIndex={-1}>
               <small>Your score</small>
               <span className="qd-percent">
                 <MechDrum text={String(percent)} />
                 <span aria-hidden="true">%</span>
                 <span data-sr="">percent</span>
               </span>
-            </h4>
+            </h3>
             <p>
               {right} of {total} right.{' '}
               {passPercent > 0 && <b>{percent >= passPercent ? 'You passed.' : `You need ${passPercent}% to pass.`}</b>}

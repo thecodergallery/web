@@ -5,7 +5,7 @@ const styles = `.cg-hs {
   --hs-accent: var(--cg-accent, var(--hs-accent-prop, #ff5a1f));
   --hs-focus: var(--cg-focus, var(--hs-accent));
   --hs-vh: var(--hs-vh-prop, var(--hs-vh-js, 100svh));
-  --hs-pad: clamp(20px, 5cqi, 72px);
+  --hs-pad: max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100cqi - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   --hs-gap: clamp(16px, 2.2cqi, 32px);
   --hs-card: clamp(260px, 32cqi, 420px);
   position: relative;
@@ -79,7 +79,7 @@ const styles = `.cg-hs {
   margin: 0;
   color: var(--hs-fg);
   font-family: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
-  font-size: clamp(32px, 5cqi, 64px);
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   font-weight: 560;
   letter-spacing: -0.03em;
   line-height: 1.02;
@@ -617,6 +617,8 @@ export interface HorizontalShowcaseProps {
   response?: number;
   glow?: number;
   grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -665,6 +667,7 @@ export default function HorizontalShowcase({
   response = 1,
   glow = 0.6,
   grain = 0.25,
+  id,
   className = '',
 }: HorizontalShowcaseProps) {
   const uid = useId();
@@ -894,7 +897,7 @@ export default function HorizontalShowcase({
   );
 
   return (
-    <section data-mech="horizontal-showcase" data-format={mode}
+    <section id={id} data-mech="horizontal-showcase" data-format={mode}
       ref={rootRef}
       className={'cg-hs ' + className}
       data-theme={theme}

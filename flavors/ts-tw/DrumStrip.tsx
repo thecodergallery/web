@@ -74,11 +74,11 @@ const styles = `.drum-strip {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 22px 4cqw;
+  padding: 22px max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100% - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   flex-wrap: wrap;
 }
 .drum-strip h2 {
-  font: 600 clamp(24px, 4.5cqw, 60px)/1.06 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
+  font: 600 var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem))/1.06 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   letter-spacing: -0.055em;
   margin: 0;
 }
@@ -236,7 +236,7 @@ const styles = `.drum-strip {
 }
 .drum-strip footer {
   border-top: 1px solid var(--rule);
-  margin-inline: 4cqw;
+  margin-inline: max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100% - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   padding-inline: 0;
 }
 .drum-strip footer b {
@@ -278,6 +278,8 @@ export interface DrumStripProps {
   autoPlay?: boolean;
   interval?: number;
   items?: PrintItem[];
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const collection: PrintItem[] = [
@@ -331,6 +333,7 @@ export default function DrumStrip({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }: DrumStripProps) {
   const [index, set] = useState(4);
@@ -434,7 +437,7 @@ export default function DrumStrip({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section data-mech="drum-strip"
+    <section id={id} data-mech="drum-strip"
       ref={root}
       className={'drum-strip ' + className}
       data-theme={theme}

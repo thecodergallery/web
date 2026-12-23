@@ -6,12 +6,14 @@ import './TiltCard.css';
  * glare. Children marked with className="tilt-pop" float above it.
  * Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function TiltCard({
   children,
   maxTilt = 12, // degrees
   scale = 1.03,
   glare = true,
   glareOpacity = 0.35,
+  id,
   className = '',
 }) {
   const ref = useRef(null);
@@ -38,7 +40,7 @@ export default function TiltCard({
   };
 
   return (
-    <div
+    <div id={id}
       data-mech="tilt-card"
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

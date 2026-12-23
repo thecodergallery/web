@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
  * Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ElasticLetters({
   text = 'Push the letters around',
   as: Tag = 'h2',

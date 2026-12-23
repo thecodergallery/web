@@ -41,6 +41,21 @@ It reads the shared `--cg-*` variables first, so a buyer's palette still wins.
 - **Motion, three curves:** snap `(0.3, 1.5, 0.5, 1)` for keys, levers and latches, roll `(0.2, 1.12, 0.3, 1)` for drums, glide `(0.2, 0.8, 0.2, 1)` for things that travel without clicking. Exits may ease in. Colour fades are 0.15 to 0.2s.
 - **Type:** Geist, with Geist Mono for numbers. Body 16px, small text 15px, nothing under 13px.
 
+## Section layout
+Sections stacked on a page must line up. Use these exact values and do not invent new ones.
+| Variable | Default | Use |
+|---|---|---|
+| `--cg-section-max` | `1240px` | Width of the content, side padding included |
+| `--cg-section-x` | `clamp(20px, 5cqi, 56px)` | Side padding |
+| `--cg-section-y` | `clamp(64px, 9cqi, 120px)` | Space above and below |
+| `--cg-title-size` | `clamp(2.2rem, 5.2cqi, 3.75rem)` | Section `h2`, weight 600 |
+
+- Headings start 76px from the left at 1280px wide and 20px at 390px.
+- A full-bleed root without an inner wrapper uses `max(x, calc((100% - max) / 2 + x))` for its side padding.
+- Mechanical panels are 860px wide and centred. Narrow ones (quiz, weather) and the year heatmap keep their own width. Their title is an `h2` at 26px.
+- Heroes set their own headline size. Centred sections stay centred.
+- Every section has an `id` prop on its root.
+
 ## Always
 - Defaults: `theme="dark"`, `accent="#FF5A1F"`. Use `mechanicalCommon` for the controls so the four palettes show.
 - Real form controls underneath: radio, switch, button. Keyboard and focus ring (`--cg-focus`) work.

@@ -27,6 +27,8 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -89,7 +91,7 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
     gap: 12px 24px;
     margin-bottom: clamp(18px, 3.4cqi, 28px);
   }
-  & [data-head] h3 {
+  & [data-head] h2 {
     font: 600 clamp(20px, 3.4cqi, 26px) / 1.15 var(--m-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -238,7 +240,7 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
     color: #57575c;
     font: 500 14px var(--m-mono);
   }
-  & h4 {
+  & h3 {
     margin: 0;
     padding-right: 26px;
     font: 650 18px/1.2 var(--m-display);
@@ -346,6 +348,8 @@ export interface CrewDispatchProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -365,6 +369,7 @@ export default function CrewDispatch({
   onSend,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: CrewDispatchProps) {
   const root = useRef<HTMLElement>(null);
@@ -421,7 +426,7 @@ export default function CrewDispatch({
 
   const value = own ?? prompt.slice(0, typed);
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`crew-dispatch-tw ${className}`}
       data-theme={theme}
@@ -431,7 +436,7 @@ export default function CrewDispatch({
       <style>{styles}</style>
       <div data-panel="">
         <div data-head="">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
         </div>
         <form
           className="cd-form"
@@ -474,7 +479,7 @@ export default function CrewDispatch({
                 <span className="cd-no" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h4>{member.role}</h4>
+                <h3>{member.role}</h3>
                 <p>{member.job}</p>
                 {!!member.tools?.length && (
                   <ul aria-label="Tools">

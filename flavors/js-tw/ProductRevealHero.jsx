@@ -159,6 +159,7 @@ const STYLES = `[data-reveal-hero]{--rh-bg:var(--cg-bg, #0b0b0c);--rh-fg:var(--c
  * flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ProductRevealHero({
   children = null, // your screenshot or product UI; a sample dashboard by default
   eyebrow = 'New: Reports 2.0',
@@ -173,6 +174,7 @@ export default function ProductRevealHero({
   decoration = 'none',
   accent = '#FF5A1F',
   scrollContainer, // optional ref to a scrolling element
+  id,
   className = '',
 }) {
   const outerRef = useRef(null);
@@ -240,6 +242,7 @@ export default function ProductRevealHero({
 
   return (
     <section
+      id={id}
       data-mech="product-reveal-hero"
       ref={outerRef}
       data-reveal-hero=""

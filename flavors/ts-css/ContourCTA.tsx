@@ -30,6 +30,8 @@ export interface ContourCTAProps {
   theme?: 'dark' | 'light';
   /** Card colour (dark) or line colour (light). */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -45,6 +47,7 @@ export default function ContourCTA({
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: ContourCTAProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -206,7 +209,7 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-mech="contour-cta" className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="contour-cta" className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
         <div className="contour-cta__copy">

@@ -88,6 +88,8 @@ export interface CarouselProps {
 
   theme?: 'light' | 'dark';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -110,6 +112,7 @@ export default function Carousel({
   label = 'Slides',
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: CarouselProps) {
   const [index, setIndex] = useState(0);
@@ -207,7 +210,7 @@ export default function Carousel({
     );
 
   return (
-    <section data-mech="carousel" data-theme={theme}
+    <section id={id} data-mech="carousel" data-theme={theme}
       aria-roledescription="carousel"
       aria-label={label}
       className={'relative w-full max-w-xl select-none ' + className}

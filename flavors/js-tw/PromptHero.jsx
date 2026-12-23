@@ -186,6 +186,7 @@ const watchMotion = (update) => {
 
 const HOLD = 2600;
 
+/** @param {Record<string, any>} props */
 export default function PromptHero({
   eyebrow = 'Sample AI assistant',
   title = 'Ask for the thing you actually need.',
@@ -205,6 +206,7 @@ export default function PromptHero({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -430,6 +432,7 @@ export default function PromptHero({
 
   return (
     <section
+      id={id}
       data-mech="prompt-hero"
       ref={rootRef}
       className={C.root + ' ' + className}

@@ -186,6 +186,7 @@ const STYLES = `/* The words sit on a photo or film, not on the page. theme deci
  * Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function VideoHero({
   eyebrow = 'Builders since 1998',
   title = 'We build the places you live in.',
@@ -213,6 +214,7 @@ export default function VideoHero({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const videoRef = useRef(null);
@@ -280,6 +282,7 @@ export default function VideoHero({
 
   return (
     <section
+      id={id}
       data-mech="video-hero"
       data-video-hero=""
       className={`relative flex [container-type:inline-size] bg-[var(--vh-bg)] text-[color:var(--vh-fg)] overflow-hidden [isolation:isolate] ${className}`}

@@ -241,6 +241,8 @@ export interface UsagePricingProps {
   glow?: number;
   /** @deprecated No longer has any effect. */
   grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -376,6 +378,7 @@ export default function UsagePricing({
   onChoose,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: UsagePricingProps) {
   const uid = useId();
@@ -490,7 +493,7 @@ export default function UsagePricing({
   const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
-    <section data-mech="usage-pricing"
+    <section id={id} data-mech="usage-pricing"
       className={'cg-upr ' + className}
       data-theme={theme}
       style={vars}

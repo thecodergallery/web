@@ -943,6 +943,7 @@ function Teeth({ hex, name }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
   theme = 'light',

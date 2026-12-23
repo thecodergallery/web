@@ -256,6 +256,7 @@ function Demo({ kind }) {
  * itself to its own width. Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
@@ -280,6 +281,7 @@ export default function BentoFeatures({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const desktop = columns === 'auto' ? (features.length >= 6 ? 3 : undefined) : Math.max(1, Math.floor(columns) || 1);
@@ -297,6 +299,7 @@ export default function BentoFeatures({
 
   return (
     <section
+      id={id}
       data-mech="bento-features"
       ref={rootRef}
       data-bento-features=""
@@ -309,7 +312,7 @@ export default function BentoFeatures({
       }}
     >
       <style>{STYLES}</style>
-      <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(64px,9cqi,120px)]">
+      <div className="mx-auto max-w-[var(--cg-section-max,1240px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] py-[var(--cg-section-y,clamp(64px,9cqi,120px))]">
         <header className="max-w-[640px]">
           {eyebrow && (
             <span
@@ -324,7 +327,7 @@ export default function BentoFeatures({
               fontFamily:
                 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
             }}
-            className="mt-[18px] text-[clamp(2rem,5cqi,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
+            className="mt-[18px] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
           >
             {title}
           </h2>

@@ -22,6 +22,8 @@ export interface FollowCursorProps {
   /** mix-blend-mode: difference, inverts what's under it. */
   blend?: boolean;
   hideCursor?: boolean;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -47,6 +49,7 @@ export default function FollowCursor({
   hoverScale = 1.8,
   blend = false,
   hideCursor = true,
+  id,
   className = '',
 }: FollowCursorProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -131,7 +134,7 @@ export default function FollowCursor({
   }, []);
 
   return (
-    <div
+    <div id={id}
       ref={wrapRef}
       className={`relative isolate ${className}`}
       data-fc=""

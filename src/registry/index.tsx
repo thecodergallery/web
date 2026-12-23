@@ -5187,8 +5187,13 @@ const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x
 const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","horizontal-showcase","waitlist-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
 /** These show their soft light unless decoration is none. Everything else starts without it. */
 const softByDefault = new Set(['light-rays', 'flow-field', 'mask-reveal-text', 'proximity-type']);
+/** The few interface pieces without an id prop: they have no single root to anchor. */
+const noAnchor = new Set(["command-palette", "signal-map", "morphing-modal-cards", "modal", "kinetic-knot", "card", "scroll-highlight"]);
+const anchored = new Set(['Sections', 'Cards & UI', 'Scroll & Cursor']);
+const anchorRow: PropRow = ['id', 'string', '—', 'Anchor for links such as #pricing.'];
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
-  const def = defs[m.slug];
+  const base = defs[m.slug];
+  const def = anchored.has(m.category) && !noAnchor.has(m.slug) ? { ...base, props: [...base.props, anchorRow] } : base;
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
   if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
   return {

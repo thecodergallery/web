@@ -12,6 +12,8 @@ export interface MagnetProps {
   /** Px around the element that activates the pull. */
   padding?: number;
   disabled?: boolean;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -20,6 +22,7 @@ export default function Magnet({
   strength = 0.35,
   padding = 80,
   disabled = false,
+  id,
   className = '',
 }: MagnetProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -64,7 +67,7 @@ export default function Magnet({
   }, [strength, padding, disabled]);
 
   return (
-    <div ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`relative inline-block ${className}`}>
+    <div id={id} ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`relative inline-block ${className}`}>
       <div ref={innerRef} className="will-change-transform">
         {children}
       </div>

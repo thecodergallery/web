@@ -389,6 +389,7 @@ const CHECK = (
   </svg>
 );
 
+/** @param {Record<string, any>} props */
 export default function ProductConfigurator({
   eyebrow,
   name = 'Halden table lamp',
@@ -406,6 +407,7 @@ export default function ProductConfigurator({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -541,6 +543,7 @@ export default function ProductConfigurator({
 
   return (
     <section
+      id={id}
       data-mech="product-configurator"
       className={C.root + ' ' + className}
       data-theme={theme}

@@ -51,6 +51,8 @@ export interface BorderBeamProps {
   borderWidth?: number;
   /** Corner radius in px. */
   radius?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -60,10 +62,11 @@ export default function BorderBeam({
   duration = 4,
   borderWidth = 1.5,
   radius = 16,
+  id,
   className = '',
 }: BorderBeamProps) {
   return (
-    <div data-mech="border-beam"
+    <div id={id} data-mech="border-beam"
       className={`relative isolate overflow-hidden rounded-[var(--bb-radius)] bg-white/[0.08] p-[var(--bb-width)] ${className}`}
       style={
         { fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

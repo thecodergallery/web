@@ -165,6 +165,8 @@ export interface ProductRevealHeroProps {
   accent?: string;
   /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -182,6 +184,7 @@ export default function ProductRevealHero({
   decoration = 'none',
   accent = '#FF5A1F',
   scrollContainer, // optional ref to a scrolling element
+  id,
   className = '',
 }: ProductRevealHeroProps) {
   const outerRef = useRef<HTMLElement>(null);
@@ -248,7 +251,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section data-mech="product-reveal-hero" ref={outerRef} data-reveal-hero="" className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="product-reveal-hero" ref={outerRef} data-reveal-hero="" className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={stageRef} data-rh-stage className="sticky top-0 h-[100svh] overflow-hidden [container-type:inline-size]">
         <style>{STYLES}</style>
         <div ref={copyRef} className="relative mx-auto flex max-w-[900px] translate-y-[var(--rh-lift)] flex-col items-center px-[clamp(20px,6cqi,48px)] pt-[clamp(48px,8cqi,104px)] text-center opacity-[var(--rh-fade)]">

@@ -123,6 +123,7 @@ const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0b0b0c);--oh-fg:var(--cg
 
 const RINGS = [3, 4, Infinity]; // icons per ring, inner first
 
+/** @param {Record<string, any>} props */
 export default function OrbitHero({
   eyebrow = '120+ integrations',
   title = 'Plays nicely with everything you use.',
@@ -150,6 +151,7 @@ export default function OrbitHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id,
   className = '',
 }) {
   // split the icons over the three rings
@@ -164,6 +166,7 @@ export default function OrbitHero({
 
   return (
     <section
+      id={id}
       data-mech="orbit-hero"
       data-orbit-hero=""
       className={`relative flex min-h-[var(--oh-h,100svh)] items-center overflow-hidden bg-[var(--oh-bg)] text-[color:var(--oh-fg)] [container-type:inline-size] ${className}`}

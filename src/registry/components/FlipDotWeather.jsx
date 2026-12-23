@@ -161,6 +161,7 @@ export default function FlipDotWeather({
   paused = false,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const root = useRef(null);
@@ -251,6 +252,7 @@ export default function FlipDotWeather({
   const words = hour?.label ?? LABELS[scene];
   return (
     <section
+      id={id}
       ref={root}
       className={`flip-dot-weather ${className}`}
       data-theme={theme}
@@ -260,7 +262,7 @@ export default function FlipDotWeather({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{place}</h3>
+            <h2>{place}</h2>
             <p role="status">{words}</p>
           </div>
           <button

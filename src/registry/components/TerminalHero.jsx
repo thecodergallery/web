@@ -15,6 +15,7 @@ const parse = (line) => {
  * command. Stacks on phones (it sizes itself to its own width, not the
  * window's). Dark or light theme. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function TerminalHero({
   eyebrow = 'Version 2.0 is out',
   title = 'Ship your next idea tonight.',
@@ -39,6 +40,7 @@ export default function TerminalHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }) {
   const rows = lines.map(parse);
@@ -86,7 +88,7 @@ export default function TerminalHero({
   const done = still ? rows.length : line;
 
   return (
-    <section
+    <section id={anchor}
       data-mech="terminal-hero"
       className={`terminal-hero ${className}`}
       data-theme={theme}

@@ -149,6 +149,8 @@ export interface NotFoundPageProps {
   /** Accent colour for the ring, moon and button. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -175,6 +177,7 @@ export default function NotFoundPage({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: NotFoundPageProps) {
   const rootRef = useRef<HTMLElement>(null);
@@ -200,7 +203,7 @@ export default function NotFoundPage({
   };
 
   return (
-    <section data-mech="not-found-page"
+    <section id={id} data-mech="not-found-page"
       ref={rootRef}
       data-not-found-page=""
       className={`[container-type:inline-size] flex items-center bg-[var(--nf-bg)] text-[color:var(--nf-fg)] overflow-hidden ${className}`}

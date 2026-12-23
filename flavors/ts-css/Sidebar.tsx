@@ -29,6 +29,8 @@ export interface SidebarProps {
   defaultPage?: string;
   onNavigate?: (page: string, workspace: string) => void;
   onWorkspaceChange?: (workspace: string) => void;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const glyphs = {
@@ -96,6 +98,7 @@ export default function Sidebar({
   defaultPage = 'Inbox',
   onNavigate = undefined,
   onWorkspaceChange = undefined,
+  id: anchor,
   className = '',
 }: SidebarProps) {
   const root = useRef<HTMLDivElement>(null),
@@ -345,7 +348,7 @@ export default function Sidebar({
     requestAnimationFrame(() => toggle.current?.focus());
   };
   return (
-    <div data-mech="sidebar" data-theme={theme}
+    <div id={anchor} data-mech="sidebar" data-theme={theme}
       ref={root}
       className={'cgs-root ' + className}
       style={{ ['--m-accent-prop' as string]: accent,  '--cgs-fill': fill, color: fg } as CSSProperties}

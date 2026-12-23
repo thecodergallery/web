@@ -172,6 +172,7 @@ function DefaultCopy() {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function LightRays({
   source = 'top',
   rays = 9,

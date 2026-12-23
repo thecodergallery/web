@@ -110,6 +110,7 @@ const prints = [
   },
 ];
 
+/** @param {Record<string, any>} props */
 export default function MorphingModalCards({ items = prints, radius = 16, blur = 10, duration = 460, className = '' }) {
   const [card, setCard] = useState(null);
   const id = useId();

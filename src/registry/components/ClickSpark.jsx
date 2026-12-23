@@ -5,6 +5,7 @@ import './ClickSpark.css';
  * ClickSpark — bursts of sparks wherever you click inside it.
  * Canvas based, only animates while sparks are alive. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function ClickSpark({
   children,
   sparkColor = '#FF5A1F',
@@ -12,6 +13,7 @@ export default function ClickSpark({
   sparkRadius = 22, // how far sparks travel
   sparkCount = 8,
   duration = 450, // ms
+  id,
   className = '',
 }) {
   const wrapRef = useRef(null);
@@ -90,7 +92,7 @@ export default function ClickSpark({
   };
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
+    <div id={id} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`click-spark ${className}`}>
       <canvas ref={canvasRef} className="click-spark__canvas" aria-hidden="true" />
       {children}
     </div>

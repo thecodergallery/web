@@ -10,6 +10,8 @@ export interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {
   spotlightColor?: string;
   /** Glow diameter in px. */
   size?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -17,6 +19,7 @@ export default function SpotlightCard({
   children,
   spotlightColor = 'rgba(255, 90, 31, 0.22)',
   size = 380,
+  id,
   className = '',
   style,
   ...rest
@@ -32,7 +35,7 @@ export default function SpotlightCard({
   };
 
   return (
-    <div data-mech="spotlight-card"
+    <div id={id} data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}
       className={`spotlight-card ${className}`}
