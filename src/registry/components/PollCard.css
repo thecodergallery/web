@@ -23,7 +23,7 @@
   --poll-fg: var(--cg-card-fg, var(--cg-fg, #101011));
   --poll-muted: var(--cg-muted, #57575c);
   --poll-border: var(--cg-border, #d2d2d1);
-  --poll-ink: color-mix(in oklab, var(--poll-accent) 80%, #000000);
+  --poll-ink: color-mix(in oklab, var(--poll-accent) 50%, #000000);
   --poll-fill: color-mix(in oklab, var(--poll-accent) 14%, var(--poll-bg));
   --poll-fill-mine: color-mix(in oklab, var(--poll-accent) 24%, var(--poll-bg));
   --poll-soft: color-mix(in oklab, var(--poll-fg) 3%, var(--poll-bg));

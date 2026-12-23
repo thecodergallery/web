@@ -285,7 +285,7 @@
 }
 
 .restaurant-menu__item[data-featured] .restaurant-menu__name {
-  color: var(--rm-accent);
+  color: var(--rm-fg);
 }
 
 .restaurant-menu__empty {

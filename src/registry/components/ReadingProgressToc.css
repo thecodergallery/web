@@ -36,7 +36,7 @@
   --rpt-muted: var(--cg-muted, #57575c);
   --rpt-border: var(--cg-border, #d2d2d1);
   --rpt-card: var(--cg-card, #ffffff);
-  --rpt-strong: color-mix(in srgb, var(--rpt-accent) 55%, var(--rpt-fg));
+  --rpt-strong: color-mix(in srgb, var(--rpt-accent) 40%, var(--rpt-fg));
   --rpt-on-strong: var(--cg-paper, #f4f4f5);
   --rpt-track: color-mix(in srgb, var(--rpt-fg) 12%, var(--rpt-bg));
   --rpt-glow: color-mix(in srgb, var(--rpt-accent) 26%, transparent);

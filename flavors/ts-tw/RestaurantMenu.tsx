@@ -106,7 +106,7 @@ const STYLES = `[data-restaurant-menu]{--rm-bg:var(--cg-bg, #0b0b0c);--rm-fg:var
 [data-rm-item]{animation:restaurant-menu-in 0.5s cubic-bezier(0.2,0.8,0.2,1) backwards;animation-delay:calc(var(--rm-i) * 45ms)}
 @keyframes restaurant-menu-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 [data-rm-pick] svg{width:12px;height:12px;fill:currentColor}
-[data-rm-item][data-featured] [data-rm-name]{color:var(--rm-accent)}
+[data-rm-item][data-featured] [data-rm-name]{color:var(--rm-fg)}
 [data-rm-button]:hover{transform:translateY(-2px)}
 [data-rm-button]:focus-visible{outline:2px solid var(--rm-fg);outline-offset:3px}
 @container (min-width:760px){[data-rm-list]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-rm-bar]{flex-direction:row;justify-content:space-between}}
