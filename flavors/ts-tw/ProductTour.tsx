@@ -498,7 +498,8 @@ export default function ProductTour({
     const box = stage.getBoundingClientRect();
     let el: Element | null = null;
     try {
-      el = stage.querySelector('[data-tour="' + CSS.escape(s.target) + '"]');
+      const where = '[data-tour="' + CSS.escape(s.target) + '"]';
+      el = stage.querySelector(where);
     } catch {
       el = null;
     }

@@ -167,7 +167,7 @@ const STYLES = `/* The words sit on a photo or film, not on the page. theme deci
 [data-vh-toggle]:focus-visible{outline:2px solid var(--cg-focus,var(--vh-fg));outline-offset:3px}
 [data-vh-ring-fill][data-scene]{animation:vh-ring 11s linear infinite}
 @keyframes vh-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@container (max-width:520px){[data-vh-stat]:nth-child(n + 3){display:none}}
+
 @media (prefers-reduced-motion:reduce){[data-vh-blob],[data-vh-sweep],[data-vh-ring-fill][data-scene],[data-vh-word],[data-vh-eyebrow],[data-vh-text],[data-vh-actions],[data-vh-stat]{animation:none}}
 @media (max-width:760px){[data-video-hero][data-theme='light']{--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,color-mix(in srgb,var(--vh-bg) 55%,transparent) 0%,color-mix(in srgb,var(--vh-bg) 78%,transparent) 45%,color-mix(in srgb,var(--vh-bg) 94%,transparent) 100%))}}`;
 

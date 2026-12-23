@@ -1381,6 +1381,14 @@ export default function ConstructionTemplate({
                   min={0}
                   max={1000}
                   value={Math.round(sliderFromArea(area) * 1000)}
+                  aria-valuetext={`${area.toLocaleString('en-US')} square feet`}
+                  onKeyDown={(e) => {
+                    const by = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+                    if (!by) return;
+                    e.preventDefault();
+                    const step = area < 1000 ? 50 : area < 5000 ? 100 : 500;
+                    setArea(Math.min(AREA_MAX, Math.max(AREA_MIN, area + by * step)));
+                  }}
                   onChange={(e) => setArea(areaFromSlider(Number(e.target.value) / 1000))}
                   style={{ '--ct-fill': `${sliderFromArea(area) * 100}%` } as CSSProperties}
                 />

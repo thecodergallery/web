@@ -6,24 +6,26 @@ import './CardStack.css';
  * press Enter / arrow keys) and it flies off, then tucks in at the back.
  * Your children are the cards. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function CardStack({
   children,
-  offset = 14, // px each card sits below the one in front
-  scaleStep = 0.06, // how much smaller each card behind gets
-  rotate = 2, // degrees the cards behind fan out
-  visible = 3, // cards shown behind each other
-  threshold = 90, // px of drag that throws a card
+  offset = 14,
+  scaleStep = 0.06,
+  rotate = 2,
+  visible = 3,
+  threshold = 90,
   id,
   className = '',
 }) {
   const cards = Children.toArray(children);
   const n = cards.length;
   const [order, setOrder] = useState(() => cards.map((_, i) => i));
-  const [drag, setDrag] = useState(null); // { x, y } while dragging the top card
-  const [leaving, setLeaving] = useState(null); // { i, x, y } while a card flies off
+  const [drag, setDrag] = useState(null);
+  const [leaving, setLeaving] = useState(null);
   const start = useRef(null);
-  const timer = useRef(0);
+  const root = useRef(null);
+  const timer = useRef(undefined);
 
   // a different number of cards starts the deck over
   if (order.length !== n) setOrder(Array.from({ length: n }, (_, i) => i));
@@ -37,8 +39,12 @@ export default function CardStack({
     setDrag(null);
     setLeaving({ i: top, x: (dx / len) * 520, y: (dy / len) * 520 });
     timer.current = setTimeout(() => {
+      const held = !!root.current?.contains(document.activeElement);
       setOrder((o) => [...o.slice(1), o[0]]);
       setLeaving(null);
+      // Keep the keyboard on the deck: the next card takes over.
+      if (held)
+        requestAnimationFrame(() => root.current?.querySelector('[tabindex="0"]')?.focus({ preventScroll: true }));
     }, 320);
   };
 
@@ -59,7 +65,8 @@ export default function CardStack({
     start.current = null;
     const moved = Math.hypot(dx, dy);
     if (moved > threshold) fling(dx, dy);
-    else if (moved < 5) fling(1, -0.15); // a tap sends it away too
+    else if (moved < 5)
+      fling(1, -0.15); // a tap sends it away too
     else setDrag(null);
   };
   const onKeyDown = (e) => {
@@ -73,9 +80,15 @@ export default function CardStack({
   };
 
   return (
-    <div id={id}
+    <div
+      id={id}
+      ref={root}
       className={`card-stack ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        color: 'var(--cg-fg, revert-layer)',
+        paddingBottom: `${(Math.min(visible, n) - 1) * offset}px`,
+      }}
       role="group"
       aria-roledescription="card stack"
     >
@@ -105,7 +118,14 @@ export default function CardStack({
             onPointerDown={isTop ? onPointerDown : undefined}
             onPointerMove={isTop ? onPointerMove : undefined}
             onPointerUp={isTop ? onPointerUp : undefined}
-            onPointerCancel={isTop ? () => { start.current = null; setDrag(null); } : undefined}
+            onPointerCancel={
+              isTop
+                ? () => {
+                    start.current = null;
+                    setDrag(null);
+                  }
+                : undefined
+            }
             onKeyDown={isTop ? onKeyDown : undefined}
           >
             {card}

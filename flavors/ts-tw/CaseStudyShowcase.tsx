@@ -174,6 +174,8 @@ export interface CaseStudy {
   results?: CaseResult[];
   /** Screenshot of the finished site. Without it the card draws a browser with a page in `color`. */
   image?: string;
+  /** What the picture shows, for screen readers. */
+  imageAlt?: string;
   /** Flat colour behind the screenshot. */
   color?: string;
   /** Address shown in the drawn browser bar. */
@@ -308,7 +310,7 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
             data-csh-image=""
             className="block w-full h-[auto] rounded-[10px] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)]"
             src={c.image}
-            alt={`${c.client} website`}
+            alt={c.imageAlt ?? `${c.client}: ${c.title}`}
             loading="lazy"
           />
         ) : (

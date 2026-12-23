@@ -47,9 +47,18 @@ function MechDrum({ text }) {
   );
 }
 
+/**
+ * StatsBand — a numbers section. Your headline beside four big figures that
+ * count up when the section scrolls into view, each over a row of ticks that
+ * light up as it climbs. Screen readers hear the final numbers straight away.
+ * Sizes itself to its own width (two columns on phones, four on desktop).
+ * Dark or light theme. Zero dependencies.
+ */
+
 const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const format = (s, v) =>
-  `${s.prefix ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
+  `${s.prefix ?? ''}${v.toLocaleString('en-US', { useGrouping: s.grouping ?? true, minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
+
 /** @param {Record<string, any>} props */
 export default function StatsBand({
   eyebrow = 'By the numbers',
@@ -63,23 +72,23 @@ export default function StatsBand({
   ],
   duration = 1800,
   ticks = 24,
-  theme = 'dark',
-  // 'dark' | 'light'
+  theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
   animate = true,
   showLabels = true,
   showTicks = true,
-  metricCount = void 0,
-  firstLabel = void 0,
-  firstValue = void 0,
+  metricCount = undefined,
+  firstLabel = undefined,
+  firstValue = undefined,
   id,
   className = '',
 }) {
-  if (metricCount !== void 0) stats = stats.slice(0, Math.max(1, metricCount));
-  if (firstValue !== void 0 || firstLabel !== void 0)
+  if (metricCount !== undefined) stats = stats.slice(0, Math.max(1, metricCount));
+  if (firstValue !== undefined || firstLabel !== undefined)
     stats = stats.map((s, i) => (i ? s : { ...s, value: firstValue ?? s.value, label: firstLabel ?? s.label }));
   const ref = useRef(null);
   const [p, setP] = useState(0);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -108,8 +117,10 @@ export default function StatsBand({
       cancelAnimationFrame(raf);
     };
   }, [duration, animate]);
+
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="stats-band"
       ref={ref}
       className={`stats-band ${className}`}
@@ -146,7 +157,7 @@ export default function StatsBand({
         </header>
         <dl
           style={{
-            gridTemplateColumns: stats.length < 4 ? 'repeat(auto-fit,minmax(min(100%, 210px),1fr))' : void 0,
+            gridTemplateColumns: stats.length < 4 ? 'repeat(auto-fit,minmax(min(100%, 210px),1fr))' : undefined,
           }}
           className="stats-band__grid"
         >
@@ -179,7 +190,7 @@ export default function StatsBand({
                         <i
                           style={{ height: 18 + (65 * (k + 1)) / ticks + 16 * Math.sin(k * 4 + i * 3) + '%' }}
                           key={k}
-                          data-on={k < lit || void 0}
+                          data-on={k < lit || undefined}
                         />
                       ))}
                     </span>

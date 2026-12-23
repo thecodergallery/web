@@ -424,6 +424,7 @@ const C = {
   planName: "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[16px] font-semibold leading-[1.3] [overflow-wrap:anywhere]",
   planBest: "inline-flex items-center gap-1 text-[color:var(--upr-strong)] text-[13px] font-semibold",
   planDesc: "text-[color:var(--upr-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]",
+  planLink: "inline-flex items-center self-start min-h-8 p-0 border-0 bg-transparent text-[color:var(--upr-fg)] [font:600_14px/1.3_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] underline underline-offset-4 cursor-pointer focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)]",
   planPrice: "mt-auto pt-1.5 [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]",
   planSmall: "text-[color:var(--upr-muted)] text-[13px] font-medium",
   planOver: "inline-flex items-start gap-1.5 text-[color:var(--upr-muted)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[13.5px] font-medium leading-[1.4]",
@@ -748,6 +749,13 @@ export default function UsagePricing({
                       </>
                     )}
                   </span>
+                  {!best && p && (p.href || (onChoose && p.cta)) && (
+                    p.href ? (
+                      <a className={C.planLink} href={p.href}>{p.cta ?? 'Choose ' + p.name}</a>
+                    ) : (
+                      <button type="button" className={C.planLink} onClick={() => onChoose?.(p.id, usage)}>{p.cta ?? 'Choose ' + p.name}</button>
+                    )
+                  )}
                 </li>
               );
             })}

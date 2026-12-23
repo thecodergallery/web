@@ -395,7 +395,9 @@ export default function LightRays({
         </filter>
         <rect width="100%" height="100%" filter={`url(#${grainId})`} />
       </svg>
-      <div className="cg-lrays__content">{children === undefined ? <DefaultCopy /> : children}</div>
+      <div className="cg-lrays__content">
+        {children === undefined ? <DefaultCopy /> : <div style={{ minWidth: 0, maxWidth: '100%' }}>{children}</div>}
+      </div>
       <button
         data-m="key"
         type="button"

@@ -23,6 +23,7 @@ export default function CardStack({
   const [drag, setDrag] = useState(null);
   const [leaving, setLeaving] = useState(null);
   const start = useRef(null);
+  const root = useRef(null);
   const timer = useRef(undefined);
 
   // a different number of cards starts the deck over
@@ -37,8 +38,12 @@ export default function CardStack({
     setDrag(null);
     setLeaving({ i: top, x: (dx / len) * 520, y: (dy / len) * 520 });
     timer.current = setTimeout(() => {
+      const held = !!root.current?.contains(document.activeElement);
       setOrder((o) => [...o.slice(1), o[0]]);
       setLeaving(null);
+      // Keep the keyboard on the deck: the next card takes over.
+      if (held)
+        requestAnimationFrame(() => root.current?.querySelector('[tabindex="0"]')?.focus({ preventScroll: true }));
     }, 320);
   };
 
@@ -76,6 +81,7 @@ export default function CardStack({
   return (
     <div
       id={id}
+      ref={root}
       className={`relative isolate grid ${className}`}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

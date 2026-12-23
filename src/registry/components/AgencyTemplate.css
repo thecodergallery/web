@@ -788,8 +788,17 @@
 }
 
 .agency-template__case:focus-visible .agency-template__case-media {
-  outline: 2px solid var(--ag-accent);
-  outline-offset: 4px;
+  position: relative;
+}
+
+.agency-template__case:focus-visible .agency-template__case-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 3px solid var(--ag-accent);
+  box-shadow: inset 0 0 0 2px var(--ag-bg);
+  pointer-events: none;
 }
 
 .agency-template__cursor {

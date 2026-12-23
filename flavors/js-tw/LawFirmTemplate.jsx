@@ -4,11 +4,11 @@ const STYLES = `[data-law-template]{--lw-bg: var(--cg-bg, #0c100e);--lw-panel: v
 [data-law-template][data-theme='light']{--lw-bg: var(--cg-bg, #f2eee5);--lw-panel: var(--cg-card, #e8e2d4);--lw-fg: var(--cg-fg, #17150f);--lw-photo: #ddd6c6;--lw-ok: #2f7d4a}
 [data-law-template], [data-lw-consult]{--lw-muted: var(--cg-muted, color-mix(in srgb, var(--lw-fg) 66%, transparent));--lw-faint: color-mix(in srgb, var(--lw-fg) 42%, transparent);--lw-line: var(--cg-border, color-mix(in srgb, var(--lw-fg) 14%, transparent));--lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent)}
 [data-law-template] *, [data-law-template] *::before, [data-law-template] *::after{box-sizing: border-box}
-:where([data-law-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset, legend){margin: 0;padding: 0}
+@layer base{:where([data-law-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset, legend){margin: 0;padding: 0}
 :where([data-law-template]) :where(ul, ol){list-style: none}
 :where([data-law-template]) :where(img, svg){display: block;max-width: 100%}
 :where([data-law-template]) :where(a){color: inherit;text-decoration: none}
-:where([data-law-template]) :where(h1, h2, h3){font-weight: 400}
+:where([data-law-template]) :where(h1, h2, h3){font-weight: 400}}
 [data-law-template] :focus-visible{outline: 2px solid var(--lw-accent);outline-offset: 3px}
 [data-law-template] ::selection{background: var(--lw-accent);color: var(--lw-on-accent)}
 [data-law-template] em{font-family: var(--lw-text);font-style: italic;color: var(--lw-accent)}

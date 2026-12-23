@@ -1,5 +1,7 @@
 .dock {
   display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
   align-items: flex-end;
   gap: 10px;
   height: calc(var(--dock-base) + 20px);
@@ -14,9 +16,11 @@
 
 .dock__item {
   position: relative;
-  flex: none;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
   width: var(--dock-base);
-  height: var(--dock-base);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
   padding: 0;

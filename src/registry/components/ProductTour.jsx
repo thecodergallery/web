@@ -294,7 +294,8 @@ export default function ProductTour({
     const box = stage.getBoundingClientRect();
     let el = null;
     try {
-      el = stage.querySelector('[data-tour="' + CSS.escape(s.target) + '"]');
+      const where = '[data-tour="' + CSS.escape(s.target) + '"]';
+      el = stage.querySelector(where);
     } catch {
       el = null;
     }
@@ -507,7 +508,8 @@ export default function ProductTour({
   const progress = { transform: 'scaleX(' + (active ? (index + 1) / count : 0) + ')' };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="product-tour"
       ref={rootRef}
       className={'cg-tour ' + className}

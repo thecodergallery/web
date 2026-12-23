@@ -677,6 +677,13 @@ export default function UsagePricing({
                       </>
                     )}
                   </span>
+                  {!best && p && (p.href || (onChoose && p.cta)) && (
+                    p.href ? (
+                      <a className="cg-upr__plan-link" href={p.href}>{p.cta ?? 'Choose ' + p.name}</a>
+                    ) : (
+                      <button type="button" className="cg-upr__plan-link" onClick={() => onChoose?.(p.id, usage)}>{p.cta ?? 'Choose ' + p.name}</button>
+                    )
+                  )}
                 </li>
               );
             })}

@@ -5,13 +5,13 @@ const STYLES = `.dental-template{--dc-bg:var(--cg-bg, #f4f2ed);--dc-panel:var(--
 .dental-template[data-theme=dark]{--dc-bg:var(--cg-bg, #0a101c);--dc-panel:var(--cg-card, #111a2b);--dc-card:var(--cg-card, #152038);--dc-fg:var(--cg-fg, #edf0f5);--dc-stage:#060b14;--dc-ok:#5fc48a;--dc-accent-ink:color-mix(in srgb, var(--dc-accent) 55%, #fff)}
 .dental-template{--dc-muted:var(--cg-muted, color-mix(in srgb, var(--dc-fg) 64%, transparent));--dc-faint:color-mix(in srgb, var(--dc-fg) 40%, transparent);--dc-line:var(--cg-border, color-mix(in srgb, var(--dc-fg) 12%, transparent));--dc-line-strong:color-mix(in srgb, var(--dc-fg) 26%, transparent)}
 .dental-template *,.dental-template :before,.dental-template :after{box-sizing:border-box}
-:where(.dental-template) :where(h1,h2,h3,p,figure,dl,dd,ul,ol,blockquote,fieldset,legend){margin:0;padding:0}
+@layer base{:where(.dental-template) :where(h1,h2,h3,p,figure,dl,dd,ul,ol,blockquote,fieldset,legend){margin:0;padding:0}
 :where(.dental-template) :where(ul,ol){list-style:none}
 :where(.dental-template) :where(img,svg){max-width:100%;display:block}
 :where(.dental-template) :where(a){color:inherit;text-decoration:none}
 :where(.dental-template) :where(button,input,select){font:inherit;color:inherit;letter-spacing:inherit}
 :where(.dental-template) :where(button){cursor:pointer;background:0 0;border:0;padding:0}
-:where(.dental-template) :where(h1,h2,h3){font-weight:400}
+:where(.dental-template) :where(h1,h2,h3){font-weight:400}}
 .dental-template :focus-visible{outline:2px solid var(--dc-accent-ink);outline-offset:3px}
 .dental-template ::selection{background:var(--dc-accent);color:var(--dc-on-accent)}
 .dental-template em{color:var(--dc-accent-ink);font-style:normal}

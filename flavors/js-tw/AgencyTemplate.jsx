@@ -48,7 +48,8 @@ const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p,
 [data-agency-template] [data-ag-case-media][data-reveal]{opacity:1;translate:0 0;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ag-ease)}
 [data-agency-template] [data-ag-case-media][data-reveal][data-shown]{clip-path:inset(-8px)}
 [data-agency-template] [data-ag-case]:focus-visible{outline:none}
-[data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]{outline:2px solid var(--ag-accent);outline-offset:4px}
+[data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]{position:relative}
+[data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]::after{content:'';position:absolute;inset:0;z-index:4;border:3px solid var(--ag-accent);box-shadow:inset 0 0 0 2px var(--ag-bg);pointer-events:none}
 @media (hover: hover) and (pointer: fine) {[data-agency-template] [data-ag-cursor]{display:grid}[data-agency-template] [data-ag-case]{cursor:none}[data-agency-template] [data-ag-work]:has([data-ag-case]:hover) [data-ag-cursor]{scale:1}[data-agency-template] [data-ag-case]:hover [data-ag-case-img]{scale:1.2}[data-agency-template] [data-ag-work]:has([data-ag-case]:hover) [data-ag-case]:not(:hover) [data-ag-case-img]{opacity:0.45;filter:grayscale(1)}}
 [data-agency-template] [data-ag-service-btn]:hover [data-ag-service-name],[data-agency-template] [data-ag-service][data-on] [data-ag-service-name]{opacity:1}
 [data-agency-template] [data-ag-service][data-on] [data-ag-service-name]{translate:0.12em 0}

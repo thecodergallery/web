@@ -96,7 +96,11 @@ export default function KeycapCTA({
       const { chars, letters, armed, keyboard } = live.current;
       if (!keyboard || !visible || e.repeat || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
       touched = performance.now();
+      // Enter belongs to a focused button or link; the typed word only offers it when nothing else has the focus.
+      const free = e.target === document.body || (e.target instanceof Element && root.contains(e.target) && !e.target.closest('a, button'));
       if (e.key === 'Enter' && armed) {
+        if (!free) return;
+        setArmed(false);
         e.preventDefault();
         setEnter(true);
         timers.push(setTimeout(() => linkRef.current?.click(), 160));
@@ -109,6 +113,7 @@ export default function KeycapCTA({
       if (progress >= letters.length) {
         progress = 0;
         setArmed(true);
+        timers.push(setTimeout(() => setArmed(false), 8000));
       }
     };
     const onUp = (e: KeyboardEvent) => {

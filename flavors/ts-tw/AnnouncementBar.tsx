@@ -194,7 +194,7 @@ const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #0b0b0c);--ab-fg:va
 [data-ab-message][data-state='out']{opacity:0;transform:translateY(-100%);pointer-events:none}
 [data-ab-link]:hover [data-ab-arrow]{transform:translateX(4px)}
 [data-ab-close]:hover{background:var(--ab-line);color:var(--ab-fg)}
-@container (max-width:640px){[data-ab-count]{display:none}[data-ab-message]{justify-content:flex-start;font-size:13px}}
+@container (max-width:640px){[data-ab-inner]{flex-wrap:wrap;row-gap:0}[data-ab-count]{order:1;width:100%;padding-bottom:10px}[data-ab-text]{white-space:normal!important}[data-ab-message]{justify-content:flex-start;font-size:13px}}
 @container (max-width:420px){[data-ab-tag]{display:none}}
 @media (prefers-reduced-motion:reduce){[data-announcement-bar],[data-ab-message]{transition:none}}`;
 
@@ -343,7 +343,7 @@ export default function AnnouncementBar({
       <style>{STYLES}</style>
       <div data-ab-clip="" className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)] [transition:border-color_0.45s]">
         <div
-          className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
+          data-ab-inner="" className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
           onPointerEnter={() => setHold(true)}
           onPointerLeave={() => setHold(false)}
           onFocus={(e) => setHold(!(e.target as HTMLElement).closest('[data-cg-pause]'))}
@@ -366,7 +366,7 @@ export default function AnnouncementBar({
                     {m.tag}
                   </span>
                 )}
-                <span className="min-w-[0] overflow-hidden [text-overflow:ellipsis] whitespace-nowrap">{m.text}</span>
+                <span data-ab-text="" className="min-w-[0] overflow-hidden [text-overflow:ellipsis] whitespace-nowrap">{m.text}</span>
                 {m.linkLabel && (
                   <a
                     data-ab-link=""

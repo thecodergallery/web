@@ -120,6 +120,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
   ref,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const live = useRef<HTMLSpanElement>(null);
   const api = useRef<SignalMapHandle>({ send: () => {}, burst: () => {} });
   useImperativeHandle(ref, () => ({ send: (a, b) => api.current.send(a, b), burst: (a) => api.current.burst(a) }), []);
   useEffect(() => {
@@ -299,19 +300,30 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       }
       ctx.globalAlpha = 1;
       ctx.font = '500 12px system-ui';
-      for (const [i, p] of nodes.entries()) {
+      // The chosen point is labelled first. A label that would cover another one moves below its point, or stays away.
+      const taken: { x: number; y: number; width: number }[] = [];
+      const inOrder = [...nodes.entries()].sort((a, b) => Number(b[0] === selected) - Number(a[0] === selected));
+      for (const [i, p] of inOrder) {
         ctx.fillStyle = accent;
         if (markers || selected === i) dot(ctx, p.x, p.y, i === selected ? 5 : 3);
         if (labels === 'always' || (labels === 'hover' && selected === i)) {
           const label = p.point.label + (p.point.value != null ? ' · ' + p.point.value : '');
           const width = ctx.measureText(label).width;
           const x = Math.max(4, Math.min(w - width - 4, p.x - width / 2)),
-            y = Math.max(13, p.y - 10);
+            free = (top: number) => taken.every((t) => Math.abs(t.y - top) > 15 || x > t.x + t.width + 6 || x + width + 6 < t.x),
+            above = Math.max(13, p.y - 10),
+            y = free(above) ? above : p.y + 20;
+          if (!free(y) || y > h - 3) continue;
+          taken.push({ x, y, width });
           ctx.fillStyle = ink;
           ctx.fillText(label, x, y);
         }
       }
       if (!media.matches && (flights.length || (autoplay && rate > 0 && nodes.length > 1))) schedule();
+    }
+    function say() {
+      const p = nodes[selected]?.point;
+      if (live.current) live.current.textContent = p ? p.label + (p.value != null ? ', ' + p.value : '') : '';
     }
     function pick(e: PointerEvent) {
       const r = el.getBoundingClientRect();
@@ -343,6 +355,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         selected = (selected + (e.key === 'ArrowRight' ? 1 : -1) + nodes.length) % nodes.length;
+        say();
         schedule();
       }
     }
@@ -402,6 +415,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
     textColor,
   ]);
   return (
+    <>
     <canvas
       ref={canvas}
       className={
@@ -409,6 +423,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
         className
       }
       style={{ aspectRatio: projection === 'miller' ? '2 / 1' : '2.2 / 1', height, ...style }}
+      role={interactive ? 'application' : 'img'}
       tabIndex={interactive ? 0 : undefined}
       aria-label={
         'World signal map. ' +
@@ -416,6 +431,8 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
         points.map((p) => p.label).join(', ')
       }
     />
+    {interactive && <span ref={live} role="status" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }} />}
+    </>
   );
 });
 export default SignalMap;

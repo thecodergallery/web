@@ -282,14 +282,22 @@ export default function MorphingDock({
     last.current?.focus();
   }
   return (
-    <div id={anchor}
+    <div
+      id={anchor}
       data-mech="morphing-dock"
       data-theme={theme}
       ref={root}
       className={'mdk-shell ' + className}
       style={{
         ['--m-accent-prop']: accent,
-        ...(light ? { background: '#fff', color: '#1c2026', borderColor: '#d9dce1', colorScheme: 'light' } : {}),
+        ...(light
+          ? {
+              background: 'var(--cg-card, #fff)',
+              color: 'var(--cg-card-fg, var(--cg-fg, #1c2026))',
+              borderColor: 'var(--cg-border, #d9dce1)',
+              colorScheme: 'light',
+            }
+          : {}),
         width: active?.width ?? (active ? 320 : tools.length * 56 + 10),
         transitionDuration: duration + 'ms',
       }}
@@ -314,7 +322,14 @@ export default function MorphingDock({
               overflow: 'hidden',
               borderRadius: 24,
               margin: 5,
-              background: light ? '#f4f5f7' : '#111113',
+              background:
+                !items && index === 0
+                  ? light
+                    ? '#f4f5f7'
+                    : '#111113'
+                  : light
+                    ? 'var(--cg-bg, #f4f5f7)'
+                    : 'var(--cg-bg, #111113)',
               color: !items && index === 0 ? '#fff' : 'inherit',
             }}
           >

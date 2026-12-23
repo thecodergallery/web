@@ -281,7 +281,7 @@ function Card({ c, i, total, readLabel }) {
             data-csh-image=""
             className="block w-full h-[auto] rounded-[10px] [transition:transform_0.6s_cubic-bezier(0.2,0.8,0.2,1)]"
             src={c.image}
-            alt={`${c.client} website`}
+            alt={c.imageAlt ?? `${c.client}: ${c.title}`}
             loading="lazy"
           />
         ) : (

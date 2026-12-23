@@ -230,7 +230,7 @@ export default function MorphingModalCards({
       <dialog
         ref={dialog}
         aria-labelledby={id}
-        className="fixed inset-0 m-auto w-[min(92vw,490px)] max-h-[90dvh] overflow-auto overscroll-contain origin-top-left border-0 p-0 bg-[#fffaf1] text-[#182332] text-left backdrop:bg-black/60 backdrop:[backdrop-filter:blur(var(--mm-blur))]"
+        className="fixed inset-0 m-auto w-[min(92vw,490px)] max-h-[90dvh] overflow-auto overscroll-contain origin-top-left border-0 p-0 bg-[color:var(--cg-card,#fffaf1)] text-[color:var(--cg-card-fg,var(--cg-fg,#182332))] text-left backdrop:bg-black/60 backdrop:[backdrop-filter:blur(var(--mm-blur))]"
         style={{ borderRadius: radius, '--mm-blur': blur + 'px' } as CSSProperties}
         onCancel={(e) => {
           e.preventDefault();

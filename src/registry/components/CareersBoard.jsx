@@ -231,6 +231,7 @@ const NO_TEAMS = [];
 
 /** @param {Record<string, any>} props */
 export default function CareersBoard({
+  searchPlaceholder = 'Search roles',
   title = 'Come build with us',
   eyebrow,
   description,
@@ -388,7 +389,7 @@ export default function CareersBoard({
                   className="cg-crb__input"
                   type="search"
                   value={query}
-                  placeholder="Try “design” or “engineer”"
+                  placeholder={searchPlaceholder}
                   autoComplete="off"
                   spellCheck={false}
                   onChange={(e) => {

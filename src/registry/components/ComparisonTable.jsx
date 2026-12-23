@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import './ComparisonTable.css';
+
+/**
+ * ComparisonTable — a "why switch" section. Your product in a solid accent
+ * column beside the alternatives, ticks popping in row by row as the table
+ * scrolls into view, with a button at the foot of your column. A real table,
+ * so screen readers read it properly. On phones the feature names stay put
+ * while the columns scroll sideways. Dark or light theme, flat colours.
+ * Zero dependencies.
+ */
+
 function Value({ v }) {
   if (v === true)
     return (
@@ -15,6 +25,7 @@ function Value({ v }) {
     );
   return <span className="comparison-table__note">{v}</span>;
 }
+
 /** @param {Record<string, any>} props */
 export default function ComparisonTable({
   eyebrow = 'Compare',
@@ -32,25 +43,25 @@ export default function ComparisonTable({
   ],
   ctaLabel = 'Start free',
   ctaHref = '#',
-  theme = 'dark',
-  // 'dark' | 'light'
+  theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
-  product = void 0,
-  competitor = void 0,
-  thirdName = void 0,
+  product = undefined,
+  competitor = undefined,
+  thirdName = undefined,
   showThird = true,
   showButton = true,
-  rowCount = void 0,
+  rowCount = undefined,
   id,
   className = '',
 }) {
   columns = columns.map((label, i) => [product, competitor, thirdName][i] ?? label);
   if (!showThird) columns = columns.slice(0, 2);
-  if (rowCount !== void 0) rows = rows.slice(0, Math.max(1, rowCount));
+  if (rowCount !== undefined) rows = rows.slice(0, Math.max(1, rowCount));
   const ref = useRef(null);
   const [diff, setDiff] = useState(false);
   if (diff) rows = rows.filter((row) => columns.some((_, i) => row.values[i] !== row.values[0]));
   const [seen, setSeen] = useState(false);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -60,8 +71,10 @@ export default function ComparisonTable({
     io.observe(el);
     return () => io.disconnect();
   }, []);
+
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="comparison-table"
       className={`comparison-table ${className}`}
       data-theme={theme}
@@ -94,7 +107,14 @@ export default function ComparisonTable({
             Differences only
           </button>
         </header>
-        <div ref={ref} className="comparison-table__scroll" data-seen={seen || void 0}>
+        <div
+          ref={ref}
+          className="comparison-table__scroll"
+          data-seen={seen || undefined}
+          tabIndex={0}
+          role="region"
+          aria-label="Comparison table"
+        >
           <table className="comparison-table__table">
             <thead>
               <tr>
@@ -108,7 +128,7 @@ export default function ComparisonTable({
                   <span>Feature</span>
                 </th>
                 {columns.map((c, i) => (
-                  <th key={i} className="comparison-table__col" scope="col" data-yours={i === 0 || void 0}>
+                  <th key={i} className="comparison-table__col" scope="col" data-yours={i === 0 || undefined}>
                     {c}
                   </th>
                 ))}
@@ -126,7 +146,7 @@ export default function ComparisonTable({
                     {r.feature}
                   </th>
                   {columns.map((_, ci) => (
-                    <td key={ci} className="comparison-table__cell" data-yours={ci === 0 || void 0}>
+                    <td key={ci} className="comparison-table__cell" data-yours={ci === 0 || undefined}>
                       <Value v={r.values[ci] ?? false} />
                     </td>
                   ))}

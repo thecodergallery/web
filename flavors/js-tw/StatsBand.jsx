@@ -274,7 +274,7 @@ const styles = `.stats-band {
 
 const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const format = (s, v) =>
-  `${s.prefix ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
+  `${s.prefix ?? ''}${v.toLocaleString('en-US', { useGrouping: s.grouping ?? true, minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
 
 /** @param {Record<string, any>} props */
 export default function StatsBand({

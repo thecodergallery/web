@@ -184,6 +184,8 @@ export interface MoodboardCard {
   title: string;
   /** Caption, note text or colour code. */
   text?: string;
+  /** Picture for art cards, shown instead of the pattern. */
+  image?: string;
   /** Pattern for art cards. */
   art?: MoodboardArt;
   /** Main colour of the art or swatch, e.g. '#C8643B'. */
@@ -429,7 +431,7 @@ function CardBody({ item }: { item: Placed }) {
   return (
     <>
       <span className={C.art}>
-        <Art art={card.art ?? 'arches'} />
+        {card.image ? <img src={card.image} alt="" loading="lazy" draggable={false} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} /> : <Art art={card.art ?? 'arches'} />}
       </span>
       {caption}
     </>
@@ -521,9 +523,10 @@ export default function MoodboardCanvas({
       if (!raf) raf = requestAnimationFrame(apply);
     };
     const fit = () => {
-      v.z = clampZ(Math.min(1, (vw - 32) / bw, (vh - 32) / bh));
-      v.x = (vw - bw * v.z) / 2;
-      v.y = (vh - bh * v.z) / 2;
+      // Never open so small that the cards cannot be read: a big board starts at its first cards.
+      v.z = clampZ(Math.max(0.8, Math.min(1, (vw - 32) / bw, (vh - 32) / bh)));
+      v.x = bw * v.z > vw ? 16 : (vw - bw * v.z) / 2;
+      v.y = bh * v.z > vh ? 16 : (vh - bh * v.z) / 2;
       clampXY();
     };
     const glide = () => {

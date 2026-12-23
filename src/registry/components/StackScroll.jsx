@@ -7,15 +7,16 @@ import './StackScroll.css';
  * a touch. Pure CSS sticky positioning, with a little JavaScript for the
  * depth. Your children are the cards. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function StackScroll({
   children,
-  top = 80, // px from the top where the first card pins
-  offset = 14, // px each next card pins lower, so the edges peek out
-  gap = 120, // px of scrolling between cards
-  scaleStep = 0.05, // how much a card shrinks for each card on top of it
-  dim = 0.12, // how much a card darkens for each card on top of it
-  scrollContainer, // optional ref to a scrolling element (defaults to the page)
+  top = 80,
+  offset = 14,
+  gap = 120,
+  scaleStep = 0.05,
+  dim = 0.12,
+  scrollContainer,
   id,
   className = '',
 }) {
@@ -24,14 +25,16 @@ export default function StackScroll({
 
   useEffect(() => {
     const list = ref.current;
-    const scroller = scrollContainer?.current || window;
+    if (!list) return;
+    const box = scrollContainer?.current;
+    const scroller = box || window;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
 
     const update = () => {
       raf = 0;
-      const items = Array.from(list.children);
-      const boxTop = scroller === window ? 0 : scroller.getBoundingClientRect().top;
+      const items = Array.from(list.children).filter((el) => el.tagName !== 'STYLE');
+      const boxTop = box ? box.getBoundingClientRect().top : 0;
       // how far each card has slid over the one before it (0 to 1)
       const arrive = items.map((el, j) => {
         if (j === 0) return 0;
@@ -45,8 +48,8 @@ export default function StackScroll({
       let above = 0;
       for (let i = items.length - 1; i >= 0; i--) {
         const card = items[i].firstElementChild;
-        card.style.setProperty('--ss-scale', String(1 - above * scaleStep));
-        card.style.setProperty('--ss-dim', String(Math.max(0, 1 - above * dim)));
+        card?.style.setProperty('--ss-scale', String(1 - above * scaleStep));
+        card?.style.setProperty('--ss-dim', String(Math.max(0, 1 - above * dim)));
         above += arrive[i];
       }
     };
@@ -66,7 +69,8 @@ export default function StackScroll({
   }, [scrollContainer, top, offset, scaleStep, dim, cards.length]);
 
   return (
-    <div id={id}
+    <div
+      id={id}
       data-mech="stack-scroll"
       ref={ref}
       className={`stack-scroll ${className}`}

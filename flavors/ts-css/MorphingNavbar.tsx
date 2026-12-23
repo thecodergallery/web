@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import './MorphingNavbar.css';
 
 export type NavSubItem = { title: string, text?: string, href?: string };
@@ -141,6 +141,37 @@ export default function MorphingNavbar({
   };
   const panel = menu >= 0 ? links[menu] : undefined;
 
+  // The open dropdown follows its button in the keyboard order, and closes when you move past it.
+  const onMenuKey = (e: ReactKeyboardEvent<HTMLElement>) => {
+    const box = rootRef.current?.querySelector<HTMLElement>('[data-mn-panel]');
+    const here = document.activeElement;
+    if (!box || !(here instanceof HTMLElement)) return;
+    const items = Array.from(box.querySelectorAll('a'));
+    const i = items.indexOf(here as HTMLAnchorElement);
+    const trigger = e.currentTarget.querySelector<HTMLElement>('ul button[aria-expanded="true"]');
+    const focus = (el: HTMLElement | null | undefined) => {
+      if (!el) return;
+      e.preventDefault();
+      el.focus();
+    };
+    if (here === trigger && (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey))) focus(items[0]);
+    else if (e.key === 'ArrowDown' && here.matches('ul button[aria-expanded="false"]')) {
+      e.preventDefault();
+      here.click();
+      requestAnimationFrame(() => box.querySelector('a')?.focus());
+    } else if (i >= 0) {
+      if (e.key === 'ArrowDown') focus(items[(i + 1) % items.length]);
+      else if (e.key === 'ArrowUp') focus(items[(i - 1 + items.length) % items.length]);
+      else if (e.key === 'Tab' && e.shiftKey && i === 0) focus(trigger);
+      else if (e.key === 'Tab' && !e.shiftKey && i === items.length - 1) {
+        const stops = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('nav a, nav button')).filter((el) => el.offsetParent);
+        const next = trigger ? stops[stops.indexOf(trigger) + 1] : undefined;
+        focus(next);
+        setMenu(-1);
+      }
+    }
+  };
+
   return (
     <header id={id} data-mech="morphing-navbar"
       ref={rootRef}
@@ -151,7 +182,9 @@ export default function MorphingNavbar({
       data-open={(panel?.items && true) || mobile || undefined}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
-      <div className="morphing-navbar__frame" onPointerLeave={(e) => e.pointerType !== 'touch' && release()}>
+      <div className="morphing-navbar__frame" onPointerLeave={(e) => e.pointerType !== 'touch' && release()} onKeyDown={onMenuKey} onBlur={(e) => {
+        if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) setMenu(-1);
+      }}>
         <nav style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined} className="morphing-navbar__bar" aria-label="Main">
           <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="morphing-navbar__brand" href={brandHref}>
             {logo ?? <><i aria-hidden="true">{brand.charAt(0)}</i>
@@ -213,7 +246,7 @@ export default function MorphingNavbar({
         </nav>
 
         {/* desktop dropdown */}
-        <div className="morphing-navbar__panel" data-show={(panel?.items && true) || undefined} onPointerEnter={() => clearTimeout(closeTimer.current)}>
+        <div className="morphing-navbar__panel" data-show={(panel?.items && true) || undefined} data-mn-panel="" onClick={(e) => (e.target as Element).closest('a') && setMenu(-1)} onPointerEnter={() => clearTimeout(closeTimer.current)}>
           {panel?.items && (
             <div data-m="hatch" className="morphing-navbar__mega" key={menu}>
               <ul className="morphing-navbar__grid">

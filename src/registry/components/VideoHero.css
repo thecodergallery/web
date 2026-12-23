@@ -459,8 +459,8 @@
 }
 
 @container (max-width: 520px) {
-  .video-hero__stat:nth-child(n + 3) {
-    display: none;
+  .video-hero__stats {
+    gap: 14px 24px;
   }
 }
 

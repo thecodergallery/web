@@ -298,7 +298,7 @@ export default function MorphingDock({
       className={'mdk-shell ' + className}
       style={{ ['--m-accent-prop' as string]: accent, 
         ...(light
-          ? ({ background: '#fff', color: '#1c2026', borderColor: '#d9dce1', colorScheme: 'light' } as const)
+          ? ({ background: 'var(--cg-card, #fff)', color: 'var(--cg-card-fg, var(--cg-fg, #1c2026))', borderColor: 'var(--cg-border, #d9dce1)', colorScheme: 'light' } as const)
           : {}),
         width: active?.width ?? (active ? 320 : tools.length * 56 + 10),
         transitionDuration: duration + 'ms',
@@ -323,7 +323,7 @@ export default function MorphingDock({
               overflow: 'hidden',
               borderRadius: 24,
               margin: 5,
-              background: light ? '#f4f5f7' : '#111113',
+              background: !items && index === 0 ? (light ? '#f4f5f7' : '#111113') : light ? 'var(--cg-bg, #f4f5f7)' : 'var(--cg-bg, #111113)',
               color: !items && index === 0 ? '#fff' : 'inherit',
             }}
           >

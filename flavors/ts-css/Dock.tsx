@@ -44,17 +44,18 @@ export default function Dock({
   };
 
   const onMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     refs.current.forEach((el) => {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const s = size(Math.abs(e.clientX - (r.left + r.width / 2)));
-      el.style.width = el.style.height = `${s}px`;
+      el.style.width = `${s}px`;
     });
   };
 
   const onLeave = () => {
     refs.current.forEach((el) => {
-      if (el) el.style.width = el.style.height = `${baseSize}px`;
+      if (el) el.style.width = `${baseSize}px`;
     });
   };
 

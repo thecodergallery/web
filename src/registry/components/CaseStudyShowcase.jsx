@@ -152,7 +152,12 @@ function Card({ c, i, total, readLabel }) {
       </div>
       <div className="case-showcase__visual" aria-hidden={!c.image || undefined}>
         {c.image ? (
-          <img className="case-showcase__image" src={c.image} alt={`${c.client} website`} loading="lazy" />
+          <img
+            className="case-showcase__image"
+            src={c.image}
+            alt={c.imageAlt ?? `${c.client}: ${c.title}`}
+            loading="lazy"
+          />
         ) : (
           <div className="case-showcase__browser">
             <div className="case-showcase__bar">
@@ -249,7 +254,8 @@ export default function CaseStudyShowcase({
   className = '',
 }) {
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="case-study-showcase"
       className={`case-showcase ${className}`}
       data-theme={theme}

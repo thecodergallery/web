@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import './KeycapCTA.css';
 
-const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+const typing = (el) =>
+  el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
 /**
  * KeycapCTA — a call-to-action section whose headline is spelled out in
@@ -10,6 +11,7 @@ const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$
  * Enter key lights up: press Enter to go. Sizes itself to its own width.
  * Dark or light theme, flat colours. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function KeycapCTA({
   eyebrow = 'Ready when you are',
@@ -33,7 +35,7 @@ export default function KeycapCTA({
   const [down, setDown] = useState(() => new Set());
   const [enter, setEnter] = useState(false);
   const [armed, setArmed] = useState(false);
-  const live = useRef({});
+  const live = useRef({ chars, letters, armed, keyboard });
   useEffect(() => {
     live.current = { chars, letters, armed, keyboard };
   });
@@ -53,6 +55,7 @@ export default function KeycapCTA({
     let visible = false;
     let progress = 0;
     let touched = 0; // last time someone pressed a key
+    if (!root) return;
     const timers = [];
 
     // now and then a ripple runs along the keys
@@ -75,7 +78,13 @@ export default function KeycapCTA({
       const { chars, letters, armed, keyboard } = live.current;
       if (!keyboard || !visible || e.repeat || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
       touched = performance.now();
+      // Enter belongs to a focused button or link; the typed word only offers it when nothing else has the focus.
+      const free =
+        e.target === document.body ||
+        (e.target instanceof Element && root.contains(e.target) && !e.target.closest('a, button'));
       if (e.key === 'Enter' && armed) {
+        if (!free) return;
+        setArmed(false);
         e.preventDefault();
         setEnter(true);
         timers.push(setTimeout(() => linkRef.current?.click(), 160));
@@ -88,6 +97,7 @@ export default function KeycapCTA({
       if (progress >= letters.length) {
         progress = 0;
         setArmed(true);
+        timers.push(setTimeout(() => setArmed(false), 8000));
       }
     };
     const onUp = (e) => {
@@ -113,7 +123,8 @@ export default function KeycapCTA({
   }, []);
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="keycap-cta"
       ref={rootRef}
       className={`keycap-cta ${className}`}

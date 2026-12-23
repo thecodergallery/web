@@ -520,7 +520,9 @@ export default function FlowField({
       style={style}
     >
       <canvas ref={canvasRef} className={C.canvas} aria-hidden="true" />
-      <div className={C.content}>{children === undefined ? <DefaultCopy /> : children}</div>
+      <div className={C.content}>
+        {children === undefined ? <DefaultCopy /> : <div style={{ minWidth: 0, maxWidth: '100%' }}>{children}</div>}
+      </div>
       <button
         data-m="key"
         type="button"
