@@ -46,19 +46,19 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='video-hero'] {
   --m-a: var(--vh-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
-  --m-ground: oklch(from var(--cg-bg, #0b0b0c) min(l, 0.24) c h);
-  --m-face: oklch(from var(--cg-card, #232328) min(l, 0.32) c h);
-  --m-ink: oklch(from var(--cg-card-fg, var(--cg-fg, #f4f4f5)) max(l, 0.93) c h);
-  --m-rim: oklch(from var(--cg-border, #3a3a41) min(l, 0.45) c h);
+  --m-ground: oklab(from var(--cg-bg, #0b0b0c) min(l, 0.24) a b);
+  --m-face: oklab(from var(--cg-card, #232328) min(l, 0.32) a b);
+  --m-ink: oklab(from var(--cg-card-fg, var(--cg-fg, #f4f4f5)) max(l, 0.93) a b);
+  --m-rim: oklab(from var(--cg-border, #3a3a41) min(l, 0.45) a b);
   --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
   --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
   --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 [data-mech='video-hero'][data-theme='light'] {
-  --m-ground: oklch(from var(--cg-bg, #f0f0ef) max(l, 0.9) c h);
-  --m-face: oklch(from var(--cg-card, #ffffff) max(l, 0.93) c h);
-  --m-ink: oklch(from var(--cg-card-fg, var(--cg-fg, #101011)) min(l, 0.3) c h);
-  --m-rim: oklch(from var(--cg-border, #cfcfce) max(l, 0.75) c h);
+  --m-ground: oklab(from var(--cg-bg, #f0f0ef) max(l, 0.9) a b);
+  --m-face: oklab(from var(--cg-card, #ffffff) max(l, 0.93) a b);
+  --m-ink: oklab(from var(--cg-card-fg, var(--cg-fg, #101011)) min(l, 0.3) a b);
+  --m-rim: oklab(from var(--cg-border, #cfcfce) max(l, 0.75) a b);
   --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
   --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
 }
@@ -144,8 +144,8 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 }`;
 
 const STYLES = `/* The words sit on a photo or film, not on the page. theme decides if they are light or dark: the page palette only tints them. */
-[data-video-hero]{--vh-bg: oklch(from var(--cg-bg, #0b0b0c) min(l, 0.24) c h);--vh-fg: oklch(from var(--cg-fg, #f4f4f5) max(l, 0.93) c h);--vh-muted: oklch(from var(--cg-muted, #a3a3ab) max(l, 0.7) c h);--vh-line: oklch(from var(--cg-border, #2f2f35) min(l, 0.45) c h);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
-[data-video-hero][data-theme='light']{--vh-bg: oklch(from var(--cg-bg, #f0f0ef) max(l, 0.9) c h);--vh-fg: oklch(from var(--cg-fg, #101011) min(l, 0.3) c h);--vh-muted: oklch(from var(--cg-muted, #57575c) min(l, 0.5) c h);--vh-line: oklch(from var(--cg-border, #d2d2d1) max(l, 0.75) c h);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
+[data-video-hero]{--vh-bg: oklab(from var(--cg-bg, #0b0b0c) min(l, 0.24) a b);--vh-fg: oklab(from var(--cg-fg, #f4f4f5) max(l, 0.93) a b);--vh-muted: oklab(from var(--cg-muted, #a3a3ab) max(l, 0.84) a b);--vh-line: oklab(from var(--cg-border, #2f2f35) min(l, 0.45) a b);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
+[data-video-hero][data-theme='light']{--vh-bg: oklab(from var(--cg-bg, #f0f0ef) max(l, 0.9) a b);--vh-fg: oklab(from var(--cg-fg, #101011) min(l, 0.3) a b);--vh-muted: oklab(from var(--cg-muted, #57575c) min(l, 0.42) a b);--vh-line: oklab(from var(--cg-border, #d2d2d1) max(l, 0.75) a b);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
 [data-vh-blob]:nth-child(1){top:5%;left:-5%;background:var(--vh-accent);opacity:0.55}
 [data-vh-blob]:nth-child(2){top:30%;right:-10%;background:#4d6a73;animation-duration:23s;animation-delay:-6s}
 [data-vh-blob]:nth-child(3){bottom:-20%;left:25%;background:#6b5a45;animation-duration:27s;animation-delay:-12s}
