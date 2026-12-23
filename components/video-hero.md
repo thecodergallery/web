@@ -34,8 +34,9 @@ import VideoHero from './VideoHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| images[].alt | string | '' | What the picture shows. Without it the picture counts as decoration. |
 | images[].focus | string | '50% 50%' | CSS object-position for this image, for example 50% 30%. |
-| images | (string \| { src, focus? })[] | [] | Background URLs, taking priority over src. |
+| images | (string \| { src, focus?, alt? })[] | [] | Background URLs, taking priority over src. |
 | slideshow | boolean | false | Cycle multiple images. |
 | interval | number | 5000 | Milliseconds per image. |
 | showControls | boolean | true | Show playback and film buttons. |
@@ -58,5 +59,6 @@ import VideoHero from './VideoHero';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | height | string | '100svh' | Minimum height of the section. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
-| decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |
+| decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |

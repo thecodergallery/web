@@ -1,0 +1,158 @@
+var e=`import { useEffect, useRef, useState } from 'react';
+import './ComparisonTable.css';
+function Value({ v }) {
+  if (v === true)
+    return (
+      <svg className="comparison-table__tick" viewBox="0 0 20 20" role="img" aria-label="Yes">
+        <path d="M5 10.5l3.2 3.2L15 6.8" />
+      </svg>
+    );
+  if (v === false)
+    return (
+      <span className="comparison-table__no" role="img" aria-label="No">
+        <i />
+      </span>
+    );
+  return <span className="comparison-table__note">{v}</span>;
+}
+/** @param {Record<string, any>} props */
+export default function ComparisonTable({
+  eyebrow = 'Compare',
+  title = 'Everything they charge extra for, included.',
+  text = 'See how we stack up against the usual way of doing it.',
+  columns = ['Northwind', 'Other tools', 'Spreadsheets'],
+  rows = [
+    { feature: 'Unlimited projects', values: [true, true, true] },
+    { feature: 'Real-time editing', values: [true, true, false] },
+    { feature: 'Built-in automations', values: [true, 'Add-on', false] },
+    { feature: 'Client portals', values: [true, false, false] },
+    { feature: 'Single sign-on', values: [true, 'Enterprise', false] },
+    { feature: 'Support', values: ['24/7, humans', 'Email only', 'None'] },
+    { feature: 'Price per seat', values: ['$12', '$29', 'Free'] },
+  ],
+  ctaLabel = 'Start free',
+  ctaHref = '#',
+  theme = 'dark',
+  // 'dark' | 'light'
+  accent = '#FF5A1F',
+  product = void 0,
+  competitor = void 0,
+  thirdName = void 0,
+  showThird = true,
+  showButton = true,
+  rowCount = void 0,
+  id,
+  className = '',
+}) {
+  columns = columns.map((label, i) => [product, competitor, thirdName][i] ?? label);
+  if (!showThird) columns = columns.slice(0, 2);
+  if (rowCount !== void 0) rows = rows.slice(0, Math.max(1, rowCount));
+  const ref = useRef(null);
+  const [diff, setDiff] = useState(false);
+  if (diff) rows = rows.filter((row) => columns.some((_, i) => row.values[i] !== row.values[0]));
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setSeen(true), io.disconnect()), {
+      threshold: 0.2,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <section id={id}
+      data-mech="comparison-table"
+      className={\`comparison-table \${className}\`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--ct-accent': \`var(--cg-accent, \${accent})\`,
+      }}
+    >
+      <div className="comparison-table__inner">
+        <header className="comparison-table__head">
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="comparison-table__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="comparison-table__title"
+          >
+            {title}
+          </h2>
+          {text && <p className="comparison-table__text">{text}</p>}
+          <button className="comparison-table__diff" type="button" aria-pressed={diff} onClick={() => setDiff(!diff)}>
+            Differences only
+          </button>
+        </header>
+        <div ref={ref} className="comparison-table__scroll" data-seen={seen || void 0}>
+          <table className="comparison-table__table">
+            <thead>
+              <tr>
+                <th
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
+                  className="comparison-table__corner"
+                  scope="col"
+                >
+                  <span>Feature</span>
+                </th>
+                {columns.map((c, i) => (
+                  <th key={i} className="comparison-table__col" scope="col" data-yours={i === 0 || void 0}>
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {!rows.length && (
+                <tr>
+                  <td colSpan={columns.length + 1}>No differences to show</td>
+                </tr>
+              )}
+              {rows.map((r, ri) => (
+                <tr key={ri} className="comparison-table__row" style={{ '--i': ri }}>
+                  <th className="comparison-table__feature" scope="row">
+                    {r.feature}
+                  </th>
+                  {columns.map((_, ci) => (
+                    <td key={ci} className="comparison-table__cell" data-yours={ci === 0 || void 0}>
+                      <Value v={r.values[ci] ?? false} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+            {showButton && ctaLabel && (
+              <tfoot>
+                <tr>
+                  <td className="comparison-table__blank" />
+                  <td className="comparison-table__foot" data-yours="">
+                    <a className="comparison-table__cta" href={ctaHref}>
+                      {ctaLabel}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </td>
+                  {columns.slice(1).map((_, i) => (
+                    <td key={i} className="comparison-table__blank" />
+                  ))}
+                </tr>
+              </tfoot>
+            )}
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+`;export{e as default};

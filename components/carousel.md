@@ -37,6 +37,7 @@ import Carousel from './Carousel';
 | autoplay | boolean | false | Pause on hover or focus. |
 | interval | number | 5000 | Milliseconds per slide. |
 | theme | dark \| light | 'dark' | Colour scheme. |
-| accent | string | '#72e6bd' | Highlight colour. |
+| accent | string | '#FF5A1F' | Highlight colour. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

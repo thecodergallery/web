@@ -42,14 +42,15 @@ import NotFoundPage from './NotFoundPage';
 | searchAction | string | '/search' | Where the search goes, as ?q=... |
 | onSearch | (query) => void | — | Gets the search words instead of going to searchAction. |
 | primaryLabel | string | — | Main button text. Empty hides it. |
-| primaryHref | string | '#' | Main button link. |
+| primaryHref | string | '/' | Main button link. |
 | secondaryLabel | string | — | Second button text. Empty hides it. |
-| secondaryHref | string | '#' | Second button link. |
+| secondaryHref | string | '/contact' | Second button link. |
 | links | PageLink[] | 4 links | { label, href }. Popular pages. Empty hides them. |
 | linksLabel | string | 'Popular pages' | Label above those links. |
 | height | string | '100svh' | Minimum height of the section. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
-| decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |
+| decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |

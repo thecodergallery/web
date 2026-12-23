@@ -29,7 +29,7 @@ import Directory404 from './Directory404';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | theme | 'light' \| 'dark' | dark | Theme for the error page. |
-| accent | string | #ff985e | Accent for the error page. |
+| accent | string | '#FF5A1F' | Accent for the error page. |
 | title | string | Page missing. | Heading for the error page. |
 | message | string | This address may have changed. Try one of these destinations. | Description for the error page. |
 | button | string | Back to home | Button text for the error page. |
@@ -42,4 +42,5 @@ import Directory404 from './Directory404';
 | journal | string | /blog/ | Journal URL for the error page. |
 | contact | string | /links | Links URL for the error page. |
 | className | string | — | Extra classes on the root. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

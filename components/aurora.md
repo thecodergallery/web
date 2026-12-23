@@ -35,7 +35,7 @@ import Aurora from './Aurora';
 | colors | string[] | ['#FF8A3D','#FF3D8B','#7C5CFF'] | Up to three colours. |
 | speed | number | 1 | Drift speed multiplier. |
 | blur | number | 80 | Blur radius in px. |
-| opacity | number | 0.65 | Strength of the light. |
+| opacity | number | 0.4 | Strength of the light. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

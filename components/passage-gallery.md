@@ -28,8 +28,8 @@ import PassageGallery from './PassageGallery';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| theme | 'light' \| 'dark' | light | Theme for the gallery. |
-| accent | string | #e06b32 | Accent for the gallery. |
+| theme | 'light' \| 'dark' | 'dark' | Theme for the gallery. |
+| accent | string | '#FF5A1F' | Accent for the gallery. |
 | title | string | Through the pass | Heading for the gallery. |
 | depth | number | 320 | Depth for the gallery. |
 | size | number | 100 | Scale (%) for the gallery. |
@@ -39,6 +39,7 @@ import PassageGallery from './PassageGallery';
 | showControls | boolean | true | Navigation for the gallery. |
 | autoPlay | boolean | false | Autoplay for the gallery. |
 | interval | number | 4 | Interval (s) for the gallery. |
-| items | PrintItem[] | Nine prints | Replace artwork with image URLs and accessible titles. |
+| items | PrintItem[] | Nine prints | { title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows. |
 | className | string | — | Extra classes on the root. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

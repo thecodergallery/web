@@ -30,7 +30,7 @@ import Sidebar from './Sidebar';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | workspaceName | string | Forma Studio | First workspace in the sample switcher. |
-| radius | number | 18 | Outer corner radius in pixels. |
+| radius | number | 16 | Outer corner radius in pixels. |
 | inboxCount | number | 8 | Unread messages in the sample navigation. |
 | taskCount | number | 3 | Pending tasks in the sample navigation. |
 | showCounts | boolean | true | Show counts in expanded and rail views. |
@@ -49,4 +49,5 @@ import Sidebar from './Sidebar';
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

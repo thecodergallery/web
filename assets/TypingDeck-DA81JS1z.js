@@ -1,0 +1,239 @@
+var e=`import { useEffect, useId, useRef, useState } from 'react';
+import './TypingDeck.css';
+
+const LAYOUTS = {
+  qwerty: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
+  qwertz: ['QWERTZUIOP', 'ASDFGHJKL', 'YXCVBNM'],
+  azerty: ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'],
+};
+
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+// Digits roll in their own windows. Screen readers get the plain text.
+function MechDrum({ text }) {
+  return (
+    <span data-drum="">
+      <span data-sr="">{text}</span>
+      {Array.from(text).map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={i - text.length} data-drum-col="" aria-hidden="true">
+            <span data-drum-wheel="" style={{ '--d': Number(c), '--i': i }}>
+              {WHEEL.map((d, k) => (
+                <span key={k}>{d}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={i - text.length} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// True while the component is on screen, in a visible tab, and motion is welcome.
+function useRunning(ref, paused) {
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    if (paused || !ref.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let seen = false;
+    const update = () => setLive(seen && !document.hidden);
+    const io = new IntersectionObserver(([entry]) => {
+      seen = !!entry?.isIntersecting;
+      update();
+    });
+    io.observe(ref.current);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', update);
+      setLive(false);
+    };
+  }, [ref, paused]);
+  return live;
+}
+
+// A message field with a keyboard that types by itself. Click the field and it follows your own typing instead.
+/** @param {Record<string, any>} props */
+export default function TypingDeck({
+  label = 'Message',
+  lines = ['Plan a launch for Thursday', 'Turn these notes into slides', 'Find the bug and fix it'],
+  layout = 'qwerty',
+  speed = 1,
+  paused = false,
+  showCount = true,
+  sendLabel = 'Send',
+  placeholder = 'Your turn. Type something.',
+  onKey,
+  onSend,
+  theme = 'dark',
+  accent = '#FF5A1F',
+  id: anchor,
+  className = '',
+}) {
+  const root = useRef(null);
+  const field = useRef(null);
+  const id = useId();
+  const [demo, setDemo] = useState({ line: 0, at: (lines[0] ?? '').length, fresh: true });
+  // null while the demo types.
+  const [own, setOwn] = useState(null);
+  const [down, setDown] = useState([]);
+  const [count, setCount] = useState(0);
+  const [sent, setSent] = useState('');
+  const running = useRunning(root, paused || own !== null);
+  const text = lines[demo.line % Math.max(1, lines.length)] ?? '';
+  const told = useRef(onKey);
+  useEffect(() => {
+    told.current = onKey;
+  });
+
+  const tap = (key) => {
+    setDown((d) => (d.includes(key) ? d : [...d, key]));
+    setCount((c) => c + 1);
+    told.current?.(key);
+  };
+  const lift = (key) => setDown((d) => d.filter((k) => k !== key));
+
+  useEffect(() => {
+    if (!running || !text) return;
+    const pace = 1 / Math.max(0.1, speed);
+    let up;
+    let wait = (70 + ((demo.at * 37) % 60)) * pace;
+    let next = () => {
+      const key = (text[demo.at] ?? '').toUpperCase();
+      tap(key);
+      up = undefined;
+      setDemo({ ...demo, at: demo.at + 1 });
+    };
+    if (demo.fresh) {
+      wait = 900;
+      next = () => setDemo({ line: 0, at: 0, fresh: false });
+    } else if (demo.at === text.length) {
+      wait = 650 * pace;
+      next = () => {
+        tap('Enter');
+        setSent(text);
+        setDemo({ ...demo, at: demo.at + 1 });
+      };
+    } else if (demo.at > text.length) {
+      wait = 900 * pace;
+      next = () => setDemo({ line: (demo.line + 1) % lines.length, at: 0, fresh: false });
+    }
+    // Lift the last key a moment before the next one goes down.
+    up = setTimeout(() => setDown([]), wait * 0.62);
+    const step = setTimeout(next, wait);
+    return () => {
+      clearTimeout(step);
+      if (up) clearTimeout(up);
+    };
+  }, [running, demo, text, speed, lines.length]);
+
+  const value = own ?? (demo.at > text.length ? '' : text.slice(0, demo.at));
+  const takeOver = () => {
+    if (own !== null) return;
+    setOwn('');
+    setDown([]);
+  };
+  const send = () => {
+    if (!own?.trim()) return;
+    setSent(own.trim());
+    onSend?.(own.trim());
+    setOwn('');
+  };
+  const press = (key) => {
+    tap(key);
+    setOwn((v) => (key === 'Backspace' ? (v ?? '').slice(0, -1) : (v ?? '') + key.toLowerCase()));
+  };
+  const cap = (key, name = key, size = '') => (
+    <button
+      key={key}
+      type="button"
+      tabIndex={-1}
+      className={\`td-key \${size}\`}
+      data-m="key"
+      data-on={down.includes(key) || undefined}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        takeOver();
+        if (key === 'Enter') {
+          tap(key);
+          send();
+        } else press(key);
+      }}
+      onPointerUp={() => lift(key)}
+      onPointerLeave={() => lift(key)}
+    >
+      {name}
+    </button>
+  );
+  return (
+    <section
+      id={anchor}
+      ref={root}
+      className={\`typing-deck \${className}\`}
+      data-theme={theme}
+      aria-label={label}
+      style={{ '--m-accent-prop': accent }}
+    >
+      <div data-panel="">
+        <form
+          className="td-screen"
+          data-m="well"
+          onSubmit={(e) => {
+            e.preventDefault();
+            send();
+          }}
+        >
+          <label htmlFor={id}>{label}</label>
+          <textarea
+            ref={field}
+            id={id}
+            rows={2}
+            value={value}
+            placeholder={own === null ? '' : placeholder}
+            spellCheck={false}
+            onFocus={takeOver}
+            onChange={(e) => setOwn(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return;
+              const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+              if (!e.repeat && (key.length === 1 || key === 'Enter' || key === 'Backspace')) tap(key);
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                send();
+              }
+            }}
+            onKeyUp={(e) => lift(e.key.length === 1 ? e.key.toUpperCase() : e.key)}
+            onBlur={() => setDown([])}
+          />
+          <div className="td-foot">
+            <p role={own === null ? undefined : 'status'}>{sent && <span key={sent}>Sent: {sent}</span>}</p>
+            {showCount && (
+              <span className="td-count">
+                Keys <MechDrum text={String(count).padStart(4, '0')} />
+              </span>
+            )}
+          </div>
+        </form>
+        <div className="td-deck" aria-hidden="true">
+          {LAYOUTS[layout].map((row, i) => (
+            <div key={row} className="td-row">
+              {i === 2 && <span className="td-gap" />}
+              {Array.from(row).map((key) => cap(key))}
+              {i === 2 && cap('Backspace', 'Del', 'td-wide')}
+            </div>
+          ))}
+          <div className="td-row">
+            {cap(',')}
+            {cap(' ', '', 'td-space')}
+            {cap('.')}
+            {cap('Enter', sendLabel, 'td-send')}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+`;export{e as default};

@@ -40,7 +40,7 @@ import SplitFlap from './SplitFlap';
 | interval | number | 3200 | Ms a word stays after its tiles land. |
 | stepMs | number | 60 | Ms per flip of a tile. |
 | length | number | 0 | Number of tiles. 0 fits the longest word. |
-| tileColor | string | '#1B1B18' | Tile colour. |
-| textColor | string | '#ECE8DF' | Letter colour. |
+| tileColor | string | '#1b1b1f' | Tile colour. |
+| textColor | string | '#f4f4f5' | Letter colour. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

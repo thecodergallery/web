@@ -52,7 +52,7 @@ import WaitlistHero from './WaitlistHero';
 | accent2 | string | from preset | Second colour: rim light, highlights and the glow behind the cloud. |
 | background | string | from preset | Background colour. --cg-bg overrides the preset, this prop overrides both. |
 | eyebrow | string | 'Sample waitlist' | Small line above the headline. |
-| title | string | 'Get in early.' | The headline (h1). |
+| title | string | 'Get in before the doors open.' | The headline (h1). |
 | text | string | — | The paragraph under the headline. |
 | points | string[] | three promises | Short lines under the form. [] hides them. |
 | label | string | 'Email address' | Visible label of the email field. |
@@ -78,5 +78,6 @@ import WaitlistHero from './WaitlistHero';
 | theme | 'dark' \| 'light' | from preset | Colour theme. Ink starts light, the others dark. |
 | accent | string | from preset | Particle and button colour. --cg-accent overrides the preset, this prop overrides both. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
-| decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |
+| decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |

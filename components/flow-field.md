@@ -48,4 +48,3 @@ import FlowField from './FlowField';
 | children | ReactNode | — | Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone. |
 | className | string | '' | Extra classes for size, font and colour. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
-| decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |

@@ -35,7 +35,8 @@ import ZoomReveal from './ZoomReveal';
 | right | string | 'closer.' | Word to the right of the window. |
 | length | number | 2.5 | Screens of scrolling the scene takes. |
 | startScale | number | 0.28 | 0–1. Size of the window at the start. |
-| radius | number | 24 | Corner radius at the start, in px. |
+| radius | number | 16 | Corner radius at the start, in px. |
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

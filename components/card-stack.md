@@ -46,4 +46,5 @@ import CardStack from './CardStack';
 | visible | number | 3 | How many cards show in the stack. |
 | threshold | number | 90 | Px of drag that throws the top card. A click or Enter throws it too. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

@@ -32,8 +32,9 @@ import LensBars from './LensBars';
 | values | number[] | 365 sample days | Nonnegative values in daily order. |
 | startDate | string | 2025-01-01 | First date in YYYY-MM-DD format. |
 | title | string | Signups | Chart title. |
-| accent | string | #7397e8 | Bar color. |
+| accent | string | #FF5A1F | Bar color. |
 | strength | number | 9 | Lens magnification. Set to 1 for a flat view. |
 | height | number | 184 | Plot height in pixels. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |

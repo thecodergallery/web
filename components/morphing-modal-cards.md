@@ -29,7 +29,7 @@ import MorphingModalCards from './MorphingModalCards';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | items | ModalCard[] | Three prints | Each card takes a title, image URL, label and description. The description accepts React content. |
-| radius | number | 22 | Corner radius in pixels. |
+| radius | number | 16 | Corner radius in pixels. |
 | blur | number | 10 | Backdrop blur in pixels. |
 | duration | number | 460 | Animation time in milliseconds. Respects reduced motion. |
 | className | string | '' | Extra classes for size, font and colour. |

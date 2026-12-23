@@ -1,0 +1,123 @@
+var e=`import { useEffect, useRef } from 'react';
+import './FollowCursor.css';
+
+const TARGETS = '[data-cursor], a, button, [role="button"], input, textarea, select, label';
+
+/**
+ * FollowCursor — a custom cursor for one area of your page: a dot that
+ * sticks to the pointer and a ring that trails behind it. The ring grows
+ * over links and buttons, and shows a label over anything with a
+ * data-cursor="View" attribute. Mouse only; touch keeps the normal
+ * behaviour. Zero dependencies.
+ */
+/** @param {Record<string, any>} props */
+export default function FollowCursor({
+  children,
+  color = '#FF5A1F',
+  labelColor = '#101011', // text inside the ring when it shows a label
+  size = 34, // ring diameter in px
+  dotSize = 6, // px
+  smoothing = 0.18, // 0–1, lower trails further behind
+  hoverScale = 1.8,
+  blend = false, // mix-blend-mode: difference, inverts what's under it
+  hideCursor = true,
+  id,
+  className = '',
+}) {
+  const wrapRef = useRef(null);
+  const ringRef = useRef(null);
+  const dotRef = useRef(null);
+  const labelRef = useRef(null);
+  const opts = useRef({});
+  useEffect(() => {
+    opts.current = { smoothing, hoverScale };
+  });
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const ring = ringRef.current;
+    const dot = dotRef.current;
+    const label = labelRef.current;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const target = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0, s: 1 };
+    let scale = 1;
+    let raf = 0;
+
+    const render = () => {
+      ring.style.transform = \`translate3d(\${pos.x}px, \${pos.y}px, 0) translate(-50%, -50%) scale(\${pos.s})\`;
+      dot.style.transform = \`translate3d(\${target.x}px, \${target.y}px, 0) translate(-50%, -50%)\`;
+    };
+    const tick = () => {
+      const k = still ? 1 : opts.current.smoothing;
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
+      pos.s += (scale - pos.s) * (still ? 1 : 0.2);
+      render();
+      const done = Math.abs(target.x - pos.x) < 0.1 && Math.abs(target.y - pos.y) < 0.1 && Math.abs(scale - pos.s) < 0.005;
+      raf = done ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = wrap.getBoundingClientRect();
+      target.x = e.clientX - r.left;
+      target.y = e.clientY - r.top;
+      if (!wrap.hasAttribute('data-active')) {
+        // first move: jump straight to the pointer instead of flying in from a corner
+        pos.x = target.x;
+        pos.y = target.y;
+        wrap.setAttribute('data-active', '');
+      }
+      const found = e.target instanceof Element ? e.target.closest(TARGETS) : null;
+      const hit = found && wrap.contains(found) ? found : null;
+      const text = hit ? hit.getAttribute('data-cursor') : null;
+      label.textContent = text || '';
+      wrap.toggleAttribute('data-hover', Boolean(hit));
+      wrap.toggleAttribute('data-label', Boolean(text));
+      scale = hit ? (text ? opts.current.hoverScale * 1.6 : opts.current.hoverScale) : 1;
+      kick();
+    };
+    const onLeave = () => wrap.removeAttribute('data-active');
+    const onDown = () => {
+      scale *= 0.8;
+      kick();
+    };
+    const onUp = () => {
+      scale /= 0.8;
+      kick();
+    };
+
+    wrap.addEventListener('pointermove', onMove);
+    wrap.addEventListener('pointerleave', onLeave);
+    wrap.addEventListener('pointerdown', onDown);
+    wrap.addEventListener('pointerup', onUp);
+    return () => {
+      cancelAnimationFrame(raf);
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
+      wrap.removeEventListener('pointerdown', onDown);
+      wrap.removeEventListener('pointerup', onUp);
+    };
+  }, []);
+
+  return (
+    <div id={id}
+      ref={wrapRef}
+      className={\`follow-cursor \${className}\`}
+      data-blend={blend ? '' : undefined}
+      data-hide={hideCursor ? '' : undefined}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--fc-color': \`var(--cg-accent, \${color})\`, '--fc-label': \`var(--cg-bg, \${labelColor})\`, '--fc-size': \`\${size}px\`, '--fc-dot': \`\${dotSize}px\` }}
+    >
+      {children}
+      <div ref={ringRef} className="follow-cursor__ring" aria-hidden="true">
+        <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={labelRef} className="follow-cursor__label" />
+      </div>
+      <div ref={dotRef} className="follow-cursor__dot" aria-hidden="true" />
+    </div>
+  );
+}
+`;export{e as default};

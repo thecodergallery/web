@@ -38,5 +38,6 @@ const items = [
 | magnification | number | 78 | Icon size at the cursor in px. |
 | distance | number | 140 | How far the swell reaches in px. |
 | className | string | '' | Extra classes for size, font and colour. |
+| id | string | — | Anchor for links such as #pricing. |
 | CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
-| decoration | 'default' \| 'none' | 'default' | Hide decorative background gradients with none. |
+| decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
