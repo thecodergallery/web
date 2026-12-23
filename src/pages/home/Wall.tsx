@@ -31,7 +31,7 @@ export function Wall() {
   return (
     <section ref={wall} className="hm-wall" aria-labelledby="wall-title">
       <div ref={head} className="gallery-width hm-head hm-reveal">
-        <h2 id="wall-title" className="hm-title">{registry.length} pieces. <span className="hm-quiet">None of them look the same.</span></h2>
+        <h2 id="wall-title" className="hm-title">{registry.length} pieces. <span className="hm-quiet">All one system.</span></h2>
         <Link to="/components" className="alt-action">Browse all <ArrowRight size={16} className="hm-arrow" /></Link>
       </div>
       <div className="hm-wall-stage">
