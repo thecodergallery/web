@@ -23,7 +23,7 @@ function PreviewContent({ item, zoom }: { item: RegistryItem; zoom: number }) {
   }, [item.section]);
   const inv = `${100 / scale}%`;
   return (
-    <div className="absolute inset-0" ref={stage}>
+    <div className="absolute inset-0" ref={stage} data-tone={item.transparentPreview ? String(toned(item).theme ?? '') || undefined : undefined}>
       <div
         className={`absolute left-0 top-0 origin-top-left ${item.fullBleed ? '' : 'flex items-center justify-center'}`}
         style={{ width: inv, height: inv, transform: `scale(${scale})` }}

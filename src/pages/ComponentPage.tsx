@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
 import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
@@ -90,6 +90,58 @@ function CodeBlock({ code }: { code: string }) {
       <div className="absolute right-3 top-3">
         <CopyButton text={code} className="grid h-8 w-8 place-items-center rounded-md bg-white/10 text-white/80 transition hover:bg-white/20" />
       </div>
+    </div>
+  );
+}
+
+const DEVICE_WIDTH = { desktop: 1080, tablet: 820, phone: 390 };
+
+/** Shows a page section at its real desktop or tablet width, scaled down to fit beside the settings.
+ *  On small screens (and when there is room) nothing is scaled. */
+function SectionStage({ device, children }: { device: Device; children: ReactNode }) {
+  const row = useRef<HTMLDivElement>(null);
+  const [room, setRoom] = useState(0);
+  useEffect(() => {
+    const watch = new ResizeObserver(([entry]) => setRoom(entry.contentRect.width));
+    watch.observe(row.current!);
+    return () => watch.disconnect();
+  }, []);
+  const width = DEVICE_WIDTH[device];
+  const scale = room >= 480 && room < width ? room / width : 1;
+  const inset = device === 'desktop' ? 0 : 32;
+  return (
+    <div ref={row} className="lib-device-row">
+      <div
+        className={`lib-device is-${device}`}
+        style={scale < 1 ? { width, maxWidth: 'none', height: `calc((100% - ${inset}px) / ${scale})`, transform: `scale(${scale})` } : undefined}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Holds a single component. One that is taller than the preview is scaled to fit instead of being cut off. */
+function PieceStage({ centered, children }: { centered: boolean; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const stage = box.current!.parentElement!;
+    const piece = box.current!.firstElementChild;
+    if (!centered || !(piece instanceof HTMLElement)) return;
+    const watch = new ResizeObserver(() => setScale(Math.min(1, stage.clientHeight / (piece.offsetHeight + 24))));
+    watch.observe(stage);
+    watch.observe(piece);
+    return () => watch.disconnect();
+  }, [centered]);
+  const fit = centered && scale < 0.99 && scale > 0.5;
+  return (
+    <div
+      ref={box}
+      className={`lib-device-fill ${centered ? 'flex items-center justify-center p-6' : ''}`}
+      style={fit ? { inset: '0 auto auto 0', width: `${100 / scale}%`, height: `${100 / scale}%`, transform: `scale(${scale})`, transformOrigin: '0 0' } : undefined}
+    >
+      {children}
     </div>
   );
 }
@@ -209,7 +261,7 @@ function ComponentDetail({ slug }: { slug: string }) {
           ))}
         </div>
       )}
-      <div className={`mt-5 grid gap-x-8 gap-y-5 ${item.section ? 'sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4' : 'sm:grid-cols-2 xl:grid-cols-1'}`}>
+      <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-1">
         <ControlField c={{ prop: 'sharedPalette', type: 'toggle', label: 'Preview page palette' }} value={sharedPalette} onChange={(v) => setSharedPalette(Boolean(v))} />
         {item.controls.map((c) => (
           <ControlField key={c.prop} c={c} value={values[c.prop]} onChange={(v) => setValues((s: Record<string, unknown>) => (c.prop === 'preset' && presetValues(v) ? { ...s, ...presetValues(v) } : { ...s, [c.prop]: v }))} />
@@ -293,8 +345,8 @@ function ComponentDetail({ slug }: { slug: string }) {
       </div>
 
       {tab === 'preview' ? (
-        <div className={`lib-work ${item.section ? 'is-section' : ''}`}>
-          <div data-transparent-preview={item.transparentPreview || undefined} className={`lib-frame ${full ? 'is-full' : ''}`}>
+        <div className="lib-work">
+          <div data-transparent-preview={item.transparentPreview || undefined} data-tone={item.transparentPreview ? String(values.theme ?? '') || undefined : undefined} className={`lib-frame ${full ? 'is-full' : ''}`}>
             {full && (
               <div className="lib-full-bar">
                 <span className="truncate font-medium">{item.name}</span>
@@ -304,17 +356,11 @@ function ComponentDetail({ slug }: { slug: string }) {
                 </span>
               </div>
             )}
-            <div data-cg-palette={sharedPalette || undefined} className={`lib-stage ${item.section ? 'is-section' : ''}`}>
+            <div data-cg-palette={sharedPalette || undefined} className="lib-stage">
               {item.section ? (
-                <div className="lib-device-row">
-                  <div key={run + ':' + sharedPalette} className={`lib-device is-${device}`}>
-                    {item.preview(values)}
-                  </div>
-                </div>
+                <SectionStage key={run + ':' + sharedPalette} device={device}>{item.preview(values)}</SectionStage>
               ) : (
-                <div key={run + ':' + sharedPalette} className={`lib-device-fill ${item.fullBleed ? '' : 'flex items-center justify-center p-6'}`}>
-                  {item.preview(values)}
-                </div>
+                <PieceStage key={run + ':' + sharedPalette} centered={!item.fullBleed}>{item.preview(values)}</PieceStage>
               )}
             </div>
           </div>
