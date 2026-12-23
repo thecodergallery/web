@@ -118,6 +118,16 @@ export function SiteNav() {
       </Link>
     ),
   );
+  // Slides one highlight under the link you point at.
+  const slide = (e: { currentTarget: HTMLElement; target: EventTarget }) => {
+    const a = (e.target as Element).closest('a');
+    if (!a) return;
+    const box = e.currentTarget.style;
+    box.setProperty('--x', `${a.offsetLeft}px`);
+    box.setProperty('--w', `${a.offsetWidth}px`);
+    box.setProperty('--on', '1');
+  };
+  const rest = (e: { currentTarget: HTMLElement }) => e.currentTarget.style.setProperty('--on', '0');
   return (
     <header
       className="gallery-header"
@@ -133,7 +143,7 @@ export function SiteNav() {
         }}
       >
         <Logo />
-        <div className="gallery-links">{links}</div>
+        <div className="gallery-links" onPointerOver={slide} onFocus={slide} onPointerLeave={rest} onBlur={rest}>{links}</div>
         <div className="nav-tools">
           <QuickSearch />
           <GitHubStars className="nav-star" />

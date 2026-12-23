@@ -48,13 +48,11 @@
   background: hsl(var(--raised));
   color: hsl(var(--foreground));
   border: 1px solid hsl(var(--border));
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .blog-content :is(.cg-tldr, .callout, .cg-impact) { margin-block: 1.75rem; padding: 1.25rem 1.5rem; }
 .blog-content :is(.cg-tldr, .callout, .cg-impact, .cg-bar) {
-  border-inline-start: 3px solid;
-  border-image: linear-gradient(115deg, hsl(var(--grad-from)), hsl(var(--grad-to))) 1;
-  border-block-color: hsl(var(--border));
+  border-inline-start: 3px solid var(--h-blue);
 }
 .blog-content :is(.cg-tldr, .callout, .cg-impact, .cg-bar, .cg-card, .compare > div, .cg-pair > div, .cg-vitals > div, .cg-card-cta, .cta) p { color: hsl(var(--fg-2)); }
 .blog-content .cg-tldr > .t { display: block; color: hsl(var(--foreground)); font-size: .875rem; }
@@ -76,8 +74,8 @@
 .blog-content :is(.cg-btn, .wp-block-button__link, .cg-num) {
   display: inline-flex; justify-content: center; align-items: center;
   border-radius: 999px;
-  background-image: linear-gradient(115deg, hsl(var(--grad-from)), hsl(var(--grad-to)));
-  color: hsl(var(--primary-foreground)); font-size: .875rem; font-weight: 600;
+  background: var(--h-blue);
+  color: #fff; font-size: .875rem; font-weight: 600;
 }
 .blog-content :is(.cg-btn, .wp-block-button__link) { padding: .75rem 1.125rem; text-decoration: none; text-align: center; }
 .blog-content :is(.cg-btn, .wp-block-button__link):hover { filter: brightness(1.04); }

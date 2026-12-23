@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Bot, Check, MessageSquareText, Plug, Terminal } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { PageHeader } from '@/components/site/PageHeader';
-import { Reveal } from '@/components/site/Reveal';
+import { AskDemo } from './AskDemo';
 import { registry } from '@/registry';
 import { agentSetup, MCP_URL } from '@/lib/agentSetup';
 import { aiFaq } from '@/lib/aiFaq';
@@ -116,29 +116,15 @@ function tint(code: string): ReactNode[] {
 
 function Snippet({ code, label, prompt = false }: { code: string; label: string; prompt?: boolean }) {
   return (
-    <div className="code-h overflow-hidden">
+    <div className="code-h code-card">
       <div className="flex items-center justify-between gap-3 border-b border-[rgb(236_232_223_/_0.1)] py-2 pl-4 pr-2">
-        <span className="text-[11px] uppercase tracking-[0.12em] text-[#8A867C]">{label}</span>
+        <span className="text-[13px] text-[#9a9aa2]">{label}</span>
         <CopyButton text={code} className="copy-h" />
       </div>
       <pre className="overflow-x-auto px-4 py-3.5">
         <code>{tint(prompt ? `$ ${code}` : code)}</code>
       </pre>
     </div>
-  );
-}
-
-function Step({ n, title, children, i = 0 }: { n: string; title: ReactNode; children: ReactNode; i?: number }) {
-  return (
-    <Reveal i={i}>
-      <section className="rule-2 grid gap-6 pt-10 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-12">
-        <div>
-          <span className="serif-num text-4xl">{n}</span>
-          <h2 className="mt-3 text-2xl font-medium tracking-tight">{title}</h2>
-        </div>
-        <div className="min-w-0">{children}</div>
-      </section>
-    </Reveal>
   );
 }
 
@@ -151,148 +137,78 @@ export default function UseWithAI() {
   const [params] = useSearchParams();
   const [client, setClient] = useState(() => CLIENTS.find((x) => x.id === params.get('editor'))?.id ?? CLIENTS[0].id);
 
+  const at = CLIENTS.findIndex((x) => x.id === client);
   return (
-    <div className="container pb-16 pt-32 sm:pt-40">
-      <PageHeader
-        eyebrow="Use with AI"
-        aside="MCP server · Free · No API key"
-        title={
-          <>
-            Ask your AI for <em>a template.</em>
-          </>
-        }
-        lede={`Connect your AI editor to the CoderGallery MCP server with one link. It can then search all ${registry.length} components, read their props and install the one you describe, straight into your project.`}
-      >
-        <Reveal i={3}>
-          <div className="code-h mt-10 flex max-w-2xl items-center justify-between gap-3 py-2 pl-5 pr-2">
-            <span className="flex min-w-0 items-center gap-3">
-              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: 'var(--h-accent)' }} aria-hidden="true" />
-              <code className="truncate text-[14px] text-[#ECE8DF]">{MCP_URL}</code>
-            </span>
-            <CopyButton text={MCP_URL} label="Copy link" className="copy-h !inline-flex !w-auto shrink-0 items-center gap-2 whitespace-nowrap px-3 text-[12.5px]" />
+    <div className="container pg">
+      <div className="ai-top">
+        <PageHeader
+          title="Give your AI"
+          quiet="better components."
+          lede={`Connect your editor to the free CoderGallery MCP server. It can then search all ${registry.length} components, read their props and add the one you describe to your project.`}
+        >
+          <div className="hm-command ai-link">
+            <code>{MCP_URL}</code>
+            <CopyButton text={MCP_URL} label="Copy link" className="main-action is-small" />
           </div>
-        </Reveal>
-        <Reveal i={4}>
-          <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
-            {['Free, with no account or key', 'One link for every editor', 'Always has the newest components'].map((t) => (
-              <li key={t} className="flex items-center gap-2.5">
-                <Check size={16} style={{ color: 'var(--h-accent)' }} />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </PageHeader>
+          <p className="muted mt-4 text-[15px]">No account and no API key. New components show up by themselves.</p>
+        </PageHeader>
+        <AskDemo />
+      </div>
 
-      <div className="mt-20 space-y-16">
-        <Step n="01" title={<>Connect your AI editor</>}>
-          <p className="muted max-w-xl leading-relaxed">Pick your editor. It takes one command or one small file.</p>
-          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="AI editor">
+      <section className="pg-block" aria-labelledby="setup-title">
+        <h2 id="setup-title" className="hm-title">Pick your editor. <span className="hm-quiet">One command or one small file.</span></h2>
+        <div className="ai-setup">
+          <div className="ai-tabs" role="tablist" aria-label="AI editor" style={{ ['--at' as string]: at }}>
             {CLIENTS.map((x) => (
-              <button key={x.id} role="tab" aria-selected={client === x.id} onClick={() => setClient(x.id)} className="tab-h">
-                {x.name}
-              </button>
+              <button key={x.id} role="tab" aria-selected={client === x.id} onClick={() => setClient(x.id)}>{x.name}</button>
             ))}
           </div>
           {/* All panels stay in the page, so search engines and AI tools can read every setup. */}
           {CLIENTS.map((c) => (
-            <div key={c.id} hidden={client !== c.id} className="mt-6 max-w-2xl space-y-4" role="tabpanel" aria-label={c.name}>
+            <div key={c.id} hidden={client !== c.id} className="ai-panel" role="tabpanel" aria-label={c.name}>
               {c.command && <Snippet code={c.command} label="Run in your terminal" prompt />}
               {c.config && <Snippet code={c.config} label={c.command ? `Or add to ${c.file}` : c.file ?? 'Config'} />}
-              {c.steps && (
-                <ol className="panel-h divide-y divide-[color:var(--h-line)]">
-                  {c.steps.map((step, i) => (
-                    <li key={i} className="flex gap-4 px-5 py-4 text-[15px] leading-relaxed">
-                      <span className="serif-num w-5 shrink-0 text-xl leading-none">{i + 1}</span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-              {c.after && (
-                <p className="flex gap-3 pt-1 text-[15px] leading-relaxed">
-                  <Plug size={17} className="mt-1 shrink-0" style={{ color: 'var(--h-accent)' }} />
-                  <span>{c.after}</span>
-                </p>
-              )}
-            </div>
-          ))}
-        </Step>
-
-        <Step n="02" title={<>Ask for what you want</>} i={1}>
-          <p className="muted max-w-xl leading-relaxed">Describe the section in plain words, or name the component. Copy one of these to try it.</p>
-          <ul className="mt-6 max-w-2xl">
-            {PROMPTS.map((p) => (
-              <li key={p} className="rule flex items-center justify-between gap-4 py-4 last:border-b last:border-[color:var(--h-line)]">
-                <span className="flex items-start gap-3 text-[15.5px]">
-                  <MessageSquareText size={17} className="muted mt-[3px] shrink-0" />
-                  {p}
-                </span>
-                <CopyButton text={p} className="exh-btn shrink-0" />
-              </li>
-            ))}
-          </ul>
-          <div className="panel-h mt-8 max-w-2xl p-6">
-            <span className="meta">What your AI can do</span>
-            <dl className="mt-5 space-y-3">
-              {TOOLS.map(([name, what]) => (
-                <div key={name} className="grid gap-1 sm:grid-cols-[13rem_1fr] sm:gap-4">
-                  <dt className="font-mono text-[13px]">{name}</dt>
-                  <dd className="muted text-[14.5px]">{what}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="muted mt-5 border-t border-[color:var(--h-line)] pt-4 text-[14.5px] leading-relaxed">
-              It picks JavaScript or TypeScript, plain CSS or Tailwind to match your project. Every component has zero dependencies besides React.
-            </p>
-          </div>
-        </Step>
-      </div>
-
-      <div className="mt-24 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Reveal>
-          <div className="panel-h flex h-full flex-col p-8">
-            <span className="flex items-center justify-between">
-              <span className="meta">Already use shadcn?</span>
-              <Terminal size={18} className="muted" />
-            </span>
-            <h3 className="mt-5 text-xl font-medium tracking-tight">Add CoderGallery as a registry</h3>
-            <p className="muted mt-2 text-[15px] leading-relaxed">
-              Add this to <code className="ic">components.json</code> and any component is one short command away. It also works with the shadcn MCP server.
-            </p>
-            <div className="mt-auto space-y-3 pt-6">
-              <Snippet code={COMPONENTS_JSON} label="components.json" />
-              <Snippet code={`npx shadcn@latest add @codergallery/${example.slug}`} label="Terminal" prompt />
-            </div>
-          </div>
-        </Reveal>
-        <Reveal i={1}>
-          <div className="panel-h flex h-full flex-col p-8">
-            <span className="flex items-center justify-between">
-              <span className="meta">Bolt, v0 or ChatGPT?</span>
-              <Bot size={18} className="muted" />
-            </span>
-            <h3 className="mt-5 text-xl font-medium tracking-tight">Paste a ready-made prompt</h3>
-            <p className="muted mt-2 text-[15px] leading-relaxed">
-              No MCP in your tool? Every component page has a <b>Copy prompt for AI</b> button with the full source inside, so you can paste it straight into the chat.
-            </p>
-            <Link to="/components" className="h-link mt-auto self-start pt-6">
-              Browse the components <ArrowRight size={15} className="h-arrow" />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-
-      <Reveal>
-        <div className="rule-2 mt-24 grid gap-10 pt-10 md:grid-cols-3">
-          {aiFaq.map(([q, a]) => (
-            <div key={q}>
-              <h3 className="font-medium">{q}</h3>
-              <p className="muted mt-2 text-[15px] leading-relaxed">{a}</p>
+              {c.steps && <ol>{c.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
+              {c.after && <p>{c.after}</p>}
             </div>
           ))}
         </div>
-      </Reveal>
+      </section>
+
+      <section className="pg-block" aria-labelledby="tools-title">
+        <h2 id="tools-title" className="hm-title">What it can do <span className="hm-quiet">once it's connected.</span></h2>
+        <dl className="ai-tools">
+          {TOOLS.map(([name, what]) => <div key={name}><dt>{what}</dt><dd>{name}</dd></div>)}
+        </dl>
+        <div className="ai-prompts">
+          <p>Copy one to try it:</p>
+          {PROMPTS.map((p) => <CopyButton key={p} text={p} label={p} className="alt-action" />)}
+        </div>
+      </section>
+
+      <section className="pg-block" aria-labelledby="other-title">
+        <h2 id="other-title" className="hm-title">No MCP? <span className="hm-quiet">Two other ways in.</span></h2>
+        <div className="ai-other">
+          <div>
+            <h3>Use it as a shadcn registry</h3>
+            <p className="muted">Add this to <code className="ic">components.json</code> and any component is one short command away. It also works with the shadcn MCP server.</p>
+            <Snippet code={COMPONENTS_JSON} label="components.json" />
+            <Snippet code={`npx shadcn@latest add @codergallery/${example.slug}`} label="Terminal" prompt />
+          </div>
+          <div>
+            <h3>Paste a ready-made prompt</h3>
+            <p className="muted">For Bolt, v0 or ChatGPT: every component page has a <b>Copy for AI</b> button with the full source inside. Paste it straight into the chat.</p>
+            <Link to="/components" className="alt-action">Browse components <ArrowRight size={16} className="hm-arrow" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="pg-block hm-faq" aria-labelledby="ai-faq">
+        <h2 id="ai-faq" className="hm-title">Good to know. <span className="hm-quiet">Before you connect.</span></h2>
+        <div>
+          {aiFaq.map(([q, a]) => <details key={q}><summary>{q} <Plus size={20} /></summary><p>{a}</p></details>)}
+        </div>
+      </section>
     </div>
   );
 }

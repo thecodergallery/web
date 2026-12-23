@@ -11,16 +11,16 @@ export function Quiz({ questions, ts }: { questions: QuizQuestion[]; ts: boolean
   const right = questions.filter((q, i) => picked[i] === q.answer).length;
 
   return (
-    <section className="panel-h mt-14 p-6 sm:p-8" aria-labelledby="quiz-title">
+    <section className="quiz" aria-labelledby="quiz-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="quiz-title" className="text-2xl font-medium tracking-tight">Quick <span className="serif-num">check.</span></h2>
+        <h2 id="quiz-title" >Quick check</h2>
         {answered > 0 && (
           <button onClick={() => setPicked({})} className="inline-flex items-center gap-1.5 text-sm text-fg-2 hover:text-foreground">
             <RotateCcw size={14} /> Reset
           </button>
         )}
       </div>
-      <p className="meta mt-2">
+      <p className="muted mt-1">
         {answered === questions.length ? `You got ${right} of ${questions.length}.` : `${questions.length} questions. Pick an answer to see why.`}
       </p>
       <ol className="mt-6 space-y-8">
@@ -30,7 +30,7 @@ export function Quiz({ questions, ts }: { questions: QuizQuestion[]; ts: boolean
           return (
             <li key={qi}>
               <p className="font-medium">
-                <span className="serif-num mr-2 text-lg">{qi + 1}.</span>
+                
                 {q.question}
               </p>
               {q.code && (
@@ -47,7 +47,7 @@ export function Quiz({ questions, ts }: { questions: QuizQuestion[]; ts: boolean
                       key={oi}
                       disabled={shown}
                       onClick={() => setPicked((p) => ({ ...p, [qi]: oi }))}
-                      className={`flex items-center justify-between gap-2 rounded-md border border-line-strong px-4 py-3 text-left text-[15px] transition enabled:hover:border-[color:var(--h-ink)] ${state}`}
+                      className={`quiz-option ${state}`}
                     >
                       <span>{o}</span>
                       {shown && isRight && <Check size={16} className="text-success" />}
@@ -56,7 +56,7 @@ export function Quiz({ questions, ts }: { questions: QuizQuestion[]; ts: boolean
                   );
                 })}
               </div>
-              {shown && <p className="muted mt-3 rounded-md bg-[color:var(--h-sunk)] px-4 py-3 text-sm">{q.explanation}</p>}
+              {shown && <p className="muted mt-3 rounded-[14px] bg-[color:var(--h-sunk)] px-4 py-3 text-sm">{q.explanation}</p>}
             </li>
           );
         })}

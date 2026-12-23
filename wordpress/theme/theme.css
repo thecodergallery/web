@@ -1,11 +1,30 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
-/* Theme stylesheet entry: the main site's design system + blog post styles. Compiled by scripts/build-wp-theme.mjs. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap");
+/* Theme stylesheet entry: the main site's tokens, shared system and page styles + blog post styles.
+   Compiled by scripts/build-wp-theme.mjs. Header, buttons, headings and rows come from src/system.css and src/pages/inner.css,
+   so the blog changes together with the site. */
 @import "../../src/index.css";
+@import "../../src/system.css";
+@import "../../src/pages/inner.css";
 @import "./blog-content.css";
 
 @layer components {
   .dark .icon-moon, html:not(.dark) .icon-sun { display: none; }
-  .blog-content pre { padding: 1.1rem 1.25rem; }
+  .blog-content pre { padding: 1.1rem 1.25rem; border-radius: 18px; }
   .blog-content :where(h2, h3) { scroll-margin-top: 6rem; }
   .blog-content > :first-child { margin-top: 0; }
 }
+.cg-post { max-width: 760px; margin-inline: auto; }
+.cg-post .hm-title { max-width: none; margin-top: 18px; }
+.cg-post-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: var(--h-muted); }
+.cg-post-meta a { color: var(--h-ink); font-weight: 500; }
+.cg-post-image { margin-top: 36px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--h-line); }
+.cg-post .blog-content.blog-content { max-width: none; margin-top: 36px; }
+.cg-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+.cg-cats .alt-action.is-on { background: var(--h-btn); color: var(--h-btn-fg); border-color: transparent; }
+.cg-follow { margin-top: 64px; padding: clamp(24px, 4vw, 44px); border-radius: var(--r-lg); background: var(--h-surface); border: 1px solid var(--h-line); }
+.cg-follow p { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.12; max-width: 22ch; }
+.cg-follow .hm-actions { margin-top: 24px; }
+.cg-pages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+.cg-pages .current { background: var(--h-btn); color: var(--h-btn-fg); border-color: transparent; }
+@media (min-width: 871px) { #cg-menu { display: none; } }
+#cg-menu[hidden] { display: none; }

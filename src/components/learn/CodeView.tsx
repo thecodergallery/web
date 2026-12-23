@@ -27,12 +27,12 @@ function highlight(code: string, ts: boolean): ReactNode[] {
 export function CodeView({ code, ts = false, label, actions }: { code: string; ts?: boolean; label?: string; actions?: ReactNode }) {
   const nodes = useMemo(() => highlight(code, ts), [code, ts]);
   return (
-    <div className="overflow-hidden rounded border border-line-subtle bg-code">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-white/45">{label ?? 'Code'}</span>
+    <div className="code-card">
+      <div className="code-card-bar">
+        <span>{label ?? 'Code'}</span>
         <div className="flex items-center gap-2">
           {actions}
-          <CopyButton text={code} className="grid h-8 w-8 place-items-center rounded-md bg-white/10 text-white/80 transition hover:bg-white/20" />
+          <CopyButton text={code} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20" />
         </div>
       </div>
       <pre className="code-block hl max-h-[560px] overflow-auto p-5">

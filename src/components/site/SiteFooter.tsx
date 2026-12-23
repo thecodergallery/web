@@ -28,7 +28,7 @@ export function SiteFooter() {
     },
   ];
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-[color:var(--h-line-2)]">
+    <footer className="relative mt-24 overflow-hidden border-t border-[color:var(--h-line)]">
       <div className="container grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo />
@@ -61,8 +61,8 @@ export function SiteFooter() {
         <span>© {year} CoderGallery. Components are free to use in personal and commercial projects.</span>
         <span>Built by Saifullah Khan</span>
       </div>
-      <div className="pointer-events-none select-none overflow-hidden px-4 pb-2" aria-hidden="true">
-        <div className="wordmark-outline">CoderGallery</div>
+      <div className="foot-word" aria-hidden="true">
+        {[...'CoderGallery'].map((letter, i) => <span key={i}>{letter}</span>)}
       </div>
     </footer>
   );
