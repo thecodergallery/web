@@ -1,6 +1,6 @@
 # CoderGallery MCP server
 
-The CoderGallery MCP server is a free server that lets AI coding tools search 131 React components, sections and templates, read their props and install them into a project.
+The CoderGallery MCP server is a free server that lets AI coding tools search 142 React components, sections and templates, read their props and install them into a project.
 
 ## Connect the MCP server
 
@@ -51,7 +51,7 @@ Open Connectors, press Add custom, choose MCP server, paste the server link and 
 
 ### What is the CoderGallery MCP server?
 
-It is a free server that lets AI coding tools search 131 CoderGallery React components, sections and templates, read their props, and install them into your project.
+It is a free server that lets AI coding tools search 142 CoderGallery React components, sections and templates, read their props, and install them into your project.
 
 ### Which AI tools can use it?
 

@@ -4,6 +4,952 @@
   "homepage": "https://codergallery.com",
   "items": [
     {
+      "name": "relay-board",
+      "type": "registry:component",
+      "title": "Relay Board",
+      "description": "A lead sends signals down grooves in a board. Each agent it reaches drops in and switches on its tools, and you can hold the signal on any of them.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/relay-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RelayBoard/RelayBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/RelayBoard/RelayBoard.jsx"
+        },
+        {
+          "path": "registry/components/RelayBoard/RelayBoard.css",
+          "type": "registry:file",
+          "target": "@components/RelayBoard/RelayBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "relay-board-ts",
+      "type": "registry:component",
+      "title": "Relay Board (TypeScript + CSS)",
+      "description": "A lead sends signals down grooves in a board. Each agent it reaches drops in and switches on its tools, and you can hold the signal on any of them.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/relay-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RelayBoard/RelayBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/RelayBoard/RelayBoard.tsx"
+        },
+        {
+          "path": "registry/components/RelayBoard/RelayBoard.css",
+          "type": "registry:file",
+          "target": "@components/RelayBoard/RelayBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "relay-board-tw",
+      "type": "registry:component",
+      "title": "Relay Board (JavaScript + Tailwind CSS)",
+      "description": "A lead sends signals down grooves in a board. Each agent it reaches drops in and switches on its tools, and you can hold the signal on any of them.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/relay-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RelayBoard/RelayBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/RelayBoard/RelayBoard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "relay-board-ts-tw",
+      "type": "registry:component",
+      "title": "Relay Board (TypeScript + Tailwind CSS)",
+      "description": "A lead sends signals down grooves in a board. Each agent it reaches drops in and switches on its tools, and you can hold the signal on any of them.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/relay-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/RelayBoard/RelayBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/RelayBoard/RelayBoard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "patch-bay",
+      "type": "registry:component",
+      "title": "Patch Bay",
+      "description": "Integrations as a patch panel: tools plug into your product with cables. Press a tool and its plug pulls out; press again and it goes back in.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/patch-bay",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PatchBay/PatchBay.jsx",
+          "type": "registry:component",
+          "target": "@components/PatchBay/PatchBay.jsx"
+        },
+        {
+          "path": "registry/components/PatchBay/PatchBay.css",
+          "type": "registry:file",
+          "target": "@components/PatchBay/PatchBay.css"
+        }
+      ]
+    },
+    {
+      "name": "patch-bay-ts",
+      "type": "registry:component",
+      "title": "Patch Bay (TypeScript + CSS)",
+      "description": "Integrations as a patch panel: tools plug into your product with cables. Press a tool and its plug pulls out; press again and it goes back in.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/patch-bay",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PatchBay/PatchBay.tsx",
+          "type": "registry:component",
+          "target": "@components/PatchBay/PatchBay.tsx"
+        },
+        {
+          "path": "registry/components/PatchBay/PatchBay.css",
+          "type": "registry:file",
+          "target": "@components/PatchBay/PatchBay.css"
+        }
+      ]
+    },
+    {
+      "name": "patch-bay-tw",
+      "type": "registry:component",
+      "title": "Patch Bay (JavaScript + Tailwind CSS)",
+      "description": "Integrations as a patch panel: tools plug into your product with cables. Press a tool and its plug pulls out; press again and it goes back in.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/patch-bay",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PatchBay/PatchBay.jsx",
+          "type": "registry:component",
+          "target": "@components/PatchBay/PatchBay.jsx"
+        }
+      ]
+    },
+    {
+      "name": "patch-bay-ts-tw",
+      "type": "registry:component",
+      "title": "Patch Bay (TypeScript + Tailwind CSS)",
+      "description": "Integrations as a patch panel: tools plug into your product with cables. Press a tool and its plug pulls out; press again and it goes back in.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/patch-bay",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PatchBay/PatchBay.tsx",
+          "type": "registry:component",
+          "target": "@components/PatchBay/PatchBay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crew-dispatch",
+      "type": "registry:component",
+      "title": "Crew Dispatch",
+      "description": "One request goes in and a job ticket prints for everyone who will work on it. It types by itself, or visitors can send their own.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/crew-dispatch",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CrewDispatch/CrewDispatch.jsx",
+          "type": "registry:component",
+          "target": "@components/CrewDispatch/CrewDispatch.jsx"
+        },
+        {
+          "path": "registry/components/CrewDispatch/CrewDispatch.css",
+          "type": "registry:file",
+          "target": "@components/CrewDispatch/CrewDispatch.css"
+        }
+      ]
+    },
+    {
+      "name": "crew-dispatch-ts",
+      "type": "registry:component",
+      "title": "Crew Dispatch (TypeScript + CSS)",
+      "description": "One request goes in and a job ticket prints for everyone who will work on it. It types by itself, or visitors can send their own.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/crew-dispatch",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CrewDispatch/CrewDispatch.tsx",
+          "type": "registry:component",
+          "target": "@components/CrewDispatch/CrewDispatch.tsx"
+        },
+        {
+          "path": "registry/components/CrewDispatch/CrewDispatch.css",
+          "type": "registry:file",
+          "target": "@components/CrewDispatch/CrewDispatch.css"
+        }
+      ]
+    },
+    {
+      "name": "crew-dispatch-tw",
+      "type": "registry:component",
+      "title": "Crew Dispatch (JavaScript + Tailwind CSS)",
+      "description": "One request goes in and a job ticket prints for everyone who will work on it. It types by itself, or visitors can send their own.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/crew-dispatch",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CrewDispatch/CrewDispatch.jsx",
+          "type": "registry:component",
+          "target": "@components/CrewDispatch/CrewDispatch.jsx"
+        }
+      ]
+    },
+    {
+      "name": "crew-dispatch-ts-tw",
+      "type": "registry:component",
+      "title": "Crew Dispatch (TypeScript + Tailwind CSS)",
+      "description": "One request goes in and a job ticket prints for everyone who will work on it. It types by itself, or visitors can send their own.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/crew-dispatch",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CrewDispatch/CrewDispatch.tsx",
+          "type": "registry:component",
+          "target": "@components/CrewDispatch/CrewDispatch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-dial",
+      "type": "registry:component",
+      "title": "Model Dial",
+      "description": "A rotary switch for choosing an AI model. Turn the knob, press a name or use the arrow keys, and it clicks from stop to stop while the scores update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/model-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ModelDial/ModelDial.jsx",
+          "type": "registry:component",
+          "target": "@components/ModelDial/ModelDial.jsx"
+        },
+        {
+          "path": "registry/components/ModelDial/ModelDial.css",
+          "type": "registry:file",
+          "target": "@components/ModelDial/ModelDial.css"
+        }
+      ]
+    },
+    {
+      "name": "model-dial-ts",
+      "type": "registry:component",
+      "title": "Model Dial (TypeScript + CSS)",
+      "description": "A rotary switch for choosing an AI model. Turn the knob, press a name or use the arrow keys, and it clicks from stop to stop while the scores update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/model-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ModelDial/ModelDial.tsx",
+          "type": "registry:component",
+          "target": "@components/ModelDial/ModelDial.tsx"
+        },
+        {
+          "path": "registry/components/ModelDial/ModelDial.css",
+          "type": "registry:file",
+          "target": "@components/ModelDial/ModelDial.css"
+        }
+      ]
+    },
+    {
+      "name": "model-dial-tw",
+      "type": "registry:component",
+      "title": "Model Dial (JavaScript + Tailwind CSS)",
+      "description": "A rotary switch for choosing an AI model. Turn the knob, press a name or use the arrow keys, and it clicks from stop to stop while the scores update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/model-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ModelDial/ModelDial.jsx",
+          "type": "registry:component",
+          "target": "@components/ModelDial/ModelDial.jsx"
+        }
+      ]
+    },
+    {
+      "name": "model-dial-ts-tw",
+      "type": "registry:component",
+      "title": "Model Dial (TypeScript + Tailwind CSS)",
+      "description": "A rotary switch for choosing an AI model. Turn the knob, press a name or use the arrow keys, and it clicks from stop to stop while the scores update.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/model-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ModelDial/ModelDial.tsx",
+          "type": "registry:component",
+          "target": "@components/ModelDial/ModelDial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typing-deck",
+      "type": "registry:component",
+      "title": "Typing Deck",
+      "description": "A message field with a mechanical keyboard that types by itself. Click the field and the keys follow your own typing; the on-screen keys work too.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typing-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TypingDeck/TypingDeck.jsx",
+          "type": "registry:component",
+          "target": "@components/TypingDeck/TypingDeck.jsx"
+        },
+        {
+          "path": "registry/components/TypingDeck/TypingDeck.css",
+          "type": "registry:file",
+          "target": "@components/TypingDeck/TypingDeck.css"
+        }
+      ]
+    },
+    {
+      "name": "typing-deck-ts",
+      "type": "registry:component",
+      "title": "Typing Deck (TypeScript + CSS)",
+      "description": "A message field with a mechanical keyboard that types by itself. Click the field and the keys follow your own typing; the on-screen keys work too.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typing-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TypingDeck/TypingDeck.tsx",
+          "type": "registry:component",
+          "target": "@components/TypingDeck/TypingDeck.tsx"
+        },
+        {
+          "path": "registry/components/TypingDeck/TypingDeck.css",
+          "type": "registry:file",
+          "target": "@components/TypingDeck/TypingDeck.css"
+        }
+      ]
+    },
+    {
+      "name": "typing-deck-tw",
+      "type": "registry:component",
+      "title": "Typing Deck (JavaScript + Tailwind CSS)",
+      "description": "A message field with a mechanical keyboard that types by itself. Click the field and the keys follow your own typing; the on-screen keys work too.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typing-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TypingDeck/TypingDeck.jsx",
+          "type": "registry:component",
+          "target": "@components/TypingDeck/TypingDeck.jsx"
+        }
+      ]
+    },
+    {
+      "name": "typing-deck-ts-tw",
+      "type": "registry:component",
+      "title": "Typing Deck (TypeScript + Tailwind CSS)",
+      "description": "A message field with a mechanical keyboard that types by itself. Click the field and the keys follow your own typing; the on-screen keys work too.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/typing-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TypingDeck/TypingDeck.tsx",
+          "type": "registry:component",
+          "target": "@components/TypingDeck/TypingDeck.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quiz-deck",
+      "type": "registry:component",
+      "title": "Quiz Deck",
+      "description": "A full quiz with answer keys that stay down, a lamp for every question, an optional clock, and a score that rolls in with a review of every answer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/quiz-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/QuizDeck/QuizDeck.jsx",
+          "type": "registry:component",
+          "target": "@components/QuizDeck/QuizDeck.jsx"
+        },
+        {
+          "path": "registry/components/QuizDeck/QuizDeck.css",
+          "type": "registry:file",
+          "target": "@components/QuizDeck/QuizDeck.css"
+        }
+      ]
+    },
+    {
+      "name": "quiz-deck-ts",
+      "type": "registry:component",
+      "title": "Quiz Deck (TypeScript + CSS)",
+      "description": "A full quiz with answer keys that stay down, a lamp for every question, an optional clock, and a score that rolls in with a review of every answer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/quiz-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/QuizDeck/QuizDeck.tsx",
+          "type": "registry:component",
+          "target": "@components/QuizDeck/QuizDeck.tsx"
+        },
+        {
+          "path": "registry/components/QuizDeck/QuizDeck.css",
+          "type": "registry:file",
+          "target": "@components/QuizDeck/QuizDeck.css"
+        }
+      ]
+    },
+    {
+      "name": "quiz-deck-tw",
+      "type": "registry:component",
+      "title": "Quiz Deck (JavaScript + Tailwind CSS)",
+      "description": "A full quiz with answer keys that stay down, a lamp for every question, an optional clock, and a score that rolls in with a review of every answer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/quiz-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/QuizDeck/QuizDeck.jsx",
+          "type": "registry:component",
+          "target": "@components/QuizDeck/QuizDeck.jsx"
+        }
+      ]
+    },
+    {
+      "name": "quiz-deck-ts-tw",
+      "type": "registry:component",
+      "title": "Quiz Deck (TypeScript + Tailwind CSS)",
+      "description": "A full quiz with answer keys that stay down, a lamp for every question, an optional clock, and a score that rolls in with a review of every answer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/quiz-deck",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/QuizDeck/QuizDeck.tsx",
+          "type": "registry:component",
+          "target": "@components/QuizDeck/QuizDeck.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-dot-weather",
+      "type": "registry:component",
+      "title": "Flip-dot Weather",
+      "description": "The weather on a flip-dot board, like the signs on old buses. More than a thousand discs turn over to draw sun, rain, snow, fog and thunder.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flip-dot-weather",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlipDotWeather/FlipDotWeather.jsx",
+          "type": "registry:component",
+          "target": "@components/FlipDotWeather/FlipDotWeather.jsx"
+        },
+        {
+          "path": "registry/components/FlipDotWeather/FlipDotWeather.css",
+          "type": "registry:file",
+          "target": "@components/FlipDotWeather/FlipDotWeather.css"
+        }
+      ]
+    },
+    {
+      "name": "flip-dot-weather-ts",
+      "type": "registry:component",
+      "title": "Flip-dot Weather (TypeScript + CSS)",
+      "description": "The weather on a flip-dot board, like the signs on old buses. More than a thousand discs turn over to draw sun, rain, snow, fog and thunder.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flip-dot-weather",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlipDotWeather/FlipDotWeather.tsx",
+          "type": "registry:component",
+          "target": "@components/FlipDotWeather/FlipDotWeather.tsx"
+        },
+        {
+          "path": "registry/components/FlipDotWeather/FlipDotWeather.css",
+          "type": "registry:file",
+          "target": "@components/FlipDotWeather/FlipDotWeather.css"
+        }
+      ]
+    },
+    {
+      "name": "flip-dot-weather-tw",
+      "type": "registry:component",
+      "title": "Flip-dot Weather (JavaScript + Tailwind CSS)",
+      "description": "The weather on a flip-dot board, like the signs on old buses. More than a thousand discs turn over to draw sun, rain, snow, fog and thunder.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flip-dot-weather",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlipDotWeather/FlipDotWeather.jsx",
+          "type": "registry:component",
+          "target": "@components/FlipDotWeather/FlipDotWeather.jsx"
+        }
+      ]
+    },
+    {
+      "name": "flip-dot-weather-ts-tw",
+      "type": "registry:component",
+      "title": "Flip-dot Weather (TypeScript + Tailwind CSS)",
+      "description": "The weather on a flip-dot board, like the signs on old buses. More than a thousand discs turn over to draw sun, rain, snow, fog and thunder.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/flip-dot-weather",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FlipDotWeather/FlipDotWeather.tsx",
+          "type": "registry:component",
+          "target": "@components/FlipDotWeather/FlipDotWeather.tsx"
+        }
+      ]
+    },
+    {
+      "name": "strip-recorder",
+      "type": "registry:component",
+      "title": "Strip Recorder",
+      "description": "An area chart on recorder paper. Slide the needle and every reading rolls to that moment; press a reading to lift its line off the chart.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/strip-recorder",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StripRecorder/StripRecorder.jsx",
+          "type": "registry:component",
+          "target": "@components/StripRecorder/StripRecorder.jsx"
+        },
+        {
+          "path": "registry/components/StripRecorder/StripRecorder.css",
+          "type": "registry:file",
+          "target": "@components/StripRecorder/StripRecorder.css"
+        }
+      ]
+    },
+    {
+      "name": "strip-recorder-ts",
+      "type": "registry:component",
+      "title": "Strip Recorder (TypeScript + CSS)",
+      "description": "An area chart on recorder paper. Slide the needle and every reading rolls to that moment; press a reading to lift its line off the chart.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/strip-recorder",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StripRecorder/StripRecorder.tsx",
+          "type": "registry:component",
+          "target": "@components/StripRecorder/StripRecorder.tsx"
+        },
+        {
+          "path": "registry/components/StripRecorder/StripRecorder.css",
+          "type": "registry:file",
+          "target": "@components/StripRecorder/StripRecorder.css"
+        }
+      ]
+    },
+    {
+      "name": "strip-recorder-tw",
+      "type": "registry:component",
+      "title": "Strip Recorder (JavaScript + Tailwind CSS)",
+      "description": "An area chart on recorder paper. Slide the needle and every reading rolls to that moment; press a reading to lift its line off the chart.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/strip-recorder",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StripRecorder/StripRecorder.jsx",
+          "type": "registry:component",
+          "target": "@components/StripRecorder/StripRecorder.jsx"
+        }
+      ]
+    },
+    {
+      "name": "strip-recorder-ts-tw",
+      "type": "registry:component",
+      "title": "Strip Recorder (TypeScript + Tailwind CSS)",
+      "description": "An area chart on recorder paper. Slide the needle and every reading rolls to that moment; press a reading to lift its line off the chart.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/strip-recorder",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StripRecorder/StripRecorder.tsx",
+          "type": "registry:component",
+          "target": "@components/StripRecorder/StripRecorder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "piston-bars",
+      "type": "registry:component",
+      "title": "Piston Bars",
+      "description": "A stacked bar chart of pistons that rise in slots. The best bar starts lit; pick another and its total rolls into the counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/piston-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PistonBars/PistonBars.jsx",
+          "type": "registry:component",
+          "target": "@components/PistonBars/PistonBars.jsx"
+        },
+        {
+          "path": "registry/components/PistonBars/PistonBars.css",
+          "type": "registry:file",
+          "target": "@components/PistonBars/PistonBars.css"
+        }
+      ]
+    },
+    {
+      "name": "piston-bars-ts",
+      "type": "registry:component",
+      "title": "Piston Bars (TypeScript + CSS)",
+      "description": "A stacked bar chart of pistons that rise in slots. The best bar starts lit; pick another and its total rolls into the counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/piston-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PistonBars/PistonBars.tsx",
+          "type": "registry:component",
+          "target": "@components/PistonBars/PistonBars.tsx"
+        },
+        {
+          "path": "registry/components/PistonBars/PistonBars.css",
+          "type": "registry:file",
+          "target": "@components/PistonBars/PistonBars.css"
+        }
+      ]
+    },
+    {
+      "name": "piston-bars-tw",
+      "type": "registry:component",
+      "title": "Piston Bars (JavaScript + Tailwind CSS)",
+      "description": "A stacked bar chart of pistons that rise in slots. The best bar starts lit; pick another and its total rolls into the counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/piston-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PistonBars/PistonBars.jsx",
+          "type": "registry:component",
+          "target": "@components/PistonBars/PistonBars.jsx"
+        }
+      ]
+    },
+    {
+      "name": "piston-bars-ts-tw",
+      "type": "registry:component",
+      "title": "Piston Bars (TypeScript + Tailwind CSS)",
+      "description": "A stacked bar chart of pistons that rise in slots. The best bar starts lit; pick another and its total rolls into the counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/piston-bars",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PistonBars/PistonBars.tsx",
+          "type": "registry:component",
+          "target": "@components/PistonBars/PistonBars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tick-dial",
+      "type": "registry:component",
+      "title": "Tick Dial",
+      "description": "A pie chart made of ticks. Pick a part and its ticks click outwards while the middle rolls to its share. Also works as a set of progress rings.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tick-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TickDial/TickDial.jsx",
+          "type": "registry:component",
+          "target": "@components/TickDial/TickDial.jsx"
+        },
+        {
+          "path": "registry/components/TickDial/TickDial.css",
+          "type": "registry:file",
+          "target": "@components/TickDial/TickDial.css"
+        }
+      ]
+    },
+    {
+      "name": "tick-dial-ts",
+      "type": "registry:component",
+      "title": "Tick Dial (TypeScript + CSS)",
+      "description": "A pie chart made of ticks. Pick a part and its ticks click outwards while the middle rolls to its share. Also works as a set of progress rings.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tick-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TickDial/TickDial.tsx",
+          "type": "registry:component",
+          "target": "@components/TickDial/TickDial.tsx"
+        },
+        {
+          "path": "registry/components/TickDial/TickDial.css",
+          "type": "registry:file",
+          "target": "@components/TickDial/TickDial.css"
+        }
+      ]
+    },
+    {
+      "name": "tick-dial-tw",
+      "type": "registry:component",
+      "title": "Tick Dial (JavaScript + Tailwind CSS)",
+      "description": "A pie chart made of ticks. Pick a part and its ticks click outwards while the middle rolls to its share. Also works as a set of progress rings.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tick-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TickDial/TickDial.jsx",
+          "type": "registry:component",
+          "target": "@components/TickDial/TickDial.jsx"
+        }
+      ]
+    },
+    {
+      "name": "tick-dial-ts-tw",
+      "type": "registry:component",
+      "title": "Tick Dial (TypeScript + Tailwind CSS)",
+      "description": "A pie chart made of ticks. Pick a part and its ticks click outwards while the middle rolls to its share. Also works as a set of progress rings.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/tick-dial",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TickDial/TickDial.tsx",
+          "type": "registry:component",
+          "target": "@components/TickDial/TickDial.tsx"
+        }
+      ]
+    },
+    {
+      "name": "day-keys",
+      "type": "registry:component",
+      "title": "Day Keys",
+      "description": "A calendar heatmap where every day is a small key: the busier the day, the taller and brighter it stands. Walk through the year with the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/day-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DayKeys/DayKeys.jsx",
+          "type": "registry:component",
+          "target": "@components/DayKeys/DayKeys.jsx"
+        },
+        {
+          "path": "registry/components/DayKeys/DayKeys.css",
+          "type": "registry:file",
+          "target": "@components/DayKeys/DayKeys.css"
+        }
+      ]
+    },
+    {
+      "name": "day-keys-ts",
+      "type": "registry:component",
+      "title": "Day Keys (TypeScript + CSS)",
+      "description": "A calendar heatmap where every day is a small key: the busier the day, the taller and brighter it stands. Walk through the year with the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/day-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DayKeys/DayKeys.tsx",
+          "type": "registry:component",
+          "target": "@components/DayKeys/DayKeys.tsx"
+        },
+        {
+          "path": "registry/components/DayKeys/DayKeys.css",
+          "type": "registry:file",
+          "target": "@components/DayKeys/DayKeys.css"
+        }
+      ]
+    },
+    {
+      "name": "day-keys-tw",
+      "type": "registry:component",
+      "title": "Day Keys (JavaScript + Tailwind CSS)",
+      "description": "A calendar heatmap where every day is a small key: the busier the day, the taller and brighter it stands. Walk through the year with the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/day-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DayKeys/DayKeys.jsx",
+          "type": "registry:component",
+          "target": "@components/DayKeys/DayKeys.jsx"
+        }
+      ]
+    },
+    {
+      "name": "day-keys-ts-tw",
+      "type": "registry:component",
+      "title": "Day Keys (TypeScript + Tailwind CSS)",
+      "description": "A calendar heatmap where every day is a small key: the busier the day, the taller and brighter it stands. Walk through the year with the arrow keys.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/day-keys",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/DayKeys/DayKeys.tsx",
+          "type": "registry:component",
+          "target": "@components/DayKeys/DayKeys.tsx"
+        }
+      ]
+    },
+    {
       "name": "command-palette",
       "type": "registry:component",
       "title": "Command Palette",

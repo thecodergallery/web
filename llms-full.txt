@@ -1,6 +1,6 @@
 # CoderGallery
 
-> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 131 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
+> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 142 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
 - Install any component with the shadcn CLI: `npx shadcn@latest add https://codergallery.com/r/<slug>.json`. Add -ts, -tw or -ts-tw after the slug for the other versions.
@@ -4287,6 +4287,487 @@ import ElasticLetters from './ElasticLetters';
 Cards and interface components for React: carousel, command palette, modal, color picker, kanban board, toasts, step forms, docks, sidebars and interactive cards.
 
 https://codergallery.com/components/cards-ui
+
+## Relay Board
+
+A lead sends signals down grooves in a board. Each agent it reaches drops in and switches on its tools, and you can hold the signal on any of them.
+
+Relay Board is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/relay-board
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/relay-board.json
+npx shadcn@latest add https://codergallery.com/r/relay-board-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import RelayBoard from './RelayBoard';
+
+<RelayBoard />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Weekly report run' | Heading. |
+| text | string | 'Pick an agent…' | Line under the heading. Empty hides it. |
+| lead | string | 'Lead' | Name of the unit every signal starts from. |
+| agents | RelayAgent[] | 4 sample agents | { name, task, tools }. One to five agents with up to three tools each. |
+| speed | number | 1 | 1 is one signal every 2.6 seconds. |
+| paused | boolean | false | Holds the board where it is. |
+| showCount | boolean | true | Shows the signal counter. |
+| onSignal | (agent: RelayAgent) => void | — | Called each time an agent gets the signal. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Patch Bay
+
+Integrations as a patch panel: tools plug into your product with cables. Press a tool and its plug pulls out; press again and it goes back in.
+
+Patch Bay is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/patch-bay
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/patch-bay.json
+npx shadcn@latest add https://codergallery.com/r/patch-bay-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import PatchBay from './PatchBay';
+
+<PatchBay />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Everything plugs in' | Heading. |
+| text | string | 'Press a tool…' | Line under the heading. Empty hides it. |
+| inputs | PatchTool[] | 4 sample tools | { name, off }. Up to five tools that feed your product. off starts it unplugged. |
+| outputs | PatchTool[] | 4 sample tools | Up to five tools your product acts on. |
+| hub | string | 'Your app' | Name on the unit in the middle. |
+| speed | number | 1 | 1 is one signal along each cable every 2.4 seconds. |
+| paused | boolean | false | Stops the signals. Cables still plug in and out. |
+| onChange | (connected: string[]) => void | — | Called with the names of every tool still plugged in. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Crew Dispatch
+
+One request goes in and a job ticket prints for everyone who will work on it. It types by itself, or visitors can send their own.
+
+Crew Dispatch is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/crew-dispatch
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/crew-dispatch.json
+npx shadcn@latest add https://codergallery.com/r/crew-dispatch-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import CrewDispatch from './CrewDispatch';
+
+<CrewDispatch />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'One request, a whole crew' | Heading. |
+| prompt | string | sample request | The request typed into the field. |
+| crew | CrewMember[] | 3 sample members | { role, job, tools }. One to four tickets with up to three tools each. |
+| typeSpeed | number | 42 | Milliseconds per letter. |
+| hold | number | 5 | Seconds the finished crew stays before it starts again. 0 plays once. |
+| paused | boolean | false | Holds the scene where it is. |
+| sendLabel | string | 'Send' | Text on the send key. |
+| onSend | (prompt: string) => void | — | Called when a visitor sends their own request. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Model Dial
+
+A rotary switch for choosing an AI model. Turn the knob, press a name or use the arrow keys, and it clicks from stop to stop while the scores update.
+
+Model Dial is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/model-dial
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/model-dial.json
+npx shadcn@latest add https://codergallery.com/r/model-dial-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import ModelDial from './ModelDial';
+
+<ModelDial />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Pick a model' | Heading. |
+| text | string | 'Turn the knob…' | Line under the heading. Empty hides it. |
+| models | DialModel[] | 6 sample models | { name, note, scores }. Two to eight stops. scores holds up to three numbers from 0 to 10. |
+| value | string | — | Picked model by name, when you control it. |
+| defaultValue | string | first model | Model that starts picked. |
+| onChange | (name: string) => void | — | Called when the dial lands on another model. |
+| cycle | number | 4 | Seconds between automatic turns, until someone touches the dial. 0 turns it off. |
+| paused | boolean | false | Stops the automatic turns. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Typing Deck
+
+A message field with a mechanical keyboard that types by itself. Click the field and the keys follow your own typing; the on-screen keys work too.
+
+Typing Deck is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/typing-deck
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/typing-deck.json
+npx shadcn@latest add https://codergallery.com/r/typing-deck-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import TypingDeck from './TypingDeck';
+
+<TypingDeck />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| label | string | 'Message' | Label of the text field. |
+| lines | string[] | 3 sample lines | Lines the deck types by itself, one after another. |
+| layout | 'qwerty' \| 'qwertz' \| 'azerty' | 'qwerty' | Keyboard layout. |
+| speed | number | 1 | 1 is about 10 characters a second. |
+| paused | boolean | false | Holds the typing. |
+| showCount | boolean | true | Shows the key counter. |
+| sendLabel | string | 'Send' | Text on the send key. |
+| placeholder | string | 'Your turn…' | Shown once a visitor takes over. |
+| onKey | (key: string) => void | — | Called on every key, from the demo or a visitor. |
+| onSend | (text: string) => void | — | Called when a visitor sends their line. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Quiz Deck
+
+A full quiz with answer keys that stay down, a lamp for every question, an optional clock, and a score that rolls in with a review of every answer.
+
+Quiz Deck is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/quiz-deck
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/quiz-deck.json
+npx shadcn@latest add https://codergallery.com/r/quiz-deck-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import QuizDeck from './QuizDeck';
+
+<QuizDeck />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'React warm-up' | Heading. |
+| questions | QuizQuestion[] | 3 sample questions | { question, options, answer, why }. answer is the index of the right option. Up to nine options. |
+| feedback | 'instant' \| 'end' | 'instant' | Show right and wrong after each question, or only at the end. |
+| seconds | number | 0 | Seconds per question. The clock starts with the first answer. 0 means no clock. |
+| passPercent | number | 60 | Percent needed to pass. 0 hides the verdict. |
+| onComplete | (result: QuizResult) => void | — | Called once with { right, total, percent, picks }. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Flip-dot Weather
+
+The weather on a flip-dot board, like the signs on old buses. More than a thousand discs turn over to draw sun, rain, snow, fog and thunder.
+
+Flip-dot Weather is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/flip-dot-weather
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/flip-dot-weather.json
+npx shadcn@latest add https://codergallery.com/r/flip-dot-weather-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import FlipDotWeather from './FlipDotWeather';
+
+<FlipDotWeather />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| place | string | 'Harbour Street' | Heading. |
+| hours | WeatherHour[] | 5 sample hours | { time, temp, scene, label }. temp is always Celsius. scene is 'sun', 'night', 'partly', 'cloud', 'rain', 'storm', 'snow', 'fog' or 'wind'. |
+| defaultHour | number | 0 | Hour that shows first. |
+| onHourChange | (index: number) => void | — | Called when a visitor picks an hour. |
+| defaultUnit | 'C' \| 'F' | 'C' | Unit that shows first. |
+| readings | { label, value }[] | 3 sample readings | Up to three small readings. An empty list hides them. |
+| speed | number | 1 | 1 is ten steps a second. |
+| paused | boolean | false | Holds the board on a still picture. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Strip Recorder
+
+An area chart on recorder paper. Slide the needle and every reading rolls to that moment; press a reading to lift its line off the chart.
+
+Strip Recorder is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/strip-recorder
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/strip-recorder.json
+npx shadcn@latest add https://codergallery.com/r/strip-recorder-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import StripRecorder from './StripRecorder';
+
+<StripRecorder />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Response time' | Heading. |
+| text | string | 'Last 30 minutes' | Line under the heading. Empty hides it. |
+| series | RecorderSeries[] | 3 sample lines | { name, values }. One to four lines. The first uses the accent. |
+| labels | string[] | sample times | One label per value. |
+| prefix | string | '' | Printed before every number, such as $. |
+| unit | string | 'ms' | Printed after every number. |
+| decimals | number | 0 | Decimal places. |
+| shape | 'line' \| 'step' | 'line' | Straight lines or steps. |
+| fill | boolean | true | Fills the space under each line. |
+| showChange | boolean | true | Shows the change since the first reading. |
+| defaultIndex | number | last reading | Where the needle starts. |
+| height | number | 260 | Height of the chart in px. |
+| onIndexChange | (index: number) => void | — | Called when the needle moves. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Piston Bars
+
+A stacked bar chart of pistons that rise in slots. The best bar starts lit; pick another and its total rolls into the counter.
+
+Piston Bars is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/piston-bars
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/piston-bars.json
+npx shadcn@latest add https://codergallery.com/r/piston-bars-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import PistonBars from './PistonBars';
+
+<PistonBars />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Sign-ups by week' | Heading. |
+| bars | PistonBar[] | 10 sample weeks | { label, parts }. Up to 24 bars with one or two parts each, bottom first. |
+| parts | string[] | ['Paid', 'Organic'] | Names of the parts, bottom first. |
+| unit | string | 'sign-ups' | Word after the big number. |
+| variant | 'solid' \| 'blocks' | 'solid' | Solid pistons, or a column of small blocks. |
+| goal | number | 300 | Draws a line to beat. 0 hides it. |
+| defaultIndex | number | best bar | Bar that starts picked. |
+| height | number | 260 | Height of the slots in px. |
+| onPick | (bar: PistonBar, index: number) => void | — | Called when a visitor picks a bar. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Tick Dial
+
+A pie chart made of ticks. Pick a part and its ticks click outwards while the middle rolls to its share. Also works as a set of progress rings.
+
+Tick Dial is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/tick-dial
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/tick-dial.json
+npx shadcn@latest add https://codergallery.com/r/tick-dial-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import TickDial from './TickDial';
+
+<TickDial />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'Where the traffic comes from' | Heading. |
+| text | string | 'Share of 48,200 visits' | Line under the heading. Empty hides it. |
+| items | TickItem[] | 5 sample sources | { name, value }. Up to eight. For meters, each value is a percentage. |
+| variant | 'share' \| 'meters' | 'share' | One ring split into parts, or one ring for every item. |
+| prefix | string | '' | Printed before each value. |
+| unit | string | '' | Printed after each value. |
+| ticks | number | 90 | Ticks in a full ring. |
+| defaultIndex | number | 0 | Part that starts picked. |
+| onPick | (item: TickItem, index: number) => void | — | Called when a visitor picks a part. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+
+## Day Keys
+
+A calendar heatmap where every day is a small key: the busier the day, the taller and brighter it stands. Walk through the year with the arrow keys.
+
+Day Keys is a free UI component for React from CoderGallery. It has no dependencies besides React, comes in JavaScript and TypeScript with plain CSS or Tailwind CSS, and is MIT licensed for personal and commercial projects.
+
+- Page: https://codergallery.com/components/day-keys
+- Category: Cards & UI
+
+### Install
+
+```sh
+npx shadcn@latest add https://codergallery.com/r/day-keys.json
+npx shadcn@latest add https://codergallery.com/r/day-keys-ts-tw.json
+```
+
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+
+### Usage
+
+```jsx
+import DayKeys from './DayKeys';
+
+<DayKeys />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| title | string | 'A year of commits' | Heading. |
+| year | number | 2026 | The year to show. |
+| data | Record<string, number> | sample data | Amount per day, as { '2026-03-14': 5 }. |
+| units | [string, string] | ['commit', 'commits'] | Singular and plural word for the amounts. |
+| steps | [number, number, number] | from the data | Highest amount of the first three levels. Anything above is the fourth. |
+| weekStart | 'monday' \| 'sunday' | 'monday' | First row of the calendar. |
+| defaultDay | string | best day | Day that starts picked, as '2026-03-14'. |
+| showStats | boolean | true | Shows the longest run and the best day. |
+| onPick | (day: string, amount: number) => void | — | Called when a visitor picks a day. |
+| theme | 'dark' \| 'light' | 'dark' | Colour theme. |
+| accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
+| className | string | '' | Extra classes for size, font and colour. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
 
 ## Command Palette
 

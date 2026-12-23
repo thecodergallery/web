@@ -1,6 +1,6 @@
 # CoderGallery
 
-> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 131 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
+> CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 142 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
 - Install any component with the shadcn CLI: `npx shadcn@latest add https://codergallery.com/r/<slug>.json`. Add -ts, -tw or -ts-tw after the slug for the other versions.
@@ -114,6 +114,17 @@
 
 ## React cards and UI components
 
+- [Relay Board](https://codergallery.com/components/relay-board.md): A lead sends signals down grooves in a board. Each agent it reaches drops in and switches on its tools, and you can hold the signal on any of them.
+- [Patch Bay](https://codergallery.com/components/patch-bay.md): Integrations as a patch panel: tools plug into your product with cables. Press a tool and its plug pulls out; press again and it goes back in.
+- [Crew Dispatch](https://codergallery.com/components/crew-dispatch.md): One request goes in and a job ticket prints for everyone who will work on it. It types by itself, or visitors can send their own.
+- [Model Dial](https://codergallery.com/components/model-dial.md): A rotary switch for choosing an AI model. Turn the knob, press a name or use the arrow keys, and it clicks from stop to stop while the scores update.
+- [Typing Deck](https://codergallery.com/components/typing-deck.md): A message field with a mechanical keyboard that types by itself. Click the field and the keys follow your own typing; the on-screen keys work too.
+- [Quiz Deck](https://codergallery.com/components/quiz-deck.md): A full quiz with answer keys that stay down, a lamp for every question, an optional clock, and a score that rolls in with a review of every answer.
+- [Flip-dot Weather](https://codergallery.com/components/flip-dot-weather.md): The weather on a flip-dot board, like the signs on old buses. More than a thousand discs turn over to draw sun, rain, snow, fog and thunder.
+- [Strip Recorder](https://codergallery.com/components/strip-recorder.md): An area chart on recorder paper. Slide the needle and every reading rolls to that moment; press a reading to lift its line off the chart.
+- [Piston Bars](https://codergallery.com/components/piston-bars.md): A stacked bar chart of pistons that rise in slots. The best bar starts lit; pick another and its total rolls into the counter.
+- [Tick Dial](https://codergallery.com/components/tick-dial.md): A pie chart made of ticks. Pick a part and its ticks click outwards while the middle rolls to its share. Also works as a set of progress rings.
+- [Day Keys](https://codergallery.com/components/day-keys.md): A calendar heatmap where every day is a small key: the busier the day, the taller and brighter it stands. Walk through the year with the arrow keys.
 - [Command Palette](https://codergallery.com/components/command-palette.md): Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.
 - [Orbit Prints](https://codergallery.com/components/orbit-prints.md): Turn a rising arc of framed prints by dragging or using the arrow keys.
 - [Sidebar](https://codergallery.com/components/sidebar.md): Drag a workspace sidebar into an icon rail, search nested pages or swipe the mobile drawer closed.
