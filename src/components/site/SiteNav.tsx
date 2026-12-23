@@ -6,6 +6,7 @@ import { useTheme } from '@/lib/theme';
 import { searchComponents } from '@/lib/componentSearch';
 import { registry } from '@/registry';
 import { GitHubStars } from './GitHubStars';
+import { AccentSwitch } from './AccentSwitch';
 
 const NAV = [
   { label: 'Components', to: '/components' },
@@ -147,6 +148,7 @@ export function SiteNav() {
         <div className="nav-tools">
           <QuickSearch />
           <GitHubStars className="nav-star" />
+          <AccentSwitch />
           <button
             onClick={toggle}
             className="nav-icon"

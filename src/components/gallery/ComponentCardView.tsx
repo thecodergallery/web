@@ -6,8 +6,10 @@ import { LiveMount } from './LiveMount';
 import { TemplatePreviewLink } from './TemplatePreviewLink';
 
 import { toned } from './cardUtils';
+import { useAccent } from '@/lib/accent';
 
 function PreviewContent({ item, zoom }: { item: RegistryItem; zoom: number }) {
+  const accent = useAccent().value;
   const stage = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(zoom);
   useEffect(() => {
@@ -28,7 +30,7 @@ function PreviewContent({ item, zoom }: { item: RegistryItem; zoom: number }) {
         className={`absolute left-0 top-0 origin-top-left ${item.fullBleed ? '' : 'flex items-center justify-center'}`}
         style={{ width: inv, height: inv, transform: `scale(${scale})` }}
       >
-        {item.preview(toned(item))}
+        {item.preview(toned(item, accent))}
       </div>
     </div>
   );
