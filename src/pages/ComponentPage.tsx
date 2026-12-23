@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
 import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
@@ -46,7 +46,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
               {c.presets.map((p) => {
                 const on = String(value).toLowerCase() === p.value.toLowerCase();
                 return (
-                  <button key={p.value} type="button" onClick={() => onChange(p.value)} aria-pressed={on} className={`tab-h !px-3 !py-1 !text-[13px] ${on ? 'is-on' : ''}`}>
+                  <button key={p.value} type="button" onClick={() => onChange(p.value)} aria-pressed={on} className={`ctl-key ${on ? 'is-on' : ''}`}>
                     <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-[3px]" style={{ background: p.value }} aria-hidden="true" />
                     {p.name}
                   </button>
@@ -64,9 +64,9 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
             role="switch"
             aria-checked={Boolean(value)}
             onClick={() => onChange(!value)}
-            className={`relative h-6 w-11 rounded-full transition ${value ? 'bg-[color:var(--h-accent)]' : 'bg-overlay'}`}
+            className="ctl-lever"
           >
-            <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${value ? 'left-[22px]' : 'left-0.5'}`} />
+            <span />
           </button>
         </label>
       );
@@ -76,7 +76,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
           {label}
           <div className="flex flex-wrap gap-1.5">
             {c.options.map((o) => (
-              <button key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={`tab-h !px-3 !py-1 !text-[13px] ${value === o ? 'is-on' : ''}`}>
+              <button key={o} onClick={() => onChange(o)} aria-pressed={value === o} className={`ctl-key ${value === o ? 'is-on' : ''}`}>
                 {o}
               </button>
             ))}
@@ -90,7 +90,7 @@ function ControlField({ c, value, onChange }: { c: Control; value: unknown; onCh
             {label}
             <span className="font-mono text-xs text-fg-3">{String(value)}</span>
           </span>
-          <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[color:var(--h-accent)]" />
+          <input type="range" min={c.min} max={c.max} step={c.step} value={Number(value)} onChange={(e) => onChange(Number(e.target.value))} className="ctl-fader" style={{ '--fill': `${((Number(value) - c.min) / (c.max - c.min || 1)) * 100}%` } as CSSProperties} />
         </label>
       );
   }
