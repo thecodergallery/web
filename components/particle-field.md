@@ -33,7 +33,7 @@ import ParticleField from './ParticleField';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | count | number | 90 | Number of particles. |
-| color | string | '#FF5A1F' | Particle and line colour. |
+| color | string | follows --cg-accent | Particle and line colour. |
 | linkDistance | number | 120 | Max px between linked particles. |
 | speed | number | 0.4 | Drift speed. |
 | mouseRadius | number | 140 | Cursor push radius in px. 0 turns it off. |

@@ -28,6 +28,7 @@ import ModelDial from './ModelDial';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | title | string | 'Pick a model' | Heading. |
 | text | string | 'Turn the knob…' | Line under the heading. Empty hides it. |
 | models | DialModel[] | 6 sample models | { name, note, scores }. Two to eight stops. scores holds up to three numbers from 0 to 10. |

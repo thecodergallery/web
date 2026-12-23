@@ -31,7 +31,7 @@ import ClickSpark from './ClickSpark';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | children | ReactNode | — | The area that sparks when clicked. |
-| sparkColor | string | '#FF5A1F' | Spark colour. |
+| sparkColor | string | follows --cg-accent | Spark colour. |
 | sparkSize | number | 12 | Length of each spark line. |
 | sparkRadius | number | 22 | How far sparks travel in px. |
 | sparkCount | number | 8 | Sparks per click. |

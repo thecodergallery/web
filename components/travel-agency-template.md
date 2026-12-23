@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Meridian' | Agency name in the top line, the postcard, its stamp and postmark, and the legal line. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Warm chalk paper, or deep night ink. |
 | accent | string | '#1E6B66' | One accent colour for the route rail, the drawn route, selected states and buttons. Text on it turns dark or light by itself. |
 | currency | string | '$' | Currency sign shown before every price. |

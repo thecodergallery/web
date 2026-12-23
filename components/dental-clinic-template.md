@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Porcelain' | Clinic name in the navbar, the booking note and the big footer wordmark. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Porcelain white, or deep navy. |
 | accent | string | '#2B4BD8' | One accent colour for buttons, the smile line and the plan card. |
 | fonts | boolean | true | Load Funnel Display and Funnel Sans from Google Fonts. Set false to use your own. |

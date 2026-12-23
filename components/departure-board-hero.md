@@ -30,6 +30,7 @@ import DepartureBoardHero from './DepartureBoardHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | lead | string | 'Your team is cleared to' | The line above the board. |
 | words | string[] | ['SHIP', 'LAUNCH', 'GROW', 'SCALE'] | Words the board flips through. |
 | board | string | 'Departures' | Label at the top left. |

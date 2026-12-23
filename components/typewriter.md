@@ -33,6 +33,7 @@ import Typewriter from './Typewriter';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| paused | boolean | false | Stops the motion. Connect it to a pause button of your own. |
 | phrases | string[] | ['Hello, world.', …] | Phrases to type, in order. |
 | typeSpeed | number | 70 | Milliseconds per letter while typing (with a little human jitter). |
 | deleteSpeed | number | 35 | Milliseconds per letter while deleting. |

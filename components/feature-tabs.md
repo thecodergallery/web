@@ -29,6 +29,7 @@ import FeatureTabs from './FeatureTabs';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | startTab | number | 1 | Starting tab. |
 | pauseOnHover | boolean | true | Pause on hover. |
 | showNumbers | boolean | true | Tab numbers. |

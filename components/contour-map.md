@@ -39,7 +39,7 @@ import ContourMap from './ContourMap';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | string | 'currentColor' | Line colour. The default follows your text colour, so it works in light and dark mode. |
+| color | string | follows --cg-accent | Line colour. Without a page accent it follows your text colour, so it works in light and dark mode. |
 | levels | number | 14 | How many contour lines. |
 | detail | number | 12 | Px between samples. Lower is smoother but costs more. |
 | speed | number | 1 | How fast the land shifts. 0 holds still. |

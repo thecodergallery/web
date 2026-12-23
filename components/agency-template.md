@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Studio Atlas' | Name shown in the navbar and the big footer wordmark. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Colour theme for every section. |
 | accent | string | '#DC6B46' | One accent colour for every section. |
 | fonts | boolean | true | Load Instrument Serif and Inter Tight from Google Fonts. Set false to use your own. |

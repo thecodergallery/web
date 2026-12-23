@@ -32,7 +32,7 @@ import TileTrail from './TileTrail';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | string | 'currentColor' | Tile colour. The default follows your text colour. |
+| color | string | follows --cg-accent | Tile colour. Without a page accent it follows your text colour. |
 | cellSize | number | 32 | Tile size in px. |
 | gap | number | 3 | Px between lit tiles. |
 | duration | number | 900 | Ms a tile takes to fade out. |

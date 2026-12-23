@@ -38,7 +38,7 @@ import WaveLines from './WaveLines';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | string | 'currentColor' | Line colour. The default follows your text colour, so it works in light and dark mode. |
+| color | string | follows --cg-accent | Line colour. Without a page accent it follows your text colour, so it works in light and dark mode. |
 | lines | number | 22 | Number of lines. |
 | amplitude | number | 18 | Height of the swell in px. |
 | speed | number | 1 | Speed multiplier. |

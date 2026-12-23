@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Halvard Build' | Company name, used in the navbar, the copy and the big footer wordmark. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Light is concrete and paper, dark is graphite. |
 | accent | string | '#FF5B1F' | One accent colour for the crane, dimension lines and buttons. Text on it turns dark or light by itself. |
 | fonts | boolean | true | Load Archivo and JetBrains Mono from Google Fonts. Set false to use your own. |

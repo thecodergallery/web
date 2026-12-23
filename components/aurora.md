@@ -32,7 +32,7 @@ import Aurora from './Aurora';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| colors | string[] | ['#FF8A3D','#FF3D8B','#7C5CFF'] | Up to three colours. |
+| colors | string[] | follows --cg-accent | Up to three colours. They win over the page palette. |
 | speed | number | 1 | Drift speed multiplier. |
 | blur | number | 80 | Blur radius in px. |
 | opacity | number | 0.4 | Strength of the light. |

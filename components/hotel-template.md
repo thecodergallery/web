@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Maren' | Hotel name in the concierge card, the hero letterhead, the front desk and the footer. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Linen paper, or night slate. The folio and the footer keep their dark panels. |
 | accent | string | '#2F5D4A' | One accent colour for buttons, your chosen nights, the current floor and highlights. Text on it turns dark or light by itself. |
 | currency | string | '$' | Currency sign shown before every price. |

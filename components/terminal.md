@@ -38,6 +38,7 @@ import Terminal from './Terminal';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | lines | string[] | a Vite setup | The session. "$ " starts a command, "✓ " a success line, "# " a quiet note; anything else is output. |
 | title | string | 'zsh' | Window title. |
 | prompt | string | '$' | Prompt shown before commands. |

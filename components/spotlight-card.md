@@ -32,7 +32,7 @@ import SpotlightCard from './SpotlightCard';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | children | ReactNode | — | Card content. |
-| spotlightColor | string | 'rgba(255, 90, 31, 0.22)' | Any CSS colour. Use some transparency for a softer glow. |
+| spotlightColor | string | --cg-accent at 22% | Any CSS colour. Use some transparency for a softer glow. |
 | size | number | 380 | Diameter of the glow in px. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |

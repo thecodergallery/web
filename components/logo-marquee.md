@@ -30,6 +30,7 @@ import LogoMarquee from './LogoMarquee';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | fontFamily | string | per logo | Override wordmark typefaces. |
 | showMarks | boolean | true | Show symbols beside the names. |
 | eyebrow | string | 'Trusted by' | Small label above the heading. |

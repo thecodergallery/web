@@ -35,6 +35,7 @@ import AnnouncementBar from './AnnouncementBar';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | background | string | theme | Bar background colour. |
 | foreground | string | theme | Bar text colour. |
 | messages | Announcement[] | 3 messages | { tag?, text, linkLabel?, href? }. They take turns. |

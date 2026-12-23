@@ -38,7 +38,7 @@ import DotMatrix from './DotMatrix';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| color | string | 'currentColor' | Dot colour. The default follows your text colour, so it works in light and dark mode. |
+| color | string | follows --cg-accent | Dot colour. Without a page accent it follows your text colour, so it works in light and dark mode. |
 | gap | number | 22 | Space between dots in px. |
 | dotSize | number | 1.4 | Resting dot radius in px. |
 | radius | number | 150 | Cursor reach in px. 0 turns it off. |

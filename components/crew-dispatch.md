@@ -28,6 +28,7 @@ import CrewDispatch from './CrewDispatch';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | title | string | 'One request, a whole crew' | Heading. |
 | prompt | string | sample request | The request typed into the field. |
 | crew | CrewMember[] | 3 sample members | { role, job, tools }. One to four tickets with up to three tools each. |

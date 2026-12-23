@@ -35,6 +35,7 @@ import RotatingText from './RotatingText';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| paused | boolean | false | Stops the motion. Connect it to a pause button of your own. |
 | words | string[] | ['websites','products','brands'] | Words to cycle through. |
 | interval | number | 2200 | Milliseconds each word stays. |
 | stagger | number | 30 | Milliseconds between letters. |

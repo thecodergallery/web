@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Aurelle' | Salon name in the navbar, the hero ring, the gift card, the map and the big footer wordmark. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Warm ivory, or deep espresso. The booking summary, featured ritual and footer keep their dark panels. |
 | accent | string | '#C98B7E' | One accent colour for buttons, the slider handle, highlights and the gift card glow. Text on it turns dark or light by itself. |
 | currency | string | '$' | Currency sign shown before every price. |

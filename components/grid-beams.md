@@ -34,8 +34,8 @@ import GridBeams from './GridBeams';
 | --- | --- | --- | --- |
 | cellSize | number | 48 | Grid cell size in px. |
 | beamCount | number | 8 | How many beams are running. |
-| color | string | '#FF5A1F' | Beam colour. |
-| lineColor | string | 'rgba(255,255,255,0.06)' | Grid line colour. |
+| color | string | follows --cg-accent | Beam colour. |
+| lineColor | string | follows --cg-border | Grid line colour. |
 | speed | number | 1 | Speed multiplier. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |

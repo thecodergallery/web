@@ -34,6 +34,8 @@ import TerminalHero from './TerminalHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| loop | boolean | true | Types the session again when it ends. |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Version 2.0 is out' | Small pill above the headline. |
 | title | string | 'Ship your next idea tonight.' | The headline. |
 | text | string | — | The paragraph under the headline. |

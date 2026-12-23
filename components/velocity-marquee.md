@@ -32,6 +32,7 @@ import VelocityMarquee from './VelocityMarquee';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | children | ReactNode | — | Items to repeat. |
 | speed | number | 60 | Pixels per second at rest. |
 | velocityFactor | number | 4 | How much page scrolling boosts it. |

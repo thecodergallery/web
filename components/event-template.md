@@ -32,6 +32,7 @@ export default function Home() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | brand | string | 'Offset' | Event name in the tabs, the hero masthead, the copy and the ticket stub. |
+| email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
 | theme | 'dark' \| 'light' | 'light' | Warm paper, or charcoal. |
 | accent | string | '#C73E1D' | One accent colour for the Tickets tab, buttons, the time line and highlights. Text on it turns dark or light by itself. |
 | currency | string | '€' | Currency sign shown before every price. |

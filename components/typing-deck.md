@@ -28,6 +28,7 @@ import TypingDeck from './TypingDeck';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | label | string | 'Message' | Label of the text field. |
 | lines | string[] | 3 sample lines | Lines the deck types by itself, one after another. |
 | layout | 'qwerty' \| 'qwertz' \| 'azerty' | 'qwerty' | Keyboard layout. |

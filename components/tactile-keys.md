@@ -41,8 +41,8 @@ import TactileKeys from './TactileKeys';
 | size | number | 64 | Size of a 1-unit key in px. |
 | depth | number | 7 | Height of the side wall in px. |
 | gap | number | 10 | Space between keys in px. |
-| color | string | '#f4f4f5' | Key colour. |
-| textColor | string | '#101011' | Label colour. |
+| color | string | follows --cg-card | Key colour. |
+| textColor | string | follows --cg-fg | Label colour. |
 | sideColor | string | darker color | Side wall colour. |
 | keyboard | boolean | true | Press the matching key when it is typed on the keyboard. |
 | onPress | (key: string) => void | — | Called with the label or code of each key pressed. |

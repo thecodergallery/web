@@ -37,8 +37,8 @@ import LiquidGradient from './LiquidGradient';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| colors | string[] | ['#FF5A1F','#B3360B','#FFC400'] | Three hex colours that flow together. |
-| background | string | '#0B0B0C' | Base colour under the light. |
+| colors | string[] | follows --cg-accent | Three hex colours that flow together. They win over the page palette. |
+| background | string | follows --cg-bg | Base colour under the light. |
 | speed | number | 1 | Flow speed multiplier. |
 | grain | number | 0.08 | Film grain amount (0–0.25). |
 | interactive | boolean | true | Drift gently toward the cursor. |
