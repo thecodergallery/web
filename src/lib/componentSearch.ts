@@ -16,6 +16,17 @@ const aliases: Record<string, string> = {
   'local-business-template': 'restaurant cafe bistro',
   'law-firm-template': 'lawyer attorney legal',
   'dental-clinic-template': 'dentist healthcare',
+  'relay-board': 'ai agents workflow orchestration graph',
+  'patch-bay': 'ai integrations tools connectors beam',
+  'crew-dispatch': 'ai agents team prompt',
+  'model-dial': 'ai model picker selector orbit',
+  'typing-deck': 'ai prompt keyboard chat',
+  'quiz-deck': 'test questions exam',
+  'flip-dot-weather': 'forecast dither',
+  'strip-recorder': 'area line chart graph',
+  'piston-bars': 'bar chart graph stacked',
+  'tick-dial': 'pie donut chart graph progress rings',
+  'day-keys': 'heatmap calendar chart contributions activity',
 };
 
 const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

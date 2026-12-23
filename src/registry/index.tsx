@@ -2,6 +2,17 @@ import publishedSlugs from './published.json';
 import { BONE, SAGE, AMBER, MINT, panels } from './demoData';
 import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductRevealDemo, TimelineDemo, NavbarDemo, HowItWorksDemo, TemplateDemo, CookieDemo, AnnouncementDemo } from './Demos';
 import Carousel from './components/Carousel.jsx';
+import RelayBoard from './components/RelayBoard.jsx';
+import PatchBay from './components/PatchBay.jsx';
+import CrewDispatch from './components/CrewDispatch.jsx';
+import ModelDial from './components/ModelDial.jsx';
+import TypingDeck from './components/TypingDeck.jsx';
+import QuizDeck from './components/QuizDeck.jsx';
+import FlipDotWeather from './components/FlipDotWeather.jsx';
+import StripRecorder from './components/StripRecorder.jsx';
+import PistonBars from './components/PistonBars.jsx';
+import TickDial from './components/TickDial.jsx';
+import DayKeys from './components/DayKeys.jsx';
 import OrbitPrints from './components/OrbitPrints.jsx';
 import Modal from './components/Modal.jsx';
 import CommandPalette from './components/CommandPalette.jsx';
@@ -217,6 +228,20 @@ const wlLight = (v: Values): Values => {
   return { ...v, accent: swap('accent'), accent2: swap('accent2'), background: swap('background') };
 };
 /** The four palettes of the Mechanical design system (docs/DESIGN_SYSTEM.md). A page uses one. */
+// The neutral ground the panel components stand on in previews.
+function MechStage({ theme, children }: { theme: unknown; children: ReactNode }) {
+  return (
+    <div className="grid min-h-full w-full place-items-center px-4 py-10 sm:p-10" style={{ background: theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
+      {children}
+    </div>
+  );
+}
+const meterItems = [
+  { name: 'Design', value: 92 },
+  { name: 'Build', value: 74 },
+  { name: 'Content', value: 48 },
+  { name: 'Testing', value: 31 },
+];
 const mechanicalPalettes = [
   { name: 'Orange', value: '#FF5A1F' },
   { name: 'Blue', value: '#2F54FF' },
@@ -1633,6 +1658,341 @@ const steps = [
     defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ffbf74","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><EventHorizon404 {...v}/>,
     usage:(v,d)=>sectionExample('EventHorizon404',v,d),
+  },
+  'relay-board': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "Weekly report run", text: "Pick an agent to hold the signal there.", lead: "Lead", speed: 1, paused: false, showCount: true },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "speed", type: "range", label: "Speed", min: 0.4, max: 3, step: 0.1 },
+      { prop: "showCount", type: "toggle", label: "Counter" },
+      { prop: "paused", type: "toggle", label: "Paused" },
+      { prop: "lead", type: "text", label: "Lead" },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'Weekly report run'", "Heading."],
+      ["text", "string", "'Pick an agent…'", "Line under the heading. Empty hides it."],
+      ["lead", "string", "'Lead'", "Name of the unit every signal starts from."],
+      ["agents", "RelayAgent[]", "4 sample agents", "{ name, task, tools }. One to five agents with up to three tools each."],
+      ["speed", "number", "1", "1 is one signal every 2.6 seconds."],
+      ["paused", "boolean", "false", "Holds the board where it is."],
+      ["showCount", "boolean", "true", "Shows the signal counter."],
+      ["onSignal", "(agent: RelayAgent) => void", "—", "Called each time an agent gets the signal."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <RelayBoard {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('RelayBoard', v, d),
+  },
+  'patch-bay': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "Everything plugs in", text: "Press a tool to pull its plug.", hub: "Your app", speed: 1, paused: false },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "speed", type: "range", label: "Signal speed", min: 0.4, max: 3, step: 0.1 },
+      { prop: "paused", type: "toggle", label: "Stop the signals" },
+      { prop: "hub", type: "text", label: "Product name" },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'Everything plugs in'", "Heading."],
+      ["text", "string", "'Press a tool…'", "Line under the heading. Empty hides it."],
+      ["inputs", "PatchTool[]", "4 sample tools", "{ name, off }. Up to five tools that feed your product. off starts it unplugged."],
+      ["outputs", "PatchTool[]", "4 sample tools", "Up to five tools your product acts on."],
+      ["hub", "string", "'Your app'", "Name on the unit in the middle."],
+      ["speed", "number", "1", "1 is one signal along each cable every 2.4 seconds."],
+      ["paused", "boolean", "false", "Stops the signals. Cables still plug in and out."],
+      ["onChange", "(connected: string[]) => void", "—", "Called with the names of every tool still plugged in."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <PatchBay {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('PatchBay', v, d),
+  },
+  'crew-dispatch': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "One request, a whole crew", prompt: "Find out why sign-ups fell last week", typeSpeed: 42, hold: 5, paused: false, sendLabel: "Send" },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "typeSpeed", type: "range", label: "Typing (ms per letter)", min: 15, max: 120, step: 5 },
+      { prop: "hold", type: "range", label: "Hold (s)", min: 0, max: 12, step: 1 },
+      { prop: "paused", type: "toggle", label: "Paused" },
+      { prop: "prompt", type: "text", label: "Request" },
+      { prop: "sendLabel", type: "text", label: "Send label" },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'One request, a whole crew'", "Heading."],
+      ["prompt", "string", "sample request", "The request typed into the field."],
+      ["crew", "CrewMember[]", "3 sample members", "{ role, job, tools }. One to four tickets with up to three tools each."],
+      ["typeSpeed", "number", "42", "Milliseconds per letter."],
+      ["hold", "number", "5", "Seconds the finished crew stays before it starts again. 0 plays once."],
+      ["paused", "boolean", "false", "Holds the scene where it is."],
+      ["sendLabel", "string", "'Send'", "Text on the send key."],
+      ["onSend", "(prompt: string) => void", "—", "Called when a visitor sends their own request."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <CrewDispatch key={String(v.prompt)} {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('CrewDispatch', v, d),
+  },
+  'model-dial': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "Pick a model", text: "Turn the knob or press a name.", cycle: 4, paused: false },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "cycle", type: "range", label: "Turns by itself (s, 0 is off)", min: 0, max: 10, step: 1 },
+      { prop: "paused", type: "toggle", label: "Paused" },
+      { prop: "title", type: "text", label: "Heading" },
+      { prop: "text", type: "text", label: "Text" },
+    ],
+    props: [
+      ["title", "string", "'Pick a model'", "Heading."],
+      ["text", "string", "'Turn the knob…'", "Line under the heading. Empty hides it."],
+      ["models", "DialModel[]", "6 sample models", "{ name, note, scores }. Two to eight stops. scores holds up to three numbers from 0 to 10."],
+      ["value", "string", "—", "Picked model by name, when you control it."],
+      ["defaultValue", "string", "first model", "Model that starts picked."],
+      ["onChange", "(name: string) => void", "—", "Called when the dial lands on another model."],
+      ["cycle", "number", "4", "Seconds between automatic turns, until someone touches the dial. 0 turns it off."],
+      ["paused", "boolean", "false", "Stops the automatic turns."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <ModelDial {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('ModelDial', v, d),
+  },
+  'typing-deck': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', label: "Message", layout: "qwerty", speed: 1, paused: false, showCount: true, sendLabel: "Send" },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "layout", type: "select", label: "Layout", options: ["qwerty", "qwertz", "azerty"] },
+      { prop: "speed", type: "range", label: "Typing speed", min: 0.4, max: 3, step: 0.1 },
+      { prop: "showCount", type: "toggle", label: "Counter" },
+      { prop: "paused", type: "toggle", label: "Paused" },
+      { prop: "label", type: "text", label: "Label" },
+      { prop: "sendLabel", type: "text", label: "Send label" },
+    ],
+    props: [
+      ["label", "string", "'Message'", "Label of the text field."],
+      ["lines", "string[]", "3 sample lines", "Lines the deck types by itself, one after another."],
+      ["layout", "'qwerty' | 'qwertz' | 'azerty'", "'qwerty'", "Keyboard layout."],
+      ["speed", "number", "1", "1 is about 10 characters a second."],
+      ["paused", "boolean", "false", "Holds the typing."],
+      ["showCount", "boolean", "true", "Shows the key counter."],
+      ["sendLabel", "string", "'Send'", "Text on the send key."],
+      ["placeholder", "string", "'Your turn…'", "Shown once a visitor takes over."],
+      ["onKey", "(key: string) => void", "—", "Called on every key, from the demo or a visitor."],
+      ["onSend", "(text: string) => void", "—", "Called when a visitor sends their line."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <TypingDeck {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('TypingDeck', v, d),
+  },
+  'quiz-deck': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "React warm-up", feedback: "instant", seconds: 0, passPercent: 60 },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "feedback", type: "select", label: "Show answers", options: ["instant", "end"] },
+      { prop: "seconds", type: "range", label: "Clock (s, 0 is off)", min: 0, max: 60, step: 5 },
+      { prop: "passPercent", type: "range", label: "Pass mark (%)", min: 0, max: 100, step: 5 },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'React warm-up'", "Heading."],
+      ["questions", "QuizQuestion[]", "3 sample questions", "{ question, options, answer, why }. answer is the index of the right option. Up to nine options."],
+      ["feedback", "'instant' | 'end'", "'instant'", "Show right and wrong after each question, or only at the end."],
+      ["seconds", "number", "0", "Seconds per question. The clock starts with the first answer. 0 means no clock."],
+      ["passPercent", "number", "60", "Percent needed to pass. 0 hides the verdict."],
+      ["onComplete", "(result: QuizResult) => void", "—", "Called once with { right, total, percent, picks }."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <QuizDeck key={String(v.seconds) + String(v.feedback)} {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('QuizDeck', v, d),
+  },
+  'flip-dot-weather': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', place: "Harbour Street", defaultHour: 0, defaultUnit: "C", speed: 1, paused: false },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "defaultHour", type: "range", label: "Starting hour", min: 0, max: 4, step: 1 },
+      { prop: "defaultUnit", type: "select", label: "Unit", options: ["C", "F"] },
+      { prop: "speed", type: "range", label: "Speed", min: 0.3, max: 3, step: 0.1 },
+      { prop: "paused", type: "toggle", label: "Paused" },
+      { prop: "place", type: "text", label: "Place" },
+    ],
+    props: [
+      ["place", "string", "'Harbour Street'", "Heading."],
+      ["hours", "WeatherHour[]", "5 sample hours", "{ time, temp, scene, label }. temp is always Celsius. scene is 'sun', 'night', 'partly', 'cloud', 'rain', 'storm', 'snow', 'fog' or 'wind'."],
+      ["defaultHour", "number", "0", "Hour that shows first."],
+      ["onHourChange", "(index: number) => void", "—", "Called when a visitor picks an hour."],
+      ["defaultUnit", "'C' | 'F'", "'C'", "Unit that shows first."],
+      ["readings", "{ label, value }[]", "3 sample readings", "Up to three small readings. An empty list hides them."],
+      ["speed", "number", "1", "1 is ten steps a second."],
+      ["paused", "boolean", "false", "Holds the board on a still picture."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <FlipDotWeather key={String(v.defaultHour) + String(v.defaultUnit)} {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('FlipDotWeather', v, d),
+  },
+  'strip-recorder': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "Response time", text: "Last 30 minutes", shape: "line", fill: true, showChange: true, height: 260 },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "shape", type: "select", label: "Lines", options: ["line", "step"] },
+      { prop: "fill", type: "toggle", label: "Fill" },
+      { prop: "showChange", type: "toggle", label: "Change since the start" },
+      { prop: "height", type: "range", label: "Height (px)", min: 160, max: 420, step: 10 },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'Response time'", "Heading."],
+      ["text", "string", "'Last 30 minutes'", "Line under the heading. Empty hides it."],
+      ["series", "RecorderSeries[]", "3 sample lines", "{ name, values }. One to four lines. The first uses the accent."],
+      ["labels", "string[]", "sample times", "One label per value."],
+      ["prefix", "string", "''", "Printed before every number, such as $."],
+      ["unit", "string", "'ms'", "Printed after every number."],
+      ["decimals", "number", "0", "Decimal places."],
+      ["shape", "'line' | 'step'", "'line'", "Straight lines or steps."],
+      ["fill", "boolean", "true", "Fills the space under each line."],
+      ["showChange", "boolean", "true", "Shows the change since the first reading."],
+      ["defaultIndex", "number", "last reading", "Where the needle starts."],
+      ["height", "number", "260", "Height of the chart in px."],
+      ["onIndexChange", "(index: number) => void", "—", "Called when the needle moves."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <StripRecorder {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('StripRecorder', v, d),
+  },
+  'piston-bars': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "Sign-ups by week", unit: "sign-ups", variant: "solid", goal: 300, height: 260 },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "variant", type: "select", label: "Bars", options: ["solid", "blocks"] },
+      { prop: "goal", type: "range", label: "Goal (0 hides it)", min: 0, max: 500, step: 10 },
+      { prop: "height", type: "range", label: "Height (px)", min: 160, max: 420, step: 10 },
+      { prop: "unit", type: "text", label: "Unit" },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'Sign-ups by week'", "Heading."],
+      ["bars", "PistonBar[]", "10 sample weeks", "{ label, parts }. Up to 24 bars with one or two parts each, bottom first."],
+      ["parts", "string[]", "['Paid', 'Organic']", "Names of the parts, bottom first."],
+      ["unit", "string", "'sign-ups'", "Word after the big number."],
+      ["variant", "'solid' | 'blocks'", "'solid'", "Solid pistons, or a column of small blocks."],
+      ["goal", "number", "300", "Draws a line to beat. 0 hides it."],
+      ["defaultIndex", "number", "best bar", "Bar that starts picked."],
+      ["height", "number", "260", "Height of the slots in px."],
+      ["onPick", "(bar: PistonBar, index: number) => void", "—", "Called when a visitor picks a bar."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <PistonBars {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('PistonBars', v, d),
+  },
+  'tick-dial': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "Where the traffic comes from", text: "Share of 48,200 visits", variant: "share", ticks: 90 },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "variant", type: "select", label: "Layout", options: ["share", "meters"] },
+      { prop: "ticks", type: "range", label: "Ticks in the ring", min: 36, max: 150, step: 6 },
+      { prop: "title", type: "text", label: "Heading" },
+      { prop: "text", type: "text", label: "Text" },
+    ],
+    props: [
+      ["title", "string", "'Where the traffic comes from'", "Heading."],
+      ["text", "string", "'Share of 48,200 visits'", "Line under the heading. Empty hides it."],
+      ["items", "TickItem[]", "5 sample sources", "{ name, value }. Up to eight. For meters, each value is a percentage."],
+      ["variant", "'share' | 'meters'", "'share'", "One ring split into parts, or one ring for every item."],
+      ["prefix", "string", "''", "Printed before each value."],
+      ["unit", "string", "''", "Printed after each value."],
+      ["ticks", "number", "90", "Ticks in a full ring."],
+      ["defaultIndex", "number", "0", "Part that starts picked."],
+      ["onPick", "(item: TickItem, index: number) => void", "—", "Called when a visitor picks a part."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <TickDial {...v} {...(v.variant === 'meters' ? { items: meterItems, title: 'Launch checklist', text: 'How ready each part is' } : {})} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('TickDial', v, d),
+  },
+  'day-keys': {
+    transparentPreview: true, section: true, fullBleed: true,
+    defaults: { theme: 'dark', accent: '#FF5A1F', title: "A year of commits", year: 2026, weekStart: "monday", showStats: true },
+    controls: [
+      ...mechanicalCommon,
+      { prop: "weekStart", type: "select", label: "Week starts on", options: ["monday", "sunday"] },
+      { prop: "year", type: "range", label: "Year", min: 2020, max: 2030, step: 1 },
+      { prop: "showStats", type: "toggle", label: "Totals" },
+      { prop: "title", type: "text", label: "Heading" },
+    ],
+    props: [
+      ["title", "string", "'A year of commits'", "Heading."],
+      ["year", "number", "2026", "The year to show."],
+      ["data", "Record<string, number>", "sample data", "Amount per day, as { '2026-03-14': 5 }."],
+      ["units", "[string, string]", "['commit', 'commits']", "Singular and plural word for the amounts."],
+      ["steps", "[number, number, number]", "from the data", "Highest amount of the first three levels. Anything above is the fourth."],
+      ["weekStart", "'monday' | 'sunday'", "'monday'", "First row of the calendar."],
+      ["defaultDay", "string", "best day", "Day that starts picked, as '2026-03-14'."],
+      ["showStats", "boolean", "true", "Shows the longest run and the best day."],
+      ["onPick", "(day: string, amount: number) => void", "—", "Called when a visitor picks a day."],
+      ...themeRowsWith('#FF5A1F'),
+      common,
+    ],
+    preview: (v) => (
+      <MechStage theme={v.theme}>
+        <DayKeys key={String(v.year) + String(v.weekStart)} {...v} />
+      </MechStage>
+    ),
+    usage: (v, d) => sectionExample('DayKeys', v, d),
   },
   'poll-card': {
     defaults: { demoState: 'idle', closed: false, locale: 'en-US', theme: 'dark', accent: '#FF5A1F', decoration: 'none' },
