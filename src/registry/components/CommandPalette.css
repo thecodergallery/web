@@ -158,18 +158,57 @@
   flex: none;
   color: var(--cmdk-muted);
 }
+.cg-cmdk__crumbs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 46%;
+  min-width: 0;
+}
+.cg-cmdk__crumb-root {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--cmdk-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.cg-cmdk__crumb-root:hover {
+  color: var(--cmdk-fg);
+  background: var(--cmdk-soft);
+}
 .cg-cmdk__crumb {
   flex: none;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  max-width: 40%;
+  min-width: 0;
   padding: 0;
   border: 0;
   border-radius: 10px;
   background: transparent;
   font: inherit;
   cursor: pointer;
+}
+.cg-cmdk__page {
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@starting-style {
+  .cg-cmdk__page {
+    opacity: 0;
+  }
+  .cg-cmdk__page[data-dir='fwd'] {
+    transform: translateX(14px);
+  }
+  .cg-cmdk__page[data-dir='back'] {
+    transform: translateX(-14px);
+  }
 }
 .cg-cmdk__chip {
   display: block;
@@ -408,8 +447,15 @@
   .cg-cmdk__icon,
   .cg-cmdk__head::after,
   .cg-cmdk__dialog .cg-cmdk__panel,
-  .cg-cmdk__trigger {
+  .cg-cmdk__trigger,
+  .cg-cmdk__page {
     transition: none;
+  }
+  @starting-style {
+    .cg-cmdk__page[data-dir='fwd'],
+    .cg-cmdk__page[data-dir='back'] {
+      transform: none;
+    }
   }
 }
 

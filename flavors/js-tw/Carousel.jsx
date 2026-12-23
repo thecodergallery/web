@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+
+const SPRING = 'transform 460ms cubic-bezier(.17,.89,.32,1.21)';
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
 export default function Carousel({
   slides = [],
+  variant = 'row',
+  loop = true,
+  draggable = true,
+  showIndicators = true,
   autoplay = false,
   interval = 5000,
   label = 'Slides',
@@ -12,30 +20,102 @@ export default function Carousel({
   const [paused, setPaused] = useState(false);
   const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
-  const start = useRef(null);
+  const [width, setWidth] = useState(0);
+  const [dragPx, setDragPx] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const viewportRef = useRef(null);
+  const dragStart = useRef(null);
+  const dragSamples = useRef([]);
   const count = slides.length;
-  const current = count ? index % count : 0;
-  const playing = autoplay && count > 1 && !paused && !hover && !focus;
+  const wrap = loop || variant === 'stacked';
+  const current = count ? ((index % count) + count) % count : 0;
+  const playing = autoplay && count > 1 && !paused && !hover && !focus && !dragging;
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w) setWidth(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!playing) return;
-    const timer = setInterval(() => setIndex((i) => (i + 1) % count), Math.max(1, interval));
+    const timer = setInterval(() => setIndex((i) => i + 1), Math.max(1, interval));
     return () => clearInterval(timer);
-  }, [playing, count, interval]);
+  }, [playing, interval]);
+
   if (!count) return null;
-  const move = (delta) => setIndex((i) => (i + delta + count) % count);
-  const slide = slides[current];
+
+  const move = (delta) => {
+    setIndex((i) => {
+      const next = i + delta;
+      if (wrap) return next;
+      return clamp(next, 0, count - 1);
+    });
+  };
+  const goTo = (i) => setIndex(i);
+
+  const step = variant === 'centered' ? width * 0.78 + 14 : width;
+
+  const onPointerDown = (e) => {
+    if (!draggable || count < 2) return;
+    e.target.setPointerCapture(e.pointerId);
+    const sample = { x: e.clientX, t: performance.now() };
+    dragStart.current = sample;
+    dragSamples.current = [sample];
+    setDragging(true);
+  };
+  const onPointerMove = (e) => {
+    if (!dragStart.current) return;
+    let dx = e.clientX - dragStart.current.x;
+    if (!wrap) {
+      const overshoot = (current === 0 && dx > 0) || (current === count - 1 && dx < 0);
+      if (overshoot) dx *= 0.35;
+    }
+    setDragPx(dx);
+    const samples = dragSamples.current;
+    samples.push({ x: e.clientX, t: performance.now() });
+    if (samples.length > 6) samples.shift();
+  };
+  const endDrag = () => {
+    if (!dragStart.current) return;
+    const samples = dragSamples.current;
+    const last = samples[samples.length - 1];
+    const first = samples[0];
+    let velocity = 0;
+    if (last && first && last.t !== first.t) velocity = (last.x - first.x) / (last.t - first.t);
+    const dx = dragPx;
+    const distanceThreshold = Math.max(40, step * 0.22);
+    const shouldAdvance = Math.abs(dx) > distanceThreshold || Math.abs(velocity) > 0.45;
+    dragStart.current = null;
+    setDragging(false);
+    setDragPx(0);
+    if (shouldAdvance) move(dx < 0 ? 1 : -1);
+  };
+
   const ink = 'var(--cg-accent-text, color-mix(in srgb, currentColor 68%, var(--cg-accent, ' + accent + ')))';
+  const bg = theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)';
+  const fg = theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)';
+
+  const renderSlide = (s) =>
+    typeof s === 'string' ? (
+      <img src={s} alt="" className="w-full h-full object-cover" draggable={false} />
+    ) : s && typeof s === 'object' && 'src' in s ? (
+      <img src={s.src} alt={s.alt ?? ''} className="w-full h-full object-cover" draggable={false} />
+    ) : (
+      s
+    );
+
   return (
     <section
       aria-roledescription="carousel"
       aria-label={label}
-      tabIndex={0}
-      className={'overflow-hidden rounded-2xl w-full max-w-xl touch-pan-y ' + className}
-      style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
-        background: theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)',
-        color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
-      }}
+      className={'relative w-full max-w-xl select-none ' + className}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: fg }}
       onFocus={() => setFocus(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);
@@ -43,71 +123,165 @@ export default function Carousel({
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onKeyDown={(e) => {
-        if (e.target !== e.currentTarget && !e.target.closest('[data-controls]')) return;
+        if (e.target.closest('input, textarea, [contenteditable]')) return;
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();
           move(e.key === 'ArrowLeft' ? -1 : 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(count - 1);
         }
       }}
-      onTouchStart={(e) => {
-        const t = e.touches[0];
-        start.current = e.touches.length === 1 ? [t.clientX, t.clientY] : null;
-      }}
-      onTouchEnd={(e) => {
-        if (!start.current) return;
-        const t = e.changedTouches[0],
-          dx = t.clientX - start.current[0],
-          dy = t.clientY - start.current[1];
-        start.current = null;
-        if (Math.abs(dx) > Math.max(42, Math.abs(dy))) move(dx < 0 ? 1 : -1);
-      }}
     >
-      <div aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
-        <div
-          role="group"
-          aria-roledescription="slide"
-          aria-label={current + 1 + ' of ' + count}
-          key={current}
-          className="grid place-items-center [&>img]:w-full [&>img]:aspect-video [&>img]:object-cover"
-        >
-          {typeof slide === 'string' ? (
-            <img src={slide} alt="" />
-          ) : slide && typeof slide === 'object' && 'src' in slide ? (
-            <img src={slide.src} alt={slide.alt ?? ''} />
-          ) : (
-            slide
-          )}
-        </div>
+      <div
+        ref={viewportRef}
+        tabIndex={0}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={current + 1 + ' of ' + count}
+        aria-live={playing ? 'off' : 'polite'}
+        data-variant={variant}
+        data-dragging={dragging || undefined}
+        className={
+          'relative overflow-hidden rounded-2xl touch-pan-y outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--cg-accent,#6E8BFF)] ' +
+          (variant === 'stacked' ? 'aspect-video' : 'aspect-video')
+        }
+        style={{ background: bg, cursor: draggable && count > 1 ? (dragging ? 'grabbing' : 'grab') : undefined }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+      >
+        {variant === 'stacked' ? (
+          slides.map((s, i) => {
+            const rel = (() => {
+              let d = (i - current) % count;
+              if (d < 0) d += count;
+              return d;
+            })();
+            if (rel > 3 && count > 5) return null;
+            const isTop = rel === 0;
+            const tx = isTop ? dragPx : 0;
+            const rot = isTop ? dragPx * 0.02 : 0;
+            const recede = rel * 10;
+            const scale = 1 - rel * 0.045;
+            return (
+              <div
+                key={i}
+                aria-hidden={!isTop || undefined}
+                className="absolute inset-0 grid place-items-center rounded-2xl overflow-hidden [&>img]:w-full [&>img]:h-full"
+                style={{
+                  transform: `translate(${tx}px, ${recede}px) scale(${scale}) rotate(${rot}deg)`,
+                  transition: dragging && isTop ? 'none' : SPRING,
+                  zIndex: count - rel,
+                  boxShadow: rel === 0 ? '0 18px 40px -16px rgb(0 0 0 / 0.45)' : 'none',
+                }}
+                data-top={isTop || undefined}
+              >
+                {renderSlide(s)}
+              </div>
+            );
+          })
+        ) : variant === 'centered' ? (
+          <div
+            className="flex h-full items-center"
+            style={{
+              gap: 14,
+              transform: `translateX(${(width - width * 0.78) / 2 - current * step + dragPx}px)`,
+              transition: dragging ? 'none' : SPRING,
+            }}
+          >
+            {slides.map((s, i) => (
+              <div
+                key={i}
+                aria-hidden={i !== current || undefined}
+                className="flex-none h-full rounded-xl overflow-hidden grid place-items-center [&>img]:w-full [&>img]:h-full"
+                data-current={i === current || undefined}
+                style={{
+                  width: width ? width * 0.78 : '78%',
+                  opacity: i === current ? 1 : 0.42,
+                  transform: `scale(${i === current ? 1 : 0.92})`,
+                  transition: dragging ? 'none' : 'opacity 320ms ease, transform 320ms ease',
+                }}
+              >
+                {renderSlide(s)}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div
+            className="flex h-full [&>div]:flex-none [&>div]:w-full [&>div]:h-full [&>div]:grid [&>div]:place-items-center"
+            style={{
+              transform: `translateX(${-current * step + dragPx}px)`,
+              transition: dragging ? 'none' : SPRING,
+            }}
+          >
+            {slides.map((s, i) => (
+              <div key={i} aria-hidden={i !== current || undefined}>
+                {renderSlide(s)}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
+
       {count > 1 && (
-        <div
-          className="flex items-center justify-between p-4 gap-3 [&>button]:p-2 [&>button]:cursor-pointer"
-          data-controls=""
-        >
+        <div className="flex items-center justify-between pt-3.5 gap-3" data-controls="">
           <button
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="p-2 cursor-pointer rounded-full hover:bg-[color:color-mix(in_oklab,currentColor_10%,transparent)]"
             type="button"
             onClick={() => move(-1)}
+            disabled={!wrap && current === 0}
             aria-label="Previous slide"
           >
             ←
           </button>
-          <span style={{ color: ink }}>
-            {current + 1} / {count}
-          </span>
+
+          {showIndicators ? (
+            <div role="tablist" aria-label="Slides" className="flex items-center gap-1.5">
+              {slides.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === current}
+                  aria-label={'Go to slide ' + (i + 1)}
+                  onClick={() => goTo(i)}
+                  className="h-2 rounded-full cursor-pointer [transition:width_.3s_ease,background-color_.3s_ease] motion-reduce:transition-none"
+                  style={{
+                    width: i === current ? 20 : 8,
+                    background: i === current ? ink : 'color-mix(in oklab, currentColor 28%, transparent)',
+                  }}
+                />
+              ))}
+            </div>
+          ) : (
+            <span style={{ color: ink }}>
+              {current + 1} / {count}
+            </span>
+          )}
+
           {autoplay && (
             <button
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              className="p-2 cursor-pointer text-[13px]"
               type="button"
               onClick={() => setPaused((v) => !v)}
             >
               {paused ? 'Resume' : 'Pause'}
             </button>
           )}
+
           <button
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            className="p-2 cursor-pointer rounded-full hover:bg-[color:color-mix(in_oklab,currentColor_10%,transparent)]"
             type="button"
             onClick={() => move(1)}
+            disabled={!wrap && current === count - 1}
             aria-label="Next slide"
           >
             →
