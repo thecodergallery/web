@@ -7,13 +7,16 @@ import { pathToFileURL } from 'node:url';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://codergallery.com';
-const { render, routes, catalog } = await import(pathToFileURL(path.join(ROOT, 'dist-ssr/entry-server.js')).href);
+const { render, routes, catalog, structuredData, textFiles } = await import(pathToFileURL(path.join(ROOT, 'dist-ssr/entry-server.js')).href);
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const texts = await textFiles();
+
 function page(html, head, route) {
   const url = SITE + (head.path === '/' ? '/' : head.path);
+  const ld = route ? structuredData(route, head) : null;
   const tags = [
     `<title>${esc(head.title)}</title>`,
     `<meta name="description" content="${esc(head.description)}" />`,
@@ -29,12 +32,14 @@ function page(html, head, route) {
     `<meta property="og:image:alt" content="CoderGallery React components" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:image" content="${SITE}/codergallery-social.png" />`,
+    route && texts[`${route.slice(1)}.md`] ? `<link rel="alternate" type="text/markdown" href="${url}.md" />` : '',
+    ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n    ');
   return template
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
     .replace(/<meta name="description"[^>]*>\s*/, '')
-    .replace('</head>', `  ${tags}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root" data-path="${route ?? ''}">${html}</div>`);
+    .replace('</head>', () => `  ${tags}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root" data-path="${route ?? ''}">${html}</div>`);
 }
 
 // /learn -> dist/learn.html (served without a trailing slash by .htaccess); / -> dist/index.html
@@ -61,6 +66,12 @@ for (const route of list) {
 // Component catalog for the CoderGallery MCP server (mcp/): names, props and usage of every component.
 fs.mkdirSync(path.join(DIST, 'r'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(await catalog()));
+
+// llms.txt, llms-full.txt and Markdown copies for AI tools (src/lib/llmsText.ts)
+for (const [name, text] of Object.entries(texts)) {
+  fs.mkdirSync(path.dirname(path.join(DIST, name)), { recursive: true });
+  fs.writeFileSync(path.join(DIST, name), text);
+}
 
 // 404 page: rendered app shell for a path that doesn't exist, not hydrated (no data-path).
 {
@@ -103,11 +114,11 @@ fs.writeFileSync(path.join(DIST, 'r/catalog.json'), JSON.stringify(await catalog
   console.log(`legacy redirects: ${lines.length} lines`);
 }
 
-const today = new Date().toISOString().slice(0, 10);
+// No <lastmod>: the build doesn't know when a page last changed, and a date that is always today is ignored.
 fs.writeFileSync(
   path.join(DIST, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed
-    .map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${today}</lastmod></url>`)
+    .map((r) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc></url>`)
     .join('\n')}\n</urlset>\n`,
 );
 fs.writeFileSync(

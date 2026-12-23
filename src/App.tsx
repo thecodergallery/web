@@ -6,6 +6,7 @@ import Home from '@/pages/Home';
 import ComponentsIndex from '@/pages/ComponentsIndex';
 import ComponentGuide from '@/pages/ComponentGuides';
 import ComponentPage from '@/pages/ComponentPage';
+import { publishedCategoryPages } from '@/lib/categoryPages';
 import { LibraryLayout } from '@/components/gallery/LibraryLayout';
 import LearnIndex from '@/pages/learn/LearnIndex';
 import LearnCourse from '@/pages/learn/LearnCourse';
@@ -52,6 +53,9 @@ export default function App() {
             <Route path="introduction" element={<ComponentGuide page="introduction" />} />
             <Route path="installation" element={<ComponentGuide page="installation" />} />
             <Route path="theming" element={<ComponentGuide page="theming" />} />
+            {publishedCategoryPages.map((p) => (
+              <Route key={p.slug} path={p.slug} element={<ComponentsIndex key={p.slug} page={p} />} />
+            ))}
             <Route path=":slug" element={<ComponentPage />} />
           </Route>
           <Route path="/learn" element={<LearnIndex />} />

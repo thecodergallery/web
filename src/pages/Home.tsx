@@ -36,6 +36,7 @@ import { LatestPosts } from '@/components/site/LatestPosts';
 import { INSTAGRAM } from '@/components/site/SiteNav';
 import { useFlavor } from '@/lib/flavor';
 import { useComponentSource } from '@/lib/useComponentSource';
+import { categoryPath } from '@/lib/categoryPages';
 import { useSeo } from '@/lib/useSeo';
 import { courseIndex, lessonCount } from '@/lib/learn';
 
@@ -208,7 +209,7 @@ function Collection() {
             <Link to={'/components/' + sample.slug} className="h-link">
               {sample.name} <ArrowUpRight size={16} />
             </Link>
-            <Link to={'/components?category=' + encodeURIComponent(room.name)} className="h-link text-sm">
+            <Link to={categoryPath(room.name)} className="h-link text-sm">
               All {room.name.toLowerCase()} <ArrowRight size={15} />
             </Link>
           </div>
@@ -231,7 +232,7 @@ function Templates() {
     <section className="gallery-width template-showcase" aria-labelledby="templates-heading">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <h2 className="gallery-title" id="templates-heading">Start with a template</h2>
-        <Link to="/components?category=Templates" className="h-link text-sm">
+        <Link to="/components/templates" className="h-link text-sm">
           View all {count} templates <ArrowUpRight size={16} />
         </Link>
       </div>
@@ -395,7 +396,7 @@ export default function Home() {
             <Link to="/components" className="main-action">
               Browse components <ArrowRight size={17} />
             </Link>
-            <Link to="/components?category=Templates" className="alt-action">
+            <Link to="/components/templates" className="alt-action">
               View templates
             </Link>
           </div>

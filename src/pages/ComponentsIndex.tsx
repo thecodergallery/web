@@ -4,6 +4,7 @@ import { useLibrary } from '@/components/gallery/useLibrary';
 import { searchComponents } from '@/lib/componentSearch';
 import { categories, registry } from '@/registry';
 import { ComponentCard } from '@/components/gallery/ComponentCard';
+import { categoryPath, categoryQuestions, type CategoryPage } from '@/lib/categoryPages';
 import { useSeo } from '@/lib/useSeo';
 import { useFavorites } from '@/lib/favorites';
 
@@ -25,19 +26,22 @@ const picks = [
 const highlights = picks.flatMap((slug) => registry.filter((r) => r.slug === slug));
 const collection = [...highlights, ...registry.filter((r) => !picks.includes(r.slug))];
 
-export default function ComponentsIndex() {
+export default function ComponentsIndex({ page }: { page?: CategoryPage }) {
   const [params, setParams] = useSearchParams();
   const requested = params.get('category') ?? '';
-  const category = categories.includes(requested) ? requested : 'All';
+  const category = page?.category ?? (categories.includes(requested) ? requested : 'All');
+  const inCategory = registry.filter((r) => r.category === category).length;
   const q = params.get('q') ?? '';
   const saved = params.get('saved') === '1';
   const sort = params.get('sort') ?? 'featured';
   const { toggle, isFav } = useFavorites();
   const { openBrowse } = useLibrary();
   useSeo(
-    `${registry.length} free animated React components | CoderGallery`,
-    'Browse and customize React components, sections and page templates. Copy the source or install with one command.',
-    '/components',
+    page ? `${inCategory} ${page.title} | CoderGallery` : `${registry.length} free animated React components | CoderGallery`,
+    page
+      ? `${page.intro.split(/(?<=\.) /)[0]} Free, MIT licensed, TypeScript and Tailwind versions.`
+      : 'Browse and customize React components, sections and page templates. Copy the source or install with one command.',
+    page ? `/components/${page.slug}` : '/components',
   );
 
   const base = sort === 'az' ? [...registry].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'new' ? [...registry.filter((r) => r.isNew), ...registry.filter((r) => !r.isNew)] : category === 'All' ? collection : registry;
@@ -52,10 +56,15 @@ export default function ComponentsIndex() {
     setParams(next, { replace: true });
   };
 
+  // Moving between categories keeps the search, sorting and saved filter.
+  const keep = new URLSearchParams(params);
+  keep.delete('category');
+  const kept = keep.toString();
+
   return (
     <div className="library-page">
       <div className="lib-crumbs">
-        <span>Components</span>
+        {page ? <Link to="/components">Components</Link> : <span>Components</span>}
         <span aria-hidden="true">/</span>
         <span className="text-[color:var(--h-ink)]">{category === 'All' ? 'All' : category}</span>
         <button type="button" onClick={openBrowse} className="lib-browse ml-auto lg:!hidden">
@@ -65,10 +74,10 @@ export default function ComponentsIndex() {
       <div className="library-head">
         <div>
           <h1>
-            Component <em>library</em>
+            {page ? page.heading : <>Component <em>library</em></>}
           </h1>
           <p className="muted mt-3 max-w-xl text-[15.5px] leading-relaxed">
-            {registry.length} animated React components, sections and full page templates. Customise them live, then copy the code or install with one command.
+            {page ? page.intro : `${registry.length} animated React components, sections and full page templates. Customise them live, then copy the code or install with one command.`}
           </p>
         </div>
         <div className="flex flex-wrap gap-2 lg:hidden">
@@ -101,15 +110,15 @@ export default function ComponentsIndex() {
           </button>
         </div>
         <p className="meta hidden sm:block" aria-live="polite">
-          Showing {list.length} of {registry.length}
+          Showing {list.length} of {page ? inCategory : registry.length}
         </p>
       </div>
       <div className="library-filters" role="group" aria-label="Categories">
         {['All', ...categories].map((c) => (
-          <button key={c} aria-pressed={category === c} onClick={() => update('category', c)}>
+          <Link key={c} aria-current={category === c ? 'page' : undefined} to={{ pathname: c === 'All' ? '/components' : categoryPath(c), search: kept }}>
             {c}
             <span>{c === 'All' ? registry.length : registry.filter((r) => r.category === c).length}</span>
-          </button>
+          </Link>
         ))}
       </div>
       <div className="library-grid">
@@ -128,6 +137,16 @@ export default function ComponentsIndex() {
             Show all components
           </button>
         </div>
+      )}
+      {page && (
+        <section className="rule-2 mt-20 grid gap-10 pt-10 md:grid-cols-3" aria-label="Common questions">
+          {categoryQuestions(page).map(([q, a]) => (
+            <div key={q}>
+              <h2 className="font-medium">{q}</h2>
+              <p className="muted mt-2 text-[15px] leading-relaxed">{a}</p>
+            </div>
+          ))}
+        </section>
       )}
     </div>
   );

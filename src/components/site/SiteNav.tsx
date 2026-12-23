@@ -9,7 +9,7 @@ import { GitHubStars } from './GitHubStars';
 
 const NAV = [
   { label: 'Components', to: '/components' },
-  { label: 'Templates', to: '/components?category=Templates' },
+  { label: 'Templates', to: '/components/templates' },
   { label: 'Playground', to: '/playground' },
   { label: 'Learn', to: '/learn' },
   { label: 'Blog', to: '/blog/', external: true },
@@ -102,10 +102,10 @@ function QuickSearch() {
 export function SiteNav() {
   const { dark, toggle } = useTheme();
   const [open, setOpen] = useState(false);
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
   const active =
-    new URLSearchParams(search).get('category') === 'Templates'
-      ? '/components?category=Templates'
+    pathname === '/components/templates'
+      ? '/components/templates'
       : '/' + pathname.split('/')[1];
   const links = NAV.map((n) =>
     n.external ? (

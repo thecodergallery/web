@@ -89,9 +89,9 @@ function Introduction() {
       <section>
         <h2>Where to start</h2>
         {[
-          ['/components?category=Backgrounds', 'Backgrounds', 'Give a hero a moving backdrop.'],
-          ['/components?category=Sections', 'Sections', 'Add a navbar, pricing table or FAQ to a page.'],
-          ['/components?category=Templates', 'Templates', 'Start with a complete site and preview it full screen.'],
+          ['/components/backgrounds', 'Backgrounds', 'Give a hero a moving backdrop.'],
+          ['/components/sections', 'Sections', 'Add a navbar, pricing table or FAQ to a page.'],
+          ['/components/templates', 'Templates', 'Start with a complete site and preview it full screen.'],
           ['/ai', 'Use with AI', 'Connect your editor and ask it to add a component.'],
         ].filter(([to, name]) => to === '/ai' || registry.some((item) => item.category === name)).map(([to, name, description]) => (
           <Link key={to} className="guide-entry" to={to}>

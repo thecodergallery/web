@@ -1673,7 +1673,7 @@ body:has(.quick-search[open]) {
   padding-block: 20px 28px;
   flex-wrap: wrap;
 }
-.library-filters button {
+.library-filters a {
   padding: 7px 14px;
   font-size: 14px;
   font-weight: 500;
@@ -1688,11 +1688,11 @@ body:has(.quick-search[open]) {
   font-size: 0.85em;
   opacity: 0.7;
 }
-.library-filters button:hover,
+.library-filters a:hover,
 .library-tools > button:hover {
   background: var(--h-sunk);
 }
-.library-filters button[aria-pressed='true'] {
+.library-filters a[aria-current='page'] {
   background: var(--h-ink);
   color: var(--h-bg);
 }
@@ -1737,7 +1737,7 @@ body:has(.quick-search[open]) {
     padding-block: 18px 22px;
     gap: 6px;
   }
-  .library-filters button {
+  .library-filters a {
     font-size: 12px;
     padding: 6px 10px;
   }

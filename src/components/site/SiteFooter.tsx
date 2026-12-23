@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { INSTAGRAM } from './SiteNav';
+import { categoryPath } from '@/lib/categoryPages';
 import { categories, registry } from '@/registry';
 
 const year = new Date().getFullYear();
 
 export function SiteFooter() {
   const cols = [
-    { title: 'Components', links: categories.map((c) => ({ label: c, to: `/components?category=${encodeURIComponent(c)}` })) },
+    { title: 'Components', links: categories.map((c) => ({ label: c, to: categoryPath(c) })) },
     {
       title: 'Learn',
       links: [
@@ -20,7 +21,7 @@ export function SiteFooter() {
     {
       title: 'CoderGallery',
       links: [
-        { label: 'Use with AI', to: '/ai' },
+        { label: 'MCP server for AI', to: '/ai' },
         { label: 'Blog', to: '/blog/', external: true },
         { label: 'Instagram', to: INSTAGRAM, external: true },
       ],

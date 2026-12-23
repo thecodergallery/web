@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/site/PageHeader';
 import { Reveal } from '@/components/site/Reveal';
 import { registry } from '@/registry';
 import { agentSetup, MCP_URL } from '@/lib/agentSetup';
+import { aiFaq } from '@/lib/aiFaq';
 import { useSeo } from '@/lib/useSeo';
 
 const REGISTRY_URL = 'https://codergallery.com/r/{name}.json';
@@ -143,13 +144,12 @@ function Step({ n, title, children, i = 0 }: { n: string; title: ReactNode; chil
 
 export default function UseWithAI() {
   useSeo(
-    'CoderGallery MCP server: React components in Cursor, Claude Code, Codex and Lovable | CoderGallery',
+    'CoderGallery MCP server: React components in Cursor, Claude Code and Codex',
     `Connect Cursor, Claude Code, Codex, VS Code or Lovable to the free CoderGallery MCP server. Your AI can search ${registry.length} animated React components and page sections, read their props and install them. No account, no API key.`,
     '/ai',
   );
   const [params] = useSearchParams();
   const [client, setClient] = useState(() => CLIENTS.find((x) => x.id === params.get('editor'))?.id ?? CLIENTS[0].id);
-  const c = CLIENTS.find((x) => x.id === client) ?? CLIENTS[0];
 
   return (
     <div className="container pb-16 pt-32 sm:pt-40">
@@ -194,26 +194,29 @@ export default function UseWithAI() {
               </button>
             ))}
           </div>
-          <div className="mt-6 max-w-2xl space-y-4" role="tabpanel" aria-label={c.name}>
-            {c.command && <Snippet code={c.command} label="Run in your terminal" prompt />}
-            {c.config && <Snippet code={c.config} label={c.command ? `Or add to ${c.file}` : c.file ?? 'Config'} />}
-            {c.steps && (
-              <ol className="panel-h divide-y divide-[color:var(--h-line)]">
-                {c.steps.map((step, i) => (
-                  <li key={i} className="flex gap-4 px-5 py-4 text-[15px] leading-relaxed">
-                    <span className="serif-num w-5 shrink-0 text-xl leading-none">{i + 1}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
-            {c.after && (
-              <p className="flex gap-3 pt-1 text-[15px] leading-relaxed">
-                <Plug size={17} className="mt-1 shrink-0" style={{ color: 'var(--h-accent)' }} />
-                <span>{c.after}</span>
-              </p>
-            )}
-          </div>
+          {/* All panels stay in the page, so search engines and AI tools can read every setup. */}
+          {CLIENTS.map((c) => (
+            <div key={c.id} hidden={client !== c.id} className="mt-6 max-w-2xl space-y-4" role="tabpanel" aria-label={c.name}>
+              {c.command && <Snippet code={c.command} label="Run in your terminal" prompt />}
+              {c.config && <Snippet code={c.config} label={c.command ? `Or add to ${c.file}` : c.file ?? 'Config'} />}
+              {c.steps && (
+                <ol className="panel-h divide-y divide-[color:var(--h-line)]">
+                  {c.steps.map((step, i) => (
+                    <li key={i} className="flex gap-4 px-5 py-4 text-[15px] leading-relaxed">
+                      <span className="serif-num w-5 shrink-0 text-xl leading-none">{i + 1}</span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {c.after && (
+                <p className="flex gap-3 pt-1 text-[15px] leading-relaxed">
+                  <Plug size={17} className="mt-1 shrink-0" style={{ color: 'var(--h-accent)' }} />
+                  <span>{c.after}</span>
+                </p>
+              )}
+            </div>
+          ))}
         </Step>
 
         <Step n="02" title={<>Ask for what you want</>} i={1}>
@@ -282,11 +285,7 @@ export default function UseWithAI() {
 
       <Reveal>
         <div className="rule-2 mt-24 grid gap-10 pt-10 md:grid-cols-3">
-          {[
-            ['Is it really free?', 'Yes. The CoderGallery MCP server and every component are free. There is no account, key or paid plan.'],
-            ['Where does the code go?', 'Into your project, as plain files you own. There is no package to install or keep updated.'],
-            ['How does it stay current?', 'The server reads the live catalog on codergallery.com, so new components show up in your editor the day they ship.'],
-          ].map(([q, a]) => (
+          {aiFaq.map(([q, a]) => (
             <div key={q}>
               <h3 className="font-medium">{q}</h3>
               <p className="muted mt-2 text-[15px] leading-relaxed">{a}</p>
