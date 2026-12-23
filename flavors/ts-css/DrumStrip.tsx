@@ -3,6 +3,8 @@ import './DrumStrip.css';
 export interface PrintItem {
   title: string;
   src?: string;
+  /** What the picture shows, for screen readers and search engines. */
+  alt?: string;
 }
 export interface DrumStripProps {
   theme?: 'light' | 'dark';
@@ -265,7 +267,7 @@ export default function DrumStrip({
               className="print"
               tabIndex={d === 0 ? 0 : -1}
               aria-hidden={far || undefined}
-              aria-label={item.title}
+              aria-label={item.alt ? `${item.title}: ${item.alt}` : item.title}
               aria-current={d === 0}
               style={{
                 zIndex: Math.round(1000 - a * 100),
@@ -279,7 +281,7 @@ export default function DrumStrip({
                 else step(1);
               }}
             >
-              {item.src ? <img src={item.src} alt="" draggable={false} /> : <span>{item.title}</span>}
+              {item.src ? <img src={item.src} alt={item.alt ?? ''} draggable={false} /> : <span>{item.title}</span>}
               {showLabels && (
                 <span>
                   {String(i + 1).padStart(2, '0')} / {item.title}

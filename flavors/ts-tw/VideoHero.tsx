@@ -46,19 +46,19 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='video-hero'] {
   --m-a: var(--vh-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
-  --m-ground: var(--cg-bg, #0b0b0c);
-  --m-face: var(--cg-card, #232328);
-  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
-  --m-rim: var(--cg-border, #3a3a41);
+  --m-ground: oklch(from var(--cg-bg, #0b0b0c) min(l, 0.24) c h);
+  --m-face: oklch(from var(--cg-card, #232328) min(l, 0.32) c h);
+  --m-ink: oklch(from var(--cg-card-fg, var(--cg-fg, #f4f4f5)) max(l, 0.93) c h);
+  --m-rim: oklch(from var(--cg-border, #3a3a41) min(l, 0.45) c h);
   --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
   --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
   --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 [data-mech='video-hero'][data-theme='light'] {
-  --m-ground: var(--cg-bg, #f0f0ef);
-  --m-face: var(--cg-card, #ffffff);
-  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
-  --m-rim: var(--cg-border, #cfcfce);
+  --m-ground: oklch(from var(--cg-bg, #f0f0ef) max(l, 0.9) c h);
+  --m-face: oklch(from var(--cg-card, #ffffff) max(l, 0.93) c h);
+  --m-ink: oklch(from var(--cg-card-fg, var(--cg-fg, #101011)) min(l, 0.3) c h);
+  --m-rim: oklch(from var(--cg-border, #cfcfce) max(l, 0.75) c h);
   --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
   --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
 }
@@ -143,8 +143,9 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
   }
 }`;
 
-const STYLES = `[data-video-hero]{--vh-bg:var(--cg-bg, #0b0b0c);--vh-fg:var(--cg-fg, #f4f4f5);--vh-muted:var(--cg-muted, #a3a3ab);--vh-line:var(--cg-border, #2f2f35);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
-[data-video-hero][data-theme='light']{--vh-bg:var(--cg-bg, #f0f0ef);--vh-fg:var(--cg-fg, #101011);--vh-muted:var(--cg-muted, #57575c);--vh-line:var(--cg-border, #d2d2d1);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
+const STYLES = `/* The words sit on a photo or film, not on the page. theme decides if they are light or dark: the page palette only tints them. */
+[data-video-hero]{--vh-bg: oklch(from var(--cg-bg, #0b0b0c) min(l, 0.24) c h);--vh-fg: oklch(from var(--cg-fg, #f4f4f5) max(l, 0.93) c h);--vh-muted: oklch(from var(--cg-muted, #a3a3ab) max(l, 0.7) c h);--vh-line: oklch(from var(--cg-border, #2f2f35) min(l, 0.45) c h);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(14,14,12,0.35) 0%,rgba(14,14,12,0.1) 35%,rgba(14,14,12,0.82) 100%));--vh-ink:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))}
+[data-video-hero][data-theme='light']{--vh-bg: oklch(from var(--cg-bg, #f0f0ef) max(l, 0.9) c h);--vh-fg: oklch(from var(--cg-fg, #101011) min(l, 0.3) c h);--vh-muted: oklch(from var(--cg-muted, #57575c) min(l, 0.5) c h);--vh-line: oklch(from var(--cg-border, #d2d2d1) max(l, 0.75) c h);--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,rgba(244,241,234,0.3) 0%,rgba(244,241,234,0.15) 35%,rgba(244,241,234,0.92) 100%))}
 [data-vh-blob]:nth-child(1){top:5%;left:-5%;background:var(--vh-accent);opacity:0.55}
 [data-vh-blob]:nth-child(2){top:30%;right:-10%;background:#4d6a73;animation-duration:23s;animation-delay:-6s}
 [data-vh-blob]:nth-child(3){bottom:-20%;left:25%;background:#6b5a45;animation-duration:27s;animation-delay:-12s}
@@ -196,7 +197,7 @@ export interface VideoHeroProps {
   secondaryLabel?: string;
   secondaryHref?: string;
   /** The background video (mp4 or webm), muted and looping. Empty plays the moving light. */
-  images?: (string | { src: string; focus?: string })[];
+  images?: (string | { src: string; focus?: string; alt?: string })[];
   slideshow?: boolean;
   interval?: number;
   showControls?: boolean;
@@ -323,13 +324,15 @@ export default function VideoHero({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="absolute inset-0 z-[-1]" aria-hidden="true">
+      <div className="absolute inset-0 z-[-1]">
         {count ? (
           <img className="absolute inset-0 w-full h-full object-cover" fetchPriority={priority ? 'high' : undefined} loading={priority ? 'eager' : undefined} decoding="async" src={typeof image === 'string' ? image : image.src}
-            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt={typeof image === 'string' ? '' : (image.alt ?? '')} />
         ) : src ? (
           <video
             ref={videoRef}
+            aria-hidden="true"
+            tabIndex={-1}
             className="absolute inset-0 w-full h-full object-cover"
             src={src}
             poster={poster || undefined}

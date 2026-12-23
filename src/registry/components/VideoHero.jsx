@@ -161,7 +161,7 @@ export default function VideoHero({
         minHeight: height,
       }}
     >
-      <div className="video-hero__media" aria-hidden="true">
+      <div className="video-hero__media">
         {count ? (
           <img
             className="video-hero__video"
@@ -170,11 +170,13 @@ export default function VideoHero({
             decoding="async"
             src={typeof image === 'string' ? image : image.src}
             style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }}
-            alt=""
+            alt={typeof image === 'string' ? '' : (image.alt ?? '')}
           />
         ) : src ? (
           <video
             ref={videoRef}
+            aria-hidden="true"
+            tabIndex={-1}
             className="video-hero__video"
             src={src}
             poster={poster || undefined}
@@ -184,7 +186,7 @@ export default function VideoHero({
             playsInline
           />
         ) : (
-          <div className="video-hero__scene" style={{ display: 'var(--cg-decoration, block)' }}>
+          <div className="video-hero__scene" aria-hidden="true" style={{ display: 'var(--cg-decoration, block)' }}>
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />

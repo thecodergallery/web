@@ -98,7 +98,7 @@ export interface CodeTab {
   label: string;
   /** The code. Copied exactly as written. */
   code?: string;
-  /** js, jsx, ts, tsx, css, json, sh, bash, shell or text. Picks the colouring and the label. */
+  /** js, jsx, ts, tsx, python, css, json, sh, bash, shell or text. Picks the colouring and the label. */
   language?: string;
   /** Shown above the code, e.g. 'src/Button.tsx'. */
   filename?: string;
@@ -127,6 +127,10 @@ export interface CodeTabsProps {
   lineNumbers?: boolean;
   /** Limit the height (px); longer code scrolls. */
   maxHeight?: number;
+  /** Heading above the tabs. Empty hides it. */
+  title?: string;
+  /** Line under the heading. */
+  text?: string;
   /** Accessible name of the tab list. */
   label?: string;
   theme?: 'dark' | 'light';
@@ -138,6 +142,9 @@ export interface CodeTabsProps {
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
   root: "group/ct relative box-border block w-full max-w-full min-w-0 overflow-hidden isolate border border-[color:var(--ctabs-border)] rounded-[16px] bg-[color:var(--ctabs-bg)] text-[color:var(--ctabs-fg)] [box-shadow:var(--ctabs-shadow)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--ctabs-accent:var(--cg-accent,var(--ctabs-accent-prop,#ff5a1f))] [--ctabs-focus:var(--cg-focus,var(--ctabs-accent))] [--ctabs-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--ctabs-bg:var(--cg-card,#232328)] data-[theme=dark]:[--ctabs-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--ctabs-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--ctabs-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--ctabs-code:color-mix(in_oklab,var(--ctabs-bg)_82%,#000)] data-[theme=dark]:[--ctabs-strong:color-mix(in_oklab,var(--ctabs-accent)_75%,#fff)] data-[theme=dark]:[--ctabs-danger:#ff9e8f] data-[theme=dark]:[--ctabs-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=dark]:[--ctabs-t-keyword:#8fd3ff] data-[theme=dark]:[--ctabs-t-string:#a6e9b9] data-[theme=dark]:[--ctabs-t-comment:#7f9599] data-[theme=dark]:[--ctabs-t-number:#f3c58f] data-[theme=dark]:[--ctabs-t-fn:#5ee8d3] data-[theme=dark]:[--ctabs-t-type:#c9b2ff] data-[theme=dark]:[--ctabs-t-prop:#a9c4ff] data-[theme=dark]:[--ctabs-t-punct:#9aabb0] data-[theme=dark]:[--ctabs-t-plain:#dfe9eb] data-[theme=light]:[--ctabs-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--ctabs-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--ctabs-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--ctabs-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--ctabs-code:color-mix(in_oklab,var(--ctabs-bg)_96%,#0f3a36)] data-[theme=light]:[--ctabs-strong:color-mix(in_oklab,var(--ctabs-accent)_60%,#000)] data-[theme=light]:[--ctabs-danger:#b42318] data-[theme=light]:[--ctabs-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=light]:[--ctabs-t-keyword:#0a5c9e] data-[theme=light]:[--ctabs-t-string:#17703f] data-[theme=light]:[--ctabs-t-comment:#53636a] data-[theme=light]:[--ctabs-t-number:#984a00] data-[theme=light]:[--ctabs-t-fn:#00706a] data-[theme=light]:[--ctabs-t-type:#6538c9] data-[theme=light]:[--ctabs-t-prop:#2d55a0] data-[theme=light]:[--ctabs-t-punct:#4f5f63] data-[theme=light]:[--ctabs-t-plain:#182326] before:content-[''] before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:pointer-events-none before:[background:radial-gradient(70%_120px_at_100%_0%,color-mix(in_oklab,var(--ctabs-accent)_16%,transparent),transparent_75%),linear-gradient(90deg,transparent_10%,color-mix(in_oklab,var(--ctabs-accent)_55%,transparent)_50%,transparent_90%)_top/100%_1px_no-repeat] data-[decoration=none]:before:hidden forced-colors:before:hidden",
+  head: "px-5 pt-5 pb-3",
+  title: "m-0 text-[clamp(1.25rem,3.4vw,1.625rem)] font-semibold leading-[1.15] tracking-[-0.025em] [text-wrap:balance] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))]",
+  text: "m-0 mt-1 text-[15px] leading-normal text-[color:var(--ctabs-muted)]",
   bar: "flex items-end gap-2 pt-1.5 px-2 pb-0 border-b border-[color:var(--ctabs-border)]",
   tabs: "[contain:inline-size] relative flex flex-[1_1_auto] min-w-0 overflow-x-auto overflow-y-hidden [scrollbar-width:thin] [overscroll-behavior-x:contain]",
   tab: "flex-none min-h-11 max-w-[260px] px-3.5 py-0 border-0 rounded-t-[10px] bg-transparent text-[color:var(--ctabs-muted)] [font:500_13px/1.2_var(--ctabs-mono)] whitespace-nowrap overflow-hidden text-ellipsis cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease] motion-reduce:[transition:none] hover:text-[color:var(--ctabs-fg)] aria-selected:text-[color:var(--ctabs-fg)] aria-selected:bg-[color-mix(in_oklab,var(--ctabs-accent)_9%,transparent)] focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-[color:var(--ctabs-focus)] forced-colors:aria-selected:text-[Highlight]",
@@ -226,6 +233,10 @@ const JS_WORDS = new Set(
   'import export from default function return const let var if else for while do switch case break continue new class extends super this typeof instanceof in of as async await yield try catch finally throw interface type enum implements null undefined true false void delete static readonly public private protected keyof satisfies'.split(' '),
 );
 
+const PY_WORDS = new Set(
+  'False None True and as assert async await break case class continue def del elif else except finally for from global if import in is lambda match nonlocal not or pass raise return self try while with yield'.split(' '),
+);
+
 const RX = {
   ws: /\s+/y,
   slash: /\/\/[^\n]*/y,
@@ -242,6 +253,8 @@ const RX = {
   shVar: /\$\{?\w+\}?/y,
   flag: /--?[\w-]+/y,
   shWord: /[^\s'"#$|&;<>()]+/y,
+  pyStr: /[rRbBfFuU]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|'(?:\\.|[^'\\\n])*'?|"(?:\\.|[^"\\\n])*"?)/y,
+  pyAt: /@[\w.]+/y,
   jsonNum: /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/y,
 };
 
@@ -255,10 +268,11 @@ const nextChar = (s: string, i: number) => {
   return s[i] ?? '';
 };
 
-type Family = 'js' | 'css' | 'sh' | 'json' | 'text';
+type Family = 'js' | 'py' | 'css' | 'sh' | 'json' | 'text';
 const familyOf = (lang = ''): Family => {
   const l = lang.toLowerCase();
   if (/^(js|jsx|ts|tsx|mjs|cjs|javascript|typescript)$/.test(l)) return 'js';
+  if (/^(py|python|python3)$/.test(l)) return 'py';
   if (/^(css|scss|less)$/.test(l)) return 'css';
   if (/^(sh|bash|zsh|shell|console|terminal)$/.test(l)) return 'sh';
   if (/^(json|json5|jsonc)$/.test(l)) return 'json';
@@ -299,6 +313,21 @@ function tokenize(code: string, lang?: string): CodeToken[][] {
         push(m, attr ? 'prop' : JS_WORDS.has(m) ? 'keyword' : nextChar(code, end) === '(' ? 'fn' : before || /^[A-Z]/.test(m) ? 'type' : 'plain');
       } else if ((m = take(RX.num, code, i))) push(m, 'number');
       else push((m = ch), 'punct');
+    } else if (fam === 'py') {
+      if ((m = take(RX.hash, code, i))) push(m, 'comment');
+      else if ((m = take(RX.pyStr, code, i))) push(m, 'string');
+      else if (wasStart && (m = take(RX.pyAt, code, i))) push(m, 'fn');
+      else if ((m = take(RX.ident, code, i))) {
+        const end = i + m.length;
+        const named = parens > 0 && /^\s*=(?!=)/.test(code.slice(end));
+        push(m, PY_WORDS.has(m) ? 'keyword' : named ? 'prop' : nextChar(code, end) === '(' ? 'fn' : /^[A-Z]/.test(m) ? 'type' : 'plain');
+      } else if ((m = take(RX.num, code, i))) push(m, 'number');
+      else {
+        m = ch;
+        if (ch === '(') parens++;
+        else if (ch === ')') parens = Math.max(0, parens - 1);
+        push(m, 'punct');
+      }
     } else if (fam === 'css') {
       if ((m = take(RX.block, code, i))) push(m, 'comment');
       else if ((m = take(RX.str, code, i))) push(m, 'string');
@@ -349,13 +378,16 @@ function tokenize(code: string, lang?: string): CodeToken[][] {
   return lines;
 }
 
-const LANG_NAMES: Record<Family, string> = { js: 'JavaScript', css: 'CSS', sh: 'Shell', json: 'JSON', text: 'Text' };
+const LANG_NAMES: Record<Family, string> = { js: 'JavaScript', py: 'Python', css: 'CSS', sh: 'Shell', json: 'JSON', text: 'Text' };
 const langLabel = (lang?: string) => {
   const l = (lang ?? '').toLowerCase();
   if (l === 'ts' || l === 'typescript') return 'TypeScript';
   if (l === 'tsx') return 'TSX';
   if (l === 'jsx') return 'JSX';
-  return lang ? LANG_NAMES[familyOf(lang)] : '';
+  if (!lang) return '';
+  const fam = familyOf(l);
+  // A language without colouring still gets its own name on the badge.
+  return fam === 'text' && !/^(text|txt|plain|plaintext)$/.test(l) ? lang.charAt(0).toUpperCase() + lang.slice(1) : LANG_NAMES[fam];
 };
 
 const noop = () => () => {};
@@ -378,6 +410,8 @@ export default function CodeTabs({
   onTabChange,
   lineNumbers = true,
   maxHeight,
+  title = '',
+  text = '',
   label = 'Code examples',
   theme = 'dark',
   accent = '#FF5A1F',
@@ -504,6 +538,12 @@ export default function CodeTabs({
 
   return (
     <div data-mech="code-tabs" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+      {(title || text) && (
+        <div className={C.head}>
+          {title && <h2 className={C.title}>{title}</h2>}
+          {text && <p className={C.text}>{text}</p>}
+        </div>
+      )}
       <div className={C.bar}>
         <div ref={listRef} className={C.tabs} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
           {tabs.map((tab, i) => (

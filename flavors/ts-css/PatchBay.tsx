@@ -191,7 +191,7 @@ export default function PatchBay({
         </div>
         <div ref={bay} className="pb-bay">
           {side('in', left)}
-          <div className="pb-hub">
+          <div className="pb-hub" data-long={hub.split(/\s+/).some((word) => word.length > 7) || undefined}>
             <span className="pb-ports" aria-hidden="true">
               {left.map((t) => (
                 <i key={t.name} data-on={isOn('in', t) || undefined} />

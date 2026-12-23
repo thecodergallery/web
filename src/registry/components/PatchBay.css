@@ -290,6 +290,7 @@
   }
   & .pb-hub b {
     max-width: 6em;
+    min-width: min-content;
     font: 650 18px/1.15 var(--m-display);
     text-align: center;
   }
@@ -331,6 +332,14 @@
     & .pb-hub b {
       max-width: 3.4em;
       font-size: 15px;
+    }
+    /* A long name runs up the unit, so the cables keep their room. */
+    & .pb-hub[data-long] b {
+      max-width: none;
+      padding-block: 14px;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      white-space: nowrap;
     }
   }
   @media (prefers-reduced-motion: reduce) {

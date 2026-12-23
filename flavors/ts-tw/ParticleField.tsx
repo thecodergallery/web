@@ -27,7 +27,7 @@ interface Particle {
 
 export default function ParticleField({
   count = 90,
-  color = '#FF8A3D',
+  color = '#FF5A1F',
   linkDistance = 120,
   speed = 0.4,
   mouseRadius = 140,

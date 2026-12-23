@@ -113,9 +113,9 @@ export interface UploadItem {
   /** 0 to 100. */
   progress: number;
   /** Readable reason for invalid and error rows. */
-  error?: string;
+  error?: string | undefined;
   /** Object URL of the image preview, revoked when the row goes. */
-  preview?: string;
+  preview?: string | undefined;
 }
 
 /**

@@ -38,7 +38,7 @@ export interface DentalClinicTemplateProps {
   /** Load Funnel Display and Funnel Sans from Google Fonts. */
   fonts?: boolean;
   /** Optional scrolling element. Defaults to the window. */
-  scrollContainer?: RefObject<HTMLElement | null>;
+  scrollContainer?: RefObject<HTMLElement | null> | undefined;
   className?: string;
 }
 
@@ -510,7 +510,7 @@ function Count({
   value: number;
   decimals: number;
   suffix: string;
-  scrollContainer?: RefObject<HTMLElement | null>;
+  scrollContainer?: RefObject<HTMLElement | null> | undefined;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [n, setN] = useState(value);

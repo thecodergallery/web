@@ -10,7 +10,7 @@ React 19 + Vite 8 + TypeScript, static prerendering. Tailwind 3 is used by the s
 The WordPress blog (`/blog`) is separate: never touch or overwrite it.
 
 ## Commands
-- `npm ci` then `npm run typecheck`, `npm run typecheck:flavors`, `npm run lint`
+- `npm ci` then `npm run typecheck`, `npm run typecheck:flavors`, `npm run lint`, `npm run check:props`
 - `npm run build` runs everything: sandbox runtime, flavour generation, registry JSON (`public/r`), Vite client + SSR, prerender
 - `npm run dev` to work locally. `VITE_SHOW_ALL=1 npm run dev` also shows hidden (unpublished) components
 - `sh scripts/deploy.sh` builds and pushes to `deploy` (CI does this for you on merge to `main`)

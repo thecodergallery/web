@@ -258,7 +258,7 @@ const mechanicalCommon: Control[] = [
 ];
 const themeRows: PropRow[] = [
   ['theme', "'dark' | 'light'", "'dark'", 'Colour theme.'],
-  ['accent', 'string', "'#B3C7A6'", 'Accent colour for dots, highlights and buttons.'],
+  ['accent', 'string', "'#FF5A1F'", 'Accent colour for dots, highlights and buttons.'],
 ];
 const themeRowsWith = (accent: string, theme: 'dark' | 'light' = 'dark'): PropRow[] => [
   ['theme', "'dark' | 'light'", `'${theme}'`, 'Colour theme.'],
@@ -276,7 +276,7 @@ type Def = Omit<RegistryItem, 'slug' | 'name' | 'file' | 'category' | 'tagline' 
 
 const overlayRows: PropRow[] = [
   ['theme','dark | light',"'dark'",'Colour scheme.'],
-  ['accent','string',"'#72e6bd'",'Highlight colour.'], common,
+  ['accent','string',"'#FF5A1F'",'Highlight colour.'], common,
 ];
 const heroImages = (v: Values) => String(v.imageList || '').split(/,\s*/).filter(Boolean)
   .map((src, index) => index === 0 && v.imageFocus ? { src, focus: v.imageFocus } : src);
@@ -307,11 +307,13 @@ const defs: Record<string, Def> = {
       ...sectionCommon,
     ],
     props: [
-      ['tabs', 'CodeTab[]', 'sample files', 'Tabs: { label, code?, language?, filename?, highlight?, lineNumbers?, tokens? }. language: js, jsx, ts, tsx, css, json, sh/bash/shell or text. highlight: line numbers from 1. tokens: your own colouring, one array of { text, kind? } per line (kinds: keyword, string, comment, number, punct, fn, type, prop, plain). The built-in tabs are sample code.'],
+      ['tabs', 'CodeTab[]', 'sample files', 'Tabs: { label, code?, language?, filename?, highlight?, lineNumbers?, tokens? }. language: js, jsx, ts, tsx, python, css, json, sh/bash/shell or text; any other name shows on the badge without colouring. highlight: line numbers from 1. tokens: your own colouring, one array of { text, kind? } per line (kinds: keyword, string, comment, number, punct, fn, type, prop, plain). The built-in tabs are sample code.'],
       ['defaultIndex', 'number', '0', 'Tab shown first.'],
       ['onTabChange', '(index: number) => void', '—', 'Called when another tab is chosen.'],
       ['lineNumbers', 'boolean', 'true', 'Number the lines (a tab can override it).'],
       ['maxHeight', 'number', '—', 'Height limit in px. Longer code scrolls inside the block.'],
+      ['title', 'string', "''", 'Heading above the tabs. Empty hides it.'],
+      ['text', 'string', "''", 'Line under the heading.'],
       ['label', 'string', "'Code examples'", 'Accessible name of the tab list.'],
       ...themeRowsWith('#FF5A1F'),
       common,
@@ -335,7 +337,7 @@ const defs: Record<string, Def> = {
   },
   'orbit-prints': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Far horizons","angle":19,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"angle","label":"Arc angle","type":"range","min":12,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#ff764b","Accent for the gallery."],["title","string","Far horizons","Heading for the gallery."],["angle","number","19","Arc angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Far horizons","angle":19,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"angle","label":"Arc angle","type":"range","min":12,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","'dark'","Theme for the gallery."],["accent","string","'#FF5A1F'","Accent for the gallery."],["title","string","Far horizons","Heading for the gallery."],["angle","number","19","Arc angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","{ title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><OrbitPrints key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('OrbitPrints',v,d),
   },
@@ -507,7 +509,7 @@ const steps = [
   },
   'pinboard-editions': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Field notes","spread":16,"size":100,"radius":4,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4,"expanded":true},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"spread","label":"Fan spread","type":"range","min":5,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1},{"prop":"expanded","label":"Start open","type":"toggle"}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#f34433","Accent for the gallery."],["title","string","Field notes","Heading for the gallery."],["spread","number","16","Fan spread for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","4","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["expanded","boolean","true","Start open for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Field notes","spread":16,"size":100,"radius":4,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4,"expanded":true},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"spread","label":"Fan spread","type":"range","min":5,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1},{"prop":"expanded","label":"Start open","type":"toggle"}],props:[["theme","'light' | 'dark'","'dark'","Theme for the gallery."],["accent","string","'#FF5A1F'","Accent for the gallery."],["title","string","Field notes","Heading for the gallery."],["spread","number","16","Fan spread for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","4","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["expanded","boolean","true","Start open for the gallery."],["items","PrintItem[]","Nine prints","{ title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><PinboardEditions key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('PinboardEditions',v,d),
   },
@@ -642,7 +644,7 @@ export function Board() {
   },
   'drift-atlas': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Wild places","parallax":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"parallax","label":"Parallax","type":"range","min":0,"max":60,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#468aff","Accent for the gallery."],["title","string","Wild places","Heading for the gallery."],["parallax","number","24","Parallax for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Wild places","parallax":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"parallax","label":"Parallax","type":"range","min":0,"max":60,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","'dark'","Theme for the gallery."],["accent","string","'#FF5A1F'","Accent for the gallery."],["title","string","Wild places","Heading for the gallery."],["parallax","number","24","Parallax for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","{ title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><DriftAtlas key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('DriftAtlas',v,d),
   },
@@ -762,7 +764,7 @@ export function Board() {
   },
   'passage-gallery': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Through the pass","depth":320,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"depth","label":"Depth","type":"range","min":180,"max":500,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#e06b32","Accent for the gallery."],["title","string","Through the pass","Heading for the gallery."],["depth","number","320","Depth for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Through the pass","depth":320,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"depth","label":"Depth","type":"range","min":180,"max":500,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","'dark'","Theme for the gallery."],["accent","string","'#FF5A1F'","Accent for the gallery."],["title","string","Through the pass","Heading for the gallery."],["depth","number","320","Depth for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","{ title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><PassageGallery key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('PassageGallery',v,d),
   },
@@ -886,7 +888,7 @@ export function Board() {
   },
   'drum-strip': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Pacific roll","bend":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"bend","label":"Bend angle","type":"range","min":8,"max":36,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#599f70","Accent for the gallery."],["title","string","Pacific roll","Heading for the gallery."],["bend","number","24","Bend angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Pacific roll","bend":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"bend","label":"Bend angle","type":"range","min":8,"max":36,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","'dark'","Theme for the gallery."],["accent","string","'#FF5A1F'","Accent for the gallery."],["title","string","Pacific roll","Heading for the gallery."],["bend","number","24","Bend angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","{ title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><DrumStrip key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('DrumStrip',v,d),
   },
@@ -943,7 +945,7 @@ export function Board() {
       ['accent2', 'string', 'from preset', 'Second colour: rim light, highlights and the glow behind the cloud.'],
       ['background', 'string', 'from preset', 'Background colour. --cg-bg overrides the preset, this prop overrides both.'],
       ['eyebrow', 'string', "'Sample waitlist'", 'Small line above the headline.'],
-      ['title', 'string', "'Get in early.'", 'The headline (h1).'],
+      ['title', 'string', "'Get in before the doors open.'", 'The headline (h1).'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
       ['points', 'string[]', 'three promises', 'Short lines under the form. [] hides them.'],
       ['label', 'string', "'Email address'", 'Visible label of the email field.'],
@@ -1079,7 +1081,7 @@ export function Board() {
   },
   'eclipse-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the error page."],["accent","string","#ff8450","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","'dark'","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Eclipse404 {...v}/>,
     usage:(v,d)=>sectionExample('Eclipse404',v,d),
   },
@@ -1227,7 +1229,7 @@ export function Board() {
   },
   'ocean-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#5ad7ff","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Ocean404 {...v}/>,
     usage:(v,d)=>sectionExample('Ocean404',v,d),
   },
@@ -1368,7 +1370,7 @@ export function Board() {
   },
   'grotto-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#73eee2","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Grotto404 {...v}/>,
     usage:(v,d)=>sectionExample('Grotto404',v,d),
   },
@@ -1398,7 +1400,7 @@ export function Board() {
       ['onAddToCart', '(selection, price) => void | Promise', '—', 'Called by the button. Return a promise for an "Adding…" state; a rejection shows an error. Without it the demo says no cart is connected.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
       ...themeRowsWith('#FF5A1F'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the corner wash and the wall glow.'],
+      ['decoration', "'default' | 'none'", "'none'", 'none removes the corner wash and the wall glow.'],
       common,
     ],
     preview: (v) => (
@@ -1504,7 +1506,7 @@ export function Board() {
   },
   'directory-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Page missing.","message":"This address may have changed. Try one of these destinations.","button":"Back to home","href":"/","path":"/journal/field-notes","height":620,"showCode":true,"browse":"/components","docs":"/components/introduction","journal":"/blog/","contact":"/links"},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"path","label":"Requested path","type":"text"},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"browse","label":"Browse URL","type":"text"},{"prop":"docs","label":"Docs URL","type":"text"},{"prop":"journal","label":"Journal URL","type":"text"},{"prop":"contact","label":"Links URL","type":"text"}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ff985e","Accent for the error page."],["title","string","Page missing.","Heading for the error page."],["message","string","This address may have changed. Try one of these destinations.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["path","string","/journal/field-notes","Requested path for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["browse","string","/components","Browse URL for the error page."],["docs","string","/components/introduction","Docs URL for the error page."],["journal","string","/blog/","Journal URL for the error page."],["contact","string","/links","Links URL for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Page missing.","message":"This address may have changed. Try one of these destinations.","button":"Back to home","href":"/","path":"/journal/field-notes","height":620,"showCode":true,"browse":"/components","docs":"/components/introduction","journal":"/blog/","contact":"/links"},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"path","label":"Requested path","type":"text"},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"browse","label":"Browse URL","type":"text"},{"prop":"docs","label":"Docs URL","type":"text"},{"prop":"journal","label":"Journal URL","type":"text"},{"prop":"contact","label":"Links URL","type":"text"}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Page missing.","Heading for the error page."],["message","string","This address may have changed. Try one of these destinations.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["path","string","/journal/field-notes","Requested path for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["browse","string","/components","Browse URL for the error page."],["docs","string","/components/introduction","Docs URL for the error page."],["journal","string","/blog/","Journal URL for the error page."],["contact","string","/links","Links URL for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Directory404 {...v}/>,
     usage:(v,d)=>sectionExample('Directory404',v,d),
   },
@@ -1536,7 +1538,7 @@ export function Board() {
       ['note', 'string', "'Sample steps' with the sample", 'Pill next to the eyebrow. Empty hides it.'],
       ['emptyText', 'string', "'No steps yet.'", 'Shown when steps is empty.'],
       ...themeRowsWith('#FF5A1F'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow, hairline and finish burst.'],
+      ['decoration', "'default' | 'none'", "'none'", 'none removes the glow, hairline and finish burst.'],
       common,
     ],
     preview: (v) => (
@@ -1587,7 +1589,7 @@ export function GettingStarted() {
       ['note', 'string', "'Sample code' with the sample", 'Pill in the header. Empty hides it.'],
       ['label', 'string', "'Changes to <filename>'", 'Accessible name of the code regions.'],
       ...themeRowsWith('#FF5A1F'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and hairline.'],
+      ['decoration', "'default' | 'none'", "'none'", 'none removes the glow and hairline.'],
       common,
     ],
     preview: (v) => (
@@ -1627,7 +1629,7 @@ export function GettingStarted() {
       ['startLabel', 'string', "'Start tour'", 'Text of the button that starts the tour.'],
       ['emptyText', 'string', "'No tour steps yet.'", 'Shown instead of the Start button when steps is empty.'],
       ...themeRowsWith('#FF5A1F'),
-      ['decoration', "'default' | 'none'", "'default'", 'Set to none to hide the accent outline around the highlighted step.'],
+      ['decoration', "'default' | 'none'", "'none'", 'Set to none to hide the accent outline around the highlighted step.'],
       common,
     ],
     preview: (v) => (
@@ -1655,7 +1657,7 @@ const steps = [
   },
   'event-horizon-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ffbf74","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><EventHorizon404 {...v}/>,
     usage:(v,d)=>sectionExample('EventHorizon404',v,d),
   },
@@ -2018,7 +2020,7 @@ const steps = [
       ['errorText', 'string', 'a short retry message', 'Shown when onVote rejects.'],
       ['emptyText', 'string', "'This poll has no options yet.'", 'Shown when options is empty.'],
       ...themeRowsWith('#FF5A1F'),
-      ['decoration', "'default' | 'none'", "'default'", 'none removes the glow.'],
+      ['decoration', "'default' | 'none'", "'none'", 'none removes the glow.'],
       common,
     ],
     preview: (v) => (
@@ -2063,7 +2065,7 @@ const options = [
     ],
     props: [
       ["workspaceName","string","Forma Studio","First workspace in the sample switcher."],
-      ["radius","number","18","Outer corner radius in pixels."],
+      ["radius","number","16","Outer corner radius in pixels."],
       ["inboxCount","number","8","Unread messages in the sample navigation."],
       ["taskCount","number","3","Pending tasks in the sample navigation."],
       ["showCounts","boolean","true","Show counts in expanded and rail views."],
@@ -2183,7 +2185,7 @@ const options = [
     props: [
       [`theme`, `'dark' | 'light'`, `'dark'`, `Color scheme for the component.`],
       [`items`, `DockTool[]`, `Five demo tools`, `Each tool has a label, icon, panel and optional width in pixels.`],
-      [`accent`, `string`, `#3478f6`, `Notification dot and checklist color.`],
+      [`accent`, `string`, `#FF5A1F`, `Notification dot and checklist color.`],
       [`duration`, `number`, `360`, `Panel transition in milliseconds.`],
       [`closeOutside`, `boolean`, `true`, `Dismiss on outside press. Escape always closes.`],
       common,
@@ -2211,7 +2213,7 @@ const options = [
       [`values`, `number[]`, `365 sample days`, `Nonnegative values in daily order.`],
       [`startDate`, `string`, `2025-01-01`, `First date in YYYY-MM-DD format.`],
       [`title`, `string`, `Signups`, `Chart title.`],
-      [`accent`, `string`, `#7397e8`, `Bar color.`],
+      [`accent`, `string`, `#FF5A1F`, `Bar color.`],
       [`strength`, `number`, `9`, `Lens magnification. Set to 1 for a flat view.`],
       [`height`, `number`, `184`, `Plot height in pixels.`],
       common,
@@ -2229,7 +2231,7 @@ const options = [
 <LensBars${changed(e, t)} />`,
   },
   'morphing-modal-cards': {
-    defaults: { radius: 22, blur: 10, duration: 460 },
+    defaults: { radius: 16, blur: 10, duration: 460 },
     controls: [
       { prop: `radius`, label: `Corner radius`, type: `range`, min: 0, max: 40, step: 1 },
       { prop: `blur`, label: `Backdrop blur`, type: `range`, min: 0, max: 24, step: 1 },
@@ -2242,7 +2244,7 @@ const options = [
         `Three prints`,
         `Each card takes a title, image URL, label and description. The description accepts React content.`,
       ],
-      [`radius`, `number`, `22`, `Corner radius in pixels.`],
+      [`radius`, `number`, `16`, `Corner radius in pixels.`],
       [`blur`, `number`, `10`, `Backdrop blur in pixels.`],
       [`duration`, `number`, `460`, `Animation time in milliseconds. Respects reduced motion.`],
       common,
@@ -2693,10 +2695,10 @@ const commands = [
       ["startPaused","boolean","false","Start paused."],
       ["showRoles","boolean","true","Show roles."],
       ["showPortrait","boolean","true","Featured review."],
-      ["columns","number","3","Maximum moving columns, limited by the available width."],
+      ["columns","number","2","Maximum moving columns, limited by the available width."],
       ['eyebrow', 'string', "'Studio journals'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
-      ['text', 'string', "''", 'Optional paragraph under the heading.'],
+      ['text', 'string', "'Field recordings from our artists'", 'Optional paragraph under the heading.'],
       ['testimonials', '{ quote, name, role? }[]', '7 quotes', 'Dealt out over the columns. Six or more look best.'],
       ['duration', 'number', '40', 'Seconds for one loop of the first column. The others move at their own pace.'],
       ['wallHeight', 'number', '620', 'Height of the moving wall in pixels.'],
@@ -3446,7 +3448,7 @@ const commands = [
       ['searchPlaceholder', 'string', "'Search the site'", 'Hint inside the search box.'],
       ['searchAction', 'string', "'/search'", 'Where the search goes, as ?q=...'],
       ['onSearch', '(query) => void', '—', 'Gets the search words instead of going to searchAction.'],
-      ...buttonRows,
+      ...buttonRows.map((row): PropRow => (row[0] === 'primaryHref' ? [row[0], row[1], "'/'", row[3]] : row[0] === 'secondaryHref' ? [row[0], row[1], "'/contact'", row[3]] : row)),
       ['links', 'PageLink[]', '4 links', '{ label, href }. Popular pages. Empty hides them.'],
       ['linksLabel', 'string', "'Popular pages'", 'Label above those links.'],
       heroHeight,
@@ -3616,8 +3618,9 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ["images[].alt","string","''","What the picture shows. Without it the picture counts as decoration."],
       ["images[].focus","string","'50% 50%'","CSS object-position for this image, for example 50% 30%."],
-      ["images","(string | { src, focus? })[]","[]","Background URLs, taking priority over src."],
+      ["images","(string | { src, focus?, alt? })[]","[]","Background URLs, taking priority over src."],
       ["slideshow","boolean","false","Cycle multiple images."],
       ["interval","number","5000","Milliseconds per image."],
       ["showControls","boolean","true","Show playback and film buttons."],
@@ -3986,10 +3989,10 @@ export default function Home() {
       ["showContact","boolean","true","Contact link."],
       ["showIndex","boolean","true","Question index."],
       ["limit","number","6","Questions shown."],
-      ['eyebrow', 'string', "'FAQ'", 'Small label above the heading.'],
+      ['eyebrow', 'string', "'The Bindery'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
-      ['contactLabel', 'string', "'Ask us anything'", 'Link under the heading. Empty hides it.'],
+      ['contactLabel', 'string', "'Write to the workshop'", 'Link under the heading. Empty hides it.'],
       ['contactHref', 'string', "'#'", 'Where the contact link goes.'],
       ['items', '{ question, answer }[]', '5 questions', 'The questions and answers.'],
       ['multiple', 'boolean', 'false', 'Let more than one answer stay open.'],
@@ -4132,7 +4135,7 @@ export default function Home() {
     ],
     props: [
       ['count', 'number', '90', 'Number of particles.'],
-      ['color', 'string', "'#FF8A3D'", 'Particle and line colour.'],
+      ['color', 'string', "'#FF5A1F'", 'Particle and line colour.'],
       ['linkDistance', 'number', '120', 'Max px between linked particles.'],
       ['speed', 'number', '0.4', 'Drift speed.'],
       ['mouseRadius', 'number', '140', 'Cursor push radius in px. 0 turns it off.'],
@@ -4161,7 +4164,7 @@ export default function Home() {
     props: [
       ['cellSize', 'number', '48', 'Grid cell size in px.'],
       ['beamCount', 'number', '8', 'How many beams are running.'],
-      ['color', 'string', "'#FF8A3D'", 'Beam colour.'],
+      ['color', 'string', "'#FF5A1F'", 'Beam colour.'],
       ['lineColor', 'string', "'rgba(255,255,255,0.06)'", 'Grid line colour.'],
       ['speed', 'number', '1', 'Speed multiplier.'],
       kids(), common,
@@ -4192,7 +4195,7 @@ export default function Home() {
       ['colors', 'string[]', "['#FF8A3D','#FF3D8B','#7C5CFF']", 'Up to three colours.'],
       ['speed', 'number', '1', 'Drift speed multiplier.'],
       ['blur', 'number', '80', 'Blur radius in px.'],
-      ['opacity', 'number', '0.65', 'Strength of the light.'],
+      ['opacity', 'number', "0.4", 'Strength of the light.'],
       kids(), common,
     ],
     preview: (v) => (
@@ -4561,7 +4564,7 @@ export default function Home() {
     ],
     props: [
       kids('Card content.'),
-      ['spotlightColor', 'string', "'rgba(255,138,61,0.22)'", 'Any CSS colour. Use some transparency for a softer glow.'],
+      ['spotlightColor', 'string', "'rgba(255, 90, 31, 0.22)'", 'Any CSS colour. Use some transparency for a softer glow.'],
       ['size', 'number', '380', 'Diameter of the glow in px.'],
       common,
     ],
@@ -4634,7 +4637,7 @@ export default function Home() {
       ['colors', 'string[]', "['#FF5A1F','#FFC400']", 'Beam gradient colours.'],
       ['duration', 'number', '4', 'Seconds per lap.'],
       ['borderWidth', 'number', '1.5', 'Border width in px.'],
-      ['radius', 'number', '20', 'Corner radius in px.'],
+      ['radius', 'number', "16", 'Corner radius in px.'],
       common,
     ],
     preview: (v) => (
@@ -4883,7 +4886,7 @@ const items = [
     props: [
       kids('The area that gets the custom cursor. Add data-cursor="View" to any element to show a label.'),
       ['color', 'string', "'#FF5A1F'", 'Ring and dot colour.'],
-      ['labelColor', 'string', "'#121210'", 'Text colour inside the ring when it shows a label.'],
+      ['labelColor', 'string', "'#101011'", 'Text colour inside the ring when it shows a label.'],
       ['size', 'number', '34', 'Ring diameter in px.'],
       ['dotSize', 'number', '6', 'Dot diameter in px.'],
       ['smoothing', 'number', '0.18', '0–1. Lower trails further behind.'],
@@ -4987,8 +4990,8 @@ const items = [
       ['interval', 'number', '3200', 'Ms a word stays after its tiles land.'],
       ['stepMs', 'number', '60', 'Ms per flip of a tile.'],
       ['length', 'number', '0', 'Number of tiles. 0 fits the longest word.'],
-      ['tileColor', 'string', "'#1B1B18'", 'Tile colour.'],
-      ['textColor', 'string', "'#ECE8DF'", 'Letter colour.'],
+      ['tileColor', 'string', "'#1b1b1f'", 'Tile colour.'],
+      ['textColor', 'string', "'#f4f4f5'", 'Letter colour.'],
       common,
     ],
     fullBleed: true,
@@ -5052,8 +5055,8 @@ const items = [
       ['size', 'number', '64', 'Size of a 1-unit key in px.'],
       ['depth', 'number', '7', 'Height of the side wall in px.'],
       ['gap', 'number', '10', 'Space between keys in px.'],
-      ['color', 'string', "'#ECE8DF'", 'Key colour.'],
-      ['textColor', 'string', "'#121210'", 'Label colour.'],
+      ['color', 'string', "'#f4f4f5'", 'Key colour.'],
+      ['textColor', 'string', "'#101011'", 'Label colour.'],
       ['sideColor', 'string', 'darker color', 'Side wall colour.'],
       ['keyboard', 'boolean', 'true', 'Press the matching key when it is typed on the keyboard.'],
       ['onPress', '(key: string) => void', '—', 'Called with the label or code of each key pressed.'],
@@ -5161,7 +5164,7 @@ ${v.lines.map((l: string) => `    ${JSON.stringify(l)},`).join('\n')}
       ['right', 'string', "'closer.'", 'Word to the right of the window.'],
       ['length', 'number', '2.5', 'Screens of scrolling the scene takes.'],
       ['startScale', 'number', '0.28', '0–1. Size of the window at the start.'],
-      ['radius', 'number', '24', 'Corner radius at the start, in px.'],
+      ['radius', 'number', "16", 'Corner radius at the start, in px.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
       common,
     ],
@@ -5182,6 +5185,8 @@ export const linkSections = (code: string) => code.replace(SECTION_IMPORT, "from
 const sectionFiles = (code: string) => [...code.matchAll(SECTION_IMPORT)].map((x) => x[1]);
 
 const decorated = new Set(["poll-card","product-tour","code-diff","onboarding-checklist","moodboard-canvas","reading-progress-toc","product-configurator","horizontal-showcase","waitlist-hero","hover-preview-list","lens-reveal","light-rays","flow-field","mask-reveal-text","proximity-type","code-tabs","command-palette","dock","departure-board-hero","terminal-hero","glyph-hero","product-reveal-hero","orbit-hero","bento-features","contact-section","blog-grid","sign-in-panel","booking-widget","restaurant-menu","not-found-page","services-grid","video-hero","saas-template","agency-template","local-business-template","law-firm-template","dental-clinic-template","construction-template","portfolio-template","fitness-studio-template","beauty-salon-template"]);
+/** These show their soft light unless decoration is none. Everything else starts without it. */
+const softByDefault = new Set(['light-rays', 'flow-field', 'mask-reveal-text', 'proximity-type']);
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const def = defs[m.slug];
   const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
@@ -5192,7 +5197,10 @@ export const allComponents: RegistryItem[] = meta.items.map((m) => {
     controls: def.controls.some((c) => c.prop === 'decoration')
       ? def.controls
       : [...def.controls, { prop: 'decoration', type: 'select', label: 'Gradients', options: ['default', 'none'] }],
-    props: [...def.props, palette, ['decoration', "'default' | 'none'", "'default'", 'Hide decorative background gradients with none.']],
+    // Some components document it themselves, with what exactly goes away.
+    props: def.props.some(([name]) => name === 'decoration')
+      ? [...def.props, palette]
+      : [...def.props, palette, ['decoration', "'default' | 'none'", softByDefault.has(m.slug) || m.category === 'Templates' ? "'default'" : "'none'", 'Decorative background gradients: default shows them, none hides them.']],
   };
 });
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import './BookingWidget.css';
 
 /**
@@ -17,10 +17,11 @@ const demoTaken = (d, t) => {
   return h % 3 === 0;
 };
 
+/** @param {Record<string, any>} props */
 export default function BookingWidget({
   eyebrow = 'Book online',
-  title = 'Pick a time that suits you.',
-  text = 'Choose what you need, then a day and a time. You will get a confirmation straight away.',
+  title = 'Book a visit.',
+  text = 'Select a service, date and time.',
   services = [
     { name: 'Check-up and clean', duration: '45 min', price: '$120' },
     { name: 'Teeth whitening', duration: '60 min', price: '$350' },
@@ -38,6 +39,14 @@ export default function BookingWidget({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  mode = 'arc',
+  secondary = '#ffb37a',
+  ticks = 72,
+  speed = 1,
+  intensity = 1,
+  response = 1,
+  glow = 0.6,
+  grain = 0.25,
   className = '',
 }) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.
@@ -87,13 +96,15 @@ export default function BookingWidget({
     : false;
   const move = (by) => setView((v) => ({ y: v.y + Math.floor((v.m + by) / 12), m: (((v.m + by) % 12) + 12) % 12 }));
 
+  const pending = useRef(0);
+  useEffect(() => () => window.clearTimeout(pending.current), []);
   const book = async () => {
-    if (!picked || !time || status === 'sending') return;
+    if (!picked || !time || isTaken(picked, time) || status === 'sending') return;
     setStatus('sending');
     try {
       const booking = { service: services[service], date: picked, time };
       if (onBook) await onBook(booking);
-      else await new Promise((r) => setTimeout(r, 900));
+      else await new Promise((r) => (pending.current = window.setTimeout(r, 900)));
       setStatus('done');
     } catch {
       setStatus('error');
@@ -107,6 +118,215 @@ export default function BookingWidget({
   };
 
   const s = services[service];
+  const canvasRef = useRef(null);
+  const preview = picked ?? cells.find((c) => c?.open && c.inMonth && times.some((t) => !isTaken(c.d, t)))?.d;
+  const available = times.map((t) => !!preview && !isTaken(preview, t));
+  const previewLabel = preview ? fmt(preview, { weekday: 'short', month: 'short', day: 'numeric' }) : 'Choose a date';
+  const flags = available.map(Number).join('');
+  const [focusSlot, setFocusSlot] = useState(-1);
+  const selected = time ? times.indexOf(time) : -1;
+  const active =
+    focusSlot >= 0 && available[focusSlot] ? focusSlot : selected >= 0 ? selected : available.indexOf(true);
+  const count = times.length;
+  const sweep = mode === 'ring' ? Math.PI * 2 : Math.PI * 1.5;
+  const stepAngle = sweep / Math.max(1, count);
+  const start = -Math.PI / 2 - sweep / 2;
+  const labels = JSON.stringify(times);
+  const needle = useRef({ angle: 0, v: 0 });
+  const locked = status === 'sending' || status === 'done';
+  const locate = (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const dx = (e.clientX - box.left) / box.width - 0.5,
+      dy = (e.clientY - box.top) / box.height - 0.5;
+    if (Math.hypot(dx, dy) > 0.47 || Math.hypot(dx, dy) < 0.25 || locked) return -1;
+    const angle = (Math.atan2(dy, dx) - start + Math.PI * 2) % (Math.PI * 2);
+    const index = Math.floor(angle / stepAngle);
+    return available[index] ? index : -1;
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current,
+      ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false,
+      frame = 0,
+      last = 0,
+      clock = 0,
+      x = 0,
+      y = 0,
+      px = 0,
+      py = 0;
+    const host = canvas.parentElement;
+    const noise = document.createElement('canvas');
+    noise.width = noise.height = 128;
+    const nc = noise.getContext('2d');
+    for (let j = 0; j < 6000; j++) {
+      nc.fillStyle = j % 2 ? 'white' : 'black';
+      nc.fillRect(Math.random() * 128, Math.random() * 128, 1, 1);
+    }
+    const pattern = ctx.createPattern(noise, 'repeat');
+    const paint = (now) => {
+      frame = 0;
+      if (!visible) return;
+      const still = motion.matches,
+        dt = Math.min(2, (now - last) * 0.06);
+      last = now;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight,
+        d = Math.min(2, devicePixelRatio);
+      if (w && h) {
+        if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+          canvas.width = Math.round(w * d);
+          canvas.height = Math.round(h * d);
+        }
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        clock = still ? 0 : clock + dt * 0.016 * speed;
+        x = still ? 0 : x + (px - x) * 0.09 * dt;
+        y = still ? 0 : y + (py - y) * 0.09 * dt;
+        const tint = getComputedStyle(canvas).color;
+
+        const r = w * 0.405;
+        ctx.translate(w / 2, h / 2);
+        const dark = theme === 'dark';
+        const ink = dark ? '#e0fff9' : '#123733';
+        const disk = ctx.createRadialGradient(-r * 0.35, -r * 0.52, 0, 0, 0, r * 1.18);
+        disk.addColorStop(0, '#244a4d');
+        disk.addColorStop(0.76, '#0a2024');
+        disk.addColorStop(0.9, '#112e33');
+        disk.addColorStop(1, '#071619');
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 1.15, 0, 7);
+        ctx.fillStyle = disk;
+        ctx.shadowColor = decoration === 'none' ? 'transparent' : tint;
+        ctx.shadowBlur = glow * 36;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = 0.22;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        function arc(radius, a, b, color, width) {
+          if (!ctx) return;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * radius, a, b);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.stroke();
+        }
+        arc(0.66, 0, 7, '#ffffff25', 1);
+        for (let j = 0; j < Math.min(300, ticks); j++) {
+          ctx.save();
+          ctx.rotate((j * 2 * Math.PI) / ticks);
+          ctx.fillStyle = j % 6 ? '#ffffff60' : 'white';
+          ctx.fillRect(-0.7, r * 1.02, 1.4, r * (j % 6 ? 0.028 : 0.068));
+          ctx.restore();
+        }
+        const target = start + (active + 0.5) * stepAngle;
+        const spring = needle.current;
+        const delta = Math.atan2(Math.sin(target - spring.angle), Math.cos(target - spring.angle));
+        const k = Math.min(1.5, dt * speed);
+        spring.v = (spring.v + delta * 0.095 * k) * Math.pow(0.64, k);
+        spring.angle = still ? target : spring.angle + spring.v * k;
+        for (let j = 0; j < count; j++) {
+          const a = start + j * stepAngle;
+          const color = flags[j] === '0' ? '#ffffff20' : j === active ? secondary : tint;
+          const lift = j === active ? 0.04 + 0.018 * intensity * Math.sin(clock * 3) : 0;
+          ctx.globalAlpha = j === active ? 1 : 0.82;
+          arc(0.83 + lift, a + stepAngle * 0.035, a + stepAngle * 0.965, color, r * 0.19);
+        }
+        ctx.globalAlpha = 1;
+        if (active >= 0) {
+          ctx.rotate(spring.angle);
+          ctx.beginPath();
+          ctx.moveTo(r * 0.72, 0);
+          ctx.lineTo(r * 0.61, -r * 0.045);
+          ctx.lineTo(r * 0.61, r * 0.045);
+          ctx.fillStyle = secondary;
+          ctx.fill();
+          ctx.rotate(-spring.angle);
+        }
+        ctx.translate(x * response * 7, y * response * 7);
+        ctx.fillStyle = '#eafffb';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const label = JSON.parse(labels)[active] ?? 'No slots';
+        ctx.font = '600 ' + r * 0.215 + 'px system-ui';
+        ctx.fillText(label, 0, 0, r * 1.1);
+        ctx.font = '500 ' + Math.max(10, r * 0.078) + 'px monospace';
+        ctx.fillStyle = tint;
+        ctx.fillText(
+          status === 'done' ? 'CONFIRMED' : selected === active && active >= 0 ? 'SELECTED' : 'AVAILABILITY',
+          0,
+          -r * 0.26,
+        );
+        ctx.fillStyle = '#c3d9d9';
+        ctx.fillText(previewLabel, 0, r * 0.26, r * 0.94);
+
+        ctx.restore();
+        if (pattern && grain) {
+          ctx.globalAlpha = grain * 0.15;
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalAlpha = 1;
+        }
+      }
+      if (!still) wake();
+    };
+    function wake() {
+      if (visible && !frame) frame = requestAnimationFrame(paint);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      wake();
+    });
+    observer.observe(canvas);
+    const resize = new ResizeObserver(wake);
+    resize.observe(canvas);
+    function move(e) {
+      const rect = canvas.getBoundingClientRect();
+      px = (e.clientX - rect.left) / rect.width - 0.5;
+      py = (e.clientY - rect.top) / rect.height - 0.5;
+    }
+    function leave() {
+      px = py = 0;
+    }
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', leave);
+    motion.addEventListener('change', wake);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', leave);
+      motion.removeEventListener('change', wake);
+    };
+  }, [
+    theme,
+    accent,
+    decoration,
+    mode,
+    secondary,
+    ticks,
+    speed,
+    intensity,
+    response,
+    glow,
+    grain,
+    flags,
+    active,
+    count,
+    start,
+    stepAngle,
+    selected,
+    status,
+    previewLabel,
+    labels,
+  ]);
+  if (!s) return null;
 
   return (
     <section
@@ -153,7 +373,7 @@ export default function BookingWidget({
                 aria-checked={i === service}
                 className="booking-widget__service"
                 data-on={i === service || undefined}
-                disabled={status === 'done'}
+                disabled={locked}
                 onClick={() => setService(i)}
               >
                 <span className="booking-widget__radio" aria-hidden="true" />
@@ -167,6 +387,30 @@ export default function BookingWidget({
           {note && <p className="booking-widget__note">{note}</p>}
         </div>
 
+        <figure className="booking-widget__dial">
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            onPointerMove={(e) => setFocusSlot(locate(e))}
+            onPointerLeave={() => setFocusSlot(-1)}
+            onClick={(e) => {
+              const j = locate(e);
+              if (j >= 0 && preview && times[j]) {
+                setDay(iso(preview));
+                setTime(times[j]);
+                setStatus('idle');
+                setFocusSlot(-1);
+              }
+            }}
+          />
+          <figcaption>
+            {locked
+              ? previewLabel
+              : preview
+                ? previewLabel + ' · ' + available.filter(Boolean).length + ' open · Tap an arc'
+                : 'Select an available day'}
+          </figcaption>
+        </figure>
         <div className="booking-widget__card">
           {status === 'done' && picked && time ? (
             <div data-m="flap" className="booking-widget__done" role="status">
@@ -216,7 +460,7 @@ export default function BookingWidget({
                   type="button"
                   className="booking-widget__arrow"
                   aria-label="Previous month"
-                  disabled={!canBack}
+                  disabled={locked || !canBack}
                   onClick={() => move(-1)}
                 >
                   ←
@@ -232,7 +476,7 @@ export default function BookingWidget({
                   type="button"
                   className="booking-widget__arrow"
                   aria-label="Next month"
-                  disabled={!canNext}
+                  disabled={locked || !canNext}
                   onClick={() => move(1)}
                 >
                   →
@@ -261,12 +505,13 @@ export default function BookingWidget({
                       key={c.key}
                       type="button"
                       className="booking-widget__day"
-                      disabled={!c.open}
+                      disabled={locked || !c.open}
                       aria-pressed={day === c.key}
                       aria-label={fmt(c.d, { weekday: 'long', month: 'long', day: 'numeric' })}
                       data-on={day === c.key || undefined}
                       data-today={c.isToday || undefined}
                       onClick={() => {
+                        setFocusSlot(-1);
                         setDay(c.key);
                         setTime(null);
                         setStatus('idle');
@@ -300,7 +545,9 @@ export default function BookingWidget({
                                 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                               '--bk-i': i,
                             }}
-                            disabled={taken}
+                            disabled={locked || taken}
+                            onFocus={() => setFocusSlot(i)}
+                            onBlur={() => setFocusSlot(-1)}
                             aria-pressed={time === t}
                             data-on={time === t || undefined}
                             onClick={() => setTime(t)}
@@ -337,7 +584,7 @@ export default function BookingWidget({
                   }}
                   type="button"
                   className="booking-widget__book"
-                  disabled={!picked || !time}
+                  disabled={locked || !picked || !time || isTaken(picked, time)}
                   data-sending={status === 'sending' || undefined}
                   onClick={book}
                 >

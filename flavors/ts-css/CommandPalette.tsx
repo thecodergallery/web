@@ -280,7 +280,7 @@ export default function CommandPalette({
   closeOnSelect = true,
   theme = "dark",
   accent = '#FF5A1F',
-  decoration = "default",
+  decoration = "none",
   className = "",
 }: CommandPaletteProps) {
   const uid = useId();

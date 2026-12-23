@@ -39,7 +39,7 @@ export interface LawFirmTemplateProps {
   /** Load Libre Caslon and Hanken Grotesk from Google Fonts. */
   fonts?: boolean;
   /** Optional scrolling element. Defaults to the window. */
-  scrollContainer?: RefObject<HTMLElement | null>;
+  scrollContainer?: RefObject<HTMLElement | null> | undefined;
   className?: string;
 }
 
@@ -456,7 +456,7 @@ function Count({
   decimals: number;
   prefix: string;
   suffix: string;
-  scrollContainer?: RefObject<HTMLElement | null>;
+  scrollContainer?: RefObject<HTMLElement | null> | undefined;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [n, setN] = useState(value);
