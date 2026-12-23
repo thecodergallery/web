@@ -1,6 +1,6 @@
 .cg-onb {
   --onb-accent: var(--cg-accent, var(--onb-accent-prop, #ff5a1f));
-  --onb-focus: var(--cg-focus, var(--onb-accent));
+  --onb-focus: var(--cg-focus, var(--onb-fg));
   --onb-ink: var(--cg-on-accent, oklch(from var(--onb-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   --onb-mono: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   box-sizing: border-box;

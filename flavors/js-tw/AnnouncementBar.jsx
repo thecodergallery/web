@@ -47,7 +47,42 @@ function MechDrum({ text }) {
 }
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* A closed bar keeps nothing in the tab order. */
+[data-mech='announcement-bar'][data-closed] > div {
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='announcement-bar'] {
   --m-a: var(--ab-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -179,6 +214,23 @@ const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #0b0b0c);--ab-fg:va
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function AnnouncementBar({
   messages = [
@@ -202,9 +254,11 @@ export default function AnnouncementBar({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
+  const [held, setHeld] = useState(false);
   const [closed, setClosed] = useState(false);
   const [left, setLeft] = useState(null); // ms to the end date, after mount
 
@@ -223,11 +277,11 @@ export default function AnnouncementBar({
   }, [storageKey]);
 
   useEffect(() => {
-    if (messages.length < 2 || hold || closed) return;
+    if (messages.length < 2 || hold || held || closed) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setTimeout(() => setI((n) => (n + 1) % messages.length), interval);
     return () => clearTimeout(t);
-  }, [i, hold, closed, interval, messages.length]);
+  }, [i, hold, held, closed, interval, messages.length]);
 
   useEffect(() => {
     const end = endsAt ? new Date(endsAt).getTime() : NaN;
@@ -286,7 +340,7 @@ export default function AnnouncementBar({
           className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
           onPointerEnter={() => setHold(true)}
           onPointerLeave={() => setHold(false)}
-          onFocus={() => setHold(true)}
+          onFocus={(e) => setHold(!e.target.closest('[data-cg-pause]'))}
           onBlur={() => setHold(false)}
         >
           <div className="grid flex-1 min-w-[0] overflow-hidden" aria-live="polite">
@@ -352,6 +406,9 @@ export default function AnnouncementBar({
             </div>
           )}
 
+          {showPause && messages.length > 1 && (
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ width: 30, height: 30, border: 0 }} />
+          )}
           {dismissible && (
             <button
               data-m="key"

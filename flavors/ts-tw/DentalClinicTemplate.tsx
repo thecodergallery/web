@@ -349,6 +349,8 @@ to{clip-path:inset(0)}}
 export interface DentalClinicTemplateProps {
   /** Clinic name, used in the navbar and the big footer wordmark. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** One accent colour for buttons, the shade guide and highlights. */
@@ -983,6 +985,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#2B4BD8',
@@ -991,6 +994,8 @@ export default function DentalClinicTemplate({
   onSubmit,
   className = '',
 }: DentalClinicTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -1744,7 +1749,7 @@ export default function DentalClinicTemplate({
             <p>
               <a href={TEL}>{PHONE}</a>
               <br />
-              <a href="mailto:hello@example.com">hello@example.com</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
           </div>
           <div>

@@ -300,6 +300,7 @@ const VARIABLES: [string, string][] = [
   ['--cg-accent', 'Buttons, highlights and canvas effects. Use a six-digit hex for canvas and WebGL effects.'],
   ['--cg-ink', 'Optional. Dark text on accent fills and light panels.'],
   ['--cg-paper', 'Optional. Light text on dark ink fills.'],
+  ['--cg-focus', 'Optional. Keyboard focus ring. Falls back to the text colour.'],
   ['--cg-font-display', 'Headings, titles, big numbers and wordmarks.'],
   ['--cg-font-body', 'Everything else. The display font falls back to it.'],
 ];

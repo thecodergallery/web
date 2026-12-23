@@ -35,6 +35,8 @@ const STYLES = `.beauty-template{--au-bg: var(--cg-bg, #f8f2eb);--au-panel: var(
 export interface BeautySalonTemplateProps {
   /** Salon name, used in the navbar, the copy, the gift card and the footer wordmark. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Colour theme for the whole page. */
   theme?: 'light' | 'dark';
   /** One accent colour for buttons, the slider handle and highlights. Text on it turns dark or light by itself. */
@@ -84,7 +86,6 @@ function photo(id: string, w: number, h?: number, faces = false) {
 
 const PHONE = '+1 (604) 555-0142';
 const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-const EMAIL = 'hello@aurelle.example';
 const ZONE = 'America/Vancouver';
 const STREET = '214 Marlowe Street';
 const CITY = 'Vancouver, BC V6B 2K9';
@@ -159,7 +160,7 @@ const CATS: { key: Cat; name: string; line: string; text: string; photo: string;
   },
 ];
 
-const SERVICES: Service[] = [
+const SERVICE_LIST: Service[] = [
   {
     id: 'cut',
     cat: 'hair',
@@ -378,7 +379,7 @@ const RESULTS = [
   },
 ];
 
-const RITUALS = [
+const RITUAL_LIST = [
   {
     name: 'The Sunday Reset',
     kind: 'Half-day ritual',
@@ -819,6 +820,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function BeautySalonTemplate({
   brand = 'Aurelle',
+  email = '',
   theme = 'light',
   accent = '#C98B7E',
   decoration = 'default',
@@ -828,6 +830,12 @@ export default function BeautySalonTemplate({
   onSubmit,
   className = '',
 }: BeautySalonTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  // The house treatment and the membership carry the salon's name.
+  const named = (text: string) => text.replace('Aurelle', brand);
+  const SERVICES = SERVICE_LIST.map((s) => ({ ...s, name: named(s.name) }));
+  const RITUALS = RITUAL_LIST.map((r) => ({ ...r, name: named(r.name), items: r.items.map(named) }));
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

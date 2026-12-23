@@ -56,6 +56,23 @@ function useRunning(ref, paused) {
 }
 
 // A message field with a keyboard that types by itself. Click the field and it follows your own typing instead.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function TypingDeck({
   label = 'Message',
@@ -72,6 +89,7 @@ export default function TypingDeck({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const root = useRef(null);
   const field = useRef(null);
@@ -82,7 +100,8 @@ export default function TypingDeck({
   const [down, setDown] = useState([]);
   const [count, setCount] = useState(0);
   const [sent, setSent] = useState('');
-  const running = useRunning(root, paused || own !== null);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held || own !== null);
   const text = lines[demo.line % Math.max(1, lines.length)] ?? '';
   const told = useRef(onKey);
   useEffect(() => {
@@ -210,6 +229,9 @@ export default function TypingDeck({
           />
           <div className="td-foot">
             <p role={own === null ? undefined : 'status'}>{sent && <span key={sent}>Sent: {sent}</span>}</p>
+            {showPause && own === null && !paused && (
+              <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ order: 1, color: 'var(--m-fg)' }} />
+            )}
             {showCount && (
               <span className="td-count">
                 Keys <MechDrum text={String(count).padStart(4, '0')} />

@@ -646,6 +646,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#2B4BD8',
@@ -654,6 +655,8 @@ export default function DentalClinicTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -1553,7 +1556,7 @@ export default function DentalClinicTemplate({
             <p>
               <a href={TEL}>{PHONE}</a>
               <br />
-              <a href="mailto:hello@example.com">hello@example.com</a>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
           </div>
           <div>

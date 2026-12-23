@@ -34,6 +34,8 @@ import './HotelTemplate.css';
 export interface HotelTemplateProps {
   /** Hotel name, used in the hero, the concierge card, the copy and the footer. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Colour theme for the whole page. */
   theme?: 'light' | 'dark';
   /** One accent colour for buttons, chosen nights and highlights. Text on it turns dark or light by itself. */
@@ -80,7 +82,6 @@ function photo(id: string, w: number, h?: number, focusY?: number) {
 
 const PHONE = '+351 220 145 300';
 const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-const EMAIL = 'desk@maren.example';
 const ZONE = 'Europe/Lisbon';
 const STREET = '18 Harbour Row';
 const TOWN = 'Old Town, 4050-112';
@@ -758,6 +759,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function HotelTemplate({
   brand = 'Maren',
+  email = '',
   theme = 'light',
   accent = '#2F5D4A',
   currency = '$',
@@ -766,6 +768,8 @@ export default function HotelTemplate({
   onSubmit,
   className = '',
 }: HotelTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `desk@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

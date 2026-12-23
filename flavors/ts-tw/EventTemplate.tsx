@@ -35,6 +35,8 @@ const STYLES = `.event-template{--of-bg: var(--cg-bg, #f1eee7);--of-card: var(--
 export interface EventTemplateProps {
   /** Event name, used in the tabs, the hero, the copy and the ticket stub. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Colour theme for the whole page. */
   theme?: 'light' | 'dark';
   /** One accent colour for the Tickets tab, buttons and highlights. Text on it turns dark or light by itself. */
@@ -58,8 +60,6 @@ const EDITION = 'Seventh edition';
 const CITY = 'Lisbon';
 const VENUE = 'Armazém 7';
 const STREET = 'Rua do Açúcar 7, Marvila';
-const EMAIL = 'hello@offset.example';
-const SPONSOR_EMAIL = 'partners@offset.example';
 const DAYS = [
   { key: 'd1', label: 'Thursday 13 May', short: 'Thu 13' },
   { key: 'd2', label: 'Friday 14 May', short: 'Fri 14' },
@@ -888,6 +888,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function EventTemplate({
   brand = 'Offset',
+  email = '',
   theme = 'light',
   accent = '#C73E1D',
   currency = '€',
@@ -896,6 +897,9 @@ export default function EventTemplate({
   onSubmit,
   className = '',
 }: EventTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `hello@${handle}.example`;
+  const SPONSOR_EMAIL = email || `partners@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

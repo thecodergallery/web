@@ -201,7 +201,7 @@ export default function OnboardingChecklist({
   const vars = { '--onb-accent-prop': accent } as CSSProperties;
 
   return (
-    <div id={id} data-mech="onboarding-checklist" ref={rootRef} className={'cg-onb ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={phase === 'gone' ? -1 : undefined}>
+    <div id={id} data-mech="onboarding-checklist" ref={rootRef} className={'cg-onb ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={-1}>
       <section className="cg-onb__card" aria-labelledby={titleId} data-complete={complete || undefined} data-leaving={phase === 'leaving' || undefined} hidden={phase === 'gone'}>
         <div className="cg-onb__head">
           <div ref={ringRef} className="cg-onb__ring" aria-hidden="true">

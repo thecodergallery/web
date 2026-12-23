@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useRef, useId, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -140,6 +140,12 @@ export default function NewsletterSignup({
   const id = useId();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (status === 'done' && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const [shake, setShake] = useState(0);
 
   const submit = async (e) => {
@@ -216,6 +222,9 @@ export default function NewsletterSignup({
                 data-m="flap"
                 data-nl-done=""
                 className="flex items-center gap-[16px] w-full max-w-[480px] mt-[8px] p-[16px_18px] [border:1px_solid_var(--nl-line)] rounded-[16px] [animation:newsletter-signup-in_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
+                ref={doneRef}
+                tabIndex={-1}
+                style={{ outline: 'none' }}
                 role="status"
               >
                 <svg

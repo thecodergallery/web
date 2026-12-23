@@ -113,7 +113,7 @@ const styles = `.directory-404 {
   transform: translateX(-4px);
 }
 .directory-404 a:focus-visible {
-  outline: 3px solid var(--cg-focus, var(--a));
+  outline: 3px solid var(--cg-focus, var(--fg));
   outline-offset: 4px;
 }
 .directory-404 small {

@@ -58,6 +58,23 @@ function MechDrum({ text }) {
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function AnnouncementBar({
   messages = [
@@ -81,9 +98,11 @@ export default function AnnouncementBar({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
+  const [held, setHeld] = useState(false);
   const [closed, setClosed] = useState(false);
   const [left, setLeft] = useState(null); // ms to the end date, after mount
 
@@ -98,14 +117,15 @@ export default function AnnouncementBar({
     } catch {
       /* storage blocked */
     }
+    return undefined;
   }, [storageKey]);
 
   useEffect(() => {
-    if (messages.length < 2 || hold || closed) return;
+    if (messages.length < 2 || hold || held || closed) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setTimeout(() => setI((n) => (n + 1) % messages.length), interval);
     return () => clearTimeout(t);
-  }, [i, hold, closed, interval, messages.length]);
+  }, [i, hold, held, closed, interval, messages.length]);
 
   useEffect(() => {
     const end = endsAt ? new Date(endsAt).getTime() : NaN;
@@ -141,7 +161,8 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div id={id}
+    <div
+      id={id}
       data-mech="announcement-bar"
       className={`announcement-bar ${className}`}
       data-theme={theme}
@@ -158,7 +179,7 @@ export default function AnnouncementBar({
           className="announcement-bar__inner"
           onPointerEnter={() => setHold(true)}
           onPointerLeave={() => setHold(false)}
-          onFocus={() => setHold(true)}
+          onFocus={(e) => setHold(!e.target.closest('[data-cg-pause]'))}
           onBlur={() => setHold(false)}
         >
           <div className="announcement-bar__track" aria-live="polite">
@@ -209,6 +230,9 @@ export default function AnnouncementBar({
             </div>
           )}
 
+          {showPause && messages.length > 1 && (
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ width: 30, height: 30, border: 0 }} />
+          )}
           {dismissible && (
             <button
               data-m="key"

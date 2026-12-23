@@ -1,7 +1,40 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `[data-mech='terminal-hero'][data-held] * {
+  animation-play-state: paused !important;
+}
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='terminal-hero'] {
   --m-a: var(--th-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -116,6 +149,8 @@ const STYLES = `[data-terminal-hero]{--th-bg:var(--cg-bg, #0b0b0c);--th-fg:var(-
  * window's). Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface TerminalHeroProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small pill above the headline. */
   eyebrow?: string;
   title?: string;
@@ -133,6 +168,8 @@ export interface TerminalHeroProps {
   terminalTitle?: string;
   /** Ms per typed letter. */
   typeSpeed?: number;
+  /** Types the session again when it ends. */
+  loop?: boolean;
   /** Colour theme. */
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
@@ -143,6 +180,17 @@ export interface TerminalHeroProps {
   /** Anchor for links such as #pricing. */
   id?: string;
   className?: string;
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 export default function TerminalHero({
@@ -165,17 +213,20 @@ export default function TerminalHero({
   ],
   terminalTitle = 'zsh',
   typeSpeed = 42, // ms per letter
+  loop = true,
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
   id: anchor,
   className = '',
+  showPause = true,
 }: TerminalHeroProps) {
   const rows = lines.map(parse);
   const termRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
   const [still, setStill] = useState(false);
+  const [held, setHeld] = useState(false);
   const [line, setLine] = useState(0); // lines fully shown
   const [chars, setChars] = useState(0); // letters typed of the current command
 
@@ -190,9 +241,10 @@ export default function TerminalHero({
   }, []);
 
   useEffect(() => {
-    if (!active || still) return undefined;
+    if (!active || still || held) return undefined;
     let id: ReturnType<typeof setTimeout> | undefined;
     if (line >= lines.length) {
+      if (!loop) return undefined;
       id = setTimeout(() => {
         setLine(0);
         setChars(0);
@@ -212,12 +264,12 @@ export default function TerminalHero({
       }
     }
     return () => clearTimeout(id);
-  }, [active, still, line, chars, lines, typeSpeed]);
+  }, [active, still, held, line, chars, lines, typeSpeed, loop]);
 
   const done = still ? rows.length : line;
 
   return (
-    <section id={anchor} data-mech="terminal-hero"
+    <section id={anchor} data-mech="terminal-hero" data-held={held || undefined}
       data-terminal-hero="" className={`relative flex min-h-[var(--th-h,100svh)] items-center overflow-hidden bg-[var(--th-bg)] text-[color:var(--th-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
@@ -261,6 +313,7 @@ export default function TerminalHero({
                 <i />
               </span>
               <span className="absolute left-1/2 -translate-x-1/2 text-[13px] text-[rgba(244, 244, 245,0.45)]">{terminalTitle}</span>
+              {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto', width: 28, height: 28, border: 0 }} />}
             </div>
             <pre className="sr-only">{lines.join('\n')}</pre>
             <div className="px-6 pb-7 pt-[22px] leading-[1.95]" aria-hidden="true">

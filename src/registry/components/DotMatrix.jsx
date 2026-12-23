@@ -7,11 +7,13 @@ import './DotMatrix.css';
  * off screen. Uses the text colour by default, so it fits light and dark
  * themes. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function DotMatrix({
-  color = 'currentColor',
-  gap = 22, // px between dots
-  dotSize = 1.4, // resting radius in px
-  radius = 150, // cursor reach in px, 0 = off
+  color,
+  gap = 22,
+  dotSize = 1.4,
+  radius = 150,
   wave = true,
   speed = 1,
   className = '',
@@ -20,7 +22,7 @@ export default function DotMatrix({
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ color, gap, dotSize, radius, wave, speed });
   useEffect(() => {
     opts.current = { color, gap, dotSize, radius, wave, speed };
   });
@@ -28,7 +30,8 @@ export default function DotMatrix({
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!wrap || !canvas || !ctx) return;
     const still = reduced;
     let w = 0;
     let h = 0;
@@ -42,7 +45,10 @@ export default function DotMatrix({
     const draw = () => {
       const { color, gap, dotSize, radius, wave, speed } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink =
+        color === 'currentColor'
+          ? style.color
+          : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = ink;
@@ -152,7 +158,11 @@ export default function DotMatrix({
   }, [reduced]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`dot-matrix ${className}`}>
+    <div
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+      ref={wrapRef}
+      className={`dot-matrix ${className}`}
+    >
       <canvas ref={canvasRef} className="dot-matrix__canvas" aria-hidden="true" />
       {children && <div className="dot-matrix__content">{children}</div>}
     </div>

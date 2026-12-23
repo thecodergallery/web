@@ -54,8 +54,8 @@ export default function TactileKeys({
   size = 64,
   depth = 7,
   gap = 10,
-  color = '#f4f4f5',
-  textColor = '#101011',
+  color,
+  textColor,
   sideColor = '',
   keyboard = true,
   onPress = null,
@@ -101,8 +101,8 @@ export default function TactileKeys({
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
-        '--tk-color': `var(--cg-card, ${color})`,
-        '--tk-text': `var(--cg-fg, ${textColor})`,
+        '--tk-color': color ?? 'var(--cg-card, #f4f4f5)',
+        '--tk-text': textColor ?? 'var(--cg-fg, #101011)',
         '--tk-side': sideColor || `color-mix(in srgb, ${color} 68%, #000)`,
       } as CSSProperties}
     >

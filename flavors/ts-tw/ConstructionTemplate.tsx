@@ -38,6 +38,8 @@ const STYLES = `.construction-template{--ct-bg:var(--cg-bg,#e8e5df);--ct-fg:var(
 export interface ConstructionTemplateProps {
   /** Company name, in the navbar, the copy and the big footer wordmark. */
   brand?: string;
+  /** Contact address. Without it a sample address is made from the brand. */
+  email?: string;
   /** Colour theme for the whole page. */
   theme?: 'dark' | 'light';
   /** Show the drawing grids behind the page, or none for flat backgrounds. */
@@ -114,7 +116,6 @@ function Pic({ id, alt, max = 2000, sizes = '100vw', eager = false, className = 
 
 const LICENCE = 'Licensed general contractor · BC 48120';
 const PHONE = '+1 604 555 0142';
-const EMAIL = 'build@example.com';
 const SITES_LIVE = 14;
 
 /** Grid-line letters, as on a structural plan. Each nav link gets one. */
@@ -712,6 +713,7 @@ function readForm(form: HTMLFormElement | null) {
 
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
+  email = '',
   theme = 'light',
   decoration = 'default',
   accent = '#FF5B1F',
@@ -720,6 +722,8 @@ export default function ConstructionTemplate({
   onSubmit,
   className = '',
 }: ConstructionTemplateProps) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  const EMAIL = email || `build@${handle}.example`;
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

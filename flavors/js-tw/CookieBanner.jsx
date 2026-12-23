@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useRef, useEffect, useId, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -153,6 +153,17 @@ export default function CookieBanner({
   const id = useId();
   const [state, setState] = useState('wait');
   const [prefs, setPrefs] = useState(false);
+  const boxRef = useRef(null);
+  const answered = useRef(false);
+  // Keyboard position: into the banner when it is reopened, back to the cookie button when it closes.
+  const follow = useRef(false);
+  useEffect(() => {
+    if (!follow.current || (state !== 'in' && state !== 'done')) return;
+    follow.current = false;
+    boxRef.current
+      ?.querySelector(state === 'in' ? '[role="dialog"] button' : ':scope > button')
+      ?.focus({ preventScroll: true });
+  }, [state]);
   const [choice, setChoice] = useState(() => Object.fromEntries(categories.map((c) => [c.key, !!c.required])));
 
   useEffect(() => {
@@ -163,6 +174,7 @@ export default function CookieBanner({
       saved = null;
     }
     if (saved) {
+      answered.current = true;
       const frame = requestAnimationFrame(() => {
         setChoice((c) => ({ ...c, ...saved }));
         setState('done');
@@ -180,7 +192,13 @@ export default function CookieBanner({
     } catch {
       /* storage may be blocked; the choice still counts for this visit */
     }
+    answered.current = true;
     onConsent?.(consent);
+    leave();
+  };
+
+  const leave = () => {
+    follow.current = !!boxRef.current?.contains(document.activeElement);
     setState('out');
     setTimeout(() => {
       setState('done');
@@ -188,10 +206,21 @@ export default function CookieBanner({
     }, 380);
   };
 
+  // Escape folds the switches first. It never saves a choice, so nothing optional is switched on by it.
+  const onKey = (e) => {
+    if (e.key !== 'Escape' || state !== 'in') return;
+    e.stopPropagation();
+    if (prefs && !answered.current) {
+      boxRef.current?.querySelector('[aria-expanded]')?.focus();
+      setPrefs(false);
+    } else leave();
+  };
+
   const all = (on) => Object.fromEntries(categories.map((c) => [c.key, on || !!c.required]));
 
   return (
     <div
+      ref={boxRef}
       id={anchor}
       data-mech="cookie-banner"
       data-cookie-banner=""
@@ -210,6 +239,7 @@ export default function CookieBanner({
           data-ck-panel=""
           className="w-full max-w-[1120px] mx-auto [border:1px_solid_var(--ck-line)] rounded-[16px] bg-[var(--ck-bg)] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] [pointer-events:auto] [animation:cookie-banner-in_0.5s_cubic-bezier(0.3,1.5,0.5,1)]"
           role="dialog"
+          onKeyDown={onKey}
           aria-labelledby={`${id}-t`}
           aria-describedby={`${id}-d`}
           data-state={state}
@@ -364,7 +394,10 @@ export default function CookieBanner({
           className="grid place-items-center self-start w-[46px] h-[46px] p-0 [border:1px_solid_var(--ck-line)] rounded-full bg-[var(--ck-bg)] text-[color:var(--ck-accent)] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] cursor-pointer [pointer-events:auto] [animation:cookie-banner-pop_0.4s_cubic-bezier(0.3,1.5,0.5,1)] [transition:transform_0.2s]"
           aria-label="Cookie settings"
           title="Cookie settings"
-          onClick={() => setState('in')}
+          onClick={() => {
+            follow.current = true;
+            setState('in');
+          }}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={COOKIE} />

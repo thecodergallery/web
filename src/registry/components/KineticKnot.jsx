@@ -76,12 +76,13 @@ function draw(ctx, pitch, yaw, roll, count, color) {
   }
 }
 
-export default function KineticKnot({ color = '#FF5A1F', folds = 216, speed = 1, interactive = true, className = '' }) {
+/** @param {Record<string, any>} props */
+export default function KineticKnot({ color, folds = 216, speed = 1, interactive = true, className = '' }) {
   const ref = useRef(null);
   const pose = useRef({ pitch: 0.32, yaw: -0.09, time: 0 });
   useEffect(() => {
     const el = ref.current;
-    const ink = getComputedStyle(el).getPropertyValue('--cg-accent').trim() || color;
+    const ink = color ?? (getComputedStyle(el).getPropertyValue('--cg-accent').trim() || '#FF5A1F');
     const ctx = el.getContext('2d');
     if (!ctx) return;
     const state = pose.current;
@@ -97,7 +98,9 @@ export default function KineticKnot({ color = '#FF5A1F', folds = 216, speed = 1,
         state.pitch + 0.13 * Math.sin(t * 1.3),
         state.yaw + 0.19 * Math.sin(t),
         0.56 + 0.26 * Math.sin(t * 0.74),
-        Math.max(32, Math.min(360, Math.round(folds))), ink);
+        Math.max(32, Math.min(360, Math.round(folds))),
+        ink,
+      );
     };
     const tick = (now) => {
       frame = 0;
@@ -173,7 +176,8 @@ export default function KineticKnot({ color = '#FF5A1F', folds = 216, speed = 1,
       role="img"
       aria-label={interactive ? 'Trefoil knot. Drag or use the arrow keys to rotate.' : 'Trefoil knot'}
       tabIndex={interactive ? 0 : undefined}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         width: '100%',
         height: '100%',
         display: 'block',

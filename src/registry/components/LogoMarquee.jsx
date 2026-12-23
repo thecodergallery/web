@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './LogoMarquee.css';
 
 /**
@@ -7,6 +8,23 @@ import './LogoMarquee.css';
  * each name gets its own lettering and a small mark. Sizes itself to its own
  * width. Dark or light theme, flat colours. Zero dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 /** @param {Record<string, any>} props */
 export default function LogoMarquee({
@@ -34,17 +52,22 @@ export default function LogoMarquee({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   const half = Math.ceil(logos.length / 2);
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="logo-marquee"
+      data-held={held || undefined}
       className={`logo-marquee ${className}`}
       data-theme={theme}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        position: 'relative',
         '--lm-accent': `var(--cg-accent, ${accent})`,
         '--lm-speed': `${speed}s`,
       }}
@@ -109,6 +132,13 @@ export default function LogoMarquee({
           ))}
         </div>
       </div>
+      {showPause && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 14 }}
+        />
+      )}
     </section>
   );
 }

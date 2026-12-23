@@ -34,18 +34,21 @@ const hexToRgb = (hex) => {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
 
+const LIQUID = ['#FF5A1F', '#B3360B', '#FFC400'];
+
+/** @param {Record<string, any>} props */
 export default function LiquidGradient({
-  colors = ['#FF5A1F', '#B3360B', '#FFC400'],
-  background = '#0B0B0C',
+  colors,
+  background,
   speed = 1,
-  grain = 0.08, // 0 = clean, 0.15 = heavy film grain
+  grain = 0.08,
   interactive = true,
   className = '',
   children,
 }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ colors, background, speed, grain, interactive });
   useEffect(() => {
     opts.current = { colors, background, speed, grain, interactive };
   });
@@ -53,6 +56,7 @@ export default function LiquidGradient({
   useEffect(() => {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
+    if (!canvas || !wrap) return;
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
     if (!gl) return; // very old browser: the CSS fallback background stays visible
 
@@ -77,8 +81,14 @@ export default function LiquidGradient({
 
     const u = (name) => gl.getUniformLocation(prog, name);
     const U = {
-      res: u('uRes'), time: u('uTime'), mouse: u('uMouse'), grain: u('uGrain'),
-      c1: u('uC1'), c2: u('uC2'), c3: u('uC3'), bg: u('uBg'),
+      res: u('uRes'),
+      time: u('uTime'),
+      mouse: u('uMouse'),
+      grain: u('uGrain'),
+      c1: u('uC1'),
+      c2: u('uC2'),
+      c3: u('uC3'),
+      bg: u('uBg'),
     };
 
     const resize = () => {
@@ -119,8 +129,8 @@ export default function LiquidGradient({
           mouse.y += (mouse.ty - mouse.y) * 0.04;
         }
         const tokens = getComputedStyle(canvas);
-      const accent = tokens.getPropertyValue('--cg-accent').trim();
-      const [c1, c2, c3] = (accent ? [accent, accent, accent] : o.colors).map(hexToRgb);
+        const accent = tokens.getPropertyValue('--cg-accent').trim();
+        const [c1, c2, c3] = (o.colors ?? (accent ? [accent, accent, accent] : LIQUID)).map(hexToRgb);
         gl.uniform2f(U.res, canvas.width, canvas.height);
         gl.uniform1f(U.time, t);
         gl.uniform2f(U.mouse, o.interactive ? mouse.x : 0.5, o.interactive ? mouse.y : 0.5);
@@ -128,7 +138,7 @@ export default function LiquidGradient({
         gl.uniform3fv(U.c1, c1);
         gl.uniform3fv(U.c2, c2 || c1);
         gl.uniform3fv(U.c3, c3 || c1);
-        gl.uniform3fv(U.bg, hexToRgb(tokens.getPropertyValue('--cg-bg').trim() || o.background));
+        gl.uniform3fv(U.bg, hexToRgb(o.background ?? (tokens.getPropertyValue('--cg-bg').trim() || '#0B0B0C')));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       if (!still) raf = requestAnimationFrame(frame);
@@ -148,7 +158,12 @@ export default function LiquidGradient({
     <div
       ref={wrapRef}
       className={`liquid-gradient ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lg-fallback': `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--lg-fallback': colors
+          ? `linear-gradient(135deg, ${colors.join(', ')})`
+          : `var(--cg-accent, linear-gradient(135deg, ${LIQUID.join(', ')}))`,
+      }}
     >
       <canvas ref={canvasRef} className="liquid-gradient__canvas" aria-hidden="true" />
       {children && <div className="liquid-gradient__content">{children}</div>}

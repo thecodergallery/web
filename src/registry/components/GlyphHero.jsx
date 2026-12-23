@@ -8,6 +8,7 @@ import './GlyphHero.css';
  * Comes with an email signup. Canvas based, pauses off screen. Dark or
  * light theme. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function GlyphHero({
   eyebrow = 'Private beta',
@@ -31,18 +32,25 @@ export default function GlyphHero({
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ chars, cellSize, speed });
   const redraw = useRef(null);
   useEffect(() => {
     opts.current = { chars, cellSize, speed };
   });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (sent && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [sent]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!wrap || !canvas || !ctx) return;
     const still = reduced;
 
     // smooth 3D value noise, so the field drifts like smoke instead of stripes
@@ -87,10 +95,11 @@ export default function GlyphHero({
     // every glyph is drawn once into a strip, then copied: far faster than text per cell
     const atlas = document.createElement('canvas');
     const actx = atlas.getContext('2d');
+    if (!actx) return;
     let atlasKey = '';
     let px = 0;
     const mouse = { x: 0, y: 0, sx: 0, sy: 0, on: false, f: 0 };
-    const waves = []; // click ripples: { x, y, t }
+    const waves = []; // click ripples
     let raf = 0;
     let visible = true;
     let t = 0;
@@ -276,7 +285,8 @@ export default function GlyphHero({
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="glyph-hero"
       ref={wrapRef}
       className={`glyph-hero ${className}`}
@@ -307,7 +317,14 @@ export default function GlyphHero({
         </h1>
         {text && <p className="glyph-hero__text">{text}</p>}
         {sent ? (
-          <p data-m="flap" className="glyph-hero__done" role="status">
+          <p
+            data-m="flap"
+            className="glyph-hero__done"
+            ref={doneRef}
+            tabIndex={-1}
+            style={{ outline: 'none' }}
+            role="status"
+          >
             <span className="glyph-hero__tick" aria-hidden="true">
               ✓
             </span>

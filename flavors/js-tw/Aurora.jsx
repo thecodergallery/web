@@ -10,15 +10,10 @@ const KEYFRAMES = `
 
 const BLOB_POSITION = ['left-[5%] top-[5%]', 'right-0 top-[15%]', 'bottom-0 left-[25%]'];
 
+const AURORA = ['#FF8A3D', '#FF3D8B', '#7C5CFF'];
+
 /** @param {Record<string, any>} props */
-export default function Aurora({
-  colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
-  speed = 1,
-  blur = 80,
-  opacity = 0.4,
-  className = '',
-  children,
-}) {
+export default function Aurora({ colors, speed = 1, blur = 80, opacity = 0.4, className = '', children }) {
   return (
     <div
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
@@ -33,13 +28,13 @@ export default function Aurora({
         className="pointer-events-none absolute -inset-[20%] -z-10 opacity-[var(--aurora-opacity)] [filter:blur(var(--aurora-blur))]"
         aria-hidden="true"
       >
-        {colors.slice(0, 3).map((color, i) => (
+        {(colors ?? AURORA).slice(0, 3).map((color, i) => (
           <span
             key={i}
             data-aurora-blob=""
             className={`absolute aspect-square w-[55%] rounded-full mix-blend-screen ${BLOB_POSITION[i]}`}
             style={{
-              background: `var(--cg-accent, ${color})`,
+              background: colors ? color : `var(--cg-accent, ${color})`,
               animation: `aurora-drift-${i + 1} ${(16 + i * 5) / speed}s ease-in-out infinite alternate`,
             }}
           />

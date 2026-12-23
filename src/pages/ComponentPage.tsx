@@ -208,6 +208,12 @@ function ComponentDetail({ slug }: { slug: string }) {
   const next = registry[(index + 1) % registry.length];
   const prev = registry[(Math.max(0, index) - 1 + registry.length) % registry.length];
   const usage = useMemo(() => (item ? item.usage(values, item.defaults) : ''), [item, values]);
+  // Colours passed as props win over the page palette, so the palette preview leaves out those that would follow it.
+  const shown = useMemo(() => {
+    if (!sharedPalette || !item) return values;
+    const follows = new Set(item.props.filter((row) => String(row[2]).includes('--cg-')).map((row) => row[0]));
+    return Object.fromEntries(Object.entries(values).map(([k, v]) => [k, follows.has(k) || (/^color\d$/.test(k) && follows.has('colors')) ? undefined : v]));
+  }, [item, sharedPalette, values]);
   const { source, failed, retry } = useComponentSource(item, flavor);
   const files = source?.files ?? [];
   const uses = source?.uses ?? [];
@@ -381,9 +387,9 @@ function ComponentDetail({ slug }: { slug: string }) {
             )}
             <div data-cg-palette={sharedPalette || undefined} className="lib-stage">
               {item.section ? (
-                <SectionStage key={run + ':' + sharedPalette} device={device}>{item.preview(values)}</SectionStage>
+                <SectionStage key={run + ':' + sharedPalette} device={device}>{item.preview(shown)}</SectionStage>
               ) : (
-                <PieceStage key={run + ':' + sharedPalette} centered={!item.fullBleed}>{item.preview(values)}</PieceStage>
+                <PieceStage key={run + ':' + sharedPalette} centered={!item.fullBleed}>{item.preview(shown)}</PieceStage>
               )}
             </div>
           </div>

@@ -23,7 +23,7 @@ export interface DotMatrixProps {
 }
 
 export default function DotMatrix({
-  color = 'currentColor',
+  color,
   gap = 22,
   dotSize = 1.4,
   radius = 150,
@@ -58,7 +58,7 @@ export default function DotMatrix({
     const draw = () => {
       const { color, gap, dotSize, radius, wave, speed } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink = color === 'currentColor' ? style.color : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = ink;

@@ -113,6 +113,12 @@ export default function GlyphHero({
   });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (sent && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [sent]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -395,6 +401,9 @@ export default function GlyphHero({
             data-m="flap"
             data-gh-done
             className="mb-0 mt-9 inline-flex items-center gap-3 rounded-[10px] bg-[var(--gh-field)] px-[22px] py-3.5 text-[15px]"
+            ref={doneRef}
+            tabIndex={-1}
+            style={{ outline: 'none' }}
             role="status"
           >
             <span

@@ -9,7 +9,8 @@ const toggle = (s, i, on) => {
   else next.delete(i);
   return next;
 };
-const matches = (k, e) => (k.code ? k.code === e.code || k.code === e.key : k.label.toLowerCase() === e.key.toLowerCase());
+const matches = (k, e) =>
+  k.code ? k.code === e.code || k.code === e.key : k.label.toLowerCase() === e.key.toLowerCase();
 
 /**
  * TactileKeys — chunky 3D keycaps that press down when you click them
@@ -17,24 +18,27 @@ const matches = (k, e) => (k.code ? k.code === e.code || k.code === e.key : k.la
  * wall and a soft drop shadow. Pass strings, or objects with a label,
  * a key code and a width in key units. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function TactileKeys({
   keys = ['C', 'O', 'D', 'E'],
-  size = 64, // px for a 1-unit key
-  depth = 7, // px of side wall
+  size = 64,
+  depth = 7,
   gap = 10,
-  color = '#f4f4f5',
-  textColor = '#101011',
-  sideColor = '', // defaults to a darker shade of color
-  keyboard = true, // press along with the real keyboard
+  color,
+  textColor,
+  sideColor = '',
+  keyboard = true,
   onPress = null,
   id,
   className = '',
 }) {
   const list = keys.map(norm);
   const [down, setDown] = useState(() => new Set());
-  const live = useRef({});
-  useEffect(() => { live.current = { list, onPress }; });
+  const live = useRef({ list, onPress });
+  useEffect(() => {
+    live.current = { list, onPress };
+  });
 
   const press = (i, on) => setDown((s) => toggle(s, i, on));
 
@@ -64,14 +68,16 @@ export default function TactileKeys({
   }, [keyboard]);
 
   return (
-    <div id={id}
+    <div
+      id={id}
       className={`tactile-keys ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
-        '--tk-color': `var(--cg-card, ${color})`,
-        '--tk-text': `var(--cg-fg, ${textColor})`,
+        '--tk-color': color ?? 'var(--cg-card, #f4f4f5)',
+        '--tk-text': textColor ?? 'var(--cg-fg, #101011)',
         '--tk-side': sideColor || `color-mix(in srgb, ${color} 68%, #000)`,
       }}
     >
@@ -81,7 +87,8 @@ export default function TactileKeys({
           type="button"
           className="tactile-keys__key"
           data-down={down.has(i) || undefined}
-          style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+          style={{
+            fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
             width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,
             '--tk-color': k.color,
             '--tk-text': k.textColor,

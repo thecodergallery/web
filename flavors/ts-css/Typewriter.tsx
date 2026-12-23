@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useEffect, useState, type ElementType } from 'react';
+import { useRef, useSyncExternalStore, useEffect, useState, type ElementType } from 'react';
 import './Typewriter.css';
 
 /**
@@ -17,6 +17,8 @@ export interface TypewriterProps {
   loop?: boolean;
   caret?: 'bar' | 'block' | 'underscore';
   as?: ElementType;
+  /** Stops the motion. Connect it to a pause button of your own. */
+  paused?: boolean;
   className?: string;
 }
 
@@ -28,9 +30,19 @@ export default function Typewriter({
   loop = true,
   caret = 'bar',
   as: Tag = 'span',
+  paused = false,
   className = '',
 }: TypewriterProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const rootRef = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(true);
+  // Rests while it is off screen.
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const io = new IntersectionObserver(([entry]) => setSeen(!!entry?.isIntersecting));
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(0);
   const [deleting, setDeleting] = useState(false);
@@ -39,7 +51,7 @@ export default function Typewriter({
 
   useEffect(() => {
     if (!phrases.length) return;
-    if (reduced) return;
+    if (reduced || paused || !seen) return;
     const last = index % phrases.length === phrases.length - 1;
     let id: ReturnType<typeof setTimeout> | undefined;
     if (!deleting && length < chars.length) {
@@ -55,10 +67,10 @@ export default function Typewriter({
       }, typeSpeed * 3);
     }
     return () => clearTimeout(id);
-  }, [reduced, length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
+  }, [reduced, paused, seen, length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
 
   return (
-    <Tag data-mech="typewriter" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
+    <Tag ref={rootRef} data-mech="typewriter" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
       <span className="typewriter__sr">{phrases.join('. ')}</span>
       <span aria-hidden="true">
         {reduced ? phrase : chars.slice(0, length).join('')}

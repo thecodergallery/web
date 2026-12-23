@@ -109,6 +109,12 @@ export default function BookingWidget({
   const [day, setDay] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef<HTMLElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === 'done' && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -169,6 +175,7 @@ export default function BookingWidget({
     setDay(null);
     setTime(null);
     setStatus('idle');
+    requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>('.booking-widget__card button:not(:disabled)')?.focus());
   };
 
   const s = services[service]!;
@@ -383,7 +390,7 @@ export default function BookingWidget({
   if (!s) return null;
 
   return (
-    <section id={id} data-mech="booking-widget"
+    <section ref={boxRef} id={id} data-mech="booking-widget"
       className={`booking-widget ${className}`}
       data-theme={theme}
       style={
@@ -459,7 +466,7 @@ export default function BookingWidget({
         </figure>
         <div className="booking-widget__card">
           {status === 'done' && picked && time ? (
-            <div data-m="flap" className="booking-widget__done" role="status">
+            <div data-m="flap" className="booking-widget__done" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
               <svg className="booking-widget__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />

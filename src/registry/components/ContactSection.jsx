@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useRef, useId, useState } from 'react';
 import './ContactSection.css';
 
 /**
@@ -22,7 +22,7 @@ export default function ContactSection({
     { label: 'Phone', value: '+1 (604) 555 0142', href: 'tel:+16045550142' },
     { label: 'Studio', value: '210 Water Street, Vancouver' },
   ],
-  fields = /** @type {{name:string, type?:string, label:string, required?:boolean}[] | undefined} */ (undefined),
+  fields = undefined,
   topics = ['New project', 'Partnership', 'Press', 'Something else'],
   submitLabel = 'Send message',
   successTitle = 'Message sent.',
@@ -38,6 +38,13 @@ export default function ContactSection({
   const [values, setValues] = useState(EMPTY);
   const [topic, setTopic] = useState(topics[0] ?? '');
   const [status, setStatus] = useState('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef(null);
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (status === 'sent' && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
   const submit = async (e) => {
@@ -60,7 +67,9 @@ export default function ContactSection({
   };
 
   return (
-    <section id={anchor}
+    <section
+      ref={boxRef}
+      id={anchor}
       data-mech="contact-section"
       className={`contact-section ${className}`}
       data-theme={theme}
@@ -120,7 +129,14 @@ export default function ContactSection({
 
         <div className="contact-section__panel">
           {status === 'sent' ? (
-            <div data-m="flap" className="contact-section__done" role="status">
+            <div
+              data-m="flap"
+              className="contact-section__done"
+              ref={doneRef}
+              tabIndex={-1}
+              style={{ outline: 'none' }}
+              role="status"
+            >
               <svg className="contact-section__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />
@@ -142,7 +158,10 @@ export default function ContactSection({
                 }}
                 type="button"
                 className="contact-section__again"
-                onClick={() => setStatus('idle')}
+                onClick={() => {
+                  setStatus('idle');
+                  requestAnimationFrame(() => boxRef.current?.querySelector('form input, form textarea')?.focus());
+                }}
               >
                 Send another
               </button>

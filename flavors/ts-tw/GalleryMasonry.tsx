@@ -263,7 +263,7 @@ export default function GalleryMasonry({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
+      <div key={open} className="[animation:gallery-masonry-fade_0.3s] motion-reduce:[animation:none] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-gm-head="" className="flex flex-col gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[640px]">
             {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--gm-muted)]">{eyebrow}</span>}
@@ -347,7 +347,7 @@ export default function GalleryMasonry({
         }}
       >
         {current && open !== null && (
-          <div data-m="drop" data-gm-view="" className="flex flex-col [animation:gallery-masonry-fade_0.3s]" key={open}>
+          <div data-m="drop" data-gm-view="" className="flex flex-col">
             <div className="w-full [max-height:calc(100vh_-_140px)] overflow-hidden" style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
               {current.src ? (
                 <img data-gm-img="" src={current.src} alt={current.alt ?? current.title} />

@@ -68,6 +68,11 @@ export default function GlyphHero({
   });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const doneRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (sent && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
+  }, [sent]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -310,7 +315,7 @@ export default function GlyphHero({
         <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="glyph-hero__title">{title}</h1>
         {text && <p className="glyph-hero__text">{text}</p>}
         {sent ? (
-          <p data-m="flap" className="glyph-hero__done" role="status">
+          <p data-m="flap" className="glyph-hero__done" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
             <span className="glyph-hero__tick" aria-hidden="true">
               ✓
             </span>

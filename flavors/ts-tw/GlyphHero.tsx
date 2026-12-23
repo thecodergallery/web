@@ -142,6 +142,11 @@ export default function GlyphHero({
   });
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const doneRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (sent && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
+  }, [sent]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -385,7 +390,7 @@ export default function GlyphHero({
         <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-[26px] text-[clamp(2.75rem,8.4cqi,6rem)] font-semibold leading-[0.96] tracking-[-0.045em] [text-wrap:balance]">{title}</h1>
         {text && <p className="mb-0 mt-6 max-w-[32em] text-[clamp(1rem,1.7cqi,1.1875rem)] leading-[1.55] text-[color:var(--gh-muted)] [text-wrap:balance]">{text}</p>}
         {sent ? (
-          <p data-m="flap" data-gh-done className="mb-0 mt-9 inline-flex items-center gap-3 rounded-[10px] bg-[var(--gh-field)] px-[22px] py-3.5 text-[15px]" role="status">
+          <p data-m="flap" data-gh-done className="mb-0 mt-9 inline-flex items-center gap-3 rounded-[10px] bg-[var(--gh-field)] px-[22px] py-3.5 text-[15px]" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--gh-accent)] text-[13px] text-[color:var(--cg-on-accent,oklch(from_var(--gh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]" aria-hidden="true">
               ✓
             </span>

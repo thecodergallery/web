@@ -59,6 +59,24 @@ const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute:
  * to its own width, so it works from phones up. Dark or light theme, flat
  * colours. Zero dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function DepartureBoardHero({
   lead = 'Your team is cleared to',
@@ -78,10 +96,12 @@ export default function DepartureBoardHero({
   height = '100svh', // min height of the section
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const ref = useRef(null);
   const [active, setActive] = useState(false);
+  const [held, setHeld] = useState(false);
   const [index, setIndex] = useState(0);
   const [time, setTime] = useState('');
   const list = words.length ? words.map((w) => String(w).toUpperCase()) : [''];
@@ -103,15 +123,17 @@ export default function DepartureBoardHero({
   }, []);
 
   useEffect(() => {
-    if (reduced || !active || list.length < 2) return undefined;
+    if (reduced || held || !active || list.length < 2) return undefined;
     // the longest a tile can take to land, plus the hold
     const id = setTimeout(() => setIndex((i) => (i + 1) % list.length), CHARSET.length * stepMs + interval);
     return () => clearTimeout(id);
-  }, [reduced, active, index, list.length, stepMs, interval]);
+  }, [reduced, held, active, index, list.length, stepMs, interval]);
 
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="departure-board-hero"
+      data-held={held || undefined}
       ref={ref}
       className={`departure-hero ${className}`}
       data-theme={theme}
@@ -136,6 +158,7 @@ export default function DepartureBoardHero({
             {status}
           </span>
           <span className="departure-hero__time">{time || '--:--'}</span>
+          {showPause && list.length > 1 && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
         </div>
 
         <h1

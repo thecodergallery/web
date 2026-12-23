@@ -1,8 +1,10 @@
 import { useRef, useState, useEffect } from 'react';
 import './TestimonialColumns.css';
+
+// Room 04 — a studio portrait beside moving strips of session notes.
 const sessions = [
   {
-    quote: 'You can still hear the stool creak before the first chord. I\u2019m so glad we left it in.',
+    quote: 'You can still hear the stool creak before the first chord. I’m so glad we left it in.',
     name: 'Mara Ellis',
     role: 'Piano & vocals',
   },
@@ -12,12 +14,12 @@ const sessions = [
     role: 'Trumpet',
   },
   {
-    quote: 'By take three, I\u2019d forgotten there was a microphone in the room.',
+    quote: 'By take three, I’d forgotten there was a microphone in the room.',
     name: 'Etta Cole',
     role: 'Vocals',
   },
   {
-    quote: 'One ribbon mic, twelve strings and a single take. That\u2019s the whole B-side.',
+    quote: 'One ribbon mic, twelve strings and a single take. That’s the whole B-side.',
     name: 'Luis Vera',
     role: 'Guitar',
   },
@@ -37,6 +39,7 @@ const sessions = [
     role: 'Viola',
   },
 ];
+
 function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
   const track = useRef(null);
   const counter = useRef(null);
@@ -58,7 +61,7 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
       second = -1;
     const period = Math.max(6, duration) * (1 + index * 0.14);
     const frame = (time) => {
-      const dt = Math.min(0.08, (time - last) / 1e3);
+      const dt = Math.min(0.08, (time - last) / 1000);
       last = time;
       speed = Math.max(0, Math.min(1, speed + (braking.current ? -4 : 3) * dt));
       elapsed += dt * speed;
@@ -95,8 +98,7 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
     >
       <button
         type="button"
-        aria-label={'Pause track ' + (index + 1)}
-        aria-pressed={paused}
+        aria-label={(paused ? 'Play' : 'Pause') + ' track ' + (index + 1)}
         onClick={() => {
           setPaused(!paused);
           setFocused(false);
@@ -104,14 +106,14 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
         }}
       >
         <span>
-          {paused || focused || held ? '\u2161' : '\u25B6'} TRK {String(index + 1).padStart(2, '0')}
+          {paused || focused || held ? 'Ⅱ' : '▶'} TRK {String(index + 1).padStart(2, '0')}
         </span>
         <span ref={counter}>00:00</span>
       </button>
       <div className="tc-window">
         <div ref={track}>
           {[0, 1].map((copy) => (
-            <div className="tc-roll" key={copy} aria-hidden={copy === 1 || void 0}>
+            <div className="tc-roll" key={copy} aria-hidden={copy === 1 || undefined}>
               {entries.map((t, i) => (
                 <figure key={i}>
                   <b aria-hidden="true">
@@ -163,12 +165,14 @@ export default function TestimonialColumns({
     observer.observe(root.current);
     return () => observer.disconnect();
   }, [showPortrait]);
+
   const featured = Math.min(testimonials.length - 1, Math.max(0, featuredIndex - 1));
   const lead = testimonials[featured];
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="testimonial-columns"
       ref={root}
       className={`testimonial-columns ${className}`}
@@ -213,14 +217,14 @@ export default function TestimonialColumns({
             </figure>
           )}
           {count > 0 && (
-            <div style={{ width: showPortrait ? void 0 : '100%' }} className="tc-deck">
+            <div style={{ width: showPortrait ? undefined : '100%' }} className="tc-deck">
               {Array.from({ length: count }, (_, i) => (
                 <Tape
                   direction={direction}
                   startPaused={startPaused}
                   showRoles={showRoles}
                   key={i}
-                  entries={rest.filter((_2, j) => j % count === i)}
+                  entries={rest.filter((_, j) => j % count === i)}
                   index={i}
                   duration={duration}
                 />

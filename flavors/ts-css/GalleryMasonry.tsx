@@ -215,8 +215,8 @@ export default function GalleryMasonry({
         }}
       >
         {current && open !== null && (
-          <div data-m="drop" className="gallery-masonry__view" key={open}>
-            <div className="gallery-masonry__big" style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
+          <div data-m="drop" className="gallery-masonry__view">
+            <div className="gallery-masonry__big" key={open} style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
               {current.src ? <img className="gallery-masonry__img" src={current.src} alt={current.alt ?? current.title} /> : <Art i={open} ratio={current.ratio ?? 1} color={current.color} />}
             </div>
             <div className="gallery-masonry__bar">

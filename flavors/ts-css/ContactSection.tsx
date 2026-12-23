@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useId, useState, type CSSProperties, type FormEvent } from 'react';
 import './ContactSection.css';
 
 export interface ContactDetail {
@@ -75,6 +75,12 @@ export default function ContactSection({
   const [values, setValues] = useState(EMPTY);
   const [topic, setTopic] = useState(topics[0] ?? '');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef<HTMLElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === 'sent' && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const set = (k: keyof typeof EMPTY) => (e: { target: { value: string } }) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
   const submit = async (e: FormEvent) => {
@@ -97,7 +103,7 @@ export default function ContactSection({
   };
 
   return (
-    <section id={anchor} data-mech="contact-section" className={`contact-section ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section ref={boxRef} id={anchor} data-mech="contact-section" className={`contact-section ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="contact-section__inner">
         <div className="contact-section__side">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="contact-section__eyebrow">{eyebrow}</span>}
@@ -126,14 +132,14 @@ export default function ContactSection({
 
         <div className="contact-section__panel">
           {status === 'sent' ? (
-            <div data-m="flap" className="contact-section__done" role="status">
+            <div data-m="flap" className="contact-section__done" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
               <svg className="contact-section__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />
               </svg>
               <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="contact-section__done-title">{successTitle}</h3>
               <p className="contact-section__done-text">{successText}</p>
-              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="contact-section__again" onClick={() => setStatus('idle')}>
+              <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="contact-section__again" onClick={() => { setStatus('idle'); requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>('form input, form textarea')?.focus()); }}>
                 Send another
               </button>
             </div>

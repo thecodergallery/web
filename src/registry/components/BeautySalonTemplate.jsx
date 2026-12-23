@@ -51,7 +51,6 @@ function photo(id, w, h, faces = false) {
 
 const PHONE = '+1 (604) 555-0142';
 const TEL = `tel:${PHONE.replace(/[^+\d]/g, '')}`;
-const EMAIL = 'hello@aurelle.example';
 const ZONE = 'America/Vancouver';
 const STREET = '214 Marlowe Street';
 const CITY = 'Vancouver, BC V6B 2K9';
@@ -104,7 +103,7 @@ const CATS = [
   },
 ];
 
-const SERVICES = [
+const SERVICE_LIST = [
   {
     id: 'cut',
     cat: 'hair',
@@ -313,7 +312,7 @@ const RESULTS = [
   },
 ];
 
-const RITUALS = [
+const RITUAL_LIST = [
   {
     name: 'The Sunday Reset',
     kind: 'Half-day ritual',
@@ -756,6 +755,7 @@ function readForm(form) {
 /** @param {Record<string, any>} props */
 export default function BeautySalonTemplate({
   brand = 'Aurelle',
+  email = '',
   theme = 'light',
   accent = '#C98B7E',
   decoration = 'default',
@@ -765,6 +765,12 @@ export default function BeautySalonTemplate({
   onSubmit,
   className = '',
 }) {
+  const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
+  // The house treatment and the membership carry the salon's name.
+  const named = (text) => text.replace('Aurelle', brand);
+  const SERVICES = SERVICE_LIST.map((s) => ({ ...s, name: named(s.name) }));
+  const RITUALS = RITUAL_LIST.map((r) => ({ ...r, name: named(r.name), items: r.items.map(named) }));
+  const EMAIL = email || `hello@${handle}.example`;
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');

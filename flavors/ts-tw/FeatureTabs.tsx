@@ -1,7 +1,40 @@
 import { useEffect, useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `[data-mech='feature-tabs'][data-held] * {
+  animation-play-state: paused !important;
+}
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='feature-tabs'] {
   --m-a: var(--ft-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -560,6 +593,8 @@ export interface Feature {
  * Dark or light theme, flat colours. Zero dependencies.
  */
 export interface FeatureTabsProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   startTab?: number;
   pauseOnHover?: boolean;
   showNumbers?: boolean;
@@ -660,6 +695,17 @@ function Visual({ kind }: { kind: NonNullable<Feature['visual']> }) {
   );
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function FeatureTabs({
   eyebrow = 'Features',
   title = 'One workspace. Every part of the launch.',
@@ -697,10 +743,14 @@ export default function FeatureTabs({
   showChrome = true,
   id: anchor,
   className = '',
+  showPause = true,
 }: FeatureTabsProps) {
   const id = useId();
   const [active, setActive] = useState(Math.max(0, Math.min(features.length - 1, startTab - 1)));
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const paused = hovered || focused || held;
   const [still, setStill] = useState(false);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -728,22 +778,23 @@ export default function FeatureTabs({
 
   if (!current) return null;
   return (
-    <section id={anchor} data-mech="feature-tabs"
+    <section id={anchor} data-mech="feature-tabs" data-held={held || undefined}
       className={`feature-tabs ${className}`}
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
       style={
         {
+          position: 'relative',
           fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--ft-accent': `var(--cg-accent, ${accent})`,
           '--ft-interval': `${interval}s`,
         } as CSSProperties
       }
-      onPointerEnter={() => setPaused(pauseOnHover)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onPointerEnter={() => setHovered(pauseOnHover)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(!(e.target as HTMLElement).closest('[data-cg-pause]'))}
+      onBlur={() => setFocused(false)}
     >
       <style>{styles}</style>
       <div className="feature-tabs__inner relative mx-auto w-full">
@@ -827,6 +878,7 @@ export default function FeatureTabs({
           </div>
         </div>
       </div>
+      {showPause && auto && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 16 }} />}
     <style>{mech}</style></section>
   );
 }

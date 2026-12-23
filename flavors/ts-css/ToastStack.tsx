@@ -398,6 +398,13 @@ export default function ToastStack({
         className="cg-tstack__region"
         aria-label={label}
         tabIndex={-1}
+        onKeyDown={(e) => {
+          const first = visible[0];
+          if (e.key === 'Escape' && first) {
+            e.preventDefault();
+            dismiss(first.id, 0);
+          }
+        }}
         data-y={y}
         data-x={x}
         onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(true)}

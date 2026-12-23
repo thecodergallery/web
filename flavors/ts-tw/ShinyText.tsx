@@ -54,8 +54,8 @@ export interface ShinyTextProps {
 export default function ShinyText({
   text = 'Shiny text',
   speed = 3,
-  baseColor = '#8A8A93',
-  shineColor = '#FFFFFF',
+  baseColor,
+  shineColor,
   disabled = false,
   className = '',
 }: ShinyTextProps) {
@@ -64,7 +64,7 @@ export default function ShinyText({
       data-shiny-text=""
       className={`inline-block bg-clip-text bg-no-repeat text-transparent [-webkit-background-clip:text] [background-image:linear-gradient(110deg,var(--shiny-base)_0%,var(--shiny-base)_40%,var(--shiny-shine)_50%,var(--shiny-base)_60%,var(--shiny-base)_100%)] [background-size:250%_100%] ${className}`}
       style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-        ...({ '--shiny-base': `var(--cg-fg, ${baseColor})`, '--shiny-shine': `var(--cg-accent, ${shineColor})` } as CSSProperties),
+        ...({ '--shiny-base': baseColor ?? 'var(--cg-fg, #8A8A93)', '--shiny-shine': shineColor ?? 'var(--cg-accent, #FFFFFF)' } as CSSProperties),
         ...(disabled ? { backgroundPosition: '0 0' } : { animation: `shiny-text-sweep ${speed}s linear infinite` }),
       }}
     >

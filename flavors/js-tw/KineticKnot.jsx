@@ -77,12 +77,12 @@ function draw(ctx, pitch, yaw, roll, count, color) {
 }
 
 /** @param {Record<string, any>} props */
-export default function KineticKnot({ color = '#FF5A1F', folds = 216, speed = 1, interactive = true, className = '' }) {
+export default function KineticKnot({ color, folds = 216, speed = 1, interactive = true, className = '' }) {
   const ref = useRef(null);
   const pose = useRef({ pitch: 0.32, yaw: -0.09, time: 0 });
   useEffect(() => {
     const el = ref.current;
-    const ink = getComputedStyle(el).getPropertyValue('--cg-accent').trim() || color;
+    const ink = color ?? (getComputedStyle(el).getPropertyValue('--cg-accent').trim() || '#FF5A1F');
     const ctx = el.getContext('2d');
     if (!ctx) return;
     const state = pose.current;

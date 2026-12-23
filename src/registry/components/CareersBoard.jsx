@@ -314,13 +314,16 @@ export default function CareersBoard({
     setTick((t) => t + 1);
     fn();
   };
-  const clearAll = () =>
+  const clearAll = () => {
+    // The clear button disappears, so carry on from the search field.
+    document.getElementById(searchId)?.focus();
     change(() => {
       setQuery('');
       setTeamSel([]);
       setPlaceSel([]);
       setRemoteOnly(false);
     });
+  };
   const toggleIn = (list, v) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
   const vars = { '--crb-accent-prop': accent, minHeight: height };
@@ -331,7 +334,8 @@ export default function CareersBoard({
     .filter((g) => g.list.length > 0);
 
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="careers-board"
       className={'cg-crb ' + className}
       data-theme={theme}

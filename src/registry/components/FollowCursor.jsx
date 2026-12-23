@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
 import './FollowCursor.css';
 
-const TARGETS = '[data-cursor], a, button, [role="button"], input, textarea, select, label';
-
 /**
  * FollowCursor — a custom cursor for one area of your page: a dot that
  * sticks to the pointer and a ring that trails behind it. The ring grows
@@ -10,16 +8,19 @@ const TARGETS = '[data-cursor], a, button, [role="button"], input, textarea, sel
  * data-cursor="View" attribute. Mouse only; touch keeps the normal
  * behaviour. Zero dependencies.
  */
+
+const TARGETS = '[data-cursor], a, button, [role="button"], input, textarea, select, label';
+
 /** @param {Record<string, any>} props */
 export default function FollowCursor({
   children,
-  color = '#FF5A1F',
-  labelColor = '#101011', // text inside the ring when it shows a label
-  size = 34, // ring diameter in px
-  dotSize = 6, // px
-  smoothing = 0.18, // 0–1, lower trails further behind
+  color,
+  labelColor,
+  size = 34,
+  dotSize = 6,
+  smoothing = 0.18,
   hoverScale = 1.8,
-  blend = false, // mix-blend-mode: difference, inverts what's under it
+  blend = false,
   hideCursor = true,
   id,
   className = '',
@@ -28,7 +29,7 @@ export default function FollowCursor({
   const ringRef = useRef(null);
   const dotRef = useRef(null);
   const labelRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ smoothing, hoverScale });
   useEffect(() => {
     opts.current = { smoothing, hoverScale };
   });
@@ -38,6 +39,7 @@ export default function FollowCursor({
     const ring = ringRef.current;
     const dot = dotRef.current;
     const label = labelRef.current;
+    if (!wrap || !ring || !dot || !label) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = { x: 0, y: 0 };
     const pos = { x: 0, y: 0, s: 1 };
@@ -54,7 +56,8 @@ export default function FollowCursor({
       pos.y += (target.y - pos.y) * k;
       pos.s += (scale - pos.s) * (still ? 1 : 0.2);
       render();
-      const done = Math.abs(target.x - pos.x) < 0.1 && Math.abs(target.y - pos.y) < 0.1 && Math.abs(scale - pos.s) < 0.005;
+      const done =
+        Math.abs(target.x - pos.x) < 0.1 && Math.abs(target.y - pos.y) < 0.1 && Math.abs(scale - pos.s) < 0.005;
       raf = done ? 0 : requestAnimationFrame(tick);
     };
     const kick = () => {
@@ -105,16 +108,27 @@ export default function FollowCursor({
   }, []);
 
   return (
-    <div id={id}
+    <div
+      id={id}
       ref={wrapRef}
       className={`follow-cursor ${className}`}
       data-blend={blend ? '' : undefined}
       data-hide={hideCursor ? '' : undefined}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--fc-color': `var(--cg-accent, ${color})`, '--fc-label': `var(--cg-bg, ${labelColor})`, '--fc-size': `${size}px`, '--fc-dot': `${dotSize}px` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--fc-color': color ?? 'var(--cg-accent, #FF5A1F)',
+        '--fc-label': labelColor ?? 'var(--cg-on-accent, var(--cg-bg, #101011))',
+        '--fc-size': `${size}px`,
+        '--fc-dot': `${dotSize}px`,
+      }}
     >
       {children}
       <div ref={ringRef} className="follow-cursor__ring" aria-hidden="true">
-        <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={labelRef} className="follow-cursor__label" />
+        <span
+          style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+          ref={labelRef}
+          className="follow-cursor__label"
+        />
       </div>
       <div ref={dotRef} className="follow-cursor__dot" aria-hidden="true" />
     </div>

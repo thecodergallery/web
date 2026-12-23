@@ -44,15 +44,7 @@ const EDGE =
   'pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 [transition:opacity_0.4s_ease] group-hover:opacity-100 [background:radial-gradient(calc(var(--spot-size)/3)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_100%)] [filter:saturate(2)_brightness(1.6)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude]';
 
 /** @param {Record<string, any>} props */
-export default function SpotlightCard({
-  children,
-  spotlightColor = 'rgba(255, 90, 31, 0.22)',
-  size = 380,
-  id,
-  className = '',
-  style,
-  ...rest
-}) {
+export default function SpotlightCard({ children, spotlightColor, size = 380, id, className = '', style, ...rest }) {
   const ref = useRef(null);
 
   const handleMove = (e) => {
@@ -76,7 +68,7 @@ export default function SpotlightCard({
         '--spot-x': '50%',
         '--spot-y': '50%',
         ...style,
-        '--spot-color': `var(--cg-accent, ${spotlightColor})`,
+        '--spot-color': spotlightColor ?? 'color-mix(in srgb, var(--cg-accent, #ff5a1f) 22%, transparent)',
         '--spot-size': `${size}px`,
       }}
     >

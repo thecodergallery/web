@@ -56,6 +56,8 @@ function useRunning(ref: RefObject<HTMLElement | null>, paused: boolean) {
 }
 
 export interface TypingDeckProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Label of the text field. */
   label?: string;
   /** Lines the deck types by itself, one after another. */
@@ -82,6 +84,17 @@ export interface TypingDeckProps {
 }
 
 // A message field with a keyboard that types by itself. Click the field and it follows your own typing instead.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function TypingDeck({
   label = 'Message',
   lines = ['Plan a launch for Thursday', 'Turn these notes into slides', 'Find the bug and fix it'],
@@ -97,6 +110,7 @@ export default function TypingDeck({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }: TypingDeckProps) {
   const root = useRef<HTMLElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -107,7 +121,8 @@ export default function TypingDeck({
   const [down, setDown] = useState<string[]>([]);
   const [count, setCount] = useState(0);
   const [sent, setSent] = useState('');
-  const running = useRunning(root, paused || own !== null);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held || own !== null);
   const text = lines[demo.line % Math.max(1, lines.length)] ?? '';
   const told = useRef(onKey);
   useEffect(() => {
@@ -234,6 +249,7 @@ export default function TypingDeck({
           />
           <div className="td-foot">
             <p role={own === null ? undefined : 'status'}>{sent && <span key={sent}>Sent: {sent}</span>}</p>
+            {showPause && own === null && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ order: 1, color: 'var(--m-fg)' }} />}
             {showCount && (
               <span className="td-count">
                 Keys <MechDrum text={String(count).padStart(4, '0')} />

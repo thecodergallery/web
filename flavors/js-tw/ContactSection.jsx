@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useRef, useId, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -158,6 +158,13 @@ export default function ContactSection({
   const [values, setValues] = useState(EMPTY);
   const [topic, setTopic] = useState(topics[0] ?? '');
   const [status, setStatus] = useState('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef(null);
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (status === 'sent' && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }));
 
   const submit = async (e) => {
@@ -181,6 +188,7 @@ export default function ContactSection({
 
   return (
     <section
+      ref={boxRef}
       id={anchor}
       data-mech="contact-section"
       data-contact-section=""
@@ -259,6 +267,9 @@ export default function ContactSection({
               data-m="flap"
               data-cs-done=""
               className="flex flex-col items-start justify-center min-h-[360px] [animation:cs-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)]"
+              ref={doneRef}
+              tabIndex={-1}
+              style={{ outline: 'none' }}
               role="status"
             >
               <svg
@@ -288,7 +299,10 @@ export default function ContactSection({
                 type="button"
                 data-cs-again=""
                 className="mt-[28px] p-0 bg-transparent text-inherit cursor-pointer"
-                onClick={() => setStatus('idle')}
+                onClick={() => {
+                  setStatus('idle');
+                  requestAnimationFrame(() => boxRef.current?.querySelector('form input, form textarea')?.focus());
+                }}
               >
                 Send another
               </button>

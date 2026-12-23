@@ -231,7 +231,7 @@ const styles = `.passage-gallery {
 }
 .passage-gallery :focus-visible,
 .passage-gallery:focus-visible {
-  outline: 2px solid var(--cg-focus, var(--accent));
+  outline: 2px solid var(--cg-focus, var(--ink));
   outline-offset: -2px;
 }
 .passage-gallery footer {

@@ -8,7 +8,7 @@ import { useSyncExternalStore, useEffect, useRef } from 'react';
 /** @param {Record<string, any>} props */
 export default function ParticleField({
   count = 90,
-  color = '#FF5A1F',
+  color,
   linkDistance = 120,
   speed = 0.4,
   mouseRadius = 140,
@@ -78,8 +78,8 @@ export default function ParticleField({
     const tick = () => {
       if (!reduced) raf = requestAnimationFrame(tick);
       if (!visible && !reduced) return;
-      const { color: fallback, linkDistance, speed, mouseRadius } = opts.current;
-      const color = getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || fallback;
+      const { color: chosen, linkDistance, speed, mouseRadius } = opts.current;
+      const color = chosen ?? (getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || '#FF5A1F');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = color;

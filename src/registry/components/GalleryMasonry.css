@@ -244,6 +244,9 @@
 .gallery-masonry__view {
   display: flex;
   flex-direction: column;
+}
+
+.gallery-masonry__big {
   animation: gallery-masonry-fade 0.3s;
 }
 
@@ -335,7 +338,7 @@
 @media (prefers-reduced-motion: reduce) {
   .gallery-masonry__item,
   .gallery-masonry__dialog[open],
-  .gallery-masonry__view {
+  .gallery-masonry__big {
     animation: none;
   }
 

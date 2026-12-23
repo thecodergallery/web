@@ -108,7 +108,10 @@
   gap: 4px;
   width: min(380px, calc(100vw - 32px));
   pointer-events: none;
-  outline: none;
+}
+.cg-tstack__region:focus-visible {
+  outline: 2px solid var(--tstk-focus);
+  outline-offset: 2px;
 }
 .cg-tstack[data-inline] .cg-tstack__region {
   position: absolute;

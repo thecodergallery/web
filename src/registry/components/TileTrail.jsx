@@ -7,14 +7,15 @@ import './TileTrail.css';
  * Fast moves fill every tile on the way, so the trail never breaks.
  * Canvas based, idle when nothing moves. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function TileTrail({
-  color = 'currentColor',
-  cellSize = 32, // px per tile
-  gap = 3, // px between tiles
-  duration = 900, // ms a tile takes to fade
-  brush = 1, // tiles lit around the cursor (1 = just the one under it)
-  grid = true, // faint grid lines
+  color,
+  cellSize = 32,
+  gap = 3,
+  duration = 900,
+  brush = 1,
+  grid = true,
   id: anchor,
   className = '',
   children,
@@ -22,7 +23,7 @@ export default function TileTrail({
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ color, cellSize, gap, duration, brush, grid });
   const redraw = useRef(null);
   useEffect(() => {
     opts.current = { color, cellSize, gap, duration, brush, grid };
@@ -31,7 +32,8 @@ export default function TileTrail({
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!wrap || !canvas || !ctx) return;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -42,7 +44,10 @@ export default function TileTrail({
     const draw = () => {
       const { color, cellSize, gap, duration, grid } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink =
+        color === 'currentColor'
+          ? style.color
+          : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       const now = performance.now();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -107,7 +112,8 @@ export default function TileTrail({
       // fill in every tile between this event and the last one
       if (lastPt) {
         const steps = Math.ceil(Math.hypot(x - lastPt[0], y - lastPt[1]) / (opts.current.cellSize / 2));
-        for (let s = 1; s < steps; s++) light(lastPt[0] + ((x - lastPt[0]) * s) / steps, lastPt[1] + ((y - lastPt[1]) * s) / steps);
+        for (let s = 1; s < steps; s++)
+          light(lastPt[0] + ((x - lastPt[0]) * s) / steps, lastPt[1] + ((y - lastPt[1]) * s) / steps);
       }
       light(x, y);
       lastPt = [x, y];
@@ -149,7 +155,12 @@ export default function TileTrail({
   }, [color, cellSize, grid]);
 
   return (
-    <div id={anchor} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`tile-trail ${className}`}>
+    <div
+      id={anchor}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+      ref={wrapRef}
+      className={`tile-trail ${className}`}
+    >
       <canvas ref={canvasRef} className="tile-trail__canvas" aria-hidden="true" />
       {children && <div className="tile-trail__content">{children}</div>}
     </div>

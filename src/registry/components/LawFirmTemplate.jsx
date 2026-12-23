@@ -550,6 +550,9 @@ export default function LawFirmTemplate({
   onSubmit,
   className = '',
 }) {
+  // The founding partners take their surnames from the firm's name: "Hale & Mercer".
+  const [one, two] = brand.split(/\s*(?:&|\+|,|\band\b)\s*/);
+  const founders = one && two ? [`Eleanor ${one}`, `James ${two}`] : ['Eleanor Hale', 'James Mercer'];
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -937,7 +940,7 @@ export default function LawFirmTemplate({
               The firm
             </h2>
             <p className="law-template__marginalia">
-              Founded by Eleanor Hale and James Mercer in a two-room office above a bakery on Queen Street.
+              Founded by {founders.join(' and ')} in a two-room office above a bakery on Queen Street.
             </p>
           </aside>
           <div className="law-template__firm-body">
@@ -1257,7 +1260,7 @@ export default function LawFirmTemplate({
             </p>
           </div>
           <ul className="law-template__people">
-            {COUNSEL.map((c, i) => (
+            {COUNSEL.map((c, i) => ({ ...c, name: founders[i] ?? c.name })).map((c, i) => (
               <li key={c.name} className="law-template__person" data-reveal style={{ '--lw-i': i }}>
                 <figure className="law-template__portrait">
                   <img

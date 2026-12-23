@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useEffect, useRef, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, useEffect, useRef, type ReactNode, type CSSProperties } from 'react';
 import './VelocityMarquee.css';
 
 /**
@@ -6,6 +6,8 @@ import './VelocityMarquee.css';
  * direction with your scroll. Fades at the edges. Zero dependencies.
  */
 export interface VelocityMarqueeProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   children?: ReactNode;
   /** Px per second at rest. */
   speed?: number;
@@ -20,6 +22,17 @@ export interface VelocityMarqueeProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function VelocityMarquee({
   children,
   speed = 60,
@@ -29,13 +42,15 @@ export default function VelocityMarquee({
   gap = 40,
   id,
   className = '',
+  showPause = true,
 }: VelocityMarqueeProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const [held, setHeld] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const opts = useRef({ speed, velocityFactor, direction, pauseOnHover });
+  const opts = useRef({ speed, velocityFactor, direction, pauseOnHover, held });
   useEffect(() => {
-    opts.current = { speed, velocityFactor, direction, pauseOnHover };
+    opts.current = { speed, velocityFactor, direction, pauseOnHover, held };
   });
 
   useEffect(() => {
@@ -71,7 +86,7 @@ export default function VelocityMarquee({
       boost += ((Math.abs(dy) * o.velocityFactor) / 20 - boost) * 0.08;
 
       const base = o.direction === 'left' ? 1 : -1;
-      const paused = o.pauseOnHover && hovered;
+      const paused = o.held || (o.pauseOnHover && hovered);
       const v = paused ? 0 : o.speed * (1 + boost) * base * dir;
 
       const half = track.scrollWidth / 2; // the content is rendered twice
@@ -100,10 +115,13 @@ export default function VelocityMarquee({
 
   return (
     <div id={id} data-mech="velocity-marquee" ref={wrapRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`velocity-marquee ${className}`}>
+      <div data-vm-window="" className="velocity-marquee__window">
       <div data-m="belt" ref={trackRef} className="velocity-marquee__track">
         {copy('a')}
         {copy('b')}
       </div>
+      </div>
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 4, top: '50%', transform: 'translateY(-50%)', border: 0 }} />}
     </div>
   );
 }

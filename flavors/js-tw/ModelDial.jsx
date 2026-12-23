@@ -351,6 +351,37 @@ const styles = `/* Model Dial: CoderGallery Mechanical. A rotary switch that cli
   from {
     transform: perspective(700px) rotateX(-80deg);
   }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }`;
 
 // True while the component is on screen, in a visible tab, and motion is welcome.
@@ -378,6 +409,23 @@ function useRunning(ref, paused) {
 const mod = (n, m) => ((n % m) + m) % m;
 
 // A rotary switch for choosing a model. Turn the knob, press a name, or use the arrow keys: it clicks from stop to stop.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function ModelDial({
   title = 'Pick a model',
@@ -399,6 +447,7 @@ export default function ModelDial({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const root = useRef(null);
   const knob = useRef(null);
@@ -416,7 +465,8 @@ export default function ModelDial({
   const [dragging, setDragging] = useState(false);
   const at = value === undefined ? mod(stop, count) : find(value);
   const shown = mod(stop, count) === at ? stop : at;
-  const running = useRunning(root, paused || touched || cycle <= 0);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held || touched || cycle <= 0);
 
   const go = (index) => {
     let step = mod(index - mod(shown, count), count);
@@ -459,9 +509,18 @@ export default function ModelDial({
             <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
+          {showPause && cycle > 0 && !touched && !paused && (
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
+          )}
         </div>
         <div className="md-body">
-          <div className="md-dial" role="radiogroup" aria-label={title} onPointerDown={() => setTouched(true)}>
+          <div
+            className="md-dial"
+            role="radiogroup"
+            aria-label={title}
+            onPointerDown={() => setTouched(true)}
+            onFocus={() => setTouched(true)}
+          >
             <span className="md-ticks" aria-hidden="true">
               {Array.from({ length: count * 6 }, (_, i) => (
                 <i

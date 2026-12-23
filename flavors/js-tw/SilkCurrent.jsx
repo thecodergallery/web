@@ -2,22 +2,16 @@ import { useEffect, useRef } from 'react';
 
 /** Two translucent ribbons of light. The crossing moves towards the pointer. */
 /** @param {Record<string, any>} props */
-export default function SilkCurrent({
-  color = '#FF5A1F',
-  highlight = '#FFC400',
-  background = '#0B0B0C',
-  speed = 1,
-  spread = 1,
-  children,
-  className = '',
-}) {
+export default function SilkCurrent({ color, highlight, background, speed = 1, spread = 1, children, className = '' }) {
   const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
     const tokens = getComputedStyle(canvas);
     const accent = tokens.getPropertyValue('--cg-accent').trim();
-    const inkColor = accent || color;
-    const base = tokens.getPropertyValue('--cg-bg').trim() || background;
+    const inkColor = color ?? (accent || '#FF5A1F');
+    const strand = highlight ?? (accent || '#FFC400');
+    const cool = color || highlight ? '#A1BFFF' : accent || '#A1BFFF';
+    const base = background ?? (tokens.getPropertyValue('--cg-bg').trim() || '#0B0B0C');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,8 +42,8 @@ export default function SilkCurrent({
       for (const layer of [0, 1]) {
         const ink = ctx.createLinearGradient(0, 0, width, 0);
         ink.addColorStop(0, inkColor);
-        ink.addColorStop(layer ? 0.72 : 0.32, accent || (layer ? highlight : '#A1BFFF'));
-        ink.addColorStop(1, layer ? inkColor : accent || highlight);
+        ink.addColorStop(layer ? 0.72 : 0.32, layer ? strand : cool);
+        ink.addColorStop(1, layer ? inkColor : strand);
         ctx.strokeStyle = ink;
         for (let i = 0; i < 144; i++) {
           const k = i / 144;
@@ -138,7 +132,7 @@ export default function SilkCurrent({
         width: '100%',
         position: 'relative',
         isolation: 'isolate',
-        background: `var(--cg-bg, ${background})`,
+        background: background ?? 'var(--cg-bg, #0B0B0C)',
       }}
     >
       <canvas

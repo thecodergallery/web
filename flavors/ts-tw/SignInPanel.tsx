@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
+import { useRef, useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -286,6 +286,12 @@ export default function SignInPanel({
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const boxRef = useRef<HTMLElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === 'done' && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const [q, setQ] = useState(0);
 
   const [previous, remember] = useState(initialMode);
@@ -330,7 +336,7 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section id={anchor} data-mech="sign-in-panel"
+    <section ref={boxRef} id={anchor} data-mech="sign-in-panel"
       data-sign-in-panel=""
       className={`[container-type:inline-size] bg-[var(--si-bg)] text-[color:var(--si-fg)] ${className}`}
       data-theme={theme}
@@ -379,7 +385,7 @@ export default function SignInPanel({
 
           <div className="flex flex-col justify-center gap-[22px] p-[clamp(24px,5cqi,56px)]">
             {status === 'done' ? (
-              <div data-m="flap" className="flex flex-col items-start gap-[14px]" role="status">
+              <div data-m="flap" className="flex flex-col items-start gap-[14px]" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
                 <svg
                   data-si-done-icon=""
                   className="w-[56px] h-[56px] fill-none [stroke:var(--si-accent)] [stroke-width:2.5] [stroke-linecap:round] [stroke-linejoin:round]"
@@ -402,7 +408,7 @@ export default function SignInPanel({
                   type="button"
                   data-si-text-button=""
                   className="p-0 border-0 bg-transparent text-[color:var(--si-accent)] cursor-pointer"
-                  onClick={() => switchTo(mode)}
+                  onClick={() => { switchTo(mode); requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>('form input')?.focus()); }}
                 >
                   Back to the form
                 </button>

@@ -1,5 +1,15 @@
 import { useEffect, useId, useState } from 'react';
 import './FeatureTabs.css';
+
+/**
+ * FeatureTabs — a features section with a list of tabs beside a product
+ * screen. The tabs take turns on their own, a thin bar filling under the
+ * active one; point at the section and it waits for you. Each tab shows its
+ * own animated mock screen, or your screenshot. Real tabs, so arrow keys and
+ * screen readers work. Sizes itself to its own width (stacks on phones).
+ * Dark or light theme, flat colours. Zero dependencies.
+ */
+
 const KEYS = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
 const TASKS = [
   'Draft the launch post',
@@ -20,6 +30,7 @@ const CODE = [
   [0, 'when', 'a task is late by a day'],
   [1, 'then', 'nudge the assignee'],
 ];
+
 function Visual({ kind }) {
   if (kind === 'chart')
     return (
@@ -39,7 +50,7 @@ function Visual({ kind }) {
     return (
       <div className="feature-tabs__chat">
         {CHAT.map(([msg, me], i) => (
-          <p key={i} data-me={me || void 0} style={{ '--d': i * 3 }}>
+          <p key={i} data-me={me || undefined} style={{ '--d': i * 3 }}>
             {msg}
           </p>
         ))}
@@ -57,7 +68,7 @@ function Visual({ kind }) {
         className="feature-tabs__code"
       >
         {CODE.map(([indent, kw, rest], i) => (
-          <p key={i} data-indent={indent || void 0} style={{ '--d': i * 2 }}>
+          <p key={i} data-indent={indent || undefined} style={{ '--d': i * 2 }}>
             <b>{kw}</b> {rest}
           </p>
         ))}
@@ -74,6 +85,24 @@ function Visual({ kind }) {
     </ul>
   );
 }
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function FeatureTabs({
   eyebrow = 'Features',
@@ -103,8 +132,7 @@ export default function FeatureTabs({
   ],
   interval = 6,
   autoPlay = true,
-  theme = 'dark',
-  // 'dark' | 'light'
+  theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
   startTab = 1,
   pauseOnHover = true,
@@ -113,10 +141,14 @@ export default function FeatureTabs({
   showChrome = true,
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const id = useId();
   const [active, setActive] = useState(Math.max(0, Math.min(features.length - 1, startTab - 1)));
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const paused = hovered || focused || held;
   const [still, setStill] = useState(false);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -128,6 +160,7 @@ export default function FeatureTabs({
       media.removeEventListener('change', syncMotion);
     };
   }, []);
+
   const count = features.length;
   const current = features[Math.min(active, count - 1)];
   const auto = autoPlay && !still && count > 1;
@@ -140,23 +173,27 @@ export default function FeatureTabs({
     go(next);
     document.getElementById(`${id}-tab${next}`)?.focus();
   };
+
   if (!current) return null;
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="feature-tabs"
+      data-held={held || undefined}
       className={`feature-tabs ${className}`}
       data-theme={theme}
-      data-auto={auto || void 0}
-      data-paused={paused || void 0}
+      data-auto={auto || undefined}
+      data-paused={paused || undefined}
       style={{
+        position: 'relative',
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--ft-accent': `var(--cg-accent, ${accent})`,
         '--ft-interval': `${interval}s`,
       }}
-      onPointerEnter={() => setPaused(pauseOnHover)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onPointerEnter={() => setHovered(pauseOnHover)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(!e.target.closest('[data-cg-pause]'))}
+      onBlur={() => setFocused(false)}
     >
       <div className="feature-tabs__inner">
         <header className="feature-tabs__head">
@@ -195,7 +232,7 @@ export default function FeatureTabs({
                 aria-selected={i === active}
                 aria-controls={`${id}-panel`}
                 tabIndex={i === active ? 0 : -1}
-                data-active={i === active || void 0}
+                data-active={i === active || undefined}
                 onClick={() => go(i)}
               >
                 <span className="feature-tabs__tab-title">
@@ -222,7 +259,11 @@ export default function FeatureTabs({
             id={`${id}-panel`}
             aria-labelledby={`${id}-tab${active}`}
           >
-            <div style={{ display: showChrome ? void 0 : 'none' }} className="feature-tabs__chrome" aria-hidden="true">
+            <div
+              style={{ display: showChrome ? undefined : 'none' }}
+              className="feature-tabs__chrome"
+              aria-hidden="true"
+            >
               <i />
               <i />
               <i />
@@ -246,6 +287,13 @@ export default function FeatureTabs({
           </div>
         </div>
       </div>
+      {showPause && auto && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 16 }}
+        />
+      )}
     </section>
   );
 }

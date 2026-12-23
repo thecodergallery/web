@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useRef, useId, useState } from 'react';
 import './NewsletterSignup.css';
 
 /**
@@ -43,6 +43,12 @@ export default function NewsletterSignup({
   const id = useId();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle');
+  // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (status === 'done' && (!document.activeElement || document.activeElement === document.body))
+      doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
   const [shake, setShake] = useState(0);
 
   const submit = async (e) => {
@@ -73,7 +79,8 @@ export default function NewsletterSignup({
         : note;
 
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="newsletter-signup"
       className={`newsletter-signup ${className}`}
       data-theme={theme}
@@ -107,7 +114,14 @@ export default function NewsletterSignup({
             {text && <p className="newsletter-signup__text">{text}</p>}
 
             {status === 'done' ? (
-              <div data-m="flap" className="newsletter-signup__done" role="status">
+              <div
+                data-m="flap"
+                className="newsletter-signup__done"
+                ref={doneRef}
+                tabIndex={-1}
+                style={{ outline: 'none' }}
+                role="status"
+              >
                 <svg className="newsletter-signup__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                   <circle cx="26" cy="26" r="24" />
                   <path d="M15 27l7 7 15-15" />

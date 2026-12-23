@@ -23,8 +23,8 @@ const STATES = `[data-fc][data-active] [data-fc-part]{opacity:1}
 /** @param {Record<string, any>} props */
 export default function FollowCursor({
   children,
-  color = '#FF5A1F',
-  labelColor = '#101011',
+  color,
+  labelColor,
   size = 34,
   dotSize = 6,
   smoothing = 0.18,
@@ -126,8 +126,8 @@ export default function FollowCursor({
       data-hide={hideCursor ? '' : undefined}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-        '--fc-color': `var(--cg-accent, ${color})`,
-        '--fc-label': `var(--cg-bg, ${labelColor})`,
+        '--fc-color': color ?? 'var(--cg-accent, #FF5A1F)',
+        '--fc-label': labelColor ?? 'var(--cg-on-accent, var(--cg-bg, #101011))',
         '--fc-size': `${size}px`,
         '--fc-dot': `${dotSize}px`,
       }}

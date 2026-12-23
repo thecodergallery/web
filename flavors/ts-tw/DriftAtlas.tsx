@@ -231,7 +231,7 @@ const styles = `.drift-atlas {
 }
 .drift-atlas :focus-visible,
 .drift-atlas:focus-visible {
-  outline: 2px solid var(--cg-focus, var(--accent));
+  outline: 2px solid var(--cg-focus, var(--ink));
   outline-offset: -2px;
 }
 .drift-atlas footer {

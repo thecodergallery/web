@@ -9,7 +9,7 @@ import { useSyncExternalStore, useEffect, useRef } from 'react';
 
 /** @param {Record<string, any>} props */
 export default function TileTrail({
-  color = 'currentColor',
+  color,
   cellSize = 32,
   gap = 3,
   duration = 900,
@@ -43,7 +43,10 @@ export default function TileTrail({
     const draw = () => {
       const { color, cellSize, gap, duration, grid } = opts.current;
       const style = getComputedStyle(wrap);
-      const ink = style.getPropertyValue('--cg-accent').trim() || (color === 'currentColor' ? style.color : color);
+      const ink =
+        color === 'currentColor'
+          ? style.color
+          : (color ?? (style.getPropertyValue('--cg-accent').trim() || style.color));
       const now = performance.now();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
