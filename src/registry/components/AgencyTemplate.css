@@ -726,7 +726,7 @@
 }
 
 .agency-template__case-media[data-reveal][data-shown] {
-  clip-path: inset(0);
+  clip-path: inset(-8px);
 }
 
 .agency-template__case-img {

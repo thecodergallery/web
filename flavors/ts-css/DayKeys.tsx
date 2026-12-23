@@ -164,7 +164,7 @@ export default function DayKeys({
             </p>
           </div>
           <div className="dk-now" data-m="well">
-            <MechDrum text={String(now?.amount ?? 0).padStart(String(most).length, '0')} />
+            <MechDrum text={String(now?.amount ?? 0)} />
             <span>
               {now?.amount === 1 ? units[0] : units[1]}
               <b>{long(now)}</b>

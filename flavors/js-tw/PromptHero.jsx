@@ -232,6 +232,7 @@ export default function PromptHero({
   const repliesRef = useRef(null);
   const caretToEnd = useRef(false);
   const pendingReply = useRef(null);
+  const answered = useRef(0);
   const kick = useRef(() => {});
   const opts = useRef({ paused, stopped, reduced, speed: typeSpeed });
 
@@ -274,7 +275,6 @@ export default function PromptHero({
     let i = 0;
     let pos = list[0]?.prompt.length ?? 0;
     let phase = 'hold';
-    let answered = 0;
 
     const write = () => {
       const ghost = ghostRef.current;
@@ -302,7 +302,7 @@ export default function PromptHero({
         pos = Math.min(prompt.length, pos + 1);
         write();
         if (pos >= prompt.length) {
-          answered = i;
+          answered.current = i;
           showReply(i);
           phase = 'hold';
           wait = HOLD;
@@ -330,7 +330,7 @@ export default function PromptHero({
       const o = opts.current;
       if (o.stopped) {
         stop();
-        showReply(answered);
+        showReply(answered.current);
         return;
       }
       if (o.reduced) {
@@ -339,7 +339,7 @@ export default function PromptHero({
         i = 0;
         pos = list[0]?.prompt.length ?? 0;
         phase = 'hold';
-        answered = 0;
+        answered.current = 0;
         write();
         showReply(0);
         return;
@@ -391,6 +391,7 @@ export default function PromptHero({
     setValue(s.prompt);
     setSent(null);
     setEmpty(false);
+    answered.current = k;
     pendingReply.current = k;
     showReply(k);
     caretToEnd.current = true;

@@ -43,8 +43,10 @@ const KEYFRAMES = `@keyframes border-beam-spin{to{rotate:360deg}}
 
 export interface BorderBeamProps {
   children?: ReactNode;
-  /** One or two colours for the beam. */
+  /** One or two colours for the beam. Without them the beam follows --cg-accent. */
   colors?: string[];
+  /** Colour theme of the card. The page palette wins when it is set. */
+  theme?: 'dark' | 'light';
   /** Seconds per lap. */
   duration?: number;
   /** Border width in px. */
@@ -58,7 +60,8 @@ export interface BorderBeamProps {
 
 export default function BorderBeam({
   children,
-  colors = ['#FF5A1F', '#FFC400'],
+  colors,
+  theme = 'dark',
   duration = 4,
   borderWidth = 1.5,
   radius = 16,
@@ -66,12 +69,12 @@ export default function BorderBeam({
   className = '',
 }: BorderBeamProps) {
   return (
-    <div id={id} data-mech="border-beam"
-      className={`relative isolate overflow-hidden rounded-[var(--bb-radius)] bg-white/[0.08] p-[var(--bb-width)] ${className}`}
+    <div id={id} data-mech="border-beam" data-theme={theme}
+      className={`relative isolate overflow-hidden rounded-[var(--bb-radius)] bg-[var(--m-rim)] p-[var(--bb-width)] ${className}`}
       style={
         { fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-          '--bb-c1': `var(--cg-accent, ${colors[0]})`,
-          '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
+          '--bb-c1': colors?.[0] ?? 'var(--cg-accent, #FF5A1F)',
+          '--bb-c2': colors?.[1] ?? colors?.[0] ?? 'color-mix(in oklab, var(--cg-accent, #FF5A1F), #fff 35%)',
           '--bb-width': `${borderWidth}px`,
           '--bb-radius': `${radius}px`,
         } as CSSProperties
@@ -85,7 +88,7 @@ export default function BorderBeam({
         className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[200%] [translate:-50%_-50%] [background:conic-gradient(from_0deg,transparent_0deg_250deg,var(--bb-c1)_300deg,var(--bb-c2)_345deg,transparent_360deg)]"
         style={{ animation: `border-beam-spin ${duration}s linear infinite` }}
       />
-      <div className="relative h-full rounded-[calc(var(--bb-radius)_-_var(--bb-width))] bg-[#17171a]">{children}</div>
+      <div className="relative h-full rounded-[calc(var(--bb-radius)_-_var(--bb-width))] bg-[var(--m-face)] text-[color:var(--m-ink)]">{children}</div>
     <style>{mech}</style></div>
   );
 }

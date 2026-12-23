@@ -20,22 +20,26 @@ import './EventTemplate.css';
  * Fonts: Anybody, Instrument Sans and Martian Mono from Google Fonts (set
  * fonts={false} to load your own).
  */
+
+/* ── The event ───────────────────────────────────────── */
 const EDITION = 'Seventh edition';
 const CITY = 'Lisbon';
-const VENUE = 'Armaz\xE9m 7';
-const STREET = 'Rua do A\xE7\xFAcar 7, Marvila';
+const VENUE = 'Armazém 7';
+const STREET = 'Rua do Açúcar 7, Marvila';
 const EMAIL = 'hello@offset.example';
 const SPONSOR_EMAIL = 'partners@offset.example';
 const DAYS = [
   { key: 'd1', label: 'Thursday 13 May', short: 'Thu 13' },
   { key: 'd2', label: 'Friday 14 May', short: 'Fri 14' },
 ];
+/** Doors open and the last session ends, in UTC (Lisbon is UTC+1 in May). */
 const STARTS_UTC = Date.UTC(2027, 4, 13, 7, 30);
 const ENDS_UTC = Date.UTC(2027, 4, 14, 17, 30);
 const SEATS = 400;
 const SEATS_LEFT = 142;
 const TEAM_SIZE = 5;
 const TEAM_OFF = 0.15;
+
 const TABS = [
   { id: 'ev-top', label: 'Lineup' },
   { id: 'ev-speakers', label: 'Speakers' },
@@ -46,7 +50,9 @@ const TABS = [
   { id: 'ev-questions', label: 'Questions' },
   { id: 'ev-date', label: 'Save the date' },
 ];
+
 const TOPICS = ['Interfaces', 'Systems', 'Type', 'Tools'];
+
 const SPEAKERS = [
   {
     id: 1,
@@ -60,12 +66,12 @@ const SPEAKERS = [
   },
   {
     id: 2,
-    name: 'Tom\xE1s Rey',
+    name: 'Tomás Rey',
     role: 'Type designer, Foundry Norte',
     topic: 'Type',
     tier: 1,
     talk: 'Variable fonts at small sizes',
-    bio: 'Tom\xE1s draws text faces for screens and teaches type at the university in Porto. Expect live axis tweaking at 12 pixels and a few fonts that never shipped.',
+    bio: 'Tomás draws text faces for screens and teaches type at the university in Porto. Expect live axis tweaking at 12 pixels and a few fonts that never shipped.',
     photo: '1507003211169-0a1dd7228f2d',
   },
   {
@@ -75,7 +81,7 @@ const SPEAKERS = [
     topic: 'Systems',
     tier: 1,
     talk: 'A design system with no components',
-    bio: 'Amara rebuilt Lattice\u2019s design system around tokens, rules and lint checks instead of a widget library. Day two opens with what that bought them and what it cost.',
+    bio: 'Amara rebuilt Lattice’s design system around tokens, rules and lint checks instead of a widget library. Day two opens with what that bought them and what it cost.',
     photo: '1531123897727-8f129e1688ce',
   },
   {
@@ -95,7 +101,7 @@ const SPEAKERS = [
     topic: 'Systems',
     tier: 2,
     talk: 'Focus order is a layout problem',
-    bio: 'Mei audits products for a living and runs Harbor\u2019s accessibility guild. The talk shows how grid and flex choices decide where a keyboard goes next.',
+    bio: 'Mei audits products for a living and runs Harbor’s accessibility guild. The talk shows how grid and flex choices decide where a keyboard goes next.',
     photo: '1544005313-94ddf0286df2',
   },
   {
@@ -165,12 +171,15 @@ const SPEAKERS = [
     topic: 'Tools',
     tier: 3,
     talk: 'Shipping a canvas editor to a million people',
-    bio: 'Hugo works on Pixelmill\u2019s editor, which runs on old laptops and new tablets alike. Rendering, undo and the bugs only real users find.',
+    bio: 'Hugo works on Pixelmill’s editor, which runs on old laptops and new tablets alike. Rendering, undo and the bugs only real users find.',
     photo: '1539571696357-5a69c17a67c6',
   },
 ];
+
 const ROOMS = ['Main hall', 'Studio', 'Workshop room'];
+
 const t = (h, m = 0) => h * 60 + m;
+
 const SESSIONS = [
   {
     day: 'd1',
@@ -294,7 +303,7 @@ const SESSIONS = [
     room: null,
     start: t(15, 40),
     end: t(16, 15),
-    title: 'Break and past\xE9is',
+    title: 'Break and pastéis',
     kind: 'Break',
     speakers: [],
   },
@@ -443,9 +452,11 @@ const SESSIONS = [
     speakers: [],
   },
 ];
+
 const BOARD_START = t(8, 30);
 const BOARD_END = t(18, 30);
 const STEP = 5;
+
 const TIERS = [
   {
     id: 'day',
@@ -472,6 +483,7 @@ const TIERS = [
     includes: ['Everything in the Full pass', 'One workshop, 24 seats each', 'Workshop files to keep'],
   },
 ];
+
 const SPACES = [
   {
     id: 'hall',
@@ -528,6 +540,7 @@ const SPACES = [
     box: [118, 94, 74, 18],
   },
 ];
+
 const SPONSORS = [
   { tier: 'Lead partner', names: [{ name: 'Lattice', style: 'wide' }] },
   {
@@ -549,23 +562,25 @@ const SPONSORS = [
     ],
   },
 ];
+
 const PACKAGES = [
   {
     name: 'Friend',
-    price: 3e3,
+    price: 3000,
     gets: ['Logo on the site and stage', 'Two full passes'],
   },
   {
     name: 'Partner',
-    price: 8e3,
+    price: 8000,
     gets: ['A stand in the yard', 'Five full passes', 'A slot in the lightning talks'],
   },
   {
     name: 'Lead',
-    price: 18e3,
+    price: 18000,
     gets: ['Name on the roof social', 'Ten full passes', 'A workshop of your own'],
   },
 ];
+
 const QUESTIONS = [
   {
     id: 'refund',
@@ -598,6 +613,7 @@ const QUESTIONS = [
     a: 'Yes. Everyone at the event agrees to it: speakers, sponsors, staff and you. Any team member in a black lanyard can help, and the badge desk has a private number that is answered all day.',
   },
 ];
+
 const EDITIONS = [
   { year: '2021', city: 'Online', talks: 18 },
   { year: '2022', city: 'Porto', talks: 22 },
@@ -606,26 +622,38 @@ const EDITIONS = [
   { year: '2025', city: 'Lisbon', talks: 32 },
   { year: '2026', city: 'Lisbon', talks: 34 },
 ];
+
+/* ── Helpers ─────────────────────────────────────────── */
 function portrait(id, w) {
   return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=faces&q=76&w=${w}&h=${Math.round(w * 1.25)}`;
 }
+
 function clock(min) {
   return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 }
+
 function money(n, sign) {
   return `${sign}${Math.round(n).toLocaleString('en-US')}`;
 }
+
 function speaker(id) {
   return SPEAKERS.find((s) => s.id === id);
 }
+
+/** The speaker's own slot: the first session they lead. */
 function slotOf(id) {
-  return SESSIONS.find((s) => s.speakers[0] === id && s.kind !== 'Workshop') ?? SESSIONS.find((s) => s.speakers.includes(id));
+  return (
+    SESSIONS.find((s) => s.speakers[0] === id && s.kind !== 'Workshop') ?? SESSIONS.find((s) => s.speakers.includes(id))
+  );
 }
+
 function dayLabel(day) {
   return DAYS.find((d) => d.key === day);
 }
+
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Instrument+Sans:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap';
+
 function useFonts(on) {
   useEffect(() => {
     if (!on || document.querySelector(`link[href="${FONTS_URL}"]`)) return;
@@ -635,6 +663,7 @@ function useFonts(on) {
     document.head.appendChild(link);
   }, [on]);
 }
+
 function luminance(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return null;
@@ -645,18 +674,22 @@ function luminance(hex) {
   };
   return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
 }
+
+/** Pick whichever of near-black and white reads better on the accent. */
 function textOn(hex) {
   const l = luminance(hex);
   if (l === null) return '#ffffff';
-  const dark = 76e-4;
+  const dark = 0.0076;
   return (l + 0.05) / (dark + 0.05) >= 1.05 / (l + 0.05) ? '#161514' : '#ffffff';
 }
+
+/** Time left until doors open, refreshed every 30 seconds. Null until the page is in the browser. */
 function useCountdown() {
   const [now, setNow] = useState(null);
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const first = window.setTimeout(tick, 0);
-    const id = window.setInterval(tick, 3e4);
+    const id = window.setInterval(tick, 30000);
     return () => {
       window.clearTimeout(first);
       window.clearInterval(id);
@@ -664,6 +697,8 @@ function useCountdown() {
   }, []);
   return now;
 }
+
+/** Which section is under the top third of the view, for the tabs. */
 function useCurrent(root, scrollContainer) {
   const [current, setCurrent] = useState(TABS[0].id);
   useEffect(() => {
@@ -680,6 +715,7 @@ function useCurrent(root, scrollContainer) {
         const section = el.querySelector(`#${tab.id}`);
         if (section && section.getBoundingClientRect().top - top <= height * 0.34) pick = tab.id;
       }
+      // At the very bottom, the last section counts even if it is short.
       const atEnd =
         scroller instanceof Window
           ? window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
@@ -701,9 +737,12 @@ function useCurrent(root, scrollContainer) {
   }, [root, scrollContainer]);
   return current;
 }
+
 function stillMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
+
+/** A calendar file and a Google Calendar link for the two days. */
 function calendarLinks(brand) {
   const stamp = (ms) =>
     new Date(ms)
@@ -731,6 +770,8 @@ function calendarLinks(brand) {
     google,
   };
 }
+
+/** Bars for the stub's barcode, the same every time for the same name. */
 function barcode(seed) {
   let h = 2166136261;
   const bars = [];
@@ -741,21 +782,76 @@ function barcode(seed) {
   }
   return bars;
 }
+
 const Arrow = () => (
   <svg viewBox="0 0 20 20" aria-hidden="true" className="ev-arrow">
     <path d="M4 10h11M11 5.5 15.5 10 11 14.5" />
   </svg>
 );
-function EventTemplate({
+
+/* ── The page ────────────────────────────────────────── */
+/** Reads the typed fields of a form: the field name (or its label) and its value. Choices made with buttons are added by the page. */
+function readForm(form) {
+  const values = {};
+  for (const el of Array.from(form?.elements ?? [])) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement))
+      continue;
+    // Sliders and unnamed lists hold the page's own numbers and keys. The page adds the readable value itself.
+    if (el.type === 'range' || (el instanceof HTMLSelectElement && !el.name)) continue;
+    if (el.type === 'radio' || (el instanceof HTMLInputElement && el.type === 'checkbox' && !el.checked)) continue;
+    const key =
+      el.name ||
+      (el.type === 'email'
+        ? 'email'
+        : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
+    if (key) values[key] = el.value;
+  }
+  return values;
+}
+
+/** @param {Record<string, any>} props */
+export default function EventTemplate({
   brand = 'Offset',
   theme = 'light',
   accent = '#C73E1D',
-  currency = '\u20AC',
+  currency = '€',
   fonts = true,
   scrollContainer = undefined,
+  onSubmit,
   className = '',
 }) {
   const root = useRef(null);
+  // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
+  const [notice, setNotice] = useState('');
+  const sending = useRef(false);
+  const deliver = async (name, form, chosen, done) => {
+    if (sending.current) return;
+    const place = form?.parentElement;
+    const values = { ...readForm(form), ...chosen };
+    setNotice('');
+    if (onSubmit) {
+      sending.current = true;
+      try {
+        await onSubmit(name, values);
+      } catch {
+        setNotice('That did not go through. Please try again.');
+        return;
+      } finally {
+        sending.current = false;
+      }
+    } else setNotice('Demo form: nothing was sent. Connect it with the onSubmit prop.');
+    done();
+    // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
+    window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const answer = place?.querySelector('[role="status"]');
+      if (!answer) return;
+      answer.tabIndex = -1;
+      answer.style.outline = 'none';
+      answer.focus({ preventScroll: true });
+    }, 80);
+  };
+
   const strip = useRef(null);
   const questionTabs = useRef([]);
   const [featured, setFeatured] = useState(1);
@@ -774,15 +870,18 @@ function EventTemplate({
   const now = useCountdown();
   const current = useCurrent(root, scrollContainer);
   useFonts(fonts);
+
+  // On phones the tabs are one row: keep the current tab in view inside that row.
   useEffect(() => {
-    const row2 = strip.current;
-    const tab = row2?.querySelector('[aria-current="true"]');
-    if (!row2 || !tab || row2.scrollWidth <= row2.clientWidth) return;
-    row2.scrollTo({
-      left: tab.offsetLeft - row2.clientWidth / 2 + tab.offsetWidth / 2,
+    const row = strip.current;
+    const tab = row?.querySelector('[aria-current="true"]');
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({
+      left: tab.offsetLeft - row.clientWidth / 2 + tab.offsetWidth / 2,
       behavior: stillMotion() ? 'auto' : 'smooth',
     });
   }, [current]);
+
   const go = (id, e) => {
     const target = root.current?.querySelector(`#${id}`);
     if (!target) return;
@@ -793,16 +892,18 @@ function EventTemplate({
     });
     target.querySelector('[data-anchor]')?.focus({ preventScroll: true });
   };
+
   const star = speaker(featured);
   const starSlot = slotOf(featured);
+
   const countdown = useMemo(() => {
     if (now === null) return null;
     if (now >= ENDS_UTC) return { done: true, parts: [] };
     if (now >= STARTS_UTC) return { live: true, parts: [] };
     const left = STARTS_UTC - now;
-    const d = Math.floor(left / 864e5);
-    const h = Math.floor((left % 864e5) / 36e5);
-    const m = Math.floor((left % 36e5) / 6e4);
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor((left % 86400000) / 3600000);
+    const m = Math.floor((left % 3600000) / 60000);
     return {
       parts: [
         [String(d), d === 1 ? 'day' : 'days'],
@@ -811,12 +912,19 @@ function EventTemplate({
       ],
     };
   }, [now]);
+
   const shown = SPEAKERS.filter((s) => topic === 'All' || s.topic === topic);
+
+  // Agenda: what is on in each room at the slider's time.
   const daySessions = SESSIONS.filter((s) => s.day === day);
-  const onAt = (room) => daySessions.find((s) => (s.room === room || s.room === null) && s.start <= at && at < s.end) ?? null;
+  const onAt = (room) =>
+    daySessions.find((s) => (s.room === room || s.room === null) && s.start <= at && at < s.end) ?? null;
   const nextIn = (room) =>
-    daySessions.filter((s) => (s.room === room || s.room === null) && s.start > at).sort((a, b) => a.start - b.start)[0] ?? null;
+    daySessions
+      .filter((s) => (s.room === room || s.room === null) && s.start > at)
+      .sort((a, b) => a.start - b.start)[0] ?? null;
   const row = (min) => (min - BOARD_START) / STEP + 2;
+
   const showInAgenda = (id) => {
     const slot = slotOf(id);
     if (!slot) return;
@@ -824,6 +932,8 @@ function EventTemplate({
     setAt(slot.start + 10);
     go('ev-agenda');
   };
+
+  // Tickets.
   const count = qty.day + qty.full + qty.plus;
   const subtotal = TIERS.reduce((sum, tier) => sum + tier.price * qty[tier.id], 0);
   const team = count >= TEAM_SIZE ? subtotal * TEAM_OFF : 0;
@@ -832,9 +942,11 @@ function EventTemplate({
     setCheckout('');
     setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(20, q[id] + by)) }));
   };
+
   const place = SPACES.find((s) => s.id === space);
   const cal = useMemo(() => calendarLinks(brand), [brand]);
   const bars = useMemo(() => barcode(brand), [brand]);
+
   const onQuestionKey = (e, i) => {
     let next = -1;
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % QUESTIONS.length;
@@ -846,15 +958,18 @@ function EventTemplate({
     setQuestion(next);
     questionTabs.current[next]?.focus();
   };
+
   const openConduct = (e) => {
     setQuestion(QUESTIONS.findIndex((q) => q.id === 'conduct'));
     go('ev-questions', e);
   };
+
   const style = {
     '--of-accent': accent,
     '--of-on-accent': textOn(accent),
   };
   const tiers = [1, 2, 3];
+
   return (
     <div ref={root} className={`event-template ${className}`} data-theme={theme} style={style}>
       {/* ── Divider tabs (the navigation) ─────────────────── */}
@@ -1030,7 +1145,9 @@ function EventTemplate({
                 }}
               >
                 {name}
-                <span className="ev-chips__n">{name === 'All' ? SPEAKERS.length : SPEAKERS.filter((s) => s.topic === name).length}</span>
+                <span className="ev-chips__n">
+                  {name === 'All' ? SPEAKERS.length : SPEAKERS.filter((s) => s.topic === name).length}
+                </span>
               </button>
             ))}
           </div>
@@ -1125,13 +1242,16 @@ function EventTemplate({
                       <p className="ev-now__title">{on.title}</p>
                       <p className="ev-now__meta">
                         {on.kind}
-                        {on.speakers.length > 0 && `, ${on.speakers.map((id) => speaker(id).name).join(', ')}`} · until {clock(on.end)}
+                        {on.speakers.length > 0 && `, ${on.speakers.map((id) => speaker(id).name).join(', ')}`} · until{' '}
+                        {clock(on.end)}
                       </p>
                     </>
                   ) : (
                     <>
                       <p className="ev-now__title">Free</p>
-                      <p className="ev-now__meta">{next ? `Next: ${next.title} at ${clock(next.start)}` : 'Nothing more today'}</p>
+                      <p className="ev-now__meta">
+                        {next ? `Next: ${next.title} at ${clock(next.start)}` : 'Nothing more today'}
+                      </p>
                     </>
                   )}
                 </div>
@@ -1139,7 +1259,12 @@ function EventTemplate({
             })}
           </div>
 
-          <div className="ev-board-wrap" role="region" aria-label={`Full agenda for ${dayLabel(day).label}`} tabIndex={0}>
+          <div
+            className="ev-board-wrap"
+            role="region"
+            aria-label={`Full agenda for ${dayLabel(day).label}`}
+            tabIndex={0}
+          >
             <div
               className="ev-board"
               style={{
@@ -1270,8 +1395,10 @@ function EventTemplate({
                     </div>
                   ))}
                   <div data-k="team">
-                    <dt>{team > 0 ? `Team of ${count}, ${TEAM_OFF * 100}% off` : `Team discount from ${TEAM_SIZE} passes`}</dt>
-                    <dd>{team > 0 ? `\u2212${money(team, currency)}` : `${TEAM_SIZE - count} to go`}</dd>
+                    <dt>
+                      {team > 0 ? `Team of ${count}, ${TEAM_OFF * 100}% off` : `Team discount from ${TEAM_SIZE} passes`}
+                    </dt>
+                    <dd>{team > 0 ? `−${money(team, currency)}` : `${TEAM_SIZE - count} to go`}</dd>
                   </div>
                   <div data-k="total">
                     <dt>Total, VAT included</dt>
@@ -1285,8 +1412,16 @@ function EventTemplate({
                 data-wide
                 disabled={count === 0}
                 onClick={() =>
-                  setCheckout(
-                    `${count} ${count === 1 ? 'pass' : 'passes'} for ${money(total, currency)}. Connect this button to your ticket shop.`,
+                  void deliver(
+                    'tickets',
+                    null,
+                    {
+                      day: String(qty.day),
+                      full: String(qty.full),
+                      plus: String(qty.plus),
+                      total: money(total, currency),
+                    },
+                    () => setCheckout(`${count} ${count === 1 ? 'pass' : 'passes'} for ${money(total, currency)}.`),
                   )
                 }
               >
@@ -1316,7 +1451,12 @@ function EventTemplate({
               <svg viewBox="0 0 200 120" aria-hidden="true">
                 <rect className="ev-plan__outline" x="2" y="2" width="196" height="116" />
                 {SPACES.map((s) => (
-                  <g key={s.id} className="ev-plan__room" data-on={space === s.id || undefined} onClick={() => setSpace(s.id)}>
+                  <g
+                    key={s.id}
+                    className="ev-plan__room"
+                    data-on={space === s.id || undefined}
+                    onClick={() => setSpace(s.id)}
+                  >
                     <rect x={s.box[0]} y={s.box[1]} width={s.box[2]} height={s.box[3]} />
                     <text x={s.box[0] + 4} y={s.box[1] + 8}>
                       {s.name}
@@ -1403,7 +1543,10 @@ function EventTemplate({
                 </ul>
               </div>
             ))}
-            <a className="ev-pack ev-pack--ask" href={`mailto:${SPONSOR_EMAIL}?subject=${encodeURIComponent(`${brand} 2027 sponsorship`)}`}>
+            <a
+              className="ev-pack ev-pack--ask"
+              href={`mailto:${SPONSOR_EMAIL}?subject=${encodeURIComponent(`${brand} 2027 sponsorship`)}`}
+            >
               <span>Ask for the sponsor pack</span>
               <Arrow />
             </a>
@@ -1471,7 +1614,11 @@ function EventTemplate({
               {brand}, {VENUE}, {STREET}, {CITY}
             </p>
             <div className="ev-stub__actions">
-              <a className="ev-button" href={cal.file} download={`${brand.toLowerCase().replace(/\W+/g, '-')}-2027.ics`}>
+              <a
+                className="ev-button"
+                href={cal.file}
+                download={`${brand.toLowerCase().replace(/\W+/g, '-')}-2027.ics`}
+              >
                 Add to calendar
               </a>
               <a className="ev-link" href={cal.google} target="_blank" rel="noreferrer">
@@ -1524,7 +1671,54 @@ function EventTemplate({
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </p>
       </footer>
+      <div
+        role="status"
+        style={{
+          position: 'fixed',
+          insetInline: 16,
+          bottom: 16,
+          zIndex: 90,
+          display: 'flex',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+        }}
+      >
+        {notice && (
+          <p
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              margin: 0,
+              padding: '10px 10px 10px 16px',
+              borderRadius: 10,
+              background: '#16161a',
+              color: '#fff',
+              font: '500 14px/1.4 system-ui, sans-serif',
+              pointerEvents: 'auto',
+            }}
+          >
+            {notice}
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              style={{
+                flex: 'none',
+                minHeight: 32,
+                padding: '0 12px',
+                border: 0,
+                borderRadius: 6,
+                background: '#fff',
+                color: '#16161a',
+                font: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              Close
+            </button>
+          </p>
+        )}
+      </div>
     </div>
   );
 }
-export { EventTemplate as default };

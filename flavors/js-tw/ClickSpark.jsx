@@ -20,43 +20,44 @@ export default function ClickSpark({
   const canvasRef = useRef(null);
   const sparks = useRef([]);
   const frame = useRef(0);
+  const origin = useRef({ left: 0, top: 0, dpr: 1 });
   const opts = useRef({ sparkColor, sparkSize, sparkRadius, duration });
   useEffect(() => {
     opts.current = { sparkColor, sparkSize, sparkRadius, duration };
   });
 
-  // keep the canvas the same size as the wrapper (sharp on retina)
-  useEffect(() => {
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  // The canvas covers only the part of the wrapper that is on screen, so wrapping a long page stays cheap.
+  const place = () => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
-    const resize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      const { width, height } = wrap.getBoundingClientRect();
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-    };
-    const ro = new ResizeObserver(resize);
-    ro.observe(wrap);
-    resize();
-    return () => {
-      ro.disconnect();
-      cancelAnimationFrame(frame.current);
-    };
-  }, []);
+    const box = wrap.getBoundingClientRect();
+    const left = Math.max(0, -box.left);
+    const top = Math.max(0, -box.top);
+    const width = Math.max(1, Math.min(box.right, window.innerWidth) - Math.max(0, box.left));
+    const height = Math.max(1, Math.min(box.bottom, window.innerHeight) - Math.max(0, box.top));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    origin.current = { left, top, dpr };
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    canvas.style.left = `${left}px`;
+    canvas.style.top = `${top}px`;
+  };
 
   const draw = (now) => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
-    const dpr = window.devicePixelRatio || 1;
+    const { left, top, dpr } = origin.current;
     const { sparkColor, sparkSize, sparkRadius, duration } = opts.current;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, -left * dpr, -top * dpr);
     ctx.strokeStyle = getComputedStyle(ctx.canvas).getPropertyValue('--cg-accent').trim() || sparkColor;
     ctx.lineWidth = 2;
     ctx.lineCap = 'round';
@@ -79,6 +80,11 @@ export default function ClickSpark({
     ctx.globalAlpha = 1;
 
     frame.current = sparks.current.length ? requestAnimationFrame(draw) : 0;
+    // Nothing left to draw: give the memory back.
+    if (!frame.current) {
+      canvas.width = canvas.height = 0;
+      canvas.style.width = canvas.style.height = '0px';
+    }
   };
 
   const handleClick = (e) => {
@@ -87,6 +93,7 @@ export default function ClickSpark({
     const rect = wrap.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    place();
     const start = performance.now();
     for (let i = 0; i < sparkCount; i++) {
       sparks.current.push({ x, y, start, angle: (2 * Math.PI * i) / sparkCount });
@@ -102,7 +109,7 @@ export default function ClickSpark({
       onClick={handleClick}
       className={`relative h-full w-full ${className}`}
     >
-      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
+      <canvas ref={canvasRef} className="pointer-events-none absolute left-0 top-0 z-10 h-0 w-0" aria-hidden="true" />
       {children}
     </div>
   );

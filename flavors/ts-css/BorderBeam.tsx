@@ -7,8 +7,10 @@ import './BorderBeam.css';
  */
 export interface BorderBeamProps {
   children?: ReactNode;
-  /** One or two colours for the beam. */
+  /** One or two colours for the beam. Without them the beam follows --cg-accent. */
   colors?: string[];
+  /** Colour theme of the card. The page palette wins when it is set. */
+  theme?: 'dark' | 'light';
   /** Seconds per lap. */
   duration?: number;
   /** Border width in px. */
@@ -22,7 +24,8 @@ export interface BorderBeamProps {
 
 export default function BorderBeam({
   children,
-  colors = ['#FF5A1F', '#FFC400'],
+  colors,
+  theme = 'dark',
   duration = 4,
   borderWidth = 1.5,
   radius = 16,
@@ -30,12 +33,12 @@ export default function BorderBeam({
   className = '',
 }: BorderBeamProps) {
   return (
-    <div id={id} data-mech="border-beam"
+    <div id={id} data-mech="border-beam" data-theme={theme}
       className={`border-beam ${className}`}
       style={
         { fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-          '--bb-c1': `var(--cg-accent, ${colors[0]})`,
-          '--bb-c2': `var(--cg-accent, ${colors[1] || colors[0]})`,
+          '--bb-c1': colors?.[0] ?? 'var(--cg-accent, #FF5A1F)',
+          '--bb-c2': colors?.[1] ?? colors?.[0] ?? 'color-mix(in oklab, var(--cg-accent, #FF5A1F), #fff 35%)',
           '--bb-duration': `${duration}s`,
           '--bb-width': `${borderWidth}px`,
           '--bb-radius': `${radius}px`,

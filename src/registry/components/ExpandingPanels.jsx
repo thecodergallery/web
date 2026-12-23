@@ -6,21 +6,23 @@ import './ExpandingPanels.css';
  * the others fold into slim spines with vertical titles. Opens on hover,
  * focus or click. Stacks vertically on small screens. Zero dependencies.
  */
+
 /** @param {Record<string, any>} props */
 export default function ExpandingPanels({
-  items = [], // { title, subtitle?, content?, color?, textColor?, image? }[]
+  items = [],
   defaultIndex = 0,
-  trigger = 'hover', // 'hover' | 'click'
-  height = 380, // px
-  gap = 8, // px
-  duration = 700, // ms
+  trigger = 'hover',
+  height = 380,
+  gap = 8,
+  duration = 700,
   id,
   className = '',
 }) {
   const [active, setActive] = useState(defaultIndex);
 
   return (
-    <div id={id}
+    <div
+      id={id}
       data-mech="expanding-panels"
       className={`expanding-panels ${className}`}
       style={{
@@ -53,8 +55,15 @@ export default function ExpandingPanels({
             style={{
               background: item.image
                 ? `center / cover no-repeat url(${item.image})`
-                : `var(--cg-card, ${item.color || '#1b1b1f'})`,
-              color: `var(--cg-fg, ${item.textColor || '#f4f4f5'})`,
+                : item.color || 'var(--cg-card, #1b1b1f)',
+              // On a photo the shade is dark whatever the page theme, so the words stay light.
+              color:
+                item.textColor ||
+                (item.image
+                  ? '#f4f4f5'
+                  : item.color
+                    ? `oklch(from ${item.color} clamp(0, (0.64 - l) * 1000, 1) 0 0)`
+                    : 'var(--cg-card-fg, var(--cg-fg, #f4f4f5))'),
             }}
           >
             {item.image && <span className="expanding-panels__shade" aria-hidden="true" />}

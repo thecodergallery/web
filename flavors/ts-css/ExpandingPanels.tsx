@@ -10,8 +10,9 @@ export interface PanelItem {
   title: string;
   subtitle?: string;
   content?: ReactNode;
-  /** Flat background colour. */
+  /** Flat background colour. Without it the panel uses the page's card colour. */
   color?: string;
+  /** Picked for you when left out: light on photos, readable on color. */
   textColor?: string;
   /** Background image URL (gets a flat shade for readable text). */
   image?: string;
@@ -69,8 +70,15 @@ export default function ExpandingPanels({
               }
             }}
             style={{
-              background: item.image ? `center / cover no-repeat url(${item.image})` : `var(--cg-card, ${item.color || '#1b1b1f'})`,
-              color: `var(--cg-fg, ${item.textColor || '#f4f4f5'})`,
+              background: item.image ? `center / cover no-repeat url(${item.image})` : item.color || 'var(--cg-card, #1b1b1f)',
+              // On a photo the shade is dark whatever the page theme, so the words stay light.
+              color:
+                item.textColor ||
+                (item.image
+                  ? '#f4f4f5'
+                  : item.color
+                    ? `oklch(from ${item.color} clamp(0, (0.64 - l) * 1000, 1) 0 0)`
+                    : 'var(--cg-card-fg, var(--cg-fg, #f4f4f5))'),
             }}
           >
             {item.image && <span className="expanding-panels__shade" aria-hidden="true" />}

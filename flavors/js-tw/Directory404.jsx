@@ -209,6 +209,13 @@ const styles = `.directory-404 {
   box-shadow: 0 1px 0 color-mix(in oklab, var(--a), #000 48%);
   translate: 0 3px;
 }`;
+const ICONS = [
+  'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  'M4 3h13l3 3v15H4zM8 10h8M8 14h6',
+  'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
+  'M2 5h20v14H2zM2 5l10 8L22 5',
+];
+
 /** @param {Record<string, any>} props */
 export default function Directory404({
   theme = 'dark',
@@ -220,6 +227,7 @@ export default function Directory404({
   path = '/journal/field-notes',
   height = 620,
   showCode = true,
+  destinations,
   browse = '/components',
   docs = '/components/introduction',
   journal = '/blog/',
@@ -250,13 +258,15 @@ export default function Directory404({
           )}
         </div>
         <nav aria-label="Suggested destinations">
-          {[
-            ['Browse', browse, 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
-            ['Docs', docs, 'M4 3h13l3 3v15H4zM8 10h8M8 14h6'],
-            ['Journal', journal, 'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4'],
-            ['Links', contact, 'M2 5h20v14H2zM2 5l10 8L22 5'],
-          ].map(([text, url, icon]) => (
-            <a key={text} href={url}>
+          {(
+            destinations ?? [
+              { label: 'Browse', href: browse },
+              { label: 'Docs', href: docs },
+              { label: 'Journal', href: journal },
+              { label: 'Links', href: contact },
+            ]
+          ).map(({ label, href: url, icon }, i) => (
+            <a key={label + url} href={url}>
               <svg
                 width="24"
                 height="24"
@@ -266,9 +276,11 @@ export default function Directory404({
                 strokeWidth="1.5"
                 aria-hidden="true"
               >
-                <path d={icon} />
+                <path d={icon ?? ICONS[i % ICONS.length]} />
               </svg>
-              <span>{text} ↗</span>
+              <span>
+                {label} <span aria-hidden="true">{/^https?:/.test(url) ? '↗' : '→'}</span>
+              </span>
             </a>
           ))}
         </nav>

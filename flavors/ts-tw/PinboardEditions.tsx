@@ -436,8 +436,9 @@ export default function PinboardEditions({
     if (!el) return;
     function wheel(e: WheelEvent) {
       if (e.ctrlKey || Math.abs(e.deltaX) + Math.abs(e.deltaY) < 3) return;
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (!el?.contains(document.activeElement) && Math.abs(e.deltaY) > Math.abs(e.deltaX)) return;
+      // Only a sideways wheel or trackpad swipe turns the prints. Up and down always belongs to the page.
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const delta = e.deltaX;
       if (performance.now() - last.current > Math.max(speed * 1.3, 850)) last.current = 0;
       if (last.current && performance.now() - last.current < speed * 0.7) {
         e.preventDefault();
@@ -524,7 +525,10 @@ export default function PinboardEditions({
         }}
         onPointerUp={() => release()}
         onPointerCancel={() => release(true)}
-        onLostPointerCapture={() => release(true)}
+        onLostPointerCapture={(e) => {
+          // A print hands its capture to the stage when a drag starts: that is not the end of the drag.
+          if (e.target === e.currentTarget) release(true);
+        }}
         onPointerLeave={(e) => {
           if (!e.currentTarget.hasPointerCapture(e.pointerId)) release(true);
           e.currentTarget.style.setProperty('--dx', '0px');

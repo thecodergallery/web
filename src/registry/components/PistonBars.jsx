@@ -63,7 +63,6 @@ export default function PistonBars({
   const at = Math.min(picked, Math.max(0, list.length - 1));
   const top = Math.max(1, goal, ...totals) * 1.06;
   const now = list[at];
-  const width = Math.max(...totals, 0).toLocaleString('en-US').length;
   const pick = (i) => {
     setPicked(i);
     const bar = list[i];
@@ -84,7 +83,7 @@ export default function PistonBars({
             <h2>{title}</h2>
             {now && (
               <p className="pi-total">
-                <MechDrum text={(totals[at] ?? 0).toLocaleString('en-US').padStart(width, '0')} />
+                <MechDrum text={(totals[at] ?? 0).toLocaleString('en-US')} />
                 <span>
                   {unit} in {now.label}
                 </span>

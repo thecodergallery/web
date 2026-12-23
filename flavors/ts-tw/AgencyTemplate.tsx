@@ -55,7 +55,7 @@ const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p,
 [data-agency-template] [data-ag-case][data-size='c'] [data-ag-case-media]{aspect-ratio:21 / 9}
 [data-agency-template] [data-ag-case][data-size='e'] [data-ag-case-media]{aspect-ratio:4 / 3}
 [data-agency-template] [data-ag-case-media][data-reveal]{opacity:1;translate:0 0;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ag-ease)}
-[data-agency-template] [data-ag-case-media][data-reveal][data-shown]{clip-path:inset(0)}
+[data-agency-template] [data-ag-case-media][data-reveal][data-shown]{clip-path:inset(-8px)}
 [data-agency-template] [data-ag-case]:focus-visible{outline:none}
 [data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]{outline:2px solid var(--ag-accent);outline-offset:4px}
 @media (hover: hover) and (pointer: fine) {[data-agency-template] [data-ag-cursor]{display:grid}[data-agency-template] [data-ag-case]{cursor:none}[data-agency-template] [data-ag-work]:has([data-ag-case]:hover) [data-ag-cursor]{scale:1}[data-agency-template] [data-ag-case]:hover [data-ag-case-img]{scale:1.2}[data-agency-template] [data-ag-work]:has([data-ag-case]:hover) [data-ag-case]:not(:hover) [data-ag-case-img]{opacity:0.45;filter:grayscale(1)}}
@@ -138,6 +138,11 @@ export interface AgencyTemplateProps {
   fonts?: boolean;
   /** Optional scrolling element. Defaults to the window. */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /**
+   * Called for every form on the page with the form's name and its values. Return a promise to wait for your server and
+   * throw to show an error. Without it the page says that nothing was sent.
+   */
+  onSubmit?: (form: string, values: Record<string, string>) => void | Promise<void>;
   className?: string;
 }
 
@@ -349,18 +354,24 @@ function useReveal(root: RefObject<HTMLElement | null>) {
       items.forEach((i) => i.setAttribute('data-shown', ''));
       return;
     }
+    // A fully clipped element never counts as on screen, so its parent is watched for it.
+    const watch = new Map<Element, HTMLElement[]>();
+    items.forEach((i) => {
+      const seen = getComputedStyle(i).clipPath !== 'none' && i.parentElement ? i.parentElement : i;
+      watch.set(seen, [...(watch.get(seen) ?? []), i]);
+    });
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.setAttribute('data-shown', '');
+            watch.get(e.target)?.forEach((i) => i.setAttribute('data-shown', ''));
             io.unobserve(e.target);
           }
         });
       },
       { threshold: 0.12 },
     );
-    items.forEach((i) => io.observe(i));
+    watch.forEach((_, seen) => io.observe(seen));
     return () => io.disconnect();
   }, [root]);
 }
@@ -454,6 +465,20 @@ function Wordmark({ text }: { text: string }) {
   );
 }
 
+/** Reads the typed fields of a form: the field name (or its label) and its value. Choices made with buttons are added by the page. */
+function readForm(form: HTMLFormElement | null) {
+  const values: Record<string, string> = {};
+  for (const el of Array.from(form?.elements ?? [])) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
+    // Sliders and unnamed lists hold the page's own numbers and keys. The page adds the readable value itself.
+    if (el.type === 'range' || (el instanceof HTMLSelectElement && !el.name)) continue;
+    if (el.type === 'radio' || (el instanceof HTMLInputElement && el.type === 'checkbox' && !el.checked)) continue;
+    const key = el.name || (el.type === 'email' ? 'email' : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
+    if (key) values[key] = el.value;
+  }
+  return values;
+}
+
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   theme = 'light',
@@ -461,9 +486,41 @@ export default function AgencyTemplate({
   accent = '#DC6B46',
   fonts = true,
   scrollContainer,
+  onSubmit,
   className = '',
 }: AgencyTemplateProps) {
   const root = useRef<HTMLDivElement>(null);
+  // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
+  const [notice, setNotice] = useState('');
+  const sending = useRef(false);
+  const deliver = async (name: string, form: HTMLFormElement | null, chosen: Record<string, string>, done: () => void) => {
+    if (sending.current) return;
+    const place = form?.parentElement;
+    const values = { ...readForm(form), ...chosen };
+    setNotice('');
+    if (onSubmit) {
+      sending.current = true;
+      try {
+        await onSubmit(name, values);
+      } catch {
+        setNotice('That did not go through. Please try again.');
+        return;
+      } finally {
+        sending.current = false;
+      }
+    } else setNotice('Demo form: nothing was sent. Connect it with the onSubmit prop.');
+    done();
+    // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
+    window.setTimeout(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const answer = place?.querySelector<HTMLElement>('[role="status"]');
+      if (!answer) return;
+      answer.tabIndex = -1;
+      answer.style.outline = 'none';
+      answer.focus({ preventScroll: true });
+    }, 80);
+  };
+
   const work = useRef<HTMLDivElement>(null);
   const magnet = useRef<HTMLAnchorElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -508,7 +565,7 @@ export default function AgencyTemplate({
   const toggleKind = (k: string) => setKinds((list) => (list.includes(k) ? list.filter((x) => x !== k) : [...list, k]));
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    void deliver('contact', e.currentTarget, { help: kinds.join(', '), budget }, () => setSent(true));
   };
 
   const go = () => setMenu(false);
@@ -1309,7 +1366,7 @@ export default function AgencyTemplate({
                   data-ag-input=""
                   className="w-full [padding:10px_0] border-0 [border-bottom:1px_solid_var(--ag-line)] [border-radius:0] [background:transparent] [color:inherit] [font:inherit] [font-size:18px] [resize:vertical] [transition:border-color_0.3s_ease]"
                   required
-                  autoComplete="name"
+                  name="name" autoComplete="name"
                 />
               </label>
               <label className="flex flex-col [gap:6px]">
@@ -1328,7 +1385,7 @@ export default function AgencyTemplate({
               <textarea style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 data-ag-input=""
                 className="w-full [padding:10px_0] border-0 [border-bottom:1px_solid_var(--ag-line)] [border-radius:0] [background:transparent] [color:inherit] [font:inherit] [font-size:18px] [resize:vertical] [transition:border-color_0.3s_ease]"
-                rows={3}
+                name="message" rows={3}
               />
             </label>
             <fieldset className="flex flex-wrap [gap:8px] min-w-0 border-0">
@@ -1420,6 +1477,25 @@ export default function AgencyTemplate({
           </a>
         </div>
       </footer>
+      <div
+        role="status"
+        style={{ position: 'fixed', insetInline: 16, bottom: 16, zIndex: 90, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}
+      >
+        {notice && (
+          <p
+            style={{ display: 'flex', alignItems: 'center', gap: 12, margin: 0, padding: '10px 10px 10px 16px', borderRadius: 10, background: '#16161a', color: '#fff', font: '500 14px/1.4 system-ui, sans-serif', pointerEvents: 'auto' }}
+          >
+            {notice}
+            <button
+              type="button"
+              onClick={() => setNotice('')}
+              style={{ flex: 'none', minHeight: 32, padding: '0 12px', border: 0, borderRadius: 6, background: '#fff', color: '#16161a', font: 'inherit', cursor: 'pointer' }}
+            >
+              Close
+            </button>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

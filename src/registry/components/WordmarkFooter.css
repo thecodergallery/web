@@ -114,6 +114,8 @@
 }
 
 .wordmark-footer__ink {
+  /* Tall letters reach over the row above: they must not take its clicks. */
+  pointer-events: none;
   display: inline-flex;
   padding-top: 0.14em;
 }
