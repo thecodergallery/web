@@ -58,11 +58,11 @@ export default function Typewriter({
   }, [reduced, length, deleting, index, chars.length, phrases.length, typeSpeed, deleteSpeed, pause, loop]);
 
   return (
-    <Tag style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
+    <Tag data-mech="typewriter" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
       <span className="typewriter__sr">{phrases.join('. ')}</span>
       <span aria-hidden="true">
         {reduced ? phrase : chars.slice(0, length).join('')}
-        <span className={`typewriter__caret typewriter__caret--${caret}`} data-typing={length < chars.length || deleting ? '' : undefined} />
+        <span data-m="type" className={`typewriter__caret typewriter__caret--${caret}`} data-typing={length < chars.length || deleting ? '' : undefined} />
       </span>
     </Tag>
   );

@@ -1,19 +1,19 @@
 const styles = `.eclipse-404 {
   container-type: inline-size;
-  --bg: var(--cg-bg, #fff);
+  --bg: var(--cg-bg, #f0f0ef);
   --fg: var(--cg-fg, #101011);
-  --sub: var(--cg-muted, #54545a);
-  --line: var(--cg-border, #ddd);
+  --sub: var(--cg-muted, #57575c);
+  --line: var(--cg-border, #d2d2d1);
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  font: 16px/1.5 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   width: 100%;
 }
 .eclipse-404[data-theme='dark'] {
-  --bg: var(--cg-bg, #101010);
-  --fg: var(--cg-fg, #fafafa);
-  --sub: var(--cg-muted, #bdbdc4);
-  --line: var(--cg-border, #353535);
+  --bg: var(--cg-bg, #0b0b0c);
+  --fg: var(--cg-fg, #f4f4f5);
+  --sub: var(--cg-muted, #a3a3ab);
+  --line: var(--cg-border, #2f2f35);
 }
 .eclipse-404 * {
   box-sizing: border-box;
@@ -32,7 +32,7 @@ const styles = `.eclipse-404 {
   overflow-wrap: anywhere;
 }
 .eclipse-404 h1 {
-  font: 550 clamp(38px, 6.4cqw, 89px)/1.03 var(--cg-font-display, system-ui);
+  font: 550 clamp(38px, 6.4cqw, 89px)/1.03 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   letter-spacing: -0.066em;
   margin: 14px 0;
   text-wrap: balance;
@@ -44,7 +44,7 @@ const styles = `.eclipse-404 {
   font-size: clamp(15px, 1.8cqw, 19px);
 }
 .eclipse-404 small {
-  font: 12px monospace;
+  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.14em;
 }
 .eclipse-404 .home {
@@ -54,7 +54,7 @@ const styles = `.eclipse-404 {
   background: var(--fg);
   color: var(--bg);
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 12px 22px;
   font-size: 14px;
   font-weight: 550;
@@ -93,10 +93,25 @@ const styles = `.eclipse-404 {
     transition: none !important;
   }
 }
-`;
+
+/* Key: a solid edge that presses down. */
+.eclipse-404 .home,
+.eclipse-404 .home:hover {
+  border-color: transparent;
+  background: var(--a);
+  color: var(--cg-on-accent, oklch(from var(--a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--a), #000 48%);
+}
+.eclipse-404 .home:hover {
+  background: color-mix(in oklab, var(--a), #fff 10%);
+}
+.eclipse-404 .home:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--a), #000 48%);
+  translate: 0 3px;
+}`;
 export default function Eclipse404({
-  theme = 'light',
-  accent = '#ff8450',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Beyond the map.',
   message = '',
   button = 'Back to home',

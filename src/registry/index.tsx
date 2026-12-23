@@ -131,7 +131,7 @@ type Values = Record<string, any>;
 
 export type Control =
   | { prop: string; type: 'text'; label: string }
-  | { prop: string; type: 'color'; label: string }
+  | { prop: string; type: 'color'; label: string; presets?: { name: string; value: string }[] }
   | { prop: string; type: 'toggle'; label: string }
   | { prop: string; type: 'select'; label: string; options: string[] }
   | { prop: string; type: 'range'; label: string; min: number; max: number; step: number };
@@ -208,9 +208,28 @@ const wlValues = (name: string, extra: Values = {}): Values => {
     formSpeed: p.formSpeed, quality: 'auto', paused: false, theme: p.theme, accent: pal.accent, accent2: pal.accent2, background: pal.background,
   };
 };
+// Switching the theme alone uses the preset's own colours for that theme, instead of keeping the other theme's background.
+const wlLight = (v: Values): Values => {
+  const p = (WAITLIST_PRESETS as Record<string, any>)[String(v.preset)] ?? WAITLIST_PRESETS.stardust;
+  const from = p[p.theme];
+  const to = p[String(v.theme)] ?? from;
+  const swap = (k: string) => (v[k] === from[k] ? to[k] : v[k]);
+  return { ...v, accent: swap('accent'), accent2: swap('accent2'), background: swap('background') };
+};
+/** The four palettes of the Mechanical design system (docs/DESIGN_SYSTEM.md). A page uses one. */
+const mechanicalPalettes = [
+  { name: 'Orange', value: '#FF5A1F' },
+  { name: 'Blue', value: '#2F54FF' },
+  { name: 'Yellow', value: '#FFC400' },
+  { name: 'Green', value: '#1FC46B' },
+];
 const sectionCommon: Control[] = [
   { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
-  { prop: 'accent', type: 'color', label: 'Accent' },
+  { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
+];
+const mechanicalCommon: Control[] = [
+  { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
+  { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
 ];
 const themeRows: PropRow[] = [
   ['theme', "'dark' | 'light'", "'dark'", 'Colour theme.'],
@@ -239,7 +258,7 @@ const heroImages = (v: Values) => String(v.imageList || '').split(/,\s*/).filter
 
 const defs: Record<string, Def> = {
   carousel: {
-    defaults: {variant:'row',loop:true,draggable:true,showIndicators:true,autoplay:false,interval:5000,theme:'dark',accent:'#72e6bd'},
+    defaults: {variant:'row',loop:true,draggable:true,showIndicators:true,autoplay:false,interval:5000,theme:'dark',accent:'#FF5A1F'},
     controls: [{prop:'variant',type:'select',label:'Layout',options:['row','centered','stacked']},{prop:'loop',type:'toggle',label:'Loop'},{prop:'draggable',type:'toggle',label:'Drag to swipe'},{prop:'showIndicators',type:'toggle',label:'Dots (off: counter)'},{prop:'autoplay',type:'toggle',label:'Autoplay'},{prop:'interval',type:'range',label:'Interval (ms)',min:1000,max:10000,step:500},...sectionCommon],
     props: [
       ['slides','(ReactNode | {src, alt?})[]','[]','Strings are image URLs. Wrap text in an element.'],
@@ -250,13 +269,13 @@ const defs: Record<string, Def> = {
       ['label','string',"'Slides'",'Accessible name.'],
       ['autoplay','boolean','false','Pause on hover or focus.'],
       ['interval','number','5000','Milliseconds per slide.'],...overlayRows],
-    preview: v=><Carousel {...v} slides={['Dawn','Noon','Dusk'].map((label,i)=><div key={label} className="grid h-full w-full place-items-center text-5xl font-semibold" style={{background:['#f6c495','#8dd4d0','#b7a8ef'][i],color:'#13151b'}}>{label}</div>)}/>,
+    preview: v=><Carousel {...v} slides={['Dawn','Noon','Dusk'].map((label,i)=><div key={label} className="grid h-full w-full place-items-center text-5xl font-semibold" style={{background:['#FF5A1F','#F4F4F5','#A9A9B0'][i],color:'#101011'}}>{label}</div>)}/>,
     usage:(v,d)=>`import Carousel from './Carousel';
 
 <Carousel${changed(v,d)} slides={[{src:'/lake.jpg',alt:'Lake at dawn'}, <p>Day two</p>]} />`,
   },
   'code-tabs': {
-    defaults: { theme: 'dark', accent: '#2EE6C5', lineNumbers: true, label: 'Code examples' },
+    defaults: { theme: 'dark', accent: '#FF5A1F', lineNumbers: true, label: 'Code examples' },
     controls: [
       { prop: 'lineNumbers', type: 'toggle', label: 'Line numbers' },
       { prop: 'label', type: 'text', label: 'Tab list name' },
@@ -269,11 +288,11 @@ const defs: Record<string, Def> = {
       ['lineNumbers', 'boolean', 'true', 'Number the lines (a tab can override it).'],
       ['maxHeight', 'number', '—', 'Height limit in px. Longer code scrolls inside the block.'],
       ['label', 'string', "'Code examples'", 'Accessible name of the tab list.'],
-      ...themeRowsWith('#2EE6C5'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[480px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F2F6F6' : '#071012' }}>
+      <div className="grid h-full min-h-[480px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[640px]"><CodeTabs {...v} /></div>
       </div>
     ),
@@ -291,13 +310,13 @@ const defs: Record<string, Def> = {
   },
   'orbit-prints': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"light","accent":"#ff764b","title":"Far horizons","angle":19,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"angle","label":"Arc angle","type":"range","min":12,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#ff764b","Accent for the gallery."],["title","string","Far horizons","Heading for the gallery."],["angle","number","19","Arc angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Far horizons","angle":19,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"angle","label":"Arc angle","type":"range","min":12,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#ff764b","Accent for the gallery."],["title","string","Far horizons","Heading for the gallery."],["angle","number","19","Arc angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><OrbitPrints key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('OrbitPrints',v,d),
   },
   'toast-stack': {
     transparentPreview: true, section: true, fullBleed: true,
-    defaults: { "radius":16,"showProgress":true,"showDescription":true,"triggerLabel":"Show a toast","label":"Notifications", inline: true, theme: 'dark', accent: '#A78BFA', position: 'bottom-right', max: 3, duration: 5000 },
+    defaults: { "radius":16,"showProgress":true,"showDescription":true,"triggerLabel":"Show a toast","label":"Notifications", inline: true, theme: 'dark', accent: '#FF5A1F', position: 'bottom-right', max: 3, duration: 5000 },
     controls: [
       ...sectionCommon,
       { prop: 'position', type: 'select', label: 'Position', options: ['bottom-right', 'bottom-center', 'bottom-left', 'top-right', 'top-center', 'top-left'] },
@@ -325,7 +344,7 @@ const defs: Record<string, Def> = {
       ['inline', 'boolean', 'false', 'Show the stack inside a demo frame instead of fixed to the window.'],
       ['demo', 'boolean', 'true', 'Show the “Show a toast” button when uncontrolled.'],
       ['label', 'string', "'Notifications'", 'Accessible name of the notification region.'],
-      ...themeRowsWith('#A78BFA'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -352,7 +371,7 @@ function App() {
   },
   'upload-dropzone': {
     transparentPreview: true, section: true, fullBleed: true,
-    defaults: { "radius":16,"zoneHeight":200,"maxSizeMB":5,"listLabel":"Files","disabled":false, theme: 'dark', accent: '#3EE0A1', accept: 'image/*,.pdf', maxFiles: 6, multiple: true, title: 'Drop files here or browse' },
+    defaults: { "radius":16,"zoneHeight":200,"maxSizeMB":5,"listLabel":"Files","disabled":false, theme: 'dark', accent: '#FF5A1F', accept: 'image/*,.pdf', maxFiles: 6, multiple: true, title: 'Drop files here or browse' },
     controls: [
       ...sectionCommon,
       { prop: 'title', type: 'text', label: 'Title' },
@@ -378,7 +397,7 @@ function App() {
       ['hint', 'string', 'the rules', 'Line under it. Defaults to the types, size and count.'],
       ['listLabel', 'string', "'Files'", 'Accessible name of the file list.'],
       ['disabled', 'boolean', 'false', 'Turns the drop area off.'],
-      ...themeRowsWith('#3EE0A1'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -406,7 +425,7 @@ function App() {
   },
   'step-form': {
     transparentPreview: true, section: true, fullBleed: true,
-    defaults: { "radius":16,"nextLabel":"Next","backLabel":"Back","reviewTitle":"Review","successTitle":"You are all set","successText":"Thanks. We have everything we need.", theme: 'dark', accent: '#FF7A5C', title: 'Create your workspace', review: true, submitLabel: 'Submit' },
+    defaults: { "radius":16,"nextLabel":"Next","backLabel":"Back","reviewTitle":"Review","successTitle":"You are all set","successText":"Thanks. We have everything we need.", theme: 'dark', accent: '#FF5A1F', title: 'Create your workspace', review: true, submitLabel: 'Submit' },
     controls: [
       ...sectionCommon,
       { prop: 'title', type: 'text', label: 'Title' },
@@ -432,7 +451,7 @@ function App() {
       ['submitLabel', 'string', "'Submit'", 'Button on the last step.'],
       ['successTitle', 'string', "'You are all set'", 'Heading after a successful submit.'],
       ['successText', 'string', "'Thanks. We have everything we need.'", 'Line under it.'],
-      ...themeRowsWith('#FF7A5C'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -463,13 +482,13 @@ const steps = [
   },
   'pinboard-editions': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"light","accent":"#f34433","title":"Field notes","spread":16,"size":100,"radius":4,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4,"expanded":true},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"spread","label":"Fan spread","type":"range","min":5,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1},{"prop":"expanded","label":"Start open","type":"toggle"}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#f34433","Accent for the gallery."],["title","string","Field notes","Heading for the gallery."],["spread","number","16","Fan spread for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","4","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["expanded","boolean","true","Start open for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Field notes","spread":16,"size":100,"radius":4,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4,"expanded":true},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"spread","label":"Fan spread","type":"range","min":5,"max":28,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1},{"prop":"expanded","label":"Start open","type":"toggle"}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#f34433","Accent for the gallery."],["title","string","Field notes","Heading for the gallery."],["spread","number","16","Fan spread for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","4","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["expanded","boolean","true","Start open for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><PinboardEditions key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('PinboardEditions',v,d),
   },
   'chart-reveal': {
     transparentPreview: true, section: true, fullBleed: true,
-    defaults: { "radius":16,"showLegend":true,"showGrid":true,"seriesCount":3,"note":"Sample data", theme: 'dark', accent: '#4CB8FF', type: 'area', title: 'Monthly readers', height: 240 },
+    defaults: { "radius":16,"showLegend":true,"showGrid":true,"seriesCount":3,"note":"Sample data", theme: 'dark', accent: '#FF5A1F', type: 'area', title: 'Monthly readers', height: 240 },
     controls: [
       ...sectionCommon,
       { prop: 'type', type: 'select', label: 'Chart type', options: ['area', 'line', 'bar'] },
@@ -493,7 +512,7 @@ const steps = [
       ['note', 'string', "'Sample data' with the sample, else —", 'Small pill next to the title, e.g. a source.'],
       ['format', '(value: number) => string', 'compact en-US (9.4K)', 'Formats every value: axis, readout, live region and table.'],
       ['height', 'number', '240', 'Plot height in px (min 120). Width follows the container.'],
-      ...themeRowsWith('#4CB8FF'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -515,7 +534,7 @@ const steps = [
   },
   'kanban-board': {
     transparentPreview: true, section: true, fullBleed: true,
-    defaults: { "radius":16,"showNotes":true,"showTags":true,"note":"Sample cards", theme: 'dark', accent: '#93C79C', title: 'Sprint board', listHeight: 460 },
+    defaults: { "radius":16,"showNotes":true,"showTags":true,"note":"Sample cards", theme: 'dark', accent: '#FF5A1F', title: 'Sprint board', listHeight: 460 },
     controls: [
       ...sectionCommon,
       { prop: 'title', type: 'text', label: 'Board name' },
@@ -535,7 +554,7 @@ const steps = [
       ['title', 'string', "'Sprint board' with the sample, else 'Board'", 'Board name, also the name of the board group.'],
       ['note', 'string', "'Sample cards' with the sample, else —", 'Small pill next to the title.'],
       ['listHeight', 'number', '460', 'Maximum height of a column list in px; more cards scroll inside the column.'],
-      ...themeRowsWith('#93C79C'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -561,7 +580,7 @@ export function Board() {
 }`,
   },
   'proximity-type': {
-    defaults: { text: 'Letters lean in when you come close', radius: 170, minWeight: 320, maxWeight: 860, stretch: 112, idle: false, theme: 'dark', accent: '#38E1FF' },
+    defaults: { text: 'Letters lean in when you come close', radius: 170, minWeight: 320, maxWeight: 860, stretch: 112, idle: false, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'radius', type: 'range', label: 'Reach (px)', min: 60, max: 360, step: 10 },
@@ -581,11 +600,11 @@ export function Board() {
       ['maxWeight', 'number', '860', 'Weight of the letter right under the pointer.'],
       ['stretch', 'number', '112', 'Width (wdth axis, %) of the letter under the pointer. 100 turns width off; ignored by fonts without a wdth axis.'],
       ['idle', 'boolean', 'false', 'A slow wave moves through the letters when nobody is pointing. Shows a Pause wave button; off with reduced motion.'],
-      ...themeRowsWith('#38E1FF'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[420px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F3F6FA' : '#0A0E17' }}>
+      <div className="grid h-full min-h-[420px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[880px]"><ProximityType {...v} /></div>
       </div>
     ),
@@ -598,12 +617,12 @@ export function Board() {
   },
   'drift-atlas': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"light","accent":"#468aff","title":"Wild places","parallax":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"parallax","label":"Parallax","type":"range","min":0,"max":60,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#468aff","Accent for the gallery."],["title","string","Wild places","Heading for the gallery."],["parallax","number","24","Parallax for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Wild places","parallax":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"parallax","label":"Parallax","type":"range","min":0,"max":60,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#468aff","Accent for the gallery."],["title","string","Wild places","Heading for the gallery."],["parallax","number","24","Parallax for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><DriftAtlas key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('DriftAtlas',v,d),
   },
   'mask-reveal-text': {
-    defaults: { text: 'Every line surfaces through a slow band of light as it scrolls into view.', mode: 'once', duration: 1800, delay: 120, hold: 2200, theme: 'dark', accent: '#FF8A5B' },
+    defaults: { text: 'Every line surfaces through a slow band of light as it scrolls into view.', mode: 'once', duration: 1800, delay: 120, hold: 2200, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'mode', type: 'select', label: 'Play', options: ['once', 'loop'] },
@@ -620,11 +639,11 @@ export function Board() {
       ['hold', 'number', '2200', 'Loop mode: how long the text rests between sweeps, in ms.'],
       ['threshold', 'number', '0.35', 'How much must be visible before it starts (0–1).'],
       ['size', 'string', 'fluid, 2rem–5.25rem', 'CSS font-size.'],
-      ...themeRowsWith('#FF8A5B'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[420px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#FBF7F2' : '#120C18' }}>
+      <div className="grid h-full min-h-[420px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[880px]"><MaskRevealText key={JSON.stringify(v)} {...v} /></div>
       </div>
     ),
@@ -637,7 +656,7 @@ export function Board() {
   },
   'flow-field': {
     fullBleed: true,
-    defaults: { theme: 'dark', accent: '#9BF26B', density: 16, speed: 1, fieldScale: 1, trail: 0.6, interactive: true, scrim: true },
+    defaults: { theme: 'dark', accent: '#FF5A1F', density: 16, speed: 1, fieldScale: 1, trail: 0.6, interactive: true, scrim: true },
     controls: [
       { prop: 'density', type: 'range', label: 'Particles per 10,000 px²', min: 2, max: 40, step: 1 },
       { prop: 'speed', type: 'range', label: 'Speed', min: 0, max: 3, step: 0.1 },
@@ -659,7 +678,7 @@ export function Board() {
       ['scrim', 'boolean', 'true', 'Soft radial wash of the base colour behind the content so text stays readable over the busiest streaks.'],
       ['height', 'number | string', '520', 'Minimum height (px or any CSS length).'],
       ['pauseLabel', 'string', "'Pause background animation'", 'Accessible name of the pause button.'],
-      ...themeRowsWith('#9BF26B'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the corner glows.'],
       kids('Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone.'),
       common,
@@ -678,7 +697,7 @@ export function Board() {
   },
   'light-rays': {
     fullBleed: true,
-    defaults: { theme: 'dark', accent: '#FFC56B', source: 'top', rays: 9, intensity: 1, speed: 1, motes: 1, scrim: true },
+    defaults: { theme: 'dark', accent: '#FF5A1F', source: 'top', rays: 9, intensity: 1, speed: 1, motes: 1, scrim: true },
     controls: [
       { prop: 'source', type: 'select', label: 'Light source', options: ['top', 'top-left', 'top-right', 'heading'] },
       { prop: 'rays', type: 'range', label: 'Rays', min: 1, max: 24, step: 1 },
@@ -699,7 +718,7 @@ export function Board() {
       ['scrim', 'boolean', 'true', 'Soft radial wash of the base colour behind the content so text stays readable over the brightest rays.'],
       ['height', 'number | string', '560', 'Minimum height (px or any CSS length).'],
       ['pauseLabel', 'string', "'Pause background animation'", 'Accessible name of the pause button.'],
-      ...themeRowsWith('#FFC56B'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the source glow and the sky gradient.'],
       kids('Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone.'),
       common,
@@ -718,12 +737,12 @@ export function Board() {
   },
   'passage-gallery': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"light","accent":"#e06b32","title":"Through the pass","depth":320,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"depth","label":"Depth","type":"range","min":180,"max":500,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#e06b32","Accent for the gallery."],["title","string","Through the pass","Heading for the gallery."],["depth","number","320","Depth for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Through the pass","depth":320,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"depth","label":"Depth","type":"range","min":180,"max":500,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#e06b32","Accent for the gallery."],["title","string","Through the pass","Heading for the gallery."],["depth","number","320","Depth for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><PassageGallery key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('PassageGallery',v,d),
   },
   'lens-reveal': {
-    defaults: { size: 200, magnify: 1.2, sizeControl: true, ratio: '3 / 2', theme: 'dark', accent: '#B9A7FF' },
+    defaults: { size: 200, magnify: 1.2, sizeControl: true, ratio: '3 / 2', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'size', type: 'range', label: 'Lens size (px)', min: 96, max: 360, step: 8 },
       { prop: 'magnify', type: 'range', label: 'Zoom', min: 1, max: 3, step: 0.1 },
@@ -744,11 +763,11 @@ export function Board() {
       ['ratio', 'string', "'3 / 2'", 'Aspect ratio of the picture box (no layout shift).'],
       ['label', 'string', 'the two labels', 'Accessible name of the picture.'],
       ['hint', 'string', 'how-to line', 'Help text under the picture, also its accessible description. Empty hides it.'],
-      ...themeRowsWith('#B9A7FF'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[480px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F6F4FD' : '#0A0912' }}>
+      <div className="grid h-full min-h-[480px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[760px]"><LensReveal {...v} /></div>
       </div>
     ),
@@ -760,7 +779,7 @@ export function Board() {
 />`,
   },
   'hover-preview-list': {
-    defaults: { heading: 'Recent projects', eyebrow: 'Selected work · sample data', previewWidth: 300, lag: 0.5, theme: 'dark', accent: '#CDF24B' },
+    defaults: { heading: 'Recent projects', eyebrow: 'Selected work · sample data', previewWidth: 300, lag: 0.5, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'heading', type: 'text', label: 'Heading' },
       { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
@@ -776,11 +795,11 @@ export function Board() {
       ['lag', 'number', '0.5', 'How far the preview trails the cursor: 0 none, 1 heavy. Ignored with reduced motion.'],
       ['emptyText', 'string', "'No projects to show yet.'", 'Shown when items is empty.'],
       ['onSelect', '(item, index) => void', '—', 'Called when a row is chosen. Links still navigate.'],
-      ...themeRowsWith('#CDF24B'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
-      <div className="h-full min-h-[520px] w-full p-4 sm:p-8" style={{ background: v.theme === 'light' ? '#F3F5EC' : '#080907' }}>
+      <div className="h-full min-h-[520px] w-full p-4 sm:p-8" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="mx-auto w-full max-w-[1000px]"><HoverPreviewList {...v} /></div>
       </div>
     ),
@@ -796,7 +815,7 @@ export function Board() {
   'prompt-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ask for the thing you actually need.', submitLabel: 'Send', typeSpeed: 38, chipCount: 4, autoType: true, theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Ask for the thing you actually need.', submitLabel: 'Send', typeSpeed: 38, chipCount: 4, autoType: true, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'submitLabel', type: 'text', label: 'Button' },
@@ -822,7 +841,7 @@ export function Board() {
       ['autoType', 'boolean', 'true', 'Type the examples by themselves while the box is idle. Stops for good on focus; has a pause button; off with reduced motion (the first example shows fully typed).'],
       ['typeSpeed', 'number', '38', 'Ms per typed letter.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#2563EB', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -842,7 +861,7 @@ export function Board() {
   },
   'drum-strip': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"light","accent":"#599f70","title":"Pacific roll","bend":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"color"},{"prop":"title","label":"Heading","type":"text"},{"prop":"bend","label":"Bend angle","type":"range","min":8,"max":36,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#599f70","Accent for the gallery."],["title","string","Pacific roll","Heading for the gallery."],["bend","number","24","Bend angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Pacific roll","bend":24,"size":100,"radius":8,"speed":550,"showLabels":true,"showControls":true,"autoPlay":false,"interval":4},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"bend","label":"Bend angle","type":"range","min":8,"max":36,"step":1},{"prop":"size","label":"Scale (%)","type":"range","min":70,"max":115,"step":1},{"prop":"radius","label":"Corner radius","type":"range","min":0,"max":30,"step":1},{"prop":"speed","label":"Motion (ms)","type":"range","min":100,"max":1200,"step":50},{"prop":"showLabels","label":"Captions","type":"toggle"},{"prop":"showControls","label":"Navigation","type":"toggle"},{"prop":"autoPlay","label":"Autoplay","type":"toggle"},{"prop":"interval","label":"Interval (s)","type":"range","min":2,"max":12,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the gallery."],["accent","string","#599f70","Accent for the gallery."],["title","string","Pacific roll","Heading for the gallery."],["bend","number","24","Bend angle for the gallery."],["size","number","100","Scale (%) for the gallery."],["radius","number","8","Corner radius for the gallery."],["speed","number","550","Motion (ms) for the gallery."],["showLabels","boolean","true","Captions for the gallery."],["showControls","boolean","true","Navigation for the gallery."],["autoPlay","boolean","false","Autoplay for the gallery."],["interval","number","4","Interval (s) for the gallery."],["items","PrintItem[]","Nine prints","Replace artwork with image URLs and accessible titles."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><DrumStrip key={String(v.autoPlay)+String(v.expanded)} {...v}/>,
     usage:(v,d)=>sectionExample('DrumStrip',v,d),
   },
@@ -876,7 +895,7 @@ export function Board() {
       { prop: 'samplePosition', type: 'range', label: 'Sample number', min: 1, max: 99999, step: 1 },
       { prop: 'sampleResult', type: 'select', label: 'Sample join', options: ['success', 'error'] },
       { prop: 'theme', type: 'select', label: 'Theme', options: ['dark', 'light'] },
-      { prop: 'accent', type: 'color', label: 'Particles and button' },
+      { prop: 'accent', type: 'color', label: 'Particles and button', presets: mechanicalPalettes },
       { prop: 'accent2', type: 'color', label: 'Rim light and highlights' },
       { prop: 'background', type: 'color', label: 'Background' },
     ],
@@ -928,7 +947,7 @@ export function Board() {
     ],
     preview: (v) => (
       <SectionDemo v={v}>
-        <WaitlistHero {...v} height="100%" />
+        <WaitlistHero {...wlLight(v)} height="100%" />
       </SectionDemo>
     ),
     usage: (v, d) => {
@@ -948,7 +967,7 @@ export function Board() {
   'usage-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Pay for what you use, nothing more.', currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
       ...sectionCommon,
@@ -965,7 +984,7 @@ export function Board() {
       ['defaultUsage', 'Record<string, number>', '—', 'Starting value per meter id.'],
       ['onUsageChange', '(usage, result) => void', '—', 'Called on every slider change with the usage and priceFor() result.'],
       ['onChoose', '(planId, usage) => void', '—', "Called by the recommended plan's button when that plan has no href."],
-      ...themeRowsWith('#2563EB'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -994,7 +1013,7 @@ export function Board() {
   'status-board': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'System status', days: 90, theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'System status', days: 90, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'days', type: 'range', label: 'Days shown', min: 7, max: 90, step: 1 },
@@ -1012,7 +1031,7 @@ export function Board() {
       ['timeZone', 'string', "'UTC'", 'Time zone for incident times.'],
       ['statusLabels', 'Partial<Record<ServiceStatus, string>>', '—', "Rename 'operational' | 'degraded' | 'partial' | 'major' | 'maintenance', e.g. for another language."],
       ['incidentLimit', 'number', '10', 'How many incidents to list.'],
-      ...themeRowsWith('#2563EB'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1035,14 +1054,14 @@ export function Board() {
   },
   'eclipse-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"light","accent":"#ff8450","title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the error page."],["accent","string","#ff8450","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","light","Theme for the error page."],["accent","string","#ff8450","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Eclipse404 {...v}/>,
     usage:(v,d)=>sectionExample('Eclipse404',v,d),
   },
   'globe-reach': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Close to every customer, wherever they are.', autoRotate: true, rotateSpeed: 6, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'autoRotate', type: 'toggle', label: 'Turn by itself' },
@@ -1068,7 +1087,7 @@ export function Board() {
       ['hint', 'string', "'Drag the globe or use the arrow keys to turn it. Home resets the view.'", 'Visible instructions under the globe, also its description.'],
       ['pauseLabel', 'string', "'Pause globe animation'", 'Accessible name of the pause button.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#2563EB', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1090,8 +1109,7 @@ export function Board() {
   'horizontal-showcase': {
     section: true,
     fullBleed: true,
-    presets: [{"label":"Offset","values":{"mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"accent":"#ff643c"}},{"label":"Chrome","values":{"mode":"portrait","secondary":"#327bfd","split":24,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"accent":"#57efcf"}},{"label":"Print","values":{"mode":"wide","secondary":"#ff4281","split":6,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"accent":"#e3abff"}}],
-    defaults: { "mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Selected work.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#ff643c' },
+    defaults: { "mode":"wide","secondary":"#23ccef","split":9,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Selected work.', allLabel: 'All projects', scrollHint: 'Scroll', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"mode","label":"Mode","type":"select","options":["wide","portrait"]},
       {"prop":"secondary","label":"Secondary","type":"color"},
@@ -1123,7 +1141,7 @@ export function Board() {
       ['emptyText', 'string', "'No projects yet.'", 'Shown when there are no projects.'],
       ['height', 'string', "'100svh'", "Height of the pinned view, e.g. '80vh'. Inside a scrolling box it defaults to the box's height."],
       ['scrollContainer', 'RefObject<HTMLElement>', 'found by itself', 'The scrolling element, when the page scrolls inside a box. Left out, the nearest scrolling ancestor (or the window) is used.'],
-      ...themeRowsWith('#ff643c', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1145,7 +1163,7 @@ export function Board() {
   'video-testimonials': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Heard it from them, not from us.', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       ...sectionCommon,
@@ -1157,7 +1175,7 @@ export function Board() {
       ['items', 'VideoTestimonial[]', 'sample set', 'Each { name, role?, quote, transcript?, poster?, src?, captions?: { src, lang?, label? }, duration?, sample? }. With src the frame is a "Play testimonial from …" button; without it the frame is a quote card with no play button. The quote is always shown under the frame and the transcript under "Read transcript", so the wall works without video. The built-in items are invented people with no video, tagged Sample.'],
       ['emptyText', 'string', "'No testimonials yet.'", 'Shown when items is empty.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#2563EB', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1184,14 +1202,14 @@ export function Board() {
   },
   'ocean-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":"#5ad7ff","title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#5ad7ff","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#5ad7ff","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Ocean404 {...v}/>,
     usage:(v,d)=>sectionExample('Ocean404',v,d),
   },
   'event-schedule': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Programme', timeZone: 'UTC', locale: 'en-GB', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'timeZone', type: 'select', label: 'Time zone', options: ['UTC', 'Europe/Lisbon', 'America/New_York', 'Asia/Kolkata'] },
       ...sectionCommon,
@@ -1212,7 +1230,7 @@ export function Board() {
       ['onStarChange', '(starred: string[], change: { id, starred }) => void', '—', 'Called on every star toggle with the new list.'],
       ['defaultDay', 'string', "day of now, else the first day", "'YYYY-MM-DD' of the tab to open first."],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#2563EB'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1235,7 +1253,7 @@ export function Board() {
   'careers-board': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Come build with us', applyLabel: 'Apply for this role', theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Come build with us', applyLabel: 'Apply for this role', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'eyebrow', type: 'text', label: 'Eyebrow' },
@@ -1252,7 +1270,7 @@ export function Board() {
       ['openApplicationHref', 'string', '—', 'Link for people who see no fitting role (shown under the list, in the no-results state and when there are no roles).'],
       ['applyLabel', 'string', "'Apply for this role'", "Text of each role's apply link (the role title is added for screen readers)."],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#2563EB'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1274,7 +1292,7 @@ export function Board() {
   'podcast-player': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Designing for slow mornings', theme: 'dark', accent: '#2563EB' },
+    defaults: { title: 'Designing for slow mornings', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Episode title' },
       ...sectionCommon,
@@ -1296,7 +1314,7 @@ export function Board() {
       ['speeds', 'number[]', '[0.75, 1, 1.25, 1.5, 1.75, 2]', 'Choices in the native speed select.'],
       ['unavailableText', 'string', "'Audio not available in this sample…'", 'Message shown when there is no src.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#2563EB'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1325,14 +1343,14 @@ export function Board() {
   },
   'grotto-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":"#73eee2","title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#73eee2","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#73eee2","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Grotto404 {...v}/>,
     usage:(v,d)=>sectionExample('Grotto404',v,d),
   },
   'product-configurator': {
     section: true,
     fullBleed: true,
-    defaults: { name: 'Halden table lamp', basePrice: 189, currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#D99BC6', decoration: 'default' },
+    defaults: { name: 'Halden table lamp', basePrice: 189, currency: 'USD', locale: 'en-US', theme: 'dark', accent: '#FF5A1F', decoration: 'none' },
     controls: [
       { prop: 'name', type: 'text', label: 'Product name' },
       { prop: 'currency', type: 'select', label: 'Currency', options: ['USD', 'EUR', 'GBP', 'INR', 'CAD'] },
@@ -1354,7 +1372,7 @@ export function Board() {
       ['onChange', '(selection, price) => void', '—', 'Called on every change with the selection and the priceFor() result.'],
       ['onAddToCart', '(selection, price) => void | Promise', '—', 'Called by the button. Return a promise for an "Adding…" state; a rejection shows an error. Without it the demo says no cart is connected.'],
       ['height', 'string', '—', "Minimum height of the section, e.g. '100svh'."],
-      ...themeRowsWith('#D99BC6'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the corner wash and the wall glow.'],
       common,
     ],
@@ -1387,7 +1405,7 @@ export function Board() {
   'reading-progress-toc': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Designing pages people finish reading', tocTitle: 'On this page', progress: 'ring', theme: 'dark', accent: '#D6A33A' },
+    defaults: { title: 'Designing pages people finish reading', tocTitle: 'On this page', progress: 'ring', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Article title' },
       { prop: 'tocTitle', type: 'text', label: 'Contents heading' },
@@ -1403,7 +1421,7 @@ export function Board() {
       ['progress', "'ring' | 'bar'", "'ring'", 'How reading progress shows beside the contents on wide layouts. Narrow layouts always show a thin bar under the folded contents.'],
       ['stickyTop', 'number', '16', 'Gap in px between the top of the screen (or scrolling box) and the sticky contents. Raise it under a fixed header.'],
       ['emptyText', 'string', "'Nothing to read here yet.'", 'Shown when sections is empty (the contents are hidden then).'],
-      ...themeRowsWith('#D6A33A', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -1424,7 +1442,7 @@ export function Board() {
 />`,
   },
   'moodboard-canvas': {
-    defaults: { title: 'Spring campaign moodboard', note: 'Sample board', height: 520, theme: 'dark', accent: '#B7BE6A' },
+    defaults: { title: 'Spring campaign moodboard', note: 'Sample board', height: 520, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Board name' },
       { prop: 'note', type: 'text', label: 'Pill' },
@@ -1440,11 +1458,11 @@ export function Board() {
       ['maxZoom', 'number', '2.5', 'Largest zoom.'],
       ['emptyText', 'string', "'This board is empty. Pin some cards to get started.'", 'Shown when cards is empty.'],
       ['help', 'string', 'how-to line', 'Line under the board explaining the controls. Empty hides it visually; it still describes the board to screen readers.'],
-      ...themeRowsWith('#B7BE6A', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[620px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#ECEBE2' : '#0b0c0a' }}>
+      <div className="grid h-full min-h-[620px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[1100px]"><MoodboardCanvas {...v} /></div>
       </div>
     ),
@@ -1461,12 +1479,12 @@ export function Board() {
   },
   'directory-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":"#ff985e","title":"Page missing.","message":"This address may have changed. Try one of these destinations.","button":"Back to home","href":"/","path":"/journal/field-notes","height":620,"showCode":true,"browse":"/components","docs":"/components/introduction","journal":"/blog/","contact":"/links"},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"path","label":"Requested path","type":"text"},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"browse","label":"Browse URL","type":"text"},{"prop":"docs","label":"Docs URL","type":"text"},{"prop":"journal","label":"Journal URL","type":"text"},{"prop":"contact","label":"Links URL","type":"text"}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ff985e","Accent for the error page."],["title","string","Page missing.","Heading for the error page."],["message","string","This address may have changed. Try one of these destinations.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["path","string","/journal/field-notes","Requested path for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["browse","string","/components","Browse URL for the error page."],["docs","string","/components/introduction","Docs URL for the error page."],["journal","string","/blog/","Journal URL for the error page."],["contact","string","/links","Links URL for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Page missing.","message":"This address may have changed. Try one of these destinations.","button":"Back to home","href":"/","path":"/journal/field-notes","height":620,"showCode":true,"browse":"/components","docs":"/components/introduction","journal":"/blog/","contact":"/links"},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"path","label":"Requested path","type":"text"},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"browse","label":"Browse URL","type":"text"},{"prop":"docs","label":"Docs URL","type":"text"},{"prop":"journal","label":"Journal URL","type":"text"},{"prop":"contact","label":"Links URL","type":"text"}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ff985e","Accent for the error page."],["title","string","Page missing.","Heading for the error page."],["message","string","This address may have changed. Try one of these destinations.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["path","string","/journal/field-notes","Requested path for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["browse","string","/components","Browse URL for the error page."],["docs","string","/components/introduction","Docs URL for the error page."],["journal","string","/blog/","Journal URL for the error page."],["contact","string","/links","Links URL for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Directory404 {...v}/>,
     usage:(v,d)=>sectionExample('Directory404',v,d),
   },
   'onboarding-checklist': {
-    defaults: { title: 'Set up your workspace', dismissible: 'complete', completeOnAction: true, theme: 'dark', accent: '#FFDD33', decoration: 'default' },
+    defaults: { title: 'Set up your workspace', dismissible: 'complete', completeOnAction: true, theme: 'dark', accent: '#FF5A1F', decoration: 'none' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'dismissible', type: 'select', label: 'Dismiss button', options: ['complete', 'always', 'never'] },
@@ -1492,12 +1510,12 @@ export function Board() {
       ['completeText', 'string', '—', 'Line under the heading once every step is done.'],
       ['note', 'string', "'Sample steps' with the sample", 'Pill next to the eyebrow. Empty hides it.'],
       ['emptyText', 'string', "'No steps yet.'", 'Shown when steps is empty.'],
-      ...themeRowsWith('#FFDD33'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the glow, hairline and finish burst.'],
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F6F3EA' : '#0d0c09' }}>
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <OnboardingChecklist key={String(v.dismissible) + String(v.completeOnAction)} {...v} />
       </div>
     ),
@@ -1524,7 +1542,7 @@ export function GettingStarted() {
 }`,
   },
   'code-diff': {
-    defaults: { defaultView: 'unified', context: 3, theme: 'dark', accent: '#3366FF', decoration: 'default' },
+    defaults: { defaultView: 'unified', context: 3, theme: 'dark', accent: '#FF5A1F', decoration: 'none' },
     controls: [
       { prop: 'defaultView', type: 'select', label: 'View', options: ['unified', 'split'] },
       { prop: 'context', type: 'range', label: 'Context lines', min: 0, max: 6, step: 1 },
@@ -1543,12 +1561,12 @@ export function GettingStarted() {
       ['afterLabel', 'string', "'After'", 'Column heading in split view.'],
       ['note', 'string', "'Sample code' with the sample", 'Pill in the header. Empty hides it.'],
       ['label', 'string', "'Changes to <filename>'", 'Accessible name of the code regions.'],
-      ...themeRowsWith('#3366FF'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the glow and hairline.'],
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F3F5F9' : '#07080b' }}>
+      <div className="grid h-full min-h-[520px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[860px]"><CodeDiff key={String(v.defaultView)} {...v} /></div>
       </div>
     ),
@@ -1564,7 +1582,7 @@ export function GettingStarted() {
 // diffLines('a\\nb', 'a\\nc') -> [{ kind: 'same', text: 'a', oldNo: 1, newNo: 1 }, { kind: 'del', text: 'b', oldNo: 2, newNo: null }, { kind: 'add', text: 'c', oldNo: null, newNo: 2 }]`,
   },
   'product-tour': {
-    defaults: { title: 'Take the two-minute tour', startLabel: 'Start tour', theme: 'dark', accent: '#E8A598', decoration: 'default' },
+    defaults: { title: 'Take the two-minute tour', startLabel: 'Start tour', theme: 'dark', accent: '#FF5A1F', decoration: 'none' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'startLabel', type: 'text', label: 'Start button' },
@@ -1583,12 +1601,12 @@ export function GettingStarted() {
       ['note', 'string', "'Sample app'", 'Pill next to the eyebrow. Empty hides it.'],
       ['startLabel', 'string', "'Start tour'", 'Text of the button that starts the tour.'],
       ['emptyText', 'string', "'No tour steps yet.'", 'Shown instead of the Start button when steps is empty.'],
-      ...themeRowsWith('#E8A598'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'Set to none to hide the accent outline around the highlighted step.'],
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[620px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F6F2F0' : '#0d0b0c' }}>
+      <div className="grid h-full min-h-[620px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <div className="w-full max-w-[900px]">
           <ProductTour {...v} />
         </div>
@@ -1612,12 +1630,12 @@ const steps = [
   },
   'event-horizon-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":"#ffbf74","title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{"prop":"accent","label":"Accent","type":"text"},{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ffbf74","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","#ffbf74","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><EventHorizon404 {...v}/>,
     usage:(v,d)=>sectionExample('EventHorizon404',v,d),
   },
   'poll-card': {
-    defaults: { demoState: 'idle', closed: false, locale: 'en-US', theme: 'dark', accent: '#9B4DCA', decoration: 'default' },
+    defaults: { demoState: 'idle', closed: false, locale: 'en-US', theme: 'dark', accent: '#FF5A1F', decoration: 'none' },
     controls: [
       { prop: 'demoState', type: 'select', label: 'State', options: ['idle', 'loading', 'error', 'voted'] },
       { prop: 'closed', type: 'toggle', label: 'Closed (results only)' },
@@ -1639,12 +1657,12 @@ const steps = [
       ['voteLabel', 'string', "'Vote'", 'Button text.'],
       ['errorText', 'string', 'a short retry message', 'Shown when onVote rejects.'],
       ['emptyText', 'string', "'This poll has no options yet.'", 'Shown when options is empty.'],
-      ...themeRowsWith('#9B4DCA'),
+      ...themeRowsWith('#FF5A1F'),
       ['decoration', "'default' | 'none'", "'default'", 'none removes the glow.'],
       common,
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F5F2F7' : '#0d0b10' }}>
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <PollCard key={String(v.demoState) + String(v.closed)} {...v} />
       </div>
     ),
@@ -1667,7 +1685,7 @@ const options = [
 />`,
   },
   'sidebar': {
-    defaults: { theme: 'dark', mode: 'open', width: 272, accent: '#2563EB', account: 'Alex Morgan', workspaceName: "Forma Studio", radius: 18, inboxCount: 8, taskCount: 3, showCounts: true, showSearch: true, showSections: true, showAccount: true, resizable: true },
+    defaults: { theme: 'dark', mode: 'open', width: 272, accent: '#FF5A1F', account: 'Alex Morgan', workspaceName: "Forma Studio", radius: 18, inboxCount: 8, taskCount: 3, showCounts: true, showSearch: true, showSections: true, showAccount: true, resizable: true },
     controls: [
       { prop: 'mode', type: 'select', label: 'View', options: ['open', 'rail', 'phone', 'auto'] },
       { prop: 'width', type: 'range', label: 'Width', min: 222, max: 372, step: 2 },
@@ -1701,7 +1719,7 @@ const options = [
       ['defaultPage', 'string', 'Inbox', 'Initial page label.'],
       ['onNavigate', '(page, workspace) => void', '—', 'Called when a page is selected.'],
       ['onWorkspaceChange', '(workspace) => void', '—', 'Called when a workspace is selected.'],
-      ...themeRowsWith('#2563EB'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (e) => (
@@ -1720,7 +1738,7 @@ const options = [
       grid: `hex`,
       dotShape: `circle`,
       labels: `hover`,
-      accentColor: `#947bff`,
+      accentColor: `#ff5a1f`,
       density: 150,
       dotSize: 0.5,
       rate: 1.2,
@@ -1787,7 +1805,7 @@ const options = [
     ],
     preview: (e) => (
       <div className="grid w-full min-h-[360px] place-items-center p-3">
-        <SignalMap {...({ ...e, accentColor: e.theme === 'light' && e.accentColor === '#947bff' ? '#5227ff' : e.accentColor } as Values)} />
+        <SignalMap {...({ ...e, accentColor: e.theme === 'light' && e.accentColor === '#ff5a1f' ? '#ff5a1f' : e.accentColor } as Values)} />
       </div>
     ),
     usage: (e, t) => `import SignalMap from './SignalMap';
@@ -1795,7 +1813,7 @@ const options = [
 <SignalMap${changed(e, { ...t, theme: `auto` })} />`,
   },
   'morphing-dock': {
-    defaults: { theme: `dark`, accent: `#3478f6`, duration: 360, closeOutside: true },
+    defaults: { theme: `dark`, accent: '#FF5A1F', duration: 360, closeOutside: true },
     controls: [
       { prop: `theme`, type: `select`, label: `Theme`, options: [`dark`, `light`] },
       { prop: `accent`, type: `color`, label: `Accent` },
@@ -1820,7 +1838,7 @@ const options = [
 <MorphingDock${changed(e, t)} />`,
   },
   'lens-bars': {
-    defaults: { theme: `dark`, accent: `#7397e8`, strength: 9, height: 184, title: `Signups` },
+    defaults: { theme: `dark`, accent: '#FF5A1F', strength: 9, height: 184, title: `Signups` },
     controls: [
       { prop: `theme`, type: `select`, label: `Theme`, options: [`dark`, `light`] },
       { prop: `accent`, type: `color`, label: `Accent` },
@@ -1841,7 +1859,7 @@ const options = [
     preview: (e) => (
       <div
         className="flex min-h-[520px] w-full justify-center p-5 items-center"
-        style={{ background: e.theme === 'light' ? '#f5f6f8' : '#202020' }}
+        style={{ background: e.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}
       >
         <LensBars {...e} />
       </div>
@@ -1879,7 +1897,7 @@ const options = [
 <MorphingModalCards${changed(e, t)} />`,
   },
   'command-palette': {
-    defaults: { inline: true, theme: 'dark', accent: '#E8552F', placeholder: 'Type a command or search…' },
+    defaults: { inline: true, theme: 'dark', accent: '#FF5A1F', placeholder: 'Type a command or search…' },
     controls: [
       { prop: 'inline', type: 'toggle', label: 'Inline (off: dialog)' },
       { prop: 'placeholder', type: 'text', label: 'Placeholder' },
@@ -1899,11 +1917,11 @@ const options = [
       ['label', 'string', "'Command palette'", 'Accessible name.'],
       ['emptyText', 'string', "'No results'", 'Shown when nothing matches.'],
       ['closeOnSelect', 'boolean', 'true', 'Close the dialog after a command runs.'],
-      ...themeRowsWith('#E8552F'),
+      ...themeRowsWith('#FF5A1F'),
       ['className', 'string', "''", 'Extra classes on the trigger (on the panel when inline).'],
     ],
     preview: (v) => (
-      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F4F1EA' : '#0c0c0e' }}>
+      <div className="grid h-full min-h-[560px] w-full place-items-center p-6" style={{ background: v.theme === 'light' ? '#F0F0EF' : '#0B0B0C' }}>
         <CommandPalette {...v} shortcut={false} />
       </div>
     ),
@@ -1923,7 +1941,7 @@ const commands = [
 />`,
   },
   modal: {
-    defaults: { primaryVariant:'solid', secondaryVariant:'outline',title:'Project details',theme:'dark',accent:'#72e6bd'},
+    defaults: { primaryVariant:'solid', secondaryVariant:'outline',title:'Project details',theme:'dark',accent:'#FF5A1F'},
     controls: [
       {"prop":"primaryVariant","type":"select","label":"Primary","options":["solid","outline","ghost"]},
       {"prop":"secondaryVariant","type":"select","label":"Secondary","options":["solid","outline","ghost"]},{prop:'title',type:'text',label:'Title'},...sectionCommon],
@@ -1939,7 +1957,7 @@ const commands = [
   },
   'kinetic-knot': {
     fullBleed: true,
-    defaults: { color: '#103CFF', folds: 216, speed: 1, interactive: true },
+    defaults: { color: '#FF5A1F', folds: 216, speed: 1, interactive: true },
     controls: [
       { prop: 'color', type: 'color', label: 'Material' },
       { prop: 'folds', type: 'range', label: 'Folds', min: 48, max: 320, step: 8 },
@@ -1947,13 +1965,13 @@ const commands = [
       { prop: 'interactive', type: 'toggle', label: 'Drag to rotate' },
     ],
     props: [
-      ['color', 'string', "'#103CFF'", 'Surface colour in hex.'],
+      ['color', 'string', "'#FF5A1F'", 'Surface colour in hex.'],
       ['folds', 'number', '216', 'Number of fins around the curve.'],
       ['speed', 'number', '1', 'Motion speed. Set to zero to hold the pose.'],
       ['interactive', 'boolean', 'true', 'Enable dragging and arrow keys.'],
       common,
     ],
-    preview: (v) => <div className="h-full bg-[#f4f5f9] p-[4%]"><KineticKnot {...v} /></div>,
+    preview: (v) => <div className="h-full bg-[#0b0b0c] p-[4%]"><KineticKnot {...v} /></div>,
     usage: (v, d) => `import KineticKnot from './KineticKnot';
 
 <div style={{ height: 480 }}>
@@ -1962,7 +1980,7 @@ const commands = [
   },
   'silk-current': {
     fullBleed: true,
-    defaults: { color: '#733AFF', highlight: '#FF76DC', background: '#0C0621', speed: 1, spread: 1 },
+    defaults: { color: '#FF5A1F', highlight: '#FFC400', background: '#0B0B0C', speed: 1, spread: 1 },
     controls: [
       { prop: 'color', type: 'color', label: 'Ribbon' },
       { prop: 'highlight', type: 'color', label: 'Highlight' },
@@ -1971,9 +1989,9 @@ const commands = [
       { prop: 'spread', type: 'range', label: 'Spread', min: .1, max: 2, step: .05 },
     ],
     props: [
-      ['color', 'string', "'#733AFF'", 'Main ribbon colour.'],
-      ['highlight', 'string', "'#FF76DC'", 'Colour of the crossing strands.'],
-      ['background', 'string', "'#0C0621'", 'Base colour beneath the ribbons.'],
+      ['color', 'string', "'#FF5A1F'", 'Main ribbon colour.'],
+      ['highlight', 'string', "'#FFC400'", 'Colour of the crossing strands.'],
+      ['background', 'string', "'#0B0B0C'", 'Base colour beneath the ribbons.'],
       ['speed', 'number', '1', 'Animation speed. Zero freezes the ribbons.'],
       ['spread', 'number', '1', 'Distance between light strands.'],
       kids(), common,
@@ -1988,7 +2006,7 @@ const commands = [
   'terminal-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: '#50F3AE' },
+    defaults: { title: 'Ship your next idea tonight.', primaryLabel: 'Get started', typeSpeed: 42, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -2004,7 +2022,7 @@ const commands = [
       ['lines', 'string[]', '—', 'Terminal lines. "$ " types a command, "✓ " is a success, "# " a quiet note.'],
       ['terminalTitle', 'string', "'zsh'", 'Text in the terminal title bar.'],
       ['typeSpeed', 'number', '42', 'Ms per typed letter.'],
-      ...themeRowsWith('#50F3AE', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       heroHeight,
       common,
     ],
@@ -2026,7 +2044,7 @@ const commands = [
   'departure-board-hero': {
     section: true,
     fullBleed: true,
-    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'light', accent: '#FFD553' },
+    defaults: { lead: 'Your team is cleared to', primaryLabel: 'Start for free', interval: 2600, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'lead', type: 'text', label: 'Line above the board' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -2042,7 +2060,7 @@ const commands = [
       ...buttonRows,
       ['interval', 'number', '2600', 'Ms a word stays after it lands.'],
       ['stepMs', 'number', '55', 'Ms per flip.'],
-      ...themeRowsWith('#FFD553', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       heroHeight,
       common,
     ],
@@ -2060,7 +2078,7 @@ const commands = [
   'glyph-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'light', accent: '#FF78B3' },
+    defaults: { title: 'Software that feels alive.', buttonLabel: 'Join the list', cellSize: 14, speed: 1, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -2080,7 +2098,7 @@ const commands = [
       ['chars', 'string', "' .:-+*#%@'", 'Glyphs from light to dense.'],
       ['cellSize', 'number', '14', 'Px per glyph.'],
       ['speed', 'number', '1', 'Animation speed. 0 stops it.'],
-      ...themeRowsWith('#FF78B3', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       heroHeight,
       common,
     ],
@@ -2098,7 +2116,7 @@ const commands = [
   'product-reveal-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Every number, finally in one place.', primaryLabel: 'Try it free', length: 2, theme: 'light', accent: '#B6BCFF' },
+    defaults: { title: 'Every number, finally in one place.', primaryLabel: 'Try it free', length: 2, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -2113,7 +2131,7 @@ const commands = [
       ...buttonRows,
       ['length', 'number', '2', 'Screens of scrolling the reveal takes.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
-      ...themeRowsWith('#B6BCFF', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => <ProductRevealDemo {...v} />,
@@ -2126,7 +2144,7 @@ const commands = [
   'contour-cta': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Ready when you are.', primaryLabel: 'Start building', levels: 14, theme: 'dark', accent: '#CAFA69' },
+    defaults: { title: 'Ready when you are.', primaryLabel: 'Start building', levels: 14, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -2141,7 +2159,7 @@ const commands = [
       ['levels', 'number', '14', 'Number of contour lines.'],
       ['speed', 'number', '1', 'How fast the map shifts. 0 stops it.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Dark: an accent card with ink lines. Light: an ink card with accent lines.'],
-      ['accent', 'string', "'#CAFA69'", 'Card colour (dark) or line colour (light).'],
+      ['accent', 'string', "'#FF5A1F'", 'Card colour (dark) or line colour (light).'],
       common,
     ],
     preview: (v) => (
@@ -2156,7 +2174,7 @@ const commands = [
   'keycap-cta': {
     section: true,
     fullBleed: true,
-    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'light', accent: '#FF7149' },
+    defaults: { word: 'SHIP IT', primaryLabel: 'Start building', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'word', type: 'text', label: 'Keys' },
       { prop: 'primaryLabel', type: 'text', label: 'Enter key text' },
@@ -2169,7 +2187,7 @@ const commands = [
       ['primaryLabel', 'string', "'Start building'", 'Text on the Enter key button.'],
       ['primaryHref', 'string', "'#'", 'Where the Enter key goes.'],
       ['keyboard', 'boolean', 'true', 'Press keys along with the real keyboard while the section is on screen.'],
-      ...themeRowsWith('#FF7149', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2186,7 +2204,7 @@ const commands = [
   'orbit-hero': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: '#B398FF' },
+    defaults: { title: 'Plays nicely with everything you use.', primaryLabel: 'Connect your stack', duration: 48, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Headline' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -2201,7 +2219,7 @@ const commands = [
       ['items', "(string | { label, icon? })[]", '12 apps', "What orbits. icon is one of doc, mail, chat, calendar, card, chart, database, rocket, lock, globe, code, bell. Without one, the first letter shows."],
       ['duration', 'number', '48', 'Seconds for one turn of the inner ring. The outer rings turn slower.'],
       heroHeight,
-      ...themeRowsWith('#B398FF', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2218,7 +2236,7 @@ const commands = [
   'bento-features': {
     section: true,
     fullBleed: true,
-    defaults: { columns:'auto', numbered:false, title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#45DEF5' },
+    defaults: { columns:'auto', numbered:false, title: 'Everything your team needs, nothing it doesn’t.', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"columns","type":"select","label":"Desktop columns","options":["auto","1","2","3","4","5","6"]},
       {"prop":"numbered","type":"toggle","label":"Number cards"},{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
@@ -2231,7 +2249,7 @@ const commands = [
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['features', '{ title, text?, span?, demo? }[]', '5 cards', "The cards, first one largest. demo is 'search', 'chart', 'keys', 'sync' or 'status'."],
-      ...themeRowsWith('#45DEF5', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2254,23 +2272,24 @@ const commands = [
   'odometer-pricing': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'light', accent: '#2563EB' },
+    defaults: { title: 'Simple plans that grow with you.', currency: '$', yearlyNote: 'Save 20%', defaultPeriod: 'monthly', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'currency', type: 'text', label: 'Currency' },
       { prop: 'yearlyNote', type: 'text', label: 'Yearly note' },
       { prop: 'defaultPeriod', type: 'select', label: 'Starts on', options: ['monthly', 'yearly'] },
-      ...sectionCommon,
+      ...mechanicalCommon,
     ],
     props: [
       ['eyebrow', 'string', "'Pricing'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
-      ['plans', 'PricingPlan[]', '3 plans', '{ name, monthly, yearly, description?, features?, cta?, href?, featured? }. yearly is the monthly price when paid yearly.'],
+      ['plans', 'PricingPlan[]', '3 plans', '{ name, monthly, yearly, description?, features?, cta?, href?, featured? }. The featured plan starts pressed in. yearly is the monthly price when paid yearly.'],
       ['currency', 'string', "'$'", 'Shown before every price.'],
-      ['yearlyNote', 'string', "'Save 20%'", 'Pill beside the Yearly option. Empty hides it.'],
+      ['yearlyNote', 'string', "'Save 20%'", 'Note beside Yearly. Empty hides it.'],
       ['defaultPeriod', "'monthly' | 'yearly'", "'monthly'", 'Which prices show first.'],
-      ...themeRowsWith('#2563EB', 'light'),
+      ['onPlanChange', '(plan: PricingPlan) => void', '—', 'Called when a visitor picks a plan.'],
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2292,10 +2311,10 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"columns":3,"title":"Room 04","duration":40,"wallHeight":620,"theme":"light","accent":"#F3A35E","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true},
+    defaults: {"columns":3,"title":"Room 04","duration":40,"wallHeight":620,"theme":'dark',"accent":'#FF5A1F',"eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
-      {"prop":"accent","label":"Accent","type":"color"},
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       {"prop":"eyebrow","label":"Eyebrow","type":"text"},
       {"prop":"title","type":"text","label":"Heading"},
       {"prop":"text","label":"Description","type":"text"},
@@ -2321,7 +2340,7 @@ const commands = [
       ['testimonials', '{ quote, name, role? }[]', '7 quotes', 'Dealt out over the columns. Six or more look best.'],
       ['duration', 'number', '40', 'Seconds for one loop of the first column. The others move at their own pace.'],
       ['wallHeight', 'number', '620', 'Height of the moving wall in pixels.'],
-      ...themeRowsWith('#F3A35E', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2329,16 +2348,16 @@ const commands = [
         <TestimonialColumns key={JSON.stringify([v.startPaused])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("TestimonialColumns", v, {"columns":2,"title":"Room 04","duration":40,"wallHeight":620,"theme":"dark","accent":"#d68b39","eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true}),
+    usage: (v) => sectionExample("TestimonialColumns", v, {"columns":2,"title":"Room 04","duration":40,"wallHeight":620,"theme":"dark","accent":'#FF5A1F',"eyebrow":"Studio journals","text":"Field recordings from our artists","featuredIndex":1,"direction":"alternate","startPaused":false,"showRoles":true,"showPortrait":true}),
   },
   'scroll-timeline': {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
+    defaults: {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":'#FF5A1F',"text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
-      {"prop":"accent","label":"Accent","type":"color"},
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       {"prop":"eyebrow","type":"text","label":"Label"},
       {"prop":"title","type":"text","label":"Heading"},
       {"prop":"text","label":"Description","type":"text"},
@@ -2359,16 +2378,16 @@ const commands = [
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['entries', '{ date, title, text? }[]', '5 steps', 'The steps, top to bottom.'],
       ['scrollContainer', 'RefObject', 'window', 'Optional scrolling element.'],
-      ...themeRowsWith('#BFACFF', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => <TimelineDemo key={JSON.stringify([v.reverse, v.showDates, v.showDetails])} {...v} />,
-    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":"#BFACFF","text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
+    usage: (v) => sectionExample("ScrollTimeline", v, {"title":"From first idea to a product people love.","eyebrow":"Roadmap","theme":"dark","accent":'#FF5A1F',"text":"Where we have been, and where we are going next.","trigger":60,"showDates":true,"showDetails":true,"reverse":false,"showProgress":true}),
   },
   'logo-marquee': {
     section: true,
     fullBleed: true,
-    defaults: { fontFamily:'', showMarks:true, title: 'Over 4,000 teams build with us every day.', rows: 2, speed: 36, theme: 'dark', accent: SAGE },
+    defaults: { fontFamily:'', showMarks:true, title: 'Over 4,000 teams build with us every day.', rows: 2, speed: 36, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"fontFamily","type":"text","label":"Font family"},
       {"prop":"showMarks","type":"toggle","label":"Show marks"},
@@ -2403,10 +2422,10 @@ const commands = [
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
+    defaults: {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":'#FF5A1F',"eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
-      {"prop":"accent","label":"Accent","type":"color"},
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       {"prop":"eyebrow","label":"Eyebrow","type":"text"},
       {"prop":"title","type":"text","label":"Heading"},
       {"prop":"text","label":"Description","type":"text"},
@@ -2432,7 +2451,7 @@ const commands = [
       ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up.'],
       ['duration', 'number', '1800', 'Length of the count, in milliseconds.'],
       ['ticks', 'number', '24', 'Ticks under each number. 0 hides them.'],
-      ...themeRowsWith('#F8F966', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2440,16 +2459,16 @@ const commands = [
         <StatsBand key={JSON.stringify([v.animate, v.duration, v.ticks, v.metricCount])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":"#F8F966","eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
+    usage: (v) => sectionExample("StatsBand", v, {"title":"Small team. Serious results.","duration":1800,"ticks":24,"theme":"dark","accent":'#FF5A1F',"eyebrow":"By the numbers","text":"What happens when the tools get out of the way. Figures from our customers over the last twelve months.","animate":true,"showLabels":true,"showTicks":true,"metricCount":4,"firstLabel":"Teams shipping every week","firstValue":4200}),
   },
   'feature-tabs': {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
+    defaults: {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":'dark',"accent":'#FF5A1F',"eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
-      {"prop":"accent","label":"Accent","type":"color"},
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       {"prop":"eyebrow","label":"Eyebrow","type":"text"},
       {"prop":"title","type":"text","label":"Heading"},
       {"prop":"text","label":"Description","type":"text"},
@@ -2473,7 +2492,7 @@ const commands = [
       ['features', 'Feature[]', '4 tabs', "{ title, text, visual?, image? }. visual is 'tasks', 'chart', 'chat' or 'code'; image is your own screenshot."],
       ['interval', 'number', '6', 'Seconds each tab stays before the next one.'],
       ['autoPlay', 'boolean', 'true', 'Move to the next tab on its own. Pauses while you point at the section.'],
-      ...themeRowsWith('#82B1FF', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2481,16 +2500,16 @@ const commands = [
         <FeatureTabs key={JSON.stringify([v.startTab, v.autoPlay, v.interval])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":"#82B1FF","eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
+    usage: (v) => sectionExample("FeatureTabs", v, {"title":"One workspace. Every part of the launch.","interval":6,"autoPlay":true,"theme":"light","accent":'#FF5A1F',"eyebrow":"Features","text":"Plan it, track it, talk about it and automate the rest, without switching tabs.","startTab":1,"pauseOnHover":true,"showNumbers":true,"showDetails":true,"showChrome":true}),
   },
   'comparison-table': {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
+    defaults: {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":'dark',"accent":'#FF5A1F',"eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
-      {"prop":"accent","label":"Accent","type":"color"},
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       {"prop":"eyebrow","label":"Eyebrow","type":"text"},
       {"prop":"title","type":"text","label":"Heading"},
       {"prop":"text","label":"Description","type":"text"},
@@ -2516,7 +2535,7 @@ const commands = [
       ['rows', '{ feature, values }[]', '7 rows', 'One value per column: true shows a tick, false a dash, text shows as is.'],
       ['ctaLabel', 'string', "'Start free'", 'Button under your column. Empty hides it.'],
       ['ctaHref', 'string', "'#'", 'Where the button goes.'],
-      ...themeRowsWith('#BBED97', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2524,12 +2543,12 @@ const commands = [
         <ComparisonTable {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":"#BBED97","eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
+    usage: (v) => sectionExample("ComparisonTable", v, {"title":"Everything they charge extra for, included.","ctaLabel":"Start free","theme":"light","accent":'#FF5A1F',"eyebrow":"Compare","text":"See how we stack up against the usual way of doing it.","product":"Northwind","competitor":"Other tools","thirdName":"Spreadsheets","showThird":true,"showButton":true,"rowCount":7}),
   },
   'contact-section': {
     section: true,
     fullBleed: true,
-    defaults: { customFields:false, title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: '#FFA9CA' },
+    defaults: { customFields:false, title: "Let's build something good.", submitLabel: 'Send message', successTitle: 'Message sent.', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"customFields","type":"toggle","label":"Custom fields"},
       { prop: 'title', type: 'text', label: 'Heading' },
@@ -2548,7 +2567,7 @@ const commands = [
       ['successTitle', 'string', "'Message sent.'", 'Heading shown after sending.'],
       ['successText', 'string', '—', 'Text shown after sending.'],
       ['onSubmit', '(values) => void | Promise', '—', 'Gets { name, email, topic, message }. Throw to show an error. Without it the form only pretends.'],
-      ...themeRowsWith('#FFA9CA', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2568,7 +2587,7 @@ const commands = [
   'team-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'The people behind the work.', filters: true, hiringLabel: "We're hiring", theme: 'light', accent: '#FF9C78' },
+    defaults: { title: 'The people behind the work.', filters: true, hiringLabel: "We're hiring", theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Team filters' },
@@ -2584,7 +2603,7 @@ const commands = [
       ['hiringLabel', 'string', "\"We're hiring\"", 'Title of the last card. Empty hides it.'],
       ['hiringText', 'string', '—', 'Line under the hiring title.'],
       ['hiringHref', 'string', "'#'", 'Where the hiring card goes.'],
-      ...themeRowsWith('#FF9C78', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2604,7 +2623,7 @@ const commands = [
   'case-study-showcase': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Work that moved the numbers.', readLabel: 'Read the case study', stack: true, theme: 'dark', accent: '#D7FF7A' },
+    defaults: { title: 'Work that moved the numbers.', readLabel: 'Read the case study', stack: true, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'readLabel', type: 'text', label: 'Link text' },
@@ -2620,7 +2639,7 @@ const commands = [
       ['allLabel', 'string', "'All work'", 'Link beside the heading. Empty hides it.'],
       ['allHref', 'string', "'#'", 'Where that link goes.'],
       ['stack', 'boolean', 'true', 'Cards stack on top of each other as you scroll, on wide screens.'],
-      ...themeRowsWith('#D7FF7A', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2647,7 +2666,7 @@ const commands = [
   'before-after-slider': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Same business. A new first impression.', start: 50, intro: true, theme: 'dark', accent: SAGE },
+    defaults: { title: 'Same business. A new first impression.', start: 50, intro: true, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'start', type: 'range', label: 'Handle starts at (%)', min: 0, max: 100, step: 5 },
@@ -2684,7 +2703,7 @@ const commands = [
   'integrations-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Plugs into the tools you already use.', name: 'Northwind', interval: 2.6, theme: 'dark', accent: '#68CFFF' },
+    defaults: { title: 'Plugs into the tools you already use.', name: 'Northwind', interval: 2.6, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'name', type: 'text', label: 'Your product' },
@@ -2701,7 +2720,7 @@ const commands = [
       ['interval', 'number', '2.6', 'Seconds before the next connection lights up. 0 stops it.'],
       ['linkLabel', 'string', "'See all integrations'", 'Link under the heading. Empty hides it.'],
       ['linkHref', 'string', "'#'", 'Where that link goes.'],
-      ...themeRowsWith('#68CFFF', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2722,7 +2741,7 @@ const commands = [
   'newsletter-signup': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Good ideas, once a week.', buttonLabel: 'Subscribe', readers: '12,400 readers', theme: 'light', accent: '#FFAC57' },
+    defaults: { title: 'Good ideas, once a week.', buttonLabel: 'Subscribe', readers: '12,400 readers', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -2742,7 +2761,7 @@ const commands = [
       ['successTitle', 'string', '"You\'re in."', 'Heading shown after subscribing.'],
       ['successText', 'string', '—', 'Text shown after subscribing.'],
       ['onSubscribe', '(email) => void | Promise', '—', 'Gets the address. Throw to show an error. Without it the form only pretends.'],
-      ...themeRowsWith('#FFAC57', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2761,7 +2780,7 @@ const commands = [
   'blog-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Notes from the studio.', filters: true, feature: true, theme: 'light', accent: '#ADCEAF' },
+    defaults: { title: 'Notes from the studio.', filters: true, feature: true, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Category pills' },
@@ -2777,7 +2796,7 @@ const commands = [
       ['feature', 'boolean', 'true', 'Show the first article as a large card.'],
       ['allLabel', 'string', "'All articles'", 'Link beside the heading. Empty hides it.'],
       ['allHref', 'string', "'#'", 'Where that link goes.'],
-      ...themeRowsWith('#ADCEAF', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2797,7 +2816,7 @@ const commands = [
   changelog: {
     section: true,
     fullBleed: true,
-    defaults: { title: 'What’s new.', filters: true, nav: true, theme: 'dark', accent: SAGE },
+    defaults: { title: 'What’s new.', filters: true, nav: true, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'filters', type: 'toggle', label: 'Filter pills' },
@@ -2838,7 +2857,7 @@ const commands = [
   'sign-in-panel': {
     section: true,
     fullBleed: true,
-    defaults: { brand: 'Northwind', mode: 'signin', interval: 5, theme: 'light', accent: '#B69AFF' },
+    defaults: { brand: 'Northwind', mode: 'signin', interval: 5, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'brand', type: 'text', label: 'Brand' },
       { prop: 'mode', type: 'select', label: 'Starts on', options: ['signin', 'signup'] },
@@ -2857,7 +2876,7 @@ const commands = [
       ['termsHref', 'string', "'#'", 'Where the terms link goes.'],
       ['onSubmit', '(values) => void | Promise', '—', 'Gets { mode, name, email, password }. Throw an Error to show its message. Without it the form only pretends.'],
       ['onProvider', '(provider) => void', '—', 'Called with the provider name when a social button is pressed.'],
-      ...themeRowsWith('#B69AFF', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2878,7 +2897,7 @@ const commands = [
   'how-it-works-steps': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'From first call to launch in four steps.', buttonLabel: 'Book your first call', theme: 'dark', accent: SAGE },
+    defaults: { title: 'From first call to launch in four steps.', buttonLabel: 'Book your first call', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -2909,8 +2928,7 @@ const commands = [
   'booking-widget': {
     section: true,
     fullBleed: true,
-    presets: [{"label":"Midnight","values":{"mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25,"theme":"dark","accent":"#65dac5"}},{"label":"Porcelain","values":{"mode":"ring","secondary":"#327bfd","ticks":120,"speed":0.65,"intensity":1,"response":1,"glow":1,"grain":0.25,"theme":"light","accent":"#57efcf"}},{"label":"Sunset","values":{"mode":"arc","secondary":"#ff5986","ticks":47,"speed":1.4,"intensity":1.65,"response":1,"glow":0.6,"grain":0.7,"theme":"dark","accent":"#ffae79"}}],
-    defaults: { "mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Book a visit.', buttonLabel: 'Book appointment', theme: 'light', accent: '#65dac5' },
+    defaults: { "mode":"arc","secondary":"#ffb37a","ticks":72,"speed":1,"intensity":1,"response":1,"glow":0.6,"grain":0.25, title: 'Book a visit.', buttonLabel: 'Book appointment', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"mode","label":"Mode","type":"select","options":["arc","ring"]},
       {"prop":"secondary","label":"Secondary","type":"color"},
@@ -2944,7 +2962,7 @@ const commands = [
       ['buttonLabel', 'string', "'Book appointment'", 'Button text.'],
       ['onBook', '(booking) => void | Promise', '—', 'Gets { service, date, time }. Throw to show an error. Without it the form only pretends.'],
       ['locale', 'string', "'en-US'", 'Locale for month and day names.'],
-      ...themeRowsWith('#65dac5', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -2966,7 +2984,7 @@ const commands = [
   'restaurant-menu': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Made in our kitchen, every day.', filters: true, buttonLabel: 'Book a table', theme: 'light', accent: '#F2AA6C' },
+    defaults: { title: 'Made in our kitchen, every day.', filters: true, buttonLabel: 'Book a table', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'buttonLabel', type: 'text', label: 'Button' },
@@ -2982,8 +3000,8 @@ const commands = [
       ['note', 'string', '—', 'Small line under the menu. Empty hides it.'],
       ['buttonLabel', 'string', "'Book a table'", 'Button beside that line. Empty hides it.'],
       ['buttonHref', 'string', "'#'", 'Where the button goes.'],
-      ['theme', "'dark' | 'light'", "'light'", 'Colour theme.'],
-      ['accent', 'string', "'#F2AA6C'", "Accent colour for the tab marker, chef's picks and button."],
+      ['theme', "'dark' | 'light'", "'dark'", 'Colour theme.'],
+      ['accent', 'string', "'#FF5A1F'", "Accent colour for the tab marker, chef's picks and button."],
       common,
     ],
     preview: (v) => (
@@ -3008,7 +3026,7 @@ const commands = [
   'gallery-masonry': {
     section: true,
     fullBleed: true,
-    defaults: { ctaStyle:'link', captionStyle:'box', captions:'hover', desktop:3, mobile:2, title: 'Spaces we have built.', filters: true, theme: 'light', accent: '#DDB7AF' },
+    defaults: { ctaStyle:'link', captionStyle:'box', captions:'hover', desktop:3, mobile:2, title: 'Spaces we have built.', filters: true, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"ctaStyle","type":"select","label":"CTA style","options":["link","button"]},
       {"prop":"captionStyle","type":"select","label":"Caption style","options":["box","plain"]},
@@ -3032,7 +3050,7 @@ const commands = [
       ['images', 'GalleryImage[]', '10 artworks', '{ src?, alt?, title, category?, ratio?, color?, meta?, cta? }. Without src a flat artwork stands in.'],
       ['filters', 'boolean', 'true', "Category pills made from the pictures' categories."],
       ['allLabel', 'string', "'All'", 'Label of the pill that shows everything.'],
-      ...themeRowsWith('#DDB7AF', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -3053,7 +3071,7 @@ const commands = [
   'not-found-page': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'This page took a wrong turn.', search: true, primaryLabel: 'Back to home', theme: 'dark', accent: '#FF9BC0' },
+    defaults: { title: 'This page took a wrong turn.', search: true, primaryLabel: 'Back to home', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'primaryLabel', type: 'text', label: 'Button' },
@@ -3072,7 +3090,7 @@ const commands = [
       ['links', 'PageLink[]', '4 links', '{ label, href }. Popular pages. Empty hides them.'],
       ['linksLabel', 'string', "'Popular pages'", 'Label above those links.'],
       heroHeight,
-      ...themeRowsWith('#FF9BC0', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -3106,7 +3124,7 @@ const commands = [
   'cookie-banner': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'We use cookies', layout: 'bar', acceptLabel: 'Accept all', theme: 'dark', accent: SAGE },
+    defaults: { title: 'We use cookies', layout: 'bar', acceptLabel: 'Accept all', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'acceptLabel', type: 'text', label: 'Accept button' },
@@ -3145,7 +3163,7 @@ const commands = [
   'services-grid': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Everything your home needs, under one roof.', linkLabel: 'Get a free quote', priceLabel: 'From', theme: 'light', accent: '#FFBB58' },
+    defaults: { title: 'Everything your home needs, under one roof.', linkLabel: 'Get a free quote', priceLabel: 'From', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'linkLabel', type: 'text', label: 'Link' },
@@ -3161,7 +3179,7 @@ const commands = [
       ['allLabel', 'string', "'All'", 'Label of the first filter pill.'],
       ['linkLabel', 'string', "'Get a free quote'", 'Link beside the heading. Empty hides it.'],
       ['linkHref', 'string', "'#'", 'Where the link goes.'],
-      ...themeRowsWith('#FFBB58', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -3182,7 +3200,7 @@ const commands = [
   'locations-hours': {
     section: true,
     fullBleed: true,
-    defaults: { title: 'Three studios, one team.', directionsLabel: 'Get directions', twelveHour: false, theme: 'light', accent: '#92D4B0' },
+    defaults: { title: 'Three studios, one team.', directionsLabel: 'Get directions', twelveHour: false, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       { prop: 'title', type: 'text', label: 'Heading' },
       { prop: 'directionsLabel', type: 'text', label: 'Button' },
@@ -3199,7 +3217,7 @@ const commands = [
       ['openLabel', 'string', "'Open now'", 'Start of the status line while open.'],
       ['closedLabel', 'string', "'Closed'", 'Start of the status line while closed.'],
       ['twelveHour', 'boolean', 'false', 'Show times as 9am and 5:30pm.'],
-      ...themeRowsWith('#92D4B0', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -3225,7 +3243,7 @@ const commands = [
   'video-hero': {
     section: true,
     fullBleed: true,
-    defaults: { imageFocus:'', imageList:'', highlights:'', showControls:true, slideshow:false, interval:5000, title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: AMBER },
+    defaults: { imageFocus:'', imageList:'', highlights:'', showControls:true, slideshow:false, interval:5000, title: 'We build the places you live in.', primaryLabel: 'Get a free quote', theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"imageFocus","type":"text","label":"First image focus"},
       {"prop":"imageList","type":"text","label":"Image URLs (comma separated)"},
@@ -3255,7 +3273,7 @@ const commands = [
       ['filmSrc', 'string', "''", 'Video for the full player, with sound. Uses src when empty.'],
       ['filmLabel', 'string', "'Watch the film'", 'Button that opens the full player. Shown only with a video.'],
       ['stats', '{ value, label }[]', '3 facts', 'Facts along the bottom. Empty hides the row.'],
-      ...themeRowsWith(AMBER),
+      ...themeRowsWith('#FF5A1F'),
       heroHeight,
       common,
     ],
@@ -3277,7 +3295,7 @@ const commands = [
   'announcement-bar': {
     section: true,
     fullBleed: true,
-    defaults: { background:'', foreground:'', countdown: true, dismissible: true, interval: 4500, theme: 'dark', accent: MINT },
+    defaults: { background:'', foreground:'', countdown: true, dismissible: true, interval: 4500, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"background","type":"text","label":"Background colour"},
       {"prop":"foreground","type":"text","label":"Text colour"},
@@ -3295,7 +3313,7 @@ const commands = [
       ['endsLabel', 'string', "'Ends in'", 'Words before the countdown.'],
       ['dismissible', 'boolean', 'true', 'Show a close button.'],
       ['storageKey', 'string', "''", 'Remembers a closed bar under this localStorage key.'],
-      ...themeRowsWith(MINT),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => <AnnouncementDemo {...v} />,
@@ -3588,10 +3606,10 @@ export default function Home() {
     transparentPreview: true,
     section: true,
     fullBleed: true,
-    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":"light","accent":"#91DAAC","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
+    defaults: {"title":"Questions, answered.","contactLabel":"Ask us anything","multiple":false,"theme":'dark',"accent":'#FF5A1F',"eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6},
     controls: [
       {"prop":"theme","label":"Theme","type":"select","options":["dark","light"]},
-      {"prop":"accent","label":"Accent","type":"color"},
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       {"prop":"eyebrow","label":"Eyebrow","type":"text"},
       {"prop":"title","type":"text","label":"Heading"},
       {"prop":"text","label":"Description","type":"text"},
@@ -3616,7 +3634,7 @@ export default function Home() {
       ['items', '{ question, answer }[]', '5 questions', 'The questions and answers.'],
       ['multiple', 'boolean', 'false', 'Let more than one answer stay open.'],
       ['defaultOpen', 'number', '0', 'Which answer starts open. -1 closes all.'],
-      ...themeRowsWith('#91DAAC', 'light'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -3624,12 +3642,12 @@ export default function Home() {
         <FAQStack key={JSON.stringify([v.multiple, v.defaultOpen, v.limit])} {...v} />
       </SectionDemo>
     ),
-    usage: (v) => sectionExample("FAQStack", v, {"title":"Ask the bindery.","contactLabel":"Write to the workshop","multiple":false,"theme":"light","accent":"#a33d32","eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6}),
+    usage: (v) => sectionExample("FAQStack", v, {"title":"Ask the bindery.","contactLabel":"Write to the workshop","multiple":false,"theme":"light","accent":'#FF5A1F',"eyebrow":"The Bindery","text":"Notes on the repair and care of well-loved books, from our workshop in Bath.","defaultOpen":0,"showImage":true,"showContact":true,"showIndex":true,"limit":6}),
   },
   'morphing-navbar': {
     section: true,
     fullBleed: true,
-    defaults: { transparentAtTop:false, mobileBreakpoint:760, mobileCta:'auto', brand: 'Northwind', ctaLabel: 'Get started', signInLabel: 'Sign in', threshold: 40, theme: 'dark', accent: SAGE },
+    defaults: { transparentAtTop:false, mobileBreakpoint:760, mobileCta:'auto', brand: 'Northwind', ctaLabel: 'Get started', signInLabel: 'Sign in', threshold: 40, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {prop:'mobileBreakpoint',type:'range',label:'Mobile below (px)',min:480,max:1200,step:20},
       {"prop":"transparentAtTop","type":"toggle","label":"Transparent at top"},
@@ -3670,7 +3688,7 @@ export default function Home() {
   'wordmark-footer': {
     section: true,
     fullBleed: true,
-    defaults: { wordSize:'', clip:true, word: 'Northwind', lift: 0.22, theme: 'dark', accent: '#FF9B45' },
+    defaults: { wordSize:'', clip:true, word: 'Northwind', lift: 0.22, theme: 'dark', accent: '#FF5A1F' },
     controls: [
       {"prop":"clip","type":"toggle","label":"Clip bottom"},
       {"prop":"wordSize","type":"text","label":"Word size (CSS, blank for auto)"},
@@ -3687,7 +3705,7 @@ export default function Home() {
       ['note', 'string', '© year Northwind', 'Small print at the bottom.'],
       ['legal', '{ label, href? }[]', 'Privacy, Terms', 'Links beside the small print.'],
       ['lift', 'number', '0.22', 'How far letters rise near the cursor, in letter heights. 0 keeps them still.'],
-      ...themeRowsWith('#FF9B45', 'dark'),
+      ...themeRowsWith('#FF5A1F'),
       common,
     ],
     preview: (v) => (
@@ -3708,7 +3726,7 @@ export default function Home() {
   },
   'liquid-gradient': {
     fullBleed: true,
-    defaults: { color1: '#FF8A3D', color2: '#FF3D8B', color3: '#7C5CFF', background: '#0C1014', speed: 1, grain: 0.08, interactive: true },
+    defaults: { color1: '#FF5A1F', color2: '#B3360B', color3: '#FFC400', background: '#0B0B0C', speed: 1, grain: 0.08, interactive: true },
     controls: [
       { prop: 'color1', type: 'color', label: 'Colour 1' },
       { prop: 'color2', type: 'color', label: 'Colour 2' },
@@ -3719,8 +3737,8 @@ export default function Home() {
       { prop: 'interactive', type: 'toggle', label: 'Follow cursor' },
     ],
     props: [
-      ['colors', 'string[]', "['#FF8A3D','#FF3D8B','#7C5CFF']", 'Three hex colours that flow together.'],
-      ['background', 'string', "'#0C1014'", 'Base colour under the light.'],
+      ['colors', 'string[]', "['#FF5A1F','#B3360B','#FFC400']", 'Three hex colours that flow together.'],
+      ['background', 'string', "'#0B0B0C'", 'Base colour under the light.'],
       ['speed', 'number', '1', 'Flow speed multiplier.'],
       ['grain', 'number', '0.08', 'Film grain amount (0–0.25).'],
       ['interactive', 'boolean', 'true', 'Drift gently toward the cursor.'],
@@ -3744,7 +3762,7 @@ export default function Home() {
   },
   'particle-field': {
     fullBleed: true,
-    defaults: { count: 90, color: '#7DD3FC', linkDistance: 120, speed: 0.4, mouseRadius: 140 },
+    defaults: { count: 90, color: '#FF5A1F', linkDistance: 120, speed: 0.4, mouseRadius: 140 },
     controls: [
       { prop: 'color', type: 'color', label: 'Colour' },
       { prop: 'count', type: 'range', label: 'Particles', min: 20, max: 220, step: 10 },
@@ -3773,7 +3791,7 @@ export default function Home() {
   },
   'grid-beams': {
     fullBleed: true,
-    defaults: { cellSize: 48, beamCount: 8, color: '#34D399', speed: 1 },
+    defaults: { cellSize: 48, beamCount: 8, color: '#FF5A1F', speed: 1 },
     controls: [
       { prop: 'color', type: 'color', label: 'Beam colour' },
       { prop: 'cellSize', type: 'range', label: 'Cell size', min: 24, max: 96, step: 4 },
@@ -3801,7 +3819,7 @@ export default function Home() {
   },
   aurora: {
     fullBleed: true,
-    defaults: { color1: '#17FFBA', color2: '#06A0FF', color3: '#7749FF', speed: 1, blur: 66, opacity: 0.9 },
+    defaults: { color1: '#FF5A1F', color2: '#B3360B', color3: '#FFC400', speed: 1, blur: 66, opacity: 0.9 },
     controls: [
       { prop: 'color1', type: 'color', label: 'Colour 1' },
       { prop: 'color2', type: 'color', label: 'Colour 2' },
@@ -3822,7 +3840,7 @@ export default function Home() {
     ),
     usage: (v) => `import Aurora from './Aurora';
 
-<section style={{ height: 600, background: '#0C1014' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <Aurora colors={['${v.color1}', '${v.color2}', '${v.color3}']} speed={${v.speed}} blur={${v.blur}} opacity={${v.opacity}}>
     <h1>Your hero</h1>
   </Aurora>
@@ -3830,7 +3848,7 @@ export default function Home() {
   },
   'dot-matrix': {
     fullBleed: true,
-    defaults: { color: '#5873ff', gap: 15, dotSize: 2.5, radius: 150, speed: 1, wave: true },
+    defaults: { color: '#FF5A1F', gap: 15, dotSize: 2.5, radius: 150, speed: 1, wave: true },
     controls: [
       { prop: 'color', type: 'color', label: 'Dot colour' },
       { prop: 'gap', type: 'range', label: 'Gap (px)', min: 10, max: 48, step: 1 },
@@ -3849,11 +3867,11 @@ export default function Home() {
       kids(), common,
     ],
     preview: (v) => (
-      <DotMatrix {...v} className="bg-[#edeeff]">{null}</DotMatrix>
+      <DotMatrix {...v} className="bg-[#0b0b0c]">{null}</DotMatrix>
     ),
     usage: (v) => `import DotMatrix from './DotMatrix';
 
-<section style={{ height: 600, background: '#edeeff' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <DotMatrix${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </DotMatrix>
@@ -3861,7 +3879,7 @@ export default function Home() {
   },
   'wave-lines': {
     fullBleed: true,
-    defaults: { color: '#FC6747', lines: 56, amplitude: 34, speed: 1, lineWidth: 1.8, radius: 160 },
+    defaults: { color: '#FF5A1F', lines: 56, amplitude: 34, speed: 1, lineWidth: 1.8, radius: 160 },
     controls: [
       { prop: 'color', type: 'color', label: 'Line colour' },
       { prop: 'lines', type: 'range', label: 'Lines', min: 6, max: 60, step: 1 },
@@ -3879,10 +3897,10 @@ export default function Home() {
       ['radius', 'number', '160', 'Cursor reach in px. 0 turns it off.'],
       kids(), common,
     ],
-    preview: (v) => <WaveLines {...v} className="bg-[#fff2dc]">{null}</WaveLines>,
+    preview: (v) => <WaveLines {...v} className="bg-[#0b0b0c]">{null}</WaveLines>,
     usage: (v) => `import WaveLines from './WaveLines';
 
-<section style={{ height: 600, background: '#fff2dc' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <WaveLines${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </WaveLines>
@@ -3922,7 +3940,7 @@ export default function Home() {
 />`,
   },
   'shiny-text': {
-    defaults: { text: 'Silver lining', speed: 3, baseColor: '#8A93A0', shineColor: '#FFFFFF', disabled: false },
+    defaults: { text: 'Silver lining', speed: 3, baseColor: '#8A8A93', shineColor: '#FFFFFF', disabled: false },
     controls: [
       { prop: 'text', type: 'text', label: 'Text' },
       { prop: 'speed', type: 'range', label: 'Speed (s)', min: 1, max: 8, step: 0.5 },
@@ -3933,7 +3951,7 @@ export default function Home() {
     props: [
       ['text', 'string', "'Shiny text'", 'The text to display.'],
       ['speed', 'number', '3', 'Seconds per sweep. Lower is faster.'],
-      ['baseColor', 'string', "'#8A93A0'", 'Resting text colour.'],
+      ['baseColor', 'string', "'#8A8A93'", 'Resting text colour.'],
       ['shineColor', 'string', "'#FFFFFF'", 'Colour of the light sweep.'],
       ['disabled', 'boolean', 'false', 'Pause the animation.'],
       common,
@@ -4000,7 +4018,7 @@ export default function Home() {
             words={String(v.words).split(',').map((w: string) => w.trim()).filter(Boolean)}
             interval={v.interval}
             stagger={v.stagger}
-            className="text-[#5c34ce]"
+            className="text-[#ff5a1f]"
           />
         </h2>
       </div>
@@ -4041,7 +4059,7 @@ export default function Home() {
       <div className="demo-space demo-count">
         <div className="flex flex-col items-center gap-4 text-center">
           <NumberTicker {...v} className="text-6xl font-semibold tracking-tight sm:text-8xl" />
-          <p className="font-mono text-xs uppercase tracking-widest text-white/75">Developers follow @codergallery</p>
+          <p className="font-mono text-xs  text-white/75">Developers follow @codergallery</p>
         </div>
       </div>
     ),
@@ -4081,7 +4099,7 @@ export default function Home() {
             deleteSpeed={v.deleteSpeed}
             pause={v.pause}
             caret={v.caret}
-            className="text-[#a53828]"
+            className="text-[#ff5a1f]"
           />
         </h2>
       </div>
@@ -4140,7 +4158,7 @@ export default function Home() {
 </Card>`,
   },
   'color-picker': {
-    defaults: { defaultValue: '#6E8BFF', defaultFormat: 'hex', showEyeDropper: true, showFormat: true, disabled: false },
+    defaults: { defaultValue: '#FF5A1F', defaultFormat: 'hex', showEyeDropper: true, showFormat: true, disabled: false },
     controls: [
       { prop: 'defaultFormat', type: 'select', label: 'Format', options: ['hex', 'rgb', 'hsl', 'oklch'] },
       { prop: 'showEyeDropper', type: 'toggle', label: 'Eyedropper' },
@@ -4149,7 +4167,7 @@ export default function Home() {
     ],
     props: [
       ['value', 'string', '—', 'The colour, in any CSS format. Omit to let it hold its own state.'],
-      ['defaultValue', 'string', "'#6E8BFF'", 'Starting colour, when it holds its own state.'],
+      ['defaultValue', 'string', "'#FF5A1F'", 'Starting colour, when it holds its own state.'],
       ['onChange', '(value: string) => void', '—', 'Called on every change, each step of a drag included, with the colour written in `format`.'],
       ['format', "'hex' | 'rgb' | 'hsl' | 'oklch'", '—', 'How the value is written. Omit to let the format switcher hold it.'],
       ['defaultFormat', "'hex' | 'rgb' | 'hsl' | 'oklch'", "'hex'", 'Starting format.'],
@@ -4176,7 +4194,7 @@ export default function Home() {
 />`,
   },
   'spotlight-card': {
-    defaults: { spotlightColor: '#8B7CFF', size: 380 },
+    defaults: { spotlightColor: '#FF5A1F', size: 380 },
     controls: [
       { prop: 'spotlightColor', type: 'color', label: 'Spotlight colour' },
       { prop: 'size', type: 'range', label: 'Glow size (px)', min: 150, max: 800, step: 10 },
@@ -4243,7 +4261,7 @@ export default function Home() {
 </TiltCard>`,
   },
   'border-beam': {
-    defaults: { color1: '#FF8A3D', color2: '#FF3D8B', duration: 4, borderWidth: 1.5, radius: 20 },
+    defaults: { color1: '#FF5A1F', color2: '#FFC400', duration: 4, borderWidth: 1.5, radius: 20 },
     controls: [
       { prop: 'color1', type: 'color', label: 'Colour 1' },
       { prop: 'color2', type: 'color', label: 'Colour 2' },
@@ -4253,7 +4271,7 @@ export default function Home() {
     ],
     props: [
       kids('Card content.'),
-      ['colors', 'string[]', "['#FF8A3D','#FF3D8B']", 'Beam gradient colours.'],
+      ['colors', 'string[]', "['#FF5A1F','#FFC400']", 'Beam gradient colours.'],
       ['duration', 'number', '4', 'Seconds per lap.'],
       ['borderWidth', 'number', '1.5', 'Border width in px.'],
       ['radius', 'number', '20', 'Corner radius in px.'],
@@ -4262,7 +4280,7 @@ export default function Home() {
     preview: (v) => (
       <BorderBeam colors={[v.color1, v.color2]} duration={v.duration} borderWidth={v.borderWidth} radius={v.radius}>
         <div className="w-[min(360px,84vw)] p-7">
-          <div className="font-mono text-xs uppercase tracking-widest text-white/50">Pro plan</div>
+          <div className="font-mono text-xs  text-white/50">Pro plan</div>
           <div className="mt-2 text-3xl font-semibold">Coming soon</div>
           <p className="mt-2 text-sm text-white/60">A beam of light keeps travelling around the border.</p>
         </div>
@@ -4387,7 +4405,7 @@ const items = [
     preview: (v) => (
       <div className="demo-space demo-magnet">
         <Magnet {...v}>
-          <button className="rounded-full bg-[#ff4823] px-8 py-5 font-semibold text-white shadow-xl">Move closer ↗</button>
+          <button className="rounded-[10px] bg-[#ff5a1f] px-8 py-5 font-semibold text-black shadow-[0_5px_0_#7d2508] active:translate-y-1 active:shadow-[0_1px_0_#7d2508]">Move closer ↗</button>
         </Magnet>
       </div>
     ),
@@ -4399,7 +4417,7 @@ const items = [
   },
   'click-spark': {
     fullBleed: true,
-    defaults: { sparkColor: '#FF8A3D', sparkSize: 12, sparkRadius: 22, sparkCount: 8, duration: 450 },
+    defaults: { sparkColor: '#FF5A1F', sparkSize: 12, sparkRadius: 22, sparkCount: 8, duration: 450 },
     controls: [
       { prop: 'sparkColor', type: 'color', label: 'Spark colour' },
       { prop: 'sparkCount', type: 'range', label: 'Sparks', min: 3, max: 20, step: 1 },
@@ -4409,7 +4427,7 @@ const items = [
     ],
     props: [
       kids('The area that sparks when clicked.'),
-      ['sparkColor', 'string', "'#FF8A3D'", 'Spark colour.'],
+      ['sparkColor', 'string', "'#FF5A1F'", 'Spark colour.'],
       ['sparkSize', 'number', '12', 'Length of each spark line.'],
       ['sparkRadius', 'number', '22', 'How far sparks travel in px.'],
       ['sparkCount', 'number', '8', 'Sparks per click.'],
@@ -4418,7 +4436,7 @@ const items = [
     ],
     preview: (v) => (
       <ClickSpark {...v}>
-        <div className="flex h-full w-full cursor-crosshair items-center justify-center font-mono text-xs uppercase tracking-widest text-white/40">Click anywhere</div>
+        <div className="flex h-full w-full cursor-crosshair items-center justify-center font-mono text-xs  text-white/40">Click anywhere</div>
       </ClickSpark>
     ),
     usage: (v, d) => `import ClickSpark from './ClickSpark';
@@ -4452,7 +4470,7 @@ const items = [
           <VelocityMarquee {...v}>
             {techWords.map((w) => (
               <span key={w} className="inline-flex items-center gap-2.5 text-3xl font-semibold tracking-tight sm:text-5xl">
-                <i className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#FF8A3D] to-[#FF3D8B]" />
+                <i className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-[#FF5A1F] to-[#FFC400]" />
                 {w}
               </span>
             ))}
@@ -4494,7 +4512,7 @@ const items = [
   },
   'follow-cursor': {
     fullBleed: true,
-    defaults: { color: BONE, size: 34, smoothing: 0.18, hoverScale: 1.8, blend: false },
+    defaults: { color: '#FF5A1F', size: 34, smoothing: 0.18, hoverScale: 1.8, blend: false },
     controls: [
       { prop: 'color', type: 'color', label: 'Colour' },
       { prop: 'size', type: 'range', label: 'Ring size (px)', min: 16, max: 80, step: 2 },
@@ -4504,7 +4522,7 @@ const items = [
     ],
     props: [
       kids('The area that gets the custom cursor. Add data-cursor="View" to any element to show a label.'),
-      ['color', 'string', "'#ECE8DF'", 'Ring and dot colour.'],
+      ['color', 'string', "'#FF5A1F'", 'Ring and dot colour.'],
       ['labelColor', 'string', "'#121210'", 'Text colour inside the ring when it shows a label.'],
       ['size', 'number', '34', 'Ring diameter in px.'],
       ['dotSize', 'number', '6', 'Dot diameter in px.'],
@@ -4565,7 +4583,7 @@ const items = [
   },
   'contour-map': {
     fullBleed: true,
-    defaults: { color: '#254638', levels: 14, detail: 12, speed: 1, lineWidth: 1, radius: 180, indexEvery: 5 },
+    defaults: { color: '#FF5A1F', levels: 14, detail: 12, speed: 1, lineWidth: 1, radius: 180, indexEvery: 5 },
     controls: [
       { prop: 'color', type: 'color', label: 'Line colour' },
       { prop: 'levels', type: 'range', label: 'Lines', min: 4, max: 30, step: 1 },
@@ -4586,18 +4604,18 @@ const items = [
       kids(), common,
     ],
     preview: (v) => (
-      <ContourMap {...v} className="bg-[#bcdbac]">{null}</ContourMap>
+      <ContourMap {...v} className="bg-[#0b0b0c]">{null}</ContourMap>
     ),
     usage: (v) => `import ContourMap from './ContourMap';
 
-<section style={{ height: 600, background: '#bcdbac' }}>
+<section style={{ height: 600, background: '#0B0B0C' }}>
   <ContourMap${changed(v, {}, [], '    ')}>
     <h1>Your hero</h1>
   </ContourMap>
 </section>`,
   },
   'split-flap': {
-    defaults: { words: ['TOKYO', 'PARIS', 'SEOUL'], interval: 3200, stepMs: 60, tileColor: '#222323', textColor: '#FFBB38' },
+    defaults: { words: ['TOKYO', 'PARIS', 'SEOUL'], interval: 3200, stepMs: 60, tileColor: '#1D1D21', textColor: '#F4F4F5' },
     controls: [
       { prop: 'interval', type: 'range', label: 'Hold (ms)', min: 800, max: 8000, step: 100 },
       { prop: 'stepMs', type: 'range', label: 'Ms per flip', min: 20, max: 160, step: 5 },
@@ -4649,7 +4667,7 @@ const items = [
     ),
     usage: (v) => `import ElasticLetters from './ElasticLetters';
 
-<div style={{ background: '#d5fa57', color: '#191e06', padding: '4rem 1rem', textAlign: 'center' }}>
+<div style={{ background: '#0B0B0C', color: '#F4F4F5', padding: '4rem 1rem', textAlign: 'center' }}>
   <div style={{
     fontSize: 'clamp(2rem, 16vw, 6.5rem)', letterSpacing: '-.08em',
     fontWeight: 700, transform: 'skew(-9deg) rotate(-7deg)',
@@ -4660,7 +4678,7 @@ const items = [
 </div>`,
   },
   'tactile-keys': {
-    defaults: { keys: [{ label: '⌘', code: 'Meta', aria: 'Command' }, 'K', { label: '↵', code: 'Enter', aria: 'Enter', color: '#ff5925', textColor: '#fff' }], size: 84, depth: 13, gap: 8, color: '#f9f8f6', textColor: '#222224', keyboard: true },
+    defaults: { keys: [{ label: '⌘', code: 'Meta', aria: 'Command' }, 'K', { label: '↵', code: 'Enter', aria: 'Enter', color: '#ff5a1f', textColor: '#101011' }], size: 84, depth: 13, gap: 8, color: '#f4f4f5', textColor: '#222224', keyboard: true },
     controls: [
       { prop: 'size', type: 'range', label: 'Key size (px)', min: 36, max: 120, step: 2 },
       { prop: 'depth', type: 'range', label: 'Depth (px)', min: 2, max: 16, step: 1 },
@@ -4698,14 +4716,14 @@ const items = [
       typeSpeed: 42,
       lineDelay: 420,
       loop: true,
-      accent: SAGE,
+      accent: '#FF5A1F',
     },
     controls: [
       { prop: 'title', type: 'text', label: 'Window title' },
       { prop: 'prompt', type: 'text', label: 'Prompt' },
       { prop: 'typeSpeed', type: 'range', label: 'Ms per letter', min: 10, max: 150, step: 2 },
       { prop: 'lineDelay', type: 'range', label: 'Ms between lines', min: 80, max: 1500, step: 20 },
-      { prop: 'accent', type: 'color', label: 'Accent' },
+      { prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },
       { prop: 'loop', type: 'toggle', label: 'Loop' },
     ],
     props: [
@@ -4715,7 +4733,7 @@ const items = [
       ['typeSpeed', 'number', '42', 'Ms per letter while typing.'],
       ['lineDelay', 'number', '420', 'Ms between lines.'],
       ['loop', 'boolean', 'true', 'Start over after the last line.'],
-      ['accent', 'string', "'#B3C7A6'", 'Prompt and success colour.'],
+      ['accent', 'string', "'#FF5A1F'", 'Prompt and success colour.'],
       common,
     ],
     fullBleed: true,
@@ -4736,7 +4754,7 @@ ${v.lines.map((l: string) => `    ${JSON.stringify(l)},`).join('\n')}
   },
   'tile-trail': {
     fullBleed: true,
-    defaults: { color: SAGE, cellSize: 32, gap: 3, duration: 900, brush: 1, grid: true },
+    defaults: { color: '#FF5A1F', cellSize: 32, gap: 3, duration: 900, brush: 1, grid: true },
     controls: [
       { prop: 'color', type: 'color', label: 'Tile colour' },
       { prop: 'cellSize', type: 'range', label: 'Tile size (px)', min: 12, max: 80, step: 2 },
@@ -4810,8 +4828,10 @@ export const allComponents: RegistryItem[] = meta.items.map((m) => {
   if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
   return {
     ...m, ...def,
-    defaults: { ...def.defaults, decoration: 'default' },
-    controls: [...def.controls, { prop: 'decoration', type: 'select', label: 'Gradients', options: ['default', 'none'] }],
+    defaults: { ...def.defaults, decoration: 'none' },
+    controls: def.controls.some((c) => c.prop === 'decoration')
+      ? def.controls
+      : [...def.controls, { prop: 'decoration', type: 'select', label: 'Gradients', options: ['default', 'none'] }],
     props: [...def.props, palette, ['decoration', "'default' | 'none'", "'default'", 'Hide decorative background gradients with none.']],
   };
 });

@@ -40,8 +40,8 @@ const collection = [
   },
 ];
 export default function DrumStrip({
-  theme = 'light',
-  accent = '#599f70',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Pacific roll',
   bend = 24,
   size = 100,
@@ -156,6 +156,7 @@ export default function DrumStrip({
   if (!count) return null;
   return (
     <section
+      data-mech="drum-strip"
       ref={root}
       className={'drum-strip ' + className}
       data-theme={theme}
@@ -279,9 +280,7 @@ export default function DrumStrip({
                 type="button"
                 aria-label={'Show ' + item.title}
                 aria-pressed={i === active}
-                onClick={() =>
-                  step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))
-                }
+                onClick={() => step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))}
               >
                 {item.src ? <img alt="" src={item.src} /> : i + 1}
               </button>

@@ -86,9 +86,9 @@ export default function BookingWidget({
   buttonLabel = 'Book appointment',
   onBook,
   locale = 'en-US',
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#65dac5',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   mode = 'arc',
   secondary = '#ffb37a',
   ticks = 72,
@@ -380,12 +380,12 @@ export default function BookingWidget({
   if (!s) return null;
 
   return (
-    <section
+    <section data-mech="booking-widget"
       className={`booking-widget ${className}`}
       data-theme={theme}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--cg-decoration': decoration === 'none' ? 'none' : undefined,
           '--bk-accent': `var(--cg-accent, ${accent})`,
         } as CSSProperties
@@ -394,12 +394,12 @@ export default function BookingWidget({
       <div className="booking-widget__inner">
         <div className="booking-widget__intro">
           {eyebrow && (
-            <span style={{ fontFamily: 'var(--cg-font-body, system-ui)' }} className="booking-widget__eyebrow">
+            <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="booking-widget__eyebrow">
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui))' }}
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
             className="booking-widget__title"
           >
             {title}
@@ -408,8 +408,8 @@ export default function BookingWidget({
 
           <div className="booking-widget__services" role="radiogroup" aria-label="Service">
             {services.map((sv, i) => (
-              <button
-                style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+              <button data-m="key"
+                style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 key={sv.name}
                 type="button"
                 role="radio"
@@ -456,7 +456,7 @@ export default function BookingWidget({
         </figure>
         <div className="booking-widget__card">
           {status === 'done' && picked && time ? (
-            <div className="booking-widget__done" role="status">
+            <div data-m="flap" className="booking-widget__done" role="status">
               <svg className="booking-widget__done-icon" viewBox="0 0 52 52" aria-hidden="true">
                 <circle cx="26" cy="26" r="24" />
                 <path d="M15 27l7 7 15-15" />
@@ -480,8 +480,8 @@ export default function BookingWidget({
                   </div>
                 )}
               </dl>
-              <button
-                style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+              <button data-m="key"
+                style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 type="button"
                 className="booking-widget__ghost"
                 onClick={reset}
@@ -492,8 +492,8 @@ export default function BookingWidget({
           ) : (
             <>
               <div className="booking-widget__month">
-                <button
-                  style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+                <button data-m="key"
+                  style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   className="booking-widget__arrow"
                   aria-label="Previous month"
@@ -505,8 +505,8 @@ export default function BookingWidget({
                 <p className="booking-widget__month-label" aria-live="polite">
                   {monthLabel}
                 </p>
-                <button
-                  style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+                <button data-m="key"
+                  style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   className="booking-widget__arrow"
                   aria-label="Next month"
@@ -518,7 +518,7 @@ export default function BookingWidget({
               </div>
 
               <div
-                style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+                style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 className="booking-widget__weekdays"
                 aria-hidden="true"
               >
@@ -529,8 +529,8 @@ export default function BookingWidget({
               <div className="booking-widget__days" key={`${view.y}-${view.m}`}>
                 {cells.map((c, i) =>
                   c && c.inMonth ? (
-                    <button
-                      style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+                    <button data-m="key"
+                      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                       key={c.key}
                       type="button"
                       className="booking-widget__day"
@@ -564,11 +564,11 @@ export default function BookingWidget({
                       {times.map((t, i) => {
                         const taken = isTaken(picked, t);
                         return (
-                          <button
+                          <button data-m="key"
                             key={t}
                             type="button"
                             className="booking-widget__slot"
-                            style={{ fontFamily: 'var(--cg-font-body, system-ui)', '--bk-i': i } as CSSProperties}
+                            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--bk-i': i } as CSSProperties}
                             disabled={locked || taken}
                             onFocus={() => setFocusSlot(i)}
                             onBlur={() => setFocusSlot(-1)}
@@ -603,7 +603,7 @@ export default function BookingWidget({
                   )}
                 </p>
                 <button
-                  style={{ fontFamily: 'var(--cg-font-body, system-ui)' }}
+                  style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   className="booking-widget__book"
                   disabled={locked || !picked || !time || isTaken(picked, time)}

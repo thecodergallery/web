@@ -18,15 +18,15 @@ export interface ShinyTextProps {
 export default function ShinyText({
   text = 'Shiny text',
   speed = 3,
-  baseColor = '#8A93A0',
+  baseColor = '#8A8A93',
   shineColor = '#FFFFFF',
   disabled = false,
   className = '',
 }: ShinyTextProps) {
   return (
-    <span
+    <span data-mech="shiny-text"
       className={`shiny-text ${disabled ? 'is-disabled' : ''} ${className}`}
-      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--shiny-speed': `${speed}s`, '--shiny-base': `var(--cg-fg, ${baseColor})`, '--shiny-shine': `var(--cg-accent, ${shineColor})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--shiny-speed': `${speed}s`, '--shiny-base': `var(--cg-fg, ${baseColor})`, '--shiny-shine': `var(--cg-accent, ${shineColor})` } as CSSProperties}
     >
       {text}
     </span>

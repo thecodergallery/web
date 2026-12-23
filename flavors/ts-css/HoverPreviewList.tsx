@@ -86,8 +86,8 @@ export default function HoverPreviewList({
   emptyText = 'No projects to show yet.',
   onSelect,
   theme = 'dark',
-  accent = '#CDF24B',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: HoverPreviewListProps) {
   const [active, setActive] = useState(-1);
@@ -278,7 +278,7 @@ export default function HoverPreviewList({
   const total = items.length;
 
   return (
-    <section
+    <section data-mech="hover-preview-list"
       ref={rootRef}
       className={'cg-hpl ' + className}
       data-theme={theme}
@@ -296,7 +296,7 @@ export default function HoverPreviewList({
           {items.map((item, i) => {
             const inner = (
               <>
-                <span className="cg-hpl__num" aria-hidden="true">
+                <span data-m="cap" className="cg-hpl__num" aria-hidden="true">
                   {pad(i + 1, total)}
                 </span>
                 <span className="cg-hpl__title" data-title="">
@@ -314,11 +314,11 @@ export default function HoverPreviewList({
             return (
               <li key={i} className="cg-hpl__item">
                 {item.href ? (
-                  <a className="cg-hpl__row" href={item.href} data-i={i} onClick={() => onSelect?.(item, i)}>
+                  <a data-m="row" className="cg-hpl__row" href={item.href} data-i={i} onClick={() => onSelect?.(item, i)}>
                     {inner}
                   </a>
                 ) : (
-                  <button type="button" className="cg-hpl__row" data-i={i} onClick={() => onSelect?.(item, i)}>
+                  <button data-m="row" type="button" className="cg-hpl__row" data-i={i} onClick={() => onSelect?.(item, i)}>
                     {inner}
                   </button>
                 )}
@@ -330,7 +330,7 @@ export default function HoverPreviewList({
         <p className="cg-hpl__empty">{emptyText}</p>
       )}
       <div ref={previewRef} className="cg-hpl__preview" aria-hidden="true">
-        <div className="cg-hpl__card">
+        <div data-m="drop" className="cg-hpl__card">
           {current &&
             (current.image ? (
               <img key={active} className="cg-hpl__pimg" src={current.image} alt="" decoding="async" />

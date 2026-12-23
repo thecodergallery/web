@@ -54,8 +54,8 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#B398FF',
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }) {
@@ -69,16 +69,23 @@ export default function OrbitHero({
 
   return (
     <section
+      data-mech="orbit-hero"
       className={`orbit-hero ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--oh-accent': `var(--cg-accent, ${accent})`,
+        '--oh-h': height,
+        '--oh-turn': `${Math.max(4, duration)}s`,
+      }}
     >
       <div className="orbit-hero__stage" aria-hidden="true">
         {rings.map((ring, ri) => (
           <div key={ri} className="orbit-hero__ring" data-ring={ri} style={{ '--oh-n': ring.length }}>
             {ring.map((it, i) => (
               <div key={i} className="orbit-hero__slot" style={{ '--oh-a': `${(360 / ring.length) * i + ri * 40}deg` }}>
-                <span className="orbit-hero__item">
+                <span data-m="cap" className="orbit-hero__item">
                   {it.icon && ICONS[it.icon] ? (
                     <svg
                       viewBox="0 0 24 24"
@@ -104,11 +111,19 @@ export default function OrbitHero({
       <div className="orbit-hero__inner">
         {eyebrow && (
           <span className="orbit-hero__eyebrow">
-            <i className="orbit-hero__dot" />
+            <i data-m="lamp" className="orbit-hero__dot" />
             {eyebrow}
           </span>
         )}
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="orbit-hero__title">{title}</h1>
+        <h1
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
+          className="orbit-hero__title"
+        >
+          {title}
+        </h1>
         {text && <p className="orbit-hero__text">{text}</p>}
         {(primaryLabel || secondaryLabel) && (
           <div className="orbit-hero__actions">
@@ -118,7 +133,7 @@ export default function OrbitHero({
               </a>
             )}
             {secondaryLabel && (
-              <a className="orbit-hero__btn orbit-hero__btn--ghost" href={secondaryHref}>
+              <a data-m="key" className="orbit-hero__btn orbit-hero__btn--ghost" href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}

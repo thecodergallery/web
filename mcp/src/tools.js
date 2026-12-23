@@ -20,17 +20,17 @@ const flavorSchema = z
 
 // Shared theming: every component reads these custom properties, so a page sets them once.
 const THEME_ROOT = `:root {
-  --cg-bg: #0c0b0e;        /* page and section background */
-  --cg-fg: #f7f4ef;        /* main text */
-  --cg-muted: #bcb8c1;     /* secondary text */
-  --cg-card: #19181d;      /* cards and panels */
-  --cg-card-fg: #f7f4ef;   /* optional: text on cards (falls back to --cg-fg) */
-  --cg-border: #343139;    /* lines and borders */
-  --cg-accent: #cec2f7;    /* buttons, highlights, canvas effects (six-digit hex) */
-  --cg-ink: #121210;       /* optional: dark text on accent fills and light panels */
-  --cg-paper: #f2eee6;     /* optional: light text on ink fills */
-  --cg-font-display: "Instrument Serif", Georgia, serif; /* headings, big numbers, wordmarks */
-  --cg-font-body: "Inter", Arial, sans-serif;            /* everything else */
+  --cg-bg: #0b0b0c;        /* page and section background */
+  --cg-fg: #f4f4f5;        /* main text */
+  --cg-muted: #a3a3ab;     /* secondary text */
+  --cg-card: #232328;      /* cards and panels */
+  --cg-card-fg: #f4f4f5;   /* optional: text on cards (falls back to --cg-fg) */
+  --cg-border: #2f2f35;    /* lines and borders */
+  --cg-accent: #ff5a1f;    /* buttons, highlights, canvas effects. The four palettes: #ff5a1f orange, #2f54ff blue, #ffc400 yellow, #1fc46b green. Text on it picks black or white by itself */
+  --cg-ink: #101011;       /* optional: dark text on accent fills and light panels */
+  --cg-paper: #f4f4f5;     /* optional: light text on ink fills */
+  --cg-font-display: "Geist", ui-sans-serif, sans-serif; /* headings, big numbers, wordmarks */
+  --cg-font-body: "Geist", ui-sans-serif, sans-serif;            /* everything else */
 }`;
 
 const THEMING = `# Theming a CoderGallery page

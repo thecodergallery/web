@@ -76,7 +76,7 @@ function draw(ctx, pitch, yaw, roll, count, color) {
   }
 }
 
-export default function KineticKnot({ color = '#103CFF', folds = 216, speed = 1, interactive = true, className = '' }) {
+export default function KineticKnot({ color = '#FF5A1F', folds = 216, speed = 1, interactive = true, className = '' }) {
   const ref = useRef(null);
   const pose = useRef({ pitch: 0.32, yaw: -0.09, time: 0 });
   useEffect(() => {
@@ -176,7 +176,7 @@ export default function KineticKnot({ color = '#103CFF', folds = 216, speed = 1,
       aria-label={interactive ? 'Trefoil knot. Drag or use the arrow keys to rotate.' : 'Trefoil knot'}
       tabIndex={interactive ? 0 : undefined}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         width: '100%',
         height: '100%',
         display: 'block',

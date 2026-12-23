@@ -30,7 +30,7 @@ export default function LogoMarquee({
   rows = 2,
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const half = Math.ceil(logos.length / 2);
@@ -38,31 +38,67 @@ export default function LogoMarquee({
 
   return (
     <section
+      data-mech="logo-marquee"
       className={`logo-marquee ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--lm-accent': `var(--cg-accent, ${accent})`,
+        '--lm-speed': `${speed}s`,
+      }}
     >
       <div className="logo-marquee__inner">
         {(eyebrow || title) && (
           <header className="logo-marquee__head">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="logo-marquee__eyebrow">{eyebrow}</span>}
-            {title && <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="logo-marquee__title">{title}</h2>}
+            {eyebrow && (
+              <span
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                className="logo-marquee__eyebrow"
+              >
+                {eyebrow}
+              </span>
+            )}
+            {title && (
+              <h2
+                style={{
+                  fontFamily:
+                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                }}
+                className="logo-marquee__title"
+              >
+                {title}
+              </h2>
+            )}
           </header>
         )}
         <div className="logo-marquee__rows">
           {lines.map((line, r) => (
-            <div key={r} className="logo-marquee__row" data-reverse={r % 2 === 1 || undefined}>
+            <div data-m="belt" key={r} className="logo-marquee__row" data-reverse={r % 2 === 1 || undefined}>
               <ul className="logo-marquee__track">
                 {[0, 1].map((copy) =>
                   line.map((name, i) => (
-                    <li style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <li
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
                       key={`${copy}-${i}`}
                       className="logo-marquee__logo"
                       data-look={(i + r * 3) % 6}
                       aria-hidden={copy === 1 || undefined}
                     >
                       {showMarks && <span className="logo-marquee__mark" />}
-                      <span className="logo-marquee__name" style={{fontFamily: fontFamily || 'var(--cg-font-display, var(--cg-font-body, revert-layer))'}}>{name}</span>
+                      <span
+                        className="logo-marquee__name"
+                        style={{
+                          fontFamily:
+                            fontFamily ||
+                            'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                        }}
+                      >
+                        {name}
+                      </span>
                     </li>
                   )),
                 )}

@@ -8,30 +8,30 @@
   --card-pad: 22px;
   padding: var(--card-pad);
   text-align: left;
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
-  --card-accent: var(--cg-accent, #6e8bff);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
+  --card-accent: var(--cg-accent, #ff5a1f);
   color: var(--card-fg);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: var(--card-shadow);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cg-card[data-theme='dark'] {
-  --card-bg: var(--cg-card, #14161b);
-  --card-fg: var(--cg-card-fg, var(--cg-fg, #f2f1ee));
-  --card-muted: var(--cg-muted, #9b9a95);
-  --card-border: var(--cg-border, #2a2b31);
-  --card-shadow: 0 24px 60px -32px rgb(0 0 0 / 0.7);
+  --card-bg: var(--cg-card, #232328);
+  --card-fg: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --card-muted: var(--cg-muted, #a3a3ab);
+  --card-border: var(--cg-border, #2f2f35);
+  --card-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 
 .cg-card[data-theme='light'] {
   --card-bg: var(--cg-card, #ffffff);
-  --card-fg: var(--cg-card-fg, var(--cg-fg, #17171a));
-  --card-muted: var(--cg-muted, #605e58);
-  --card-border: var(--cg-border, #e4e2dc);
-  --card-shadow: 0 24px 60px -36px rgb(30 24 16 / 0.35);
+  --card-fg: var(--cg-card-fg, var(--cg-fg, #101011));
+  --card-muted: var(--cg-muted, #57575c);
+  --card-border: var(--cg-border, #d2d2d1);
+  --card-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 
 .cg-card:has(.cg-card__link:hover) {
@@ -166,5 +166,37 @@
 @media (forced-colors: active) {
   .cg-card[data-variant='default'] {
     border-color: CanvasText;
+  }
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='card'] {
+  --m-a: var(--card-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='card'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+[data-mech='card'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

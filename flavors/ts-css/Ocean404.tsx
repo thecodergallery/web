@@ -16,7 +16,7 @@ export interface Ocean404Props {
 }
 export default function Ocean404({
   theme = 'dark',
-  accent = '#5ad7ff',
+  accent = '#FF5A1F',
   title = 'Lost at sea.',
   message = '',
   button = 'Back to home',

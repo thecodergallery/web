@@ -1,13 +1,79 @@
 import { useSyncExternalStore, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 
-const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #121210);--gh-fg:var(--cg-fg, #ece8df);--gh-muted:var(--cg-muted, rgba(236,232,223,.64));--gh-line:var(--cg-border, rgba(236,232,223,.16));--gh-field:#1b1b18;--gh-glyph:var(--gh-accent)}
-[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #ffe5f2);--gh-fg:var(--cg-fg, #430d37);--gh-muted:var(--cg-muted, rgba(18,18,16,.64));--gh-line:var(--cg-border, rgba(18,18,16,.16));--gh-field:#fff;--gh-glyph:var(--cg-ink, #121210)}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='glyph-hero'] {
+  --m-a: var(--gh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='glyph-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #0b0b0c);--gh-fg:var(--cg-fg, #f4f4f5);--gh-muted:var(--cg-muted, #a3a3ab);--gh-line:var(--cg-border, #2f2f35);--gh-field:#1b1b1f;--gh-glyph:var(--gh-accent)}
+[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #f0f0ef);--gh-fg:var(--cg-fg, #101011);--gh-muted:var(--cg-muted, #57575c);--gh-line:var(--cg-border, #d2d2d1);--gh-field:#fff;--gh-glyph:var(--cg-ink, #101011)}
 @container (max-width:479px){[data-gh-form]{flex-direction:column;border-radius:22px}[data-gh-form] input{height:46px}}
 [data-gh-done]{animation:glyph-hero-in .4s ease both}
 @keyframes glyph-hero-in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){[data-gh-done]{animation:none}}
 [data-glyph-hero][data-theme='light'] {--gh-glyph: #B40065; background-image: var(--cg-decoration, radial-gradient(ellipse at center,#fff9f8,transparent 70%));}
-[data-glyph-hero] h1 {font-family: Georgia,serif; font-style: italic; font-weight: 500; letter-spacing: -.065em;}`;
+[data-glyph-hero] h1 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 500; letter-spacing: -.065em;}`;
 
 /**
  * GlyphHero — a full hero section over a living field of ASCII glyphs.
@@ -57,9 +123,9 @@ export default function GlyphHero({
   chars = ' .:-+*#%@', // light to dense
   cellSize = 14, // px per glyph
   speed = 1,
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FF78B3',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }: GlyphHeroProps) {
@@ -115,7 +181,7 @@ export default function GlyphHero({
     let w = 0;
     let h = 0;
     let dpr = 1;
-    let colour = '#ece8df';
+    let colour = '#f4f4f5';
     // every glyph is drawn once into a strip, then copied: far faster than text per cell
     const atlas = document.createElement('canvas');
     const actx = atlas.getContext('2d');
@@ -130,7 +196,7 @@ export default function GlyphHero({
     let last = 0;
 
     const readColour = () => {
-      colour = getComputedStyle(wrap).getPropertyValue('--gh-glyph').trim() || '#ece8df';
+      colour = getComputedStyle(wrap).getPropertyValue('--gh-glyph').trim() || '#f4f4f5';
     };
 
     const draw = () => {
@@ -298,33 +364,33 @@ export default function GlyphHero({
   };
 
   return (
-    <section
+    <section data-mech="glyph-hero"
       ref={wrapRef}
       data-glyph-hero="" className={`relative isolate flex min-h-[var(--gh-h,100svh)] items-center overflow-hidden bg-[var(--gh-bg)] text-[color:var(--gh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
     >
       <style>{STYLES}</style>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
       <div className="mx-auto flex w-full max-w-[860px] flex-col items-center px-[clamp(20px,6cqi,48px)] py-[clamp(64px,10cqi,128px)] text-center">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-[color:var(--gh-line)] bg-[var(--gh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--gh-muted)]">
-            <i className="h-2 w-2 rounded-full bg-[var(--gh-accent)]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--gh-line)] bg-[var(--gh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--gh-muted)]">
+            <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--gh-accent)]" aria-hidden="true" />
             {eyebrow}
           </span>
         )}
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-[26px] text-[clamp(2.75rem,8.4cqi,6rem)] font-semibold leading-[0.96] tracking-[-0.045em] [text-wrap:balance]">{title}</h1>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-[26px] text-[clamp(2.75rem,8.4cqi,6rem)] font-semibold leading-[0.96] tracking-[-0.045em] [text-wrap:balance]">{title}</h1>
         {text && <p className="mb-0 mt-6 max-w-[32em] text-[clamp(1rem,1.7cqi,1.1875rem)] leading-[1.55] text-[color:var(--gh-muted)] [text-wrap:balance]">{text}</p>}
         {sent ? (
-          <p data-gh-done className="mb-0 mt-9 inline-flex items-center gap-3 rounded-full bg-[var(--gh-field)] px-[22px] py-3.5 text-[15px]" role="status">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--gh-accent)] text-[13px] text-[var(--cg-ink,#121210)]" aria-hidden="true">
+          <p data-m="flap" data-gh-done className="mb-0 mt-9 inline-flex items-center gap-3 rounded-[10px] bg-[var(--gh-field)] px-[22px] py-3.5 text-[15px]" role="status">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-[var(--gh-accent)] text-[13px] text-[color:var(--cg-on-accent,oklch(from_var(--gh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]" aria-hidden="true">
               ✓
             </span>
             {successText}
           </p>
         ) : (
-          <form data-gh-form className="mt-9 flex w-full max-w-[460px] gap-1.5 rounded-full border border-[color:var(--gh-line)] bg-[var(--gh-field)] p-1.5 transition-colors duration-200 focus-within:outline-2 focus-within:outline-solid focus-within:outline-offset-2 focus-within:outline-[color:var(--cg-focus,var(--gh-fg))]" onSubmit={submit}>
-            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <form data-gh-form className="mt-9 flex w-full max-w-[460px] gap-1.5 rounded-[10px] border border-[color:var(--gh-line)] bg-[var(--gh-field)] p-1.5 transition-colors duration-200 focus-within:outline-2 focus-within:outline-solid focus-within:outline-offset-2 focus-within:outline-[color:var(--cg-focus,var(--gh-fg))]" onSubmit={submit}>
+            <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="min-w-0 flex-1 border-0 bg-transparent px-4 text-[15px] text-[color:inherit] [outline:2px_solid_transparent] placeholder:text-[color:var(--gh-muted)]"
               type="email"
               required
@@ -334,14 +400,14 @@ export default function GlyphHero({
               aria-label="Email address"
               autoComplete="email"
             />
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="h-[46px] flex-none cursor-pointer rounded-full border-0 bg-[var(--gh-fg)] px-[22px] text-[15px] font-medium text-[color:var(--gh-bg)] transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--gh-accent)] hover:text-[var(--cg-ink,#121210)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cg-focus,var(--gh-fg))]" type="submit">
+            <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="h-[46px] flex-none cursor-pointer rounded-[10px] border-0 px-[22px] text-[15px] font-medium transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cg-focus,var(--gh-fg))] bg-[var(--gh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--gh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--gh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--gh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--gh-accent),#000_48%)] active:[translate:0_3px]" type="submit">
               {buttonLabel}
             </button>
           </form>
         )}
         {note && !sent && <p className="mb-0 mt-4 text-[13px] text-[color:var(--gh-muted)]">{note}</p>}
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }
 

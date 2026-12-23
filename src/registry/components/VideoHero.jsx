@@ -1,6 +1,52 @@
 import { useEffect, useRef, useState } from 'react';
 import './VideoHero.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * VideoHero — a full-height hero over a muted, looping background video.
  * The headline rises in word by word, a row of facts sits along the bottom,
@@ -36,8 +82,8 @@ export default function VideoHero({
   ],
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#E8A13A',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const videoRef = useRef(null);
@@ -50,7 +96,7 @@ export default function VideoHero({
   const image = images[slide % (count || 1)];
   useEffect(() => {
     if (count < 2 || !slideshow || paused || film) return;
-    const timer = setInterval(() => setSlide(i => (i + 1) % count), Math.max(1, interval));
+    const timer = setInterval(() => setSlide((i) => (i + 1) % count), Math.max(1, interval));
     return () => clearInterval(timer);
   }, [count, slideshow, interval, paused, film]);
 
@@ -104,15 +150,28 @@ export default function VideoHero({
 
   return (
     <section
+      data-mech="video-hero"
       className={`video-hero ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--vh-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--vh-accent': `var(--cg-accent, ${accent})`,
+        minHeight: height,
+      }}
     >
       <div className="video-hero__media" aria-hidden="true">
         {count ? (
-          <img className="video-hero__video" fetchPriority={priority ? 'high' : undefined} loading={priority ? 'eager' : undefined} decoding="async" src={typeof image === 'string' ? image : image.src}
-            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }} alt="" />
+          <img
+            className="video-hero__video"
+            fetchPriority={priority ? 'high' : undefined}
+            loading={priority ? 'eager' : undefined}
+            decoding="async"
+            src={typeof image === 'string' ? image : image.src}
+            style={{ objectPosition: typeof image === 'string' ? undefined : image.focus }}
+            alt=""
+          />
         ) : src ? (
           <video
             ref={videoRef}
@@ -125,7 +184,7 @@ export default function VideoHero({
             playsInline
           />
         ) : (
-          <div className="video-hero__scene" style={{display: 'var(--cg-decoration, block)'}}>
+          <div className="video-hero__scene" style={{ display: 'var(--cg-decoration, block)' }}>
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />
             <span className="video-hero__blob" />
@@ -138,10 +197,34 @@ export default function VideoHero({
 
       <div className="video-hero__inner">
         <div className="video-hero__copy">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="video-hero__eyebrow">{eyebrow}</span>}
-          <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__title" aria-label={title}>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="video-hero__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h1
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="video-hero__title"
+            aria-label={title}
+          >
             {words.map((w, i) => (
-              <span key={i} className="video-hero__word" aria-hidden="true" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', '--vh-i': i, color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined }}>
+              <span
+                key={i}
+                className="video-hero__word"
+                aria-hidden="true"
+                style={{
+                  fontFamily:
+                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                  '--vh-i': i,
+                  color: highlightWords.includes(w) ? 'var(--vh-accent)' : undefined,
+                }}
+              >
                 {w}
               </span>
             ))}
@@ -155,12 +238,20 @@ export default function VideoHero({
               </a>
             )}
             {secondaryLabel && (
-              <a className="video-hero__secondary" href={secondaryHref}>
+              <a data-m="key" className="video-hero__secondary" href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}
             {showControls && full && filmLabel && (
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="video-hero__film" onClick={() => setFilm(true)}>
+              <button
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                type="button"
+                className="video-hero__film"
+                onClick={() => setFilm(true)}
+              >
                 <span className="video-hero__film-icon" aria-hidden="true">
                   <svg className="video-hero__play" viewBox="0 0 24 24">
                     <path d="M8 5.5v13l11-6.5z" />
@@ -178,34 +269,44 @@ export default function VideoHero({
               {stats.map((s, i) => (
                 <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i }}>
                   <dt className="video-hero__stat-label">{s.label}</dt>
-                  <dd style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="video-hero__stat-value">{s.value}</dd>
+                  <dd
+                    style={{
+                      fontFamily:
+                        'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                    }}
+                    className="video-hero__stat-value"
+                  >
+                    <MechDrum text={String(s.value)} />
+                  </dd>
                 </div>
               ))}
             </dl>
           )}
           {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-            type="button"
-            className="video-hero__toggle"
-            onClick={toggle}
-            aria-label={paused ? 'Play background' : 'Pause background'}
-          >
-            <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
-              <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
-              <circle
-                ref={ringRef}
-                className="video-hero__ring-fill"
-                data-scene={!!count || !src || undefined}
-                cx="24"
-                cy="24"
-                r="22"
-                pathLength={1}
-              />
-            </svg>
-            <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
-            </svg>
-          </button>
+            <button
+              data-m="key"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              type="button"
+              className="video-hero__toggle"
+              onClick={toggle}
+              aria-label={paused ? 'Play background' : 'Pause background'}
+            >
+              <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
+                <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
+                <circle
+                  ref={ringRef}
+                  className="video-hero__ring-fill"
+                  data-scene={!!count || !src || undefined}
+                  cx="24"
+                  cy="24"
+                  r="22"
+                  pathLength={1}
+                />
+              </svg>
+              <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
+              </svg>
+            </button>
           )}
         </div>
       </div>
@@ -228,7 +329,9 @@ export default function VideoHero({
             playsInline
             onClick={(e) => e.stopPropagation()}
           />
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button
+            data-m="key"
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             type="button"
             className="video-hero__close"
             onClick={() => setFilm(false)}

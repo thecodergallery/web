@@ -20,9 +20,9 @@ export default function GlyphHero({
   chars = ' .:-+*#%@', // light to dense
   cellSize = 14, // px per glyph
   speed = 1,
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FF78B3',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }) {
@@ -61,7 +61,11 @@ export default function GlyphHero({
       const u = ease(x - xi);
       const v = ease(y - yi);
       const q = ease(z - zi);
-      const a = mix(mix(hash(xi, yi, zi), hash(xi + 1, yi, zi), u), mix(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), u), v);
+      const a = mix(
+        mix(hash(xi, yi, zi), hash(xi + 1, yi, zi), u),
+        mix(hash(xi, yi + 1, zi), hash(xi + 1, yi + 1, zi), u),
+        v,
+      );
       const b = mix(
         mix(hash(xi, yi, zi + 1), hash(xi + 1, yi, zi + 1), u),
         mix(hash(xi, yi + 1, zi + 1), hash(xi + 1, yi + 1, zi + 1), u),
@@ -77,7 +81,7 @@ export default function GlyphHero({
     let w = 0;
     let h = 0;
     let dpr = 1;
-    let colour = '#ece8df';
+    let colour = '#f4f4f5';
     // every glyph is drawn once into a strip, then copied: far faster than text per cell
     const atlas = document.createElement('canvas');
     const actx = atlas.getContext('2d');
@@ -91,7 +95,7 @@ export default function GlyphHero({
     let last = 0;
 
     const readColour = () => {
-      colour = getComputedStyle(wrap).getPropertyValue('--gh-glyph').trim() || '#ece8df';
+      colour = getComputedStyle(wrap).getPropertyValue('--gh-glyph').trim() || '#f4f4f5';
     };
 
     const draw = () => {
@@ -149,7 +153,17 @@ export default function GlyphHero({
           const k = Math.min(top, Math.round(Math.min(1, v) * top));
           if (k === 0 || set[k] === ' ') continue;
           ctx.globalAlpha = Math.min(0.92, 0.16 + v * 0.66);
-          ctx.drawImage(atlas, k * px, 0, px, px, Math.round((x - cell / 2) * dpr), Math.round((y - cell / 2) * dpr), px, px);
+          ctx.drawImage(
+            atlas,
+            k * px,
+            0,
+            px,
+            px,
+            Math.round((x - cell / 2) * dpr),
+            Math.round((y - cell / 2) * dpr),
+            px,
+            px,
+          );
         }
       }
       ctx.globalAlpha = 1;
@@ -166,7 +180,8 @@ export default function GlyphHero({
       mouse.sx += (mouse.x - mouse.sx) * Math.min(1, k * 1.6);
       mouse.sy += (mouse.y - mouse.sy) * Math.min(1, k * 1.6);
       draw();
-      const settling = Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01 || Math.hypot(mouse.x - mouse.sx, mouse.y - mouse.sy) > 0.5;
+      const settling =
+        Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01 || Math.hypot(mouse.x - mouse.sx, mouse.y - mouse.sy) > 0.5;
       if (!still || waves.length || settling) raf = requestAnimationFrame(tick);
     };
     const start = () => {
@@ -260,23 +275,37 @@ export default function GlyphHero({
 
   return (
     <section
+      data-mech="glyph-hero"
       ref={wrapRef}
       className={`glyph-hero ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--gh-accent': `var(--cg-accent, ${accent})`,
+        '--gh-h': height,
+      }}
     >
       <canvas ref={canvasRef} className="glyph-hero__canvas" aria-hidden="true" />
       <div className="glyph-hero__inner">
         {eyebrow && (
           <span className="glyph-hero__eyebrow">
-            <i className="glyph-hero__dot" aria-hidden="true" />
+            <i data-m="lamp" className="glyph-hero__dot" aria-hidden="true" />
             {eyebrow}
           </span>
         )}
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="glyph-hero__title">{title}</h1>
+        <h1
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
+          className="glyph-hero__title"
+        >
+          {title}
+        </h1>
         {text && <p className="glyph-hero__text">{text}</p>}
         {sent ? (
-          <p className="glyph-hero__done" role="status">
+          <p data-m="flap" className="glyph-hero__done" role="status">
             <span className="glyph-hero__tick" aria-hidden="true">
               ✓
             </span>
@@ -284,7 +313,9 @@ export default function GlyphHero({
           </p>
         ) : (
           <form className="glyph-hero__form" onSubmit={submit}>
-            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <input
+              data-m="well"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="glyph-hero__input"
               type="email"
               required
@@ -294,7 +325,11 @@ export default function GlyphHero({
               aria-label="Email address"
               autoComplete="email"
             />
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="glyph-hero__btn" type="submit">
+            <button
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="glyph-hero__btn"
+              type="submit"
+            >
               {buttonLabel}
             </button>
           </form>

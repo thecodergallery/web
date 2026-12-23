@@ -30,8 +30,8 @@ export default function NotFoundPage({
   linksLabel = 'Popular pages',
   height = '100svh',
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FF9BC0',
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const rootRef = useRef(null);
@@ -58,17 +58,33 @@ export default function NotFoundPage({
 
   return (
     <section
+      data-mech="not-found-page"
       ref={rootRef}
       className={`not-found-page ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--nf-accent': `var(--cg-accent, ${accent})`, minHeight: height }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
+        '--nf-accent': `var(--cg-accent, ${accent})`,
+        minHeight: height,
+      }}
       onPointerMove={lean}
       onPointerLeave={rest}
     >
       <div className="not-found-page__inner">
         <p className="not-found-page__code">
-          <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{`Error ${code}`}</span>
-          <span className="not-found-page__digit" aria-hidden="true">
+          <span
+            style={{
+              position: 'absolute',
+              width: 1,
+              height: 1,
+              padding: 0,
+              overflow: 'hidden',
+              clipPath: 'inset(50%)',
+              whiteSpace: 'nowrap',
+            }}
+          >{`Error ${code}`}</span>
+          <span data-m="seam" className="not-found-page__digit" aria-hidden="true">
             {a}
           </span>
           <span className="not-found-page__zero" aria-hidden="true">
@@ -80,12 +96,20 @@ export default function NotFoundPage({
               </g>
             </svg>
           </span>
-          <span className="not-found-page__digit" data-last="" aria-hidden="true">
+          <span data-m="seam" className="not-found-page__digit" data-last="" aria-hidden="true">
             {b}
           </span>
         </p>
 
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="not-found-page__title">{title}</h1>
+        <h1
+          style={{
+            fontFamily:
+              'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          }}
+          className="not-found-page__title"
+        >
+          {title}
+        </h1>
         {text && <p className="not-found-page__text">{text}</p>}
 
         {search && (
@@ -93,14 +117,21 @@ export default function NotFoundPage({
             <svg className="not-found-page__search-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
             </svg>
-            <input style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <input
+              data-m="well"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="not-found-page__input"
               type="search"
               name="q"
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
             />
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="not-found-page__go" type="submit">
+            <button
+              data-m="key"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="not-found-page__go"
+              type="submit"
+            >
               Search
             </button>
           </form>
@@ -114,7 +145,7 @@ export default function NotFoundPage({
             </a>
           )}
           {secondaryLabel && (
-            <a className="not-found-page__secondary" href={secondaryHref}>
+            <a data-m="key" className="not-found-page__secondary" href={secondaryHref}>
               {secondaryLabel}
             </a>
           )}
@@ -122,7 +153,12 @@ export default function NotFoundPage({
 
         {links.length > 0 && (
           <nav className="not-found-page__links" aria-label={linksLabel}>
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="not-found-page__links-label">{linksLabel}</span>
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="not-found-page__links-label"
+            >
+              {linksLabel}
+            </span>
             <ul className="not-found-page__list">
               {links.map((l) => (
                 <li key={l.href}>

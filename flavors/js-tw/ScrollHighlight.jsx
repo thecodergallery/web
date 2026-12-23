@@ -55,7 +55,8 @@ export default function ScrollHighlight({
       ref={ref}
       className={`m-0 ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
         color: 'var(--cg-fg, revert-layer)',
         '--sh-p': 0,
         '--sh-n': words.length,

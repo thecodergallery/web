@@ -1,10 +1,10 @@
 /* Status Board: flat black and white. Healthy days are neutral; only problem days carry a status colour,
    and the accent marks maintenance and small details. */
 .cg-stb {
-  --stb-accent: var(--cg-accent, var(--stb-accent-prop, #2563eb));
+  --stb-accent: var(--cg-accent, var(--stb-accent-prop, #ff5a1f));
   --stb-focus: var(--cg-focus, var(--stb-fg));
-  --stb-display: var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
-  --stb-mono: var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --stb-display: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
+  --stb-mono: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   --stb-c: var(--stb-muted);
   --stb-h: 1;
   position: relative;
@@ -17,17 +17,17 @@
   padding: clamp(20px, 4.5vw, 64px);
   background: var(--stb-bg);
   color: var(--stb-fg);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
 }
 .cg-stb[data-theme='dark'] {
-  --stb-bg: var(--cg-bg, #0a0a0a);
-  --stb-fg: var(--cg-fg, #f5f5f5);
-  --stb-muted: var(--cg-muted, #a3a3a3);
-  --stb-border: var(--cg-border, #262626);
+  --stb-bg: var(--cg-bg, #0b0b0c);
+  --stb-fg: var(--cg-fg, #f4f4f5);
+  --stb-muted: var(--cg-muted, #a3a3ab);
+  --stb-border: var(--cg-border, #2f2f35);
   --stb-raised: #141414;
   --stb-tint: rgb(255 255 255 / 0.04);
-  --stb-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.7);
+  --stb-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
   --stb-ok: #5a5a5a;
   --stb-deg: #d4a72c;
   --stb-part: #e07b39;
@@ -35,13 +35,13 @@
   --stb-maint: var(--stb-accent);
 }
 .cg-stb[data-theme='light'] {
-  --stb-bg: var(--cg-bg, #ffffff);
-  --stb-fg: var(--cg-fg, #0a0a0a);
-  --stb-muted: var(--cg-muted, #525252);
-  --stb-border: var(--cg-border, #e5e5e5);
+  --stb-bg: var(--cg-bg, #f0f0ef);
+  --stb-fg: var(--cg-fg, #101011);
+  --stb-muted: var(--cg-muted, #57575c);
+  --stb-border: var(--cg-border, #d2d2d1);
   --stb-raised: #ffffff;
   --stb-tint: rgb(0 0 0 / 0.035);
-  --stb-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+  --stb-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
   --stb-ok: #b0b0b0;
   --stb-deg: #946800;
   --stb-part: #b35309;
@@ -103,7 +103,7 @@
   border: 1px solid var(--stb-border);
   border-radius: 6px;
   color: var(--stb-muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -134,7 +134,7 @@
   margin-bottom: 32px;
   padding: 16px 18px;
   border: 1px solid var(--stb-border);
-  border-radius: 12px;
+  border-radius: 10px;
 }
 .cg-stb__banner-icon {
   display: grid;
@@ -186,7 +186,7 @@
   gap: 10px;
   margin-bottom: 4px;
   color: var(--stb-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
@@ -236,7 +236,7 @@
   border: 1px solid var(--stb-border);
   border-radius: 6px;
   color: var(--stb-fg);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.25;
 }
@@ -293,7 +293,7 @@
   height: calc(var(--stb-h) * 100%);
   border-radius: 1px;
   background: var(--stb-c);
-  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .cg-stb__strip > span[data-status='maintenance'] {
   background: repeating-linear-gradient(135deg, var(--stb-c) 0 2px, transparent 2px 4px);
@@ -334,7 +334,7 @@
   max-width: min(280px, 100%);
   padding: 10px 12px;
   border: 1px solid var(--stb-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--stb-raised);
   box-shadow: var(--stb-shadow);
   pointer-events: none;
@@ -353,7 +353,7 @@
 }
 .cg-stb__tip-date {
   color: var(--stb-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
@@ -379,7 +379,7 @@
 .cg-stb__help {
   margin: 12px 0 0;
   color: var(--stb-muted);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
 .cg-stb__legend {
@@ -546,5 +546,48 @@
   }
   .cg-stb__inc::before {
     border-color: CanvasText;
+  }
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='status-board'] {
+  --m-a: var(--stb-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='status-board'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

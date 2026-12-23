@@ -1,5 +1,81 @@
 import { type CSSProperties, type ReactNode } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='orbit-hero'] {
+  --m-a: var(--oh-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='orbit-hero'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Lamp: a round light in a ring. */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in oklab, currentColor, transparent 74%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 // 24px line icons, drawn with the current text colour
 const ICONS: Record<string, ReactNode> = {
   doc: <path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" />,
@@ -18,8 +94,8 @@ const ICONS: Record<string, ReactNode> = {
 
 export type OrbitItem = string | { label: string; icon?: string };
 
-const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0c0924);--oh-fg:var(--cg-fg, #ffffff);--oh-muted:var(--cg-muted, rgba(236,232,223,.64));--oh-line:var(--cg-border, rgba(236,232,223,.12));--oh-tile:var(--cg-card, #1c1c19)}
-[data-orbit-hero][data-theme=light]{--oh-bg:var(--cg-bg, #f4f1ea);--oh-fg:var(--cg-fg, #121210);--oh-muted:var(--cg-muted, rgba(18,18,16,.64));--oh-line:var(--cg-border, rgba(18,18,16,.12));--oh-tile:var(--cg-card, #fbfaf6)}
+const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0b0b0c);--oh-fg:var(--cg-fg, #f4f4f5);--oh-muted:var(--cg-muted, #a3a3ab);--oh-line:var(--cg-border, #2f2f35);--oh-tile:var(--cg-card, #232328)}
+[data-orbit-hero][data-theme=light]{--oh-bg:var(--cg-bg, #f0f0ef);--oh-fg:var(--cg-fg, #101011);--oh-muted:var(--cg-muted, #57575c);--oh-line:var(--cg-border, #d2d2d1);--oh-tile:var(--cg-card, #ffffff)}
 [data-oh-stage]{--oh-r0:max(250px,28cqi);--oh-gap:max(86px,11cqi);--oh-tile-size:clamp(42px,4.4cqi,56px)}
 [data-oh-ring]{--oh-r:var(--oh-r0);--oh-spin:var(--oh-turn);width:calc(var(--oh-r) * 2);height:calc(var(--oh-r) * 2);margin:calc(var(--oh-r) * -1) 0 0 calc(var(--oh-r) * -1);animation:orbit-hero-spin var(--oh-spin) linear infinite}
 [data-oh-ring="1"]{--oh-r:calc(var(--oh-r0) + var(--oh-gap));--oh-spin:calc(var(--oh-turn) * 1.5);animation-direction:reverse}
@@ -28,13 +104,13 @@ const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0c0924);--oh-fg:var(--cg
 [data-oh-item]{top:calc(var(--oh-tile-size) / -2);left:calc(var(--oh-tile-size) / -2);width:var(--oh-tile-size);height:var(--oh-tile-size);border-radius:calc(var(--oh-tile-size) * .28);animation:orbit-hero-spin var(--oh-spin) linear infinite reverse;transition:background-color .25s,color .25s,border-color .25s}
 [data-oh-ring="1"] [data-oh-item]{animation-direction:normal}
 [data-oh-item] b{font-size:calc(var(--oh-tile-size) * .36);font-weight:600}
-[data-oh-item]:hover{border-color:var(--oh-accent);background:var(--oh-accent);color:var(--cg-ink, #121210)}
+[data-oh-item]:hover{border-color:var(--oh-accent);background:var(--oh-accent);color: var(--cg-on-accent, oklch(from var(--oh-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
 [data-oh-item]:hover [data-oh-label]{opacity:1;transform:translate(-50%,0)}
 [data-oh-stage]:has([data-oh-item]:hover) :is([data-oh-ring],[data-oh-item]){animation-play-state:paused}
 @keyframes orbit-hero-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){[data-oh-ring],[data-oh-item]{animation:none}}
-[data-orbit-hero][data-theme='dark'] {--oh-tile: var(--cg-card, #272046); --oh-line: var(--cg-border, #ab92ff4a); background-image: var(--cg-decoration, radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%)),var(--cg-decoration, radial-gradient(#bbafff55 1px,transparent 1.4px)); background-size: 100% 100%,39px 39px;}
-[data-orbit-hero] [data-oh-item] {box-shadow: 0 0 28px #8869ff33;}`;
+[data-orbit-hero][data-theme='dark'] {--oh-tile: var(--cg-card, #232328); --oh-line: var(--cg-border, #2f2f35); background-image: var(--cg-decoration, radial-gradient(ellipse at 50% 80%,#492ba3,transparent 67%)),var(--cg-decoration, radial-gradient(#bbafff55 1px,transparent 1.4px)); background-size: 100% 100%,39px 39px;}
+[data-orbit-hero] [data-oh-item] {box-shadow: none;}`;
 
 /**
  * OrbitHero — a centred hero whose headline sits inside three slow rings of
@@ -95,8 +171,8 @@ export default function OrbitHero({
   ],
   duration = 48, // seconds for one turn of the inner ring
   theme = 'dark', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#B398FF',
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }: OrbitHeroProps) {
@@ -108,14 +184,14 @@ export default function OrbitHero({
     rings[r]!.push(typeof it === 'string' ? { label: it } : it);
   }
   const btn =
-    'inline-flex h-[50px] items-center rounded-full border px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--oh-fg))]';
+    'inline-flex h-[50px] items-center rounded-[10px] border px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--oh-fg))]';
 
   return (
-    <section
+    <section data-mech="orbit-hero"
       data-orbit-hero=""
       className={`relative flex min-h-[var(--oh-h,100svh)] items-center overflow-hidden bg-[var(--oh-bg)] text-[color:var(--oh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-oh-stage className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -128,7 +204,7 @@ export default function OrbitHero({
                 className="absolute left-1/2 top-1/2 h-0 w-0"
                 style={{ '--oh-a': `${(360 / ring.length) * i + ri * 40}deg` } as CSSProperties}
               >
-                <span
+                <span data-m="cap"
                   data-oh-item
                   className="pointer-events-auto absolute grid cursor-default place-items-center border border-[color:var(--oh-line)] bg-[var(--oh-tile)] text-[color:var(--oh-fg)]"
                 >
@@ -149,7 +225,7 @@ export default function OrbitHero({
                   )}
                   <span
                     data-oh-label
-                    className="absolute left-1/2 top-[calc(100%+10px)] -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-full bg-[var(--oh-fg)] px-2.5 py-[5px] text-xs font-medium text-[color:var(--oh-bg)] opacity-0 transition-[opacity,transform] duration-200"
+                    className="absolute left-1/2 top-[calc(100%+10px)] -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-[10px] bg-[var(--oh-fg)] px-2.5 py-[5px] text-[13px] font-medium text-[color:var(--oh-bg)] opacity-0 transition-[opacity,transform] duration-200"
                   >
                     {it.label}
                   </span>
@@ -162,12 +238,12 @@ export default function OrbitHero({
 
       <div className="pointer-events-none relative z-[1] mx-auto flex w-full max-w-[720px] flex-col items-center px-6 py-[clamp(64px,9cqi,120px)] text-center [&>*]:pointer-events-auto">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-[color:var(--oh-line)] bg-[var(--oh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--oh-muted)]">
-            <i className="h-2 w-2 rounded-full bg-[var(--oh-accent)]" />
+          <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--oh-line)] bg-[var(--oh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--oh-muted)]">
+            <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--oh-accent)]" />
             {eyebrow}
           </span>
         )}
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mt-[26px] max-w-[13em] text-[clamp(2.4rem,6.4cqi,4.6rem)] font-semibold leading-none tracking-[-0.04em] [text-wrap:balance]">{title}</h1>
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mt-[26px] max-w-[13em] text-[clamp(2.4rem,6.4cqi,4.6rem)] font-semibold leading-none tracking-[-0.04em] [text-wrap:balance]">{title}</h1>
         {text && (
           <p className="mt-[22px] max-w-[32em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] text-[color:var(--oh-muted)] [text-wrap:balance]">{text}</p>
         )}
@@ -175,20 +251,20 @@ export default function OrbitHero({
           <div className="mt-[34px] flex flex-wrap justify-center gap-3">
             {primaryLabel && (
               <a
-                className={`${btn} border-transparent bg-[var(--oh-fg)] text-[color:var(--oh-bg)] hover:bg-[var(--oh-accent)] hover:text-[var(--cg-ink,#121210)]`}
+                className={`${btn} bg-[var(--oh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--oh-accent)_clamp(0,(0.64_-_l)*1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--oh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--oh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--oh-accent),#000_48%)] active:[translate:0_3px]`}
                 href={primaryHref}
               >
                 {primaryLabel}
               </a>
             )}
             {secondaryLabel && (
-              <a className={`${btn} border-[color:var(--oh-line)] bg-[var(--oh-bg)] text-inherit hover:border-[color:var(--oh-fg)]`} href={secondaryHref}>
+              <a data-m="key" className={`${btn} border-[color:var(--oh-line)] bg-[var(--oh-bg)] text-inherit hover:border-[color:var(--oh-fg)]`} href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}
           </div>
         )}
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

@@ -49,7 +49,7 @@ const SPOTS = [
   [0, 1], [1, 1], [3, 1], [4, 1],
   [0, 2], [1, 2], [3, 2], [4, 2],
 ] as const;
-const TONES = ['#D98E6E', '#8FA3B8', '#D9C27A', '#A99BC4', '#9BB8B0', '#C9B8A6'];
+const TONES = ['#c9c9cc', '#a9a9b0', '#e4e4e2', '#8f8f98', '#b7b7bd', '#d6d6d3'];
 const wire = (c: number, r: number) => {
   const x = c * 100 + 50;
   const y = r * 100 + 50;
@@ -81,7 +81,7 @@ export default function IntegrationsGrid({
   linkLabel = 'See all integrations',
   linkHref = '#',
   theme = 'dark', // 'dark' | 'light'
-  accent = '#68CFFF',
+  accent = '#FF5A1F',
   className = '',
 }: IntegrationsGridProps) {
   const list = apps.slice(0, SPOTS.length);
@@ -97,11 +97,11 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section className={`integrations-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="integrations-grid" className={`integrations-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="integrations-grid__inner">
         <header className="integrations-grid__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="integrations-grid__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="integrations-grid__title">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="integrations-grid__eyebrow">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="integrations-grid__title">{title}</h2>
           {text && <p className="integrations-grid__text">{text}</p>}
           {linkLabel && (
             <a className="integrations-grid__link" href={linkHref}>
@@ -125,21 +125,21 @@ export default function IntegrationsGrid({
               })}
             </svg>
 
-            <div className="integrations-grid__hub" style={{ left: '50%', top: '50%' }}>
+            <div data-m="hub" className="integrations-grid__hub" style={{ left: '50%', top: '50%' }}>
               {logo ? <img className="integrations-grid__icon" src={logo} alt={name} /> : <span aria-label={name}>{name.charAt(0)}</span>}
             </div>
 
             {list.map((a, i) => {
               const [c, r] = SPOTS[i]!;
               return (
-                <button
+                <button data-m="key"
                   key={a.name}
                   type="button"
                   className="integrations-grid__tile"
                   data-on={i === active || undefined}
                   aria-pressed={i === active}
                   aria-label={a.category ? `${a.name}, ${a.category}` : a.name}
-                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)', left: `${c * 20 + 10}%`, top: `${(r * 100 + 50) / 3}%`, '--t': a.color ?? TONES[i % TONES.length] } as CSSProperties}
+                  style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', left: `${c * 20 + 10}%`, top: `${(r * 100 + 50) / 3}%`, '--t': a.color ?? TONES[i % TONES.length] } as CSSProperties}
                   onPointerEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
@@ -152,11 +152,11 @@ export default function IntegrationsGrid({
 
           {current && (
             <div className="integrations-grid__caption" aria-live="polite" key={current.name}>
-              <span className="integrations-grid__dot" style={{ background: current.color ?? TONES[active % TONES.length] }} />
+              <span data-m="lamp" className="integrations-grid__dot" style={{ background: current.color ?? TONES[active % TONES.length] }} />
               <div>
                 <p className="integrations-grid__caption-name">
                   {current.name}
-                  {current.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="integrations-grid__caption-cat">{current.category}</span>}
+                  {current.category && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="integrations-grid__caption-cat">{current.category}</span>}
                 </p>
                 {current.text && <p className="integrations-grid__caption-text">{current.text}</p>}
               </div>

@@ -1,6 +1,47 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
 import './MoodboardCanvas.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export type MoodboardArt = 'arches' | 'waves' | 'sun' | 'dots' | 'bloom' | 'stripes';
 
 export interface MoodboardCard {
@@ -238,8 +279,8 @@ export default function MoodboardCanvas({
   emptyText = 'This board is empty. Pin some cards to get started.',
   help = 'Drag to move the board. When it is focused, arrow keys move it, + and − zoom and 0 resets. On touch screens, turn on Move board first.',
   theme = 'dark',
-  accent = '#B7BE6A',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: MoodboardCanvasProps) {
   const uid = useId();
@@ -455,7 +496,7 @@ export default function MoodboardCanvas({
   const vars = { '--mb-accent-prop': accent, '--mb-h-prop': height + 'px' } as CSSProperties;
 
   return (
-    <section className={'cg-mb ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section data-mech="moodboard-canvas" className={'cg-mb ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
       <header className="cg-mb__head">
         <div className="cg-mb__heading">
           <h2 id={titleId} className="cg-mb__title">
@@ -464,28 +505,26 @@ export default function MoodboardCanvas({
           {note ? <span className="cg-mb__pill">{note}</span> : null}
         </div>
         <div className="cg-mb__tools" role="group" aria-label="Board controls">
-          <button type="button" className="cg-mb__btn cg-mb__move" aria-pressed={move} onClick={() => setMove((m) => !m)}>
+          <button data-m="key" type="button" className="cg-mb__btn cg-mb__move" aria-pressed={move} onClick={() => setMove((m) => !m)}>
             {icon('M12 3v18M3 12h18M12 3 9 6m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3')}
             <span>Move board</span>
           </button>
           <span className="cg-mb__zoom">
-            <button ref={outRef} type="button" className="cg-mb__btn cg-mb__icon-btn" aria-label="Zoom out" onClick={zoomBy(0.8)}>
+            <button data-m="key" ref={outRef} type="button" className="cg-mb__btn cg-mb__icon-btn" aria-label="Zoom out" onClick={zoomBy(0.8)}>
               {icon('M5 12h14')}
             </button>
-            <span ref={zoomTextRef} className="cg-mb__pct">
-              100%
-            </span>
-            <button ref={inRef} type="button" className="cg-mb__btn cg-mb__icon-btn" aria-label="Zoom in" onClick={zoomBy(1.25)}>
+            <span ref={zoomTextRef} className="cg-mb__pct"><MechDrum text={String("100%")} /></span>
+            <button data-m="key" ref={inRef} type="button" className="cg-mb__btn cg-mb__icon-btn" aria-label="Zoom in" onClick={zoomBy(1.25)}>
               {icon('M12 5v14M5 12h14')}
             </button>
           </span>
-          <button type="button" className="cg-mb__btn" onClick={() => ctl.current?.reset()}>
+          <button data-m="key" type="button" className="cg-mb__btn" onClick={() => ctl.current?.reset()}>
             {icon('M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5')}
             <span>Reset view</span>
           </button>
         </div>
       </header>
-      <div className="cg-mb__stage">
+      <div data-m="well" className="cg-mb__stage">
         <div
           ref={viewportRef}
           className="cg-mb__viewport"
@@ -500,7 +539,7 @@ export default function MoodboardCanvas({
         >
           <ul ref={worldRef} className="cg-mb__world" style={{ width: bw, height: bh }} aria-label={n + (n === 1 ? ' card' : ' cards')}>
             {layout.items.map((item) => (
-              <li
+              <li data-m="flap"
                 key={item.key}
                 className="cg-mb__card"
                 data-kind={item.kind}

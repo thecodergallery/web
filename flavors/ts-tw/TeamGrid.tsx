@@ -1,7 +1,118 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
-const STYLES = `[data-team-grid]{--tg-bg:var(--cg-bg, #121210);--tg-fg:var(--cg-fg, #ece8df);--tg-muted:var(--cg-muted, rgba(236,232,223,0.62));--tg-line:var(--cg-border, rgba(236,232,223,0.16))}
-[data-team-grid][data-theme='light']{--tg-bg:var(--cg-bg, #fff5eb);--tg-fg:var(--cg-fg, #3a251e);--tg-muted:var(--cg-muted, rgba(18,18,16,0.62));--tg-line:var(--cg-border, rgba(18,18,16,0.14))}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='team-grid'] {
+  --m-a: var(--tg-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='team-grid'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Seam: the split across a flap tile. */
+[data-mech] [data-m~='seam'] {
+  position: relative;
+}
+[data-mech] [data-m~='seam']::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: var(--m-ground);
+  opacity: 0.55;
+  pointer-events: none;
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-team-grid]{--tg-bg:var(--cg-bg, #0b0b0c);--tg-fg:var(--cg-fg, #f4f4f5);--tg-muted:var(--cg-muted, #a3a3ab);--tg-line:var(--cg-border, #2f2f35)}
+[data-team-grid][data-theme='light']{--tg-bg:var(--cg-bg, #f0f0ef);--tg-fg:var(--cg-fg, #101011);--tg-muted:var(--cg-muted, #57575c);--tg-line:var(--cg-border, #d2d2d1)}
 [data-tg-filter]{font:inherit;font-size:14px}
 [data-tg-filter]:hover{border-color:var(--tg-fg)}
 [data-tg-filter][aria-pressed='true']{border-color:var(--tg-fg);background:var(--tg-fg);color:var(--tg-bg)}
@@ -13,7 +124,7 @@ const STYLES = `[data-team-grid]{--tg-bg:var(--cg-bg, #121210);--tg-fg:var(--cg-
 [data-tg-card]:hover [data-tg-photo]{filter:none}
 a[data-tg-link]:hover [data-tg-badge]{opacity:1;transform:none}
 [data-tg-hiring]:hover{border-color:var(--tg-accent)}
-[data-tg-plus]::before,[data-tg-plus]::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:var(--cg-ink, #121210)}
+[data-tg-plus]::before,[data-tg-plus]::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:var(--cg-ink, #101011)}
 [data-tg-plus]::after{transform:rotate(90deg)}
 [data-tg-hiring]:hover [data-tg-plus]{transform:rotate(90deg)}
 [data-tg-hiring] [data-tg-name]{margin-top:0}
@@ -60,7 +171,7 @@ export interface TeamGridProps {
   className?: string;
 }
 
-const TONES = ['#D98E6E', '#8FA3B8', '#D9C27A', '#A99BC4', '#C9B8A6', '#9BB8B0'];
+const TONES = ['#c9c9cc', '#a9a9b0', '#e4e4e2', '#8f8f98', '#d6d6d3', '#b7b7bd'];
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -88,8 +199,8 @@ export default function TeamGrid({
   hiringLabel = "We're hiring",
   hiringText = 'Four open roles across design and engineering.',
   hiringHref = '#',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#FF9C78',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }: TeamGridProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -118,28 +229,28 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section
+    <section data-mech="team-grid"
       data-team-grid=""
       className={`[container-type:inline-size] bg-[var(--tg-bg)] text-[color:var(--tg-fg)] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--tg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--tg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
         <header data-tg-head="" className="grid gap-[28px] mb-[clamp(36px,5cqi,64px)]">
           <div>
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--tg-muted)]">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--tg-muted)]">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
             {text && <p className="max-w-[28em] m-[18px_0_0] text-[color:var(--tg-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {filters && teams.length > 1 && (
             <div className="flex flex-wrap gap-[8px]" role="group" aria-label="Filter by team">
               {['All', ...teams].map((t) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   key={t}
                   type="button"
                   data-tg-filter=""
-                  className="h-[38px] p-[0_16px] [border:1px_solid_var(--tg-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
+                  className="h-[38px] p-[0_16px] [border:1px_solid_var(--tg-line)] rounded-[10px] bg-transparent text-inherit cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
                   aria-pressed={t === team}
                   onClick={() => pick(t)}
                 >
@@ -153,9 +264,9 @@ export default function TeamGrid({
           {shown.map(({ p, i }) => {
             const body = (
               <>
-                <span
+                <span data-m="seam flap"
                   data-tg-tile=""
-                  className="relative flex items-end aspect-[4/5] overflow-hidden rounded-[18px] text-[var(--cg-ink,#121210)] [transition:transform_0.45s_cubic-bezier(0.3,0.7,0.2,1)]"
+                  className="relative flex items-end aspect-[4/5] overflow-hidden rounded-[16px] text-[var(--cg-ink,#101011)] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
                   style={{ background: p.photo ? undefined : i === 0 ? accent : TONES[(i - 1) % TONES.length] }}
                 >
                   {p.photo ? (
@@ -168,14 +279,14 @@ export default function TeamGrid({
                   ) : (
                     <span
                       data-tg-initials=""
-                      className="p-[0_0_6%_9%] [font-size:clamp(3rem,9cqi,6rem)] font-bold leading-[0.8] tracking-[-0.06em] [transition:transform_0.45s_cubic-bezier(0.3,0.7,0.2,1)]"
+                      className="p-[0_0_6%_9%] [font-size:clamp(3rem,9cqi,6rem)] font-bold leading-[0.8] tracking-[-0.06em] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
                     >
                       {initials(p.name)}
                     </span>
                   )}
                   <span
                     data-tg-badge=""
-                    className="absolute right-[12px] top-[12px] grid place-items-center w-[34px] h-[34px] rounded-full bg-[var(--cg-ink,#121210)] text-[var(--cg-paper,#ece8df)] [font-size:15px] opacity-[0] [transform:translateY(6px)_scale(0.8)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.3,0.7,0.2,1)]"
+                    className="absolute right-[12px] top-[12px] grid place-items-center w-[34px] h-[34px] rounded-full bg-[var(--cg-ink,#101011)] text-[var(--cg-paper,#f4f4f5)] [font-size:15px] opacity-[0] [transform:translateY(6px)_scale(0.8)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                     aria-hidden="true"
                   >
                     ↗
@@ -203,12 +314,12 @@ export default function TeamGrid({
             <li data-tg-card="" className="min-w-[0]" style={{ viewTransitionName: `${uid}-hiring` } as CSSProperties}>
               <a
                 data-tg-hiring=""
-                className="box-border w-full justify-end aspect-[4/5] p-[9%] [border:1.5px_dashed_var(--tg-line)] rounded-[18px] [transition:border-color_0.3s,background-color_0.3s]"
+                className="box-border w-full justify-end aspect-[4/5] p-[9%] [border:1.5px_dashed_var(--tg-line)] rounded-[16px] [transition:border-color_0.3s,background-color_0.3s]"
                 href={hiringHref}
               >
-                <span
+                <span data-m="cap"
                   data-tg-plus=""
-                  className="relative w-[44px] h-[44px] mb-[auto] rounded-full bg-[var(--tg-accent)] [transition:transform_0.45s_cubic-bezier(0.3,0.7,0.2,1)]"
+                  className="relative w-[44px] h-[44px] mb-[auto] rounded-full bg-[var(--tg-accent)] [transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1)]"
                   aria-hidden="true"
                 />
                 <span data-tg-name="" className="mt-[16px] [font-size:17px] font-medium tracking-[-0.01em]">
@@ -220,6 +331,6 @@ export default function TeamGrid({
           )}
         </ul>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

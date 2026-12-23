@@ -1,5 +1,68 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='light-rays'] {
+  --m-a: var(--lr-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='light-rays'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * LightRays — soft volumetric shafts of light falling from a source, slowly
  * swaying, with dust motes drifting through the beams. Built from layered
@@ -9,7 +72,7 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } fro
 
 /** All Tailwind classes, as full literal strings. */
 const C = {
-  root: 'group/lr relative box-border grid w-full max-w-full min-w-0 overflow-hidden isolate @container text-[color:var(--lr-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-center [--lr-accent:var(--cg-accent,var(--lr-accent-prop,#ffc56b))] [--lr-focus:var(--cg-focus,var(--lr-accent))] [background:linear-gradient(180deg,var(--lr-sky-top)_0%,var(--lr-bg)_62%,var(--lr-sky-low)_100%)] data-[theme=dark]:[--lr-bg:var(--cg-bg,#0a0f26)] data-[theme=dark]:[--lr-fg:var(--cg-fg,#fdf7ea)] data-[theme=dark]:[--lr-muted:var(--cg-muted,#d3d5e6)] data-[theme=dark]:[--lr-sky-top:color-mix(in_oklab,var(--lr-bg)_70%,#3b3f8e)] data-[theme=dark]:[--lr-sky-low:color-mix(in_oklab,var(--lr-bg)_80%,#000)] data-[theme=dark]:[--lr-ray:color-mix(in_oklab,var(--lr-accent)_88%,#fff)] data-[theme=dark]:[--lr-ray-soft:color-mix(in_oklab,var(--lr-accent)_55%,#ffb3c4)] data-[theme=dark]:[--lr-eyebrow:color-mix(in_oklab,var(--lr-accent)_82%,#fff)] data-[theme=dark]:[--lr-grain:0.045] data-[theme=light]:[--lr-bg:var(--cg-bg,#eef1f8)] data-[theme=light]:[--lr-fg:var(--cg-fg,#121833)] data-[theme=light]:[--lr-muted:var(--cg-muted,#3c4466)] data-[theme=light]:[--lr-sky-top:color-mix(in_oklab,var(--lr-bg)_68%,#7b8dc4)] data-[theme=light]:[--lr-sky-low:var(--lr-bg)] data-[theme=light]:[--lr-ray:color-mix(in_oklab,var(--lr-accent)_45%,#fff)] data-[theme=light]:[--lr-ray-soft:color-mix(in_oklab,var(--lr-accent)_22%,#fff)] data-[theme=light]:[--lr-eyebrow:color-mix(in_oklab,var(--lr-accent)_32%,#1a1030)] data-[theme=light]:[--lr-grain:0.05] data-[decoration=none]:[background:var(--lr-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]',
+  root: 'group/lr relative box-border grid w-full max-w-full min-w-0 overflow-hidden isolate @container text-[color:var(--lr-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-center [--lr-accent:var(--cg-accent,var(--lr-accent-prop,#ff5a1f))] [--lr-focus:var(--cg-focus,var(--lr-accent))] [background:linear-gradient(180deg,var(--lr-sky-top)_0%,var(--lr-bg)_62%,var(--lr-sky-low)_100%)] data-[theme=dark]:[--lr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--lr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--lr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--lr-sky-top:color-mix(in_oklab,var(--lr-bg)_70%,#3b3f8e)] data-[theme=dark]:[--lr-sky-low:color-mix(in_oklab,var(--lr-bg)_80%,#000)] data-[theme=dark]:[--lr-ray:color-mix(in_oklab,var(--lr-accent)_88%,#fff)] data-[theme=dark]:[--lr-ray-soft:color-mix(in_oklab,var(--lr-accent)_55%,#ffb3c4)] data-[theme=dark]:[--lr-eyebrow:color-mix(in_oklab,var(--lr-accent)_82%,#fff)] data-[theme=dark]:[--lr-grain:0.045] data-[theme=light]:[--lr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--lr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--lr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--lr-sky-top:color-mix(in_oklab,var(--lr-bg)_68%,#7b8dc4)] data-[theme=light]:[--lr-sky-low:var(--lr-bg)] data-[theme=light]:[--lr-ray:color-mix(in_oklab,var(--lr-accent)_45%,#fff)] data-[theme=light]:[--lr-ray-soft:color-mix(in_oklab,var(--lr-accent)_22%,#fff)] data-[theme=light]:[--lr-eyebrow:color-mix(in_oklab,var(--lr-accent)_32%,#1a1030)] data-[theme=light]:[--lr-grain:0.05] data-[decoration=none]:[background:var(--lr-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]',
   rays: 'absolute inset-0 z-0 overflow-hidden pointer-events-none [-webkit-mask-image:radial-gradient(farthest-corner_at_var(--lr-ox)_var(--lr-oy),#000_0%,rgb(0_0_0/0.55)_38%,transparent_84%)] [mask-image:radial-gradient(farthest-corner_at_var(--lr-ox)_var(--lr-oy),#000_0%,rgb(0_0_0/0.55)_38%,transparent_84%)] group-data-[source=heading]/lr:[-webkit-mask-image:radial-gradient(farthest-corner_at_var(--lr-ox)_var(--lr-oy),rgb(0_0_0/0.3)_0%,#000_20%,rgb(0_0_0/0.5)_52%,transparent_88%)] group-data-[source=heading]/lr:[mask-image:radial-gradient(farthest-corner_at_var(--lr-ox)_var(--lr-oy),rgb(0_0_0/0.3)_0%,#000_20%,rgb(0_0_0/0.5)_52%,transparent_88%)] forced-colors:hidden',
   layer: 'absolute inset-[-15%] bg-no-repeat [will-change:transform,opacity]',
   layerExtra: '@max-[640px]:hidden',
@@ -20,9 +83,9 @@ const C = {
     "relative z-[1] box-border grid place-items-center min-w-0 [padding:clamp(40px,8vw,96px)_clamp(20px,5vw,64px)_clamp(72px,9vw,104px)] before:content-[''] before:absolute before:inset-0 before:z-[-1] before:pointer-events-none before:[background:radial-gradient(max(60%,340px)_max(55%,260px)_at_50%_52%,color-mix(in_srgb,var(--lr-bg)_84%,transparent)_0%,color-mix(in_srgb,var(--lr-bg)_74%,transparent)_45%,color-mix(in_srgb,var(--lr-bg)_38%,transparent)_75%,transparent_100%)] group-data-[scrim=off]/lr:before:hidden forced-colors:before:hidden",
   copy: 'max-w-[680px] min-w-0 [text-shadow:0_1px_16px_var(--lr-bg)]',
   eyebrow:
-    'mt-0 mx-0 mb-[14px] text-[color:var(--lr-eyebrow)] text-[12px] font-semibold tracking-[0.18em] leading-[1.4] uppercase forced-colors:text-[CanvasText]',
+    'mt-0 mx-0 mb-[14px] text-[color:var(--lr-eyebrow)] text-[13px] font-semibold leading-[1.4] forced-colors:text-[CanvasText]',
   title:
-    'm-0 text-[color:var(--lr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(30px,5.2vw,60px)] font-[650] tracking-[-0.02em] leading-[1.06] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    'm-0 text-[color:var(--lr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(30px,5.2vw,60px)] font-[650] tracking-[-0.02em] leading-[1.06] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   text: 'max-w-[56ch] mt-[18px] mx-auto mb-0 text-[color:var(--lr-muted)] text-[length:clamp(15px,1.7vw,18px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   pause:
     'absolute right-3 bottom-3 z-[2] grid place-items-center w-11 h-11 p-0 border border-solid border-[color:color-mix(in_oklab,var(--lr-fg)_55%,var(--lr-bg))] rounded-full bg-[color:color-mix(in_srgb,var(--lr-bg)_80%,transparent)] text-[color:var(--lr-fg)] cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--lr-accent)] aria-pressed:border-[color:var(--lr-eyebrow)] aria-pressed:text-[color:var(--lr-eyebrow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--lr-focus)] motion-reduce:hidden motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]',
@@ -121,7 +184,7 @@ export default function LightRays({
   height = 560,
   pauseLabel = 'Pause background animation',
   theme = 'dark',
-  accent = '#FFC56B',
+  accent = '#FF5A1F',
   decoration = 'default',
   className = '',
   children,
@@ -381,6 +444,7 @@ export default function LightRays({
 
   return (
     <div
+      data-mech="light-rays"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={theme}
@@ -415,6 +479,7 @@ export default function LightRays({
       </svg>
       <div className={C.content}>{children === undefined ? <DefaultCopy /> : children}</div>
       <button
+        data-m="key"
         type="button"
         className={C.pause}
         aria-pressed={paused}
@@ -429,6 +494,7 @@ export default function LightRays({
           )}
         </svg>
       </button>
+      <style>{mech}</style>
     </div>
   );
 }

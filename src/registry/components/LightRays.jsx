@@ -102,7 +102,7 @@ export default function LightRays({
   height = 560,
   pauseLabel = 'Pause background animation',
   theme = 'dark',
-  accent = '#FFC56B',
+  accent = '#FF5A1F',
   decoration = 'default',
   className = '',
   children,
@@ -362,6 +362,7 @@ export default function LightRays({
 
   return (
     <div
+      data-mech="light-rays"
       ref={rootRef}
       className={'cg-lrays ' + className}
       data-theme={theme}
@@ -396,6 +397,7 @@ export default function LightRays({
       </svg>
       <div className="cg-lrays__content">{children === undefined ? <DefaultCopy /> : children}</div>
       <button
+        data-m="key"
         type="button"
         className="cg-lrays__pause"
         aria-pressed={paused}

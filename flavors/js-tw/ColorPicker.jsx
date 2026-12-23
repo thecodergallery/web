@@ -1,5 +1,105 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='color-picker'] {
+  --m-a: var(--cp-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='color-picker'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Fader: a ridged block on a slider. */
+[data-mech] [data-m~='fader']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 28px;
+  border: 1px solid var(--m-rim);
+  border-radius: 5px;
+  background: linear-gradient(90deg, transparent 7px, var(--m-a) 7px 9px, transparent 9px) var(--m-face);
+  box-shadow: 0 3px 0 var(--m-edge);
+  cursor: grab;
+}
+[data-mech] [data-m~='fader']:active::-webkit-slider-thumb {
+  box-shadow: 0 1px 0 var(--m-edge);
+  cursor: grabbing;
+}
+[data-mech] [data-m~='fader']::-moz-range-thumb {
+  width: 16px;
+  height: 26px;
+  border: 1px solid var(--m-rim);
+  border-radius: 5px;
+  background: linear-gradient(90deg, transparent 6px, var(--m-a) 6px 8px, transparent 8px) var(--m-face);
+  box-shadow: 0 3px 0 var(--m-edge);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+[data-mech='color-picker'] [data-m~='pip'] {
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.4);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap);
+}
+[data-mech='color-picker'] [data-m~='pip']:is(:active, [data-selected], [aria-pressed='true']) {
+  box-shadow: 0 0 0 2px var(--m-ink);
+  translate: 0 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const round = (n, d = 0) => {
   const m = 10 ** d;
@@ -137,33 +237,33 @@ function hsvaToString(hsva, format) {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'grid gap-3.5 w-[min(300px,88vw)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--cp-accent:var(--cg-accent,#6E8BFF)] data-[theme=dark]:[--cp-fg:var(--cg-fg,#f2f1ee)] data-[theme=dark]:[--cp-muted:var(--cg-muted,#9b9a95)] data-[theme=dark]:[--cp-border:var(--cg-border,#2a2b31)] data-[theme=dark]:[--cp-well:#1a1b20] data-[theme=light]:[--cp-fg:var(--cg-fg,#17171a)] data-[theme=light]:[--cp-muted:var(--cg-muted,#605e58)] data-[theme=light]:[--cp-border:var(--cg-border,#e4e2dc)] data-[theme=light]:[--cp-well:#fff] text-[color:var(--cp-fg)] data-[disabled]:opacity-45 data-[disabled]:pointer-events-none',
-  area: 'relative h-40 rounded-xl overflow-hidden cursor-crosshair touch-none outline-none focus-visible:[&>span]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)]',
+  root: 'grid gap-3.5 w-[min(300px,88vw)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--cp-accent:var(--cg-accent,#ff5a1f)] data-[theme=dark]:[--cp-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--cp-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--cp-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--cp-well:#1a1b20] data-[theme=light]:[--cp-fg:var(--cg-fg,#101011)] data-[theme=light]:[--cp-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--cp-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--cp-well:#fff] text-[color:var(--cp-fg)] data-[disabled]:opacity-45 data-[disabled]:pointer-events-none',
+  area: 'relative h-40 rounded-[10px] overflow-hidden cursor-crosshair touch-none outline-none focus-visible:[&>span]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)]',
   areaThumb:
-    'absolute size-5 -ml-2.5 -mt-2.5 rounded-full border-2 border-white [box-shadow:0_1px_4px_rgb(0_0_0/0.5)] pointer-events-none',
+    'absolute size-5 -ml-2.5 -mt-2.5 rounded-full border-2 border-white [box-shadow:0_3px_0_rgb(0_0_0_/_0.32)] pointer-events-none',
   row: 'flex items-center gap-3',
   sliders: 'grid gap-2.5 flex-1 min-w-0',
   trackWrap: 'relative h-4 flex items-center',
-  hue: 'w-full h-2.5 appearance-none rounded-full outline-none cursor-pointer [background:linear-gradient(to_right,#f00_0%,#ff0_17%,#0f0_33%,#0ff_50%,#00f_67%,#f0f_83%,#f00_100%)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:[box-shadow:0_1px_4px_rgb(0_0_0/0.5)] [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:[box-shadow:0_1px_4px_rgb(0_0_0/0.5)] focus-visible:[&::-webkit-slider-thumb]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)] forced-colors:[background:Highlight]',
+  hue: 'w-full h-2.5 appearance-none rounded-full outline-none cursor-pointer [background:linear-gradient(to_right,#f00_0%,#ff0_17%,#0f0_33%,#0ff_50%,#00f_67%,#f0f_83%,#f00_100%)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:[box-shadow:0_3px_0_rgb(0_0_0_/_0.32)] [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:[box-shadow:0_3px_0_rgb(0_0_0_/_0.32)] focus-visible:[&::-webkit-slider-thumb]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)] forced-colors:[background:Highlight]',
   alpha:
-    'w-full h-2.5 appearance-none rounded-full outline-none cursor-pointer bg-[length:10px_10px] [background-image:var(--cp-alpha-grad),conic-gradient(#8884_90deg,transparent_90deg_180deg,#8884_180deg_270deg,transparent_270deg)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:[box-shadow:0_1px_4px_rgb(0_0_0/0.5)] [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white focus-visible:[&::-webkit-slider-thumb]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)]',
+    'w-full h-2.5 appearance-none rounded-full outline-none cursor-pointer bg-[length:10px_10px] [background-image:var(--cp-alpha-grad),conic-gradient(#8884_90deg,transparent_90deg_180deg,#8884_180deg_270deg,transparent_270deg)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:[box-shadow:0_3px_0_rgb(0_0_0_/_0.32)] [&::-webkit-slider-thumb]:cursor-grab active:[&::-webkit-slider-thumb]:cursor-grabbing [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white focus-visible:[&::-webkit-slider-thumb]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)]',
   swatchPreview:
     'relative flex-none size-9 rounded-full border border-[color:var(--cp-border)] overflow-hidden bg-[length:8px_8px] [background-image:conic-gradient(#8884_90deg,transparent_90deg_180deg,#8884_180deg_270deg,transparent_270deg)]',
   swatchFill: 'absolute inset-0',
   inputRow: 'flex items-stretch gap-2',
   input:
-    'flex-1 min-w-0 h-10 px-3 rounded-lg border border-[color:var(--cp-border)] bg-[color:var(--cp-well)] text-[color:var(--cp-fg)] [font:inherit] text-[13px] font-[var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cp-accent)]',
+    'flex-1 min-w-0 h-10 px-3 rounded-[10px] border border-[color:var(--cp-border)] bg-[color:var(--cp-well)] text-[color:var(--cp-fg)] [font:inherit] text-[13px] font-[var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cp-accent)]',
   iconBtn:
-    'flex-none inline-grid place-items-center size-10 rounded-lg border border-[color:var(--cp-border)] bg-transparent text-[color:var(--cp-fg)] cursor-pointer hover:bg-[color:color-mix(in_oklab,var(--cp-fg)_8%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cp-accent)]',
+    'flex-none inline-grid place-items-center size-10 rounded-[10px] border border-[color:var(--cp-border)] bg-transparent text-[color:var(--cp-fg)] cursor-pointer hover:bg-[color:color-mix(in_oklab,var(--cp-fg)_8%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cp-accent)]',
   formatSel:
-    'h-10 px-2 rounded-lg border border-[color:var(--cp-border)] bg-[color:var(--cp-well)] text-[color:var(--cp-fg)] [font:inherit] text-[12px] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cp-accent)]',
+    'h-10 px-2 rounded-[10px] border border-[color:var(--cp-border)] bg-[color:var(--cp-well)] text-[color:var(--cp-fg)] [font:inherit] text-[13px] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cp-accent)]',
   swatches: 'flex flex-wrap gap-2',
   swatch:
     'relative size-7 rounded-full border border-[color:var(--cp-border)] overflow-hidden bg-[length:7px_7px] [background-image:conic-gradient(#8884_90deg,transparent_90deg_180deg,#8884_180deg_270deg,transparent_270deg)] cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cp-accent)] data-[selected]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)]',
   sr: 'sr-only',
 };
 
-const DEFAULT_PRESETS = ['#6E8BFF', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
+const DEFAULT_PRESETS = ['#FF5A1F', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
 
 /**
  * ColorPicker — a saturation/brightness area, hue and alpha sliders, a
@@ -172,7 +272,7 @@ const DEFAULT_PRESETS = ['#6E8BFF', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', 
  */
 export default function ColorPicker({
   value = undefined,
-  defaultValue = '#6E8BFF',
+  defaultValue = '#FF5A1F',
   onChange = undefined,
   format = undefined,
   defaultFormat = 'hex',
@@ -280,7 +380,13 @@ export default function ColorPicker({
   };
 
   return (
-    <div data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
+    <div
+      data-mech="color-picker"
+      data-theme={theme}
+      data-disabled={disabled || undefined}
+      className={C.root + ' ' + className}
+      style={vars}
+    >
       <div
         ref={areaRef}
         className={C.area}
@@ -309,6 +415,7 @@ export default function ColorPicker({
         <div className={C.sliders}>
           <div className={C.trackWrap}>
             <input
+              data-m="fader"
               type="range"
               className={C.hue}
               min={0}
@@ -322,6 +429,7 @@ export default function ColorPicker({
           </div>
           <div className={C.trackWrap}>
             <input
+              data-m="fader"
               type="range"
               className={C.alpha}
               min={0}
@@ -341,6 +449,7 @@ export default function ColorPicker({
           {label}
         </label>
         <input
+          data-m="well"
           id={uid + '-text'}
           type="text"
           className={C.input}
@@ -382,6 +491,7 @@ export default function ColorPicker({
         )}
         {showEyeDropper && hasEyeDropper && (
           <button
+            data-m="key"
             type="button"
             className={C.iconBtn}
             disabled={disabled}
@@ -411,6 +521,7 @@ export default function ColorPicker({
             const selected = rgba && rgba.r === r && rgba.g === g && rgba.b === b && Math.abs(rgba.a - hsva.a) < 0.01;
             return (
               <button
+                data-m="pip"
                 key={p + i}
                 type="button"
                 className={C.swatch}
@@ -428,6 +539,7 @@ export default function ColorPicker({
           })}
         </div>
       )}
+      <style>{mech}</style>
     </div>
   );
 }

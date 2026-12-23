@@ -1,22 +1,90 @@
 import { useId, useState, type CSSProperties } from 'react';
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='faq-stack'] {
+  --m-a: var(--fs-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='faq-stack'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+[data-mech='faq-stack'] article {
+  transition: box-shadow 0.22s var(--m-snap);
+}
+[data-mech='faq-stack'] article h3 button:active {
+  translate: 0 2px;
+}
+[data-mech='faq-stack'] [data-m~='hatchx'] > * {
+  transform-origin: top;
+}
+[data-mech='faq-stack'] article[data-open='true'] [data-m~='hatchx'] > * {
+  animation: m-hatch 0.46s var(--m-snap);
+}
+[data-mech='faq-stack'] article[data-open='true'] [data-m~='cap'] {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: none;
+  translate: 0 2px;
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const styles = `.faq-stack {
-  --paper: var(--cg-bg, #fff);
-  --ink: var(--cg-fg, #101010);
-  --muted: var(--cg-muted, #595959);
-  --line: var(--cg-border, #ddd);
+  --paper: var(--cg-bg, #f0f0ef);
+  --ink: var(--cg-fg, #101011);
+  --muted: var(--cg-muted, #57575c);
+  --line: var(--cg-border, #d2d2d1);
   --a: var(--fs-accent);
   --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
   container-type: inline-size;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  font: 16px/1.5 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   overflow-wrap: anywhere;
 }
 .faq-stack[data-theme='dark'] {
-  --paper: var(--cg-bg, #0b0b0b);
-  --ink: var(--cg-fg, #fafafa);
-  --muted: var(--cg-muted, #aaa);
-  --line: var(--cg-border, #333);
+  --paper: var(--cg-bg, #0b0b0c);
+  --ink: var(--cg-fg, #f4f4f5);
+  --muted: var(--cg-muted, #a3a3ab);
+  --line: var(--cg-border, #2f2f35);
 }
 .faq-stack * {
   box-sizing: border-box;
@@ -44,7 +112,7 @@ const styles = `.faq-stack {
   padding: clamp(20px, 4cqw, 60px);
 }
 .faq-stack h2 {
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-weight: 650;
   font-size: clamp(32px, 5.2cqw, 68px);
   letter-spacing: -0.058em;
@@ -63,9 +131,7 @@ const styles = `.faq-stack {
   display: flex;
   align-items: center;
   gap: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  font: 600 11px/1.4 monospace;
+  font: 600 13px/1.4 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   margin-bottom: 20px;
 }
 .faq-stack__eyebrow:before,
@@ -112,8 +178,7 @@ const styles = `.faq-stack {
 }
 .fs-index {
   justify-content: space-between;
-  font: 12px monospace;
-  text-transform: uppercase;
+  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   padding: 10px 0;
   color: var(--muted);
 }
@@ -131,7 +196,7 @@ const styles = `.faq-stack {
 .fs-tab {
   flex: none;
   white-space: nowrap;
-  font: 12px monospace;
+  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--muted);
 }
 .fs-mark {
@@ -250,8 +315,8 @@ export default function FAQStack({
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'light',
-  accent = '#a33d32',
+  theme = 'dark',
+  accent = '#FF5A1F',
   showImage = true,
   showContact = true,
   showIndex = true,
@@ -270,7 +335,7 @@ export default function FAQStack({
     defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : [],
   );
   return (
-    <section
+    <section data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}
       style={{ '--fs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
@@ -308,7 +373,7 @@ export default function FAQStack({
           {showContact && contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
         </header>
         <div className="fs-drawer">
-          <input
+          <input data-m="well"
             type="search"
             placeholder="Search questions"
             aria-label="Search questions"
@@ -338,12 +403,12 @@ export default function FAQStack({
                   >
                     <span className="fs-tab">{String(i + 1).padStart(2, '0')}</span>
                     {item.question}
-                    <span aria-hidden="true" className="fs-mark">
+                    <span data-m="cap" aria-hidden="true" className="fs-mark">
                       {on ? '−' : '+'}
                     </span>
                   </button>
                 </h3>
-                <div
+                <div data-m="hatchx"
                   className="fs-answer"
                   role="region"
                   inert={!on || undefined}
@@ -359,6 +424,6 @@ export default function FAQStack({
           })}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

@@ -241,7 +241,7 @@ export default function CareersBoard({
   applyLabel = 'Apply for this role',
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -331,6 +331,7 @@ export default function CareersBoard({
 
   return (
     <section
+      data-mech="careers-board"
       className={'cg-crb ' + className}
       data-theme={theme}
       style={vars}
@@ -377,6 +378,7 @@ export default function CareersBoard({
               <div className="cg-crb__field">
                 <Icon name="search" />
                 <input
+                  data-m="well"
                   id={searchId}
                   className="cg-crb__input"
                   type="search"
@@ -399,6 +401,7 @@ export default function CareersBoard({
                 <div className="cg-crb__chips">
                   {teamList.map((t) => (
                     <button
+                      data-m="key"
                       key={t.name}
                       type="button"
                       className="cg-crb__chip"
@@ -422,6 +425,7 @@ export default function CareersBoard({
                 <div className="cg-crb__chips">
                   {places.map((p) => (
                     <button
+                      data-m="key"
                       key={p}
                       type="button"
                       className="cg-crb__chip"
@@ -446,8 +450,8 @@ export default function CareersBoard({
                     change(() => setRemoteOnly(v));
                   }}
                 />
-                <span className="cg-crb__track" aria-hidden="true">
-                  <span className="cg-crb__thumb" />
+                <span data-m="lever" className="cg-crb__track" aria-hidden="true">
+                  <span data-m="knob" className="cg-crb__thumb" />
                 </span>
                 Remote only
               </label>
@@ -461,7 +465,7 @@ export default function CareersBoard({
                 : 'Showing all ' + roles.length + (roles.length === 1 ? ' role' : ' roles')}
             </p>
             {filtered && (
-              <button type="button" className="cg-crb__clear" onClick={clearAll}>
+              <button data-m="key" type="button" className="cg-crb__clear" onClick={clearAll}>
                 Clear filters
               </button>
             )}
@@ -479,7 +483,7 @@ export default function CareersBoard({
               </p>
               <p className="cg-crb__none-text">Try fewer words or clear the filters to see every role.</p>
               <div className="cg-crb__none-actions">
-                <button type="button" className="cg-crb__clear" onClick={clearAll}>
+                <button data-m="key" type="button" className="cg-crb__clear" onClick={clearAll}>
                   Clear search and filters
                 </button>
                 {openHref && (
@@ -531,9 +535,9 @@ export default function CareersBoard({
                                   )}
                                 </span>
                               </span>
-                              <span className="cg-crb__plus" aria-hidden="true" />
+                              <span data-m="cap" className="cg-crb__plus" aria-hidden="true" />
                             </summary>
-                            <div className="cg-crb__detail">
+                            <div data-m="hatch" className="cg-crb__detail">
                               {r.summary && <p className="cg-crb__summary">{r.summary}</p>}
                               {r.responsibilities && r.responsibilities.length > 0 && (
                                 <>

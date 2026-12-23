@@ -40,7 +40,7 @@ const prints = [
 
 export default function MorphingModalCards({
   items = prints,
-  radius = 22,
+  radius = 16,
   blur = 10,
   duration = 460,
   className = '',
@@ -105,9 +105,9 @@ export default function MorphingModalCards({
     };
   }, [card]);
   return (
-    <div className={'mm-grid ' + className}>
+    <div data-mech="morphing-modal-cards" className={'mm-grid ' + className}>
       {items.map((item, i) => (
-        <button
+        <button data-m="slab"
           key={i}
           type="button"
           className="mm-tile"
@@ -123,7 +123,7 @@ export default function MorphingModalCards({
             <span className="mm-label">{item.label}</span>
             {item.title}
           </span>
-          <span aria-hidden="true" className="mm-plus">
+          <span data-m="cap" aria-hidden="true" className="mm-plus">
             +
           </span>
         </button>
@@ -144,7 +144,7 @@ export default function MorphingModalCards({
         {card && (
           <div>
             <img className="mm-hero" alt="" src={card.image} />
-            <button type="button" aria-label="Close" className="mm-close" onClick={() => transition(true)}>
+            <button data-m="key" type="button" aria-label="Close" className="mm-close" onClick={() => transition(true)}>
               ×
             </button>
             <div style={{ padding: '24px 28px 30px' }}>

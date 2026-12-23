@@ -1,11 +1,11 @@
 /* Reusable swatches for the example decks and panels. */
-export const INK = '#121210';
-export const BONE = '#ECE8DF';
-export const SAGE = '#B3C7A6';
-export const CLAY = '#D98E6E';
-export const CHAR = '#1B1B18';
-export const AMBER = '#E8A13A';
-export const MINT = '#8CC7B5';
+export const INK = '#0B0B0C';
+export const BONE = '#F4F4F5';
+export const SAGE = '#A9A9B0';
+export const CLAY = '#FF5A1F';
+export const CHAR = '#232328';
+export const AMBER = '#FFC400';
+export const MINT = '#1FC46B';
 
 export const deck = [
   { bg: BONE, fg: INK, tag: 'No. 01', title: 'Make it move.', text: 'Motion that explains, never decorates.' },
@@ -17,6 +17,6 @@ export const panels = [
   { title: 'Backgrounds', subtitle: 'Canvas and pure CSS backdrops for hero sections.', color: BONE, textColor: INK },
   { title: 'Text', subtitle: 'Headlines that type, roll, split and scramble.', color: SAGE, textColor: INK },
   { title: 'Cards', subtitle: 'Decks, tilts, spotlights and panels like these.', color: CLAY, textColor: INK },
-  { title: 'Cursor', subtitle: 'Small pointer details people remember.', color: '#2A2A26', textColor: BONE },
+  { title: 'Cursor', subtitle: 'Small pointer details people remember.', color: '#4A4A52', textColor: BONE },
   { title: 'Scroll', subtitle: 'Pinning, stacking and highlighting as you scroll.', color: CHAR, textColor: BONE },
 ];

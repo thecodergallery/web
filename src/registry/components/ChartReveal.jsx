@@ -1,6 +1,52 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './ChartReveal.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * ChartReveal — an SVG line, area or bar chart that draws itself in when it
  * scrolls into view. A scrub cursor shows the values at a point with the mouse,
@@ -126,14 +172,17 @@ export default function ChartReveal({
   format = defaultFormat,
   height = 240,
   theme = 'dark',
-  accent = '#4CB8FF',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }) {
   const uid = useId();
   const sid = 'chrev' + uid.replace(/[^\w-]/g, '');
   const sample = series === undefined;
-  const allSeries = useMemo(() => (series ?? SAMPLE_SERIES).slice(0, Math.max(1, Math.min(3, seriesCount))), [series, seriesCount]);
+  const allSeries = useMemo(
+    () => (series ?? SAMPLE_SERIES).slice(0, Math.max(1, Math.min(3, seriesCount))),
+    [series, seriesCount],
+  );
   const names = labels ?? (sample ? SAMPLE_LABELS : NO_LABELS);
   const n = allSeries.length ? Math.max(names.length, ...allSeries.map((s) => s.values.length)) : 0;
   const noteText = note ?? (sample ? 'Sample data' : '');
@@ -303,6 +352,7 @@ export default function ChartReveal({
 
   return (
     <figure
+      data-mech="chart-reveal"
       ref={rootRef}
       className={'cg-chrev ' + className}
       data-theme={theme}
@@ -316,7 +366,9 @@ export default function ChartReveal({
       </figcaption>
       {active >= 0 && (
         <div className="cg-chrev__big" aria-hidden="true">
-          <span className="cg-chrev__big-value">{format(data.rows[0]?.[active] ?? 0)}</span>
+          <span className="cg-chrev__big-value">
+            <MechDrum text={String(format(data.rows[0]?.[active] ?? 0))} />
+          </span>
           <span className="cg-chrev__big-label">{data.label(active) + ' · ' + (allSeries[0]?.name ?? '')}</span>
         </div>
       )}
@@ -407,7 +459,6 @@ export default function ChartReveal({
               focusable="false"
             >
               <defs>
-
                 <pattern
                   id={sid + '-hatch'}
                   width="6"
@@ -422,18 +473,19 @@ export default function ChartReveal({
                   <rect className="cg-chrev__wipe" x="0" y="0" width={W} height={H} />
                 </clipPath>
               </defs>
-              {showGrid && data.ticks.map((t, i) => (
-                <line
-                  key={i}
-                  className="cg-chrev__grid"
-                  data-zero={t === 0 || undefined}
-                  x1="0"
-                  x2={W}
-                  y1={r2(data.y(t))}
-                  y2={r2(data.y(t))}
-                  vectorEffect={measured ? undefined : 'non-scaling-stroke'}
-                />
-              ))}
+              {showGrid &&
+                data.ticks.map((t, i) => (
+                  <line
+                    key={i}
+                    className="cg-chrev__grid"
+                    data-zero={t === 0 || undefined}
+                    x1="0"
+                    x2={W}
+                    y1={r2(data.y(t))}
+                    y2={r2(data.y(t))}
+                    vectorEffect={measured ? undefined : 'non-scaling-stroke'}
+                  />
+                ))}
               {type === 'bar' && scrub && (
                 <rect
                   className="cg-chrev__band"
@@ -472,7 +524,9 @@ export default function ChartReveal({
                 </g>
               ) : (
                 <g clipPath={'url(#' + sid + '-wipe)'}>
-                  {data.area && <path className="cg-chrev__area" d={data.area} fill="var(--chrev-s1)" fillOpacity={0.15} />}
+                  {data.area && (
+                    <path className="cg-chrev__area" d={data.area} fill="var(--chrev-s1)" fillOpacity={0.15} />
+                  )}
                   {data.lines.map((d, k) => (
                     <g key={k} style={{ '--c': 'var(--chrev-s' + (k + 1) + ')' }}>
                       {n > 1 && (
@@ -511,6 +565,7 @@ export default function ChartReveal({
             </svg>
             {scrub && (
               <div
+                data-m="drop"
                 className="cg-chrev__tip"
                 aria-hidden="true"
                 style={

@@ -1,5 +1,148 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='globe-reach'] {
+  --m-a: var(--gr-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='globe-reach'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * GlobeReach — a section with a headline and a dotted globe drawn on a 2D
  * canvas: land is a dense field of dots, the sea a sparse one, and accent
@@ -101,28 +244,28 @@ interface View {
 }
 
 const C = {
-  root: "group/gr relative box-border grid content-center w-full max-w-full min-w-0 [padding:clamp(48px,8vw,112px)_clamp(20px,5vw,64px)] overflow-hidden isolate @container text-[color:var(--gr-fg)] bg-[color:var(--gr-bg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--gr-accent:var(--cg-accent,var(--gr-accent-prop,#2563eb))] [--gr-focus:var(--cg-focus,var(--gr-fg))] [--gr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--gr-accent)_78%,var(--gr-fg)))] data-[theme=dark]:[--gr-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--gr-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--gr-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--gr-line:var(--cg-border,#262626)] data-[theme=dark]:[--gr-control:#5e5e5e] data-[theme=dark]:[--gr-hover:rgb(255_255_255/0.04)] data-[theme=light]:[--gr-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--gr-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--gr-muted:var(--cg-muted,#525252)] data-[theme=light]:[--gr-line:var(--cg-border,#e5e5e5)] data-[theme=light]:[--gr-control:#8f8f8f] data-[theme=light]:[--gr-hover:rgb(0_0_0/0.03)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
+  root: "group/gr relative box-border grid content-center w-full max-w-full min-w-0 [padding:clamp(48px,8vw,112px)_clamp(20px,5vw,64px)] overflow-hidden isolate @container text-[color:var(--gr-fg)] bg-[color:var(--gr-bg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--gr-accent:var(--cg-accent,var(--gr-accent-prop,#ff5a1f))] [--gr-focus:var(--cg-focus,var(--gr-fg))] [--gr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--gr-accent)_78%,var(--gr-fg)))] data-[theme=dark]:[--gr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--gr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--gr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--gr-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--gr-control:#5e5e5e] data-[theme=dark]:[--gr-hover:rgb(255_255_255/0.04)] data-[theme=light]:[--gr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--gr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--gr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--gr-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--gr-control:#8f8f8f] data-[theme=light]:[--gr-hover:rgb(0_0_0/0.03)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
   inner: "grid grid-cols-[minmax(0,1fr)] [grid-template-areas:'copy'_'globe'_'lists'] [gap:clamp(28px,4vw,48px)_clamp(32px,5vw,72px)] w-full max-w-[1200px] min-w-0 mx-auto my-0 @min-[860px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] @min-[860px]:[grid-template-areas:'copy_globe'_'lists_globe'] @min-[860px]:items-start",
   copy: "[grid-area:copy] min-w-0",
   eyebrow: "flex items-center gap-2.5 mt-0 mx-0 mb-4 text-[color:var(--gr-muted)] text-[14px] font-medium leading-[1.4] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--gr-accent)] forced-colors:text-[CanvasText] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
-  title: "m-0 text-[color:var(--gr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5vw,58px)] font-semibold tracking-[-0.03em] leading-[1.04] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
+  title: "m-0 text-[color:var(--gr-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5vw,58px)] font-semibold tracking-[-0.03em] leading-[1.04] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   text: "max-w-[52ch] mt-[18px] mx-0 mb-0 text-[color:var(--gr-muted)] text-[length:clamp(15px,1.6vw,18px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   globe: "relative [grid-area:globe] min-w-0 @min-[860px]:self-center",
   stage: "relative box-border w-full max-w-[620px] aspect-square mx-auto my-0 rounded-full cursor-grab group-data-[dragging]/gr:cursor-grabbing [touch-action:pan-y] select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--gr-focus)] before:content-[''] before:absolute before:inset-[8%] before:rounded-full before:pointer-events-none before:[background:transparent] before:[box-shadow:inset_0_0_0_1px_var(--gr-line)] after:content-[''] after:absolute after:inset-[8%] after:rounded-full after:pointer-events-none after:opacity-55 after:[background:radial-gradient(circle,color-mix(in_oklab,var(--gr-fg)_35%,transparent)_1px,transparent_1.6px)_0_0/10px_10px] after:[mask:radial-gradient(circle_at_50%_50%,#000_40%,transparent_72%)] group-data-[ready]/gr:after:hidden forced-colors:before:[background:Canvas] forced-colors:before:[box-shadow:none] forced-colors:before:border forced-colors:before:border-solid forced-colors:before:border-[CanvasText] forced-colors:after:hidden",
   canvas: "absolute inset-0 z-[1] block w-full h-full pointer-events-none",
   hint: "max-w-[44ch] mt-3 mx-auto mb-0 px-[52px] text-[color:var(--gr-muted)] text-[13px] leading-[1.5] text-center [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
-  pause: "absolute right-0 bottom-0 z-[2] grid place-items-center w-11 h-11 p-0 border border-solid border-[color:var(--gr-control)] rounded-lg bg-[color:var(--gr-bg)] text-[color:var(--gr-fg)] cursor-pointer [transition:border-color_.2s_ease,color_.2s_ease] hover:border-[color:var(--gr-fg)] aria-pressed:border-[color:var(--gr-fg)] aria-pressed:bg-[color:var(--gr-fg)] aria-pressed:text-[color:var(--gr-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:hidden motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]",
+  pause: "absolute right-0 bottom-0 z-[2] grid place-items-center w-11 h-11 p-0 border border-solid border-[color:var(--gr-control)] rounded-[10px] bg-[color:var(--gr-bg)] text-[color:var(--gr-fg)] cursor-pointer [transition:border-color_.2s_ease,color_.2s_ease] hover:border-[color:var(--gr-fg)] aria-pressed:border-[color:var(--gr-fg)] aria-pressed:bg-[color:var(--gr-fg)] aria-pressed:text-[color:var(--gr-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:hidden motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]",
   lists: "grid gap-6 [grid-area:lists] min-w-0",
   block: "min-w-0",
   label: "flex items-baseline gap-2.5 mt-0 mx-0 mb-2.5 pb-2.5 border-b border-solid border-[color:var(--gr-line)] text-[color:var(--gr-fg)] text-[14px] font-semibold leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   count: "text-[color:var(--gr-muted)] [font-variant-numeric:tabular-nums] font-medium tracking-normal forced-colors:text-[CanvasText]",
   cities: "grid grid-cols-[repeat(auto-fill,minmax(min(100%,190px),1fr))] gap-x-2 gap-y-0.5 max-h-[26rem] m-0 p-0.5 overflow-y-auto [contain:inline-size] list-none",
-  city: "group/city box-border grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 w-full min-h-11 py-[7px] px-2.5 border border-solid border-transparent rounded-lg bg-transparent text-[color:var(--gr-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease] hover:border-[color:var(--gr-line)] hover:bg-[color:var(--gr-hover)] data-[on]:border-[color:var(--gr-line)] data-[on]:bg-[color:var(--gr-hover)] aria-pressed:border-[color:var(--gr-fg)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:text-[ButtonText] forced-colors:hover:border-[Highlight] forced-colors:data-[on]:border-[Highlight] forced-colors:aria-pressed:border-[Highlight] forced-colors:hover:bg-[Canvas] forced-colors:data-[on]:bg-[Canvas]",
+  city: "group/city box-border grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 w-full min-h-11 py-[7px] px-2.5 border border-solid border-transparent rounded-[10px] bg-transparent text-[color:var(--gr-fg)] [font:inherit] text-left cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease] hover:border-[color:var(--gr-line)] hover:bg-[color:var(--gr-hover)] data-[on]:border-[color:var(--gr-line)] data-[on]:bg-[color:var(--gr-hover)] aria-pressed:border-[color:var(--gr-fg)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--gr-focus)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:text-[ButtonText] forced-colors:hover:border-[Highlight] forced-colors:data-[on]:border-[Highlight] forced-colors:aria-pressed:border-[Highlight] forced-colors:hover:bg-[Canvas] forced-colors:data-[on]:bg-[Canvas]",
   dot: "row-span-2 w-[7px] h-[7px] box-content border-[1.5px] border-solid border-[color:var(--gr-control)] rounded-full [transition:background-color_.2s_ease,border-color_.2s_ease] group-data-[on]/city:border-[color:var(--gr-accent)] group-data-[on]/city:bg-[color:var(--gr-accent)] group-aria-pressed/city:border-[color:var(--gr-accent)] group-aria-pressed/city:bg-[color:var(--gr-accent)] motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:group-data-[on]/city:bg-[Highlight] forced-colors:group-aria-pressed/city:bg-[Highlight]",
   name: "text-[15px] font-semibold leading-[1.3] [overflow-wrap:anywhere]",
-  meta: "text-[color:var(--gr-muted)] text-[12.5px] [font-variant-numeric:tabular-nums] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
+  meta: "text-[color:var(--gr-muted)] text-[13px] [font-variant-numeric:tabular-nums] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   routes: "flex flex-wrap gap-2 m-0 p-0 list-none",
-  route: "inline-flex flex-wrap items-baseline gap-1.5 max-w-full py-1.5 px-3 border border-solid border-[color:var(--gr-line)] rounded-lg text-[color:var(--gr-fg)] text-[13.5px] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
+  route: "inline-flex flex-wrap items-baseline gap-1.5 max-w-full py-1.5 px-3 border border-solid border-[color:var(--gr-line)] rounded-[10px] text-[color:var(--gr-fg)] text-[13.5px] leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   arrow: "text-[color:var(--gr-strong)] forced-colors:text-[CanvasText]",
   sr: "sr-only",
   empty: "m-0 text-[color:var(--gr-muted)] text-[13px] leading-[1.5] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
@@ -205,8 +348,8 @@ export default function GlobeReach({
   pauseLabel = 'Pause globe animation',
   height,
   theme = 'dark',
-  accent = '#2563EB',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: GlobeReachProps) {
   const uid = useId();
@@ -763,7 +906,7 @@ export default function GlobeReach({
   const vars = { '--gr-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section ref={rootRef} className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section data-mech="globe-reach" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className={C.inner}>
         <div className={C.copy}>
           {eyebrow ? <p className={C.eyebrow}>{eyebrow}</p> : null}
@@ -801,7 +944,7 @@ export default function GlobeReach({
             {hint}
           </p>
           {moves ? (
-            <button type="button" className={C.pause} aria-pressed={paused} aria-label={pauseLabel} onClick={() => setPaused((p) => !p)}>
+            <button data-m="key" type="button" className={C.pause} aria-pressed={paused} aria-label={pauseLabel} onClick={() => setPaused((p) => !p)}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                 {paused ? <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />}
               </svg>
@@ -812,13 +955,13 @@ export default function GlobeReach({
         <div className={C.lists}>
           <div className={C.block}>
             <h3 id={uid + '-cities'} className={C.label}>
-              {listTitle} <span className={C.count}>{cities.length}</span>
+              {listTitle} <span className={C.count}><MechDrum text={String(cities.length)} /></span>
             </h3>
             {cities.length ? (
               <ul className={C.cities} aria-labelledby={uid + '-cities'}>
                 {cities.map((c) => (
                   <li key={c.id}>
-                    <button
+                    <button data-m="key"
                       type="button"
                       className={C.city}
                       aria-pressed={pinned === c.id}
@@ -846,7 +989,7 @@ export default function GlobeReach({
           {validRoutes.length ? (
             <div className={C.block}>
               <h3 id={uid + '-routes'} className={C.label}>
-                {routesTitle} <span className={C.count}>{validRoutes.length}</span>
+                {routesTitle} <span className={C.count}><MechDrum text={String(validRoutes.length)} /></span>
               </h3>
               <ul className={C.routes} aria-labelledby={uid + '-routes'}>
                 {validRoutes.map((r, i) => (
@@ -866,7 +1009,7 @@ export default function GlobeReach({
           {dataNote ? <p className={C.note}>{dataNote}</p> : null}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }
 

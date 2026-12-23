@@ -126,7 +126,8 @@ export default function ElasticLetters({
     <Tag
       ref={wrapRef}
       style={{
-        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
         color: 'var(--cg-fg, revert-layer)',
       }}
       className={`relative m-0 ${className}`}

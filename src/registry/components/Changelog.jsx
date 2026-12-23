@@ -76,7 +76,7 @@ export default function Changelog({
   filters = true,
   nav = true,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId().replace(/:/g, '');
@@ -115,16 +115,43 @@ export default function Changelog({
   }, [releases.length]);
 
   return (
-    <section className={`changelog ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cl-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      data-mech="changelog"
+      className={`changelog ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--cl-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="changelog__inner">
         <header className="changelog__head">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__eyebrow">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="changelog__title">{title}</h2>
+          {eyebrow && (
+            <span
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+              className="changelog__eyebrow"
+            >
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="changelog__title"
+          >
+            {title}
+          </h2>
           {text && <p className="changelog__text">{text}</p>}
           {filters && (
             <div className="changelog__filters" role="group" aria-label="Show changes">
               {['all', 'new', 'improved', 'fixed'].map((k) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   key={k}
                   type="button"
                   className="changelog__pill"
@@ -145,7 +172,11 @@ export default function Changelog({
               <ol className="changelog__nav-list">
                 {releases.map((r, i) => (
                   <li key={r.version}>
-                    <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                    <button
+                      data-m="key"
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
                       type="button"
                       className="changelog__nav-item"
                       aria-current={i === current || undefined}
@@ -154,7 +185,15 @@ export default function Changelog({
                         if (el) scrollToEl(el);
                       }}
                     >
-                      <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__nav-version">v{r.version}</span>
+                      <span
+                        style={{
+                          fontFamily:
+                            'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                        }}
+                        className="changelog__nav-version"
+                      >
+                        v{r.version}
+                      </span>
                       <span className="changelog__nav-date">{r.date}</span>
                     </button>
                   </li>
@@ -177,18 +216,41 @@ export default function Changelog({
                   className="changelog__release"
                 >
                   <div className="changelog__release-head">
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__version" data-latest={i === 0 || undefined}>
+                    <span
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
+                      className="changelog__version"
+                      data-latest={i === 0 || undefined}
+                    >
                       v{r.version}
                     </span>
                     <time className="changelog__date">{r.date}</time>
                   </div>
-                  {r.title && <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="changelog__release-title">{r.title}</h3>}
+                  {r.title && (
+                    <h3
+                      style={{
+                        fontFamily:
+                          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                      }}
+                      className="changelog__release-title"
+                    >
+                      {r.title}
+                    </h3>
+                  )}
                   {r.summary && <p className="changelog__summary">{r.summary}</p>}
                   {list.length > 0 ? (
                     <ul className="changelog__changes" key={kind}>
                       {list.map((c, k) => (
-                        <li key={k} className="changelog__change" style={{ '--k': k }}>
-                          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="changelog__badge" data-type={c.type}>
+                        <li data-m="flap" key={k} className="changelog__change" style={{ '--k': k }}>
+                          <span
+                            style={{
+                              fontFamily:
+                                'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                            }}
+                            className="changelog__badge"
+                            data-type={c.type}
+                          >
                             {LABEL[c.type]}
                           </span>
                           <span>{c.text}</span>

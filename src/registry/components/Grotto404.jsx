@@ -2,7 +2,7 @@ import './Grotto404.css';
 
 export default function Grotto404({
   theme = 'dark',
-  accent = '#73eee2',
+  accent = '#FF5A1F',
   title = 'Off the trail.',
   message = 'We couldn’t find this page. Follow the lights back to familiar ground.',
   button = 'Back to home',

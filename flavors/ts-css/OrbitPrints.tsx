@@ -58,8 +58,8 @@ const collection: PrintItem[] = [
   },
 ];
 export default function OrbitPrints({
-  theme = 'light',
-  accent = '#ff764b',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Far horizons',
   angle = 19,
   size = 100,
@@ -173,7 +173,7 @@ export default function OrbitPrints({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section
+    <section data-mech="orbit-prints"
       ref={root}
       className={'orbit-prints ' + className}
       data-theme={theme}

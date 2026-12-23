@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 
 export default function ClickSpark({
   children,
-  sparkColor = '#FF8A3D',
+  sparkColor = '#FF5A1F',
   sparkSize = 12,
   sparkRadius = 22,
   sparkCount = 8,
@@ -94,7 +94,7 @@ export default function ClickSpark({
 
   return (
     <div
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
       ref={wrapRef}
       onClick={handleClick}
       className={`relative h-full w-full ${className}`}

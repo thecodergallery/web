@@ -35,7 +35,7 @@ export default function Aurora({
   return (
     <div
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity } as CSSProperties}
     >
       <style>{KEYFRAMES}</style>
       <div className="pointer-events-none absolute -inset-[20%] -z-10 opacity-[var(--aurora-opacity)] [filter:blur(var(--aurora-blur))]" aria-hidden="true">

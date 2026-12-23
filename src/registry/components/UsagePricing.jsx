@@ -1,6 +1,52 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './UsagePricing.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 const cents = (n) => Math.round(n * 100);
 const clean = (n) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0);
 
@@ -200,7 +246,7 @@ export default function UsagePricing({
   onUsageChange,
   onChoose,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -275,7 +321,7 @@ export default function UsagePricing({
     const dir = (total ?? 0) >= (before.total ?? 0) ? 1 : -1;
     for (const a of [...num.getAnimations(), ...ghost.getAnimations()]) a.cancel();
     ghost.textContent = before.text;
-    const ease = 'cubic-bezier(.2,.9,.2,1)';
+    const ease = 'cubic-bezier(0.2,0.8,0.2,1)';
     ghost.animate(
       [
         { transform: 'translateY(0)', opacity: 1 },
@@ -311,12 +357,12 @@ export default function UsagePricing({
 
   const vars = { '--upr-accent-prop': accent };
   const titleId = uid + '-t';
-  const parts = total === null ? null : fmt.parts(total);
   const recHref = recPlan?.href;
   const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
     <section
+      data-mech="usage-pricing"
       className={'cg-upr ' + className}
       data-theme={theme}
       style={vars}
@@ -354,11 +400,12 @@ export default function UsagePricing({
                     {m.label}
                   </label>
                   <output htmlFor={id} aria-live="off" className="cg-upr__value">
-                    {amount(m, v)}
+                    <MechDrum text={String(amount(m, v))} />
                   </output>
                 </div>
                 <div className="cg-upr__track">
                   <input
+                    data-m="fader"
                     id={id}
                     className="cg-upr__range"
                     type="range"
@@ -390,13 +437,7 @@ export default function UsagePricing({
           <p className="cg-upr__figure">
             <span className="cg-upr__clip">
               <span ref={numRef} className="cg-upr__num">
-                {parts
-                  ? parts.map((p, i) => (
-                      <span key={i} className={p.type === 'currency' ? 'cg-upr__cur' : undefined}>
-                        {p.value}
-                      </span>
-                    ))
-                  : figure}
+                <MechDrum text={figure} />
               </span>
               <span ref={ghostRef} className="cg-upr__ghost" aria-hidden="true" />
             </span>
@@ -480,11 +521,17 @@ export default function UsagePricing({
               const best = q.id === result.recommended;
               const p = plans.find((x) => x.id === q.id);
               return (
-                <li key={q.id} className="cg-upr__plan" data-best={best || undefined} data-fits={q.fits || undefined}>
+                <li
+                  data-m="slab"
+                  key={q.id}
+                  className="cg-upr__plan"
+                  data-best={best || undefined}
+                  data-fits={q.fits || undefined}
+                >
                   <span className="cg-upr__plan-name">
                     {q.name}
                     {best && (
-                      <span className="cg-upr__plan-best">
+                      <span data-m="cap" className="cg-upr__plan-best">
                         <svg {...SVG} width={14} height={14}>
                           <path d="m5 12.5 4.5 4.5L19 7.5" />
                         </svg>

@@ -1,5 +1,69 @@
 import { useState, useRef, useEffect, useId, type ReactNode, type CSSProperties } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='sidebar'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='sidebar'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Hatch: swings down on a hinge along its top edge. */
+[data-mech] [data-m~='hatch'] {
+  transform-origin: top;
+  animation: m-hatch 0.46s var(--m-snap);
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+/* Grip: ridges for the thumb. */
+[data-mech] [data-m~='grip'] {
+  background-image: repeating-linear-gradient(90deg, transparent 0 3px, rgb(0 0 0 / 0.28) 3px 5px);
+  background-position: center;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+[data-mech='sidebar'] [data-m~='row'] {
+  border-radius: 10px;
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s;
+}
+[data-mech='sidebar'] [data-m~='row']:active {
+  translate: 0 2px;
+}
+[data-mech='sidebar'] [data-m~='row'][aria-current='page'],
+[data-mech='sidebar'] [data-m~='row'][aria-current='true'] {
+  box-shadow: inset 3px 0 0 var(--m-a), inset 0 2px 5px rgb(0 0 0 / 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export interface SidebarItem {
   label: string;
   icon?: ReactNode;
@@ -77,7 +141,7 @@ export default function Sidebar({
   theme = 'dark',
   mode = 'auto',
   workspaceName = 'Forma Studio',
-  radius = 18,
+  radius = 16,
   inboxCount = 8,
   taskCount = 3,
   showCounts = true,
@@ -88,7 +152,7 @@ export default function Sidebar({
   onWidthChange = undefined,
   onModeChange = undefined,
   width = 272,
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   items = sample,
   workspaces = [workspaceName.trim() || 'Workspace', 'North Labs', 'Personal'],
   account = 'Alex Morgan',
@@ -230,9 +294,9 @@ export default function Sidebar({
           if (!e.currentTarget.contains(e.relatedTarget)) peek('');
         }}
       >
-        <button
+        <button data-m="row"
           type="button"
-          className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+          className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
           aria-label={item.label}
           aria-current={isActive ? 'page' : undefined}
           aria-expanded={group ? (small ? hint : open || !!query) : undefined}
@@ -285,9 +349,9 @@ export default function Sidebar({
           >
             <div style={{ padding: '10px 8px' }}>{item.label}</div>
             {children.map((p) => (
-              <button
+              <button data-m="row"
                 type="button"
-                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
                 key={p}
                 onClick={() => navigate(p)}
               >
@@ -299,10 +363,10 @@ export default function Sidebar({
         {!small && group && (open || query) && (
           <div style={{ marginLeft: 21, borderLeft: '1px solid ' + line, paddingLeft: 9 }}>
             {filtered.map((p) => (
-              <button
+              <button data-m="row"
                 type="button"
                 key={p}
-                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
                 style={{ height: 32, fontSize: 13 }}
                 aria-current={page === p ? 'page' : undefined}
                 onClick={() => navigate(p)}
@@ -326,16 +390,16 @@ export default function Sidebar({
   );
   function section(text: string) {
     return (
-      <div style={{ height: 34, display: 'flex', alignItems: 'center', padding: '0 12px', color: muted, fontSize: 12 }}>
+      <div style={{ height: 34, display: 'flex', alignItems: 'center', padding: '0 12px', color: muted, fontSize: 13 }}>
         {small ? <span style={{ width: 18, borderTop: '1px solid ' + line }} /> : text}
       </div>
     );
   }
   const button: CSSProperties = { width: 30, padding: 6, height: 30, flexShrink: 0 };
   const handle = (
-    <button
+    <button data-m="row"
       type="button"
-      className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+      className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
       ref={toggle}
       style={button}
       aria-label={phone ? 'Close sidebar' : mini ? 'Expand sidebar' : 'Collapse sidebar'}
@@ -349,10 +413,10 @@ export default function Sidebar({
     requestAnimationFrame(() => toggle.current?.focus());
   };
   return (
-    <div
+    <div data-mech="sidebar" data-theme={theme}
       ref={root}
       className={'w-full min-w-0 flex items-start text-sm font-medium text-left ' + className}
-      style={{ '--cgs-fill': fill, color: fg } as CSSProperties}
+      style={{ ['--m-accent-prop' as string]: accent,  '--cgs-fill': fill, color: fg } as CSSProperties}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           if (menu || searching || hover) {
@@ -373,10 +437,10 @@ export default function Sidebar({
       }}
     >
       {phone && !opened ? (
-        <button
+        <button data-m="row"
           ref={menuButton}
           type="button"
-          className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+          className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
           aria-label="Open sidebar"
           style={{ background: bg, width: 'fit-content', border: '1px solid ' + line }}
           onClick={openDrawer}
@@ -395,7 +459,7 @@ export default function Sidebar({
         <nav
           id={id}
           aria-label="Workspace"
-          className="relative box-border max-w-full min-h-[578px] flex flex-col py-[9px] px-2 border border-solid rounded-[12px] motion-safe:transition-[width,transform] motion-safe:duration-[360ms] motion-safe:ease-[cubic-bezier(.2,.95,.25,1.08)]"
+          className="relative box-border max-w-full min-h-[578px] flex flex-col py-[9px] px-2 border border-solid rounded-[10px] motion-safe:transition-[width,transform] motion-safe:duration-[360ms] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)]"
           style={{
             width: actual,
             borderRadius: radius,
@@ -418,9 +482,9 @@ export default function Sidebar({
           }}
         >
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4 }} data-popup="">
-            <button
+            <button data-m="row"
               type="button"
-              className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+              className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
               style={{ paddingLeft: 8, flex: 1, minWidth: 0 }}
               aria-label="Switch workspace"
               aria-expanded={menu === 'workspace'}
@@ -436,14 +500,14 @@ export default function Sidebar({
             </button>
             {!small && handle}
             {menu === 'workspace' && (
-              <div
-                className="absolute left-0 z-[9] border border-solid rounded-xl box-border w-[200px] p-[5px]"
+              <div data-m="hatch"
+                className="absolute left-0 z-[9] border border-solid rounded-[10px] box-border w-[200px] p-[5px]"
                 style={{ background: bg, borderColor: line, top: 43 }}
               >
                 {workspaces.map((w) => (
-                  <button
+                  <button data-m="row"
                     type="button"
-                    className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                    className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
                     key={w}
                     onClick={() => {
                       switchTo(w);
@@ -484,7 +548,7 @@ export default function Sidebar({
                     padding: 0,
                   }}
                 />
-                {!query && <kbd style={{ whiteSpace: 'nowrap', fontSize: 11 }}>Ctrl K</kbd>}
+                {!query && <kbd data-m="cap" style={{ whiteSpace: 'nowrap', fontSize: 13 }}>Ctrl K</kbd>}
               </div>
             )
           )}
@@ -499,9 +563,9 @@ export default function Sidebar({
               style={{ position: 'relative', borderTop: '1px solid ' + line, paddingTop: 7, marginTop: 5 }}
               data-popup=""
             >
-              <button
+              <button data-m="row"
                 type="button"
-                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
                 style={{ paddingLeft: 8, overflow: 'hidden' }}
                 aria-label="Account"
                 aria-expanded={menu === 'account'}
@@ -511,7 +575,7 @@ export default function Sidebar({
                   style={{
                     ...chip,
                     borderRadius: '50%',
-                    fontSize: 11,
+                    fontSize: 13,
                     background: light ? '#f2f2f2' : '#1c1c1c',
                     color: light ? '#525252' : '#a3a3a3',
                   }}
@@ -530,15 +594,15 @@ export default function Sidebar({
                 )}
               </button>
               {menu === 'account' && (
-                <div
-                  className="absolute left-0 z-[9] border border-solid rounded-xl box-border w-[200px] p-[5px]"
+                <div data-m="hatch"
+                  className="absolute left-0 z-[9] border border-solid rounded-[10px] box-border w-[200px] p-[5px]"
                   style={{ background: bg, borderColor: line, bottom: 42 }}
                 >
                   {['Profile', 'Preferences'].map((p) => (
-                    <button
+                    <button data-m="row"
                       type="button"
                       key={p}
-                      className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[9px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
+                      className="relative box-border flex gap-[11px] items-center w-full h-[38px] border-0 px-3 py-0 rounded-[10px] bg-transparent text-inherit cursor-pointer whitespace-nowrap text-left motion-safe:transition-colors hover:bg-[var(--cgs-fill)] aria-[current=page]:bg-[var(--cgs-fill)] focus-visible:outline-2"
                       onClick={() => navigate(p)}
                     >
                       {p}
@@ -549,7 +613,7 @@ export default function Sidebar({
             </div>
           )}
           {resizable && !phone && (
-            <div
+            <div data-m="grip"
               role="separator"
               aria-label="Resize sidebar"
               aria-orientation="vertical"
@@ -557,7 +621,7 @@ export default function Sidebar({
               aria-valuemin={60}
               aria-valuemax={372}
               aria-valuenow={actual}
-              className="absolute top-[14px] bottom-[14px] -right-[5px] w-[10px] cursor-ew-resize touch-none rounded-md hover:bg-[var(--cgs-fill)]"
+              className="absolute top-[14px] bottom-[14px] -right-[5px] w-[10px] cursor-ew-resize touch-none rounded-[6px] hover:bg-[var(--cgs-fill)]"
               onKeyDown={(e) => {
                 if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
                   e.preventDefault();
@@ -600,6 +664,6 @@ export default function Sidebar({
           )}
         </nav>
       )}
-    </div>
+    <style>{mech}</style></div>
   );
 }

@@ -94,9 +94,9 @@ export default function DepartureBoardHero({
   secondaryHref = '#',
   interval = 2600, // ms a word stays after it lands
   stepMs = 55, // ms per flip
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#FFD553',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   height = '100svh', // min height of the section
   className = '',
 }: DepartureBoardHeroProps) {
@@ -131,24 +131,24 @@ export default function DepartureBoardHero({
   }, [reduced, active, index, list.length, stepMs, interval]);
 
   return (
-    <section
+    <section data-mech="departure-board-hero"
       ref={ref}
       className={`departure-hero ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size } as CSSProperties}
     >
       <div className="departure-hero__inner">
-        <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="departure-hero__meta">
+        <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="departure-hero__meta">
           <span>{board}</span>
-          <i className="departure-hero__rule" aria-hidden="true" />
+          <i data-m="rail" className="departure-hero__rule" aria-hidden="true" />
           <span className="departure-hero__status">
-            <i className="departure-hero__dot" aria-hidden="true" />
+            <i data-m="lamp" className="departure-hero__dot" aria-hidden="true" />
             {status}
           </span>
           <span className="departure-hero__time">{time || '--:--'}</span>
         </div>
 
-        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="departure-hero__title">
+        <h1 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="departure-hero__title">
           <span className="departure-hero__lead">{lead}</span>
           <span className="departure-hero__sr" aria-live="polite">
             {word.toLowerCase()}
@@ -172,7 +172,7 @@ export default function DepartureBoardHero({
               </a>
             )}
             {secondaryLabel && (
-              <a className="departure-hero__btn departure-hero__btn--ghost" href={secondaryHref}>
+              <a data-m="key" className="departure-hero__btn departure-hero__btn--ghost" href={secondaryHref}>
                 {secondaryLabel}
               </a>
             )}

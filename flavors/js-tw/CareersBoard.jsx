@@ -1,5 +1,101 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='careers-board'] {
+  --m-a: var(--crb-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='careers-board'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Lever: a square block thrown across a slot. */
+[data-mech] [data-m~='lever'] {
+  border-radius: 8px;
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.35);
+}
+[data-mech] [data-m~='knob'] {
+  border-radius: 5px;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+  transition: transform 0.28s var(--m-snap), translate 0.28s var(--m-snap), left 0.28s var(--m-snap), background-color 0.2s;
+}
+/* Hatch: swings down on a hinge along its top edge. */
+[data-mech] [data-m~='hatch'] {
+  transform-origin: top;
+  animation: m-hatch 0.46s var(--m-snap);
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * CareersBoard — an open-roles section: a search box, team and location
  * chips and a remote-only switch, roles grouped under a team spine, and
@@ -11,13 +107,13 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--crb-accent:var(--cg-accent,var(--crb-accent-prop,#2563eb))] [--crb-strong:var(--cg-accent-text,color-mix(in_oklab,var(--crb-accent)_78%,var(--crb-fg)))] [--crb-focus:var(--cg-focus,var(--crb-fg))] [--crb-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--crb-motion:1] motion-reduce:[--crb-motion:0] data-[theme=dark]:[--crb-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--crb-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--crb-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--crb-border:var(--cg-border,#262626)] data-[theme=dark]:[--crb-control:#5e5e5e] data-[theme=dark]:[--crb-hover:rgb(255_255_255/0.03)] data-[theme=dark]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_34%,transparent)] data-[theme=light]:[--crb-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--crb-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--crb-muted:var(--cg-muted,#525252)] data-[theme=light]:[--crb-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--crb-control:#8f8f8f] data-[theme=light]:[--crb-hover:rgb(0_0_0/0.025)] data-[theme=light]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_22%,transparent)]',
+  root: 'relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--crb-bg)] text-[color:var(--crb-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--crb-accent:var(--cg-accent,var(--crb-accent-prop,#ff5a1f))] [--crb-strong:var(--cg-accent-text,color-mix(in_oklab,var(--crb-accent)_78%,var(--crb-fg)))] [--crb-focus:var(--cg-focus,var(--crb-fg))] [--crb-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--crb-motion:1] motion-reduce:[--crb-motion:0] data-[theme=dark]:[--crb-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--crb-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--crb-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--crb-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--crb-control:#5e5e5e] data-[theme=dark]:[--crb-hover:rgb(255_255_255/0.03)] data-[theme=dark]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_34%,transparent)] data-[theme=light]:[--crb-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--crb-fg:var(--cg-fg,#101011)] data-[theme=light]:[--crb-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--crb-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--crb-control:#8f8f8f] data-[theme=light]:[--crb-hover:rgb(0_0_0/0.025)] data-[theme=light]:[--crb-mark:color-mix(in_oklab,var(--crb-accent)_22%,transparent)]',
   head: 'grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-5 mb-10 @max-[560px]:grid-cols-[minmax(0,1fr)]',
   intro: 'grid gap-3.5 min-w-0 max-w-[720px]',
   kicker: 'flex flex-wrap items-center gap-x-3.5 gap-y-2',
   eyebrow:
     "inline-flex items-center gap-2.5 text-[color:var(--crb-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-1.5 before:rounded-full before:bg-[color:var(--crb-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
-  note: 'py-0.5 px-2 border border-[color:var(--crb-border)] rounded-md text-[color:var(--crb-muted)] text-[12px] font-medium leading-[1.5]',
+  note: 'py-0.5 px-2 border border-[color:var(--crb-border)] rounded-[6px] text-[color:var(--crb-muted)] text-[13px] font-medium leading-[1.5]',
   title:
     'm-0 [font-family:var(--crb-display)] text-[length:clamp(30px,4.6cqi,48px)] font-semibold leading-[1.08] tracking-[-0.03em] [overflow-wrap:anywhere]',
   text: 'm-0 max-w-[58ch] text-[color:var(--crb-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
@@ -26,7 +122,7 @@ const C = {
   totalNum:
     'text-[color:var(--crb-fg)] [font-family:var(--crb-display)] text-[length:clamp(40px,6cqi,60px)] font-semibold leading-none tracking-[-0.04em] tabular-nums',
   totalText: 'text-[color:var(--crb-muted)] text-[13px] leading-[1.4]',
-  none: 'grid justify-items-start gap-2.5 mt-4 p-[clamp(20px,4cqi,32px)] border border-dashed border-[color:var(--crb-control)] rounded-lg',
+  none: 'grid justify-items-start gap-2.5 mt-4 p-[clamp(20px,4cqi,32px)] border border-dashed border-[color:var(--crb-control)] rounded-[10px]',
   noneTitle: 'm-0 [font-family:var(--crb-display)] text-[20px] font-semibold leading-[1.3] [overflow-wrap:anywhere]',
   noneText: 'm-0 text-[color:var(--crb-muted)] text-[15px] leading-[1.5]',
   noneActions: 'flex flex-wrap items-center gap-x-5 gap-y-1',
@@ -36,12 +132,12 @@ const C = {
   field:
     'relative flex items-center [&>svg]:absolute [&>svg]:left-[13px] [&>svg]:text-[color:var(--crb-muted)] [&>svg]:pointer-events-none',
   input:
-    'box-border w-full min-w-0 min-h-11 py-0 pr-3.5 pl-10 border border-[color:var(--crb-control)] rounded-lg bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[16px] placeholder:text-[color:var(--crb-muted)] placeholder:opacity-100 transition-[border-color] duration-150 motion-reduce:[transition:none] hover:border-[color:var(--crb-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] focus-visible:border-[color:var(--crb-fg)]',
+    'box-border w-full min-w-0 min-h-11 py-0 pr-3.5 pl-10 border border-[color:var(--crb-control)] rounded-[10px] bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[16px] placeholder:text-[color:var(--crb-muted)] placeholder:opacity-100 transition-[border-color] duration-150 motion-reduce:[transition:none] hover:border-[color:var(--crb-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] focus-visible:border-[color:var(--crb-fg)]',
   group: 'grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 @max-[560px]:grid-cols-[minmax(0,1fr)]',
   chips: 'flex flex-wrap gap-2 min-w-0',
-  chip: "group/chip inline-flex items-center gap-2 box-border min-h-11 max-w-full py-0 px-3.5 border border-[color:var(--crb-control)] rounded-lg bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[13.5px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:[transition:none] [&>svg]:flex-none [&>svg]:text-[color:var(--crb-muted)] hover:border-[color:var(--crb-fg)] aria-pressed:border-[color:var(--crb-fg)] aria-pressed:bg-[color:var(--crb-fg)] aria-pressed:text-[color:var(--crb-bg)] aria-pressed:before:content-['✓'] aria-pressed:before:font-bold aria-pressed:[&>svg]:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]",
+  chip: "group/chip inline-flex items-center gap-2 box-border min-h-11 max-w-full py-0 px-3.5 border border-[color:var(--crb-control)] rounded-[10px] bg-transparent text-[color:var(--crb-fg)] [font-family:inherit] text-[13.5px] font-medium leading-[1.2] text-left [overflow-wrap:anywhere] cursor-pointer [-webkit-tap-highlight-color:transparent] transition-[background-color,color,border-color] duration-150 motion-reduce:[transition:none] [&>svg]:flex-none [&>svg]:text-[color:var(--crb-muted)] hover:border-[color:var(--crb-fg)] aria-pressed:border-[color:var(--crb-fg)] aria-pressed:bg-[color:var(--crb-fg)] aria-pressed:text-[color:var(--crb-bg)] aria-pressed:before:content-['✓'] aria-pressed:before:font-bold aria-pressed:[&>svg]:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:aria-pressed:[forced-color-adjust:none] forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:border-[Highlight]",
   chipN:
-    'text-[color:var(--crb-muted)] text-[12px] tabular-nums group-aria-pressed/chip:text-current group-aria-pressed/chip:opacity-70',
+    'text-[color:var(--crb-muted)] text-[13px] tabular-nums group-aria-pressed/chip:text-current group-aria-pressed/chip:opacity-70',
   switch: 'inline-flex items-center gap-3 justify-self-start min-h-11 text-[14px] font-medium cursor-pointer',
   check: 'peer sr-only',
   track:
@@ -75,7 +171,7 @@ const C = {
   duties:
     'grid gap-1.5 m-0 pl-[18px] text-[14.5px] leading-[1.55] [overflow-wrap:anywhere] [list-style:square] marker:text-[color:var(--crb-accent)]',
   apply:
-    'inline-flex items-center gap-2.5 box-border max-w-full min-h-11 mt-2 py-2.5 px-[18px] rounded-lg bg-[color:var(--crb-fg)] text-[color:var(--crb-bg)] text-[14.5px] font-semibold leading-[1.25] no-underline [overflow-wrap:anywhere] transition-opacity duration-150 motion-reduce:[transition:none] hover:opacity-[0.86] [&>svg]:flex-none [&>svg]:[transition:transform_calc(var(--crb-motion,1)*.2s)] hover:[&>svg]:[transform:translateX(calc(var(--crb-motion,1)*3px))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]',
+    'inline-flex items-center gap-2.5 box-border max-w-full min-h-11 mt-2 py-2.5 px-[18px] rounded-[10px] text-[14.5px] font-semibold leading-[1.25] no-underline [overflow-wrap:anywhere] transition-opacity duration-150 motion-reduce:[transition:none] [&>svg]:flex-none [&>svg]:[transition:transform_calc(var(--crb-motion,1)*.2s)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] bg-[var(--crb-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--crb-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--crb-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--crb-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--crb-accent),#000_48%)] active:[translate:0_3px]',
   soon: 'm-0 text-[color:var(--crb-muted)] text-[14px]',
   link: 'text-[color:var(--crb-fg)] font-medium underline decoration-[color:var(--crb-control)] underline-offset-4 hover:decoration-[color:var(--crb-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--crb-focus)]',
   linkAction:
@@ -315,7 +411,7 @@ export default function CareersBoard({
   applyLabel = 'Apply for this role',
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -404,7 +500,13 @@ export default function CareersBoard({
     .filter((g) => g.list.length > 0);
 
   return (
-    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section
+      data-mech="careers-board"
+      className={C.root + ' ' + className}
+      data-theme={theme}
+      style={vars}
+      aria-labelledby={titleId}
+    >
       <header className={C.head}>
         <div className={C.intro}>
           <div className={C.kicker}>
@@ -446,6 +548,7 @@ export default function CareersBoard({
               <div className={C.field}>
                 <Icon name="search" />
                 <input
+                  data-m="well"
                   id={searchId}
                   className={C.input}
                   type="search"
@@ -468,6 +571,7 @@ export default function CareersBoard({
                 <div className={C.chips}>
                   {teamList.map((t) => (
                     <button
+                      data-m="key"
                       key={t.name}
                       type="button"
                       className={C.chip}
@@ -491,6 +595,7 @@ export default function CareersBoard({
                 <div className={C.chips}>
                   {places.map((p) => (
                     <button
+                      data-m="key"
                       key={p}
                       type="button"
                       className={C.chip}
@@ -515,8 +620,8 @@ export default function CareersBoard({
                     change(() => setRemoteOnly(v));
                   }}
                 />
-                <span className={C.track} aria-hidden="true">
-                  <span className={C.thumb} />
+                <span data-m="lever" className={C.track} aria-hidden="true">
+                  <span data-m="knob" className={C.thumb} />
                 </span>
                 Remote only
               </label>
@@ -530,7 +635,7 @@ export default function CareersBoard({
                 : 'Showing all ' + roles.length + (roles.length === 1 ? ' role' : ' roles')}
             </p>
             {filtered && (
-              <button type="button" className={C.clear} onClick={clearAll}>
+              <button data-m="key" type="button" className={C.clear} onClick={clearAll}>
                 Clear filters
               </button>
             )}
@@ -548,7 +653,7 @@ export default function CareersBoard({
               </p>
               <p className={C.noneText}>Try fewer words or clear the filters to see every role.</p>
               <div className={C.noneActions}>
-                <button type="button" className={C.clear} onClick={clearAll}>
+                <button data-m="key" type="button" className={C.clear} onClick={clearAll}>
                   Clear search and filters
                 </button>
                 {openHref && (
@@ -600,9 +705,9 @@ export default function CareersBoard({
                                   )}
                                 </span>
                               </span>
-                              <span className={C.plus} aria-hidden="true" />
+                              <span data-m="cap" className={C.plus} aria-hidden="true" />
                             </summary>
-                            <div className={C.detail}>
+                            <div data-m="hatch" className={C.detail}>
                               {r.summary && <p className={C.summary}>{r.summary}</p>}
                               {r.responsibilities && r.responsibilities.length > 0 && (
                                 <>
@@ -646,6 +751,7 @@ export default function CareersBoard({
       <p className={C.sr} role="status" aria-live="polite">
         {announce}
       </p>
+      <style>{mech}</style>
     </section>
   );
 }

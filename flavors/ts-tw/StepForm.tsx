@@ -1,5 +1,149 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='step-form'] {
+  --m-a: var(--step-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='step-form'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Socket: a checkbox whose block snaps in. */
+[data-mech] [data-m~='socket'] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-well);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+[data-mech] [data-m~='socket']::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  background: var(--m-a);
+  transform: scale(0);
+  transition: transform 0.24s var(--m-snap);
+}
+[data-mech] [data-m~='socket']:checked::before {
+  transform: none;
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Gauge: progress shown as separate ticks. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 8px;
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+}
+[data-mech='step-form'] [data-state='current'] [data-m~='cap'],
+[data-mech='step-form'] [data-state='done'] [data-m~='cap'] {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: none;
+  translate: 0 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export type StepFieldType = 'text' | 'email' | 'password' | 'textarea' | 'select' | 'checkbox';
 export type StepValue = string | boolean;
 export type StepValues = Record<string, StepValue>;
@@ -98,31 +242,31 @@ const SAMPLE_STEPS: FormStep[] = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/root relative box-border w-full max-w-[640px] @container isolate p-7 overflow-hidden border border-[color:var(--step-border)] rounded-[var(--step-radius)] bg-[color:var(--step-bg)] text-[color:var(--step-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--step-accent:var(--cg-accent,var(--step-accent-prop,#ff7a5c))] [--step-focus:var(--cg-focus,var(--step-strong))] [--step-ink:var(--cg-ink,#111111)] data-[theme=dark]:[--step-bg:var(--cg-card,#101010)] data-[theme=dark]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--step-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--step-border:var(--cg-border,#353535)] data-[theme=dark]:[--step-line:#888888] data-[theme=dark]:[--step-field:color-mix(in_oklab,var(--step-fg)_4%,var(--step-bg))] data-[theme=dark]:[--step-strong:var(--step-accent)] data-[theme=dark]:[--step-indigo:#7b6cff] data-[theme=dark]:[--step-danger:#ff9db0] data-[theme=light]:[--step-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--step-muted:var(--cg-muted,#606060)] data-[theme=light]:[--step-border:var(--cg-border,#dddddd)] data-[theme=light]:[--step-line:#777777] data-[theme=light]:[--step-field:color-mix(in_oklab,var(--step-fg)_3%,var(--step-bg))] data-[theme=light]:[--step-strong:color-mix(in_oklab,var(--step-accent)_66%,#000)] data-[theme=light]:[--step-indigo:#4b3fd6] data-[theme=light]:[--step-danger:#c0264f] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[220px] before:-z-10 before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden @max-[460px]:py-5 @max-[460px]:px-4 ",
+  root: "group/root relative box-border w-full max-w-[640px] @container isolate p-7 overflow-hidden border border-[color:var(--step-border)] rounded-[var(--step-radius)] bg-[color:var(--step-bg)] text-[color:var(--step-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--step-accent:var(--cg-accent,var(--step-accent-prop,#ff5a1f))] [--step-focus:var(--cg-focus,var(--step-strong))] [--step-ink:var(--cg-on-accent,oklch(from_var(--step-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] data-[theme=dark]:[--step-bg:var(--cg-card,#232328)] data-[theme=dark]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--step-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--step-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--step-line:#888888] data-[theme=dark]:[--step-field:color-mix(in_oklab,var(--step-fg)_4%,var(--step-bg))] data-[theme=dark]:[--step-strong:var(--step-accent)] data-[theme=dark]:[--step-indigo:#7b6cff] data-[theme=dark]:[--step-danger:#ff9db0] data-[theme=light]:[--step-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--step-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--step-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--step-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--step-line:#777777] data-[theme=light]:[--step-field:color-mix(in_oklab,var(--step-fg)_3%,var(--step-bg))] data-[theme=light]:[--step-strong:color-mix(in_oklab,var(--step-accent)_66%,#000)] data-[theme=light]:[--step-indigo:#4b3fd6] data-[theme=light]:[--step-danger:#c0264f] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[220px] before:-z-10 before:pointer-events-none  data-[decoration=none]:before:hidden forced-colors:before:hidden @max-[460px]:py-5 @max-[460px]:px-4 ",
   top: "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-[22px]",
-  title: "m-0 min-w-0 [font-family:var(--cg-font-display,inherit)] text-[24px] font-[650] tracking-[-0.02em] leading-[1.2] [overflow-wrap:anywhere]",
-  sample: "py-1 px-2.5 border border-[color:var(--step-border)] rounded-full text-[color:var(--step-muted)] text-[12px] font-semibold tracking-[0.02em]",
+  title: "m-0 min-w-0 [font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[24px] font-[650] tracking-[-0.02em] leading-[1.2] [overflow-wrap:anywhere]",
+  sample: "py-1 px-2.5 border border-[color:var(--step-border)] rounded-[10px] text-[color:var(--step-muted)] text-[13px] font-semibold tracking-[0.02em]",
   steps: "flex mt-0 mx-0 mb-[26px] p-0 list-none",
   item: "group/item relative flex-[1_1_0] min-w-0",
-  line: "absolute top-[21px] left-[calc(-50%+24px)] right-[calc(50%+24px)] h-0.5 rounded-sm bg-[color:var(--step-border)] overflow-hidden pointer-events-none forced-colors:bg-[CanvasText]",
-  fill: "absolute inset-0 bg-[color:var(--step-accent)] [transform:scaleX(0)] origin-left [transition:transform_.5s_cubic-bezier(.2,.9,.2,1)] group-data-[state=done]/item:[transform:scaleX(1)] group-data-[state=current]/item:[transform:scaleX(1)] motion-reduce:[transition:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight]",
-  jump: "flex flex-col items-center gap-1.5 box-border w-full min-h-11 pt-1 px-1 pb-0.5 border-0 rounded-xl bg-transparent text-[color:var(--step-muted)] [font:inherit] text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--step-focus)]",
+  line: "absolute top-[21px] left-[calc(-50%+24px)] right-[calc(50%+24px)] h-0.5 rounded-[2px] bg-[color:var(--step-border)] overflow-hidden pointer-events-none forced-colors:bg-[CanvasText]",
+  fill: "absolute inset-0 bg-[color:var(--step-accent)] [transform:scaleX(0)] origin-left [transition:transform_.5s_cubic-bezier(0.2,0.8,0.2,1)] group-data-[state=done]/item:[transform:scaleX(1)] group-data-[state=current]/item:[transform:scaleX(1)] motion-reduce:[transition:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight]",
+  jump: "flex flex-col items-center gap-1.5 box-border w-full min-h-11 pt-1 px-1 pb-0.5 border-0 rounded-[10px] bg-transparent text-[color:var(--step-muted)] [font:inherit] text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--step-focus)]",
   jumpButton: "group/jump cursor-pointer",
   dot: "grid place-items-center box-border w-[34px] h-[34px] border-[1.5px] border-[color:var(--step-line)] rounded-full bg-[color:var(--step-bg)] text-[14px] font-[650] tabular-nums [transition:background-color_.3s_ease,border-color_.3s_ease,color_.3s_ease] group-data-[state=current]/item:border-2 group-data-[state=current]/item:border-[color:var(--step-strong)] group-data-[state=current]/item:text-[color:var(--step-strong)] group-data-[state=current]/item:[box-shadow:0_0_0_5px_color-mix(in_oklab,var(--step-accent)_18%,transparent)] group-data-[decoration=none]/root:group-data-[state=current]/item:[box-shadow:none] group-data-[state=done]/item:border-[color:var(--step-accent)] group-data-[state=done]/item:bg-[color:var(--step-accent)] group-data-[state=done]/item:text-[color:var(--step-ink)] motion-reduce:[transition:none] forced-colors:group-data-[state=current]/item:border-[Highlight] forced-colors:group-data-[state=done]/item:[forced-color-adjust:none] forced-colors:group-data-[state=done]/item:bg-[Highlight] forced-colors:group-data-[state=done]/item:text-[HighlightText]",
   name: "max-w-full text-[13px] leading-[1.3] [overflow-wrap:anywhere] group-hover/jump:text-[color:var(--step-fg)] group-hover/jump:underline group-hover/jump:underline-offset-[3px] group-data-[state=current]/item:text-[color:var(--step-fg)] group-data-[state=current]/item:font-[650] @max-[460px]:group-data-[state=done]/item:sr-only @max-[460px]:group-data-[state=todo]/item:sr-only",
   form: "block m-0",
-  panel: "data-[dir]:[transition:opacity_.32s_ease,transform_.42s_cubic-bezier(.2,.9,.2,1)] starting:data-[dir=next]:opacity-0 starting:data-[dir=next]:[transform:translateX(24px)] starting:data-[dir=back]:opacity-0 starting:data-[dir=back]:[transform:translateX(-24px)] motion-reduce:[transition:none]",
+  panel: "data-[dir]:[transition:opacity_.32s_ease,transform_.42s_cubic-bezier(0.2,0.8,0.2,1)] starting:data-[dir=next]:opacity-0 starting:data-[dir=next]:[transform:translateX(24px)] starting:data-[dir=back]:opacity-0 starting:data-[dir=back]:[transform:translateX(-24px)] motion-reduce:[transition:none]",
   set: "min-w-0 m-0 p-0 border-0",
   legend: "w-full p-0",
-  heading: "m-0 [font-family:var(--cg-font-display,inherit)] text-[22px] font-[650] tracking-[-0.015em] leading-[1.25] [overflow-wrap:anywhere] focus:outline-none",
-  count: "block mb-1 text-[color:var(--step-strong)] [font:600_12px/1.3_var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] tracking-[0.12em] uppercase",
+  heading: "m-0 [font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[22px] font-[650] tracking-[-0.015em] leading-[1.25] [overflow-wrap:anywhere] focus:outline-none",
+  count: "block mb-1 text-[color:var(--step-strong)] [font:600_13px/1.3_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] ",
   desc: "mt-1.5 mx-0 mb-0 text-[color:var(--step-muted)] text-[15px] leading-normal [overflow-wrap:anywhere]",
   doneDesc: "m-0 text-[color:var(--step-muted)] text-[15px] leading-normal [overflow-wrap:anywhere]",
   fields: "grid gap-[18px] mt-5",
   field: "grid gap-[7px] min-w-0",
   label: "text-[14px] font-semibold leading-[1.35] [overflow-wrap:anywhere]",
   opt: "text-[color:var(--step-muted)] font-normal",
-  control: "box-border w-full min-h-12 m-0 py-[11px] px-3.5 border border-[color:var(--step-line)] rounded-xl bg-[color:var(--step-field)] text-[color:var(--step-fg)] [font:inherit] text-[16px] leading-[1.4] [transition:border-color_.2s_ease] placeholder:text-[color:var(--step-muted)] placeholder:opacity-100 hover:border-[color:var(--step-muted)] focus-visible:border-[color:var(--step-strong)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--step-focus)] aria-[invalid=true]:border-[color:var(--step-danger)] motion-reduce:[transition:none] forced-colors:aria-[invalid=true]:border-[Mark]",
+  control: "box-border w-full min-h-12 m-0 py-[11px] px-3.5 border border-[color:var(--step-line)] rounded-[10px] bg-[color:var(--step-field)] text-[color:var(--step-fg)] [font:inherit] text-[16px] leading-[1.4] [transition:border-color_.2s_ease] placeholder:text-[color:var(--step-muted)] placeholder:opacity-100 hover:border-[color:var(--step-muted)] focus-visible:border-[color:var(--step-strong)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--step-focus)] aria-[invalid=true]:border-[color:var(--step-danger)] motion-reduce:[transition:none] forced-colors:aria-[invalid=true]:border-[Mark]",
   area: "min-h-[116px] resize-y",
   selectControl: "appearance-none pr-11 cursor-pointer [&>option]:bg-[color:var(--step-bg)] [&>option]:text-[color:var(--step-fg)]",
   select: "relative block",
@@ -133,7 +277,7 @@ const C = {
   error: "flex items-start gap-[7px] text-[color:var(--step-danger)] text-[13px] font-[550] leading-[1.45] [overflow-wrap:anywhere] [&>svg]:flex-none [&>svg]:mt-px",
   summary: "flex items-start gap-[7px] mt-4 mx-0 mb-0 py-[11px] px-3.5 border-l-[3px] border-[color:var(--step-danger)] rounded-[10px] bg-[color:color-mix(in_oklab,var(--step-danger)_9%,var(--step-bg))] text-[color:var(--step-danger)] text-[14px] font-[550] leading-[1.45] [overflow-wrap:anywhere] [&>svg]:flex-none [&>svg]:mt-px forced-colors:border-[Mark]",
   review: "grid gap-3 mt-[18px]",
-  group: "pt-1.5 pr-2 pb-3.5 pl-4 border border-[color:var(--step-border)] rounded-2xl bg-[color:var(--step-field)]",
+  group: "pt-1.5 pr-2 pb-3.5 pl-4 border border-[color:var(--step-border)] rounded-[16px] bg-[color:var(--step-field)]",
   groupHead: "flex items-center justify-between gap-3",
   groupTitle: "min-w-0 text-[15px] font-[650] [overflow-wrap:anywhere]",
   edit: "flex-none min-w-11 min-h-11 py-0 px-3 border-0 rounded-[10px] bg-transparent text-[color:var(--step-strong)] [font:inherit] text-[14px] font-semibold underline underline-offset-[3px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--step-focus)]",
@@ -143,12 +287,12 @@ const C = {
   dd: "m-0 [overflow-wrap:anywhere] whitespace-pre-line",
   none: "text-[color:var(--step-muted)] italic",
   nav: "flex flex-wrap justify-end gap-3 mt-[26px]",
-  btn: "inline-flex items-center justify-center gap-[9px] box-border min-h-12 py-0 px-[22px] border border-transparent rounded-xl [font:inherit] text-[15px] font-[650] cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease,transform_.2s_ease] active:[transform:translateY(1px)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--step-focus)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:[transition:none] motion-reduce:active:[transform:none] @max-[460px]:flex-auto forced-colors:border-[ButtonText]",
-  primary: "ml-auto bg-[color:var(--step-accent)] text-[color:var(--step-ink)] hover:bg-[color:color-mix(in_oklab,var(--step-accent)_88%,var(--step-fg))] aria-disabled:cursor-progress",
+  btn: "inline-flex items-center justify-center gap-[9px] box-border min-h-12 py-0 px-[22px] border border-transparent rounded-[10px] [font:inherit] text-[15px] font-[650] cursor-pointer [transition:background-color_.2s_ease,border-color_.2s_ease,transform_.2s_ease] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--step-focus)] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:[transition:none] motion-reduce:active:[transform:none] @max-[460px]:flex-auto forced-colors:border-[ButtonText]",
+  primary: "ml-auto bg-[var(--step-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--step-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] shadow-[0_4px_0_color-mix(in_oklab,var(--step-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--step-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--step-accent),#000_48%)] active:[translate:0_3px] aria-disabled:cursor-progress",
   ghost: "border-[color:var(--step-line)] bg-transparent text-[color:var(--step-fg)] hover:border-[color:var(--step-fg)]",
   spin: "w-4 h-4 box-border border-2 border-current border-r-transparent rounded-full animate-spin motion-reduce:[animation-duration:2.4s]",
   done: "grid justify-items-start gap-3 pt-2 px-0 pb-1",
-  doneMark: "grid place-items-center w-14 h-14 rounded-full bg-[color:var(--step-accent)] text-[color:var(--step-ink)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+  doneMark: "grid place-items-center w-14 h-14 rounded-full bg-[color:var(--step-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--step-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
   sr: "sr-only",
 };
 
@@ -199,7 +343,7 @@ export default function StepForm({
   successTitle = 'You are all set',
   successText = 'Thanks. We have everything we need.',
   theme = 'dark',
-  accent = '#FF7A5C',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: StepFormProps) {
@@ -380,7 +524,7 @@ export default function StepForm({
       return (
         <div key={f.name} className={C.field} data-invalid={err ? true : undefined}>
           <label className={C.check} htmlFor={id}>
-            <input {...common} ref={ref} type="checkbox" className={C.box} checked={v === true} onChange={(e) => change(f, e.target.checked)} />
+            <input data-m="socket" {...common} ref={ref} type="checkbox" className={C.box} checked={v === true} onChange={(e) => change(f, e.target.checked)} />
             <span>
               {f.label}
               {!f.required && <span className={C.opt}> (optional)</span>}
@@ -400,10 +544,10 @@ export default function StepForm({
       <div key={f.name} className={C.field} data-invalid={err ? true : undefined}>
         {label}
         {type === 'textarea' ? (
-          <textarea {...common} ref={ref} className={C.control + ' ' + C.area} rows={4} placeholder={f.placeholder} autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)} />
+          <textarea data-m="well" {...common} ref={ref} className={C.control + ' ' + C.area} rows={4} placeholder={f.placeholder} autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)} />
         ) : type === 'select' ? (
           <span className={C.select}>
-            <select {...common} ref={ref} className={C.control + ' ' + C.selectControl} autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)}>
+            <select data-m="well" {...common} ref={ref} className={C.control + ' ' + C.selectControl} autoComplete={f.autoComplete} value={text} onChange={(e) => change(f, e.target.value)}>
               <option value="">{f.placeholder ?? 'Choose…'}</option>
               {optionsOf(f).map((o) => (
                 <option key={o.value} value={o.value}>
@@ -414,7 +558,7 @@ export default function StepForm({
             <span className={C.chev}>{svg(ICON_DOWN, 18)}</span>
           </span>
         ) : (
-          <input {...common} ref={ref} className={C.control} type={type} placeholder={f.placeholder} autoComplete={f.autoComplete} spellCheck={type === 'text' ? undefined : false} value={text} onChange={(e) => change(f, e.target.value)} />
+          <input data-m="well" {...common} ref={ref} className={C.control} type={type} placeholder={f.placeholder} autoComplete={f.autoComplete} spellCheck={type === 'text' ? undefined : false} value={text} onChange={(e) => change(f, e.target.value)} />
         )}
         {extra}
       </div>
@@ -439,7 +583,7 @@ export default function StepForm({
   };
 
   return (
-    <div className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-mech="step-form" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       {title && (
         <div className={C.top}>
           <h2 className={C.title}>{title}</h2>
@@ -455,7 +599,7 @@ export default function StepForm({
             {successTitle}
           </h3>
           <p className={C.doneDesc}>{onSubmit ? successText : successText + ' (Sample form: nothing was sent.)'}</p>
-          <button type="button" className={C.btn + ' ' + C.ghost} onClick={restart}>
+          <button data-m="key" type="button" className={C.btn + ' ' + C.ghost} onClick={restart}>
             Start over
           </button>
         </div>
@@ -466,7 +610,7 @@ export default function StepForm({
               const state = i < step ? 'done' : i === step ? 'current' : 'todo';
               const inner = (
                 <>
-                  <span className={C.dot} aria-hidden="true">
+                  <span data-m="cap" className={C.dot} aria-hidden="true">
                     {state === 'done' ? svg(ICON_OK, 14) : i + 1}
                   </span>
                   <span className={C.name}>
@@ -480,7 +624,7 @@ export default function StepForm({
                 <li key={i} className={C.item} data-state={state} aria-current={state === 'current' ? 'step' : undefined}>
                   {i > 0 && (
                     <span className={C.line} aria-hidden="true">
-                      <span className={C.fill} />
+                      <span data-m="gauge" className={C.fill} />
                     </span>
                   )}
                   {state === 'done' && !busy ? (
@@ -495,7 +639,7 @@ export default function StepForm({
             })}
           </ol>
           <form className={C.form} noValidate onSubmit={onFormSubmit} aria-busy={busy || undefined}>
-            <div key={step} className={C.panel} data-dir={dir}>
+            <div data-m="flap" key={step} className={C.panel} data-dir={dir}>
               <fieldset className={C.set} disabled={busy}>
                 <legend className={C.legend}>
                   <h3 ref={headingRef} tabIndex={-1} className={C.heading}>
@@ -512,7 +656,7 @@ export default function StepForm({
                         <div key={si} className={C.group} role="group" aria-label={s.title}>
                           <div className={C.groupHead}>
                             <span className={C.groupTitle}>{s.title}</span>
-                            <button type="button" className={C.edit} onClick={() => go(si)} aria-label={'Edit ' + s.title}>
+                            <button data-m="key" type="button" className={C.edit} onClick={() => go(si)} aria-label={'Edit ' + s.title}>
                               Edit
                             </button>
                           </div>
@@ -550,7 +694,7 @@ export default function StepForm({
             )}
             <div className={C.nav}>
               {step > 0 && (
-                <button type="button" className={C.btn + ' ' + C.ghost} disabled={busy} onClick={() => go(step - 1)}>
+                <button data-m="key" type="button" className={C.btn + ' ' + C.ghost} disabled={busy} onClick={() => go(step - 1)}>
                   {backLabel}
                 </button>
               )}
@@ -565,6 +709,6 @@ export default function StepForm({
       <div className={C.sr} role="status" aria-live="polite">
         {status}
       </div>
-    </div>
+    <style>{mech}</style></div>
   );
 }

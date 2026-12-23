@@ -1,12 +1,105 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const STYLES = `[data-booking-widget]{--bk-bg:var(--cg-bg, #121210);--bk-fg:var(--cg-fg, #ece8df);--bk-muted:var(--cg-muted, rgba(236,232,223,0.62));--bk-faint:rgba(236,232,223,0.26);--bk-line:var(--cg-border, rgba(236,232,223,0.14));--bk-card:var(--cg-card, #1b1b18);--bk-soft:rgba(236,232,223,0.06);--bk-bad:#e0876a}
-[data-booking-widget][data-theme='light']{--bk-bg:var(--cg-bg, #def6f1);--bk-fg:var(--cg-fg, #123733);--bk-muted:var(--cg-muted, rgba(18,18,16,0.62));--bk-faint:rgba(18,18,16,0.26);--bk-line:var(--cg-border, rgba(18,18,16,0.12));--bk-card:var(--cg-card, #ffffff);--bk-soft:rgba(18,18,16,0.05);--bk-bad:#b5482a}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='booking-widget'] {
+  --m-a: var(--bk-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='booking-widget'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+[data-mech='booking-widget'] [data-m~='key']:disabled:not([data-on]) {
+  border-color: transparent;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-booking-widget]{--bk-bg:var(--cg-bg, #0b0b0c);--bk-fg:var(--cg-fg, #f4f4f5);--bk-muted:var(--cg-muted, #a3a3ab);--bk-faint:rgba(244, 244, 245,0.26);--bk-line:var(--cg-border, #2f2f35);--bk-card:var(--cg-card, #232328);--bk-soft:rgba(244, 244, 245,0.06);--bk-bad:#e0876a}
+[data-booking-widget][data-theme='light']{--bk-bg:var(--cg-bg, #f0f0ef);--bk-fg:var(--cg-fg, #101011);--bk-muted:var(--cg-muted, #57575c);--bk-faint:rgba(16,16,17,0.26);--bk-line:var(--cg-border, #d2d2d1);--bk-card:var(--cg-card, #ffffff);--bk-soft:rgba(16,16,17,0.05);--bk-bad:#b5482a}
 [data-bk-service]:hover:not(:disabled){background:var(--bk-soft)}
 [data-bk-service][data-on]{border-color:var(--bk-accent);background:var(--bk-soft)}
 [data-bk-service]:disabled{cursor:default}
 [data-bk-service]:focus-visible{outline:2px solid var(--cg-focus,var(--bk-fg));outline-offset:2px}
-[data-bk-radio]::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--bk-accent);transform:scale(0);transition:transform 0.25s cubic-bezier(0.3,1.6,0.5,1)}
+[data-bk-radio]::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--bk-accent);transform:scale(0);transition:transform 0.25s cubic-bezier(0.3,1.5,0.5,1)}
 [data-bk-service][data-on] [data-bk-radio]{border-color:var(--bk-accent)}
 [data-bk-service][data-on] [data-bk-radio]::after{transform:scale(1)}
 [data-bk-arrow]{font:inherit;font-size:16px}
@@ -18,13 +111,13 @@ const STYLES = `[data-booking-widget]{--bk-bg:var(--cg-bg, #121210);--bk-fg:var(
 [data-bk-day]:hover:not(:disabled){background:var(--bk-soft)}
 [data-bk-day]:disabled{color:var(--bk-faint);cursor:default}
 [data-bk-day][data-today]::after{content:'';position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--bk-accent)}
-[data-bk-day][data-on]{background:var(--bk-accent);color:var(--cg-ink, #121210);font-weight:600;transform:scale(1.04)}
-[data-bk-day][data-on]::after{background:var(--cg-ink, #121210)}
+[data-bk-day][data-on]{background:var(--bk-accent);color: var(--cg-on-accent, oklch(from var(--bk-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));font-weight:600;transform:scale(1.04)}
+[data-bk-day][data-on]::after{background:var(--cg-ink, #101011)}
 [data-bk-day]:focus-visible{outline:2px solid var(--cg-focus,var(--bk-fg));outline-offset:1px}
 [data-bk-slot]{font:inherit;font-size:14px;font-variant-numeric:tabular-nums;animation:booking-widget-fade 0.35s backwards;animation-delay:calc(var(--bk-i) * 30ms)}
 [data-bk-slot]:hover:not(:disabled){border-color:var(--bk-accent)}
 [data-bk-slot]:disabled{color:var(--bk-faint);text-decoration:line-through;cursor:default}
-[data-bk-slot][data-on]{border-color:var(--bk-accent);background:var(--bk-accent);color:var(--cg-ink, #121210);font-weight:600}
+[data-bk-slot][data-on]{border-color:var(--bk-accent);background:var(--bk-accent);color: var(--cg-on-accent, oklch(from var(--bk-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));font-weight:600}
 [data-bk-slot]:focus-visible{outline:2px solid var(--cg-focus,var(--bk-fg));outline-offset:2px}
 [data-bk-pick] strong{color:var(--bk-fg);font-weight:600}
 [data-bk-book]{font:inherit;font-size:15px;font-weight:600}
@@ -44,7 +137,23 @@ const STYLES = `[data-booking-widget]{--bk-bg:var(--cg-bg, #121210);--bk-fg:var(
 @container (min-width:820px){[data-bk-inner]{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:start}}
 @media (prefers-reduced-motion:reduce){[data-bk-days],[data-bk-slot],[data-bk-done],[data-bk-book][data-sending]{animation:none}[data-bk-done-icon] circle,[data-bk-done-icon] path{animation:none;stroke-dashoffset:0}}
 [data-booking-widget][data-theme='light'] {background-image: var(--cg-decoration, radial-gradient(ellipse at 30% 0%,#f6fffc,transparent 75%));}
-[data-booking-widget] h2 {letter-spacing: -.06em; font-weight: 550;}`;
+[data-booking-widget] h2 {letter-spacing: -.06em; font-weight: 550;}
+
+/* Key: a solid edge that presses down. */
+.booking-widget__book,
+.booking-widget__book:hover {
+  border-color: transparent;
+  background: var(--bk-accent);
+  color: var(--cg-on-accent, oklch(from var(--bk-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--bk-accent), #000 48%);
+}
+.booking-widget__book:hover {
+  background: color-mix(in oklab, var(--bk-accent), #fff 10%);
+}
+.booking-widget__book:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--bk-accent), #000 48%);
+  translate: 0 3px;
+}`;
 
 /**
  * BookingWidget — an appointment booking section for dentists, salons,
@@ -80,9 +189,9 @@ export default function BookingWidget({
   buttonLabel = 'Book appointment',
   onBook,
   locale = 'en-US',
-  theme = 'light', // 'dark' | 'light'
-  decoration = 'default',
-  accent = '#7ADAC9',
+  theme = 'dark', // 'dark' | 'light'
+  decoration = 'none',
+  accent = '#FF5A1F',
   className = '',
 }) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.
@@ -155,11 +264,12 @@ export default function BookingWidget({
 
   return (
     <section
+      data-mech="booking-widget"
       data-booking-widget=""
       className={`[container-type:inline-size] bg-[var(--bk-bg)] text-[color:var(--bk-fg)] ${className}`}
       data-theme={theme}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--cg-decoration': decoration === 'none' ? 'none' : undefined,
         '--bk-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -173,13 +283,16 @@ export default function BookingWidget({
           {eyebrow && (
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--bk-muted)]"
+              className="[font-size:13px] text-[color:var(--bk-muted)]"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
             className="max-w-[11em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
           >
             {title}
@@ -197,7 +310,10 @@ export default function BookingWidget({
           >
             {services.map((sv, i) => (
               <button
-                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
                 key={sv.name}
                 type="button"
                 role="radio"
@@ -223,9 +339,10 @@ export default function BookingWidget({
           {note && <p className="m-[0_0_0_4px] text-[color:var(--bk-muted)] [font-size:13px]">{note}</p>}
         </div>
 
-        <div className="flex flex-col gap-[16px] min-w-[0] p-[clamp(20px,3.4cqi,32px)] [border:1px_solid_var(--bk-line)] rounded-[28px] bg-[var(--bk-card)]">
+        <div className="flex flex-col gap-[16px] min-w-[0] p-[clamp(20px,3.4cqi,32px)] [border:1px_solid_var(--bk-line)] rounded-[16px] bg-[var(--bk-card)]">
           {status === 'done' && picked && time ? (
             <div
+              data-m="flap"
               data-bk-done=""
               className="flex flex-col items-center gap-[14px] p-[24px_4px] text-center [animation:booking-widget-fade_0.45s]"
               role="status"
@@ -268,10 +385,13 @@ export default function BookingWidget({
                 )}
               </dl>
               <button
-                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
                 type="button"
                 data-bk-ghost=""
-                className="mt-[6px] p-[12px_20px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer"
+                className="mt-[6px] p-[12px_20px] [border:1px_solid_var(--bk-line)] rounded-[10px] bg-transparent text-inherit cursor-pointer"
                 onClick={reset}
               >
                 Book another time
@@ -281,7 +401,10 @@ export default function BookingWidget({
             <>
               <div className="flex items-center justify-between gap-[12px]">
                 <button
-                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   type="button"
                   data-bk-arrow=""
                   className="grid place-items-center w-[38px] h-[38px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s,opacity_0.2s]"
@@ -295,7 +418,10 @@ export default function BookingWidget({
                   {monthLabel}
                 </p>
                 <button
-                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   type="button"
                   data-bk-arrow=""
                   className="grid place-items-center w-[38px] h-[38px] [border:1px_solid_var(--bk-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s,opacity_0.2s]"
@@ -309,7 +435,7 @@ export default function BookingWidget({
 
               <div
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                className="grid grid-cols-[repeat(7,minmax(0,1fr))] text-[color:var(--bk-muted)] font-mono [font-size:11px] text-center"
+                className="grid grid-cols-[repeat(7,minmax(0,1fr))] text-[color:var(--bk-muted)] font-mono [font-size:13px] text-center"
                 aria-hidden="true"
               >
                 {weekdays.map((w, i) => (
@@ -324,11 +450,14 @@ export default function BookingWidget({
                 {cells.map((c, i) =>
                   c && c.inMonth ? (
                     <button
-                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                      data-m="key"
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
                       key={c.key}
                       type="button"
                       data-bk-day=""
-                      className="relative aspect-[1] [max-height:48px] border-0 rounded-[12px] bg-transparent text-inherit cursor-pointer [transition:background_0.2s,color_0.2s,transform_0.2s]"
+                      className="relative aspect-[1] [max-height:48px] border-0 rounded-[10px] bg-transparent text-inherit cursor-pointer [transition:background_0.2s,color_0.2s,transform_0.2s]"
                       disabled={!c.open}
                       aria-pressed={day === c.key}
                       aria-label={fmt(c.d, { weekday: 'long', month: 'long', day: 'numeric' })}
@@ -359,11 +488,16 @@ export default function BookingWidget({
                         const taken = isTaken(picked, t);
                         return (
                           <button
+                            data-m="key"
                             key={t}
                             type="button"
                             data-bk-slot=""
-                            className="p-[10px_8px] [border:1px_solid_var(--bk-line)] rounded-[12px] bg-transparent text-inherit whitespace-nowrap cursor-pointer [transition:border-color_0.2s,background_0.2s,color_0.2s]"
-                            style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--bk-i': i }}
+                            className="p-[10px_8px] [border:1px_solid_var(--bk-line)] rounded-[10px] bg-transparent text-inherit whitespace-nowrap cursor-pointer [transition:border-color_0.2s,background_0.2s,color_0.2s]"
+                            style={{
+                              fontFamily:
+                                'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                              '--bk-i': i,
+                            }}
                             disabled={taken}
                             aria-pressed={time === t}
                             data-on={time === t || undefined}
@@ -402,10 +536,12 @@ export default function BookingWidget({
                   )}
                 </p>
                 <button
-                  style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   type="button"
                   data-bk-book=""
-                  className="p-[14px_22px] border-0 rounded-full bg-[var(--bk-accent)] text-[var(--cg-ink,#121210)] cursor-pointer [transition:transform_0.2s,opacity_0.2s]"
+                  className="p-[14px_22px] border-0 rounded-[10px] bg-[var(--bk-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--bk-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] cursor-pointer [transition:transform_0.2s,opacity_0.2s]"
                   disabled={!picked || !time}
                   data-sending={status === 'sending' || undefined}
                   onClick={book}
@@ -417,6 +553,7 @@ export default function BookingWidget({
           )}
         </div>
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

@@ -15,7 +15,7 @@ export default function Aurora({
   return (
     <div
       className={`aurora ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--aurora-blur': `${blur}px`, '--aurora-opacity': opacity }}
     >
       <div className="aurora__layer" aria-hidden="true">
         {colors.slice(0, 3).map((color, i) => (

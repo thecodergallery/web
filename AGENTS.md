@@ -1,6 +1,6 @@
 # AGENTS.md: CoderGallery (thecodergallery/web)
 
-Read this first, then `docs/COMPONENT_STANDARDS.md` before building or changing any component.
+Read this first, then `docs/DESIGN_SYSTEM.md` and `docs/COMPONENT_STANDARDS.md` before building or changing any component.
 This file is for any AI coding tool (Claude, Codex, Cursor) and for humans.
 
 ## What this repo is

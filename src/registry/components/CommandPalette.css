@@ -1,24 +1,24 @@
 .cg-cmdk {
-  --cmdk-accent: var(--cg-accent, var(--cmdk-accent-prop, #e8552f));
+  --cmdk-accent: var(--cg-accent, var(--cmdk-accent-prop, #ff5a1f));
   --cmdk-focus: var(--cg-focus, var(--cmdk-accent));
-  --cmdk-ink: var(--cg-ink, #131316);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  --cmdk-ink: var(--cg-on-accent, oklch(from var(--cmdk-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
 }
 .cg-cmdk[data-theme='dark'] {
-  --cmdk-bg: var(--cg-card, #131316);
-  --cmdk-fg: var(--cg-card-fg, var(--cg-fg, #f3f1ec));
-  --cmdk-muted: var(--cg-muted, #9a978f);
-  --cmdk-border: var(--cg-border, #2a2a2f);
+  --cmdk-bg: var(--cg-card, #232328);
+  --cmdk-fg: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --cmdk-muted: var(--cg-muted, #a3a3ab);
+  --cmdk-border: var(--cg-border, #2f2f35);
   --cmdk-soft: color-mix(in oklab, var(--cmdk-fg) 7%, var(--cmdk-bg));
-  --cmdk-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.75);
+  --cmdk-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 .cg-cmdk[data-theme='light'] {
   --cmdk-bg: var(--cg-card, #ffffff);
-  --cmdk-fg: var(--cg-card-fg, var(--cg-fg, #17171a));
-  --cmdk-muted: var(--cg-muted, #5f5c55);
-  --cmdk-border: var(--cg-border, #e3e0d8);
+  --cmdk-fg: var(--cg-card-fg, var(--cg-fg, #101011));
+  --cmdk-muted: var(--cg-muted, #57575c);
+  --cmdk-border: var(--cg-border, #d2d2d1);
   --cmdk-soft: color-mix(in oklab, var(--cmdk-fg) 5%, var(--cmdk-bg));
-  --cmdk-shadow: 0 40px 90px -34px rgb(40 30 20 / 0.4);
+  --cmdk-shadow: 0 6px 0 rgb(0 0 0 / 0.32);
 }
 
 /* Trigger */
@@ -30,7 +30,7 @@
   max-width: 100%;
   padding: 0 8px 0 14px;
   border: 1px solid var(--cmdk-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--cmdk-bg);
   color: var(--cmdk-muted);
   font: inherit;
@@ -81,7 +81,7 @@
 }
 .cg-cmdk__dialog .cg-cmdk__panel {
   margin: 0 auto;
-  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @starting-style {
   .cg-cmdk__dialog[open] .cg-cmdk__panel {
@@ -106,7 +106,7 @@
   container-type: inline-size;
   overflow: hidden;
   border: 1px solid var(--cmdk-border);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--cmdk-bg);
   color: var(--cmdk-fg);
   box-shadow: var(--cmdk-shadow);
@@ -148,7 +148,7 @@
   background: var(--cmdk-accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .cg-cmdk__head:focus-within::after {
   transform: scaleX(1);
@@ -172,7 +172,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: 50%;
   border: 0;
   background: transparent;
   color: var(--cmdk-muted);
@@ -197,7 +197,7 @@
   cursor: pointer;
 }
 .cg-cmdk__page {
-  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @starting-style {
   .cg-cmdk__page {
@@ -213,9 +213,9 @@
 .cg-cmdk__chip {
   display: block;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--cmdk-accent);
-  color: var(--cmdk-ink);
+  color: var(--cg-on-accent, oklch(from var(--cmdk-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
@@ -232,7 +232,7 @@
   outline: 0;
   background: transparent;
   color: var(--cmdk-fg);
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-size: 19px;
   letter-spacing: -0.01em;
 }
@@ -248,7 +248,7 @@
   border: 0;
   background: transparent;
   color: var(--cmdk-muted);
-  font: 500 12px/1 var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font: 500 13px/1 var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   cursor: pointer;
   border-radius: 10px;
 }
@@ -273,10 +273,10 @@
   right: 8px;
   height: 0;
   opacity: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: color-mix(in oklab, var(--cmdk-accent) 15%, var(--cmdk-bg));
   pointer-events: none;
-  transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.2, 1), height 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .cg-cmdk__marker::before {
   content: '';
@@ -297,9 +297,7 @@
 .cg-cmdk__heading {
   padding: 10px 14px 6px;
   color: var(--cmdk-muted);
-  font: 600 11px/1.2 var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 13px/1.2 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
 }
 .cg-cmdk__option {
   display: flex;
@@ -307,7 +305,7 @@
   gap: 12px;
   min-height: 48px;
   padding: 8px 12px 8px 16px;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -327,7 +325,7 @@
   flex: none;
   width: 32px;
   height: 32px;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--cmdk-soft);
   color: var(--cmdk-muted);
   transition: color 0.2s ease;
@@ -383,7 +381,7 @@
   border-radius: 6px;
   background: var(--cmdk-bg);
   color: var(--cmdk-muted);
-  font: 500 11px/1 var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font: 500 13px/1 var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 .cg-cmdk__empty {
   display: grid;
@@ -409,7 +407,7 @@
   padding: 10px 16px;
   border-top: 1px solid var(--cmdk-border);
   color: var(--cmdk-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .cg-cmdk__foot > span {
   display: inline-flex;
@@ -487,5 +485,96 @@
   }
   .cg-cmdk__chip {
     border: 1px solid ButtonText;
+  }
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='command-palette'] {
+  --m-a: var(--cmdk-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='command-palette'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Wheel: rows turn away at the top and bottom, like a drum. */
+@supports (animation-timeline: view()) {
+  [data-mech] [data-m~='wheel'] {
+    animation: m-wheel linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes m-wheel {
+  from {
+    transform: perspective(700px) rotateX(-58deg);
+    transform-origin: top;
+  }
+  16%,
+  84% {
+    transform: none;
+  }
+  to {
+    transform: perspective(700px) rotateX(58deg);
+    transform-origin: bottom;
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

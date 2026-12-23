@@ -52,8 +52,8 @@ export default function TactileKeys({
   size = 64,
   depth = 7,
   gap = 10,
-  color = '#ECE8DF',
-  textColor = '#121210',
+  color = '#f4f4f5',
+  textColor = '#101011',
   sideColor = '',
   keyboard = true,
   onPress = null,
@@ -94,7 +94,7 @@ export default function TactileKeys({
   return (
     <div
       className={`tactile-keys ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--tk-size': `${size}px`,
         '--tk-depth': `${depth}px`,
         '--tk-gap': `${gap}px`,
@@ -109,7 +109,7 @@ export default function TactileKeys({
           type="button"
           className="tactile-keys__key"
           data-down={down.has(i) || undefined}
-          style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
+          style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
             width: `calc(var(--tk-size) * ${k.width ?? 1} + var(--tk-gap) * ${(k.width ?? 1) - 1})`,
             '--tk-color': k.color,
             '--tk-text': k.textColor,

@@ -9,15 +9,15 @@ import './GalleryMasonry.css';
  * light theme, flat colours. Zero dependencies.
  */
 
-const PALETTE = ['#B3C7A6', '#D98E6E', '#ECE8DF', '#8FA3B8', '#D9C27A', '#A99BC4', '#2A2A26'];
+const PALETTE = ['#c9c9cc', '#c9c9cc', '#f4f4f5', '#a9a9b0', '#e4e4e2', '#8f8f98', '#2a2a2f'];
 
 /** A flat stand-in artwork, so the gallery looks finished before you add photos. */
 function Art({ i, ratio, color }) {
   const w = 300;
   const h = Math.round(w * ratio);
   const bg = color || PALETTE[i % PALETTE.length];
-  const dark = bg === '#2A2A26';
-  const ink = dark ? '#ECE8DF' : '#121210';
+  const dark = bg === '#2a2a2f';
+  const ink = dark ? '#f4f4f5' : '#101011';
   const alt = PALETTE[(i + 3) % PALETTE.length];
   const kind = i % 4;
   return (
@@ -99,8 +99,8 @@ export default function GalleryMasonry({
   ],
   filters = true,
   allLabel = 'All',
-  theme = 'light', // 'dark' | 'light'
-  accent = '#DDB7AF',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }) {
   const [filter, setFilter] = useState(null);
@@ -127,18 +127,49 @@ export default function GalleryMasonry({
   const current = open !== null ? images[open] : null;
 
   return (
-    <section className={`gallery-masonry ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': `var(--cg-accent, ${accent})` }}>
+    <section
+      data-mech="gallery-masonry"
+      className={`gallery-masonry ${className}`}
+      data-theme={theme}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)),
+        '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)),
+        '--gm-accent': `var(--cg-accent, ${accent})`,
+      }}
+    >
       <div className="gallery-masonry__inner">
         <header className="gallery-masonry__head">
           <div className="gallery-masonry__intro">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="gallery-masonry__eyebrow">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="gallery-masonry__title">{title}</h2>
+            {eyebrow && (
+              <span
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                className="gallery-masonry__eyebrow"
+              >
+                {eyebrow}
+              </span>
+            )}
+            <h2
+              style={{
+                fontFamily:
+                  'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+              }}
+              className="gallery-masonry__title"
+            >
+              {title}
+            </h2>
             {text && <p className="gallery-masonry__text">{text}</p>}
           </div>
           {filters && cats.length > 1 && (
             <div className="gallery-masonry__filters" role="group" aria-label="Filter pictures">
               {[null, ...cats].map((c) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   key={c ?? 'all'}
                   type="button"
                   className="gallery-masonry__filter"
@@ -147,7 +178,12 @@ export default function GalleryMasonry({
                   onClick={() => setFilter(c)}
                 >
                   {c ?? allLabel}
-                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="gallery-masonry__count">
+                  <span
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
+                    className="gallery-masonry__count"
+                  >
                     {c ? images.filter((im) => im.category === c).length : images.length}
                   </span>
                 </button>
@@ -159,7 +195,11 @@ export default function GalleryMasonry({
         <ul className="gallery-masonry__grid" key={filter ?? 'all'}>
           {shown.map(({ im, i }, k) => (
             <li key={i} className="gallery-masonry__item" style={{ '--gm-i': k }}>
-              <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+              <button
+                data-m="slab"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
                 type="button"
                 className="gallery-masonry__tile"
                 aria-label={`Open ${im.title}`}
@@ -172,23 +212,58 @@ export default function GalleryMasonry({
                     <Art i={i} ratio={im.ratio ?? 1} color={im.color} />
                   )}
                 </span>
-                <span className="gallery-masonry__caption" style={{
+                <span
+                  className="gallery-masonry__caption"
+                  style={{
                     ...(captions === 'always' && { opacity: 1, transform: 'none' }),
                     ...(captionStyle === 'plain' && {
-                      background: 'transparent', padding: 4, textShadow: '0 1px 5px #000',
+                      background: 'transparent',
+                      padding: 4,
+                      textShadow: '0 1px 5px #000',
                     }),
-                  }}>
-                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="gallery-masonry__caption-title">{im.title}</span>
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily:
+                        'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                    }}
+                    className="gallery-masonry__caption-title"
+                  >
+                    {im.title}
+                  </span>
                   {im.meta && <span>{im.meta}</span>}
-                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="gallery-masonry__caption-cat">{im.category}</span>}
+                  {im.category && (
+                    <span
+                      style={{
+                        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                      }}
+                      className="gallery-masonry__caption-cat"
+                    >
+                      {im.category}
+                    </span>
+                  )}
                 </span>
               </button>
               {im.cta && (
-                <a href={im.cta.href} style={ctaStyle === 'button' ? {
-                  display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 10,
-                  border: '1px solid currentColor', borderRadius: 999, padding: '8px 16px',
-                  color: 'var(--gm-accent)', textDecoration: 'none',
-                } : { display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }}>
+                <a
+                  href={im.cta.href}
+                  style={
+                    ctaStyle === 'button'
+                      ? {
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 10,
+                          marginTop: 10,
+                          border: '1px solid currentColor',
+                          borderRadius: 999,
+                          padding: '8px 16px',
+                          color: 'var(--gm-accent)',
+                          textDecoration: 'none',
+                        }
+                      : { display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }
+                  }
+                >
                   {im.cta.label}
                   {ctaStyle === 'button' && <span aria-hidden="true">→</span>}
                 </a>
@@ -212,7 +287,7 @@ export default function GalleryMasonry({
         }}
       >
         {current && open !== null && (
-          <div className="gallery-masonry__view" key={open}>
+          <div data-m="drop" className="gallery-masonry__view" key={open}>
             <div className="gallery-masonry__big" style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
               {current.src ? (
                 <img className="gallery-masonry__img" src={current.src} alt={current.alt ?? current.title} />
@@ -222,14 +297,26 @@ export default function GalleryMasonry({
             </div>
             <div className="gallery-masonry__bar">
               <div>
-                <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="gallery-masonry__view-title">{current.title}</p>
+                <p
+                  style={{
+                    fontFamily:
+                      'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                  }}
+                  className="gallery-masonry__view-title"
+                >
+                  {current.title}
+                </p>
                 <p className="gallery-masonry__view-meta">
                   {current.category && `${current.category} · `}
                   {pos + 1} of {shown.length}
                 </p>
               </div>
               <div className="gallery-masonry__controls">
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   type="button"
                   className="gallery-masonry__nav"
                   aria-label="Previous picture"
@@ -237,7 +324,11 @@ export default function GalleryMasonry({
                 >
                   ←
                 </button>
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+                <button
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
                   type="button"
                   className="gallery-masonry__nav"
                   aria-label="Next picture"
@@ -245,7 +336,16 @@ export default function GalleryMasonry({
                 >
                   →
                 </button>
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="gallery-masonry__nav" aria-label="Close" onClick={() => setOpen(null)}>
+                <button
+                  data-m="key"
+                  style={{
+                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                  }}
+                  type="button"
+                  className="gallery-masonry__nav"
+                  aria-label="Close"
+                  onClick={() => setOpen(null)}
+                >
                   ✕
                 </button>
               </div>

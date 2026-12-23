@@ -58,8 +58,8 @@ const collection: PrintItem[] = [
   },
 ];
 export default function PassageGallery({
-  theme = 'light',
-  accent = '#e06b32',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Through the pass',
   depth = 320,
   size = 100,
@@ -173,7 +173,7 @@ export default function PassageGallery({
   }, [speed, step, active, count]);
   if (!count) return null;
   return (
-    <section
+    <section data-mech="passage-gallery"
       ref={root}
       className={'passage-gallery ' + className}
       data-theme={theme}

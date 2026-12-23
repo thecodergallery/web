@@ -67,7 +67,8 @@ export default function ScrambleText({
     <Tag
       ref={ref}
       style={{
-        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
         color: 'var(--cg-fg, revert-layer)',
       }}
       className={`inline-block whitespace-pre-wrap tabular-nums ${className}`}

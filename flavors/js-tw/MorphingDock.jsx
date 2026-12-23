@@ -1,5 +1,84 @@
 import { useState, useId, useEffect, useRef } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='morphing-dock'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='morphing-dock'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+/* Gauge: progress shown as separate ticks. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 8px;
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const paths = [
   'M4 6h3m4 0h9M4 12h3m4 0h9M4 18h3m4 0h9',
   'M4 5h16v11l-4 4H4z M8 9h8M8 13h5M16 20v-4h4',
@@ -27,7 +106,7 @@ function glyph(i) {
 }
 export default function MorphingDock({
   items = undefined,
-  accent = '#3478f6',
+  accent = '#FF5A1F',
   duration = 360,
   closeOutside = true,
   theme = 'dark',
@@ -100,6 +179,7 @@ export default function MorphingDock({
             {seconds === 0 ? 'Session complete' : running ? 'In focus' : 'Focus session'}
           </span>
           <progress
+            data-m="gauge"
             aria-label="Time elapsed"
             max={1500}
             value={1500 - seconds}
@@ -107,6 +187,7 @@ export default function MorphingDock({
           />
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-evenly' }}>
             <button
+              data-m="key"
               type="button"
               className="grid place-items-center bg-transparent hover:bg-white/15 text-inherit cursor-pointer border-0 rounded-full size-[min(46px,15vw)] p-0"
               aria-label="Reset timer"
@@ -118,6 +199,7 @@ export default function MorphingDock({
               ↺
             </button>
             <button
+              data-m="key"
               type="button"
               className="grid place-items-center bg-transparent hover:bg-white/15 text-inherit cursor-pointer border-0 rounded-full size-[min(46px,15vw)] p-0"
               style={{ background: 'white', color: '#111' }}
@@ -130,6 +212,7 @@ export default function MorphingDock({
               {running && seconds ? 'Ⅱ' : '▶'}
             </button>
             <button
+              data-m="key"
               type="button"
               className="grid place-items-center bg-transparent hover:bg-white/15 text-inherit cursor-pointer border-0 rounded-full size-[min(46px,15vw)] p-0"
               aria-label="Skip one minute"
@@ -203,7 +286,7 @@ export default function MorphingDock({
       panel: (
         <textarea
           aria-label="Quick note"
-          className="box-border w-full h-[110px] resize-none bg-[#161719] text-white p-3 rounded-[14px] border border-white/10"
+          className="box-border w-full h-[110px] resize-none bg-[#161719] text-white p-3 rounded-[16px] border border-white/10"
           style={light ? { color: '#161719', background: '#fff', borderColor: '#d4d7dc' } : undefined}
           value={note}
           onChange={(e) => write(e.target.value)}
@@ -276,23 +359,27 @@ export default function MorphingDock({
   }
   return (
     <div
+      data-mech="morphing-dock"
+      data-theme={theme}
       ref={root}
       className={
-        'box-border max-w-full bg-[#1d1d1f] text-[#fafafa] border border-white/15 rounded-[28px] shadow-none text-[15px] leading-normal text-left motion-safe:transition-[width] motion-safe:ease-[cubic-bezier(.2,.95,.32,1.1)] motion-reduce:!transition-none ' +
+        'box-border max-w-full bg-[#1d1d1f] text-[#fafafa] border border-white/15 rounded-[16px] shadow-none text-[15px] leading-normal text-left motion-safe:transition-[width] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:!transition-none ' +
         className
       }
       style={{
+        ['--m-accent-prop']: accent,
         ...(light ? { background: '#fff', color: '#1c2026', borderColor: '#d9dce1', colorScheme: 'light' } : {}),
         width: active?.width ?? (active ? 320 : tools.length * 56 + 10),
         transitionDuration: duration + 'ms',
       }}
     >
       <div
+        data-m="drop"
         id={id}
         role="region"
         aria-label={active?.label}
         aria-hidden={!active}
-        className="overflow-auto max-h-[55vh] motion-safe:transition-[height] motion-safe:ease-[cubic-bezier(.2,.95,.32,1.1)] motion-reduce:!transition-none"
+        className="overflow-auto max-h-[55vh] motion-safe:transition-[height] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:!transition-none"
         style={{ height: active ? height : 0, transitionDuration: duration + 'ms' }}
       >
         {active && (
@@ -313,6 +400,7 @@ export default function MorphingDock({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <strong style={{ fontSize: 18 }}>{active.label}</strong>
               <button
+                data-m="key"
                 type="button"
                 className="border-0 rounded-full bg-white/10 text-white text-xl cursor-pointer size-[30px] p-0"
                 style={{ color: 'inherit', background: light && (items || index !== 0) ? '#e3e6eb' : '#ffffff15' }}
@@ -332,6 +420,7 @@ export default function MorphingDock({
       >
         {tools.map((item, i) => (
           <button
+            data-m="key"
             key={i}
             type="button"
             aria-label={item.label}
@@ -363,6 +452,7 @@ export default function MorphingDock({
           </button>
         ))}
       </div>
+      <style>{mech}</style>
     </div>
   );
 }

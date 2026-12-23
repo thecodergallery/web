@@ -29,7 +29,7 @@ export default function WordmarkFooter({
   clip = true,
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#FF9B45',
+  accent = '#FF5A1F',
   className = '',
 }) {
   // The default note's year starts at the year this was written and updates after mount, so server rendering
@@ -145,10 +145,15 @@ export default function WordmarkFooter({
 
   return (
     <footer
+      data-mech="wordmark-footer"
       ref={rootRef}
       className={`wordmark-footer ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--wf-accent': `var(--cg-accent, ${accent})`, '--wf-n': letters.length }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        '--wf-accent': `var(--cg-accent, ${accent})`,
+        '--wf-n': letters.length,
+      }}
     >
       <div className="wordmark-footer__inner">
         <div className="wordmark-footer__top">
@@ -156,7 +161,15 @@ export default function WordmarkFooter({
           <nav className="wordmark-footer__cols" aria-label="Footer">
             {columns.map((c) => (
               <div key={c.title} className="wordmark-footer__col">
-                <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="wordmark-footer__col-title">{c.title}</span>
+                <span
+                  style={{
+                    fontFamily:
+                      'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                  }}
+                  className="wordmark-footer__col-title"
+                >
+                  {c.title}
+                </span>
                 <ul>
                   {c.links.map((l) => (
                     <li key={l.label}>
@@ -181,7 +194,17 @@ export default function WordmarkFooter({
           )}
         </div>
       </div>
-      <div ref={wordRef} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))', ...(!clip && {lineHeight:1.2,paddingBottom:'0.2em'}) }} className="wordmark-footer__word" aria-label={word} role="img">
+      <div
+        ref={wordRef}
+        style={{
+          fontFamily:
+            'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+          ...(!clip && { lineHeight: 1.2, paddingBottom: '0.2em' }),
+        }}
+        className="wordmark-footer__word"
+        aria-label={word}
+        role="img"
+      >
         <span className="wordmark-footer__ink">
           {letters.map((c, i) => (
             <span key={i} data-wf-letter aria-hidden="true">

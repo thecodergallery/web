@@ -1,5 +1,68 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='flow-field'] {
+  --m-a: var(--ff-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='flow-field'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * FlowField — thousands of fine streaks drifting along a smooth curl-noise
  * field, leaving soft trails on a 2D canvas, and parting around the pointer.
@@ -39,12 +102,12 @@ export interface FlowFieldProps {
 
 /** All Tailwind classes, as full literal strings. */
 const C = {
-  root: "group/ff relative box-border grid w-full max-w-full min-w-0 overflow-hidden isolate text-[color:var(--ff-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-center [--ff-accent:var(--cg-accent,var(--ff-accent-prop,#9bf26b))] [--ff-focus:var(--cg-focus,var(--ff-accent))] [background:radial-gradient(80%_70%_at_12%_8%,var(--ff-glow-1),transparent_70%),radial-gradient(70%_80%_at_92%_100%,var(--ff-glow-2),transparent_70%),var(--ff-bg)] data-[theme=dark]:[--ff-bg:var(--cg-bg,#05110f)] data-[theme=dark]:[--ff-fg:var(--cg-fg,#effaf4)] data-[theme=dark]:[--ff-muted:var(--cg-muted,#bfd3cb)] data-[theme=dark]:[--ff-eyebrow:color-mix(in_oklab,var(--ff-accent)_80%,#fff)] data-[theme=dark]:[--ff-glow-1:color-mix(in_oklab,var(--ff-accent)_16%,transparent)] data-[theme=dark]:[--ff-glow-2:rgb(16_128_120/0.24)] data-[theme=light]:[--ff-bg:var(--cg-bg,#f4f1e8)] data-[theme=light]:[--ff-fg:var(--cg-fg,#10211d)] data-[theme=light]:[--ff-muted:var(--cg-muted,#3d4f48)] data-[theme=light]:[--ff-eyebrow:color-mix(in_oklab,var(--ff-accent)_30%,#0c1d19)] data-[theme=light]:[--ff-glow-1:color-mix(in_oklab,var(--ff-accent)_14%,transparent)] data-[theme=light]:[--ff-glow-2:rgb(30_80_120/0.1)] data-[decoration=none]:[background:var(--ff-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
+  root: "group/ff relative box-border grid w-full max-w-full min-w-0 overflow-hidden isolate text-[color:var(--ff-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-center [--ff-accent:var(--cg-accent,var(--ff-accent-prop,#ff5a1f))] [--ff-focus:var(--cg-focus,var(--ff-accent))] [background:radial-gradient(80%_70%_at_12%_8%,var(--ff-glow-1),transparent_70%),radial-gradient(70%_80%_at_92%_100%,var(--ff-glow-2),transparent_70%),var(--ff-bg)] data-[theme=dark]:[--ff-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--ff-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--ff-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--ff-eyebrow:color-mix(in_oklab,var(--ff-accent)_80%,#fff)] data-[theme=dark]:[--ff-glow-1:color-mix(in_oklab,var(--ff-accent)_16%,transparent)] data-[theme=dark]:[--ff-glow-2:rgb(16_128_120/0.24)] data-[theme=light]:[--ff-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--ff-fg:var(--cg-fg,#101011)] data-[theme=light]:[--ff-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--ff-eyebrow:color-mix(in_oklab,var(--ff-accent)_30%,#0c1d19)] data-[theme=light]:[--ff-glow-1:color-mix(in_oklab,var(--ff-accent)_14%,transparent)] data-[theme=light]:[--ff-glow-2:rgb(30_80_120/0.1)] data-[decoration=none]:[background:var(--ff-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]",
   canvas: "absolute inset-0 z-0 block w-full h-full pointer-events-none forced-colors:hidden",
   content: "relative z-[1] box-border grid place-items-center min-w-0 [padding:clamp(40px,8vw,96px)_clamp(20px,5vw,64px)_clamp(72px,9vw,104px)] before:content-[''] before:absolute before:inset-0 before:z-[-1] before:pointer-events-none before:[background:radial-gradient(max(64%,360px)_max(60%,280px)_at_50%_50%,color-mix(in_srgb,var(--ff-bg)_90%,transparent)_0%,color-mix(in_srgb,var(--ff-bg)_82%,transparent)_45%,color-mix(in_srgb,var(--ff-bg)_45%,transparent)_75%,transparent_100%)] group-data-[scrim=off]/ff:before:hidden forced-colors:before:hidden",
   copy: "max-w-[680px] min-w-0 [text-shadow:0_1px_16px_var(--ff-bg)]",
-  eyebrow: "mt-0 mx-0 mb-[14px] text-[color:var(--ff-eyebrow)] text-[12px] font-semibold tracking-[0.18em] leading-[1.4] uppercase forced-colors:text-[CanvasText]",
-  title: "m-0 text-[color:var(--ff-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(30px,5.2vw,60px)] font-[650] tracking-[-0.02em] leading-[1.06] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
+  eyebrow: "mt-0 mx-0 mb-[14px] text-[color:var(--ff-eyebrow)] text-[13px] font-semibold leading-[1.4] forced-colors:text-[CanvasText]",
+  title: "m-0 text-[color:var(--ff-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(30px,5.2vw,60px)] font-[650] tracking-[-0.02em] leading-[1.06] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   text: "max-w-[56ch] mt-[18px] mx-auto mb-0 text-[color:var(--ff-muted)] text-[length:clamp(15px,1.7vw,18px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]",
   pause: "absolute right-3 bottom-3 z-[2] grid place-items-center w-11 h-11 p-0 border border-solid border-[color:color-mix(in_oklab,var(--ff-fg)_55%,var(--ff-bg))] rounded-full bg-[color:color-mix(in_srgb,var(--ff-bg)_80%,transparent)] text-[color:var(--ff-fg)] cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--ff-accent)] aria-pressed:border-[color:var(--ff-eyebrow)] aria-pressed:text-[color:var(--ff-eyebrow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ff-focus)] motion-reduce:hidden motion-reduce:[transition:none] forced-colors:border-[ButtonText] forced-colors:bg-[ButtonFace] forced-colors:text-[ButtonText]",
 };
@@ -159,7 +222,7 @@ export default function FlowField({
   height = 520,
   pauseLabel = 'Pause background animation',
   theme = 'dark',
-  accent = '#9BF26B',
+  accent = '#FF5A1F',
   decoration = 'default',
   className = '',
   children,
@@ -488,15 +551,15 @@ export default function FlowField({
   } as CSSProperties;
 
   return (
-    <div ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-scrim={scrim ? 'on' : 'off'} style={style}>
+    <div data-mech="flow-field" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-scrim={scrim ? 'on' : 'off'} style={style}>
       <canvas ref={canvasRef} className={C.canvas} aria-hidden="true" />
       <div className={C.content}>{children === undefined ? <DefaultCopy /> : children}</div>
-      <button type="button" className={C.pause} aria-pressed={paused} aria-label={pauseLabel} onClick={() => setPaused((p) => !p)}>
+      <button data-m="key" type="button" className={C.pause} aria-pressed={paused} aria-label={pauseLabel} onClick={() => setPaused((p) => !p)}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
           {paused ? <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />}
         </svg>
       </button>
-    </div>
+    <style>{mech}</style></div>
   );
 }
 

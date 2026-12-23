@@ -59,8 +59,8 @@ const collection: PrintItem[] = [
   },
 ];
 export default function PinboardEditions({
-  theme = 'light',
-  accent = '#f34433',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Field notes',
   spread = 16,
   size = 100,
@@ -175,7 +175,7 @@ export default function PinboardEditions({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section
+    <section data-mech="pinboard-editions"
       ref={root}
       className={'pinboard-editions ' + className}
       data-theme={theme}

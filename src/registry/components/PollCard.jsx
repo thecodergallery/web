@@ -1,6 +1,52 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './PollCard.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * PollCard — a one-question poll. Pick an option (native radios in a
  * fieldset), press Vote, and each row turns into a bar that grows to its
@@ -110,8 +156,8 @@ export default function PollCard({
   errorText = 'Your vote did not go through. Check your connection and try again.',
   emptyText = 'This poll has no options yet.',
   theme = 'dark',
-  accent = '#9B4DCA',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -218,7 +264,7 @@ export default function PollCard({
   const pill = note ?? (sample ? 'Sample data' : '');
 
   return (
-    <div className={'cg-poll ' + className} data-theme={theme} style={vars}>
+    <div data-mech="poll-card" className={'cg-poll ' + className} data-theme={theme} style={vars}>
       <section
         className="cg-poll__card"
         aria-labelledby={qid}
@@ -250,16 +296,19 @@ export default function PollCard({
                   const isMine = o.id === mine;
                   return (
                     <li
+                      data-m="flap"
                       key={o.id}
                       className="cg-poll__bar"
                       data-mine={isMine || undefined}
                       style={{ '--poll-p': share / 100, '--poll-i': i }}
                     >
-                      <span className="cg-poll__fill" aria-hidden="true" />
+                      <span data-m="gauge" className="cg-poll__fill" aria-hidden="true" />
                       <span className="cg-poll__label">{o.label}</span>
                       <span className="cg-poll__nums">
                         <span className="cg-poll__sr">{' — '}</span>
-                        <strong className="cg-poll__pct">{pct.format(share / 100)}</strong>{' '}
+                        <strong className="cg-poll__pct">
+                          <MechDrum text={String(pct.format(share / 100))} />
+                        </strong>{' '}
                         <span className="cg-poll__votes">{'(' + votesText(values[i] ?? 0) + ')'}</span>
                       </span>
                       {isMine && (
@@ -287,8 +336,9 @@ export default function PollCard({
               </legend>
               <div className="cg-poll__options">
                 {list.map((o) => (
-                  <label key={o.id} className="cg-poll__option">
+                  <label data-m="key" key={o.id} className="cg-poll__option">
                     <input
+                      data-m="socket"
                       className="cg-poll__radio"
                       type="radio"
                       name={uid + '-choice'}

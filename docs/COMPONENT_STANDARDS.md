@@ -6,8 +6,9 @@ Verified against the repo scripts on 2026-12-18 (`scripts/build-registry.mjs`, `
 ## 1. Goal and quality bar
 Components should feel like our seven full-page templates: rich, specific, premium. Not basic effects, not "AI slop".
 - Prefer big, major components (heroes, CTA banners, pricing, feature sections) over tiny effects.
-- Each component has its own personality and colours. They need not look alike. Never default-looking cards, lorem or stock-template feel.
-- The site UI itself stays flat black and white. Glows and gradients are allowed INSIDE components only, and components that use decorative gradients must expose the `decoration` control (add the slug to the `decorated` set in `src/registry/index.tsx`).
+- Every component follows one design system, CoderGallery Mechanical. Read `docs/DESIGN_SYSTEM.md` first. Colours, type, shapes and motion are shared; what makes a component special is its mechanism. Never default-looking cards, lorem or stock-template feel.
+- Full-page templates are the exception: each keeps its own look.
+- Converted components use no decorative gradients or glows. Components not converted yet that use decorative gradients must expose the `decoration` control (add the slug to the `decorated` set in `src/registry/index.tsx`).
 - Full-page templates never reuse a section from another template. Each has its own navbar, footer and sections.
 - Light and dark mode both work.
 - Settings like React Bits: expose real controls (colours, speed, intensity, size, variants), not just one fixed demo.
@@ -15,16 +16,16 @@ Components should feel like our seven full-page templates: rich, specific, premi
 ## 2. Building from a reference link
 1. Look at the reference's live demo (screenshots, behaviour). Do NOT read, fetch or copy its source, CSS or assets. Many are paid Pro components.
 2. Write a short brief in your own words: the idea, motion, interaction and which settings it exposes.
-3. Make ours different on purpose: own name, own colours, own extra features, own implementation. Never reuse their name, copy text or assets.
+3. Make ours different on purpose: own name, own mechanism, own extra features, own implementation. Never reuse their name, copy text or assets.
 4. Build it with the checklist below. Prefer the bigger, richer version of the idea.
 
 ## 3. The four flavours (all required)
 For a component named `Foo` (slug `foo`):
 | Flavour | File | How it is made |
 |---|---|---|
-| JavaScript + CSS | `src/registry/components/Foo.jsx` + `Foo.css` | hand-written |
+| JavaScript + CSS | `src/registry/components/Foo.jsx` + `Foo.css` | Mechanical: `Foo.css` hand-written, `Foo.jsx` made by `node scripts/sync-component.mjs Foo foo`. Older: hand-written |
 | TypeScript + CSS | `flavors/ts-css/Foo.tsx` (uses the same `Foo.css`) | hand-written |
-| TypeScript + Tailwind | `flavors/ts-tw/Foo.tsx` | hand-written |
+| TypeScript + Tailwind | `flavors/ts-tw/Foo.tsx` | Mechanical: made by the same `sync-component.mjs` command. Older: hand-written |
 | JavaScript + Tailwind | `flavors/js-tw/Foo.jsx` | GENERATED from `ts-tw` by `node scripts/gen-flavors.mjs` (also run by `npm run build`). Never hand-edit. Commit the output. |
 
 All four must behave identically. Install commands: `foo` (JS+CSS), `foo-ts`, `foo-tw`, `foo-ts-tw`.
@@ -47,7 +48,8 @@ Rules enforced by `scripts/build-registry.mjs`: a component may import only `rea
 7. Do not put real personal data, real brand logos or third-party copyrighted images in demos.
 
 ## 6. Definition of done
-- [ ] Looks premium in light and dark and is clearly different from other components and from any reference
+- [ ] Follows `docs/DESIGN_SYSTEM.md`, looks premium in light and dark, and has a mechanism no other component has
+- [ ] Checked in all four palettes (orange, blue, yellow, green)
 - [ ] Rich live controls and a complete props table
 - [ ] All 4 flavours present; `js-tw` regenerated and committed
 - [ ] `npm run typecheck`, `typecheck:flavors`, `lint` and `build` pass; working tree clean after build

@@ -1,6 +1,47 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
 import './ProductConfigurator.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /** How an option changes the drawn product. Later groups win when two set the same thing. */
 export interface ConfigLook {
   /** Shade colour. */
@@ -205,8 +246,8 @@ export default function ProductConfigurator({
   onAddToCart,
   height,
   theme = 'dark',
-  accent = '#D99BC6',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: ProductConfiguratorProps) {
   const uid = useId();
@@ -314,7 +355,7 @@ export default function ProductConfigurator({
   const previewLabel = 'Preview of the ' + (name || 'product') + (summary ? ': ' + summary : '');
 
   return (
-    <section className={'cg-pcf ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={name ? titleId : undefined} aria-label={name ? undefined : 'Product configurator'}>
+    <section data-mech="product-configurator" className={'cg-pcf ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={name ? titleId : undefined} aria-label={name ? undefined : 'Product configurator'}>
       <div className="cg-pcf__glow" aria-hidden="true" />
       <div className="cg-pcf__inner">
         <div className="cg-pcf__grid">
@@ -373,7 +414,7 @@ export default function ProductConfigurator({
                 <span>{summary || 'No options chosen'}</span>
               </figcaption>
             </figure>
-            <button type="button" className="cg-pcf__ghost-btn" aria-pressed={lit} onClick={() => setLit((v) => !v)}>
+            <button data-m="key" type="button" className="cg-pcf__ghost-btn" aria-pressed={lit} onClick={() => setLit((v) => !v)}>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" />
               </svg>
@@ -410,7 +451,7 @@ export default function ProductConfigurator({
                       const rid = uid + '-' + g.id + '-' + o.id;
                       const why = o.soldOut ? rid + '-why' : undefined;
                       return (
-                        <label key={o.id} className="cg-pcf__opt" data-sold={o.soldOut || undefined}>
+                        <label data-m="key" key={o.id} className="cg-pcf__opt" data-sold={o.soldOut || undefined}>
                           <input
                             className="cg-pcf__radio"
                             type="radio"
@@ -445,7 +486,7 @@ export default function ProductConfigurator({
             })}
 
             <div className="cg-pcf__total">
-              <dl className="cg-pcf__lines">
+              <dl data-m="hatch" className="cg-pcf__lines">
                 <div className="cg-pcf__line">
                   <dt>Base price</dt>
                   <dd>{fmt(price.base)}</dd>
@@ -468,14 +509,14 @@ export default function ProductConfigurator({
               </dl>
               <p className="cg-pcf__price">
                 <span className="cg-pcf__price-label">Total</span>
-                <span className="cg-pcf__price-num">{fmt(price.total)}</span>
+                <span className="cg-pcf__price-num"><MechDrum text={String(fmt(price.total))} /></span>
               </p>
               {blocked && (
                 <p className="cg-pcf__blocked">
                   {'Not available right now: ' + gaps.map((g) => g.label.toLowerCase()).join(' and ') + (gaps.length === 1 ? ' has' : ' have') + ' no option in stock.'}
                 </p>
               )}
-              <button type="submit" className="cg-pcf__cta" disabled={blocked} aria-disabled={cart.state === 'busy' || undefined}>
+              <button data-m="key" data-main="" type="submit" className="cg-pcf__cta" disabled={blocked} aria-disabled={cart.state === 'busy' || undefined}>
                 {cart.state === 'busy' ? 'Adding…' : addLabel}
                 {!blocked && cart.state !== 'busy' && <span className="cg-pcf__cta-price"> · {fmt(price.total)}</span>}
               </button>

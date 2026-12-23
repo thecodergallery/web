@@ -1,6 +1,47 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import './ProductTour.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export interface TourStep {
   /** Matches a data-tour="…" attribute inside the tour's screen. */
   target: string;
@@ -84,7 +125,7 @@ function SampleScreen() {
         <span className="cg-tour__search" data-tour="search">
           {icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4', 15)}
           <span className="cg-tour__grow">Search reports…</span>
-          <kbd className="cg-tour__kbd">/</kbd>
+          <kbd data-m="cap" className="cg-tour__kbd">/</kbd>
         </span>
         <span className="cg-tour__new" data-tour="create">
           {icon('M12 5v14M5 12h14', 15)}
@@ -117,9 +158,9 @@ function SampleScreen() {
           <div className="cg-tour__head">
             <span className="cg-tour__h">Overview</span>
             <span className="cg-tour__chips" data-tour="filters">
-              <span className="cg-tour__chip" data-on="">7 days</span>
-              <span className="cg-tour__chip">30 days</span>
-              <span className="cg-tour__chip">Year</span>
+              <span data-m="cap" className="cg-tour__chip" data-on="">7 days</span>
+              <span data-m="cap" className="cg-tour__chip">30 days</span>
+              <span data-m="cap" className="cg-tour__chip">Year</span>
             </span>
             <span className="cg-tour__export" data-tour="export">
               {icon('M12 4v11m0 0 4-4m-4 4-4-4M5 20h14', 15)}
@@ -127,17 +168,17 @@ function SampleScreen() {
             </span>
           </div>
           <div className="cg-tour__stats" data-tour="stats">
-            <span className="cg-tour__stat">
+            <span data-m="slab" className="cg-tour__stat">
               <span className="cg-tour__label">Visitors</span>
               <span className="cg-tour__value">12.4k</span>
               <span className="cg-tour__delta">+8% vs last week</span>
             </span>
-            <span className="cg-tour__stat">
+            <span data-m="slab" className="cg-tour__stat">
               <span className="cg-tour__label">Sign-ups</span>
               <span className="cg-tour__value">864</span>
               <span className="cg-tour__delta">+12% vs last week</span>
             </span>
-            <span className="cg-tour__stat">
+            <span data-m="slab" className="cg-tour__stat">
               <span className="cg-tour__label">Churn</span>
               <span className="cg-tour__value">1.9%</span>
               <span className="cg-tour__delta">−0.3 pts vs last week</span>
@@ -202,8 +243,8 @@ export default function ProductTour({
   startLabel = 'Start tour',
   emptyText = 'No tour steps yet.',
   theme = 'dark',
-  accent = '#E8A598',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: ProductTourProps) {
   const uid = useId();
@@ -447,7 +488,7 @@ export default function ProductTour({
   const progress = { transform: 'scaleX(' + (active ? (index + 1) / count : 0) + ')' } as CSSProperties;
 
   return (
-    <section
+    <section data-mech="product-tour"
       ref={rootRef}
       className={'cg-tour ' + className}
       data-theme={theme}
@@ -483,7 +524,7 @@ export default function ProductTour({
           <div ref={spotRef} className="cg-tour__spot" />
         </div>
         <div ref={probeRef} className="cg-tour__probe" aria-hidden="true" />
-        <div
+        <div data-m="drop"
           ref={popRef}
           className="cg-tour__pop"
           role="dialog"
@@ -494,9 +535,9 @@ export default function ProductTour({
           onKeyDown={onPopKey}
         >
           <div className="cg-tour__meta">
-            <span className="cg-tour__count">{active ? index + 1 + ' of ' + count : ''}</span>
+            <span className="cg-tour__count"><MechDrum text={String(active ? index + 1 + ' of ' + count : '')} /></span>
             <span className="cg-tour__track" aria-hidden="true">
-              <span className="cg-tour__fill" style={progress} />
+              <span data-m="gauge" className="cg-tour__fill" style={progress} />
             </span>
           </div>
           <h3 id={popTitleId} className="cg-tour__ptitle">
@@ -506,15 +547,15 @@ export default function ProductTour({
             {current?.body}
           </p>
           <div className="cg-tour__actions">
-            <button type="button" className="cg-tour__skip" onClick={() => end(false)}>
+            <button data-m="key" type="button" className="cg-tour__skip" onClick={() => end(false)}>
               Skip
             </button>
             {count > 1 && (
-              <button type="button" className="cg-tour__back" aria-disabled={index <= 0 || undefined} onClick={back}>
+              <button data-m="key" type="button" className="cg-tour__back" aria-disabled={index <= 0 || undefined} onClick={back}>
                 Back
               </button>
             )}
-            <button type="button" className="cg-tour__next" onClick={next}>
+            <button data-m="key" data-main="" type="button" className="cg-tour__next" onClick={next}>
               {last ? 'Finish' : 'Next'}
             </button>
           </div>

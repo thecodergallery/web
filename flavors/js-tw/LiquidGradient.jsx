@@ -34,8 +34,8 @@ const hexToRgb = (hex) => {
 };
 
 export default function LiquidGradient({
-  colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
-  background = '#0C1014',
+  colors = ['#FF5A1F', '#B3360B', '#FFC400'],
+  background = '#0B0B0C',
   speed = 1,
   grain = 0.08,
   interactive = true,
@@ -155,7 +155,7 @@ export default function LiquidGradient({
       ref={wrapRef}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         background: `var(--cg-accent, linear-gradient(135deg, ${colors.join(', ')}))`,
       }}
     >

@@ -40,8 +40,8 @@ const collection = [
   },
 ];
 export default function OrbitPrints({
-  theme = 'light',
-  accent = '#ff764b',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Far horizons',
   angle = 19,
   size = 100,
@@ -156,6 +156,7 @@ export default function OrbitPrints({
   if (!count) return null;
   return (
     <section
+      data-mech="orbit-prints"
       ref={root}
       className={'orbit-prints ' + className}
       data-theme={theme}
@@ -279,9 +280,7 @@ export default function OrbitPrints({
                 type="button"
                 aria-label={'Show ' + item.title}
                 aria-pressed={i === active}
-                onClick={() =>
-                  step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))
-                }
+                onClick={() => step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))}
               >
                 {item.src ? <img alt="" src={item.src} /> : i + 1}
               </button>

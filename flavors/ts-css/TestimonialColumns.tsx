@@ -188,7 +188,7 @@ export default function TestimonialColumns({
   duration = 40,
   wallHeight = 620,
   theme = 'dark',
-  accent = '#d68b39',
+  accent = '#FF5A1F',
   featuredIndex = 1,
   direction = 'alternate',
   startPaused = false,
@@ -211,7 +211,7 @@ export default function TestimonialColumns({
   const rest = showPortrait ? testimonials.filter((_, i) => i !== featured) : testimonials;
   const count = Math.min(Math.max(1, Math.floor(columns) || 1), capacity, rest.length);
   return (
-    <section
+    <section data-mech="testimonial-columns"
       ref={root}
       className={`testimonial-columns ${className}`}
       data-theme={theme}

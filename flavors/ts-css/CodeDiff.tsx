@@ -305,8 +305,8 @@ export default function CodeDiff({
   note,
   label,
   theme = 'dark',
-  accent = '#3366FF',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: CodeDiffProps) {
   const uid = useId();
@@ -388,14 +388,14 @@ export default function CodeDiff({
   const identical = !empty && adds === 0 && dels === 0;
 
   const gapButton = (r: { start: number; count: number }) => (
-    <button type="button" className="cg-cdiff__expand" onClick={(e) => expand(r.start, r.count, e)}>
+    <button data-m="key" type="button" className="cg-cdiff__expand" onClick={(e) => expand(r.start, r.count, e)}>
       {svg(ICON_FOLD)}
       <span>{'Show ' + r.count + ' unchanged lines'}</span>
     </button>
   );
 
   const unified = (fallback: boolean) => (
-    <div className="cg-cdiff__pane cg-cdiff__unified" data-pane="" data-fallback={fallback || undefined} tabIndex={0} role="region" aria-label={name + ', unified view'}>
+    <div data-m="hatch" className="cg-cdiff__pane cg-cdiff__unified" data-pane="" data-fallback={fallback || undefined} tabIndex={0} role="region" aria-label={name + ', unified view'}>
       <div className="cg-cdiff__rows">
         {rows.map((r) =>
           r.type === 'gap' ? (
@@ -421,7 +421,7 @@ export default function CodeDiff({
   );
 
   const side = (which: 'left' | 'right') => (
-    <div className="cg-cdiff__pane" data-pane="" tabIndex={0} role="region" aria-label={(which === 'left' ? beforeLabel : afterLabel) + (file ? ': ' + file : '')}>
+    <div data-m="hatch" className="cg-cdiff__pane" data-pane="" tabIndex={0} role="region" aria-label={(which === 'left' ? beforeLabel : afterLabel) + (file ? ': ' + file : '')}>
       <div className="cg-cdiff__rows">
         {pairs.map((r) => {
           if (r.type === 'gap')
@@ -466,7 +466,7 @@ export default function CodeDiff({
   );
 
   return (
-    <div className={'cg-cdiff ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-mech="code-diff" className={'cg-cdiff ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       <div className="cg-cdiff__card">
         <div className="cg-cdiff__head">
           <div className="cg-cdiff__info">
@@ -484,14 +484,14 @@ export default function CodeDiff({
           </div>
           <div className="cg-cdiff__tools">
             <div className="cg-cdiff__switch" role="group" aria-label="Diff view">
-              <button type="button" className="cg-cdiff__opt" aria-pressed={view === 'unified'} onClick={() => pick('unified')}>
+              <button data-m="key" type="button" className="cg-cdiff__opt" aria-pressed={view === 'unified'} onClick={() => pick('unified')}>
                 Unified
               </button>
-              <button type="button" className="cg-cdiff__opt" aria-pressed={view === 'split'} onClick={() => pick('split')}>
+              <button data-m="key" type="button" className="cg-cdiff__opt" aria-pressed={view === 'split'} onClick={() => pick('split')}>
                 Split
               </button>
             </div>
-            <button type="button" className="cg-cdiff__copy" data-state={copy} onClick={onCopy}>
+            <button data-m="key" type="button" className="cg-cdiff__copy" data-state={copy} onClick={onCopy}>
               {svg(copy === 'copied' ? ICON_DONE : copy === 'failed' ? ICON_FAIL : ICON_COPY)}
               <span>{copy === 'copied' ? 'Copied' : copy === 'failed' ? 'Copy failed' : 'Copy new version'}</span>
             </button>
@@ -500,10 +500,10 @@ export default function CodeDiff({
         {copy === 'failed' && (
           <div className="cg-cdiff__fail">
             <label htmlFor={uid + '-box'} className="cg-cdiff__fail-text">
-              Copy failed. The new version is selected below: press <kbd className="cg-cdiff__kbd">{mac ? '⌘C' : 'Ctrl+C'}</kbd> to copy it.
+              Copy failed. The new version is selected below: press <kbd data-m="cap" className="cg-cdiff__kbd">{mac ? '⌘C' : 'Ctrl+C'}</kbd> to copy it.
             </label>
             <textarea ref={boxRef} id={uid + '-box'} className="cg-cdiff__box" readOnly value={newText} rows={4} spellCheck={false} />
-            <button
+            <button data-m="key"
               type="button"
               className="cg-cdiff__hide"
               onClick={() => {

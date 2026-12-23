@@ -1,6 +1,47 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent } from 'react';
 import './GlobeReach.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 /**
  * GlobeReach — a section with a headline and a dotted globe drawn on a 2D
  * canvas: land is a dense field of dots, the sea a sparse one, and accent
@@ -177,8 +218,8 @@ export default function GlobeReach({
   pauseLabel = 'Pause globe animation',
   height,
   theme = 'dark',
-  accent = '#2563EB',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: GlobeReachProps) {
   const uid = useId();
@@ -735,7 +776,7 @@ export default function GlobeReach({
   const vars = { '--gr-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section ref={rootRef} className={'cg-gr ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section data-mech="globe-reach" ref={rootRef} className={'cg-gr ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className="cg-gr__inner">
         <div className="cg-gr__copy">
           {eyebrow ? <p className="cg-gr__eyebrow">{eyebrow}</p> : null}
@@ -773,7 +814,7 @@ export default function GlobeReach({
             {hint}
           </p>
           {moves ? (
-            <button type="button" className="cg-gr__pause" aria-pressed={paused} aria-label={pauseLabel} onClick={() => setPaused((p) => !p)}>
+            <button data-m="key" type="button" className="cg-gr__pause" aria-pressed={paused} aria-label={pauseLabel} onClick={() => setPaused((p) => !p)}>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                 {paused ? <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />}
               </svg>
@@ -784,13 +825,13 @@ export default function GlobeReach({
         <div className="cg-gr__lists">
           <div className="cg-gr__block">
             <h3 id={uid + '-cities'} className="cg-gr__label">
-              {listTitle} <span className="cg-gr__count">{cities.length}</span>
+              {listTitle} <span className="cg-gr__count"><MechDrum text={String(cities.length)} /></span>
             </h3>
             {cities.length ? (
               <ul className="cg-gr__cities" aria-labelledby={uid + '-cities'}>
                 {cities.map((c) => (
                   <li key={c.id}>
-                    <button
+                    <button data-m="key"
                       type="button"
                       className="cg-gr__city"
                       aria-pressed={pinned === c.id}
@@ -818,7 +859,7 @@ export default function GlobeReach({
           {validRoutes.length ? (
             <div className="cg-gr__block">
               <h3 id={uid + '-routes'} className="cg-gr__label">
-                {routesTitle} <span className="cg-gr__count">{validRoutes.length}</span>
+                {routesTitle} <span className="cg-gr__count"><MechDrum text={String(validRoutes.length)} /></span>
               </h3>
               <ul className="cg-gr__routes" aria-labelledby={uid + '-routes'}>
                 {validRoutes.map((r, i) => (

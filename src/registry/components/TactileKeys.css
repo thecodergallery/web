@@ -25,8 +25,8 @@
     0 calc(var(--tk-depth) + 4px) 14px rgba(0, 0, 0, 0.28);
   transform: translateY(0);
   transition:
-    transform 90ms cubic-bezier(0.3, 0.7, 0.4, 1.4),
-    box-shadow 90ms cubic-bezier(0.3, 0.7, 0.4, 1.4);
+    transform 90ms cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 90ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
 /* the dished top of the cap */
@@ -45,8 +45,7 @@
 .tactile-keys__key[data-down] {
   transform: translateY(calc(var(--tk-depth) - 1px));
   box-shadow:
-    0 1px 0 var(--tk-side),
-    0 2px 5px rgba(0, 0, 0, 0.25);
+    0 3px 0 rgb(0 0 0 / 0.32), 0 1px 0 var(--tk-side);
   transition-duration: 40ms;
 }
 

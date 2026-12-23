@@ -193,7 +193,7 @@ export default function StatusBoard({
   statusLabels,
   incidentLimit = 10,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -394,6 +394,7 @@ export default function StatusBoard({
 
   return (
     <section
+      data-mech="status-board"
       className={'cg-stb ' + className}
       data-theme={theme}
       style={vars}
@@ -509,7 +510,7 @@ export default function StatusBoard({
                       ))}
                     </div>
                     {shown && cell && (
-                      <div ref={tipRef} className="cg-stb__tip" aria-hidden="true">
+                      <div data-m="drop" ref={tipRef} className="cg-stb__tip" aria-hidden="true">
                         <span className="cg-stb__tip-date">
                           {cell.date ? fmt.day(cell.date) : cellText(cell, sel).split(':')[0]}
                         </span>
@@ -569,7 +570,7 @@ export default function StatusBoard({
               const impact = isStatus(i.impact) ? i.impact : 'degraded';
               return (
                 <li key={i.id} className="cg-stb__inc" data-status={impact} data-ongoing={!i.end || undefined}>
-                  <span className="cg-stb__inc-node" aria-hidden="true">
+                  <span data-m="lamp" className="cg-stb__inc-node" aria-hidden="true">
                     <Icon status={impact} />
                   </span>
                   <div className="cg-stb__inc-body">

@@ -1,12 +1,42 @@
 import { useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='contour-cta'] {
+  --m-a: var(--cc-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='contour-cta'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
 const CASES: [number, number][][] = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
 
-const STYLES = `[data-contour-cta]{--cc-bg:var(--cg-bg, #151b12);--cc-card:var(--cg-card, var(--cc-accent));--cc-ink:var(--cg-ink, #121210);--cc-lines:var(--cg-ink, #121210)}
-[data-contour-cta][data-theme=light]{--cc-bg:var(--cg-bg, #f4f1ea);--cc-card:var(--cg-card, #121210);--cc-ink:var(--cg-paper, #ece8df);--cc-lines:var(--cc-accent)}
+const STYLES = `[data-contour-cta]{--cc-bg:var(--cg-bg, #0b0b0c);--cc-card:var(--cg-card, var(--cc-accent));--cc-ink:var(--cg-on-accent, oklch(from var(--cc-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));--cc-lines:var(--cg-ink, #101011)}
+[data-contour-cta][data-theme=light]{--cc-bg:var(--cg-bg, #f0f0ef);--cc-card:var(--cg-card, var(--cc-accent));--cc-ink:var(--cg-on-accent, oklch(from var(--cc-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));--cc-lines:var(--cg-ink, #101011)}
 @container (min-width:760px){[data-cc-card]{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
-[data-cc-card][data-cc-shared]{--cc-ink:var(--cg-card-fg, var(--cg-fg, #121210));--cc-lines:var(--cc-accent)}`;
+[data-cc-card][data-cc-shared]{--cc-ink:var(--cg-card-fg, var(--cg-fg, #101011));--cc-lines:var(--cc-accent)}`;
 
 /**
  * ContourCTA — a full-width call-to-action banner over a slowly shifting
@@ -48,7 +78,7 @@ export default function ContourCTA({
   levels = 14, // number of contour lines
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#CAFA69',
+  accent = '#FF5A1F',
   className = '',
 }: ContourCTAProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -80,7 +110,7 @@ export default function ContourCTA({
 
     const draw = () => {
       const { levels, speed } = opts.current;
-      const ink = getComputedStyle(card).getPropertyValue('--cc-lines').trim() || '#121210';
+      const ink = getComputedStyle(card).getPropertyValue('--cc-lines').trim() || '#101011';
       const cell = 12;
       const cols = Math.ceil(w / cell) + 1;
       const rows = Math.ceil(h / cell) + 1;
@@ -210,18 +240,18 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section data-mech="contour-cta" data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{STYLES}</style>
-      <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(20px,3cqi,32px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
+      <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
         <div className="min-w-0">
-          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-block font-mono text-xs uppercase tracking-[0.14em] opacity-70">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">{title}</h2>
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-block text-[13px] opacity-70">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">{title}</h2>
           {text && <p className="mb-0 mt-[22px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] opacity-[0.78]">{text}</p>}
         </div>
         <div className="flex flex-wrap gap-3">
           {primaryLabel && (
-            <a className="group inline-flex h-[54px] items-center gap-2.5 rounded-full border border-transparent bg-[var(--cc-ink)] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
+            <a className="group inline-flex h-[54px] items-center gap-2.5 rounded-[10px] border border-transparent bg-[var(--cc-ink)] shadow-[0_4px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:[translate:0_3px] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
               {primaryLabel}
               <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                 →
@@ -229,13 +259,13 @@ export default function ContourCTA({
             </a>
           )}
           {secondaryLabel && (
-            <a className="inline-flex h-[54px] items-center rounded-full border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
+            <a className="inline-flex h-[54px] items-center rounded-[10px] border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
               {secondaryLabel}
             </a>
           )}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }
 

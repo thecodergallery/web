@@ -50,7 +50,10 @@ export default function Magnet({ children, strength = 0.35, padding = 80, disabl
   return (
     <div
       ref={wrapRef}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: 'var(--cg-fg, revert-layer)' }}
+      style={{
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
       className={`relative inline-block ${className}`}
     >
       <div ref={innerRef} className="will-change-transform">

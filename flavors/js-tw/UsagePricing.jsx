@@ -1,5 +1,166 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='usage-pricing'] {
+  --m-a: var(--upr-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='usage-pricing'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Fader: a ridged block on a slider. */
+[data-mech] [data-m~='fader']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 28px;
+  border: 1px solid var(--m-rim);
+  border-radius: 5px;
+  background: linear-gradient(90deg, transparent 7px, var(--m-a) 7px 9px, transparent 9px) var(--m-face);
+  box-shadow: 0 3px 0 var(--m-edge);
+  cursor: grab;
+}
+[data-mech] [data-m~='fader']:active::-webkit-slider-thumb {
+  box-shadow: 0 1px 0 var(--m-edge);
+  cursor: grabbing;
+}
+[data-mech] [data-m~='fader']::-moz-range-thumb {
+  width: 16px;
+  height: 26px;
+  border: 1px solid var(--m-rim);
+  border-radius: 5px;
+  background: linear-gradient(90deg, transparent 6px, var(--m-a) 6px 8px, transparent 8px) var(--m-face);
+  box-shadow: 0 3px 0 var(--m-edge);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const cents = (n) => Math.round(n * 100);
 const clean = (n) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0);
 
@@ -143,33 +304,33 @@ const SAMPLE_PLANS = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'relative box-border w-full max-w-full min-w-0 @container isolate overflow-hidden p-[clamp(20px,5vw,64px)] bg-[color:var(--upr-bg)] text-[color:var(--upr-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--upr-accent:var(--cg-accent,var(--upr-accent-prop,#2563eb))] [--upr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--upr-accent)_78%,var(--upr-fg)))] [--upr-focus:var(--cg-focus,var(--upr-fg))] [--upr-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--upr-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--upr-thumb:20px] data-[theme=dark]:[--upr-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--upr-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--upr-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--upr-border:var(--cg-border,#262626)] data-[theme=dark]:[--upr-control:#5e5e5e] data-[theme=dark]:[--upr-rail:#333333] data-[theme=dark]:[--upr-panel:rgb(255_255_255/0.03)] data-[theme=light]:[--upr-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--upr-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--upr-muted:var(--cg-muted,#525252)] data-[theme=light]:[--upr-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--upr-control:#8f8f8f] data-[theme=light]:[--upr-rail:#d4d4d4] data-[theme=light]:[--upr-panel:rgb(0_0_0/0.025)]',
+  root: 'relative box-border w-full max-w-full min-w-0 @container isolate overflow-hidden p-[clamp(20px,5vw,64px)] bg-[color:var(--upr-bg)] text-[color:var(--upr-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--upr-accent:var(--cg-accent,var(--upr-accent-prop,#ff5a1f))] [--upr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--upr-accent)_78%,var(--upr-fg)))] [--upr-focus:var(--cg-focus,var(--upr-fg))] [--upr-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--upr-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--upr-thumb:20px] data-[theme=dark]:[--upr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--upr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--upr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--upr-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--upr-control:#5e5e5e] data-[theme=dark]:[--upr-rail:#333333] data-[theme=dark]:[--upr-panel:rgb(255_255_255/0.03)] data-[theme=light]:[--upr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--upr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--upr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--upr-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--upr-control:#8f8f8f] data-[theme=light]:[--upr-rail:#d4d4d4] data-[theme=light]:[--upr-panel:rgb(0_0_0/0.025)]',
   head: 'grid gap-3 max-w-[720px] mb-[clamp(24px,4vw,40px)]',
   kicker: 'flex flex-wrap items-center gap-x-3 gap-y-2',
   eyebrow:
     "inline-flex items-center gap-2.5 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--upr-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
-  note: 'py-[3px] px-2.5 border border-[color:var(--upr-border)] rounded-full text-[color:var(--upr-muted)] text-[12px] leading-[1.4]',
+  note: 'py-[3px] px-2.5 border border-[color:var(--upr-border)] rounded-[10px] text-[color:var(--upr-muted)] text-[13px] leading-[1.4]',
   title:
     'm-0 [font-family:var(--upr-display)] text-[length:clamp(30px,5.2cqi,52px)] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]',
   text: 'm-0 max-w-[58ch] text-[color:var(--upr-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
   grid: 'grid gap-5 items-start @min-[760px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] @min-[760px]:gap-7',
   meters:
-    'grid min-w-0 py-2 px-[clamp(16px,3vw,28px)] border border-[color:var(--upr-border)] rounded-xl bg-transparent',
+    'grid min-w-0 py-2 px-[clamp(16px,3vw,28px)] border border-[color:var(--upr-border)] rounded-[10px] bg-transparent',
   meter: 'grid gap-1.5 min-w-0 pt-[18px] pb-4 [&+&]:border-t [&+&]:border-solid [&+&]:border-[color:var(--upr-border)]',
   meterTop: 'flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1',
   label: 'min-w-0 text-[15px] font-semibold leading-[1.35] [overflow-wrap:anywhere] cursor-pointer',
   value: 'text-[color:var(--upr-fg)] [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]',
   track: 'relative',
   range:
-    'block box-border w-full h-11 m-0 p-0 bg-transparent [-webkit-appearance:none] appearance-none cursor-pointer touch-pan-y rounded-xl focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)] [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded [&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded [&::-moz-range-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-webkit-slider-thumb]:[-webkit-appearance:none] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:size-[var(--upr-thumb)] [&::-webkit-slider-thumb]:mt-[calc((4px_-_var(--upr-thumb))_/_2)] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[color:var(--upr-fg)] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[color:var(--upr-bg)] [&::-webkit-slider-thumb]:[transition:transform_.18s_ease] [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-[var(--upr-thumb)] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[color:var(--upr-fg)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[color:var(--upr-bg)] [&::-moz-range-thumb]:[transition:transform_.18s_ease] active:[&::-webkit-slider-thumb]:[transform:scale(1.12)] active:[&::-moz-range-thumb]:[transform:scale(1.12)] motion-reduce:[&::-webkit-slider-thumb]:[transition:none] motion-reduce:[&::-moz-range-thumb]:[transition:none] forced-colors:[&::-webkit-slider-runnable-track]:[background:CanvasText] forced-colors:[&::-moz-range-track]:[background:CanvasText] forced-colors:[&::-webkit-slider-thumb]:border-[CanvasText] forced-colors:[&::-webkit-slider-thumb]:bg-[Canvas] forced-colors:[&::-moz-range-thumb]:border-[CanvasText] forced-colors:[&::-moz-range-thumb]:bg-[Canvas]',
+    'block box-border w-full h-11 m-0 p-0 bg-transparent [-webkit-appearance:none] appearance-none cursor-pointer touch-pan-y rounded-[10px] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)] [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded [&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded [&::-moz-range-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-webkit-slider-thumb]:[-webkit-appearance:none] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:size-[var(--upr-thumb)] [&::-webkit-slider-thumb]:mt-[calc((4px_-_var(--upr-thumb))_/_2)] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[color:var(--upr-fg)] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[color:var(--upr-bg)] [&::-webkit-slider-thumb]:[transition:transform_.18s_ease] [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-[var(--upr-thumb)] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[color:var(--upr-fg)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[color:var(--upr-bg)] [&::-moz-range-thumb]:[transition:transform_.18s_ease] active:[&::-webkit-slider-thumb]:[transform:scale(1.12)] active:[&::-moz-range-thumb]:[transform:scale(1.12)] motion-reduce:[&::-webkit-slider-thumb]:[transition:none] motion-reduce:[&::-moz-range-thumb]:[transition:none] forced-colors:[&::-webkit-slider-runnable-track]:[background:CanvasText] forced-colors:[&::-moz-range-track]:[background:CanvasText] forced-colors:[&::-webkit-slider-thumb]:border-[CanvasText] forced-colors:[&::-webkit-slider-thumb]:bg-[Canvas] forced-colors:[&::-moz-range-thumb]:border-[CanvasText] forced-colors:[&::-moz-range-thumb]:bg-[Canvas]',
   inc: 'absolute top-1/2 left-[calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-inc))] w-0.5 h-3.5 rounded-[1px] bg-[color:var(--upr-fg)] [transform:translate(-50%,-50%)] pointer-events-none forced-colors:bg-[CanvasText]',
   scale:
-    'flex flex-wrap justify-between gap-x-3 gap-y-1 text-[color:var(--upr-muted)] text-[12.5px] leading-[1.4] tabular-nums',
+    'flex flex-wrap justify-between gap-x-3 gap-y-1 text-[color:var(--upr-muted)] text-[13px] leading-[1.4] tabular-nums',
   included:
     "inline-flex items-center gap-1.5 text-[color:var(--upr-fg)] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:w-0.5 before:h-3 before:rounded-[2px] before:bg-[color:var(--upr-fg)] forced-colors:before:bg-[CanvasText]",
   empty: 'm-0 py-[18px] text-[color:var(--upr-muted)] text-[14px]',
   quote:
-    '@container grid gap-3.5 min-w-0 p-[clamp(20px,3vw,28px)] border border-[color:var(--upr-border)] rounded-xl bg-transparent',
+    '@container grid gap-3.5 min-w-0 p-[clamp(20px,3vw,28px)] border border-[color:var(--upr-border)] rounded-[10px] bg-transparent',
   quoteLabel: 'm-0 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3]',
   figure: 'flex flex-wrap items-baseline gap-x-2.5 gap-y-1 m-0 min-w-0',
   clip: 'relative inline-block max-w-full [overflow:visible_clip] py-[0.06em] [font-family:var(--upr-display)] text-[length:clamp(40px,15cqi,72px)] font-semibold leading-[1.02] tracking-[-0.035em] tabular-nums',
@@ -180,31 +341,31 @@ const C = {
   rec: 'flex flex-wrap items-center gap-x-3 gap-y-2 m-0',
   recNone: 'm-0 text-[color:var(--upr-muted)] text-[15px] leading-[1.5]',
   badge:
-    'inline-flex items-center gap-1.5 py-1 pr-2.5 pl-2 rounded-full bg-[color:color-mix(in_oklab,var(--upr-accent)_14%,transparent)] text-[color:var(--upr-strong)] text-[13px] font-semibold leading-[1.2] forced-colors:border forced-colors:border-[ButtonText]',
+    'inline-flex items-center gap-1.5 py-1 pr-2.5 pl-2 rounded-[10px] bg-[color:color-mix(in_oklab,var(--upr-accent)_14%,transparent)] text-[color:var(--upr-strong)] text-[13px] font-semibold leading-[1.2] forced-colors:border forced-colors:border-[ButtonText]',
   recName: 'min-w-0 [font-family:var(--upr-display)] text-[22px] font-semibold leading-[1.2] [overflow-wrap:anywhere]',
   lines: 'grid m-0',
   line: 'flex items-baseline justify-between gap-3 py-2.5 border-t border-solid border-[color:var(--upr-border)]',
   dt: 'grid gap-0.5 min-w-0 text-[14.5px] leading-[1.4] [overflow-wrap:anywhere]',
-  small: 'text-[color:var(--upr-muted)] text-[12.5px]',
+  small: 'text-[color:var(--upr-muted)] text-[13px]',
   dd: 'flex-none m-0 [font:600_14.5px/1.4_var(--upr-mono)] tabular-nums text-right',
   custom: 'm-0 text-[color:var(--upr-muted)] text-[15px] leading-[1.5]',
-  cta: 'group inline-flex items-center justify-center gap-2.5 box-border w-full min-h-12 py-2.5 px-5 border-0 rounded-lg bg-[color:var(--upr-fg)] text-[color:var(--upr-bg)] [font:inherit] text-[15px] font-medium hover:opacity-[0.88] text-center no-underline [overflow-wrap:anywhere] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--upr-focus)] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
+  cta: 'group inline-flex items-center justify-center gap-2.5 box-border w-full min-h-12 py-2.5 px-5 border-0 rounded-[10px] bg-[var(--upr-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--upr-accent)_clamp(0,(0.64_-_l)*1000,1)_0_0))] shadow-[0_4px_0_color-mix(in_oklab,var(--upr-accent),#000_48%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--upr-accent),#000_48%)] active:[translate:0_3px] [font:inherit] text-[15px] font-medium hover:bg-[color-mix(in_oklab,var(--upr-accent),#fff_10%)] text-center no-underline [overflow-wrap:anywhere] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--upr-focus)] forced-colors:border forced-colors:border-solid forced-colors:border-[ButtonText]',
   ctaIcon:
-    'flex-none [transition:transform_.25s_cubic-bezier(.2,.9,.2,1)] group-hover:[transform:translateX(4px)] motion-reduce:[transition:none]',
-  fine: 'm-0 text-[color:var(--upr-muted)] text-[12.5px] leading-[1.5]',
+    'flex-none [transition:transform_.25s_cubic-bezier(0.2,0.8,0.2,1)] group-hover:[transform:translateX(4px)] motion-reduce:[transition:none]',
+  fine: 'm-0 text-[color:var(--upr-muted)] text-[13px] leading-[1.5]',
   ladder: 'mt-[clamp(24px,4vw,36px)]',
   ladderTitle: 'm-0 mb-3 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3]',
   plans:
     'grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] m-0 p-0 list-none border-t border-[color:var(--upr-border)]',
-  plan: "relative flex flex-col gap-1.5 min-w-0 pt-4 px-4 pb-[18px] border-b border-[color:var(--upr-border)] data-[best]:bg-[color:var(--upr-panel)] before:content-[''] before:absolute before:-top-px before:left-0 before:right-0 before:h-0.5 before:bg-[color:var(--upr-accent)] before:[transform:scaleX(0)] before:origin-left before:[transition:transform_.4s_cubic-bezier(.2,.9,.2,1)] data-[best]:before:[transform:scaleX(1)] motion-reduce:before:[transition:none] forced-colors:before:bg-[CanvasText] forced-colors:data-[best]:outline-2 forced-colors:data-[best]:outline-[Highlight] forced-colors:data-[best]:-outline-offset-2",
+  plan: "relative flex flex-col gap-1.5 min-w-0 pt-4 px-4 pb-[18px] border-b border-[color:var(--upr-border)] data-[best]:bg-[color:var(--upr-panel)] before:content-[''] before:absolute before:-top-px before:left-0 before:right-0 before:h-0.5 before:bg-[color:var(--upr-accent)] before:[transform:scaleX(0)] before:origin-left before:[transition:transform_.4s_cubic-bezier(0.2,0.8,0.2,1)] data-[best]:before:[transform:scaleX(1)] motion-reduce:before:[transition:none] forced-colors:before:bg-[CanvasText] forced-colors:data-[best]:outline-2 forced-colors:data-[best]:outline-[Highlight] forced-colors:data-[best]:-outline-offset-2",
   planName:
     'flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[16px] font-semibold leading-[1.3] [overflow-wrap:anywhere]',
-  planBest: 'inline-flex items-center gap-1 text-[color:var(--upr-strong)] text-[12.5px] font-semibold',
+  planBest: 'inline-flex items-center gap-1 text-[color:var(--upr-strong)] text-[13px] font-semibold',
   planDesc: 'text-[color:var(--upr-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]',
   planPrice: 'mt-auto pt-1.5 [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]',
-  planSmall: 'text-[color:var(--upr-muted)] text-[12.5px] font-medium',
+  planSmall: 'text-[color:var(--upr-muted)] text-[13px] font-medium',
   planOver:
-    'inline-flex items-start gap-1.5 text-[color:var(--upr-muted)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-[13.5px] font-medium leading-[1.4]',
+    'inline-flex items-start gap-1.5 text-[color:var(--upr-muted)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[13.5px] font-medium leading-[1.4]',
   overIcon: 'flex-none mt-0.5',
   sr: 'sr-only',
 };
@@ -266,7 +427,7 @@ export default function UsagePricing({
   onUsageChange,
   onChoose,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -341,7 +502,7 @@ export default function UsagePricing({
     const dir = (total ?? 0) >= (before.total ?? 0) ? 1 : -1;
     for (const a of [...num.getAnimations(), ...ghost.getAnimations()]) a.cancel();
     ghost.textContent = before.text;
-    const ease = 'cubic-bezier(.2,.9,.2,1)';
+    const ease = 'cubic-bezier(0.2,0.8,0.2,1)';
     ghost.animate(
       [
         { transform: 'translateY(0)', opacity: 1 },
@@ -377,12 +538,17 @@ export default function UsagePricing({
 
   const vars = { '--upr-accent-prop': accent };
   const titleId = uid + '-t';
-  const parts = total === null ? null : fmt.parts(total);
   const recHref = recPlan?.href;
   const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
-    <section className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section
+      data-mech="usage-pricing"
+      className={C.root + ' ' + className}
+      data-theme={theme}
+      style={vars}
+      aria-labelledby={titleId}
+    >
       <header className={C.head}>
         <div className={C.kicker}>
           {eyebrow && <span className={C.eyebrow}>{eyebrow}</span>}
@@ -413,11 +579,12 @@ export default function UsagePricing({
                     {m.label}
                   </label>
                   <output htmlFor={id} aria-live="off" className={C.value}>
-                    {amount(m, v)}
+                    <MechDrum text={String(amount(m, v))} />
                   </output>
                 </div>
                 <div className={C.track}>
                   <input
+                    data-m="fader"
                     id={id}
                     className={C.range}
                     type="range"
@@ -449,13 +616,7 @@ export default function UsagePricing({
           <p className={C.figure}>
             <span className={C.clip}>
               <span ref={numRef} className={C.num}>
-                {parts
-                  ? parts.map((p, i) => (
-                      <span key={i} className={p.type === 'currency' ? C.cur : undefined}>
-                        {p.value}
-                      </span>
-                    ))
-                  : figure}
+                <MechDrum text={figure} />
               </span>
               <span ref={ghostRef} className={C.ghost} aria-hidden="true" />
             </span>
@@ -539,11 +700,17 @@ export default function UsagePricing({
               const best = q.id === result.recommended;
               const p = plans.find((x) => x.id === q.id);
               return (
-                <li key={q.id} className={C.plan} data-best={best || undefined} data-fits={q.fits || undefined}>
+                <li
+                  data-m="slab"
+                  key={q.id}
+                  className={C.plan}
+                  data-best={best || undefined}
+                  data-fits={q.fits || undefined}
+                >
                   <span className={C.planName}>
                     {q.name}
                     {best && (
-                      <span className={C.planBest}>
+                      <span data-m="cap" className={C.planBest}>
                         <svg {...SVG} width={14} height={14}>
                           <path d="m5 12.5 4.5 4.5L19 7.5" />
                         </svg>
@@ -579,6 +746,7 @@ export default function UsagePricing({
       <p className={C.sr} role="status" aria-live="polite" aria-atomic="true">
         {said}
       </p>
+      <style>{mech}</style>
     </section>
   );
 }

@@ -1,12 +1,12 @@
 /* Video Testimonials: flat black and white, one accent for small marks only. */
 .cg-vt {
-  --vt-accent: var(--cg-accent, var(--vt-accent-prop, #2563eb));
+  --vt-accent: var(--cg-accent, var(--vt-accent-prop, #ff5a1f));
   --vt-film: #141414;
   --vt-film-fg: #f5f5f5;
   --vt-film-muted: #a3a3a3;
   --vt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --vt-display: var(--cg-font-display, var(--cg-font-body, ui-sans-serif, system-ui, sans-serif));
-  --vt-mono: var(--cg-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --vt-display: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
+  --vt-mono: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -17,22 +17,22 @@
   padding: clamp(40px, 7vw, 96px) clamp(16px, 5vw, 64px);
   background: var(--vt-bg);
   color: var(--vt-fg);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
 }
 .cg-vt[data-theme='dark'] {
-  --vt-bg: var(--cg-bg, #0a0a0a);
-  --vt-fg: var(--cg-fg, #f5f5f5);
-  --vt-muted: var(--cg-muted, #a3a3a3);
-  --vt-border: var(--cg-border, #262626);
+  --vt-bg: var(--cg-bg, #0b0b0c);
+  --vt-fg: var(--cg-fg, #f4f4f5);
+  --vt-muted: var(--cg-muted, #a3a3ab);
+  --vt-border: var(--cg-border, #2f2f35);
   --vt-control: #5e5e5e;
   --vt-tint: rgb(255 255 255 / 0.04);
 }
 .cg-vt[data-theme='light'] {
-  --vt-bg: var(--cg-bg, #ffffff);
-  --vt-fg: var(--cg-fg, #0a0a0a);
-  --vt-muted: var(--cg-muted, #525252);
-  --vt-border: var(--cg-border, #e5e5e5);
+  --vt-bg: var(--cg-bg, #f0f0ef);
+  --vt-fg: var(--cg-fg, #101011);
+  --vt-muted: var(--cg-muted, #57575c);
+  --vt-border: var(--cg-border, #d2d2d1);
   --vt-control: #8f8f8f;
   --vt-tint: rgb(0 0 0 / 0.035);
 }
@@ -161,7 +161,7 @@
   overflow: clip;
   container-type: inline-size;
   border: 1px solid var(--vt-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--vt-film);
   color: var(--vt-film-fg);
   font: inherit;
@@ -240,7 +240,7 @@ button.cg-vt__poster:hover .cg-vt__art {
   border-radius: 6px;
   background: var(--vt-chip-bg);
   color: var(--vt-chip-fg);
-  font: 500 11px/1.5 var(--vt-mono);
+  font: 500 13px/1.5 var(--vt-mono);
   letter-spacing: 0.02em;
 }
 
@@ -306,7 +306,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   display: block;
   height: 0.5em;
   color: var(--vt-accent);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   font-size: 72px;
   line-height: 0.9;
 }
@@ -376,7 +376,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   gap: 8px;
   min-height: 44px;
   padding: 0 4px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
   text-decoration: underline;
@@ -417,7 +417,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   margin: 0;
   padding: 48px 24px;
   border: 1px dashed var(--vt-control);
-  border-radius: 12px;
+  border-radius: 10px;
   color: var(--vt-muted);
   text-align: center;
 }
@@ -437,7 +437,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   border: 0;
   background: transparent;
   color: var(--vt-fg);
-  font-family: var(--cg-font-body, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
 }
 .cg-vt__dialog[open] {
   display: grid;
@@ -466,7 +466,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   inset: 0;
   z-index: -1;
   border: 1px solid var(--vt-border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--vt-bg);
 }
 @media (min-width: 820px) {
@@ -492,7 +492,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   align-items: center;
   gap: 10px;
   color: var(--vt-muted);
-  font: 500 12px/1.3 var(--vt-mono);
+  font: 500 13px/1.3 var(--vt-mono);
   letter-spacing: 0.02em;
 }
 .cg-vt__stage {
@@ -503,7 +503,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   aspect-ratio: 4 / 5;
   overflow: clip;
   container-type: inline-size;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--vt-film);
   color: var(--vt-film-fg);
   transform-origin: 0 0;
@@ -532,7 +532,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   margin: 0;
   padding: 12px 14px;
   border: 1px solid rgb(255 255 255 / 0.2);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--vt-film);
   color: var(--vt-film-fg);
   font-size: 15px;
@@ -593,7 +593,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--vt-control);
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: var(--vt-fg);
   font: inherit;
@@ -622,7 +622,7 @@ button.cg-vt__poster:hover .cg-vt__disc {
 .cg-vt__cc-icon {
   padding: 1px 4px;
   border: 1.5px solid currentColor;
-  border-radius: 4px;
+  border-radius: 6px;
   font: 700 10px/1.2 var(--vt-mono);
 }
 .cg-vt__transcript {
@@ -700,5 +700,109 @@ button.cg-vt__poster:hover .cg-vt__disc {
   }
   .cg-vt__scrim {
     backdrop-filter: none;
+  }
+}
+
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='video-testimonials'] {
+  --m-a: var(--vt-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='video-testimonials'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+/* Hatch: swings down on a hinge along its top edge. */
+[data-mech] [data-m~='hatch'] {
+  transform-origin: top;
+  animation: m-hatch 0.46s var(--m-snap);
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
   }
 }

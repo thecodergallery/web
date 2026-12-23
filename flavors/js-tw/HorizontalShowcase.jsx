@@ -1,4 +1,174 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span
+            key={'d' + (chars.length - i)}
+            data-drum-col=""
+            aria-hidden="true"
+            style={{ '--d': on ? Number(c) : 0, '--i': i }}
+          >
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='horizontal-showcase'] {
+  --m-a: var(--hs-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='horizontal-showcase'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Gauge: progress shown as separate ticks. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 8px;
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drum: every digit rolls in its own window. */
+[data-drum] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+[data-drum] > span {
+  white-space: pre;
+}
+[data-drum-text] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-drum-col] {
+  display: inline-block;
+  width: 0.76em;
+  height: 1.25em;
+  overflow: hidden;
+  border-radius: min(6px, 0.14em);
+  background: linear-gradient(#09090b, #2a2a30 44%, #212126 56%, #09090b);
+  color: #fff;
+}
+[data-drum-wheel] {
+  display: block;
+  transform: translateY(calc(-1.25em * (var(--d) + 1)));
+  transition: transform 0.9s cubic-bezier(0.2, 1.12, 0.3, 1) calc(var(--i) * 60ms);
+}
+[data-drum-wheel] > span {
+  display: block;
+  height: 1.25em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
 
 /**
  * HorizontalShowcase — a section where scrolling down the page slides a reel
@@ -18,7 +188,7 @@ const SAMPLE_PROJECTS = [
 ];
 
 const C = {
-  root: 'group/hs @container/hs relative box-border block w-full max-w-full min-w-0 isolate text-[color:var(--hs-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--hs-accent:var(--cg-accent,var(--hs-accent-prop,#ead2a4))] [--hs-focus:var(--cg-focus,var(--hs-accent))] [--hs-vh:var(--hs-vh-prop,var(--hs-vh-js,100svh))] [--hs-pad:clamp(20px,5cqi,72px)] [--hs-gap:clamp(16px,2.2cqi,32px)] [--hs-card:clamp(260px,32cqi,420px)] [background:radial-gradient(70%_50%_at_100%_0%,var(--hs-glow),transparent_70%),linear-gradient(180deg,transparent_60%,var(--hs-glow-2)),var(--hs-bg)] data-[theme=dark]:[--hs-bg:var(--cg-bg,#0f0e0c)] data-[theme=dark]:[--hs-fg:var(--cg-fg,#f4efe6)] data-[theme=dark]:[--hs-muted:var(--cg-muted,#bdb4a6)] data-[theme=dark]:[--hs-card-bg:var(--cg-card,#1a1815)] data-[theme=dark]:[--hs-card-fg:var(--cg-card-fg,var(--hs-fg))] data-[theme=dark]:[--hs-line:var(--cg-border,rgb(244_239_230/0.14))] data-[theme=dark]:[--hs-strong:color-mix(in_oklab,var(--hs-accent)_88%,#fff)] data-[theme=dark]:[--hs-glow:color-mix(in_oklab,var(--hs-accent)_13%,transparent)] data-[theme=dark]:[--hs-glow-2:color-mix(in_oklab,var(--hs-accent)_6%,transparent)] data-[theme=dark]:[--hs-ph-a:color-mix(in_oklab,var(--hs-accent)_34%,var(--hs-card-bg))] data-[theme=dark]:[--hs-ph-b:color-mix(in_oklab,var(--hs-accent)_6%,var(--hs-card-bg))] data-[theme=light]:[--hs-bg:var(--cg-bg,#f4f0e8)] data-[theme=light]:[--hs-fg:var(--cg-fg,#1b1916)] data-[theme=light]:[--hs-muted:var(--cg-muted,#4f483f)] data-[theme=light]:[--hs-card-bg:var(--cg-card,#fffdf8)] data-[theme=light]:[--hs-card-fg:var(--cg-card-fg,var(--hs-fg))] data-[theme=light]:[--hs-line:var(--cg-border,rgb(27_25_22/0.14))] data-[theme=light]:[--hs-strong:color-mix(in_oklab,var(--hs-accent)_32%,#1b1916)] data-[theme=light]:[--hs-glow:color-mix(in_oklab,var(--hs-accent)_30%,transparent)] data-[theme=light]:[--hs-glow-2:color-mix(in_oklab,var(--hs-accent)_14%,transparent)] data-[theme=light]:[--hs-ph-a:color-mix(in_oklab,var(--hs-accent)_72%,#fff)] data-[theme=light]:[--hs-ph-b:color-mix(in_oklab,var(--hs-accent)_22%,#fff)] data-[decoration=none]:[background:var(--hs-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]',
+  root: 'group/hs @container/hs relative box-border block w-full max-w-full min-w-0 isolate text-[color:var(--hs-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--hs-accent:var(--cg-accent,var(--hs-accent-prop,#ff5a1f))] [--hs-focus:var(--cg-focus,var(--hs-accent))] [--hs-vh:var(--hs-vh-prop,var(--hs-vh-js,100svh))] [--hs-pad:clamp(20px,5cqi,72px)] [--hs-gap:clamp(16px,2.2cqi,32px)] [--hs-card:clamp(260px,32cqi,420px)] [background:radial-gradient(70%_50%_at_100%_0%,var(--hs-glow),transparent_70%),linear-gradient(180deg,transparent_60%,var(--hs-glow-2)),var(--hs-bg)] data-[theme=dark]:[--hs-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--hs-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--hs-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--hs-card-bg:var(--cg-card,#232328)] data-[theme=dark]:[--hs-card-fg:var(--cg-card-fg,var(--hs-fg))] data-[theme=dark]:[--hs-line:var(--cg-border,#2f2f35)] data-[theme=dark]:[--hs-strong:color-mix(in_oklab,var(--hs-accent)_88%,#fff)] data-[theme=dark]:[--hs-glow:color-mix(in_oklab,var(--hs-accent)_13%,transparent)] data-[theme=dark]:[--hs-glow-2:color-mix(in_oklab,var(--hs-accent)_6%,transparent)] data-[theme=dark]:[--hs-ph-a:color-mix(in_oklab,var(--hs-accent)_34%,var(--hs-card-bg))] data-[theme=dark]:[--hs-ph-b:color-mix(in_oklab,var(--hs-accent)_6%,var(--hs-card-bg))] data-[theme=light]:[--hs-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--hs-fg:var(--cg-fg,#101011)] data-[theme=light]:[--hs-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--hs-card-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--hs-card-fg:var(--cg-card-fg,var(--hs-fg))] data-[theme=light]:[--hs-line:var(--cg-border,#d2d2d1)] data-[theme=light]:[--hs-strong:color-mix(in_oklab,var(--hs-accent)_32%,#1b1916)] data-[theme=light]:[--hs-glow:color-mix(in_oklab,var(--hs-accent)_30%,transparent)] data-[theme=light]:[--hs-glow-2:color-mix(in_oklab,var(--hs-accent)_14%,transparent)] data-[theme=light]:[--hs-ph-a:color-mix(in_oklab,var(--hs-accent)_72%,#fff)] data-[theme=light]:[--hs-ph-b:color-mix(in_oklab,var(--hs-accent)_22%,#fff)] data-[decoration=none]:[background:var(--hs-bg)] forced-colors:[background:Canvas] forced-colors:text-[CanvasText]',
   static: 'block',
   track:
     'motion-safe:@min-[768px]/hs:[--hs-run:max(0px,calc(var(--hs-pad)_*_2_+_var(--hs-n,0)_*_var(--hs-card)_+_(var(--hs-n,0)_-_1)_*_var(--hs-gap)_-_100cqi))] motion-safe:@min-[768px]/hs:h-[calc(var(--hs-vh)_+_var(--hs-run))]',
@@ -27,33 +197,33 @@ const C = {
   intro: 'min-w-0',
   aside: 'min-w-0',
   eyebrow:
-    'mt-0 mx-0 mb-[14px] text-[color:var(--hs-strong)] text-[12px] font-semibold tracking-[0.22em] leading-[1.4] uppercase [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    'mt-0 mx-0 mb-[14px] text-[color:var(--hs-strong)] text-[13px] font-semibold leading-[1.4] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   title:
-    'max-w-[18ch] m-0 text-[color:var(--hs-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5cqi,64px)] font-[560] tracking-[-0.03em] leading-[1.02] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+    'max-w-[18ch] m-0 text-[color:var(--hs-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(32px,5cqi,64px)] font-[560] tracking-[-0.03em] leading-[1.02] [text-wrap:balance] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   text: 'max-w-[46ch] m-0 text-[color:var(--hs-muted)] text-[length:clamp(15px,1.5cqi,17px)] leading-[1.6] [text-wrap:pretty] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   all: 'group/all box-border inline-flex items-center gap-2.5 min-h-11 mt-[14px] py-0 px-0.5 border-b border-solid border-[color:var(--hs-strong)] text-[color:var(--hs-fg)] text-[15px] font-semibold no-underline [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--hs-focus)] forced-colors:border-[LinkText] forced-colors:text-[LinkText]',
   arrow:
     'flex-none text-[color:var(--hs-strong)] [transition:transform_.25s_ease] group-hover/all:[transform:translateX(3px)] motion-reduce:[transition:none] forced-colors:text-[LinkText]',
   progress:
-    'hidden items-center gap-3.5 mt-[18px] text-[color:var(--hs-muted)] text-[12px] [font-variant-numeric:tabular-nums] tracking-[0.14em] uppercase motion-safe:@min-[768px]/hs:flex forced-colors:text-[CanvasText]',
+    'hidden items-center gap-3.5 mt-[18px] text-[color:var(--hs-muted)] text-[13px] [font-variant-numeric:tabular-nums] motion-safe:@min-[768px]/hs:flex forced-colors:text-[CanvasText]',
   count: 'flex-none text-[color:var(--hs-fg)] forced-colors:text-[CanvasText]',
   bar: 'relative flex-[1_1_auto] min-w-12 max-w-[220px] h-0.5 overflow-hidden bg-[color:var(--hs-line)] forced-colors:bg-[GrayText]',
   fill: 'absolute inset-0 bg-[color:var(--hs-strong)] [transform:scaleX(var(--hs-p,0))] origin-[0_50%] forced-colors:bg-[CanvasText]',
   cue: 'flex-none',
   reel: 'box-border grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[var(--hs-gap)] m-0 [padding:0_var(--hs-pad)_clamp(48px,7cqi,96px)] list-none motion-safe:@min-[768px]/hs:flex motion-safe:@min-[768px]/hs:items-center motion-safe:@min-[768px]/hs:w-max motion-safe:@min-[768px]/hs:min-h-0 motion-safe:@min-[768px]/hs:pt-1 motion-safe:@min-[768px]/hs:pb-[clamp(24px,4cqi,56px)] motion-safe:@min-[768px]/hs:[transform:translate3d(calc(var(--hs-p,0)_*_var(--hs-run)_*_-1),0,0)] motion-safe:@min-[768px]/hs:will-change-transform',
   item: 'relative min-w-0 motion-safe:@min-[768px]/hs:flex-none motion-safe:@min-[768px]/hs:w-[var(--hs-card)] motion-safe:@min-[768px]/hs:h-[min(100%,calc(var(--hs-card)_*_1.35))]',
-  card: 'box-border flex flex-col h-full overflow-hidden border border-solid border-[color:var(--hs-line)] rounded-md bg-[color:var(--hs-card-bg)] text-[color:var(--hs-card-fg)] no-underline forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]',
+  card: 'box-border flex flex-col h-full overflow-hidden border border-solid border-[color:var(--hs-line)] rounded-[6px] bg-[color:var(--hs-card-bg)] text-[color:var(--hs-card-fg)] no-underline forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]',
   link: 'group/card focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--hs-focus)]',
   media:
     'relative flex-[1_1_auto] min-h-0 aspect-[4/3] overflow-hidden bg-[color:var(--hs-ph-b)] motion-safe:@min-[768px]/hs:aspect-auto motion-safe:@min-[768px]/hs:min-h-[40%]',
   shift:
     'absolute inset-0 motion-safe:@min-[768px]/hs:[inset:0_-8%] motion-safe:@min-[768px]/hs:[transform:translate3d(clamp(-6%,calc((var(--hs-p,0)_-_var(--hs-at,0))_*_-9%),6%),0,0)]',
-  img: 'block w-full h-full object-cover [transition:transform_.7s_cubic-bezier(0.2,0.7,0.2,1)] group-hover/card:[transform:scale(1.05)] group-focus-visible/card:[transform:scale(1.05)] motion-reduce:[transition:none]',
-  ph: 'relative block w-full h-full [transition:transform_.7s_cubic-bezier(0.2,0.7,0.2,1)] [background:radial-gradient(120%_90%_at_20%_0%,color-mix(in_oklab,var(--hs-accent)_24%,transparent),transparent_60%),linear-gradient(calc(150deg_+_var(--i,0)_*_41deg),var(--hs-ph-a),var(--hs-ph-b)_78%)] group-data-[decoration=none]/hs:[background:var(--hs-ph-b)] group-hover/card:[transform:scale(1.05)] group-focus-visible/card:[transform:scale(1.05)] motion-reduce:[transition:none] forced-colors:[background:Canvas]',
-  num: 'absolute bottom-3 left-[18px] text-[color:var(--hs-card-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(56px,7cqi,96px)] font-medium [font-variant-numeric:tabular-nums] tracking-[-0.05em] leading-none forced-colors:text-[CanvasText]',
+  img: 'block w-full h-full object-cover [transition:transform_.7s_cubic-bezier(0.2,0.8,0.2,1)] group-hover/card:[transform:scale(1.05)] group-focus-visible/card:[transform:scale(1.05)] motion-reduce:[transition:none]',
+  ph: 'relative block w-full h-full [transition:transform_.7s_cubic-bezier(0.2,0.8,0.2,1)] [background:radial-gradient(120%_90%_at_20%_0%,color-mix(in_oklab,var(--hs-accent)_24%,transparent),transparent_60%),linear-gradient(calc(150deg_+_var(--i,0)_*_41deg),var(--hs-ph-a),var(--hs-ph-b)_78%)] group-data-[decoration=none]/hs:[background:var(--hs-ph-b)] group-hover/card:[transform:scale(1.05)] group-focus-visible/card:[transform:scale(1.05)] motion-reduce:[transition:none] forced-colors:[background:Canvas]',
+  num: 'absolute bottom-3 left-[18px] text-[color:var(--hs-card-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(56px,7cqi,96px)] font-medium [font-variant-numeric:tabular-nums] tracking-[-0.05em] leading-none forced-colors:text-[CanvasText]',
   cap: 'relative grid gap-1.5 pt-4 pr-[52px] pb-[18px] pl-[18px] border-t border-solid border-[color:var(--hs-line)] forced-colors:border-t-[CanvasText]',
-  meta: 'text-[color:var(--hs-muted)] text-[12px] [font-variant-numeric:tabular-nums] tracking-[0.12em] leading-[1.5] uppercase [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
-  name: 'm-0 text-[color:var(--hs-card-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(19px,2cqi,24px)] font-[560] tracking-[-0.015em] leading-[1.2] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+  meta: 'text-[color:var(--hs-muted)] text-[13px] [font-variant-numeric:tabular-nums] leading-[1.5] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
+  name: 'm-0 text-[color:var(--hs-card-fg)] [font-family:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] text-[length:clamp(19px,2cqi,24px)] font-[560] tracking-[-0.015em] leading-[1.2] [overflow-wrap:anywhere] forced-colors:text-[CanvasText]',
   go: 'absolute top-4 right-4 text-[color:var(--hs-strong)] [transition:transform_.25s_ease] group-hover/card:[transform:translate(2px,-2px)] group-focus-visible/card:[transform:translate(2px,-2px)] motion-reduce:[transition:none] forced-colors:text-[LinkText]',
   empty:
     'm-0 [padding:0_var(--hs-pad)_clamp(48px,7cqi,96px)] text-[color:var(--hs-muted)] text-[15px] leading-[1.6] forced-colors:text-[CanvasText]',
@@ -85,8 +255,8 @@ export default function HorizontalShowcase({
   height,
   scrollContainer,
   theme = 'dark',
-  accent = '#EAD2A4',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -217,7 +387,7 @@ export default function HorizontalShowcase({
       <div className={C.aside}>
         {text ? <p className={C.text}>{text}</p> : null}
         {allLabel ? (
-          <a className={C.all} href={allHref}>
+          <a data-m="key" className={C.all} href={allHref}>
             <span>{allLabel}</span>
             <svg
               className={C.arrow}
@@ -239,9 +409,9 @@ export default function HorizontalShowcase({
         {n > 1 ? (
           <div className={C.progress} aria-hidden="true">
             <span ref={countRef} className={C.count}>
-              {'01 / ' + pad2(n)}
+              <MechDrum text={String('01 / ' + pad2(n))} />
             </span>
-            <span className={C.bar}>
+            <span data-m="gauge" className={C.bar}>
               <span className={C.fill} />
             </span>
             <span className={C.cue}>{scrollHint}</span>
@@ -253,6 +423,7 @@ export default function HorizontalShowcase({
 
   return (
     <section
+      data-mech="horizontal-showcase"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={theme}
@@ -312,11 +483,13 @@ export default function HorizontalShowcase({
                 return (
                   <li key={i} className={C.item} style={itemVars}>
                     {p.href ? (
-                      <a className={C.card + ' ' + C.link} href={p.href}>
+                      <a data-m="slab" className={C.card + ' ' + C.link} href={p.href}>
                         {body}
                       </a>
                     ) : (
-                      <div className={C.card}>{body}</div>
+                      <div data-m="slab" className={C.card}>
+                        {body}
+                      </div>
                     )}
                   </li>
                 );
@@ -325,6 +498,7 @@ export default function HorizontalShowcase({
           </div>
         </div>
       )}
+      <style>{mech}</style>
     </section>
   );
 }

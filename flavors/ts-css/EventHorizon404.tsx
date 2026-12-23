@@ -16,7 +16,7 @@ export interface EventHorizon404Props {
 }
 export default function EventHorizon404({
   theme = 'dark',
-  accent = '#ffbf74',
+  accent = '#FF5A1F',
   title = 'Lost in orbit.',
   message = 'The page you’re looking for has drifted out of reach.',
   button = 'Back to home',

@@ -1,22 +1,127 @@
 import { useEffect, useId, useState } from 'react';
+
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='feature-tabs'] {
+  --m-a: var(--ft-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='feature-tabs'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Gauge: progress shown as separate ticks. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 8px;
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+}
+/* Flap: turns over into place, one after another. */
+[data-mech] [data-m~='flap'] {
+  transform-origin: top;
+  backface-visibility: hidden;
+  animation: m-flap 0.5s var(--m-snap) backwards;
+}
+[data-mech] [data-m~='flap']:nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-mech] [data-m~='flap']:nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-mech] [data-m~='flap']:nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-mech] [data-m~='flap']:nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-mech] [data-m~='flap']:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+@keyframes m-flap {
+  from {
+    transform: perspective(800px) rotateX(-90deg);
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const styles = `.feature-tabs {
-  --paper: var(--cg-bg, #fff);
-  --ink: var(--cg-fg, #101010);
-  --muted: var(--cg-muted, #595959);
-  --line: var(--cg-border, #ddd);
+  --paper: var(--cg-bg, #f0f0ef);
+  --ink: var(--cg-fg, #101011);
+  --muted: var(--cg-muted, #57575c);
+  --line: var(--cg-border, #d2d2d1);
   --a: var(--ft-accent);
   --soft: var(--cg-card, color-mix(in srgb, var(--ink) 5%, var(--paper)));
   container-type: inline-size;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.5 var(--cg-font-body, system-ui, sans-serif);
+  font: 16px/1.5 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   overflow-wrap: anywhere;
 }
 .feature-tabs[data-theme='dark'] {
-  --paper: var(--cg-bg, #0b0b0b);
-  --ink: var(--cg-fg, #fafafa);
-  --muted: var(--cg-muted, #aaa);
-  --line: var(--cg-border, #333);
+  --paper: var(--cg-bg, #0b0b0c);
+  --ink: var(--cg-fg, #f4f4f5);
+  --muted: var(--cg-muted, #a3a3ab);
+  --line: var(--cg-border, #2f2f35);
 }
 .feature-tabs * {
   box-sizing: border-box;
@@ -43,7 +148,7 @@ const styles = `.feature-tabs {
   padding: clamp(20px, 4cqw, 60px);
 }
 .feature-tabs h2 {
-  font-family: var(--cg-font-display, inherit);
+  font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   font-weight: 650;
   font-size: clamp(32px, 5.2cqw, 68px);
   letter-spacing: -0.058em;
@@ -62,9 +167,7 @@ const styles = `.feature-tabs {
   display: flex;
   align-items: center;
   gap: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  font: 600 11px/1.4 monospace;
+  font: 600 13px/1.4 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
   margin-bottom: 20px;
 }
 .feature-tabs__eyebrow:before,
@@ -104,7 +207,7 @@ const styles = `.feature-tabs {
 }
 .feature-tabs__num {
   display: block;
-  font: 12px monospace;
+  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   margin-bottom: 10px;
 }
 .feature-tabs__num:empty {
@@ -135,7 +238,7 @@ const styles = `.feature-tabs {
   display: grid;
   grid-template-columns: 36% 1fr;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
 }
 .feature-tabs__chrome {
@@ -212,7 +315,7 @@ const styles = `.feature-tabs {
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--ft-soft);
   font-size: 15px;
   animation: ft-rise 0.45s calc(var(--d) * 90ms) both;
@@ -235,7 +338,7 @@ const styles = `.feature-tabs {
   top: 2px;
   width: 5px;
   height: 10px;
-  border: solid var(--cg-ink, #121210);
+  border: solid var(--cg-ink, #101011);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   animation: ft-pop 0.3s calc(var(--d) * 90ms + 600ms) both;
@@ -278,7 +381,7 @@ const styles = `.feature-tabs {
   border-radius: 6px 6px 0 0;
   background: var(--ft-soft);
   transform-origin: bottom;
-  animation: ft-grow 0.7s calc(var(--d) * 70ms) cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  animation: ft-grow 0.7s calc(var(--d) * 70ms) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .feature-tabs__bars i:nth-child(6) {
@@ -296,7 +399,7 @@ const styles = `.feature-tabs {
   max-width: 78%;
   margin: 0;
   padding: 12px 16px;
-  border-radius: 18px 18px 18px 6px;
+  border-radius: 16px 16px 16px 6px;
   background: var(--ft-soft);
   font-size: 15px;
   line-height: 1.45;
@@ -305,9 +408,9 @@ const styles = `.feature-tabs {
 
 .feature-tabs__chat p[data-me] {
   align-self: flex-end;
-  border-radius: 18px 18px 6px 18px;
+  border-radius: 16px 16px 6px 16px;
   background: var(--ft-accent);
-  color: var(--cg-ink, #121210);
+  color: var(--cg-on-accent, oklch(from var(--ft-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
 }
 
 .feature-tabs__typing {
@@ -315,7 +418,7 @@ const styles = `.feature-tabs {
   align-self: flex-start;
   gap: 4px;
   padding: 14px 16px;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--ft-soft);
   animation: ft-rise 0.45s calc(var(--d) * 110ms) both;
 }
@@ -339,7 +442,7 @@ const styles = `.feature-tabs {
 .feature-tabs__code {
   display: grid;
   gap: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: clamp(13px, 1.6cqi, 15px);
 }
 
@@ -501,7 +604,10 @@ function Visual({ kind }) {
     );
   if (kind === 'code')
     return (
-      <div style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }} className="feature-tabs__code">
+      <div
+        style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+        className="feature-tabs__code"
+      >
         {CODE.map(([indent, kw, rest], i) => (
           <p key={i} data-indent={indent || undefined} style={{ '--d': i * 2 }}>
             <b>{kw}</b> {rest}
@@ -513,7 +619,7 @@ function Visual({ kind }) {
     <ul className="feature-tabs__tasks">
       {TASKS.map((t, i) => (
         <li key={i} style={{ '--d': i * 2 }}>
-          <span className="feature-tabs__check" />
+          <span data-m="cap" className="feature-tabs__check" />
           {t}
         </li>
       ))}
@@ -549,8 +655,8 @@ export default function FeatureTabs({
   ],
   interval = 6,
   autoPlay = true,
-  theme = 'light', // 'dark' | 'light'
-  accent = '#82B1FF',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   startTab = 1,
   pauseOnHover = true,
   showNumbers = true,
@@ -589,12 +695,13 @@ export default function FeatureTabs({
   if (!current) return null;
   return (
     <section
+      data-mech="feature-tabs"
       className={`feature-tabs ${className}`}
       data-theme={theme}
       data-auto={auto || undefined}
       data-paused={paused || undefined}
       style={{
-        fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--ft-accent': `var(--cg-accent, ${accent})`,
         '--ft-interval': `${interval}s`,
       }}
@@ -608,14 +715,17 @@ export default function FeatureTabs({
         <header className="feature-tabs__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="feature-tabs__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
             className="feature-tabs__title"
           >
             {title}
@@ -626,7 +736,10 @@ export default function FeatureTabs({
           <div className="feature-tabs__list" role="tablist" aria-orientation="horizontal" onKeyDown={onKey}>
             {features.map((f, i) => (
               <button
-                style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
                 key={i}
                 type="button"
                 role="tab"
@@ -640,7 +753,9 @@ export default function FeatureTabs({
               >
                 <span className="feature-tabs__tab-title">
                   <span
-                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    style={{
+                      fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                    }}
                     className="feature-tabs__num"
                   >
                     {showNumbers && String(i + 1).padStart(2, '0')}
@@ -648,7 +763,7 @@ export default function FeatureTabs({
                   {f.title}
                 </span>
 
-                <span className="feature-tabs__bar">
+                <span data-m="gauge" className="feature-tabs__bar">
                   <span className="feature-tabs__fill" onAnimationEnd={() => go(i + 1)} />
                 </span>
               </button>
@@ -668,12 +783,17 @@ export default function FeatureTabs({
               <i />
               <i />
               <i />
-              <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}>
+              <span
+                style={{
+                  fontFamily:
+                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                }}
+              >
                 {current.title}
               </span>
             </div>
             {showDetails && <p className="feature-tabs__detail">{current.text}</p>}
-            <div key={active} className="feature-tabs__view">
+            <div data-m="flap" key={active} className="feature-tabs__view">
               {current.image ? (
                 <img className="feature-tabs__img" src={current.image} alt="" />
               ) : (
@@ -683,6 +803,7 @@ export default function FeatureTabs({
           </div>
         </div>
       </div>
+      <style>{mech}</style>
     </section>
   );
 }

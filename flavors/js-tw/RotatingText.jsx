@@ -4,7 +4,7 @@ import { useSyncExternalStore, useEffect, useLayoutEffect, useRef, useState } fr
  * RotatingText — cycles through words with a staggered letter roll
  * and a smooth width change. Tailwind CSS (v3 or v4). Zero dependencies.
  */
-const KEYFRAMES = `@keyframes rotating-text-in{from{transform:translateY(110%);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+const KEYFRAMES = `@keyframes rotating-text-in{from{transform:perspective(5em) rotateX(-90deg);transform-origin:top;opacity:0}to{transform:none;opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){[data-rotating-char]{animation:none!important}}`;
 
 export default function RotatingText({
@@ -34,7 +34,8 @@ export default function RotatingText({
     <span
       className={`relative inline-flex overflow-hidden pb-[0.08em] align-bottom [transition:width_0.5s_cubic-bezier(0.2,0.8,0.2,1)] ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
         color: 'var(--cg-fg, revert-layer)',
         width,
       }}
@@ -63,7 +64,7 @@ export default function RotatingText({
             aria-hidden="true"
             data-rotating-char=""
             className="inline-block"
-            style={{ animation: `rotating-text-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) ${i * stagger}ms both` }}
+            style={{ animation: `rotating-text-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) ${i * stagger}ms both` }}
           >
             {ch === ' ' ? ' ' : ch}
           </span>

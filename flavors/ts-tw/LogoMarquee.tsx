@@ -1,7 +1,42 @@
 import type { CSSProperties } from 'react';
 
-const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #121210);--lm-fg:var(--cg-fg, #ece8df);--lm-muted:var(--cg-muted, rgba(236,232,223,0.62));--lm-line:var(--cg-border, rgba(236,232,223,0.14))}
-[data-logo-marquee][data-theme='light']{--lm-bg:var(--cg-bg, #f4f1ea);--lm-fg:var(--cg-fg, #121210);--lm-muted:var(--cg-muted, rgba(18,18,16,0.62));--lm-line:var(--cg-border, rgba(18,18,16,0.12))}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='logo-marquee'] {
+  --m-a: var(--lm-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='logo-marquee'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+[data-mech='logo-marquee'] [data-m~='belt'] {
+  background:
+    repeating-linear-gradient(90deg, var(--m-rim) 0 4px, transparent 4px 12px) left top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--m-rim) 0 4px, transparent 4px 12px) left bottom / 100% 5px no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #0b0b0c);--lm-fg:var(--cg-fg, #f4f4f5);--lm-muted:var(--cg-muted, #a3a3ab);--lm-line:var(--cg-border, #2f2f35)}
+[data-logo-marquee][data-theme='light']{--lm-bg:var(--cg-bg, #f0f0ef);--lm-fg:var(--cg-fg, #101011);--lm-muted:var(--cg-muted, #57575c);--lm-line:var(--cg-border, #d2d2d1)}
 [data-lm-row][data-reverse] [data-lm-track]{animation-direction:reverse}
 [data-lm-row]:hover [data-lm-track]{animation-play-state:paused}
 [data-lm-track]:hover [data-lm-logo]{opacity:0.32}
@@ -9,13 +44,13 @@ const STYLES = `[data-logo-marquee]{--lm-bg:var(--cg-bg, #121210);--lm-fg:var(--
 [data-lm-logo]:hover [data-lm-mark]{transform:rotate(90deg) scale(1.1)}
 [data-lm-logo][data-look='0'] [data-lm-name]{font-weight:700;letter-spacing:-0.045em}
 [data-lm-logo][data-look='0'] [data-lm-mark]{border-radius:50%}
-[data-lm-logo][data-look='1'] [data-lm-name]{font-family:Georgia,serif;font-style:italic;letter-spacing:-0.02em}
+[data-lm-logo][data-look='1'] [data-lm-name]{font-family:Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;font-style:italic;letter-spacing:-0.02em}
 [data-lm-logo][data-look='1'] [data-lm-mark]{width:0.6em;height:0.6em;transform:rotate(45deg)}
-[data-lm-logo][data-look='2'] [data-lm-name]{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78em;letter-spacing:0.12em;text-transform:uppercase}
+[data-lm-logo][data-look='2'] [data-lm-name]{font-family:Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;font-size:0.78em}
 [data-lm-logo][data-look='2'] [data-lm-mark]{border:0.16em solid currentColor;border-radius:50%;background:transparent}
 [data-lm-logo][data-look='3'] [data-lm-name]{font-weight:300;letter-spacing:0.01em}
 [data-lm-logo][data-look='3'] [data-lm-mark]{clip-path:polygon(50% 0,100% 100%,0 100%)}
-[data-lm-logo][data-look='4'] [data-lm-name]{font-weight:800;font-size:0.86em;letter-spacing:-0.01em;text-transform:uppercase}
+[data-lm-logo][data-look='4'] [data-lm-name]{font-weight:800;font-size:0.86em;letter-spacing:-0.01em}
 [data-lm-logo][data-look='4'] [data-lm-mark]{border-radius:0.2em}
 [data-lm-logo][data-look='5'] [data-lm-name]{font-weight:500;letter-spacing:-0.03em;text-transform:lowercase}
 [data-lm-logo][data-look='5'] [data-lm-mark]{height:0.4em;border-radius:1em 1em 0 0}
@@ -58,30 +93,30 @@ export default function LogoMarquee({
   rows = 2,
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#B3C7A6',
+  accent = '#FF5A1F',
   className = '',
 }: LogoMarqueeProps) {
   const half = Math.ceil(logos.length / 2);
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
   return (
-    <section
+    <section data-mech="logo-marquee"
       data-logo-marquee=""
       className={`[container-type:inline-size] overflow-hidden bg-[var(--lm-bg)] text-[color:var(--lm-fg)] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="p-[clamp(56px,8cqi,104px)_0]">
         {(eyebrow || title) && (
           <header className="flex flex-col items-center gap-[14px] max-w-[760px] m-[0_auto_clamp(36px,5cqi,56px)] p-[0_24px] text-center">
-            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:12px] tracking-[0.14em] uppercase text-[color:var(--lm-muted)]">{eyebrow}</span>}
-            {title && <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="m-0 [font-size:clamp(1.5rem,3.4cqi,2.375rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{title}</h2>}
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--lm-muted)]">{eyebrow}</span>}
+            {title && <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:clamp(1.5rem,3.4cqi,2.375rem)] font-semibold leading-[1.1] tracking-[-0.03em]">{title}</h2>}
           </header>
         )}
         <div className="[border-top:1px_solid_var(--lm-line)]">
           {lines.map((line, r) => (
-            <div key={r} data-lm-row="" className="overflow-hidden [border-bottom:1px_solid_var(--lm-line)]" data-reverse={r % 2 === 1 || undefined}>
+            <div data-m="belt" key={r} data-lm-row="" className="overflow-hidden [border-bottom:1px_solid_var(--lm-line)]" data-reverse={r % 2 === 1 || undefined}>
               <ul data-lm-track="" className="flex w-[max-content] m-0 p-0 list-none [animation:lm-scroll_var(--lm-speed)_linear_infinite]">
                 {[0, 1].map((copy) =>
                   line.map((name, i) => (
@@ -92,8 +127,8 @@ export default function LogoMarquee({
                       data-look={(i + r * 3) % 6}
                       aria-hidden={copy === 1 || undefined}
                     >
-                      {showMarks && <span data-lm-mark="" className="flex-none w-[0.78em] h-[0.78em] bg-current [transition:transform_0.4s_cubic-bezier(0.3,0.7,0.2,1)]" />}
-                      <span data-lm-name="" style={{fontFamily: fontFamily || 'var(--cg-font-display, var(--cg-font-body, revert-layer))'}}>{name}</span>
+                      {showMarks && <span data-lm-mark="" className="flex-none w-[0.78em] h-[0.78em] bg-current [transition:transform_0.4s_cubic-bezier(0.2,0.8,0.2,1)]" />}
+                      <span data-lm-name="" style={{fontFamily: fontFamily || 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))'}}>{name}</span>
                     </li>
                   )),
                 )}
@@ -102,6 +137,6 @@ export default function LogoMarquee({
           ))}
         </div>
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

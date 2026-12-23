@@ -85,7 +85,7 @@ function draw(ctx: CanvasRenderingContext2D, pitch: number, yaw: number, roll: n
 }
 
 export default function KineticKnot({
-  color = '#103CFF',
+  color = '#FF5A1F',
   folds = 216,
   speed = 1,
   interactive = true,
@@ -187,7 +187,7 @@ export default function KineticKnot({
       role="img"
       aria-label={interactive ? 'Trefoil knot. Drag or use the arrow keys to rotate.' : 'Trefoil knot'}
       tabIndex={interactive ? 0 : undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         width: '100%',
         height: '100%',
         display: 'block',

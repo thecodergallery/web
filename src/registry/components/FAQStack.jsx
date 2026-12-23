@@ -40,8 +40,8 @@ export default function FAQStack({
   ],
   multiple = false,
   defaultOpen = 0,
-  theme = 'light',
-  accent = '#a33d32',
+  theme = 'dark',
+  accent = '#FF5A1F',
   showImage = true,
   showContact = true,
   showIndex = true,
@@ -59,6 +59,7 @@ export default function FAQStack({
   const [open, setOpen] = useState(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
   return (
     <section
+      data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}
       style={{ '--fs-accent': `var(--cg-accent, ${accent})` }}
@@ -96,6 +97,7 @@ export default function FAQStack({
         </header>
         <div className="fs-drawer">
           <input
+            data-m="well"
             type="search"
             placeholder="Search questions"
             aria-label="Search questions"
@@ -119,18 +121,17 @@ export default function FAQStack({
                     id={id + 'q' + i}
                     aria-expanded={on}
                     aria-controls={id + 'a' + i}
-                    onClick={() =>
-                      setOpen((old) => (on ? old.filter((n) => n !== i) : multiple ? [...old, i] : [i]))
-                    }
+                    onClick={() => setOpen((old) => (on ? old.filter((n) => n !== i) : multiple ? [...old, i] : [i]))}
                   >
                     <span className="fs-tab">{String(i + 1).padStart(2, '0')}</span>
                     {item.question}
-                    <span aria-hidden="true" className="fs-mark">
+                    <span data-m="cap" aria-hidden="true" className="fs-mark">
                       {on ? '\u2212' : '+'}
                     </span>
                   </button>
                 </h3>
                 <div
+                  data-m="hatchx"
                   className="fs-answer"
                   role="region"
                   inert={!on || void 0}

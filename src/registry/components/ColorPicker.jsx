@@ -156,7 +156,7 @@ const C = {
   sr: 'cg-cp__sr',
 };
 
-const DEFAULT_PRESETS = ['#6E8BFF', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
+const DEFAULT_PRESETS = ['#FF5A1F', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
 
 /**
  * ColorPicker — a saturation/brightness area, hue and alpha sliders, a
@@ -165,7 +165,7 @@ const DEFAULT_PRESETS = ['#6E8BFF', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', 
  */
 export default function ColorPicker({
   value = undefined,
-  defaultValue = '#6E8BFF',
+  defaultValue = '#FF5A1F',
   onChange = undefined,
   format = undefined,
   defaultFormat = 'hex',
@@ -273,7 +273,13 @@ export default function ColorPicker({
   };
 
   return (
-    <div data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
+    <div
+      data-mech="color-picker"
+      data-theme={theme}
+      data-disabled={disabled || undefined}
+      className={C.root + ' ' + className}
+      style={vars}
+    >
       <div
         ref={areaRef}
         className={C.area}
@@ -302,6 +308,7 @@ export default function ColorPicker({
         <div className={C.sliders}>
           <div className={C.trackWrap}>
             <input
+              data-m="fader"
               type="range"
               className={C.hue}
               min={0}
@@ -315,6 +322,7 @@ export default function ColorPicker({
           </div>
           <div className={C.trackWrap}>
             <input
+              data-m="fader"
               type="range"
               className={C.alpha}
               min={0}
@@ -334,6 +342,7 @@ export default function ColorPicker({
           {label}
         </label>
         <input
+          data-m="well"
           id={uid + '-text'}
           type="text"
           className={C.input}
@@ -375,6 +384,7 @@ export default function ColorPicker({
         )}
         {showEyeDropper && hasEyeDropper && (
           <button
+            data-m="key"
             type="button"
             className={C.iconBtn}
             disabled={disabled}
@@ -404,6 +414,7 @@ export default function ColorPicker({
             const selected = rgba && rgba.r === r && rgba.g === g && rgba.b === b && Math.abs(rgba.a - hsva.a) < 0.01;
             return (
               <button
+                data-m="pip"
                 key={p + i}
                 type="button"
                 className={C.swatch}

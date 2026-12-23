@@ -54,7 +54,7 @@ export default function MaskRevealText({
   threshold = 0.35,
   size,
   theme = 'dark',
-  accent = '#FF8A5B',
+  accent = '#FF5A1F',
   decoration = 'default',
   className = '',
 }: MaskRevealTextProps) {
@@ -167,14 +167,14 @@ export default function MaskRevealText({
   } as CSSProperties;
 
   return (
-    <div ref={rootRef} className={'cg-mrt ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-mech="mask-reveal-text" ref={rootRef} className={'cg-mrt ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       {content && (
         <Tag className="cg-mrt__title">
           <span className="cg-mrt__text">{content}</span>
         </Tag>
       )}
       {content && loop && (
-        <button type="button" className="cg-mrt__pause" onClick={() => setPaused((v) => !v)}>
+        <button data-m="key" type="button" className="cg-mrt__pause" onClick={() => setPaused((v) => !v)}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
             <path d={paused ? 'M8 5.5v13l10.5-6.5z' : 'M7 5h3.5v14H7zm6.5 0H17v14h-3.5z'} />
           </svg>

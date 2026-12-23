@@ -1,5 +1,76 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='carousel'] {
+  --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='carousel'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+[data-mech='carousel'] [data-m~='pip'] {
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+}
+[data-mech='carousel'] [data-m~='pip'][aria-selected='true'] {
+  box-shadow: none;
+  translate: 0 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export type CarouselVariant = 'row' | 'centered' | 'stacked';
 
 export interface CarouselProps {
@@ -25,7 +96,7 @@ interface DragSample {
   t: number;
 }
 
-const SPRING = 'transform 460ms cubic-bezier(.17,.89,.32,1.21)';
+const SPRING = 'transform 460ms cubic-bezier(0.3,1.5,0.5,1)';
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 export default function Carousel({
@@ -38,7 +109,7 @@ export default function Carousel({
   interval = 5000,
   label = 'Slides',
   theme = 'dark',
-  accent = '#72e6bd',
+  accent = '#FF5A1F',
   className = '',
 }: CarouselProps) {
   const [index, setIndex] = useState(0);
@@ -123,8 +194,8 @@ export default function Carousel({
   };
 
   const ink = 'var(--cg-accent-text, color-mix(in srgb, currentColor 68%, var(--cg-accent, ' + accent + ')))';
-  const bg = theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)';
-  const fg = theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)';
+  const bg = theme === 'dark' ? 'var(--cg-bg,#0b0b0c)' : 'var(--cg-bg,#f0f0ef)';
+  const fg = theme === 'dark' ? 'var(--cg-fg,#f4f4f5)' : 'var(--cg-fg,#101011)';
 
   const renderSlide = (s: (typeof slides)[number]) =>
     typeof s === 'string' ? (
@@ -136,11 +207,11 @@ export default function Carousel({
     );
 
   return (
-    <section
+    <section data-mech="carousel" data-theme={theme}
       aria-roledescription="carousel"
       aria-label={label}
       className={'relative w-full max-w-xl select-none ' + className}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: fg }}
+      style={{ ['--m-accent-prop' as string]: accent,  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: fg }}
       onFocus={() => setFocus(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);
@@ -171,7 +242,7 @@ export default function Carousel({
         data-variant={variant}
         data-dragging={dragging || undefined}
         className={
-          'relative overflow-hidden rounded-2xl touch-pan-y outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--cg-accent,#6E8BFF)] ' +
+          'relative overflow-hidden rounded-[16px] touch-pan-y outline-none focus-visible:[box-shadow:inset_0_0_0_2px_var(--cg-accent,#ff5a1f)] ' +
           (variant === 'stacked' ? 'aspect-video' : 'aspect-video')
         }
         style={{ background: bg, cursor: draggable && count > 1 ? (dragging ? 'grabbing' : 'grab') : undefined }}
@@ -197,7 +268,7 @@ export default function Carousel({
               <div
                 key={i}
                 aria-hidden={!isTop || undefined}
-                className="absolute inset-x-0 top-0 bottom-8 origin-bottom grid place-items-center rounded-2xl overflow-hidden [&>img]:w-full [&>img]:h-full"
+                className="absolute inset-x-0 top-0 bottom-8 origin-bottom grid place-items-center rounded-[16px] overflow-hidden [&>img]:w-full [&>img]:h-full"
                 style={{
                   transform: `translate(${tx}px, ${recede}px) scale(${scale}) rotate(${rot}deg)`,
                   transition: dragging && isTop ? 'none' : SPRING,
@@ -223,7 +294,7 @@ export default function Carousel({
               <div
                 key={i}
                 aria-hidden={i !== current || undefined}
-                className="flex-none h-full rounded-xl overflow-hidden grid place-items-center [&>img]:w-full [&>img]:h-full"
+                className="flex-none h-full rounded-[10px] overflow-hidden grid place-items-center [&>img]:w-full [&>img]:h-full"
                 data-current={i === current || undefined}
                 style={{
                   width: width ? width * 0.78 : '78%',
@@ -255,9 +326,9 @@ export default function Carousel({
 
       {count > 1 && (
         <div className="flex items-center justify-between pt-3.5 gap-3" data-controls="">
-          <button
-            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-            className="p-2 cursor-pointer rounded-full hover:bg-[color:color-mix(in_oklab,currentColor_10%,transparent)]"
+          <button data-m="key"
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+            className="p-2 cursor-pointer rounded-[10px] hover:bg-[color:color-mix(in_oklab,currentColor_10%,transparent)]"
             type="button"
             onClick={() => move(-1)}
             disabled={!wrap && current === 0}
@@ -269,7 +340,7 @@ export default function Carousel({
           {showIndicators ? (
             <div role="tablist" aria-label="Slides" className="flex items-center gap-1.5">
               {slides.map((_, i) => (
-                <button
+                <button data-m="pip"
                   key={i}
                   type="button"
                   role="tab"
@@ -291,8 +362,8 @@ export default function Carousel({
           )}
 
           {autoplay && (
-            <button
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <button data-m="key"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="p-2 cursor-pointer text-[13px]"
               type="button"
               onClick={() => setPaused((v) => !v)}
@@ -301,9 +372,9 @@ export default function Carousel({
             </button>
           )}
 
-          <button
-            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-            className="p-2 cursor-pointer rounded-full hover:bg-[color:color-mix(in_oklab,currentColor_10%,transparent)]"
+          <button data-m="key"
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+            className="p-2 cursor-pointer rounded-[10px] hover:bg-[color:color-mix(in_oklab,currentColor_10%,transparent)]"
             type="button"
             onClick={() => move(1)}
             disabled={!wrap && current === count - 1}
@@ -313,6 +384,6 @@ export default function Carousel({
           </button>
         </div>
       )}
-    </section>
+    <style>{mech}</style></section>
   );
 }

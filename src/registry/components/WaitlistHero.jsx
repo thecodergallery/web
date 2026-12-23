@@ -12,8 +12,8 @@ export const WAITLIST_PRESETS = {
   stardust: {
     shape: 'nebula',
     theme: 'dark',
-    dark: { accent: '#D8E0EA', accent2: '#4FD2FF', background: '#05060A' },
-    light: { accent: '#1B1F27', accent2: '#0079B8', background: '#EEF0F3' },
+    dark: { accent: '#FF5A1F', accent2: '#FFC400', background: '#0B0B0C' },
+    light: { accent: '#FF5A1F', accent2: '#B3360B', background: '#F0F0EF' },
     count: 60000,
     particleSize: 1,
     depth: 0.6,
@@ -1091,7 +1091,7 @@ export default function WaitlistHero({
   height,
   theme,
   accent,
-  decoration = 'default',
+  decoration = 'none',
   className = '',
 }) {
   const uid = useId();
@@ -1361,6 +1361,7 @@ export default function WaitlistHero({
 
   return (
     <section
+      data-mech="waitlist-hero"
       ref={rootRef}
       className={'cg-wl ' + className}
       data-theme={mode}
@@ -1400,7 +1401,7 @@ export default function WaitlistHero({
               <label htmlFor={fieldId} className="cg-wl__label">
                 {label}
               </label>
-              <div className="cg-wl__pill" data-problem={problem || undefined}>
+              <div data-m="well" className="cg-wl__pill" data-problem={problem || undefined}>
                 <input
                   ref={fieldRef}
                   id={fieldId}
@@ -1422,6 +1423,8 @@ export default function WaitlistHero({
                   }}
                 />
                 <button
+                  data-m="key"
+                  data-main=""
                   type="submit"
                   className="cg-wl__button"
                   aria-disabled={loading || undefined}
@@ -1448,7 +1451,7 @@ export default function WaitlistHero({
               )}
             </form>
 
-            <div className="cg-wl__face cg-wl__face--done" inert={!done}>
+            <div data-m="flap" className="cg-wl__face cg-wl__face--done" inert={!done}>
               <p className="cg-wl__kicker">{stubLabel + ' · ' + ticketTitle}</p>
               <h2 ref={ticketHeadRef} tabIndex={-1} className="cg-wl__done-title">
                 {shownPos !== undefined ? 'Your place in line' : 'You are on the list'}
@@ -1464,7 +1467,7 @@ export default function WaitlistHero({
                 <div className="cg-wl__after">
                   {isSample && <span className="cg-wl__sample">Sample number</span>}
                   {!controlled && (
-                    <button type="button" className="cg-wl__again" onClick={reset}>
+                    <button data-m="key" type="button" className="cg-wl__again" onClick={reset}>
                       Use a different email
                     </button>
                   )}

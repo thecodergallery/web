@@ -1,5 +1,110 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='video-testimonials'] {
+  --m-a: var(--vt-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='video-testimonials'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Slab: a card with a thick edge that gives a little under the pointer. */
+[data-mech] [data-m~='slab'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+  transition: translate 0.22s var(--m-snap), box-shadow 0.22s var(--m-snap);
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='slab']:hover {
+    box-shadow: 0 4px 0 var(--m-edge);
+    translate: 0 3px;
+  }
+}
+[data-mech] [data-m~='slab']:is(a, button, [role='button']):active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 6px;
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+/* Hatch: swings down on a hinge along its top edge. */
+[data-mech] [data-m~='hatch'] {
+  transform-origin: top;
+  animation: m-hatch 0.46s var(--m-snap);
+}
+@keyframes m-hatch {
+  from {
+    transform: perspective(900px) rotateX(-72deg);
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /**
  * VideoTestimonials — a wall of portrait film frames. Pick one and the frame
  * lifts off the wall and grows into a player with its transcript beside it,
@@ -62,7 +167,7 @@ const SAMPLE_ITEMS = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'group/vt relative isolate overflow-clip grid content-center box-border w-full py-[clamp(40px,7vw,96px)] px-[clamp(16px,5vw,64px)] bg-[color:var(--vt-bg)] text-[color:var(--vt-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] text-left [--vt-accent:var(--cg-accent,var(--vt-accent-prop,#2563eb))] [--vt-film:#141414] [--vt-film-fg:#f5f5f5] [--vt-film-muted:#a3a3a3] [--vt-ease:cubic-bezier(0.2,0.8,0.2,1)] [--vt-display:var(--cg-font-display,var(--cg-font-body,ui-sans-serif,system-ui,sans-serif))] [--vt-mono:var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--vt-card:var(--vt-bg)] [--vt-card-fg:var(--vt-fg)] [--vt-focus:var(--cg-focus,var(--vt-fg))] data-[theme=dark]:[--vt-bg:var(--cg-bg,#0a0a0a)] data-[theme=dark]:[--vt-fg:var(--cg-fg,#f5f5f5)] data-[theme=dark]:[--vt-muted:var(--cg-muted,#a3a3a3)] data-[theme=dark]:[--vt-border:var(--cg-border,#262626)] data-[theme=dark]:[--vt-control:#5e5e5e] data-[theme=dark]:[--vt-tint:rgb(255_255_255/0.04)] data-[theme=light]:[--vt-bg:var(--cg-bg,#ffffff)] data-[theme=light]:[--vt-fg:var(--cg-fg,#0a0a0a)] data-[theme=light]:[--vt-muted:var(--cg-muted,#525252)] data-[theme=light]:[--vt-border:var(--cg-border,#e5e5e5)] data-[theme=light]:[--vt-control:#8f8f8f] data-[theme=light]:[--vt-tint:rgb(0_0_0/0.035)] [&_*]:box-border',
+  root: 'group/vt relative isolate overflow-clip grid content-center box-border w-full py-[clamp(40px,7vw,96px)] px-[clamp(16px,5vw,64px)] bg-[color:var(--vt-bg)] text-[color:var(--vt-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--vt-accent:var(--cg-accent,var(--vt-accent-prop,#ff5a1f))] [--vt-film:#141414] [--vt-film-fg:#f5f5f5] [--vt-film-muted:#a3a3a3] [--vt-ease:cubic-bezier(0.2,0.8,0.2,1)] [--vt-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--vt-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--vt-card:var(--vt-bg)] [--vt-card-fg:var(--vt-fg)] [--vt-focus:var(--cg-focus,var(--vt-fg))] data-[theme=dark]:[--vt-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--vt-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--vt-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--vt-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--vt-control:#5e5e5e] data-[theme=dark]:[--vt-tint:rgb(255_255_255/0.04)] data-[theme=light]:[--vt-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--vt-fg:var(--cg-fg,#101011)] data-[theme=light]:[--vt-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--vt-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--vt-control:#8f8f8f] data-[theme=light]:[--vt-tint:rgb(0_0_0/0.035)] [&_*]:box-border',
   inner: '@container w-full max-w-[1240px] mx-auto',
   head: 'grid gap-6 mb-[clamp(28px,4cqi,48px)] @min-[760px]:grid-cols-[minmax(0,1fr)_auto] @min-[760px]:items-end',
   intro: 'min-w-0',
@@ -78,7 +183,7 @@ const C = {
   item: 'min-w-0',
   tile: 'grid gap-4 min-w-0',
   poster:
-    'relative block w-full aspect-[4/5] m-0 p-0 overflow-clip @container border border-solid border-[color:var(--vt-border)] rounded-xl [font:inherit] text-left [transition:opacity_.2s_ease] motion-reduce:[transition:none]',
+    'relative block w-full aspect-[4/5] m-0 p-0 overflow-clip @container border border-solid border-[color:var(--vt-border)] rounded-[10px] [font:inherit] text-left [transition:opacity_.2s_ease] motion-reduce:[transition:none]',
   posterBtn:
     'group/p [--vt-chip-bg:var(--vt-film)] [--vt-chip-fg:var(--vt-film-muted)] [--vt-chip-line:rgb(255_255_255/0.16)] bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--vt-focus)] data-[lifted]:opacity-0 forced-colors:border-[ButtonText]',
   card: '[--vt-chip-bg:transparent] [--vt-chip-fg:var(--vt-muted)] [--vt-chip-line:var(--vt-border)] flex flex-col justify-end pt-14 px-[22px] pb-6 bg-[color:var(--vt-bg)] text-[color:var(--vt-fg)] forced-colors:border-[CanvasText]',
@@ -87,13 +192,14 @@ const C = {
   mono: 'absolute left-[9%] top-[16%] text-transparent [font-family:var(--vt-display)] text-[length:44cqi] font-semibold leading-[0.9] tracking-[-0.06em] [-webkit-text-stroke:1px_rgb(255_255_255/0.28)] whitespace-nowrap forced-colors:hidden',
   tags: 'absolute top-3.5 left-4 right-4 flex flex-wrap justify-between gap-1.5',
   pt: 'before:content-[attr(data-t)]',
-  code: 'py-0.5 px-[7px] border border-solid border-[color:var(--vt-chip-line)] rounded-md bg-[color:var(--vt-chip-bg)] text-[color:var(--vt-chip-fg)] [font:500_11px/1.5_var(--vt-mono)] tracking-[0.02em]',
-  tag: 'py-0.5 px-[7px] border border-solid border-[color:var(--vt-chip-line)] rounded-md bg-[color:var(--vt-chip-bg)] text-[color:var(--vt-chip-fg)] [font:500_11px/1.5_var(--vt-mono)] tracking-[0.02em] forced-colors:border-[CanvasText]',
+  code: 'py-0.5 px-[7px] border border-solid border-[color:var(--vt-chip-line)] rounded-[6px] bg-[color:var(--vt-chip-bg)] text-[color:var(--vt-chip-fg)] [font:500_13px/1.5_var(--vt-mono)] tracking-[0.02em]',
+  tag: 'py-0.5 px-[7px] border border-solid border-[color:var(--vt-chip-line)] rounded-[6px] bg-[color:var(--vt-chip-bg)] text-[color:var(--vt-chip-fg)] [font:500_13px/1.5_var(--vt-mono)] tracking-[0.02em] forced-colors:border-[CanvasText]',
   play: 'absolute left-4 right-4 bottom-4 flex flex-wrap items-center gap-2.5',
   disc: 'grid place-items-center flex-none size-12 rounded-full bg-[color:var(--vt-film-fg)] text-[color:var(--vt-film)] [transition:opacity_.15s_ease] group-hover/p:opacity-[0.86] motion-reduce:[transition:none] [&>svg]:ml-[3px] forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText]',
-  playText: 'py-1 px-2 rounded-md bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] text-[13.5px] font-medium',
+  playText:
+    'py-1 px-2 rounded-[6px] bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] text-[13.5px] font-medium',
   dur: 'text-[color:var(--vt-film-muted)] font-medium',
-  mark: "block h-[0.5em] text-[color:var(--vt-accent)] [font-family:Georgia,'Times_New_Roman',serif] text-[72px] leading-[0.9]",
+  mark: 'block h-[0.5em] text-[color:var(--vt-accent)] [font-family:Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif] text-[72px] leading-[0.9]',
   cardQuote:
     'mt-3 mb-0 mx-0 [&>p]:m-0 [&>p]:[font-family:var(--vt-display)] [&>p]:text-[length:clamp(17px,7.6cqi,20px)] [&>p]:font-medium [&>p]:leading-[1.35] [&>p]:tracking-[-0.01em] [&>p]:[overflow-wrap:anywhere]',
   meta: 'grid gap-1 min-w-0 py-0 px-1',
@@ -104,31 +210,31 @@ const C = {
   roleMeta: 'm-0 pl-[26px] text-[color:var(--vt-muted)] text-[14px] leading-[1.45] [overflow-wrap:anywhere]',
   details: 'group/d mt-1',
   summary:
-    "inline-flex items-center gap-2 min-h-11 py-0 px-1 rounded-lg text-[14px] font-medium underline decoration-[color:var(--vt-control)] decoration-1 underline-offset-4 hover:decoration-[color:var(--vt-fg)] list-none cursor-pointer [&::-webkit-details-marker]:hidden after:content-['+'] after:[font-family:var(--vt-mono)] after:[transition:transform_.25s_var(--vt-ease)] group-open/d:after:[transform:rotate(45deg)] motion-reduce:after:[transition:none] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vt-focus)]",
+    "inline-flex items-center gap-2 min-h-11 py-0 px-1 rounded-[10px] text-[14px] font-medium underline decoration-[color:var(--vt-control)] decoration-1 underline-offset-4 hover:decoration-[color:var(--vt-fg)] list-none cursor-pointer [&::-webkit-details-marker]:hidden after:content-['+'] after:[font-family:var(--vt-mono)] after:[transition:transform_.25s_var(--vt-ease)] group-open/d:after:[transform:rotate(45deg)] motion-reduce:after:[transition:none] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vt-focus)]",
   transcriptText:
     'mt-1 mb-0 mx-0 text-[color:var(--vt-muted)] text-[15px] leading-[1.6] whitespace-pre-line [overflow-wrap:anywhere]',
   transcriptAside:
     'mt-1 mb-0 mx-0 text-[color:var(--vt-muted)] text-[16px] leading-[1.6] whitespace-pre-line [overflow-wrap:anywhere]',
   empty:
-    'm-0 py-12 px-6 border border-dashed border-[color:var(--vt-control)] rounded-xl text-[color:var(--vt-muted)] text-center',
+    'm-0 py-12 px-6 border border-dashed border-[color:var(--vt-control)] rounded-[10px] text-[color:var(--vt-muted)] text-center',
   dialog:
-    'fixed inset-0 w-full h-full max-w-none max-h-none m-0 p-[clamp(12px,3vw,40px)] overflow-auto overscroll-contain border-0 bg-transparent text-[color:var(--vt-fg)] [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] open:grid open:place-items-center backdrop:bg-transparent',
+    'fixed inset-0 w-full h-full max-w-none max-h-none m-0 p-[clamp(12px,3vw,40px)] overflow-auto overscroll-contain border-0 bg-transparent text-[color:var(--vt-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] open:grid open:place-items-center backdrop:bg-transparent',
   scrim: 'fixed inset-0 bg-[rgb(0_0_0/0.72)]',
   panel:
     'relative isolate grid grid-cols-[minmax(0,1fr)] gap-y-[18px] gap-x-8 w-[min(1080px,100%)] p-[clamp(14px,2.4vw,28px)] text-[color:var(--vt-fg)] min-[820px]:grid-cols-[auto_minmax(0,1fr)]',
   sheet:
-    'absolute inset-0 -z-10 border border-[color:var(--vt-border)] rounded-xl bg-[color:var(--vt-bg)] forced-colors:border-[CanvasText]',
+    'absolute inset-0 -z-10 border border-[color:var(--vt-border)] rounded-[10px] bg-[color:var(--vt-bg)] forced-colors:border-[CanvasText]',
   bar: 'flex flex-wrap items-center justify-between gap-y-2 gap-x-4 min-[820px]:col-span-full',
   barCode:
-    '[--vt-chip-bg:transparent] [--vt-chip-fg:var(--vt-muted)] [--vt-chip-line:var(--vt-border)] inline-flex items-center gap-2.5 text-[color:var(--vt-muted)] [font:500_12px/1.3_var(--vt-mono)] tracking-[0.02em]',
-  btn: 'inline-flex items-center justify-center gap-2 min-w-11 min-h-10 py-0 px-3.5 border border-[color:var(--vt-control)] rounded-lg bg-transparent text-[color:var(--vt-fg)] [font:inherit] text-[13.5px] font-medium cursor-pointer [transition:background-color_.15s_ease,border-color_.15s_ease] hover:border-[color:var(--vt-fg)] hover:bg-[color:var(--vt-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vt-focus)] disabled:opacity-55 disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-[ButtonText]',
+    '[--vt-chip-bg:transparent] [--vt-chip-fg:var(--vt-muted)] [--vt-chip-line:var(--vt-border)] inline-flex items-center gap-2.5 text-[color:var(--vt-muted)] [font:500_13px/1.3_var(--vt-mono)] tracking-[0.02em]',
+  btn: 'inline-flex items-center justify-center gap-2 min-w-11 min-h-10 py-0 px-3.5 border border-[color:var(--vt-control)] rounded-[10px] bg-transparent text-[color:var(--vt-fg)] [font:inherit] text-[13.5px] font-medium cursor-pointer [transition:background-color_.15s_ease,border-color_.15s_ease] hover:border-[color:var(--vt-fg)] hover:bg-[color:var(--vt-tint)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-[color:var(--vt-focus)] disabled:opacity-55 disabled:cursor-not-allowed motion-reduce:[transition:none] forced-colors:border-[ButtonText]',
   cc: 'aria-pressed:border-[color:var(--vt-fg)] aria-pressed:bg-[color:var(--vt-fg)] aria-pressed:text-[color:var(--vt-bg)] forced-colors:aria-pressed:border-[3px]',
-  ccIcon: 'py-px px-1 border-[1.5px] border-solid border-current rounded-[4px] [font:700_10px/1.2_var(--vt-mono)]',
+  ccIcon: 'py-px px-1 border-[1.5px] border-solid border-current rounded-[6px] [font:700_10px/1.2_var(--vt-mono)]',
   stage:
-    'group/st relative justify-self-center w-[min(100%,520px,calc((100dvh_-_160px)*0.8))] min-w-[min(100%,240px)] aspect-[4/5] overflow-clip @container rounded-xl bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] origin-top-left min-[820px]:w-[min(460px,44vw,calc((100dvh_-_160px)*0.8))]',
+    'group/st relative justify-self-center w-[min(100%,520px,calc((100dvh_-_160px)*0.8))] min-w-[min(100%,240px)] aspect-[4/5] overflow-clip @container rounded-[10px] bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] origin-top-left min-[820px]:w-[min(460px,44vw,calc((100dvh_-_160px)*0.8))]',
   video: 'absolute inset-0 w-full h-full object-contain bg-transparent group-data-[ready]/st:bg-[color:var(--vt-film)]',
   error:
-    'absolute left-3.5 right-3.5 bottom-3.5 m-0 py-3 px-3.5 border border-[rgb(255_255_255/0.2)] rounded-lg bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] text-[15px] leading-[1.45] forced-colors:border-[CanvasText]',
+    'absolute left-3.5 right-3.5 bottom-3.5 m-0 py-3 px-3.5 border border-[rgb(255_255_255/0.2)] rounded-[10px] bg-[color:var(--vt-film)] text-[color:var(--vt-film-fg)] text-[15px] leading-[1.45] forced-colors:border-[CanvasText]',
   aside: 'grid content-start gap-2.5 min-w-0',
   dName:
     'm-0 [font-family:var(--vt-display)] text-[length:clamp(24px,3vw,34px)] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]',
@@ -144,7 +250,7 @@ const C = {
 
 const PLAY_EVENT = 'cg-video-testimonials:play';
 const MOTION = '(prefers-reduced-motion: reduce)';
-const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const EASE = 'cubic-bezier(0.2,0.8,0.2,1)';
 const reducedNow = () => window.matchMedia(MOTION).matches;
 const frameCode = (i) => 'VT-' + String(i + 1).padStart(2, '0');
 const initials = (name) =>
@@ -172,7 +278,7 @@ export default function VideoTestimonials({
   emptyText = 'No testimonials yet.',
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -395,6 +501,7 @@ export default function VideoTestimonials({
 
   return (
     <section
+      data-mech="video-testimonials"
       className={C.root + ' ' + className}
       data-theme={theme}
       style={vars}
@@ -433,7 +540,7 @@ export default function VideoTestimonials({
               const tid = uid + '-t' + i;
               const tags = (
                 <>
-                  <span className={C.code + ' ' + C.pt} data-t={frameCode(i)} />
+                  <span data-m="cap" className={C.code + ' ' + C.pt} data-t={frameCode(i)} />
                   {it.sample && <span className={C.tag + ' ' + C.pt} data-t="Sample" />}
                 </>
               );
@@ -442,6 +549,7 @@ export default function VideoTestimonials({
                   <article className={C.tile} aria-labelledby={tid}>
                     {it.src ? (
                       <button
+                        data-m="slab"
                         type="button"
                         ref={(el) => {
                           if (el) posters.current.set(i, el);
@@ -472,7 +580,7 @@ export default function VideoTestimonials({
                         </span>
                       </button>
                     ) : (
-                      <div className={C.poster + ' ' + C.card} data-tone={tone}>
+                      <div data-m="slab" className={C.poster + ' ' + C.card} data-tone={tone}>
                         <span className={C.tags} aria-hidden="true">
                           {tags}
                         </span>
@@ -498,7 +606,9 @@ export default function VideoTestimonials({
                       {it.transcript && (
                         <details className={C.details}>
                           <summary className={C.summary}>Read transcript</summary>
-                          <p className={C.transcriptText}>{it.transcript}</p>
+                          <p data-m="hatch" className={C.transcriptText}>
+                            {it.transcript}
+                          </p>
                         </details>
                       )}
                     </div>
@@ -523,14 +633,14 @@ export default function VideoTestimonials({
       >
         <div ref={scrimRef} className={C.scrim} />
         {item && active !== null && (
-          <div className={C.panel}>
+          <div data-m="drop" className={C.panel}>
             <div ref={sheetRef} className={C.sheet} aria-hidden="true" />
             <div className={C.bar}>
               <span className={C.barCode}>
                 {frameCode(active)}
                 {item.sample && <span className={C.tag}>Sample</span>}
               </span>
-              <button ref={closeRef} type="button" className={C.btn} onClick={requestClose}>
+              <button data-m="key" ref={closeRef} type="button" className={C.btn} onClick={requestClose}>
                 <svg
                   viewBox="0 0 20 20"
                   width="16"
@@ -597,6 +707,7 @@ export default function VideoTestimonials({
               <div className={C.tools}>
                 {item.captions ? (
                   <button
+                    data-m="key"
                     type="button"
                     className={C.btn + ' ' + C.cc}
                     aria-pressed={captionsOn}
@@ -613,10 +724,10 @@ export default function VideoTestimonials({
                 )}
                 {playable.length > 1 && (
                   <span className={C.nav}>
-                    <button type="button" className={C.btn} onClick={() => step(-1)}>
+                    <button data-m="key" type="button" className={C.btn} onClick={() => step(-1)}>
                       <span aria-hidden="true">←</span> Previous<span className={C.sr}>: {prevName}</span>
                     </button>
-                    <button type="button" className={C.btn} onClick={() => step(1)}>
+                    <button data-m="key" type="button" className={C.btn} onClick={() => step(1)}>
                       Next<span className={C.sr}>: {nextName}</span> <span aria-hidden="true">→</span>
                     </button>
                   </span>
@@ -624,12 +735,15 @@ export default function VideoTestimonials({
               </div>
               <div className={C.transcript}>
                 <p className={C.label}>Transcript</p>
-                <p className={C.transcriptAside}>{item.transcript ?? item.quote}</p>
+                <p data-m="hatch" className={C.transcriptAside}>
+                  {item.transcript ?? item.quote}
+                </p>
               </div>
             </div>
           </div>
         )}
       </dialog>
+      <style>{mech}</style>
     </section>
   );
 }

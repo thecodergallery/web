@@ -40,8 +40,8 @@ const collection = [
   },
 ];
 export default function DriftAtlas({
-  theme = 'light',
-  accent = '#468aff',
+  theme = 'dark',
+  accent = '#FF5A1F',
   title = 'Wild places',
   parallax = 24,
   size = 100,
@@ -156,6 +156,7 @@ export default function DriftAtlas({
   if (!count) return null;
   return (
     <section
+      data-mech="drift-atlas"
       ref={root}
       className={'drift-atlas ' + className}
       data-theme={theme}
@@ -209,10 +210,7 @@ export default function DriftAtlas({
         onPointerMove={(e) => {
           if (!reduce) {
             const r = e.currentTarget.getBoundingClientRect();
-            e.currentTarget.style.setProperty(
-              '--dx',
-              ((e.clientX - r.left - r.width / 2) / r.width) * parallax + 'px',
-            );
+            e.currentTarget.style.setProperty('--dx', ((e.clientX - r.left - r.width / 2) / r.width) * parallax + 'px');
             e.currentTarget.style.setProperty(
               '--dy',
               ((e.clientY - r.top - r.height / 2) / r.height) * parallax + 'px',
@@ -290,9 +288,7 @@ export default function DriftAtlas({
                 type="button"
                 aria-label={'Show ' + item.title}
                 aria-pressed={i === active}
-                onClick={() =>
-                  step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))
-                }
+                onClick={() => step(((i - active + count + Math.floor(count / 2)) % count) - Math.floor(count / 2))}
               >
                 {item.src ? <img alt="" src={item.src} /> : i + 1}
               </button>

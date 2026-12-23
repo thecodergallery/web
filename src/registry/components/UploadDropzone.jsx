@@ -118,7 +118,7 @@ export default function UploadDropzone({
   listLabel = 'Files',
   disabled = false,
   theme = 'dark',
-  accent = '#3EE0A1',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }) {
@@ -325,7 +325,11 @@ export default function UploadDropzone({
       .join(' · ');
   const hintId = uid + '-hint';
   const demo = !onUpload;
-  const vars = { '--drop-radius': Math.max(0, radius) + 'px', '--drop-height': Math.max(100, zoneHeight) + 'px', '--drop-accent-prop': accent };
+  const vars = {
+    '--drop-radius': Math.max(0, radius) + 'px',
+    '--drop-height': Math.max(100, zoneHeight) + 'px',
+    '--drop-accent-prop': accent,
+  };
 
   const statusText = (it) =>
     it.status === 'uploading'
@@ -339,7 +343,13 @@ export default function UploadDropzone({
             : (it.error ?? 'Failed');
 
   return (
-    <div className={'cg-drop ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div
+      data-mech="upload-dropzone"
+      className={'cg-drop ' + className}
+      data-theme={theme}
+      data-decoration={decoration}
+      style={vars}
+    >
       <div
         className="cg-drop__zone"
         data-dragging={dragging || undefined}
@@ -364,6 +374,7 @@ export default function UploadDropzone({
           }}
         />
         <button
+          data-m="well"
           ref={zoneButtonRef}
           type="button"
           className="cg-drop__button"
@@ -371,7 +382,7 @@ export default function UploadDropzone({
           aria-describedby={hintId}
           onClick={() => inputRef.current?.click()}
         >
-          <span className="cg-drop__badge" aria-hidden="true">
+          <span data-m="cap" className="cg-drop__badge" aria-hidden="true">
             {svg(ICON_UP, 24)}
           </span>
           <span className="cg-drop__title">{dragging ? 'Release to add' : title}</span>
@@ -393,7 +404,7 @@ export default function UploadDropzone({
             const busy = it.status === 'uploading' || it.status === 'queued';
             const style = { '--drop-p': it.progress };
             return (
-              <li key={it.id} className="cg-drop__row" data-status={it.status}>
+              <li data-m="drop" key={it.id} className="cg-drop__row" data-status={it.status}>
                 <span className="cg-drop__thumb" aria-hidden="true">
                   {it.preview ? (
                     <img src={it.preview} alt="" decoding="async" className="cg-drop__img" />
@@ -414,6 +425,7 @@ export default function UploadDropzone({
                   </span>
                   {it.status !== 'invalid' && (
                     <span
+                      data-m="gauge"
                       className="cg-drop__bar"
                       style={style}
                       role="progressbar"
@@ -430,6 +442,7 @@ export default function UploadDropzone({
                 <span className="cg-drop__actions">
                   {(it.status === 'error' || it.status === 'canceled') && (
                     <button
+                      data-m="key"
                       type="button"
                       className="cg-drop__act"
                       aria-label={'Retry ' + it.file.name}
@@ -440,6 +453,7 @@ export default function UploadDropzone({
                   )}
                   {busy ? (
                     <button
+                      data-m="key"
                       type="button"
                       className="cg-drop__act"
                       aria-label={'Cancel upload of ' + it.file.name}
@@ -454,6 +468,7 @@ export default function UploadDropzone({
                     </button>
                   ) : (
                     <button
+                      data-m="key"
                       type="button"
                       className="cg-drop__act"
                       aria-label={'Remove ' + it.file.name}

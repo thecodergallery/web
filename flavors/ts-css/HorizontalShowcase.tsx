@@ -1,5 +1,46 @@
-import { useEffect, useId, useRef, type CSSProperties, type RefObject } from 'react';
+import { useEffect, useId, useRef, type CSSProperties, type RefObject, useState } from 'react';
 import './HorizontalShowcase.css';
+
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
 
 /**
  * HorizontalShowcase — a section where scrolling down the page slides a reel
@@ -93,8 +134,8 @@ export default function HorizontalShowcase({
   height,
   scrollContainer,
   theme = 'dark',
-  accent = '#ff643c',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   mode = 'wide',
   secondary = '#23ccef',
   split = 9,
@@ -299,7 +340,7 @@ export default function HorizontalShowcase({
       <div className="cg-hs__aside">
         {text ? <p className="cg-hs__text">{text}</p> : null}
         {allLabel ? (
-          <a className="cg-hs__all" href={allHref}>
+          <a data-m="key" className="cg-hs__all" href={allHref}>
             <span>{allLabel}</span>
             <svg
               className="cg-hs__arrow"
@@ -320,10 +361,8 @@ export default function HorizontalShowcase({
         ) : null}
         {n > 1 ? (
           <div className="cg-hs__progress" aria-hidden="true">
-            <span ref={countRef} className="cg-hs__count">
-              {'01 / ' + pad2(n)}
-            </span>
-            <span className="cg-hs__bar">
+            <span ref={countRef} className="cg-hs__count"><MechDrum text={String('01 / ' + pad2(n))} /></span>
+            <span data-m="gauge" className="cg-hs__bar">
               <span className="cg-hs__fill" />
             </span>
             <span className="cg-hs__cue">{scrollHint}</span>
@@ -334,7 +373,7 @@ export default function HorizontalShowcase({
   );
 
   return (
-    <section data-format={mode}
+    <section data-mech="horizontal-showcase" data-format={mode}
       ref={rootRef}
       className={'cg-hs ' + className}
       data-theme={theme}
@@ -453,11 +492,11 @@ export default function HorizontalShowcase({
                 return (
                   <li key={i} className="cg-hs__item" style={itemVars}>
                     {p.href ? (
-                      <a className="cg-hs__card" href={p.href}>
+                      <a data-m="slab" className="cg-hs__card" href={p.href}>
                         {body}
                       </a>
                     ) : (
-                      <div className="cg-hs__card">{body}</div>
+                      <div data-m="slab" className="cg-hs__card">{body}</div>
                     )}
                   </li>
                 );

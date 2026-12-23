@@ -1,7 +1,57 @@
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = `[data-wordmark-footer]{--wf-bg:var(--cg-bg, #14284a);--wf-fg:var(--cg-fg, #fffaee);--wf-muted:var(--cg-muted, rgba(236,232,223,.6));--wf-line:var(--cg-border, rgba(236,232,223,.12))}
-[data-wordmark-footer][data-theme=light]{--wf-bg:var(--cg-bg, #f4f1ea);--wf-fg:var(--cg-fg, #121210);--wf-muted:var(--cg-muted, rgba(18,18,16,.6));--wf-line:var(--cg-border, rgba(18,18,16,.12))}
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='wordmark-footer'] {
+  --m-a: var(--wf-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='wordmark-footer'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+[data-mech='wordmark-footer'] [data-wf-letter] {
+  transform-origin: bottom;
+  animation: m-stand 0.7s var(--m-snap) backwards;
+}
+[data-mech='wordmark-footer'] [data-wf-letter]:nth-child(2n) {
+  animation-delay: 0.08s;
+}
+[data-mech='wordmark-footer'] [data-wf-letter]:nth-child(3n) {
+  animation-delay: 0.16s;
+}
+@keyframes m-stand {
+  from {
+    transform: perspective(900px) rotateX(-88deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech='wordmark-footer'] [data-wf-letter] {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
+const STYLES = `[data-wordmark-footer]{--wf-bg:var(--cg-bg, #0b0b0c);--wf-fg:var(--cg-fg, #f4f4f5);--wf-muted:var(--cg-muted, #a3a3ab);--wf-line:var(--cg-border, #2f2f35)}
+[data-wordmark-footer][data-theme=light]{--wf-bg:var(--cg-bg, #f0f0ef);--wf-fg:var(--cg-fg, #101011);--wf-muted:var(--cg-muted, #57575c);--wf-line:var(--cg-border, #d2d2d1)}
 @container (min-width:720px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
 [data-wordmark-footer] a{color:inherit;text-decoration:none;transition:color .2s}
 [data-wordmark-footer] a:hover{color:var(--wf-accent)}
@@ -37,7 +87,7 @@ export default function WordmarkFooter({
   clip = true,
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#FF9B45',
+  accent = '#FF5A1F',
   className = '',
 }) {
   // The default note's year starts at the year this was written and updates after mount, so server rendering
@@ -153,12 +203,13 @@ export default function WordmarkFooter({
 
   return (
     <footer
+      data-mech="wordmark-footer"
       ref={rootRef}
       data-wordmark-footer=""
       className={`overflow-hidden bg-[var(--wf-bg)] text-[color:var(--wf-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{
-        fontFamily: 'var(--cg-font-body, revert-layer)',
+        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--wf-accent': `var(--cg-accent, ${accent})`,
         '--wf-n': letters.length,
       }}
@@ -175,8 +226,11 @@ export default function WordmarkFooter({
             {columns.map((c) => (
               <div key={c.title}>
                 <span
-                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
-                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-muted)]"
+                  style={{
+                    fontFamily:
+                      'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                  }}
+                  className="text-[13px] text-[color:var(--wf-muted)]"
                 >
                   {c.title}
                 </span>
@@ -207,7 +261,8 @@ export default function WordmarkFooter({
       <div
         ref={wordRef}
         style={{
-          fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+          fontFamily:
+            'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
           ...(!clip && { lineHeight: 1.2, paddingBottom: '0.2em' }),
         }}
         data-wf-word
@@ -223,6 +278,7 @@ export default function WordmarkFooter({
           ))}
         </span>
       </div>
+      <style>{mech}</style>
     </footer>
   );
 }

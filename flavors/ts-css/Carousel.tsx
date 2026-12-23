@@ -26,7 +26,7 @@ interface DragSample {
   t: number;
 }
 
-const SPRING = 'transform 460ms cubic-bezier(.17,.89,.32,1.21)';
+const SPRING = 'transform 460ms cubic-bezier(0.3,1.5,0.5,1)';
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /** @param {Record<string, any>} props */
@@ -40,7 +40,7 @@ export default function Carousel({
   interval = 5000,
   label = 'Slides',
   theme = 'dark',
-  accent = '#72e6bd',
+  accent = '#FF5A1F',
   className = '',
 }: CarouselProps) {
   const [index, setIndex] = useState(0);
@@ -125,8 +125,8 @@ export default function Carousel({
   };
 
   const ink = 'var(--cg-accent-text, color-mix(in srgb, currentColor 68%, var(--cg-accent, ' + accent + ')))';
-  const bg = theme === 'dark' ? 'var(--cg-bg,#11151b)' : 'var(--cg-bg,#f8fafc)';
-  const fg = theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)';
+  const bg = theme === 'dark' ? 'var(--cg-bg,#0b0b0c)' : 'var(--cg-bg,#f0f0ef)';
+  const fg = theme === 'dark' ? 'var(--cg-fg,#f4f4f5)' : 'var(--cg-fg,#101011)';
 
   const renderSlide = (s: (typeof slides)[number]) =>
     typeof s === 'string' ? (
@@ -138,11 +138,11 @@ export default function Carousel({
     );
 
   return (
-    <section
+    <section data-mech="carousel" data-theme={theme}
       aria-roledescription="carousel"
       aria-label={label}
       className={'cg-carousel ' + className}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', color: fg }}
+      style={{ ['--m-accent-prop' as string]: accent,  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: fg }}
       onFocus={() => setFocus(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);
@@ -254,8 +254,8 @@ export default function Carousel({
 
       {count > 1 && (
         <div className="cg-carousel__controls" data-controls="">
-          <button
-            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button data-m="key"
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             className="cg-carousel__nav"
             type="button"
             onClick={() => move(-1)}
@@ -268,7 +268,7 @@ export default function Carousel({
           {showIndicators ? (
             <div role="tablist" aria-label="Slides" className="cg-carousel__dots">
               {slides.map((_, i) => (
-                <button
+                <button data-m="pip"
                   key={i}
                   type="button"
                   role="tab"
@@ -290,8 +290,8 @@ export default function Carousel({
           )}
 
           {autoplay && (
-            <button
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+            <button data-m="key"
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="cg-carousel__play"
               type="button"
               onClick={() => setPaused((v) => !v)}
@@ -300,8 +300,8 @@ export default function Carousel({
             </button>
           )}
 
-          <button
-            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
+          <button data-m="key"
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             className="cg-carousel__nav"
             type="button"
             onClick={() => move(1)}

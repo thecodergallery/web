@@ -187,7 +187,7 @@ const C = {
   sr: 'cg-cp__sr',
 };
 
-const DEFAULT_PRESETS = ['#6E8BFF', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
+const DEFAULT_PRESETS = ['#FF5A1F', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
 
 /**
  * ColorPicker — a saturation/brightness area, hue and alpha sliders, a
@@ -196,7 +196,7 @@ const DEFAULT_PRESETS = ['#6E8BFF', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', 
  */
 export default function ColorPicker({
   value = undefined,
-  defaultValue = '#6E8BFF',
+  defaultValue = '#FF5A1F',
   onChange = undefined,
   format = undefined,
   defaultFormat = 'hex',
@@ -304,7 +304,7 @@ export default function ColorPicker({
   } as CSSProperties;
 
   return (
-    <div data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
+    <div data-mech="color-picker" data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
       <div
         ref={areaRef}
         className={C.area}
@@ -326,7 +326,7 @@ export default function ColorPicker({
         </div>
         <div className={C.sliders}>
           <div className={C.trackWrap}>
-            <input
+            <input data-m="fader"
               type="range"
               className={C.hue}
               min={0}
@@ -339,7 +339,7 @@ export default function ColorPicker({
             />
           </div>
           <div className={C.trackWrap}>
-            <input
+            <input data-m="fader"
               type="range"
               className={C.alpha}
               min={0}
@@ -358,7 +358,7 @@ export default function ColorPicker({
         <label className={C.sr} htmlFor={uid + '-text'}>
           {label}
         </label>
-        <input
+        <input data-m="well"
           id={uid + '-text'}
           type="text"
           className={C.input}
@@ -399,7 +399,7 @@ export default function ColorPicker({
           </select>
         )}
         {showEyeDropper && hasEyeDropper && (
-          <button type="button" className={C.iconBtn} disabled={disabled} aria-label="Pick a colour from the screen" onClick={pickFromScreen}>
+          <button data-m="key" type="button" className={C.iconBtn} disabled={disabled} aria-label="Pick a colour from the screen" onClick={pickFromScreen}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M19.5 7.5 16.5 4.5a2.1 2.1 0 0 0-3 0L11 7l6 6 2.5-2.5a2.1 2.1 0 0 0 0-3Z" />
               <path d="m10 8-6.5 6.5a2 2 0 0 0-.55 1.02L2 20l4.48-.95a2 2 0 0 0 1.02-.55L14 12" />
@@ -414,7 +414,7 @@ export default function ColorPicker({
             const rgba = parseToRgba(p);
             const selected = rgba && rgba.r === r && rgba.g === g && rgba.b === b && Math.abs(rgba.a - hsva.a) < 0.01;
             return (
-              <button
+              <button data-m="pip"
                 key={p + i}
                 type="button"
                 className={C.swatch}

@@ -1,6 +1,47 @@
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import './ScrollTimeline.css';
 
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
 export type TimelineEntry = { date: string; title: string; text?: string };
 
 /**
@@ -64,7 +105,7 @@ export default function ScrollTimeline({
   ],
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
-  accent = '#BFACFF',
+  accent = '#FF5A1F',
   trigger = 60,
   showDates = true,
   showDetails = true,
@@ -113,12 +154,12 @@ export default function ScrollTimeline({
   }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
 
   return (
-    <section
+    <section data-mech="scroll-timeline"
       className={`scroll-timeline ${className}`}
       data-theme={theme}
       style={
         {
-          fontFamily: 'var(--cg-font-body, system-ui, sans-serif)',
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
           '--st-accent': `var(--cg-accent, ${accent})`,
         } as CSSProperties
       }
@@ -127,14 +168,14 @@ export default function ScrollTimeline({
         <header className="scroll-timeline__head">
           {eyebrow && (
             <span
-              style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="scroll-timeline__eyebrow"
             >
               {eyebrow}
             </span>
           )}
           <h2
-            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+            style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
             className="scroll-timeline__title"
           >
             {title}
@@ -142,12 +183,12 @@ export default function ScrollTimeline({
           {text && <p className="scroll-timeline__text">{text}</p>}
           {showProgress && (
             <div className="scroll-timeline__count">
-              {String(lit).padStart(2, '0')} <small>/ {String(entries.length).padStart(2, '0')}</small>
+              <MechDrum text={String(String(lit).padStart(2, '0'))} /> <small>/ {String(entries.length).padStart(2, '0')}</small>
             </div>
           )}
         </header>
         <ol ref={listRef} className="scroll-timeline__list">
-          <li
+          <li data-m="rail-y"
             style={{ visibility: showProgress ? 'visible' : 'hidden' }}
             className="scroll-timeline__rail"
             aria-hidden="true"
@@ -161,20 +202,20 @@ export default function ScrollTimeline({
               data-on={i < lit || undefined}
               data-side={i % 2 ? 'right' : 'left'}
             >
-              <span className="scroll-timeline__dot" data-st-dot aria-hidden="true">
+              <span data-m="key" className="scroll-timeline__dot" data-st-dot aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="scroll-timeline__card">
                 {showDates && (
                   <time
-                    style={{ fontFamily: 'var(--cg-font-body, system-ui, sans-serif)' }}
+                    style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                     className="scroll-timeline__date"
                   >
                     {e.date}
                   </time>
                 )}
                 <h3
-                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, system-ui, sans-serif))' }}
+                  style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
                   className="scroll-timeline__entry-title"
                 >
                   {e.title}

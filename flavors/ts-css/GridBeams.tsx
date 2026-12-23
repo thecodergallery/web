@@ -71,14 +71,14 @@ export default function GridBeams({
   }, [cellSize, beamCount]);
 
   return (
-    <div
+    <div data-mech="grid-beams"
       ref={ref}
       className={`grid-beams ${className}`}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gb-cell': `${cellSize}px`, '--gb-color': `var(--cg-accent, ${color})`, '--gb-line': `var(--cg-border, ${lineColor})` } as CSSProperties}
     >
       <div className="grid-beams__grid" aria-hidden="true">
         {beams.map((b, i) => (
-          <span
+          <span data-m="step"
             key={i}
             className={`grid-beams__beam grid-beams__beam--${b.axis} ${b.reverse ? 'is-reverse' : ''}`}
             style={{

@@ -1,6 +1,39 @@
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='card'] {
+  --m-a: var(--card-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='card'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+[data-mech='card'] {
+  box-shadow: 0 7px 0 var(--m-edge);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'group/card relative isolate flex flex-col gap-[var(--card-gap)] [--card-gap:18px] [--card-pad:22px] [padding:var(--card-pad)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--card-accent:var(--cg-accent,#6E8BFF)] data-[theme=dark]:[--card-bg:var(--cg-card,#14161b)] data-[theme=dark]:[--card-fg:var(--cg-card-fg,var(--cg-fg,#f2f1ee))] data-[theme=dark]:[--card-muted:var(--cg-muted,#9b9a95)] data-[theme=dark]:[--card-border:var(--cg-border,#2a2b31)] data-[theme=dark]:[--card-shadow:0_24px_60px_-32px_rgb(0_0_0/0.7)] data-[theme=light]:[--card-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--card-fg:var(--cg-card-fg,var(--cg-fg,#17171a))] data-[theme=light]:[--card-muted:var(--cg-muted,#605e58)] data-[theme=light]:[--card-border:var(--cg-border,#e4e2dc)] data-[theme=light]:[--card-shadow:0_24px_60px_-36px_rgb(30_24_16/0.35)] text-[color:var(--card-fg)] bg-[color:var(--card-bg)] border border-[color:var(--card-border)] rounded-[18px] [box-shadow:var(--card-shadow)] [transition:border-color_.2s_ease,box-shadow_.2s_ease] motion-reduce:[transition:none] has-[[data-slot=card-link]:hover]:border-[color:color-mix(in_oklab,var(--card-accent)_45%,var(--card-border))] has-[[data-slot=card-link]:focus-visible]:outline-2 has-[[data-slot=card-link]:focus-visible]:outline-offset-2 has-[[data-slot=card-link]:focus-visible]:outline-[color:var(--card-accent)] data-[variant=plain]:bg-transparent data-[variant=plain]:border-transparent data-[variant=plain]:[box-shadow:none] data-[variant=plain]:rounded-none data-[variant=bare]:bg-transparent data-[variant=bare]:border-transparent data-[variant=bare]:[box-shadow:none] data-[variant=bare]:rounded-none data-[variant=bare]:p-0 data-[variant=bare]:gap-2 forced-colors:data-[variant=default]:border-[CanvasText]',
+  root: 'group/card relative isolate flex flex-col gap-[var(--card-gap)] [--card-gap:18px] [--card-pad:22px] [padding:var(--card-pad)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--card-accent:var(--cg-accent,#ff5a1f)] data-[theme=dark]:[--card-bg:var(--cg-card,#232328)] data-[theme=dark]:[--card-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--card-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--card-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--card-shadow:0_6px_0_rgb(0_0_0_/_0.32)] data-[theme=light]:[--card-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--card-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--card-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--card-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--card-shadow:0_6px_0_rgb(0_0_0_/_0.32)] text-[color:var(--card-fg)] bg-[color:var(--card-bg)] border border-[color:var(--card-border)] rounded-[16px] [box-shadow:var(--card-shadow)] [transition:border-color_.2s_ease,box-shadow_.2s_ease] motion-reduce:[transition:none] has-[[data-slot=card-link]:hover]:border-[color:color-mix(in_oklab,var(--card-accent)_45%,var(--card-border))] has-[[data-slot=card-link]:focus-visible]:outline-2 has-[[data-slot=card-link]:focus-visible]:outline-offset-2 has-[[data-slot=card-link]:focus-visible]:outline-[color:var(--card-accent)] data-[variant=plain]:bg-transparent data-[variant=plain]:border-transparent data-[variant=plain]:[box-shadow:none] data-[variant=plain]:rounded-none data-[variant=bare]:bg-transparent data-[variant=bare]:border-transparent data-[variant=bare]:[box-shadow:none] data-[variant=bare]:rounded-none data-[variant=bare]:p-0 data-[variant=bare]:gap-2 forced-colors:data-[variant=default]:border-[CanvasText]',
   header: 'grid grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_auto] items-start gap-x-3 gap-y-1',
   headerText: 'min-w-0 [grid-area:1/1]',
   title: 'm-0 text-[length:17px] font-semibold leading-[1.3] tracking-[-0.01em] [overflow-wrap:anywhere]',
@@ -31,6 +64,7 @@ export default function Card({
 }) {
   return (
     <As
+      data-mech="card"
       data-theme={theme}
       data-variant={variant}
       data-slot="card"
@@ -39,6 +73,7 @@ export default function Card({
       {...rest}
     >
       {children}
+      <style>{mech}</style>
     </As>
   );
 }

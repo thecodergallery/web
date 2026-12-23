@@ -70,8 +70,8 @@ export default function SplitFlap({
   interval = 3200,
   stepMs = 60,
   length = 0,
-  tileColor = '#1B1B18',
-  textColor = '#ECE8DF',
+  tileColor = '#1b1b1f',
+  textColor = '#f4f4f5',
   className = '',
 }) {
   const ref = useRef(null);
@@ -100,7 +100,8 @@ export default function SplitFlap({
       ref={ref}
       className={`inline-block font-mono font-semibold leading-none ${className}`}
       style={{
-        fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))',
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
         '--sf-tile': `var(--cg-card, ${tileColor})`,
         '--sf-text': `var(--cg-fg, ${textColor})`,
         '--sf-step': `${stepMs}ms`,

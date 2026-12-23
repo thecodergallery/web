@@ -109,8 +109,8 @@ export default function OnboardingChecklist({
   note,
   emptyText = 'No steps yet.',
   theme = 'dark',
-  accent = '#FFDD33',
-  decoration = 'default',
+  accent = '#FF5A1F',
+  decoration = 'none',
   className = '',
 }: OnboardingChecklistProps) {
   const uid = useId();
@@ -140,7 +140,7 @@ export default function OnboardingChecklist({
     const live = liveRef.current;
     if (live) live.textContent = complete ? 'All ' + count + ' steps done. ' + completeTitle + '.' : doneCount + ' of ' + count + ' steps done.';
     if (!complete || was.complete || reduced()) return;
-    ringRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.2,1)' });
+    ringRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'cubic-bezier(0.2,0.8,0.2,1)' });
     if (decoration === 'none') return;
     sparkRefs.current.forEach((el, i) => {
       const a = SPARKS[i] ?? 0;
@@ -150,7 +150,7 @@ export default function OnboardingChecklist({
           { opacity: 1, offset: 0.25 },
           { opacity: 0, transform: 'rotate(' + a + 'deg) translateY(-54px) scaleY(1)' },
         ],
-        { duration: 640, delay: 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' },
+        { duration: 640, delay: 60, easing: 'cubic-bezier(0.2,0.8,0.2,1)', fill: 'both' },
       );
     });
   }, [doneCount, complete, count, completeTitle, decoration]);
@@ -198,7 +198,7 @@ export default function OnboardingChecklist({
   const vars = { '--onb-accent-prop': accent } as CSSProperties;
 
   return (
-    <div ref={rootRef} className={'cg-onb ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={phase === 'gone' ? -1 : undefined}>
+    <div data-mech="onboarding-checklist" ref={rootRef} className={'cg-onb ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={phase === 'gone' ? -1 : undefined}>
       <section className="cg-onb__card" aria-labelledby={titleId} data-complete={complete || undefined} data-leaving={phase === 'leaving' || undefined} hidden={phase === 'gone'}>
         <div className="cg-onb__head">
           <div ref={ringRef} className="cg-onb__ring" aria-hidden="true">
@@ -252,7 +252,7 @@ export default function OnboardingChecklist({
             <p className="cg-onb__progress">{count ? doneCount + ' of ' + count + ' steps done' : emptyText}</p>
           </div>
           {dismissible !== 'never' && (
-            <button type="button" className="cg-onb__dismiss" data-ready={canDismiss || undefined} disabled={!canDismiss} onClick={dismiss} aria-label={'Dismiss: ' + (complete ? completeTitle : title)}>
+            <button data-m="key" type="button" className="cg-onb__dismiss" data-ready={canDismiss || undefined} disabled={!canDismiss} onClick={dismiss} aria-label={'Dismiss: ' + (complete ? completeTitle : title)}>
               Dismiss
             </button>
           )}
@@ -268,7 +268,7 @@ export default function OnboardingChecklist({
                 <li key={step.id} className="cg-onb__step" data-done={on || undefined} data-open={open || undefined}>
                   <div className="cg-onb__row">
                     <label className="cg-onb__check">
-                      <input type="checkbox" className="cg-onb__box" checked={on} onChange={() => toggle(step.id)} aria-labelledby={sid + '-t'} />
+                      <input data-m="socket" type="checkbox" className="cg-onb__box" checked={on} onChange={() => toggle(step.id)} aria-labelledby={sid + '-t'} />
                       <svg className="cg-onb__tick" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="m5 12.5 4.5 4.5L19 7.5" />
                       </svg>
@@ -293,7 +293,7 @@ export default function OnboardingChecklist({
                     )}
                   </div>
                   {hasBody && (
-                    <div id={sid + '-p'} className="cg-onb__panel" hidden={!open}>
+                    <div data-m="hatch" id={sid + '-p'} className="cg-onb__panel" hidden={!open}>
                       {step.description && <p className="cg-onb__how">{step.description}</p>}
                       {step.action &&
                         (step.href ? (

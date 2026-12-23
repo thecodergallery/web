@@ -1,5 +1,100 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type DragEvent } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='upload-dropzone'] {
+  --m-a: var(--drop-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='upload-dropzone'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+/* Well: sunk into the surface. */
+[data-mech] [data-m~='well'] {
+  background-color: var(--m-well);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+}
+/* Gauge: progress shown as separate ticks. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 8px;
+  border-radius: 2px;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px);
+}
+/* Key: raised on a solid edge, goes down when pressed, stays down when selected. */
+[data-mech] [data-m~='key'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 10px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 4px 0 var(--m-edge);
+  transition: translate 0.18s var(--m-snap), box-shadow 0.18s var(--m-snap), background-color 0.18s, color 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover {
+    background: color-mix(in oklab, var(--m-face), var(--m-ink) 9%);
+    color: var(--m-ink);
+  }
+}
+[data-mech] [data-m~='key']:active {
+  box-shadow: 0 1px 0 var(--m-edge);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) {
+  border-color: var(--m-a);
+  background: var(--m-a);
+  color: var(--m-on);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--m-a), #000 48%);
+  translate: 0 3px;
+}
+[data-mech] [data-m~='key']:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-current="page"], [aria-current="step"], [data-on]:not([data-on="false"]), [data-current]:not([data-current="false"]), :has(> input:checked)) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  translate: 0 3px;
+}
+/* Drop: falls onto its stop with a short bounce. */
+[data-mech] [data-m~='drop'] {
+  animation: m-drop 0.34s var(--m-snap);
+}
+@keyframes m-drop {
+  from {
+    translate: 0 -16px;
+  }
+}
+/* Cap: a small printed keycap. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--m-rim);
+  border-radius: 6px;
+  background: var(--m-face);
+  color: var(--m-ink);
+  box-shadow: 0 2px 0 var(--m-edge);
+}
+[data-mech='upload-dropzone'] [data-dragging] [data-m~='well'] {
+  box-shadow: inset 0 10px 22px rgb(0 0 0 / 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 export type UploadStatus = 'queued' | 'uploading' | 'done' | 'error' | 'canceled' | 'invalid';
 
 /** What onUpload gets besides the file. */
@@ -59,30 +154,30 @@ export interface UploadDropzoneProps {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/root relative box-border grid gap-3 w-full max-w-[640px] @container text-[color:var(--drop-fg)] text-left [font-family:var(--cg-font-body,ui-sans-serif,system-ui,sans-serif)] [--drop-accent:var(--cg-accent,var(--drop-accent-prop,#3ee0a1))] [--drop-focus:var(--cg-focus,var(--drop-strong))] [--drop-ink:var(--cg-ink,#111111)] data-[theme=dark]:[--drop-bg:var(--cg-card,#101010)] data-[theme=dark]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#fafafa))] data-[theme=dark]:[--drop-muted:var(--cg-muted,#adadad)] data-[theme=dark]:[--drop-border:var(--cg-border,#353535)] data-[theme=dark]:[--drop-strong:var(--drop-accent)] data-[theme=dark]:[--drop-danger:#ff8f8f] data-[theme=dark]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_12%,var(--drop-bg))] data-[theme=light]:[--drop-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#141414))] data-[theme=light]:[--drop-muted:var(--cg-muted,#606060)] data-[theme=light]:[--drop-border:var(--cg-border,#dddddd)] data-[theme=light]:[--drop-strong:color-mix(in_oklab,var(--drop-accent)_66%,#000)] data-[theme=light]:[--drop-danger:#c42b2b] data-[theme=light]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_10%,var(--drop-bg))]",
+  root: "group/root relative box-border grid gap-3 w-full max-w-[640px] @container text-[color:var(--drop-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--drop-accent:var(--cg-accent,var(--drop-accent-prop,#ff5a1f))] [--drop-focus:var(--cg-focus,var(--drop-strong))] [--drop-ink:var(--cg-on-accent,oklch(from_var(--drop-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] data-[theme=dark]:[--drop-bg:var(--cg-card,#232328)] data-[theme=dark]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#f4f4f5))] data-[theme=dark]:[--drop-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--drop-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--drop-strong:var(--drop-accent)] data-[theme=dark]:[--drop-danger:#ff8f8f] data-[theme=dark]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_12%,var(--drop-bg))] data-[theme=light]:[--drop-bg:var(--cg-card,#ffffff)] data-[theme=light]:[--drop-fg:var(--cg-card-fg,var(--cg-fg,#101011))] data-[theme=light]:[--drop-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--drop-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--drop-strong:color-mix(in_oklab,var(--drop-accent)_66%,#000)] data-[theme=light]:[--drop-danger:#c42b2b] data-[theme=light]:[--drop-track:color-mix(in_oklab,var(--drop-fg)_10%,var(--drop-bg))]",
   zone: "group/zone relative rounded-[var(--drop-radius)] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit]  before:opacity-50 before:pointer-events-none before:[transition:opacity_.3s_ease] data-[dragging]:before:opacity-100 group-data-[decoration=none]/root:before:hidden motion-reduce:before:[transition:none] forced-colors:before:hidden",
   input: "absolute w-px h-px -m-px p-0 overflow-hidden [clip-path:inset(50%)] whitespace-nowrap border-0 opacity-0",
   button: "group/button relative box-border flex flex-col items-center justify-center gap-2 w-full min-h-[var(--drop-height)] py-7 px-5 border-[1.5px] border-dashed border-[color:color-mix(in_oklab,var(--drop-strong)_55%,var(--drop-border))] rounded-[var(--drop-radius)] bg-[color:color-mix(in_oklab,var(--drop-bg)_92%,transparent)] text-[color:var(--drop-fg)] [font:inherit] text-center cursor-pointer [transition:border-color_.2s_ease,background-color_.2s_ease] hover:border-[color:var(--drop-strong)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--drop-focus)] disabled:cursor-not-allowed disabled:border-solid disabled:border-[color:var(--drop-border)] disabled:text-[color:var(--drop-muted)] group-data-[dragging]/zone:border-solid group-data-[dragging]/zone:border-[color:var(--drop-strong)] group-data-[dragging]/zone:bg-[color:color-mix(in_oklab,var(--drop-accent)_10%,var(--drop-bg))] motion-reduce:[transition:none] @max-[380px]:min-h-[170px] @max-[380px]:py-[22px] @max-[380px]:px-3.5 forced-colors:border-[CanvasText] forced-colors:group-data-[dragging]/zone:border-[Highlight] forced-colors:group-data-[dragging]/zone:border-[3px]",
-  badge: "grid place-items-center w-[52px] h-[52px] mb-1 rounded-2xl bg-[color:var(--drop-accent)] text-[color:var(--drop-ink)] [box-shadow:0_10px_30px_-12px_color-mix(in_oklab,var(--drop-accent)_80%,transparent)] [transition:transform_.35s_cubic-bezier(.2,.9,.2,1)] group-data-[decoration=none]/root:[box-shadow:none] group-disabled/button:bg-[color:var(--drop-track)] group-disabled/button:text-[color:var(--drop-muted)] group-data-[dragging]/zone:[transform:translateY(-6px)_scale(1.06)] motion-reduce:[transition:none] motion-reduce:group-data-[dragging]/zone:[transform:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
-  title: "[font-family:var(--cg-font-display,inherit)] text-[18px] font-semibold tracking-[-0.01em] leading-[1.3] [overflow-wrap:anywhere]",
+  badge: "grid place-items-center w-[52px] h-[52px] mb-1 rounded-[16px] bg-[color:var(--drop-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--drop-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] [transition:transform_.35s_cubic-bezier(0.2,0.8,0.2,1)] group-data-[decoration=none]/root:[box-shadow:none] group-disabled/button:bg-[color:var(--drop-track)] group-disabled/button:text-[color:var(--drop-muted)] group-data-[dragging]/zone:[transform:translateY(-6px)_scale(1.06)] motion-reduce:[transition:none] motion-reduce:group-data-[dragging]/zone:[transform:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+  title: "[font-family:var(--cg-font-display,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[18px] font-semibold tracking-[-0.01em] leading-[1.3] [overflow-wrap:anywhere]",
   hint: "max-w-[44ch] text-[color:var(--drop-muted)] text-[14px] leading-[1.45] [overflow-wrap:anywhere]",
   demo: "flex items-center gap-2 m-0 text-[color:var(--drop-muted)] text-[13px] leading-[1.4]",
   dot: "flex-none w-2 h-2 rounded-full bg-[color:var(--drop-strong)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight]",
   list: "grid gap-2 m-0 p-0 list-none",
-  row: "group/row flex items-center gap-3 min-h-[72px] box-border py-2.5 pr-2 pl-2.5 border border-[color:var(--drop-border)] rounded-2xl bg-[color:var(--drop-bg)] data-[status=invalid]:border-[color:color-mix(in_oklab,var(--drop-danger)_55%,var(--drop-border))] data-[status=error]:border-[color:color-mix(in_oklab,var(--drop-danger)_55%,var(--drop-border))] @max-[380px]:gap-2.5 forced-colors:border-[CanvasText]",
-  thumb: "relative flex-none grid place-items-center w-12 h-12 rounded-xl bg-[color:var(--drop-track)] overflow-hidden @max-[380px]:w-10 @max-[380px]:h-10",
+  row: "group/row flex items-center gap-3 min-h-[72px] box-border py-2.5 pr-2 pl-2.5 border border-[color:var(--drop-border)] rounded-[16px] bg-[color:var(--drop-bg)] data-[status=invalid]:border-[color:color-mix(in_oklab,var(--drop-danger)_55%,var(--drop-border))] data-[status=error]:border-[color:color-mix(in_oklab,var(--drop-danger)_55%,var(--drop-border))] @max-[380px]:gap-2.5 forced-colors:border-[CanvasText]",
+  thumb: "relative flex-none grid place-items-center w-12 h-12 rounded-[10px] bg-[color:var(--drop-track)] overflow-hidden @max-[380px]:w-10 @max-[380px]:h-10",
   img: "w-full h-full object-cover",
-  ext: "text-[color:var(--drop-muted)] [font:600_11px/1_var(--cg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)] tracking-[0.04em]",
-  check: "absolute right-[3px] bottom-[3px] grid place-items-center w-[18px] h-[18px] rounded-full bg-[color:var(--drop-accent)] text-[color:var(--drop-ink)] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+  ext: "text-[color:var(--drop-muted)] [font:600_13px/1_var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] tracking-[0.04em]",
+  check: "absolute right-[3px] bottom-[3px] grid place-items-center w-[18px] h-[18px] rounded-full bg-[color:var(--drop-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--drop-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
   info: "flex flex-col gap-1 flex-1 min-w-0",
   name: "[display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden text-[15px] font-[550] leading-[1.35] [overflow-wrap:anywhere]",
   meta: "flex flex-wrap gap-x-2.5 gap-y-0.5 text-[color:var(--drop-muted)] text-[13px] leading-[1.4]",
   size: "tabular-nums",
   status: "min-w-0 [overflow-wrap:anywhere] tabular-nums group-data-[status=done]/row:text-[color:var(--drop-strong)] group-data-[status=done]/row:font-semibold group-data-[status=invalid]/row:text-[color:var(--drop-danger)] group-data-[status=error]/row:text-[color:var(--drop-danger)]",
-  bar: "relative block h-1.5 mt-0.5 rounded-md bg-[color:var(--drop-track)] overflow-hidden forced-colors:border forced-colors:border-[CanvasText]",
+  bar: "relative block h-1.5 mt-0.5 rounded-[6px] bg-[color:var(--drop-track)] overflow-hidden forced-colors:border forced-colors:border-[CanvasText]",
   fill: "absolute inset-0 rounded-[inherit] bg-[color:var(--drop-strong)] [transform:scaleX(calc(var(--drop-p,0)/100))] origin-left [transition:transform_.3s_ease] group-data-[status=error]/row:bg-[color:var(--drop-danger)] group-data-[status=canceled]/row:bg-[color:var(--drop-muted)] motion-reduce:[transition:none] forced-colors:[forced-color-adjust:none] forced-colors:bg-[Highlight]",
   actions: "flex flex-none gap-0.5",
-  act: "grid place-items-center w-11 h-11 p-0 border-0 rounded-xl bg-transparent text-[color:var(--drop-muted)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease] hover:text-[color:var(--drop-fg)] hover:bg-[color:var(--drop-track)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--drop-focus)] motion-reduce:[transition:none] forced-colors:border forced-colors:border-[ButtonText]",
+  act: "grid place-items-center w-11 h-11 p-0 border-0 rounded-[10px] bg-transparent text-[color:var(--drop-muted)] cursor-pointer [transition:color_.2s_ease,background-color_.2s_ease] hover:text-[color:var(--drop-fg)] hover:bg-[color:var(--drop-track)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--drop-focus)] motion-reduce:[transition:none] forced-colors:border forced-colors:border-[ButtonText]",
   sr: "sr-only",
 };
 
@@ -173,7 +268,7 @@ export default function UploadDropzone({
   listLabel = 'Files',
   disabled = false,
   theme = 'dark',
-  accent = '#3EE0A1',
+  accent = '#FF5A1F',
   decoration = 'none',
   className = '',
 }: UploadDropzoneProps) {
@@ -372,7 +467,7 @@ export default function UploadDropzone({
     it.status === 'uploading' ? it.progress + '%' : it.status === 'queued' ? 'Waiting' : it.status === 'done' ? 'Uploaded' : it.status === 'canceled' ? 'Canceled' : (it.error ?? 'Failed');
 
   return (
-    <div className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-mech="upload-dropzone" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       <div className={C.zone} data-dragging={dragging || undefined} data-disabled={disabled || undefined} onDragEnter={onDrag} onDragOver={onDrag} onDragLeave={onDrag} onDrop={onDrop}>
         <input
           ref={inputRef}
@@ -388,8 +483,8 @@ export default function UploadDropzone({
             e.target.value = '';
           }}
         />
-        <button ref={zoneButtonRef} type="button" className={C.button} disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()}>
-          <span className={C.badge} aria-hidden="true">
+        <button data-m="well" ref={zoneButtonRef} type="button" className={C.button} disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()}>
+          <span data-m="cap" className={C.badge} aria-hidden="true">
             {svg(ICON_UP, 24)}
           </span>
           <span className={C.title}>{dragging ? 'Release to add' : title}</span>
@@ -411,7 +506,7 @@ export default function UploadDropzone({
             const busy = it.status === 'uploading' || it.status === 'queued';
             const style = { '--drop-p': it.progress } as CSSProperties;
             return (
-              <li key={it.id} className={C.row} data-status={it.status}>
+              <li data-m="drop" key={it.id} className={C.row} data-status={it.status}>
                 <span className={C.thumb} aria-hidden="true">
                   {it.preview ? <img src={it.preview} alt="" decoding="async" className={C.img} /> : <span className={C.ext}>{extOf(it.file.name)}</span>}
                   {it.status === 'done' && <span className={C.check}>{svg(ICON_OK, 14)}</span>}
@@ -427,7 +522,7 @@ export default function UploadDropzone({
                     </span>
                   </span>
                   {it.status !== 'invalid' && (
-                    <span
+                    <span data-m="gauge"
                       className={C.bar}
                       style={style}
                       role="progressbar"
@@ -443,12 +538,12 @@ export default function UploadDropzone({
                 </span>
                 <span className={C.actions}>
                   {(it.status === 'error' || it.status === 'canceled') && (
-                    <button type="button" className={C.act} aria-label={'Retry ' + it.file.name} onClick={() => start(it.id, it.file)}>
+                    <button data-m="key" type="button" className={C.act} aria-label={'Retry ' + it.file.name} onClick={() => start(it.id, it.file)}>
                       {svg(ICON_RETRY)}
                     </button>
                   )}
                   {busy ? (
-                    <button
+                    <button data-m="key"
                       type="button"
                       className={C.act}
                       aria-label={'Cancel upload of ' + it.file.name}
@@ -462,7 +557,7 @@ export default function UploadDropzone({
                       {svg(ICON_STOP)}
                     </button>
                   ) : (
-                    <button
+                    <button data-m="key"
                       type="button"
                       className={C.act}
                       aria-label={'Remove ' + it.file.name}
@@ -485,6 +580,6 @@ export default function UploadDropzone({
       <div className={C.sr} role="status" aria-live="polite">
         {message}
       </div>
-    </div>
+    <style>{mech}</style></div>
   );
 }

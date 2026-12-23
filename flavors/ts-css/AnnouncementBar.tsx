@@ -1,5 +1,46 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties, useRef } from 'react';
 import './AnnouncementBar.css';
+
+// The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
+const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+
+/** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setOn(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const chars = Array.from(text);
+  return (
+    <span ref={ref} data-drum="">
+      <span data-drum-text="">{text}</span>
+      {chars.map((c, i) =>
+        c >= '0' && c <= '9' ? (
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
+            <span data-drum-wheel="">
+              {WHEEL.map((n, k) => (
+                <span key={k}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span key={'t' + (chars.length - i)} aria-hidden="true">
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
 
 export interface Announcement {
   /** Small pill before the message, such as New. */
@@ -55,7 +96,7 @@ export default function AnnouncementBar({
   theme = 'dark', // 'dark' | 'light'
   background = undefined,
   foreground = undefined,
-  accent = '#8CC7B5',
+  accent = '#FF5A1F',
   className = '',
 }: AnnouncementBarProps) {
   const [i, setI] = useState(0);
@@ -118,7 +159,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div className={`announcement-bar ${className}`} data-theme={theme} data-closed={closed || undefined} style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div data-mech="announcement-bar" className={`announcement-bar ${className}`} data-theme={theme} data-closed={closed || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="announcement-bar__clip">
         <div
           className="announcement-bar__inner"
@@ -130,7 +171,7 @@ export default function AnnouncementBar({
           <div className="announcement-bar__track" aria-live="polite">
             {messages.map((m, n) => (
               <p key={n} className="announcement-bar__message" data-state={n === i ? 'on' : n === (i - 1 + messages.length) % messages.length ? 'out' : 'in'} aria-hidden={n !== i}>
-                {m.tag && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="announcement-bar__tag">{m.tag}</span>}
+                {m.tag && <span data-m="cap" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="announcement-bar__tag">{m.tag}</span>}
                 <span className="announcement-bar__text">{m.text}</span>
                 {m.linkLabel && (
                   <a className="announcement-bar__link" href={m.href || '#'} tabIndex={n === i ? 0 : -1}>
@@ -145,11 +186,11 @@ export default function AnnouncementBar({
           </div>
 
           {left !== null && (
-            <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="announcement-bar__count" aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}>
+            <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="announcement-bar__count" aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}>
               <span className="announcement-bar__count-label">{endsLabel}</span>
               {clock.map((c) => (
                 <span key={c.u} className="announcement-bar__unit">
-                  {pad(c.v)}
+                  <MechDrum text={String(pad(c.v))} />
                   <span className="announcement-bar__unit-name">{c.u}</span>
                 </span>
               ))}
@@ -157,7 +198,7 @@ export default function AnnouncementBar({
           )}
 
           {dismissible && (
-            <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" className="announcement-bar__close" onClick={close} aria-label="Close announcement">
+            <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="announcement-bar__close" onClick={close} aria-label="Close announcement">
               <svg className="announcement-bar__close-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6 6l12 12 M18 6L6 18" />
               </svg>

@@ -1,14 +1,44 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
+// Keys, drums, latches and the other moving parts.
+const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+[data-mech='keycap-cta'] {
+  --m-a: var(--kc-accent);
+  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
+  --m-ground: var(--cg-bg, #0b0b0c);
+  --m-face: var(--cg-card, #232328);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
+  --m-rim: var(--cg-border, #3a3a41);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
+  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-mech='keycap-cta'][data-theme='light'] {
+  --m-ground: var(--cg-bg, #f0f0ef);
+  --m-face: var(--cg-card, #ffffff);
+  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
+  --m-rim: var(--cg-border, #cfcfce);
+  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
+  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mech] [data-m],
+  [data-mech] [data-m]::before,
+  [data-drum-wheel] {
+    animation: none !important;
+    transition: none !important;
+  }
+}`;
+
 const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
-const STYLES = `[data-keycap-cta]{--kc-bg:var(--cg-bg, #121210);--kc-fg:var(--cg-fg, #ece8df);--kc-muted:var(--cg-muted, rgba(236,232,223,.62));--kc-key:var(--cg-paper, #ece8df);--kc-key-text:var(--cg-ink, #121210)}
-[data-keycap-cta][data-theme=light]{--kc-bg:var(--cg-bg, #d7e1eb);--kc-fg:var(--cg-fg, #1b2736);--kc-muted:var(--cg-muted, rgba(18,18,16,.62));--kc-key:#1b1b18;--kc-key-text:var(--cg-paper, #ece8df)}
+const STYLES = `[data-keycap-cta]{--kc-bg:var(--cg-bg, #0b0b0c);--kc-fg:var(--cg-fg, #f4f4f5);--kc-muted:var(--cg-muted, #a3a3ab);--kc-key:var(--cg-paper, #f4f4f5);--kc-key-text:var(--cg-ink, #101011)}
+[data-keycap-cta][data-theme=light]{--kc-bg:var(--cg-bg, #f0f0ef);--kc-fg:var(--cg-fg, #101011);--kc-muted:var(--cg-muted, #57575c);--kc-key:#1b1b1f;--kc-key-text:var(--cg-paper, #f4f4f5)}
 [data-kc-inner]{--kc-size:min(96px,calc((100cqi - 40px) / (var(--kc-units) * 1.18)));--kc-depth:calc(var(--kc-size) * 0.11)}
-[data-kc-key]{--kc-c:var(--kc-key);box-shadow:0 var(--kc-depth) 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4)}
-[data-kc-key][data-tone=accent]{--kc-c:var(--kc-accent);color:var(--cg-ink, #121210)}
+[data-kc-key]{--kc-c:var(--kc-key);box-shadow:0 var(--kc-depth) 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(0.3,1.5,0.5,1),box-shadow 90ms cubic-bezier(0.3,1.5,0.5,1)}
+[data-kc-key][data-tone=accent]{--kc-c:var(--kc-accent);color:var(--cg-ink, #101011)}
 [data-kc-key][data-down]{transform:translateY(calc(var(--kc-depth) - 1px));box-shadow:0 1px 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition-duration:40ms}
-[data-kc-enter]{--kc-c:var(--kc-accent);box-shadow:0 7px 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(.3,.7,.4,1.4),box-shadow 90ms cubic-bezier(.3,.7,.4,1.4)}
+[data-kc-enter]{--kc-c:var(--kc-accent);box-shadow:0 7px 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition:transform 90ms cubic-bezier(0.3,1.5,0.5,1),box-shadow 90ms cubic-bezier(0.3,1.5,0.5,1)}
 [data-kc-enter]:hover{transform:translateY(2px);box-shadow:0 5px 0 color-mix(in srgb,var(--kc-c) 66%,#000)}
 [data-kc-enter]:active,[data-kc-enter][data-down]{transform:translateY(6px);box-shadow:0 1px 0 color-mix(in srgb,var(--kc-c) 66%,#000);transition-duration:40ms}
 [data-kc-enter][data-armed]{outline:2px solid var(--kc-accent);outline-offset:6px;animation:keycap-cta-ready 1.2s ease-in-out infinite}
@@ -51,8 +81,8 @@ export default function KeycapCTA({
   primaryLabel = 'Start building',
   primaryHref = '#',
   keyboard = true, // press along with the real keyboard while in view
-  theme = 'light', // 'dark' | 'light'
-  accent = '#FF7149',
+  theme = 'dark', // 'dark' | 'light'
+  accent = '#FF5A1F',
   className = '',
 }: KeycapCTAProps) {
   const chars = Array.from(String(word).toUpperCase());
@@ -146,16 +176,16 @@ export default function KeycapCTA({
   }, []);
 
   return (
-    <section
+    <section data-mech="keycap-cta"
       ref={rootRef}
       data-keycap-cta="" className={`bg-[var(--kc-bg)] text-[color:var(--kc-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-kc-inner className="mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(72px,11cqi,140px)] text-center">
-        {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-xs uppercase tracking-[0.14em] text-[color:var(--kc-muted)]">{eyebrow}</span>}
-        <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="mb-0 mt-8 flex gap-[calc(var(--kc-size)*0.16)] pb-[var(--kc-depth)] text-[calc(var(--kc-size)*0.42)] font-semibold leading-none">
+        {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[13px] text-[color:var(--kc-muted)]">{eyebrow}</span>}
+        <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-8 flex gap-[calc(var(--kc-size)*0.16)] pb-[var(--kc-depth)] text-[calc(var(--kc-size)*0.42)] font-semibold leading-none">
           <span className="sr-only">{word}</span>
           {chars.map((c, i) =>
             c === ' ' ? (
@@ -177,18 +207,18 @@ export default function KeycapCTA({
           )}
         </h2>
         {text && <p className="mb-0 mt-9 max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] text-[color:var(--kc-muted)] [text-wrap:balance]">{text}</p>}
-        <a ref={linkRef} data-kc-enter className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[14px] bg-[var(--kc-c)] px-7 text-base font-semibold text-[var(--cg-ink,#121210)] no-underline" href={primaryHref} data-down={enter || undefined} data-armed={armed || undefined}>
+        <a ref={linkRef} data-kc-enter className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[16px] px-7 text-base font-semibold text-[var(--cg-ink,#101011)] no-underline bg-[var(--kc-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--kc-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--kc-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref} data-down={enter || undefined} data-armed={armed || undefined}>
           {primaryLabel}
           <span className="text-[1.25em] opacity-70" aria-hidden="true">
             ↵
           </span>
         </a>
         {keyboard && (
-          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-kc-hint className="mb-0 mt-6 font-mono text-xs tracking-[0.08em] text-[color:var(--kc-muted)]" aria-hidden="true">
+          <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-kc-hint className="mb-0 mt-6 font-mono text-[13px] tracking-[0.08em] text-[color:var(--kc-muted)]" aria-hidden="true">
             {armed ? 'Now press Enter' : `or type ${letters.join(' ')} on your keyboard`}
           </p>
         )}
       </div>
-    </section>
+    <style>{mech}</style></section>
   );
 }

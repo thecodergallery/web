@@ -63,7 +63,7 @@ const SAMPLE_ITEMS = [
 
 const PLAY_EVENT = 'cg-video-testimonials:play';
 const MOTION = '(prefers-reduced-motion: reduce)';
-const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const EASE = 'cubic-bezier(0.2,0.8,0.2,1)';
 const reducedNow = () => window.matchMedia(MOTION).matches;
 const frameCode = (i) => 'VT-' + String(i + 1).padStart(2, '0');
 const initials = (name) =>
@@ -92,7 +92,7 @@ export default function VideoTestimonials({
   emptyText = 'No testimonials yet.',
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }) {
   const uid = useId();
@@ -315,6 +315,7 @@ export default function VideoTestimonials({
 
   return (
     <section
+      data-mech="video-testimonials"
       className={'cg-vt ' + className}
       data-theme={theme}
       style={vars}
@@ -353,7 +354,7 @@ export default function VideoTestimonials({
               const tid = uid + '-t' + i;
               const tags = (
                 <>
-                  <span className="cg-vt__code cg-vt__pt" data-t={frameCode(i)} />
+                  <span data-m="cap" className="cg-vt__code cg-vt__pt" data-t={frameCode(i)} />
                   {it.sample && <span className="cg-vt__tag cg-vt__pt" data-t="Sample" />}
                 </>
               );
@@ -362,6 +363,7 @@ export default function VideoTestimonials({
                   <article className="cg-vt__tile" aria-labelledby={tid}>
                     {it.src ? (
                       <button
+                        data-m="slab"
                         type="button"
                         ref={(el) => {
                           if (el) posters.current.set(i, el);
@@ -392,7 +394,7 @@ export default function VideoTestimonials({
                         </span>
                       </button>
                     ) : (
-                      <div className="cg-vt__poster cg-vt__card" data-tone={tone}>
+                      <div data-m="slab" className="cg-vt__poster cg-vt__card" data-tone={tone}>
                         <span className="cg-vt__tags" aria-hidden="true">
                           {tags}
                         </span>
@@ -418,7 +420,9 @@ export default function VideoTestimonials({
                       {it.transcript && (
                         <details className="cg-vt__details">
                           <summary className="cg-vt__summary">Read transcript</summary>
-                          <p className="cg-vt__transcript-text">{it.transcript}</p>
+                          <p data-m="hatch" className="cg-vt__transcript-text">
+                            {it.transcript}
+                          </p>
                         </details>
                       )}
                     </div>
@@ -443,14 +447,20 @@ export default function VideoTestimonials({
       >
         <div ref={scrimRef} className="cg-vt__scrim" />
         {item && active !== null && (
-          <div className="cg-vt__panel">
+          <div data-m="drop" className="cg-vt__panel">
             <div ref={sheetRef} className="cg-vt__sheet" aria-hidden="true" />
             <div className="cg-vt__bar">
               <span className="cg-vt__bar-code">
                 {frameCode(active)}
                 {item.sample && <span className="cg-vt__tag">Sample</span>}
               </span>
-              <button ref={closeRef} type="button" className="cg-vt__btn cg-vt__close" onClick={requestClose}>
+              <button
+                data-m="key"
+                ref={closeRef}
+                type="button"
+                className="cg-vt__btn cg-vt__close"
+                onClick={requestClose}
+              >
                 <svg
                   viewBox="0 0 20 20"
                   width="16"
@@ -517,6 +527,7 @@ export default function VideoTestimonials({
               <div className="cg-vt__tools">
                 {item.captions ? (
                   <button
+                    data-m="key"
                     type="button"
                     className="cg-vt__btn cg-vt__cc"
                     aria-pressed={captionsOn}
@@ -533,10 +544,10 @@ export default function VideoTestimonials({
                 )}
                 {playable.length > 1 && (
                   <span className="cg-vt__nav">
-                    <button type="button" className="cg-vt__btn" onClick={() => step(-1)}>
+                    <button data-m="key" type="button" className="cg-vt__btn" onClick={() => step(-1)}>
                       <span aria-hidden="true">←</span> Previous<span className="cg-vt__sr">: {prevName}</span>
                     </button>
-                    <button type="button" className="cg-vt__btn" onClick={() => step(1)}>
+                    <button data-m="key" type="button" className="cg-vt__btn" onClick={() => step(1)}>
                       Next<span className="cg-vt__sr">: {nextName}</span> <span aria-hidden="true">→</span>
                     </button>
                   </span>
@@ -544,7 +555,9 @@ export default function VideoTestimonials({
               </div>
               <div className="cg-vt__transcript">
                 <p className="cg-vt__label">Transcript</p>
-                <p className="cg-vt__transcript-text">{item.transcript ?? item.quote}</p>
+                <p data-m="hatch" className="cg-vt__transcript-text">
+                  {item.transcript ?? item.quote}
+                </p>
               </div>
             </div>
           </div>

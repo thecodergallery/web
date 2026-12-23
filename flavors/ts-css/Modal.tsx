@@ -29,7 +29,7 @@ export default function Modal({
   title = 'Details',
   children,
   theme = 'dark',
-  accent = '#72e6bd',
+  accent = '#FF5A1F',
   className = '',
 }: ModalProps) {
   const accentColor = 'var(--cg-accent, ' + accent + ')';
@@ -39,7 +39,7 @@ export default function Modal({
     return (
       <button
         type="button"
-        onClick={() => item.onClick ? item.onClick() : change(false)}
+        onClick={() => (item.onClick ? item.onClick() : change(false))}
         style={{
           cursor: 'pointer',
           font: 'inherit',
@@ -47,7 +47,9 @@ export default function Modal({
           padding: '10px 18px',
           border: '1px solid ' + (variant === 'ghost' ? 'transparent' : accentColor),
           background: solid ? accentColor : 'transparent',
-          color: solid ? 'var(--cg-on-accent, #101318)' : accentColor,
+          color: solid
+            ? 'var(--cg-on-accent, oklch(from ' + accentColor + ' clamp(0, (0.64 - l) * 1000, 1) 0 0))'
+            : accentColor,
         }}
       >
         {item.label}
@@ -76,7 +78,12 @@ export default function Modal({
       {trigger != null && (
         <button
           className="cg-trigger"
-          style={{ fontFamily: 'var(--cg-font-body, revert-layer)', background: 'var(--cg-accent, ' + accent + ')' }}
+          style={{
+            fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+            background: accentColor,
+            color: 'var(--cg-on-accent, oklch(from ' + accentColor + ' clamp(0, (0.64 - l) * 1000, 1) 0 0))',
+            boxShadow: '0 4px 0 color-mix(in oklab, ' + accentColor + ', #000 48%)',
+          }}
           type="button"
           aria-haspopup="dialog"
           onClick={() => change(true)}
@@ -84,14 +91,15 @@ export default function Modal({
           {trigger}
         </button>
       )}
-      <dialog
+      <dialog data-m="drop" data-mech="modal" data-theme={theme}
         ref={ref}
         aria-modal="true"
         aria-label={title}
         className={'cg-modal ' + className}
-        style={{ fontFamily: 'var(--cg-font-body, revert-layer)',
-          background: theme === 'dark' ? 'var(--cg-card,#171a21)' : 'var(--cg-card,#fff)',
-          color: theme === 'dark' ? 'var(--cg-fg,#fff)' : 'var(--cg-fg,#171a21)',
+        style={{ ['--m-accent-prop' as string]: accent, 
+          fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+          background: theme === 'dark' ? 'var(--cg-card,#232328)' : 'var(--cg-card,#ffffff)',
+          color: theme === 'dark' ? 'var(--cg-fg,#f4f4f5)' : 'var(--cg-fg,#101011)',
           borderColor: 'var(--cg-border, var(--cg-accent, ' + accent + '))',
         }}
         onCancel={(e) => {
@@ -120,8 +128,20 @@ export default function Modal({
         }}
       >
         <header className="cg-modal-head">
-          <strong style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}>{title}</strong>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="Close dialog" onClick={() => change(false)}>
+          <strong
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+          >
+            {title}
+          </strong>
+          <button
+            style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+            type="button"
+            aria-label="Close dialog"
+            onClick={() => change(false)}
+          >
             ×
           </button>
         </header>

@@ -395,7 +395,7 @@ export default function EventSchedule({
   defaultDay,
   height,
   theme = 'dark',
-  accent = '#2563EB',
+  accent = '#FF5A1F',
   className = '',
 }: EventScheduleProps) {
   const uid = useId();
@@ -621,7 +621,7 @@ export default function EventSchedule({
       );
     const clash = clashes.get(i.s.id);
     return (
-      <li
+      <li data-m="slab"
         key={i.s.id}
         className="cg-evs__session"
         data-tone={i.tone}
@@ -648,7 +648,7 @@ export default function EventSchedule({
             {i.s.title}
           </h4>
           {(i.s.description || !!i.s.speakers?.length) && (
-            <button
+            <button data-m="key"
               type="button"
               className="cg-evs__expand"
               aria-expanded={expanded.includes(i.s.id)}
@@ -662,7 +662,7 @@ export default function EventSchedule({
                 : (i.s.speakers?.map((p) => p.name).join(', ') || 'Session details') + ' +'}
             </button>
           )}
-          <div className="cg-evs__more" id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
+          <div data-m="hatch" className="cg-evs__more" id={hId + '-details'} aria-hidden={!expanded.includes(i.s.id)}>
             <div>
               {i.s.speakers && i.s.speakers.length > 0 && (
                 <ul className="cg-evs__people" aria-label="Speakers">
@@ -715,7 +715,7 @@ export default function EventSchedule({
   };
 
   return (
-    <section
+    <section data-mech="event-schedule"
       className={'cg-evs ' + className}
       data-theme={theme}
       style={vars}
@@ -781,7 +781,7 @@ export default function EventSchedule({
               const sel = d.date === active;
               const n = items.filter((x) => x.day === d.date && !x.isBreak && starSet.has(x.s.id)).length;
               return (
-                <button
+                <button data-m="key"
                   key={d.date}
                   ref={(el) => {
                     tabRefs.current[i] = el;
@@ -810,7 +810,7 @@ export default function EventSchedule({
           <div className="cg-evs__tools">
             {usedTracks.length > 0 && (
               <div className="cg-evs__chips" role="group" aria-label="Filter by track">
-                <button
+                <button data-m="key"
                   type="button"
                   className="cg-evs__chip"
                   aria-pressed={filter.length === 0}
@@ -822,7 +822,7 @@ export default function EventSchedule({
                   const tone = trackList.indexOf(t) % TONES;
                   const on = filter.includes(t.id);
                   return (
-                    <button
+                    <button data-m="key"
                       key={t.id}
                       type="button"
                       className="cg-evs__chip"
@@ -837,7 +837,7 @@ export default function EventSchedule({
                 })}
               </div>
             )}
-            <button
+            <button data-m="key"
               type="button"
               className="cg-evs__mine"
               aria-pressed={mine}
@@ -886,7 +886,7 @@ export default function EventSchedule({
                             : 'No sessions in the chosen tracks on this day.'}
                       </p>
                       {realCount > 0 && (mine || filter.length > 0) && (
-                        <button
+                        <button data-m="key"
                           type="button"
                           className="cg-evs__chip"
                           onClick={() => {
