@@ -240,14 +240,18 @@ const heroImages = (v: Values) => String(v.imageList || '').split(/,\s*/).filter
 
 const defs: Record<string, Def> = {
   carousel: {
-    defaults: {autoplay:false,interval:5000,theme:'dark',accent:'#72e6bd'},
-    controls: [{prop:'autoplay',type:'toggle',label:'Autoplay'},{prop:'interval',type:'range',label:'Interval (ms)',min:1000,max:10000,step:500},...sectionCommon],
+    defaults: {variant:'row',loop:true,draggable:true,showIndicators:true,autoplay:false,interval:5000,theme:'dark',accent:'#72e6bd'},
+    controls: [{prop:'variant',type:'select',label:'Layout',options:['row','centered','stacked']},{prop:'loop',type:'toggle',label:'Loop'},{prop:'draggable',type:'toggle',label:'Drag to swipe'},{prop:'showIndicators',type:'toggle',label:'Dots (off: counter)'},{prop:'autoplay',type:'toggle',label:'Autoplay'},{prop:'interval',type:'range',label:'Interval (ms)',min:1000,max:10000,step:500},...sectionCommon],
     props: [
       ['slides','(ReactNode | {src, alt?})[]','[]','Strings are image URLs. Wrap text in an element.'],
+      ['variant',"'row' | 'centered' | 'stacked'","'row'",'row shows one slide, centered lets the neighbours peek in, stacked is a deck of cards.'],
+      ['loop','boolean','true','Wrap from the last slide to the first. A stacked deck always loops.'],
+      ['draggable','boolean','true','Swipe or drag to change slide.'],
+      ['showIndicators','boolean','true','Dots under the slides. Off shows a counter.'],
       ['label','string',"'Slides'",'Accessible name.'],
       ['autoplay','boolean','false','Pause on hover or focus.'],
       ['interval','number','5000','Milliseconds per slide.'],...overlayRows],
-    preview: v=><Carousel {...v} slides={['Dawn','Noon','Dusk'].map((label,i)=><div key={label} className="grid aspect-video w-full place-items-center text-5xl font-semibold" style={{background:['#f6c495','#8dd4d0','#b7a8ef'][i],color:'#13151b'}}>{label}</div>)}/>,
+    preview: v=><Carousel {...v} slides={['Dawn','Noon','Dusk'].map((label,i)=><div key={label} className="grid h-full w-full place-items-center text-5xl font-semibold" style={{background:['#f6c495','#8dd4d0','#b7a8ef'][i],color:'#13151b'}}>{label}</div>)}/>,
     usage:(v,d)=>`import Carousel from './Carousel';
 
 <Carousel${changed(v,d)} slides={[{src:'/lake.jpg',alt:'Lake at dawn'}, <p>Day two</p>]} />`,

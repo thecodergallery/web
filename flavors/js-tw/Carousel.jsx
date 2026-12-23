@@ -172,7 +172,7 @@ export default function Carousel({
               <div
                 key={i}
                 aria-hidden={!isTop || undefined}
-                className="absolute inset-0 grid place-items-center rounded-2xl overflow-hidden [&>img]:w-full [&>img]:h-full"
+                className="absolute inset-x-0 top-0 bottom-8 origin-bottom grid place-items-center rounded-2xl overflow-hidden [&>img]:w-full [&>img]:h-full"
                 style={{
                   transform: `translate(${tx}px, ${recede}px) scale(${scale}) rotate(${rot}deg)`,
                   transition: dragging && isTop ? 'none' : SPRING,
