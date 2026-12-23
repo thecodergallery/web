@@ -2,7 +2,7 @@
   --kb-accent: var(--cg-accent, var(--kb-accent-prop, #ff5a1f));
   --kb-strong: color-mix(in oklab, var(--kb-accent) 50%, #0b2a16);
   --kb-focus: var(--cg-focus, var(--kb-ring));
-  --kb-paper: var(--cg-paper, var(--kb-paper-default));
+  --kb-paper: var(--kb-paper-default);
   --kb-ink: var(--cg-ink, var(--kb-fg));
   --kb-ink-muted: color-mix(in oklab, var(--kb-ink) 72%, var(--kb-paper));
   --kb-tag-bg: color-mix(in oklab, var(--kb-accent) 30%, var(--kb-paper));
@@ -27,7 +27,7 @@
   --kb-muted: var(--cg-muted, #a3a3ab);
   --kb-border: var(--cg-border, #2f2f35);
   --kb-col: color-mix(in oklab, var(--kb-bg) 94%, var(--kb-fg));
-  --kb-paper-default: #242424;
+  --kb-paper-default: color-mix(in oklab, var(--cg-card, #1d1d1d), var(--cg-card-fg, var(--cg-fg, #ffffff)) 6%);
   --kb-paper-edge: #404040;
   --kb-ring: var(--kb-accent);
   --kb-shadow: 0 0 transparent;
@@ -38,7 +38,7 @@
   --kb-muted: var(--cg-muted, #57575c);
   --kb-border: var(--cg-border, #d2d2d1);
   --kb-col: color-mix(in oklab, var(--kb-bg) 93%, #555555);
-  --kb-paper-default: #ffffff;
+  --kb-paper-default: var(--cg-card, #ffffff);
   --kb-paper-edge: #dadada;
   --kb-ring: var(--kb-strong);
   --kb-shadow: 0 0 transparent;

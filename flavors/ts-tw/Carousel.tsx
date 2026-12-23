@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -128,7 +128,8 @@ export default function Carousel({
   const count = slides.length;
   const wrap = loop || variant === 'stacked';
   const current = count ? ((index % count) + count) % count : 0;
-  const playing = autoplay && count > 1 && !paused && !hover && !focus && !dragging;
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const playing = autoplay && !reduced && count > 1 && !paused && !hover && !focus && !dragging;
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -350,7 +351,7 @@ export default function Carousel({
                   aria-selected={i === current}
                   aria-label={'Go to slide ' + (i + 1)}
                   onClick={() => goTo(i)}
-                  className="h-2 rounded-full cursor-pointer [transition:width_.3s_ease,background-color_.3s_ease] motion-reduce:transition-none"
+                  className="relative after:content-[''] after:absolute after:-inset-x-[3px] after:-inset-y-[14px] h-2 rounded-full cursor-pointer [transition:width_.3s_ease,background-color_.3s_ease] motion-reduce:transition-none"
                   style={{
                     width: i === current ? 20 : 8,
                     background: i === current ? ink : 'color-mix(in oklab, currentColor 28%, transparent)',
@@ -389,4 +390,12 @@ export default function Carousel({
       )}
     <style>{mech}</style></section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

@@ -183,7 +183,10 @@ export default function MorphingNavbar({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <div className="morphing-navbar__frame" onPointerLeave={(e) => e.pointerType !== 'touch' && release()} onKeyDown={onMenuKey} onBlur={(e) => {
-        if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) setMenu(-1);
+        if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) {
+          setMenu(-1);
+          setMobile(false);
+        }
       }}>
         <nav style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined} className="morphing-navbar__bar" aria-label="Main">
           <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="morphing-navbar__brand" href={brandHref}>
@@ -293,6 +296,11 @@ export default function MorphingNavbar({
               )}
             </div>
           ))}
+          {signInLabel && (
+            <a className="morphing-navbar__group-link" href={signInHref} onClick={() => setMobile(false)}>
+              {signInLabel}
+            </a>
+          )}
           {ctaLabel && showCtaOnMobile !== false && (
             <a className="morphing-navbar__cta morphing-navbar__cta--wide" href={ctaHref}>
               {ctaLabel}

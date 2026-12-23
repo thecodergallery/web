@@ -163,7 +163,10 @@ export default function MorphingNavbar({
         onPointerLeave={(e) => e.pointerType !== 'touch' && release()}
         onKeyDown={onMenuKey}
         onBlur={(e) => {
-          if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) setMenu(-1);
+          if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) {
+            setMenu(-1);
+            setMobile(false);
+          }
         }}
       >
         <nav
@@ -335,6 +338,11 @@ export default function MorphingNavbar({
               )}
             </div>
           ))}
+          {signInLabel && (
+            <a className="morphing-navbar__group-link" href={signInHref} onClick={() => setMobile(false)}>
+              {signInLabel}
+            </a>
+          )}
           {ctaLabel && showCtaOnMobile !== false && (
             <a className="morphing-navbar__cta morphing-navbar__cta--wide" href={ctaHref}>
               {ctaLabel}

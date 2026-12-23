@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
+import { useState, useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
 import './ContourCTA.css';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
@@ -12,6 +12,8 @@ const CASES: [number, number][][] = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]],
  * dependencies.
  */
 export interface ContourCTAProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -35,6 +37,17 @@ export interface ContourCTAProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function ContourCTA({
   eyebrow = 'Get started',
   title = 'Ready when you are.',
@@ -49,8 +62,16 @@ export default function ContourCTA({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: ContourCTAProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  const wake = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    hold.current = held;
+    if (!held) wake.current?.();
+  }, [held]);
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ levels, speed });
@@ -146,11 +167,12 @@ export default function ContourCTA({
     const tick = (now: number) => {
       raf = 0;
       if (!visible) return;
-      if (!still) t += Math.min(64, now - last) / 1000;
+      const calm = still || hold.current;
+      if (!calm) t += Math.min(64, now - last) / 1000;
       last = now;
       mouse.f += ((mouse.on ? 1 : 0) - mouse.f) * 0.08;
       draw();
-      if (!still || Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01) raf = requestAnimationFrame(tick);
+      if (!calm || Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01) raf = requestAnimationFrame(tick);
     };
     const start = () => {
       if (!raf && visible) {
@@ -158,6 +180,7 @@ export default function ContourCTA({
         raf = requestAnimationFrame(tick);
       }
     };
+    wake.current = start;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = card.getBoundingClientRect();
@@ -212,6 +235,7 @@ export default function ContourCTA({
     <section id={id} data-mech="contour-cta" className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
+        {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 16, top: 16, zIndex: 2 }} />}
         <div className="contour-cta__copy">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="contour-cta__eyebrow">{eyebrow}</span>}
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="contour-cta__title">{title}</h2>

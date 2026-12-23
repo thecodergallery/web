@@ -221,7 +221,6 @@
 }
 .cg-upr__scale {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 12px;
   color: var(--upr-muted);
@@ -726,4 +725,7 @@
 .cg-upr__plan-link:focus-visible {
   outline: 2px solid var(--upr-focus);
   outline-offset: 2px;
+}
+.cg-upr__scale > :last-child {
+  text-align: right;
 }

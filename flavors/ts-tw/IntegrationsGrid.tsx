@@ -1,7 +1,42 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+[data-mech='integrations-grid'][data-held] *,
+[data-mech='integrations-grid'][data-held] *::before,
+[data-mech='integrations-grid'][data-held] *::after {
+  animation-play-state: paused !important;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='integrations-grid'] {
   --m-a: var(--ig-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -109,6 +144,8 @@ export interface Integration {
  * light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface IntegrationsGridProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -156,6 +193,17 @@ const wire = (c: number, r: number) => {
   return `M${x} ${y}C${mx} ${y} ${mx} 150 250 150`;
 };
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function IntegrationsGrid({
   eyebrow = 'Integrations',
   title = 'Plugs into the tools you already use.',
@@ -183,10 +231,14 @@ export default function IntegrationsGrid({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: IntegrationsGridProps) {
   const list = apps.slice(0, SPOTS.length);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const paused = hovered || focused || held;
 
   useEffect(() => {
     if (!interval || paused || list.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -197,11 +249,11 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section id={id} data-mech="integrations-grid"
+    <section id={id} data-mech="integrations-grid" data-held={held || undefined}
       data-integrations-grid=""
       className={`[container-type:inline-size] bg-[var(--ig-bg)] text-[color:var(--ig-fg)] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ position: 'relative', fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ig-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-ig-inner="" className="grid gap-[clamp(36px,5cqi,64px)] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
@@ -222,7 +274,7 @@ export default function IntegrationsGrid({
         </header>
 
         <div className="flex flex-col gap-[24px] min-w-[0]">
-          <div className="relative aspect-[5/3]" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+          <div className="relative aspect-[5/3]" onPointerEnter={() => setHovered(true)} onPointerLeave={(e) => setHovered(e.pointerType === 'touch')} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
             <svg data-ig-wires="" className="absolute inset-0 w-full h-full [overflow:visible]" viewBox="0 0 500 300" aria-hidden="true">
               {list.map((_, i) => {
                 const [c, r] = SPOTS[i]!;
@@ -280,7 +332,7 @@ export default function IntegrationsGrid({
             <div
               data-ig-caption=""
               className="flex items-start gap-[14px] min-h-[72px] p-[18px_20px] [border:1px_solid_var(--ig-line)] rounded-[16px] [animation:integrations-grid-in_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
-              aria-live="polite"
+              aria-live={paused ? 'polite' : 'off'}
               key={current.name}
             >
               <span data-m="lamp" className="flex-none w-[10px] h-[10px] mt-[7px] rounded-full" style={{ background: current.color ?? TONES[active % TONES.length] }} />
@@ -297,6 +349,7 @@ export default function IntegrationsGrid({
           )}
         </div>
       </div>
+      {showPause && interval > 0 && list.length > 1 && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 16 }} />}
     <style>{mech}</style></section>
   );
 }

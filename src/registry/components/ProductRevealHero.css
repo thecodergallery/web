@@ -395,3 +395,10 @@
     transition: none !important;
   }
 }
+@media (max-aspect-ratio: 1/1) {
+  .reveal-hero__frame > img,
+  .reveal-hero__frame > video {
+    object-fit: contain;
+    object-position: 50% 30%;
+  }
+}

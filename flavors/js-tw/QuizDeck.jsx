@@ -651,6 +651,7 @@ export default function QuizDeck({
                 setPicks([]);
                 setPick(null);
                 setLeft(seconds);
+                setStarted(false);
               }}
             >
               Try again

@@ -377,8 +377,10 @@ export default function ProductTour({
     // An unmoved box covering target and popover, so scrolling can bring both into view mid-glide.
     const top = Math.min(r.y, py);
     const bottom = Math.max(r.y + r.h, py + ph);
-    probe.style.top = top + 'px';
-    probe.style.height = bottom - top + 'px';
+    // When both do not fit on the screen, the buttons in the popover matter most.
+    const both = bottom - top <= window.innerHeight - 24;
+    probe.style.top = (both ? top : py) + 'px';
+    probe.style.height = (both ? bottom - top : ph) + 'px';
   };
 
   const placeRef = useRef(place);

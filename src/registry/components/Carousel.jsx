@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState } from 'react';
 import './Carousel.css';
 
 const SPRING = 'transform 460ms cubic-bezier(0.3,1.5,0.5,1)';
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
+/** @param {Record<string, any>} props */
 /** @param {Record<string, any>} props */
 export default function Carousel({
   slides = [],
@@ -32,7 +33,8 @@ export default function Carousel({
   const count = slides.length;
   const wrap = loop || variant === 'stacked';
   const current = count ? ((index % count) + count) % count : 0;
-  const playing = autoplay && count > 1 && !paused && !hover && !focus && !dragging;
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const playing = autoplay && !reduced && count > 1 && !paused && !hover && !focus && !dragging;
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -114,7 +116,8 @@ export default function Carousel({
     );
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="carousel"
       data-theme={theme}
       aria-roledescription="carousel"
@@ -300,4 +303,12 @@ export default function Carousel({
       )}
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

@@ -156,7 +156,7 @@
   border: 1px solid var(--hw-line);
   border-radius: 16px;
   background: var(--hw-card);
-  opacity: 0.55;
+  opacity: 0.85;
   transform: translateY(10px);
   transition:
     opacity 0.5s,

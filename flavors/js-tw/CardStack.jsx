@@ -82,7 +82,7 @@ export default function CardStack({
     <div
       id={id}
       ref={root}
-      className={`relative isolate grid ${className}`}
+      className={`w-fit max-w-full relative isolate grid ${className}`}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         color: 'var(--cg-fg, revert-layer)',
@@ -110,8 +110,8 @@ export default function CardStack({
             key={i}
             className={`origin-bottom select-none rounded-[20px] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] will-change-transform [grid-area:1/1] motion-reduce:[transition:opacity_0.2s_ease] ${
               moving
-                ? 'cursor-grabbing touch-none'
-                : `[transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),opacity_0.35s_ease] ${isTop ? 'cursor-grab touch-none' : ''}`
+                ? 'cursor-grabbing touch-pan-y'
+                : `[transition:transform_0.45s_cubic-bezier(0.2,0.8,0.2,1),opacity_0.35s_ease] ${isTop ? 'cursor-grab touch-pan-y' : ''}`
             }`}
             style={{ transform, opacity, zIndex: leaving?.i === i ? n + 1 : n - depth }}
             aria-hidden={!isTop}

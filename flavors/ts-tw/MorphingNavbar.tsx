@@ -289,7 +289,10 @@ export default function MorphingNavbar({
     >
       <style>{STYLES}</style>
       <div data-mn-frame className="relative mx-auto w-full max-w-full" onPointerLeave={(e) => e.pointerType !== 'touch' && release()} onKeyDown={onMenuKey} onBlur={(e) => {
-        if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) setMenu(-1);
+        if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) {
+          setMenu(-1);
+          setMobile(false);
+        }
       }}>
         <nav style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined}
           data-mn-bar
@@ -417,7 +420,7 @@ export default function MorphingNavbar({
                   href={panel.featured.href || '#'}
                 >
                   <b>{panel.featured.title}</b>
-                  {panel.featured.text && <small className="text-[13px] leading-[1.4] text-[rgba(16,16,17,.7)]">{panel.featured.text}</small>}
+                  {panel.featured.text && <small className="text-[13px] leading-[1.4] text-inherit">{panel.featured.text}</small>}
                   <span className="mt-2 text-lg transition-transform duration-[250ms] group-hover:translate-x-1" aria-hidden="true">
                     →
                   </span>
@@ -452,6 +455,11 @@ export default function MorphingNavbar({
               )}
             </div>
           ))}
+          {signInLabel && (
+            <a href={signInHref} onClick={() => setMobile(false)}>
+              {signInLabel}
+            </a>
+          )}
           {ctaLabel && showCtaOnMobile !== false && (
             <a
               className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] px-[18px] text-[15px] font-medium no-underline transition-colors duration-200 hover:text-[var(--cg-ink,#101011)] bg-[var(--mn-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--mn-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--mn-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] active:[translate:0_3px]"

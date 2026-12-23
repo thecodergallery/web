@@ -1864,6 +1864,7 @@ const steps = [
       { prop: "place", type: "text", label: "Place" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["place", "string", "'Harbour Street'", "Heading."],
       ["hours", "WeatherHour[]", "5 sample hours", "{ time, temp, scene, label }. temp is always Celsius. scene is 'sun', 'night', 'partly', 'cloud', 'rain', 'storm', 'snow', 'fog' or 'wind'."],
       ["defaultHour", "number", "0", "Hour that shows first."],
@@ -2465,6 +2466,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Private beta'", 'Small pill above the headline.'],
       ['title', 'string', "'Software that feels alive.'", 'The headline.'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
@@ -2530,6 +2532,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Get started'", 'Small label above the heading.'],
       ['title', 'string', "'Ready when you are.'", 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2591,6 +2594,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'120+ integrations'", 'Small label above the headline.'],
       ['title', 'string', '—', 'The headline.'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
@@ -3092,6 +3096,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Integrations'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -3324,6 +3329,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["mode","arc | ring","arc","Visual arrangement."],
       ["secondary","string","#ffb37a","Second effect colour (hex)."],
       ["ticks","number","72","Dial graduations."],

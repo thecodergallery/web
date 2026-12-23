@@ -255,7 +255,7 @@ export default function MorphingModalCards({
               <span className="block font-semibold text-[13px] leading-[2] ">
                 {card.label}
               </span>
-              <h2 id={id} style={{ fontSize: 32, lineHeight: 1.1, margin: '6px 0 12px' }}>
+              <h2 id={id} style={{ fontFamily: 'var(--cg-font-display, inherit)', fontSize: 32, lineHeight: 1.1, margin: '6px 0 12px' }}>
                 {card.title}
               </h2>
               <div style={{ lineHeight: 1.6, fontSize: 16 }}>{card.description}</div>
