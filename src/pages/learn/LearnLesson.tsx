@@ -13,7 +13,7 @@ function LessonNav({ course, current, done }: { course: CourseIndex; current: st
     <nav aria-label={`${course.title} lessons`} className="space-y-5 text-[14px]">
       {course.modules.map((m) => (
         <div key={m.id}>
-          <div className="meta mb-2">{m.title}</div>
+          <div className="mb-2 px-3 font-medium">{m.title}</div>
           <ul>
             {m.lessons.map((l) => {
               const active = l.slug === current;
@@ -22,7 +22,7 @@ function LessonNav({ course, current, done }: { course: CourseIndex; current: st
                   <Link
                     to={`/learn/${course.slug}/${l.slug}`}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-2.5 rounded px-2.5 py-1.5 transition ${active ? 'bg-[color:var(--h-sunk)] text-[color:var(--h-ink)]' : 'muted hover:text-[color:var(--h-ink)]'}`}
+                    className={`flex items-center gap-2.5 rounded-full px-3 py-1.5 transition ${active ? 'bg-[color:var(--h-sunk)] text-[color:var(--h-ink)]' : 'muted hover:text-[color:var(--h-ink)]'}`}
                   >
                     <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${done.includes(l.slug) ? 'bg-[color:var(--h-accent)]' : 'bg-[color:var(--h-line-2)]'}`} />
                     <span className="truncate">{l.title}</span>
@@ -70,7 +70,8 @@ export default function LearnLesson() {
   const ts = index.lang === 'ts';
 
   return (
-    <div className="container pb-16 pt-28 sm:pt-32">
+    <div className="container pg ls">
+      <div className="ls-bar" aria-hidden="true" />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <div ref={side} className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-8 pr-2">
@@ -91,13 +92,8 @@ export default function LearnLesson() {
             </div>
           </details>
 
-          <div className="rule flex items-center justify-between gap-4 pt-4">
-            <span className="meta">{meta.module}</span>
-            <span className="meta">
-              Lesson {String(pos + 1).padStart(2, '0')} / {all.length}
-            </span>
-          </div>
-          <h1 className="h-title mt-8">{meta.title}</h1>
+          <p className="muted text-[15px]">{meta.module}, lesson {pos + 1} of {all.length}</p>
+          <h1 className="hm-title ls-title mt-3">{meta.title}</h1>
 
           {!lesson ? (
             <div className="mt-10 space-y-3" aria-busy="true">
@@ -117,7 +113,7 @@ export default function LearnLesson() {
                     label="Example"
                     actions={
                       play && (
-                        <Link to={play} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#ECE8DF] px-3.5 text-[13px] font-medium text-[#121210] transition hover:bg-[#B3C7A6]">
+                        <Link to={play} className="ls-run">
                           <Play size={13} /> Open in playground
                         </Link>
                       )
@@ -126,8 +122,8 @@ export default function LearnLesson() {
                 </div>
               )}
               {lesson.output && (
-                <div className="mt-4 overflow-hidden rounded border border-line-subtle bg-code">
-                  <div className="border-b border-white/10 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-white/45">Output</div>
+                <div className="code-card mt-3">
+                  <div className="code-card-bar"><span>Output</span></div>
                   <pre className="code-block overflow-auto whitespace-pre-wrap p-5 !text-[#B3C7A6]">{lesson.output}</pre>
                 </div>
               )}
@@ -139,29 +135,28 @@ export default function LearnLesson() {
           <div className="rule-2 mt-14 flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
             <button
               onClick={() => setLessonDone(index.slug, meta.slug, !isDone)}
-              className={isDone ? 'btn-secondary' : 'btn-primary'}
+              className={isDone ? 'alt-action' : 'main-action'}
               aria-pressed={isDone}
             >
               <Check size={16} /> {isDone ? 'Completed' : 'Mark as complete'}
             </button>
             <div className="flex gap-2">
               {prev && (
-                <Link to={`/learn/${index.slug}/${prev.slug}`} className="btn-secondary" title={prev.title}>
+                <Link to={`/learn/${index.slug}/${prev.slug}`} className="alt-action" title={prev.title}>
                   <ArrowLeft size={16} /> Previous
-                </Link>
-              )}
-              {next ? (
-                <Link to={`/learn/${index.slug}/${next.slug}`} onClick={() => setLessonDone(index.slug, meta.slug, true)} className="btn-secondary" title={next.title}>
-                  Next <ArrowRight size={16} className="btn-arrow" />
-                </Link>
-              ) : (
-                <Link to="/learn" onClick={() => setLessonDone(index.slug, meta.slug, true)} className="btn-secondary">
-                  Finish course <ArrowRight size={16} />
                 </Link>
               )}
             </div>
           </div>
-          {next && <p className="meta mt-4 text-right">Next · {next.title}</p>}
+          <Link
+            to={next ? `/learn/${index.slug}/${next.slug}` : '/learn'}
+            onClick={() => setLessonDone(index.slug, meta.slug, true)}
+            className="ls-next"
+          >
+            <span>{next ? 'Next lesson' : 'Last lesson done'}</span>
+            <strong>{next ? next.title : 'Finish the course'}</strong>
+            <i aria-hidden="true"><ArrowRight size={22} /></i>
+          </Link>
         </article>
       </div>
     </div>

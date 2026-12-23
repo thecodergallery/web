@@ -1,0 +1,324 @@
+/* Shared by the site and the WordPress blog (wordpress/theme/theme.css): header, buttons, headings, entrances, footer.
+   Tokens are in index.css. */
+:root {
+  --nav-h: 68px;
+  --gutter: clamp(20px, 3.2vw, 56px);
+}
+.gallery-width {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* The library's work area runs edge to edge, so the header follows it there. */
+.cg-home:has(.lib-shell) .gallery-header .gallery-width {
+  max-width: none;
+  padding-inline: clamp(16px, 2vw, 28px);
+}
+.gallery-header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  border-bottom: 1px solid var(--h-line);
+  background: color-mix(in srgb, var(--h-bg) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+.gallery-nav,
+.gallery-links,
+.gallery-links a,
+.nav-tools,
+.find-trigger,
+.mobile-links a {
+  display: flex;
+  align-items: center;
+}
+.gallery-nav {
+  height: var(--nav-h);
+  justify-content: space-between;
+  gap: 20px;
+}
+.gallery-links {
+  position: relative;
+  gap: 2px;
+  margin-right: auto;
+  margin-left: clamp(8px, 2vw, 36px);
+}
+/* One highlight that slides between links; SiteNav sets --x and --w. */
+.gallery-links::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: var(--w, 0);
+  height: 36px;
+  border-radius: var(--r-pill);
+  background: var(--h-sunk);
+  transform: translateX(var(--x, 0));
+  opacity: var(--on, 0);
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.2s;
+}
+.gallery-links a {
+  position: relative;
+  height: 36px;
+  padding-inline: 14px;
+}
+.gallery-links a,
+.mobile-links a {
+  color: var(--h-muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  gap: 3px;
+  transition: color 0.2s;
+}
+.gallery-links a:hover,
+.mobile-links a:hover,
+.gallery-nav a[aria-current] {
+  color: var(--h-ink);
+}
+.nav-tools {
+  gap: 12px;
+}
+.nav-icon,
+.find-trigger {
+  color: var(--h-ink);
+  justify-content: center;
+  height: 36px;
+  border-radius: 9px;
+  transition: background 0.2s;
+}
+.nav-icon {
+  display: grid;
+  width: 36px;
+  place-items: center;
+}
+.nav-menu,
+.mobile-links {
+  display: none;
+}
+.find-trigger {
+  border: 1px solid var(--h-line);
+  background: var(--h-surface);
+  padding: 0 8px 0 11px;
+  font-size: 13px;
+  color: var(--h-muted);
+  gap: 8px;
+}
+.find-trigger kbd {
+  margin-left: 32px;
+  font-size: 11px;
+  border: 1px solid var(--h-line);
+  background: var(--h-bg);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: inherit;
+}
+.nav-tools .nav-star {
+  border: 0;
+  color: var(--h-ink);
+  padding: 0 9px;
+  border-radius: 9px;
+}
+.nav-tools .nav-star > span:first-of-type {
+  display: none;
+}
+.nav-tools .nav-star > span:last-of-type > span {
+  display: none;
+}
+.nav-icon:hover,
+.find-trigger:hover {
+  background: var(--h-sunk);
+}
+.quick-search {
+  width: min(92vw, 540px);
+  margin: 14vh auto auto;
+  border-radius: 16px;
+  color: var(--h-ink);
+  background: var(--h-bg);
+  border: 1px solid var(--h-line);
+  box-shadow: 0 24px 96px #12173426;
+  max-height: 75dvh;
+}
+.quick-search::backdrop {
+  background: #0e142942;
+  backdrop-filter: blur(5px);
+}
+.quick-search a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.quick-search a:hover,
+.quick-search a:focus-visible {
+  background: var(--h-sunk);
+}
+body:has(.quick-search[open]) {
+  overflow: hidden;
+}
+@media (max-width: 1160px) {
+  .gallery-links {
+    margin-left: 0;
+  }
+  .gallery-links a {
+    padding-inline: 10px;
+  }
+  .find-trigger kbd {
+    margin-left: 12px;
+  }
+  .nav-tools {
+    gap: 5px;
+  }
+}
+@media (max-width: 1000px) {
+  .find-trigger {
+    padding: 0;
+    width: 36px;
+    background: none;
+    border: 0;
+    color: var(--h-ink);
+  }
+  .find-trigger span,
+  .find-trigger kbd,
+  .nav-tools .nav-star > span:last-of-type {
+    display: none;
+  }
+}
+@media (max-width: 870px) {
+  :root {
+    --nav-h: 60px;
+  }
+  .gallery-nav {
+    gap: 5px;
+  }
+  .gallery-links {
+    display: none;
+  }
+  .nav-menu {
+    display: grid;
+  }
+  .mobile-links:not([hidden]) {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--h-bg);
+    padding: 16px 5vw 24px;
+    border-block: 1px solid var(--h-line);
+    box-shadow: 0 28px 36px #060b2110;
+    max-height: 80dvh;
+    overflow: auto;
+  }
+  .mobile-links a {
+    font-size: 17px;
+    padding: 10px 0;
+  }
+}
+@media (max-width: 600px) {
+  .nav-tools {
+    gap: 0;
+  }
+  .gallery-nav > a {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .gallery-nav > a svg {
+    width: 27px;
+  }
+  .nav-tools .nav-star {
+    display: none;
+  }
+}
+
+.main-action,
+.alt-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  white-space: nowrap;
+  border: 1px solid var(--h-line-2);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-radius: var(--r-pill);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.4s var(--ease);
+}
+.main-action {
+  background: var(--h-btn);
+  color: var(--h-btn-fg);
+  border-color: transparent;
+  gap: 15px;
+}
+.main-action:hover {
+  background: var(--h-blue);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.cg-home :is(.main-action, .alt-action):active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+.alt-action:hover {
+  background: var(--h-sunk);
+  transform: translateY(-2px);
+}
+
+/* Headings and entrances */
+.hm-display { font-size: var(--t-display); font-weight: 600; letter-spacing: -.055em; line-height: .98; }
+.hm-title { font-size: var(--t-title); font-weight: 600; letter-spacing: -.045em; line-height: 1.04; max-width: 19ch; text-wrap: balance; }
+.hm-title .hm-quiet { display: block; }
+.hm-quiet { color: var(--h-dim); }
+.hm-lead { font-size: var(--t-lead); line-height: 1.55; color: var(--h-muted); max-width: 46ch; letter-spacing: -.012em; }
+.hm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: clamp(32px, 4vw, 60px); }
+.hm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hm-arrow { transition: translate .3s var(--ease); }
+a:hover > .hm-arrow { translate: 4px 0; }
+.hm-round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-pill); border: 1px solid var(--h-line-2); color: var(--h-ink); transition: background-color .2s, color .2s, scale .2s var(--ease); }
+.hm-round:hover { background: var(--h-ink); color: var(--h-bg); }
+.hm-round:active { scale: .9; }
+
+/* Entrances. Hidden only when scripts run (html.js), so the page reads without them. */
+.hm-mask { display: block; overflow: hidden; padding: .06em .06em .16em; margin: -.06em -.06em -.16em; }
+.hm-mask > span { display: inline-block; }
+.hm-hero .hm-mask > span { animation: hm-line 1s var(--ease) both; }
+.hm-hero .hm-mask:nth-child(2) > span { animation-delay: .11s; }
+@keyframes hm-line { from { transform: translateY(108%); } }
+.hm-rise { animation: hm-rise .9s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes hm-rise { from { opacity: 0; transform: translateY(22px); } }
+.js .hm-reveal:not([data-in]), .js section.gallery-width:not([data-in]) > .hm-reveal-child, .js .hm-end:not([data-in]) .hm-reveal-child { opacity: 0; transform: translateY(28px); }
+.hm-reveal, .hm-reveal-child { transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.hm-end .hm-mask > span { transition: transform 1s var(--ease); }
+.hm-end .hm-mask:nth-child(2) > span { transition-delay: .1s; }
+.js .hm-end:not([data-in]) .hm-mask > span { transform: translateY(108%); }
+
+/* The one glow. Used three times: hero, AI scene, ending. */
+.hm-glow { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, var(--tone, var(--h-blue)), transparent); opacity: var(--glow); }
+
+
+/* Footer wordmark: each letter lifts and fills as you pass over it. */
+.foot-word {
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--gutter);
+  font-size: min(15.6vw, 232px);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  user-select: none;
+}
+.foot-word span {
+  color: var(--h-sunk);
+  transition: color 0.9s, transform 0.9s var(--ease);
+}
+.foot-word span:hover {
+  color: var(--h-blue);
+  transform: translateY(-6%);
+  transition-duration: 0.08s, 0.3s;
+}

@@ -1,36 +1,6 @@
 /* Homepage. Shared tokens (type, colour, radius, easing) are in src/index.css under .cg-home. */
 .hm { padding-top: var(--nav-h); overflow: clip; }
 .hm-section { padding-block: clamp(72px, 10vw, 152px); }
-.hm-display { font-size: var(--t-display); font-weight: 600; letter-spacing: -.055em; line-height: .98; }
-.hm-title { font-size: var(--t-title); font-weight: 600; letter-spacing: -.045em; line-height: 1.04; max-width: 19ch; text-wrap: balance; }
-.hm-title .hm-quiet { display: block; }
-.hm-quiet { color: var(--h-dim); }
-.hm-lead { font-size: var(--t-lead); line-height: 1.55; color: var(--h-muted); max-width: 46ch; letter-spacing: -.012em; }
-.hm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: clamp(32px, 4vw, 60px); }
-.hm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.hm-arrow { transition: translate .3s var(--ease); }
-a:hover > .hm-arrow { translate: 4px 0; }
-.hm-round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-pill); border: 1px solid var(--h-line-2); color: var(--h-ink); transition: background-color .2s, color .2s, scale .2s var(--ease); }
-.hm-round:hover { background: var(--h-ink); color: var(--h-bg); }
-.hm-round:active { scale: .9; }
-
-/* Entrances. Hidden only when scripts run (html.js), so the page reads without them. */
-.hm-mask { display: block; overflow: hidden; padding: .06em .06em .16em; margin: -.06em -.06em -.16em; }
-.hm-mask > span { display: inline-block; }
-.hm-hero .hm-mask > span { animation: hm-line 1s var(--ease) both; }
-.hm-hero .hm-mask:nth-child(2) > span { animation-delay: .11s; }
-@keyframes hm-line { from { transform: translateY(108%); } }
-.hm-rise { animation: hm-rise .9s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
-@keyframes hm-rise { from { opacity: 0; transform: translateY(22px); } }
-.js .hm-reveal:not([data-in]), .js section.gallery-width:not([data-in]) > .hm-reveal-child, .js .hm-end:not([data-in]) .hm-reveal-child { opacity: 0; transform: translateY(28px); }
-.hm-reveal, .hm-reveal-child { transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.hm-end .hm-mask > span { transition: transform 1s var(--ease); }
-.hm-end .hm-mask:nth-child(2) > span { transition-delay: .1s; }
-.js .hm-end:not([data-in]) .hm-mask > span { transform: translateY(108%); }
-
-/* The one glow. Used three times: hero, AI scene, ending. */
-.hm-glow { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, var(--tone, var(--h-blue)), transparent); opacity: var(--glow); }
-
 /* Hero */
 .hm-hero { position: relative; isolation: isolate; --mx: 0; --my: 0; }
 .hm-hero-glow { z-index: -1; width: min(92vw, 1180px); aspect-ratio: 1; right: -14%; top: 50%; translate: calc(var(--mx) * 24px) calc(-50% + var(--my) * 18px); }

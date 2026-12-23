@@ -7,7 +7,7 @@
   :root {
     --background: 0 0% 100%; --foreground: 0 0% 4%; --card: 0 0% 98%; --raised: 0 0% 95%; --overlay: 0 0% 91%;
     --fg-2: 0 0% 34%; --fg-3: 0 0% 50%;
-    --brand: 228 100% 55%; --brand-2: 4 100% 64%; --grad-from: 252 100% 62%; --grad-to: 252 100% 62%; --brand-tint: 252 100% 96%;
+    --brand: 228 100% 55%; --brand-2: 4 100% 64%; --grad-from: 228 100% 55%; --grad-to: 228 100% 55%; --brand-tint: 227 100% 95%;
     --primary-foreground: 0 0% 100%;
     --success: 158 64% 40%; --danger: 4 80% 55%;
     --border: 0 0% 4% / 0.09; --line-subtle: 0 0% 4% / 0.09; --line-strong: 0 0% 4% / 0.18;
@@ -22,7 +22,7 @@
   .dark {
     --background: 240 11% 3.5%; --foreground: 0 0% 98%; --card: 0 0% 5%; --raised: 0 0% 9%; --overlay: 0 0% 12%;
     --fg-2: 0 0% 64%; --fg-3: 0 0% 44%;
-    --brand: 250 100% 75%; --brand-2: 4 100% 68%; --grad-from: 250 100% 75%; --grad-to: 250 100% 75%; --brand-tint: 250 30% 12%;
+    --brand: 228 100% 70%; --brand-2: 4 100% 68%; --grad-from: 228 100% 70%; --grad-to: 228 100% 70%; --brand-tint: 229 56% 18%;
     --primary-foreground: 0 0% 4%;
     --success: 158 64% 52%; --danger: 4 100% 68%;
     --border: 0 0% 100% / 0.08; --line-subtle: 0 0% 100% / 0.08; --line-strong: 0 0% 100% / 0.15;
@@ -238,4 +238,5 @@
 @media (prefers-reduced-motion: reduce) { .cg-home .tile, .cg-home .tile-go { transition: none; } }
 
 /* Every page shares one width and one pair of edges with the header and footer. */
-.cg-home .container { max-width: 1440px; padding-inline: var(--gutter); }
+:where(.cg-home) .container { max-width: 1440px; padding-inline: var(--gutter); }
+:where(.cg-home) .container.is-narrow { max-width: 640px; }

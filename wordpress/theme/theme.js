@@ -10,11 +10,28 @@ var menuBtn = document.querySelector('[data-menu-toggle]');
 var menu = document.getElementById('cg-menu');
 if (menuBtn && menu) {
   menuBtn.addEventListener('click', function () {
-    var open = menu.classList.toggle('hidden') === false;
+    menu.hidden = !menu.hidden;
+    var open = !menu.hidden;
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
 }
+
+// One highlight that slides between the menu links (as in SiteNav.tsx).
+document.querySelectorAll('[data-slide]').forEach(function (box) {
+  var move = function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    box.style.setProperty('--x', a.offsetLeft + 'px');
+    box.style.setProperty('--w', a.offsetWidth + 'px');
+    box.style.setProperty('--on', '1');
+  };
+  var rest = function () { box.style.setProperty('--on', '0'); };
+  box.addEventListener('pointerover', move);
+  box.addEventListener('focusin', move);
+  box.addEventListener('pointerleave', rest);
+  box.addEventListener('focusout', rest);
+});
 
 // GitHub stars pill (same cache key as the main site).
 (function () {

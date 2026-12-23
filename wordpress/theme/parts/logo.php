@@ -1,4 +1,4 @@
-<a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight" aria-label="CoderGallery home">
-  <svg viewBox="0 0 32 32" class="h-7 w-7" aria-hidden="true"><path d="M16 2.5 28 9.25v13.5L16 29.5 4 22.75V9.25Z" fill="hsl(var(--foreground))"/><path d="m11 12 4 4-4 4M17 20.5h5" fill="none" stroke="hsl(var(--background))" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span class="text-[17px]">CoderGallery</span>
+<a href="/" class="inline-flex items-center gap-2 text-[21px] font-bold tracking-[-.055em]" aria-label="CoderGallery home">
+  <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true" fill="var(--h-accent)"><path d="M1 10 18 1l17 9-17 9zM1 18l5.5-3L18 21l11.5-6 5.5 3-17 9zM1 26l5.5-3L18 29l11.5-6 5.5 3-17 9z"/></svg>
+  CoderGallery
 </a>

@@ -121,62 +121,60 @@ export default function Playground() {
   const color = (level: string) => (level === 'error' ? 'text-[#D98E6E]' : level === 'warn' ? 'text-[#E3C98A]' : 'text-code-foreground');
 
   return (
-    <div className="container pb-16 pt-32 sm:pt-40">
+    <div className="container pg pg-tight">
       <PageHeader
-        eyebrow="The studio"
-        aside="JavaScript · React · TypeScript"
-        title={<>Write. Run. <em>See it.</em></>}
+        title="Write. Run."
+        quiet="See it."
         lede="JavaScript, React and TypeScript right in your browser. Nothing to install, no account needed. Your code is saved on this device."
       />
 
-      <div className="rule-2 mt-14 flex flex-wrap items-center justify-between gap-3 pt-6">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Language">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+        <div className="hm-seg" role="tablist" aria-label="Language" style={{ ['--n' as string]: Object.keys(LABEL).length, ['--at' as string]: Object.keys(LABEL).indexOf(lang) }}>
           {(Object.keys(LABEL) as Lang[]).map((l) => (
             <button
               key={l}
               role="tab"
               aria-selected={lang === l}
               onClick={() => switchLang(l)}
-              className="tab-h"
             >
               {LABEL[l]}
             </button>
           ))}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => setCode(TEMPLATES[lang])} className="btn-secondary !min-h-[38px] !px-3.5 !py-1.5 !text-[13.5px]">
+          <button onClick={() => setCode(TEMPLATES[lang])} className="alt-action is-small">
             <RotateCcw size={15} /> Reset
           </button>
-          <button onClick={share} className="btn-secondary !min-h-[38px] !px-3.5 !py-1.5 !text-[13.5px]">
+          <button onClick={share} className="alt-action is-small">
             <Link2 size={15} /> {copied ? 'Link copied' : 'Share'}
           </button>
-          <button onClick={run} className="btn-primary !min-h-[38px] !px-4 !py-1.5 !text-[13.5px]">
+          <button onClick={run} className="main-action is-small">
             <Play size={15} /> Run
           </button>
         </div>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <div className="frame !p-2">
-        <div className="h-[460px] overflow-hidden rounded-sm bg-code lg:h-[560px]">
+        <div className="pl-pane">
+        <div className="h-[460px] overflow-hidden bg-code lg:h-[560px]">
           <Suspense fallback={<div className="h-full animate-pulse bg-code" />}>
             {mounted && <Editor key={lang} value={code} language={lang} onChange={setCode} onRun={run} />}
           </Suspense>
         </div>
         </div>
-        <div className="frame !p-2">
-        <div className="flex h-[460px] flex-col overflow-hidden rounded-sm bg-code lg:h-[560px]">
+        <div className="pl-pane">
+        <div className="flex h-[460px] flex-col overflow-hidden bg-code lg:h-[560px]">
           <iframe
             key={frameKey}
             ref={frame}
             title="Playground output"
             src="/sandbox/frame.html"
             sandbox="allow-scripts"
-            className={lang === 'react' ? 'min-h-0 flex-1 border-b border-white/10 bg-[#121210]' : 'hidden'}
+            className={lang === 'react' ? 'min-h-0 flex-1 border-b border-white/10 bg-[#0a0a0c]' : 'hidden'}
           />
           <div className={`${lang === 'react' ? 'h-40' : 'flex-1'} overflow-auto`}>
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-white/50">Console</span>
+              <span className="text-[13px] text-white/60">Console</span>
               <button onClick={() => setLines([])} className="text-white/50 hover:text-white" aria-label="Clear console">
                 <Trash2 size={14} />
               </button>
@@ -193,7 +191,7 @@ export default function Playground() {
         </div>
         </div>
       </div>
-      <p className="meta mt-4">Tip: Ctrl/Cmd + Enter runs your code. In React mode you can import from "react".</p>
+      <p className="muted mt-4 text-sm">Ctrl/Cmd + Enter runs your code. In React mode you can import from "react".</p>
     </div>
   );
 }

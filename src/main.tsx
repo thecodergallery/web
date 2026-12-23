@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { loadCourse } from '@/lib/learn';
 import './index.css';
+import './system.css';
+import './pages/inner.css';
 import './gallery.css';
 
 const root = document.getElementById('root')!;
