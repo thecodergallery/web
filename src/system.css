@@ -287,8 +287,6 @@ a:hover > .hm-arrow { translate: 4px 0; }
 /* Entrances. Hidden only when scripts run (html.js), so the page reads without them. */
 .hm-mask { display: block; overflow: hidden; padding: .06em .06em .16em; margin: -.06em -.06em -.16em; }
 .hm-mask > span { display: inline-block; }
-.hm-hero .hm-mask > span { animation: hm-line 1s var(--ease) both; }
-.hm-hero .hm-mask:nth-child(2) > span { animation-delay: .11s; }
 @keyframes hm-line { from { transform: translateY(108%); } }
 .hm-rise { animation: hm-rise .9s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
 @keyframes hm-rise { from { opacity: 0; transform: translateY(22px); } }
