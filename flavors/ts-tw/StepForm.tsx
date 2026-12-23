@@ -205,6 +205,8 @@ export interface StepFormProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -345,6 +347,7 @@ export default function StepForm({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }: StepFormProps) {
   const uid = useId();
@@ -583,7 +586,7 @@ export default function StepForm({
   };
 
   return (
-    <div data-mech="step-form" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div id={anchor} data-mech="step-form" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       {title && (
         <div className={C.top}>
           <h2 className={C.title}>{title}</h2>

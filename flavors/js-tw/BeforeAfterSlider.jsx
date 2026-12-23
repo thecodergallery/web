@@ -160,6 +160,7 @@ function NewPage() {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function BeforeAfterSlider({
   eyebrow = 'Before and after',
   title = 'Same business. A new first impression.',
@@ -173,6 +174,7 @@ export default function BeforeAfterSlider({
   changes = ['Online booking in two taps', 'Loads in 1.4s instead of 6.8s', 'Reviews and prices up front'],
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const frame = useRef(null);
@@ -247,6 +249,7 @@ export default function BeforeAfterSlider({
 
   return (
     <section
+      id={id}
       data-mech="before-after-slider"
       data-before-after=""
       className={`[container-type:inline-size] bg-[var(--ba-bg)] text-[color:var(--ba-fg)] ${className}`}
@@ -257,7 +260,7 @@ export default function BeforeAfterSlider({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header className="flex flex-col items-center gap-[18px] mb-[clamp(32px,5cqi,56px)] text-center">
           {eyebrow && (
             <span
@@ -272,7 +275,7 @@ export default function BeforeAfterSlider({
               fontFamily:
                 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
             }}
-            className="max-w-[14em] m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+            className="max-w-[14em] m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
           >
             {title}
           </h2>

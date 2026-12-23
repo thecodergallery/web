@@ -83,6 +83,7 @@ export default function ToastStack({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const controlled = toasts !== undefined;
@@ -347,7 +348,7 @@ export default function ToastStack({
   const showDemo = demo && !controlled;
 
   return (
-    <div
+    <div id={anchor}
       data-mech="toast-stack"
       className={'cg-tstack ' + className}
       data-theme={theme}

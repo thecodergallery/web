@@ -49,6 +49,8 @@ export interface TactileKeysProps {
   keyboard?: boolean;
   /** Called with the key's code or label on each press. */
   onPress?: ((key: string) => void) | null;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -62,6 +64,7 @@ export default function TactileKeys({
   sideColor = '',
   keyboard = true,
   onPress = null,
+  id,
   className = '',
 }: TactileKeysProps) {
   const list = keys.map(norm);
@@ -97,7 +100,7 @@ export default function TactileKeys({
   }, [keyboard]);
 
   return (
-    <div
+    <div id={id}
       className={`inline-flex flex-wrap gap-[var(--tk-gap)] pb-[var(--tk-depth)] ${className}`}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--tk-size': `${size}px`,

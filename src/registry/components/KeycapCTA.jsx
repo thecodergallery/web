@@ -10,6 +10,7 @@ const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$
  * Enter key lights up: press Enter to go. Sizes itself to its own width.
  * Dark or light theme, flat colours. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function KeycapCTA({
   eyebrow = 'Ready when you are',
   word = 'SHIP IT', // the keys; a space starts the accent word
@@ -19,6 +20,7 @@ export default function KeycapCTA({
   keyboard = true, // press along with the real keyboard while in view
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const chars = Array.from(String(word).toUpperCase());
@@ -111,7 +113,7 @@ export default function KeycapCTA({
   }, []);
 
   return (
-    <section
+    <section id={id}
       data-mech="keycap-cta"
       ref={rootRef}
       className={`keycap-cta ${className}`}

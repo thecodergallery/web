@@ -232,6 +232,7 @@ function sampleUpload(file, { onProgress, signal }) {
   });
 }
 
+/** @param {Record<string, any>} props */
 export default function UploadDropzone({
   radius = 16,
   zoneHeight = 200,
@@ -248,6 +249,7 @@ export default function UploadDropzone({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -472,6 +474,7 @@ export default function UploadDropzone({
 
   return (
     <div
+      id={anchor}
       data-mech="upload-dropzone"
       className={C.root + ' ' + className}
       data-theme={theme}

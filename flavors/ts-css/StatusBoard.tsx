@@ -71,6 +71,8 @@ export interface StatusBoardProps {
   accent?: string;
   /** @deprecated Has no effect: the board no longer draws a glow or scan lines. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -211,6 +213,7 @@ export default function StatusBoard({
   incidentLimit = 10,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: StatusBoardProps) {
   const uid = useId();
@@ -393,7 +396,7 @@ export default function StatusBoard({
   };
 
   return (
-    <section data-mech="status-board" className={'cg-stb ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section id={id} data-mech="status-board" className={'cg-stb ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className="cg-stb__head">
         <div className="cg-stb__kicker">
           <span className="cg-stb__eyebrow">Status</span>

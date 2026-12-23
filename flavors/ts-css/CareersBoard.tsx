@@ -56,6 +56,8 @@ export interface CareersBoardProps {
   accent?: string;
   /** @deprecated Has no effect: the board no longer draws a decorative background. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -189,6 +191,7 @@ export default function CareersBoard({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: CareersBoardProps) {
   const uid = useId();
@@ -268,7 +271,7 @@ export default function CareersBoard({
   const groups = teamList.map((t) => ({ team: t, list: matches.filter((r) => r.team === t.name) })).filter((g) => g.list.length > 0);
 
   return (
-    <section data-mech="careers-board" className={'cg-crb ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section id={anchor} data-mech="careers-board" className={'cg-crb ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <header className="cg-crb__head">
         <div className="cg-crb__intro">
           <div className="cg-crb__kicker">

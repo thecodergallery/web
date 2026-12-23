@@ -39,6 +39,7 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 const KEYFRAMES = `@keyframes shiny-text-sweep{from{background-position:100% 0}to{background-position:0% 0}}
 @media (prefers-reduced-motion:reduce){[data-shiny-text]{animation:none!important}}`;
 
+/** @param {Record<string, any>} props */
 export default function ShinyText({
   text = 'Shiny text',
   speed = 3,

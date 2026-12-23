@@ -71,6 +71,8 @@ export interface KeycapCTAProps {
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -83,6 +85,7 @@ export default function KeycapCTA({
   keyboard = true, // press along with the real keyboard while in view
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: KeycapCTAProps) {
   const chars = Array.from(String(word).toUpperCase());
@@ -176,14 +179,14 @@ export default function KeycapCTA({
   }, []);
 
   return (
-    <section data-mech="keycap-cta"
+    <section id={id} data-mech="keycap-cta"
       ref={rootRef}
       data-keycap-cta="" className={`bg-[var(--kc-bg)] text-[color:var(--kc-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--kc-accent': `var(--cg-accent, ${accent})`, '--kc-units': units } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div data-kc-inner className="mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(72px,11cqi,140px)] text-center">
+      <div data-kc-inner className="mx-auto flex max-w-[var(--cg-section-max,1240px)] flex-col items-center px-5 py-[clamp(72px,11cqi,140px)] text-center">
         {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[13px] text-[color:var(--kc-muted)]">{eyebrow}</span>}
         <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-8 flex gap-[calc(var(--kc-size)*0.16)] pb-[var(--kc-depth)] text-[calc(var(--kc-size)*0.42)] font-semibold leading-none">
           <span className="sr-only">{word}</span>

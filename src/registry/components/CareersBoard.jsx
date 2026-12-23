@@ -242,6 +242,7 @@ export default function CareersBoard({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -330,7 +331,7 @@ export default function CareersBoard({
     .filter((g) => g.list.length > 0);
 
   return (
-    <section
+    <section id={anchor}
       data-mech="careers-board"
       className={'cg-crb ' + className}
       data-theme={theme}

@@ -19,6 +19,8 @@ export interface DrumStripProps {
   autoPlay?: boolean;
   interval?: number;
   items?: PrintItem[];
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const collection: PrintItem[] = [
@@ -72,6 +74,7 @@ export default function DrumStrip({
   autoPlay = false,
   interval = 4,
   items = collection,
+  id,
   className = '',
 }: DrumStripProps) {
   const [index, set] = useState(4);
@@ -175,7 +178,7 @@ export default function DrumStrip({
   }, [speed, step]);
   if (!count) return null;
   return (
-    <section data-mech="drum-strip"
+    <section id={id} data-mech="drum-strip"
       ref={root}
       className={'drum-strip ' + className}
       data-theme={theme}

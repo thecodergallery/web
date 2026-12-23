@@ -5,10 +5,12 @@ import './SpotlightCard.css';
  * SpotlightCard — a card with a soft glow that follows the cursor,
  * plus a matching border highlight. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function SpotlightCard({
   children,
   spotlightColor = 'rgba(255, 90, 31, 0.22)',
   size = 380, // glow diameter in px
+  id,
   className = '',
   style = {},
   ...rest
@@ -24,7 +26,7 @@ export default function SpotlightCard({
   };
 
   return (
-    <div
+    <div id={id}
       data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}

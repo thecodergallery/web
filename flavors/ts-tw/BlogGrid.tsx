@@ -140,7 +140,7 @@ const STYLES = `[data-blog-grid]{--bl-bg:var(--cg-bg, #0b0b0c);--bl-fg:var(--cg-
 @container (min-width:640px){[data-bl-list]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (min-width:900px){[data-bl-feature]{grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr)}[data-bl-list]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){[data-bl-feature],[data-bl-item]{animation:none}[data-bl-art],[data-bl-image],[data-bl-card-title]{transition:none}}
-[data-blog-grid] h2, [data-blog-grid] h3 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 500; line-height: 1.05;}
+[data-blog-grid] h2, [data-blog-grid] h3 {font-family: Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif; font-weight: 600; line-height: 1.05;}
 [data-blog-grid] h2 {letter-spacing: -.055em;}`;
 
 export interface Post {
@@ -183,6 +183,8 @@ export interface BlogGridProps {
   /** Accent colour for the pills and links. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -264,6 +266,7 @@ export default function BlogGrid({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: BlogGridProps) {
   const cats = Array.from(new Set(posts.map((p) => p.category).filter((c): c is string => Boolean(c))));
@@ -286,18 +289,18 @@ export default function BlogGrid({
   );
 
   return (
-    <section data-mech="blog-grid"
+    <section id={id} data-mech="blog-grid"
       data-blog-grid=""
       className={`[container-type:inline-size] bg-[var(--bl-bg)] text-[color:var(--bl-fg)] ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header className="flex flex-wrap items-end justify-between gap-[20px] mb-[28px]">
           <div>
             {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--bl-muted)]">{eyebrow}</span>}
-            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[12em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[12em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
             {text && <p className="max-w-[28em] m-[16px_0_0] text-[color:var(--bl-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {allLabel && (

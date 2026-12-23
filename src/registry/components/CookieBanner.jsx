@@ -12,6 +12,7 @@ import './CookieBanner.css';
 const COOKIE =
   'M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3.5-3A3 3 0 0 1 14 5.5 3 3 0 0 1 12 3z M8.5 10.5v.01 M11 15v.01 M15.5 14.5v.01 M7.5 15.5v.01';
 
+/** @param {Record<string, any>} props */
 export default function CookieBanner({
   title = 'We use cookies',
   text = 'Some keep this site working. Others help us see what people use, so we can make it better. You choose which ones we use.',
@@ -40,6 +41,7 @@ export default function CookieBanner({
   onConsent,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -83,7 +85,7 @@ export default function CookieBanner({
   const all = (on) => Object.fromEntries(categories.map((c) => [c.key, on || !!c.required]));
 
   return (
-    <div
+    <div id={anchor}
       data-mech="cookie-banner"
       className={`cookie-banner ${className}`}
       data-theme={theme}

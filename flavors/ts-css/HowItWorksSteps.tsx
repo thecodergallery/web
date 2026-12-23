@@ -33,6 +33,8 @@ export interface HowItWorksStepsProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the line, numbers and button. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -62,6 +64,7 @@ export default function HowItWorksSteps({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: HowItWorksStepsProps) {
   const listRef = useRef<HTMLOListElement>(null);
@@ -100,7 +103,7 @@ export default function HowItWorksSteps({
   }, [scrollContainer, steps.length]);
 
   return (
-    <section data-mech="how-it-works-steps" className={`how-it-works ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--hw-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="how-it-works-steps" className={`how-it-works ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--hw-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="how-it-works__inner">
         <header className="how-it-works__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="how-it-works__eyebrow">{eyebrow}</span>}

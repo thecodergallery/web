@@ -47,6 +47,7 @@ function MechDrum({ text }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function ScrollTimeline({
   eyebrow = 'Roadmap',
   title = 'From first idea to a product people love.',
@@ -87,6 +88,7 @@ export default function ScrollTimeline({
   showDetails = true,
   reverse = false,
   showProgress = true,
+  id,
   className = '',
 }) {
   if (reverse) entries = [...entries].reverse();
@@ -127,7 +129,7 @@ export default function ScrollTimeline({
     };
   }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
   return (
-    <section
+    <section id={id}
       data-mech="scroll-timeline"
       className={`scroll-timeline ${className}`}
       data-theme={theme}

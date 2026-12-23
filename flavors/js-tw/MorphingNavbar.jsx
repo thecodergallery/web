@@ -113,6 +113,7 @@ const STYLES = `[data-morphing-navbar]{--mn-bg:var(--cg-bg, #0b0b0c);--mn-fg:var
  * flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function MorphingNavbar({
   logo = undefined,
   transparentAtTop = false,
@@ -150,6 +151,7 @@ export default function MorphingNavbar({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const rootRef = useRef(null);
@@ -216,6 +218,7 @@ export default function MorphingNavbar({
 
   return (
     <header
+      id={id}
       data-mech="morphing-navbar"
       ref={rootRef}
       data-morphing-navbar=""

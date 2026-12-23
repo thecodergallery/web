@@ -107,14 +107,14 @@ const styles = `.faq-stack {
 }
 .faq-stack__inner,
 .faq-stack .fs-desk {
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: auto;
-  padding: clamp(20px, 4cqw, 60px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 .faq-stack h2 {
   font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
-  font-weight: 650;
-  font-size: clamp(32px, 5.2cqw, 68px);
+  font-weight: 600;
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   letter-spacing: -0.058em;
   line-height: 1.02;
   max-width: 22ch;
@@ -248,6 +248,7 @@ const styles = `.faq-stack {
 `;
 
 // A reference drawer of staggered catalogue slips.
+/** @param {Record<string, any>} props */
 export default function FAQStack({
   eyebrow = 'The Bindery',
   title = 'Ask the bindery.',
@@ -294,6 +295,7 @@ export default function FAQStack({
   showContact = true,
   showIndex = true,
   limit = undefined,
+  id: anchor,
   className = '',
 }) {
   if (limit !== undefined) items = items.slice(0, Math.max(1, limit));
@@ -307,6 +309,7 @@ export default function FAQStack({
   const [open, setOpen] = useState(defaultOpen >= 0 && defaultOpen < items.length ? [defaultOpen] : []);
   return (
     <section
+      id={anchor}
       data-mech="faq-stack"
       className={`faq-stack ${className}`}
       data-theme={theme}

@@ -303,6 +303,7 @@ export default function EventSchedule({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -624,7 +625,7 @@ export default function EventSchedule({
   };
 
   return (
-    <section
+    <section id={anchor}
       data-mech="event-schedule"
       className={'cg-evs ' + className}
       data-theme={theme}

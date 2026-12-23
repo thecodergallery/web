@@ -120,6 +120,7 @@ export default function UploadDropzone({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -343,7 +344,7 @@ export default function UploadDropzone({
             : (it.error ?? 'Failed');
 
   return (
-    <div
+    <div id={anchor}
       data-mech="upload-dropzone"
       className={'cg-drop ' + className}
       data-theme={theme}

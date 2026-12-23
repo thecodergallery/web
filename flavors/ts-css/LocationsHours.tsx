@@ -45,6 +45,8 @@ export interface LocationsHoursProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the pin, today's row and the button. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -127,6 +129,7 @@ export default function LocationsHours({
   twelveHour = false,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: LocationsHoursProps) {
   const id = useId();
@@ -153,7 +156,7 @@ export default function LocationsHours({
   const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
 
   return (
-    <section data-mech="locations-hours" className={`locations-hours ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={anchor} data-mech="locations-hours" className={`locations-hours ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="locations-hours__inner">
         <header className="locations-hours__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="locations-hours__eyebrow">{eyebrow}</span>}

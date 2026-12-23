@@ -305,6 +305,7 @@ export default function CodeTabs({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -437,7 +438,7 @@ export default function CodeTabs({
   const keys = mac ? '⌘C' : 'Ctrl+C';
 
   return (
-    <div
+    <div id={id}
       data-mech="code-tabs"
       className={'cg-ctabs ' + className}
       data-theme={theme}

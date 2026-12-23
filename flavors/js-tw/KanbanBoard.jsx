@@ -179,6 +179,7 @@ const Grip = () => (
   </svg>
 );
 
+/** @param {Record<string, any>} props */
 export default function KanbanBoard({
   radius = 16,
   showNotes = true,
@@ -192,6 +193,7 @@ export default function KanbanBoard({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -592,6 +594,7 @@ export default function KanbanBoard({
 
   return (
     <div
+      id={anchor}
       data-mech="kanban-board"
       ref={rootRef}
       className={C.root + ' ' + className}

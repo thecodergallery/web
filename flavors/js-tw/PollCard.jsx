@@ -341,6 +341,7 @@ const tick = (
   </svg>
 );
 
+/** @param {Record<string, any>} props */
 export default function PollCard({
   question,
   options,
@@ -359,6 +360,7 @@ export default function PollCard({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -465,7 +467,7 @@ export default function PollCard({
   const pill = note ?? (sample ? 'Sample data' : '');
 
   return (
-    <div data-mech="poll-card" className={C.root + ' ' + className} data-theme={theme} style={vars}>
+    <div id={anchor} data-mech="poll-card" className={C.root + ' ' + className} data-theme={theme} style={vars}>
       <section className={C.card} aria-labelledby={qid} aria-busy={busy || undefined} data-decoration={decoration}>
         <div className={C.top}>
           <span className={C.icon}>{ballot}</span>

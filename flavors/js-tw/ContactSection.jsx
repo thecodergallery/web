@@ -132,6 +132,7 @@ const STYLES = `[data-contact-section]{--cs-bg:var(--cg-bg, #0b0b0c);--cs-fg:var
 
 const EMPTY = { name: '', email: '', message: '' };
 
+/** @param {Record<string, any>} props */
 export default function ContactSection({
   eyebrow = 'Contact',
   title = "Let's build something good.",
@@ -150,6 +151,7 @@ export default function ContactSection({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -179,6 +181,7 @@ export default function ContactSection({
 
   return (
     <section
+      id={anchor}
       data-mech="contact-section"
       data-contact-section=""
       className={`[container-type:inline-size] bg-[var(--cs-bg)] text-[color:var(--cs-fg)] ${className}`}
@@ -192,7 +195,7 @@ export default function ContactSection({
       <style>{STYLES}</style>
       <div
         data-cs-inner=""
-        className="grid gap-[clamp(40px,6cqi,72px)] max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]"
+        className="grid gap-[clamp(40px,6cqi,72px)] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]"
       >
         <div>
           {eyebrow && (
@@ -208,7 +211,7 @@ export default function ContactSection({
               fontFamily:
                 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
             }}
-            className="max-w-[10em] m-[18px_0_0] [font-size:clamp(2.2rem,5.6cqi,4rem)] font-semibold leading-none tracking-[-0.04em]"
+            className="max-w-[10em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
           >
             {title}
           </h2>

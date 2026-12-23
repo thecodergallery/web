@@ -96,6 +96,8 @@ export interface HorizontalShowcaseProps {
   response?: number;
   glow?: number;
   grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -144,6 +146,7 @@ export default function HorizontalShowcase({
   response = 1,
   glow = 0.6,
   grain = 0.25,
+  id,
   className = '',
 }: HorizontalShowcaseProps) {
   const uid = useId();
@@ -373,7 +376,7 @@ export default function HorizontalShowcase({
   );
 
   return (
-    <section data-mech="horizontal-showcase" data-format={mode}
+    <section id={id} data-mech="horizontal-showcase" data-format={mode}
       ref={rootRef}
       className={'cg-hs ' + className}
       data-theme={theme}

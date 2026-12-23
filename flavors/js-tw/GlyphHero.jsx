@@ -83,6 +83,7 @@ const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #0b0b0c);--gh-fg:var(--cg
  * light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function GlyphHero({
   eyebrow = 'Private beta',
   title = 'Software that feels alive.',
@@ -99,6 +100,7 @@ export default function GlyphHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -352,6 +354,7 @@ export default function GlyphHero({
 
   return (
     <section
+      id={id}
       data-mech="glyph-hero"
       ref={wrapRef}
       data-glyph-hero=""

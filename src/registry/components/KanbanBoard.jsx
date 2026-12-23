@@ -93,6 +93,7 @@ export default function KanbanBoard({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -494,7 +495,7 @@ export default function KanbanBoard({
   );
 
   return (
-    <div
+    <div id={anchor}
       data-mech="kanban-board"
       ref={rootRef}
       className={'cg-kanban ' + className}

@@ -253,6 +253,7 @@ export default function ProductTour({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -506,7 +507,7 @@ export default function ProductTour({
   const progress = { transform: 'scaleX(' + (active ? (index + 1) / count : 0) + ')' };
 
   return (
-    <section
+    <section id={id}
       data-mech="product-tour"
       ref={rootRef}
       className={'cg-tour ' + className}

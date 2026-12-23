@@ -247,6 +247,7 @@ export default function UsagePricing({
   onChoose,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -361,7 +362,7 @@ export default function UsagePricing({
   const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
-    <section
+    <section id={id}
       data-mech="usage-pricing"
       className={'cg-upr ' + className}
       data-theme={theme}

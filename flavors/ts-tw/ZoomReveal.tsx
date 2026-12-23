@@ -18,6 +18,8 @@ export interface ZoomRevealProps {
   radius?: number;
   /** Optional ref to a scrolling element. Defaults to the page. */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -29,6 +31,7 @@ export default function ZoomReveal({
   startScale = 0.28,
   radius = 16,
   scrollContainer,
+  id,
   className = '',
 }: ZoomRevealProps) {
   const STAGE = {
@@ -98,7 +101,7 @@ export default function ZoomReveal({
   }, [length, startScale, radius]);
 
   return (
-    <div ref={outerRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`relative w-full ${className}`}>
+    <div id={id} ref={outerRef} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)' }} className={`relative w-full ${className}`}>
       <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden [container-type:inline-size]" style={STAGE}>
         <div className="pointer-events-none absolute inset-0 flex items-center" aria-hidden="true">
           <span className="absolute whitespace-nowrap text-[clamp(1.5rem,9cqi,6rem)] font-semibold leading-none tracking-[-0.03em] opacity-[calc(1_-_var(--zr-p)*1.4)] right-[calc(50%_+_var(--zr-gap)_+_0.3em)] translate-x-[calc(var(--zr-shift)*-1)]">{left}</span>

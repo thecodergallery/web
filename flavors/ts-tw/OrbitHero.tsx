@@ -142,6 +142,8 @@ export interface OrbitHeroProps {
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -174,6 +176,7 @@ export default function OrbitHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id,
   className = '',
 }: OrbitHeroProps) {
   // split the icons over the three rings
@@ -187,7 +190,7 @@ export default function OrbitHero({
     'inline-flex h-[50px] items-center rounded-[10px] border px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--oh-fg))]';
 
   return (
-    <section data-mech="orbit-hero"
+    <section id={id} data-mech="orbit-hero"
       data-orbit-hero=""
       className={`relative flex min-h-[var(--oh-h,100svh)] items-center overflow-hidden bg-[var(--oh-bg)] text-[color:var(--oh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}

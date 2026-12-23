@@ -40,6 +40,7 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
  * direction with your scroll. Fades at the edges. Tailwind CSS. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function VelocityMarquee({
   children,
   speed = 60,
@@ -47,6 +48,7 @@ export default function VelocityMarquee({
   direction = 'left',
   pauseOnHover = true,
   gap = 40,
+  id,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -118,6 +120,7 @@ export default function VelocityMarquee({
 
   return (
     <div
+      id={id}
       data-mech="velocity-marquee"
       ref={wrapRef}
       style={{

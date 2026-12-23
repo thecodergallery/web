@@ -17,6 +17,7 @@ const matches = (k, e) => (k.code ? k.code === e.code || k.code === e.key : k.la
  * wall and a soft drop shadow. Pass strings, or objects with a label,
  * a key code and a width in key units. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function TactileKeys({
   keys = ['C', 'O', 'D', 'E'],
   size = 64, // px for a 1-unit key
@@ -27,6 +28,7 @@ export default function TactileKeys({
   sideColor = '', // defaults to a darker shade of color
   keyboard = true, // press along with the real keyboard
   onPress = null,
+  id,
   className = '',
 }) {
   const list = keys.map(norm);
@@ -62,7 +64,7 @@ export default function TactileKeys({
   }, [keyboard]);
 
   return (
-    <div
+    <div id={id}
       className={`tactile-keys ${className}`}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--tk-size': `${size}px`,

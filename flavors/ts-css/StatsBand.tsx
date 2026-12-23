@@ -83,6 +83,8 @@ export interface StatsBandProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the lit ticks. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -110,6 +112,7 @@ export default function StatsBand({
   metricCount = undefined,
   firstLabel = undefined,
   firstValue = undefined,
+  id,
   className = '',
 }: StatsBandProps) {
   if (metricCount !== undefined) stats = stats.slice(0, Math.max(1, metricCount));
@@ -150,7 +153,7 @@ export default function StatsBand({
   }, [duration, animate]);
 
   return (
-    <section data-mech="stats-band"
+    <section id={id} data-mech="stats-band"
       ref={ref}
       className={`stats-band ${className}`}
       data-theme={theme}

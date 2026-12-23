@@ -46,6 +46,8 @@ export interface ModelDialProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -70,6 +72,7 @@ export default function ModelDial({
   paused = false,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: ModelDialProps) {
   const root = useRef<HTMLElement>(null);
@@ -116,7 +119,7 @@ export default function ModelDial({
   };
   const now = list[at];
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`model-dial ${className}`}
       data-theme={theme}
@@ -126,7 +129,7 @@ export default function ModelDial({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
         </div>
@@ -188,7 +191,7 @@ export default function ModelDial({
           {now && (
             <div className="md-window" data-m="well">
               <div key={now.name} className="md-card">
-                <h4>{now.name}</h4>
+                <h3>{now.name}</h3>
                 {now.note && <p>{now.note}</p>}
               </div>
               {now.scores && (

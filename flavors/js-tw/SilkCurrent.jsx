@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /** Two translucent ribbons of light. The crossing moves towards the pointer. */
+/** @param {Record<string, any>} props */
 export default function SilkCurrent({
   color = '#FF5A1F',
   highlight = '#FFC400',

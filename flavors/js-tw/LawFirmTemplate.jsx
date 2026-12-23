@@ -737,6 +737,7 @@ function Wordmark({ text }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
   theme = 'dark',

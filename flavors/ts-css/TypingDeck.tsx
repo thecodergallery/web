@@ -76,6 +76,8 @@ export interface TypingDeckProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -93,6 +95,7 @@ export default function TypingDeck({
   onSend,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: TypingDeckProps) {
   const root = useRef<HTMLElement>(null);
@@ -191,7 +194,7 @@ export default function TypingDeck({
     </button>
   );
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`typing-deck ${className}`}
       data-theme={theme}

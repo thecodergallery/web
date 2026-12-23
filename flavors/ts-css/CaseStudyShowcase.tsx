@@ -95,6 +95,8 @@ export interface CaseStudyShowcaseProps {
   theme?: 'dark' | 'light';
   /** Accent colour for links and highlights. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -259,10 +261,11 @@ export default function CaseStudyShowcase({
   stack = true,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: CaseStudyShowcaseProps) {
   return (
-    <section data-mech="case-study-showcase" className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="case-study-showcase" className={`case-showcase ${className}`} data-theme={theme} data-stack={stack || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--csh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="case-showcase__inner">
         <header className="case-showcase__head">
           <div>

@@ -34,6 +34,7 @@ const CASES = [
  * based, pauses off screen. Dark or light theme, flat colours. Zero
  * dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function ContourCTA({
   eyebrow = 'Get started',
   title = 'Ready when you are.',
@@ -46,6 +47,7 @@ export default function ContourCTA({
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -206,7 +208,7 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section
+    <section id={id}
       data-mech="contour-cta"
       className={`contour-cta ${className}`}
       data-theme={theme}

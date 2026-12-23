@@ -48,6 +48,8 @@ export interface OrbitHeroProps {
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -80,6 +82,7 @@ export default function OrbitHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id,
   className = '',
 }: OrbitHeroProps) {
   // split the icons over the three rings
@@ -91,7 +94,7 @@ export default function OrbitHero({
   }
 
   return (
-    <section data-mech="orbit-hero"
+    <section id={id} data-mech="orbit-hero"
       className={`orbit-hero ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}

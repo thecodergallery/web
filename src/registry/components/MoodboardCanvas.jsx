@@ -291,6 +291,7 @@ export default function MoodboardCanvas({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -507,7 +508,7 @@ export default function MoodboardCanvas({
   const vars = { '--mb-accent-prop': accent, '--mb-h-prop': height + 'px' };
 
   return (
-    <section
+    <section id={id}
       data-mech="moodboard-canvas"
       className={'cg-mb ' + className}
       data-theme={theme}

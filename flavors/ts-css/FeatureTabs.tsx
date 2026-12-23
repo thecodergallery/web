@@ -38,6 +38,8 @@ export interface FeatureTabsProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the progress bar and the screens. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -152,6 +154,7 @@ export default function FeatureTabs({
   showNumbers = true,
   showDetails = true,
   showChrome = true,
+  id: anchor,
   className = '',
 }: FeatureTabsProps) {
   const id = useId();
@@ -184,7 +187,7 @@ export default function FeatureTabs({
 
   if (!current) return null;
   return (
-    <section data-mech="feature-tabs"
+    <section id={anchor} data-mech="feature-tabs"
       className={`feature-tabs ${className}`}
       data-theme={theme}
       data-auto={auto || undefined}

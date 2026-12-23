@@ -53,6 +53,8 @@ export interface StackScrollProps {
   dim?: number;
   /** Optional scrolling element (defaults to the page). */
   scrollContainer?: RefObject<HTMLElement | null>;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -64,6 +66,7 @@ export default function StackScroll({
   scaleStep = 0.05,
   dim = 0.12,
   scrollContainer,
+  id,
   className = '',
 }: StackScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -115,7 +118,7 @@ export default function StackScroll({
   }, [scrollContainer, top, offset, scaleStep, dim, cards.length]);
 
   return (
-    <div data-mech="stack-scroll" ref={ref} className={`flex flex-col gap-[var(--ss-gap)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` } as CSSProperties}>
+    <div id={id} data-mech="stack-scroll" ref={ref} className={`flex flex-col gap-[var(--ss-gap)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', '--ss-gap': `${gap}px` } as CSSProperties}>
       {cards.map((card, i) => (
         <div key={i} className="sticky" style={{ top: `${top + i * offset}px` }}>
           <div data-m="plate" className="origin-top overflow-hidden rounded-[16px] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] will-change-transform [filter:brightness(var(--ss-dim,1))] [transform:scale(var(--ss-scale,1))]">{card}</div>

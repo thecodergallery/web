@@ -108,6 +108,8 @@ export interface GlyphHeroProps {
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -127,6 +129,7 @@ export default function GlyphHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id,
   className = '',
 }: GlyphHeroProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -364,7 +367,7 @@ export default function GlyphHero({
   };
 
   return (
-    <section data-mech="glyph-hero"
+    <section id={id} data-mech="glyph-hero"
       ref={wrapRef}
       data-glyph-hero="" className={`relative isolate flex min-h-[var(--gh-h,100svh)] items-center overflow-hidden bg-[var(--gh-bg)] text-[color:var(--gh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}

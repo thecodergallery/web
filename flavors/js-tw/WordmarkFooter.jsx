@@ -67,6 +67,7 @@ const STYLES = `[data-wordmark-footer]{--wf-bg:var(--cg-bg, #0b0b0c);--wf-fg:var
  * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function WordmarkFooter({
   word = 'Northwind',
   tagline = 'Tools for small teams who make big things. Made with care, somewhere between two time zones.',
@@ -88,6 +89,7 @@ export default function WordmarkFooter({
   lift = 0.22,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   // The default note's year starts at the year this was written and updates after mount, so server rendering
@@ -203,6 +205,7 @@ export default function WordmarkFooter({
 
   return (
     <footer
+      id={id}
       data-mech="wordmark-footer"
       ref={rootRef}
       data-wordmark-footer=""
@@ -215,7 +218,7 @@ export default function WordmarkFooter({
       }}
     >
       <style>{STYLES}</style>
-      <div className="mx-auto max-w-[1240px] px-[clamp(20px,5cqi,56px)] pt-[clamp(56px,8cqi,100px)]">
+      <div className="mx-auto max-w-[var(--cg-section-max,1240px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] pt-[clamp(56px,8cqi,100px)]">
         <div data-wf-top className="grid gap-11">
           {tagline && (
             <p className="m-0 max-w-[22em] text-[clamp(1.25rem,2.2cqi,1.625rem)] font-medium leading-[1.35] tracking-[-0.015em] [text-wrap:balance]">

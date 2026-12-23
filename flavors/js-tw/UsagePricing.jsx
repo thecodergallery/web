@@ -304,14 +304,14 @@ const SAMPLE_PLANS = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'relative box-border w-full max-w-full min-w-0 @container isolate overflow-hidden p-[clamp(20px,5vw,64px)] bg-[color:var(--upr-bg)] text-[color:var(--upr-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--upr-accent:var(--cg-accent,var(--upr-accent-prop,#ff5a1f))] [--upr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--upr-accent)_78%,var(--upr-fg)))] [--upr-focus:var(--cg-focus,var(--upr-fg))] [--upr-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--upr-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--upr-thumb:20px] data-[theme=dark]:[--upr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--upr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--upr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--upr-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--upr-control:#5e5e5e] data-[theme=dark]:[--upr-rail:#333333] data-[theme=dark]:[--upr-panel:rgb(255_255_255/0.03)] data-[theme=light]:[--upr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--upr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--upr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--upr-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--upr-control:#8f8f8f] data-[theme=light]:[--upr-rail:#d4d4d4] data-[theme=light]:[--upr-panel:rgb(0_0_0/0.025)]',
+  root: 'relative box-border w-full max-w-full min-w-0 @container isolate overflow-hidden [padding:var(--cg-section-y,clamp(64px,9cqi,120px))_max(var(--cg-section-x,clamp(20px,5cqi,56px)),calc((100%_-_var(--cg-section-max,1240px))_/_2_+_var(--cg-section-x,clamp(20px,5cqi,56px))))] bg-[color:var(--upr-bg)] text-[color:var(--upr-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--upr-accent:var(--cg-accent,var(--upr-accent-prop,#ff5a1f))] [--upr-strong:var(--cg-accent-text,color-mix(in_oklab,var(--upr-accent)_78%,var(--upr-fg)))] [--upr-focus:var(--cg-focus,var(--upr-fg))] [--upr-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--upr-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--upr-thumb:20px] data-[theme=dark]:[--upr-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--upr-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--upr-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--upr-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--upr-control:#5e5e5e] data-[theme=dark]:[--upr-rail:#333333] data-[theme=dark]:[--upr-panel:rgb(255_255_255/0.03)] data-[theme=light]:[--upr-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--upr-fg:var(--cg-fg,#101011)] data-[theme=light]:[--upr-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--upr-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--upr-control:#8f8f8f] data-[theme=light]:[--upr-rail:#d4d4d4] data-[theme=light]:[--upr-panel:rgb(0_0_0/0.025)]',
   head: 'grid gap-3 max-w-[720px] mb-[clamp(24px,4vw,40px)]',
   kicker: 'flex flex-wrap items-center gap-x-3 gap-y-2',
   eyebrow:
     "inline-flex items-center gap-2.5 text-[color:var(--upr-muted)] text-[14px] font-medium leading-[1.3] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--upr-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   note: 'py-[3px] px-2.5 border border-[color:var(--upr-border)] rounded-[10px] text-[color:var(--upr-muted)] text-[13px] leading-[1.4]',
   title:
-    'm-0 [font-family:var(--upr-display)] text-[length:clamp(30px,5.2cqi,52px)] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]',
+    'm-0 [font-family:var(--upr-display)] text-[length:var(--cg-title-size,clamp(2.2rem,5.4cqi,3.75rem))] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere]',
   text: 'm-0 max-w-[58ch] text-[color:var(--upr-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]',
   grid: 'grid gap-5 items-start @min-[760px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] @min-[760px]:gap-7',
   meters:
@@ -414,6 +414,7 @@ function fraction(r, v) {
   return Math.min(1, Math.max(0, (v - r.min) / (r.max - r.min)));
 }
 
+/** @param {Record<string, any>} props */
 export default function UsagePricing({
   eyebrow = 'Pricing',
   title = 'Pay for what you use, nothing more.',
@@ -428,6 +429,7 @@ export default function UsagePricing({
   onChoose,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -543,6 +545,7 @@ export default function UsagePricing({
 
   return (
     <section
+      id={id}
       data-mech="usage-pricing"
       className={C.root + ' ' + className}
       data-theme={theme}

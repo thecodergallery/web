@@ -58,6 +58,7 @@ function MechDrum({ text }) {
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/** @param {Record<string, any>} props */
 export default function AnnouncementBar({
   messages = [
     { tag: 'New', text: 'Evening appointments now on Wednesdays until 8pm.', linkLabel: 'Book a time', href: '#' },
@@ -78,6 +79,7 @@ export default function AnnouncementBar({
   background = undefined,
   foreground = undefined,
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [i, setI] = useState(0);
@@ -139,7 +141,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div
+    <div id={id}
       data-mech="announcement-bar"
       className={`announcement-bar ${className}`}
       data-theme={theme}

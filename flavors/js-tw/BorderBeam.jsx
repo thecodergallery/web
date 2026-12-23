@@ -39,16 +39,19 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 const KEYFRAMES = `@keyframes border-beam-spin{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){[data-border-beam]{animation:none!important}}`;
 
+/** @param {Record<string, any>} props */
 export default function BorderBeam({
   children,
   colors = ['#FF5A1F', '#FFC400'],
   duration = 4,
   borderWidth = 1.5,
   radius = 16,
+  id,
   className = '',
 }) {
   return (
     <div
+      id={id}
       data-mech="border-beam"
       className={`relative isolate overflow-hidden rounded-[var(--bb-radius)] bg-white/[0.08] p-[var(--bb-width)] ${className}`}
       style={{

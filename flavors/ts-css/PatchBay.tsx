@@ -74,6 +74,8 @@ export interface PatchBayProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -89,6 +91,7 @@ export default function PatchBay({
   onChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: PatchBayProps) {
   const root = useRef<HTMLElement>(null);
@@ -170,7 +173,7 @@ export default function PatchBay({
   };
 
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`patch-bay ${className}`}
       data-theme={theme}
@@ -181,7 +184,7 @@ export default function PatchBay({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           <div className="pb-count" role="status">

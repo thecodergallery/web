@@ -149,14 +149,14 @@ const styles = `.stats-band {
   outline-offset: -2px;
 }
 .stats-band__inner {
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: auto;
-  padding: clamp(20px, 4cqw, 60px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 .stats-band h2 {
   font-family: var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
-  font-weight: 650;
-  font-size: clamp(32px, 5.2cqw, 68px);
+  font-weight: 600;
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem));
   letter-spacing: -0.058em;
   line-height: 1.02;
   max-width: 22ch;
@@ -300,6 +300,8 @@ export interface StatsBandProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the lit ticks. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -327,6 +329,7 @@ export default function StatsBand({
   metricCount = undefined,
   firstLabel = undefined,
   firstValue = undefined,
+  id,
   className = '',
 }: StatsBandProps) {
   if (metricCount !== undefined) stats = stats.slice(0, Math.max(1, metricCount));
@@ -367,7 +370,7 @@ export default function StatsBand({
   }, [duration, animate]);
 
   return (
-    <section data-mech="stats-band"
+    <section id={id} data-mech="stats-band"
       ref={ref}
       className={`stats-band ${className}`}
       data-theme={theme}

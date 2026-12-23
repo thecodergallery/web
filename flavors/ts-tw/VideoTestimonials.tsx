@@ -155,6 +155,8 @@ export interface VideoTestimonialsProps {
   accent?: string;
   /** @deprecated Has no effect: the section no longer draws a glow or film marks. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -209,12 +211,12 @@ const SAMPLE_ITEMS: VideoTestimonial[] = [
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/vt relative isolate overflow-clip grid content-center box-border w-full py-[clamp(40px,7vw,96px)] px-[clamp(16px,5vw,64px)] bg-[color:var(--vt-bg)] text-[color:var(--vt-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--vt-accent:var(--cg-accent,var(--vt-accent-prop,#ff5a1f))] [--vt-film:#141414] [--vt-film-fg:#f5f5f5] [--vt-film-muted:#a3a3a3] [--vt-ease:cubic-bezier(0.2,0.8,0.2,1)] [--vt-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--vt-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--vt-card:var(--vt-bg)] [--vt-card-fg:var(--vt-fg)] [--vt-focus:var(--cg-focus,var(--vt-fg))] data-[theme=dark]:[--vt-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--vt-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--vt-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--vt-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--vt-control:#5e5e5e] data-[theme=dark]:[--vt-tint:rgb(255_255_255/0.04)] data-[theme=light]:[--vt-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--vt-fg:var(--cg-fg,#101011)] data-[theme=light]:[--vt-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--vt-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--vt-control:#8f8f8f] data-[theme=light]:[--vt-tint:rgb(0_0_0/0.035)] [&_*]:box-border",
-  inner: "@container w-full max-w-[1240px] mx-auto",
+  root: "group/vt relative isolate overflow-clip grid content-center box-border w-full [padding:var(--cg-section-y,clamp(64px,9cqi,120px))_max(var(--cg-section-x,clamp(20px,5cqi,56px)),calc((100%_-_var(--cg-section-max,1240px))_/_2_+_var(--cg-section-x,clamp(20px,5cqi,56px))))] bg-[color:var(--vt-bg)] text-[color:var(--vt-fg)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-left [--vt-accent:var(--cg-accent,var(--vt-accent-prop,#ff5a1f))] [--vt-film:#141414] [--vt-film-fg:#f5f5f5] [--vt-film-muted:#a3a3a3] [--vt-ease:cubic-bezier(0.2,0.8,0.2,1)] [--vt-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--vt-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] [--vt-card:var(--vt-bg)] [--vt-card-fg:var(--vt-fg)] [--vt-focus:var(--cg-focus,var(--vt-fg))] data-[theme=dark]:[--vt-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--vt-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--vt-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--vt-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--vt-control:#5e5e5e] data-[theme=dark]:[--vt-tint:rgb(255_255_255/0.04)] data-[theme=light]:[--vt-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--vt-fg:var(--cg-fg,#101011)] data-[theme=light]:[--vt-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--vt-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--vt-control:#8f8f8f] data-[theme=light]:[--vt-tint:rgb(0_0_0/0.035)] [&_*]:box-border",
+  inner: "@container w-full max-w-[var(--cg-section-max,1240px)] mx-auto",
   head: "grid gap-6 mb-[clamp(28px,4cqi,48px)] @min-[760px]:grid-cols-[minmax(0,1fr)_auto] @min-[760px]:items-end",
   intro: "min-w-0",
   eyebrow: "inline-flex items-center gap-2.5 m-0 mb-3.5 text-[color:var(--vt-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-1.5 before:rounded-full before:bg-[color:var(--vt-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
-  title: "m-0 max-w-[18ch] [font-family:var(--vt-display)] text-[length:clamp(30px,5cqi,52px)] font-semibold leading-[1.06] tracking-[-0.03em] [text-wrap:balance] [overflow-wrap:anywhere]",
+  title: "m-0 max-w-[18ch] [font-family:var(--vt-display)] text-[length:var(--cg-title-size,clamp(2.2rem,5.4cqi,3.75rem))] font-semibold leading-[1.06] tracking-[-0.03em] [text-wrap:balance] [overflow-wrap:anywhere]",
   text: "max-w-[56ch] mt-3.5 mb-0 mx-0 text-[color:var(--vt-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]",
   count: "grid gap-1 m-0 pl-4 border-l border-[color:var(--vt-border)] forced-colors:border-[CanvasText]",
   countN: "[font-family:var(--vt-display)] text-[22px] font-semibold tracking-[-0.02em]",
@@ -302,6 +304,7 @@ export default function VideoTestimonials({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: VideoTestimonialsProps) {
   const uid = useId();
@@ -488,7 +491,7 @@ export default function VideoTestimonials({
   const prevName = active !== null && playable.length > 1 ? list[playable[(playable.indexOf(active) - 1 + playable.length) % playable.length] ?? -1]?.name : undefined;
 
   return (
-    <section data-mech="video-testimonials" className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : eyebrow || 'Video testimonials'}>
+    <section id={id} data-mech="video-testimonials" className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : eyebrow || 'Video testimonials'}>
       <div className={C.inner}>
         <header className={C.head}>
           <div className={C.intro}>

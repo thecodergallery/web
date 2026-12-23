@@ -218,6 +218,7 @@ export default function ProductConfigurator({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -352,7 +353,7 @@ export default function ProductConfigurator({
   const previewLabel = 'Preview of the ' + (name || 'product') + (summary ? ': ' + summary : '');
 
   return (
-    <section
+    <section id={id}
       data-mech="product-configurator"
       className={'cg-pcf ' + className}
       data-theme={theme}

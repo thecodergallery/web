@@ -17,6 +17,8 @@ export interface CardStackProps {
   visible?: number;
   /** Px of drag that throws a card. */
   threshold?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -27,6 +29,7 @@ export default function CardStack({
   rotate = 2,
   visible = 3,
   threshold = 90,
+  id,
   className = '',
 }: CardStackProps) {
   const cards = Children.toArray(children);
@@ -85,7 +88,7 @@ export default function CardStack({
   };
 
   return (
-    <div
+    <div id={id}
       className={`relative isolate grid ${className}`}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', color: 'var(--cg-fg, revert-layer)', paddingBottom: `${(Math.min(visible, n) - 1) * offset}px` }}
       role="group"

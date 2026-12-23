@@ -12,6 +12,7 @@ import './ContactSection.css';
 
 const EMPTY = { name: '', email: '', message: '' };
 
+/** @param {Record<string, any>} props */
 export default function ContactSection({
   eyebrow = 'Contact',
   title = "Let's build something good.",
@@ -30,6 +31,7 @@ export default function ContactSection({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -58,7 +60,7 @@ export default function ContactSection({
   };
 
   return (
-    <section
+    <section id={anchor}
       data-mech="contact-section"
       className={`contact-section ${className}`}
       data-theme={theme}

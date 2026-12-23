@@ -51,6 +51,8 @@ export interface VideoTestimonialsProps {
   accent?: string;
   /** @deprecated Has no effect: the section no longer draws a glow or film marks. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -134,6 +136,7 @@ export default function VideoTestimonials({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: VideoTestimonialsProps) {
   const uid = useId();
@@ -320,7 +323,7 @@ export default function VideoTestimonials({
   const prevName = active !== null && playable.length > 1 ? list[playable[(playable.indexOf(active) - 1 + playable.length) % playable.length] ?? -1]?.name : undefined;
 
   return (
-    <section data-mech="video-testimonials" className={'cg-vt ' + className} data-theme={theme} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : eyebrow || 'Video testimonials'}>
+    <section id={id} data-mech="video-testimonials" className={'cg-vt ' + className} data-theme={theme} style={vars} aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : eyebrow || 'Video testimonials'}>
       <div className="cg-vt__inner">
         <header className="cg-vt__head">
           <div className="cg-vt__intro">

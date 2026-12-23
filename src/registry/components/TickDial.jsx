@@ -55,6 +55,7 @@ export default function TickDial({
   onPick,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const group = useId();
@@ -74,6 +75,7 @@ export default function TickDial({
   );
   return (
     <section
+      id={id}
       className={`tick-dial ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -82,7 +84,7 @@ export default function TickDial({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
         </div>

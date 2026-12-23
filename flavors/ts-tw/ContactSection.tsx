@@ -163,6 +163,8 @@ export interface ContactSectionProps {
   /** Accent colour for focus, pills and the button. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -186,6 +188,7 @@ export default function ContactSection({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: ContactSectionProps) {
   const id = useId();
@@ -214,17 +217,17 @@ export default function ContactSection({
   };
 
   return (
-    <section data-mech="contact-section"
+    <section id={anchor} data-mech="contact-section"
       data-contact-section=""
       className={`[container-type:inline-size] bg-[var(--cs-bg)] text-[color:var(--cs-fg)] ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div data-cs-inner="" className="grid gap-[clamp(40px,6cqi,72px)] max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div data-cs-inner="" className="grid gap-[clamp(40px,6cqi,72px)] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <div>
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--cs-muted)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[10em] m-[18px_0_0] [font-size:clamp(2.2rem,5.6cqi,4rem)] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[10em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[26em] m-[18px_0_0] text-[color:var(--cs-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           {details.length > 0 && (
             <dl className="m-[clamp(32px,5cqi,56px)_0_0] [border-top:1px_solid_var(--cs-line)]">

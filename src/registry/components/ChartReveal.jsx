@@ -174,6 +174,7 @@ export default function ChartReveal({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -351,7 +352,7 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure
+    <figure id={id}
       data-mech="chart-reveal"
       ref={rootRef}
       className={'cg-chrev ' + className}

@@ -217,6 +217,7 @@ function ProviderIcon({ name }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function SignInPanel({
   brand = 'Northwind',
   quotes = [
@@ -248,6 +249,7 @@ export default function SignInPanel({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -301,6 +303,7 @@ export default function SignInPanel({
 
   return (
     <section
+      id={anchor}
       data-mech="sign-in-panel"
       data-sign-in-panel=""
       className={`[container-type:inline-size] bg-[var(--si-bg)] text-[color:var(--si-fg)] ${className}`}

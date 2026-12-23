@@ -8,6 +8,7 @@ import './LogoMarquee.css';
  * width. Dark or light theme, flat colours. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function LogoMarquee({
   eyebrow = 'Trusted by',
   title = 'Over 4,000 teams build with us every day.',
@@ -31,13 +32,14 @@ export default function LogoMarquee({
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const half = Math.ceil(logos.length / 2);
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
   return (
-    <section
+    <section id={id}
       data-mech="logo-marquee"
       className={`logo-marquee ${className}`}
       data-theme={theme}

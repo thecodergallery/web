@@ -69,6 +69,7 @@ const STYLES = `[data-contour-cta]{--cc-bg:var(--cg-bg, #0b0b0c);--cc-card:var(-
  * dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ContourCTA({
   eyebrow = 'Get started',
   title = 'Ready when you are.',
@@ -81,6 +82,7 @@ export default function ContourCTA({
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -246,6 +248,7 @@ export default function ContourCTA({
 
   return (
     <section
+      id={id}
       data-mech="contour-cta"
       data-contour-cta=""
       className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`}
@@ -259,7 +262,7 @@ export default function ContourCTA({
       <div
         ref={cardRef}
         data-cc-card
-        className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]"
+        className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[var(--cg-section-max,1240px)] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]"
       >
         <canvas
           ref={canvasRef}

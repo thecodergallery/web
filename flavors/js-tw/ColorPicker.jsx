@@ -237,7 +237,7 @@ function hsvaToString(hsva, format) {
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: 'grid gap-3.5 w-[min(300px,88vw)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--cp-accent:var(--cg-accent,#ff5a1f)] data-[theme=dark]:[--cp-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--cp-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--cp-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--cp-well:#1a1b20] data-[theme=light]:[--cp-fg:var(--cg-fg,#101011)] data-[theme=light]:[--cp-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--cp-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--cp-well:#fff] text-[color:var(--cp-fg)] data-[disabled]:opacity-45 data-[disabled]:pointer-events-none',
+  root: 'grid grid-cols-[minmax(0,1fr)] gap-3.5 w-[min(300px,88vw)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--cp-accent:var(--cg-accent,#ff5a1f)] data-[theme=dark]:[--cp-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--cp-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--cp-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--cp-well:#1a1b20] data-[theme=light]:[--cp-fg:var(--cg-fg,#101011)] data-[theme=light]:[--cp-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--cp-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--cp-well:#fff] text-[color:var(--cp-fg)] data-[disabled]:opacity-45 data-[disabled]:pointer-events-none',
   area: 'relative h-40 rounded-[10px] overflow-hidden cursor-crosshair touch-none outline-none focus-visible:[&>span]:[box-shadow:0_0_0_2px_var(--cp-well),0_0_0_4px_var(--cp-accent)]',
   areaThumb:
     'absolute size-5 -ml-2.5 -mt-2.5 rounded-full border-2 border-white [box-shadow:0_3px_0_rgb(0_0_0_/_0.32)] pointer-events-none',
@@ -270,6 +270,7 @@ const DEFAULT_PRESETS = ['#FF5A1F', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', 
  * typed value in hex, rgb, hsl or oklch, and presets. Reads any CSS colour.
  * Plain CSS gradients, zero dependencies besides React.
  */
+/** @param {Record<string, any>} props */
 export default function ColorPicker({
   value = undefined,
   defaultValue = '#FF5A1F',
@@ -283,6 +284,7 @@ export default function ColorPicker({
   label = 'Colour',
   disabled = false,
   theme = 'dark',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -381,6 +383,7 @@ export default function ColorPicker({
 
   return (
     <div
+      id={id}
       data-mech="color-picker"
       data-theme={theme}
       data-disabled={disabled || undefined}

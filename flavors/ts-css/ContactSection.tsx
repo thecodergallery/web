@@ -43,6 +43,8 @@ export interface ContactSectionProps {
   /** Accent colour for focus, pills and the button. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -66,6 +68,7 @@ export default function ContactSection({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: ContactSectionProps) {
   const id = useId();
@@ -94,7 +97,7 @@ export default function ContactSection({
   };
 
   return (
-    <section data-mech="contact-section" className={`contact-section ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={anchor} data-mech="contact-section" className={`contact-section ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--cs-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="contact-section__inner">
         <div className="contact-section__side">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="contact-section__eyebrow">{eyebrow}</span>}

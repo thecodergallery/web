@@ -50,6 +50,8 @@ export interface LensBarsProps {
   strength?: number;
   height?: number;
   theme?: 'light' | 'dark';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const sample = Array.from({ length: 365 }, (_, i) =>
@@ -71,6 +73,7 @@ export default function LensBars({
   strength = 9,
   height = 184,
   theme = 'dark',
+  id,
   className = '',
 }: LensBarsProps) {
   const light = theme === 'light';
@@ -172,7 +175,7 @@ export default function LensBars({
   }
   const value = current ?? count - 1;
   return (
-    <div className={'lbr-card ' + className} style={surface}>
+    <div id={id} className={'lbr-card ' + className} style={surface}>
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
       <div className="lbr-total"><MechDrum text={String(format.format(total))} /></div>
       <div style={{ fontSize: 13, color: muted }}>Last {count} days</div>

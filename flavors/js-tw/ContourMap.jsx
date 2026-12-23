@@ -33,6 +33,7 @@ const CASES = [
  * Uses the text colour by default. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function ContourMap({
   color = 'currentColor',
   levels = 14,

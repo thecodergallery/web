@@ -142,7 +142,7 @@ const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(
 @keyframes departure-hero-pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){[data-dh-leaf]{display:none}[data-dh-dot]{animation:none}}
 [data-departure-hero][data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: var(--cg-decoration, repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px)) 12;}
-[data-departure-hero] a {border-radius: 3px; font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;}`;
+[data-departure-hero] a {border-radius: 10px;}`;
 
 /**
  * DepartureBoardHero — a full hero section built around an airport
@@ -152,6 +152,7 @@ const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(
  * colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function DepartureBoardHero({
   lead = 'Your team is cleared to',
   words = ['SHIP', 'LAUNCH', 'GROW', 'SCALE'],
@@ -168,6 +169,7 @@ export default function DepartureBoardHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -202,6 +204,7 @@ export default function DepartureBoardHero({
 
   return (
     <section
+      id={anchor}
       data-mech="departure-board-hero"
       ref={ref}
       data-departure-hero=""

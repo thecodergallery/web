@@ -56,6 +56,8 @@ export interface ToastStackProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -125,6 +127,7 @@ export default function ToastStack({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }: ToastStackProps) {
   const controlled = toasts !== undefined;
@@ -380,7 +383,7 @@ export default function ToastStack({
   const showDemo = demo && !controlled;
 
   return (
-    <div data-mech="toast-stack" className={'cg-tstack ' + className} data-theme={theme} data-decoration={decoration} data-inline={inline || undefined} data-y={y} style={vars}>
+    <div id={anchor} data-mech="toast-stack" className={'cg-tstack ' + className} data-theme={theme} data-decoration={decoration} data-inline={inline || undefined} data-y={y} style={vars}>
       {showDemo && (
         <div className="cg-tstack__demo">
           <button data-m="key" data-main="" ref={triggerRef} type="button" className="cg-tstack__trigger" onClick={addSample}>

@@ -35,6 +35,8 @@ export interface MorphingNavbarProps {
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -75,6 +77,7 @@ export default function MorphingNavbar({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: MorphingNavbarProps) {
   const rootRef = useRef<HTMLElement>(null);
@@ -139,7 +142,7 @@ export default function MorphingNavbar({
   const panel = menu >= 0 ? links[menu] : undefined;
 
   return (
-    <header data-mech="morphing-navbar"
+    <header id={id} data-mech="morphing-navbar"
       ref={rootRef}
       className={`morphing-navbar ${className}`}
       data-theme={theme}

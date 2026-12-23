@@ -65,6 +65,7 @@ function Flap({ target, stepMs }) {
  * Font size sets the tile size. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function SplitFlap({
   words = ['DEPARTING', 'ON TIME', 'BOARDING'],
   interval = 3200,

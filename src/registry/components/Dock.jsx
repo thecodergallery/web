@@ -7,12 +7,14 @@ import './Dock.css';
  *
  * items: [{ icon: <svg/>, label: 'Home', href: '#', onClick: fn }]
  */
+/** @param {Record<string, any>} props */
 export default function Dock({
   items = [],
   decoration = 'none',
   baseSize = 48, // px
   magnification = 78, // px at the cursor
   distance = 140, // px of influence
+  id,
   className = '',
 }) {
   const refs = useRef([]);
@@ -39,7 +41,7 @@ export default function Dock({
   };
 
   return (
-    <nav
+    <nav id={id}
       data-mech="dock"
       className={`dock ${className}`}
       onPointerMove={onMove}

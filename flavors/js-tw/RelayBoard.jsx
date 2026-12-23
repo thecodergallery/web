@@ -27,6 +27,8 @@ const styles = `/* Relay Board: CoderGallery Mechanical. A signal shoots down gr
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Relay Board: CoderGallery Mechanical. A signal shoots down gr
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -89,7 +91,7 @@ const styles = `/* Relay Board: CoderGallery Mechanical. A signal shoots down gr
     gap: 12px 24px;
     margin-bottom: clamp(18px, 3.4cqi, 28px);
   }
-  & [data-head] h3 {
+  & [data-head] h2 {
     font: 600 clamp(20px, 3.4cqi, 26px) / 1.15 var(--m-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -195,7 +197,7 @@ const styles = `/* Relay Board: CoderGallery Mechanical. A signal shoots down gr
     text-align: center;
   }
   & [data-panel] {
-    max-width: 820px;
+    max-width: 860px;
   }
   & .rb-count {
     display: flex;
@@ -484,6 +486,7 @@ function useRunning(ref, paused) {
 }
 
 // A lead sends one signal at a time down grooves in the board. Each agent it reaches drops in and switches on its tools.
+/** @param {Record<string, any>} props */
 export default function RelayBoard({
   title = 'Weekly report run',
   text = 'Pick an agent to hold the signal there.',
@@ -500,6 +503,7 @@ export default function RelayBoard({
   onSignal,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const root = useRef(null);
@@ -530,6 +534,7 @@ export default function RelayBoard({
   const centre = ((at + 0.5) / Math.max(1, crew.length)) * 100;
   return (
     <section
+      id={anchor}
       ref={root}
       className={`relay-board-tw ${className}`}
       data-theme={theme}
@@ -547,7 +552,7 @@ export default function RelayBoard({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           {showCount && (

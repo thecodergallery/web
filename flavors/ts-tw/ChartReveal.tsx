@@ -155,6 +155,8 @@ export interface ChartRevealProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -287,6 +289,7 @@ export default function ChartReveal({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: ChartRevealProps) {
   const uid = useId();
@@ -450,7 +453,7 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure data-mech="chart-reveal" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
+    <figure id={id} data-mech="chart-reveal" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
       <figcaption className={C.cap}>
         <span className={C.title}>{title}</span>
         {noteText && <span className={C.note}>{noteText}</span>}

@@ -113,6 +113,8 @@ export interface BentoFeaturesProps {
   /** Accent colour for dots, highlights and buttons. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -132,6 +134,7 @@ export default function BentoFeatures({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: BentoFeaturesProps) {
   const desktop = columns === 'auto'
@@ -150,7 +153,7 @@ export default function BentoFeatures({
   }, []);
 
   return (
-    <section data-mech="bento-features" ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="bento-features" ref={rootRef} className={`bento-features ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="bento-features__inner">
         <header className="bento-features__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="bento-features__eyebrow">{eyebrow}</span>}

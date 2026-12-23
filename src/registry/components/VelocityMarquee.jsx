@@ -5,6 +5,7 @@ import './VelocityMarquee.css';
  * VelocityMarquee — an endless marquee that speeds up and flips
  * direction with your scroll. Fades at the edges. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function VelocityMarquee({
   children,
   speed = 60, // px per second at rest
@@ -12,6 +13,7 @@ export default function VelocityMarquee({
   direction = 'left', // 'left' | 'right'
   pauseOnHover = true,
   gap = 40, // px between items
+  id,
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -81,7 +83,7 @@ export default function VelocityMarquee({
   );
 
   return (
-    <div
+    <div id={id}
       data-mech="velocity-marquee"
       ref={wrapRef}
       style={{

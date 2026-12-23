@@ -194,6 +194,8 @@ export interface WaitlistHeroProps {
   accent?: string;
   /** 'none' turns off bloom, rim light, vignette and grain. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -1298,6 +1300,7 @@ export default function WaitlistHero({
   theme,
   accent,
   decoration = 'none',
+  id,
   className = '',
 }: WaitlistHeroProps) {
   const uid = useId();
@@ -1560,7 +1563,7 @@ export default function WaitlistHero({
   } as CSSProperties;
 
   return (
-    <section data-mech="waitlist-hero"
+    <section id={id} data-mech="waitlist-hero"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={mode}

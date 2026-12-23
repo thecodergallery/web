@@ -18,6 +18,7 @@ const initials = (name) =>
     .map((w) => w[0].toUpperCase())
     .join('');
 
+/** @param {Record<string, any>} props */
 export default function TeamGrid({
   eyebrow = 'Team',
   title = 'The people behind the work.',
@@ -37,6 +38,7 @@ export default function TeamGrid({
   hiringHref = '#',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -65,7 +67,7 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section
+    <section id={id}
       data-mech="team-grid"
       className={`team-grid ${className}`}
       data-theme={theme}

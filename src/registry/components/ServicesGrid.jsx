@@ -37,6 +37,7 @@ const ICONS = {
   calendar: 'M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5',
 };
 
+/** @param {Record<string, any>} props */
 export default function ServicesGrid({
   eyebrow = 'Services',
   title = 'Everything your home needs, under one roof.',
@@ -106,6 +107,7 @@ export default function ServicesGrid({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const ref = useRef(null);
@@ -149,7 +151,7 @@ export default function ServicesGrid({
   };
 
   return (
-    <section
+    <section id={id}
       data-mech="services-grid"
       ref={ref}
       className={`services-grid ${className}`}

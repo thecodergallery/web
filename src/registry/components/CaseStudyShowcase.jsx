@@ -194,6 +194,7 @@ function Card({ c, i, total, readLabel }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function CaseStudyShowcase({
   eyebrow = 'Selected work',
   title = 'Work that moved the numbers.',
@@ -244,10 +245,11 @@ export default function CaseStudyShowcase({
   stack = true,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   return (
-    <section
+    <section id={id}
       data-mech="case-study-showcase"
       className={`case-showcase ${className}`}
       data-theme={theme}

@@ -64,6 +64,8 @@ export interface ContourCTAProps {
   theme?: 'dark' | 'light';
   /** Card colour (dark) or line colour (light). */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -79,6 +81,7 @@ export default function ContourCTA({
   speed = 1,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: ContourCTAProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
@@ -240,9 +243,9 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section data-mech="contour-cta" data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="contour-cta" data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{STYLES}</style>
-      <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[1240px] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
+      <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[var(--cg-section-max,1240px)] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
         <div className="min-w-0">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-block text-[13px] opacity-70">{eyebrow}</span>}

@@ -215,6 +215,7 @@ const C = {
   sr: 'sr-only',
 };
 
+/** @param {Record<string, any>} props */
 export default function OnboardingChecklist({
   steps,
   completed,
@@ -236,6 +237,7 @@ export default function OnboardingChecklist({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -332,6 +334,7 @@ export default function OnboardingChecklist({
 
   return (
     <div
+      id={id}
       data-mech="onboarding-checklist"
       ref={rootRef}
       className={C.root + ' ' + className}

@@ -44,6 +44,7 @@ const sample = [
   { label: 'Team', icon: icon('team') },
   { label: 'Reports', icon: icon('chart') },
 ];
+/** @param {Record<string, any>} props */
 export default function Sidebar({
   theme = 'dark',
   mode = 'auto',
@@ -66,6 +67,7 @@ export default function Sidebar({
   defaultPage = 'Inbox',
   onNavigate = undefined,
   onWorkspaceChange = undefined,
+  id: anchor,
   className = '',
 }) {
   const root = useRef(null),
@@ -318,7 +320,7 @@ export default function Sidebar({
     requestAnimationFrame(() => toggle.current?.focus());
   };
   return (
-    <div
+    <div id={anchor}
       data-mech="sidebar"
       data-theme={theme}
       ref={root}

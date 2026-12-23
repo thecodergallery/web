@@ -41,6 +41,8 @@ export interface CodeDiffProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -307,6 +309,7 @@ export default function CodeDiff({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: CodeDiffProps) {
   const uid = useId();
@@ -466,7 +469,7 @@ export default function CodeDiff({
   );
 
   return (
-    <div data-mech="code-diff" className={'cg-cdiff ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div id={id} data-mech="code-diff" className={'cg-cdiff ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       <div className="cg-cdiff__card">
         <div className="cg-cdiff__head">
           <div className="cg-cdiff__info">

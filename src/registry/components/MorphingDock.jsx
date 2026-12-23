@@ -26,12 +26,14 @@ function glyph(i) {
     </svg>
   );
 }
+/** @param {Record<string, any>} props */
 export default function MorphingDock({
   items = undefined,
   accent = '#FF5A1F',
   duration = 360,
   closeOutside = true,
   theme = 'dark',
+  id: anchor,
   className = '',
 }) {
   const light = theme === 'light';
@@ -280,7 +282,7 @@ export default function MorphingDock({
     last.current?.focus();
   }
   return (
-    <div
+    <div id={anchor}
       data-mech="morphing-dock"
       data-theme={theme}
       ref={root}

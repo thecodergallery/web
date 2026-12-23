@@ -941,6 +941,7 @@ function RouteMap({ trip, at }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function TravelAgencyTemplate({
   brand = 'Meridian',
   theme = 'light',

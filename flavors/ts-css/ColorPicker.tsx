@@ -24,6 +24,8 @@ export interface ColorPickerProps {
   label?: string;
   disabled?: boolean;
   theme?: 'dark' | 'light';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -207,6 +209,7 @@ export default function ColorPicker({
   label = 'Colour',
   disabled = false,
   theme = 'dark',
+  id,
   className = '',
 }: ColorPickerProps) {
   const uid = useId();
@@ -304,7 +307,7 @@ export default function ColorPicker({
   } as CSSProperties;
 
   return (
-    <div data-mech="color-picker" data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
+    <div id={id} data-mech="color-picker" data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
       <div
         ref={areaRef}
         className={C.area}

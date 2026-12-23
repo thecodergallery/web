@@ -222,6 +222,8 @@ export interface MoodboardCanvasProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -452,6 +454,7 @@ export default function MoodboardCanvas({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: MoodboardCanvasProps) {
   const uid = useId();
@@ -667,7 +670,7 @@ export default function MoodboardCanvas({
   const vars = { '--mb-accent-prop': accent, '--mb-h-prop': height + 'px' } as CSSProperties;
 
   return (
-    <section data-mech="moodboard-canvas" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
+    <section id={id} data-mech="moodboard-canvas" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} aria-labelledby={titleId}>
       <header className={C.head}>
         <div className={C.heading}>
           <h2 id={titleId} className={C.title}>

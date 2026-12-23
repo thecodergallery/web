@@ -12,6 +12,8 @@ export interface EventHorizon404Props {
   showCode?: boolean;
   animate?: boolean;
   speed?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 export default function EventHorizon404({
@@ -26,10 +28,11 @@ export default function EventHorizon404({
   showCode = true,
   animate = true,
   speed = 12,
+  id,
   className = '',
 }: EventHorizon404Props) {
   return (
-    <section
+    <section id={id}
       className={'event-horizon-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}

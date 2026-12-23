@@ -67,6 +67,7 @@ export default function RelayBoard({
   onSignal,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const root = useRef(null);
@@ -97,6 +98,7 @@ export default function RelayBoard({
   const centre = ((at + 0.5) / Math.max(1, crew.length)) * 100;
   return (
     <section
+      id={anchor}
       ref={root}
       className={`relay-board ${className}`}
       data-theme={theme}
@@ -113,7 +115,7 @@ export default function RelayBoard({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           {showCount && (

@@ -15,6 +15,8 @@ export interface ClickSparkProps {
   sparkCount?: number;
   /** Duration in ms. */
   duration?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -32,6 +34,7 @@ export default function ClickSpark({
   sparkRadius = 22,
   sparkCount = 8,
   duration = 450,
+  id,
   className = '',
 }: ClickSparkProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -113,7 +116,7 @@ export default function ClickSpark({
   };
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`relative h-full w-full ${className}`}>
+    <div id={id} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} onClick={handleClick} className={`relative h-full w-full ${className}`}>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
       {children}
     </div>

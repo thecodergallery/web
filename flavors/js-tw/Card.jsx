@@ -52,6 +52,7 @@ const C = {
  * sections and a tinted footer. A CardLink in the title stretches its hit
  * area over the whole card. Plain Tailwind CSS. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function Card({
   variant = 'default',
   as: As = 'div',

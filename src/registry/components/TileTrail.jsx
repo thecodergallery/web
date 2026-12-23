@@ -7,6 +7,7 @@ import './TileTrail.css';
  * Fast moves fill every tile on the way, so the trail never breaks.
  * Canvas based, idle when nothing moves. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function TileTrail({
   color = 'currentColor',
   cellSize = 32, // px per tile
@@ -14,6 +15,7 @@ export default function TileTrail({
   duration = 900, // ms a tile takes to fade
   brush = 1, // tiles lit around the cursor (1 = just the one under it)
   grid = true, // faint grid lines
+  id: anchor,
   className = '',
   children,
 }) {
@@ -147,7 +149,7 @@ export default function TileTrail({
   }, [color, cellSize, grid]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`tile-trail ${className}`}>
+    <div id={anchor} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`tile-trail ${className}`}>
       <canvas ref={canvasRef} className="tile-trail__canvas" aria-hidden="true" />
       {children && <div className="tile-trail__content">{children}</div>}
     </div>

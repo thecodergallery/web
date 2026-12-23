@@ -26,6 +26,8 @@ export interface KeycapCTAProps {
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -38,6 +40,7 @@ export default function KeycapCTA({
   keyboard = true, // press along with the real keyboard while in view
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: KeycapCTAProps) {
   const chars = Array.from(String(word).toUpperCase());
@@ -131,7 +134,7 @@ export default function KeycapCTA({
   }, []);
 
   return (
-    <section data-mech="keycap-cta"
+    <section id={id} data-mech="keycap-cta"
       ref={rootRef}
       className={`keycap-cta ${className}`}
       data-theme={theme}

@@ -166,6 +166,8 @@ export interface FlipDotWeatherProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -191,6 +193,7 @@ export default function FlipDotWeather({
   paused = false,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: FlipDotWeatherProps) {
   const root = useRef<HTMLElement>(null);
@@ -280,7 +283,7 @@ export default function FlipDotWeather({
   const show = (celsius: number) => Math.round(unit === 'C' ? celsius : celsius * 1.8 + 32);
   const words = hour?.label ?? LABELS[scene];
   return (
-    <section
+    <section id={id}
       ref={root}
       className={`flip-dot-weather ${className}`}
       data-theme={theme}
@@ -290,7 +293,7 @@ export default function FlipDotWeather({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{place}</h3>
+            <h2>{place}</h2>
             <p role="status">{words}</p>
           </div>
           <button

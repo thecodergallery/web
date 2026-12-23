@@ -1215,6 +1215,7 @@ function drawFallback(canvas, p, text, font) {
 /* Component                                                            */
 /* ------------------------------------------------------------------ */
 
+/** @param {Record<string, any>} props */
 export default function WaitlistHero({
   eyebrow = 'Sample waitlist',
   title = 'Get in before the doors open.',
@@ -1260,6 +1261,7 @@ export default function WaitlistHero({
   theme,
   accent,
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -1529,6 +1531,7 @@ export default function WaitlistHero({
 
   return (
     <section
+      id={id}
       data-mech="waitlist-hero"
       ref={rootRef}
       className={C.root + ' ' + className}

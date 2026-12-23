@@ -283,6 +283,7 @@ export default function CodeDiff({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -461,7 +462,7 @@ export default function CodeDiff({
   );
 
   return (
-    <div
+    <div id={id}
       data-mech="code-diff"
       className={'cg-cdiff ' + className}
       data-theme={theme}

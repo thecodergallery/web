@@ -23,7 +23,7 @@
   display: grid;
   gap: 36px;
   align-content: center;
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   min-height: clamp(360px, 42cqi, 500px);
   margin: 0 auto;
   padding: clamp(32px, 7cqi, 88px);

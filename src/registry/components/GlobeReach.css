@@ -9,7 +9,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  padding: clamp(48px, 8vw, 112px) clamp(20px, 5vw, 64px);
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) max(var(--cg-section-x, clamp(20px, 5cqi, 56px)), calc((100% - var(--cg-section-max, 1240px)) / 2 + var(--cg-section-x, clamp(20px, 5cqi, 56px))));
   overflow: hidden;
   isolation: isolate;
   container-type: inline-size;
@@ -42,7 +42,7 @@
   grid-template-areas: 'copy' 'globe' 'lists';
   gap: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 72px);
   width: 100%;
-  max-width: 1200px;
+  max-width: none;
   min-width: 0;
   margin: 0 auto;
 }
@@ -84,7 +84,7 @@
   margin: 0;
   color: var(--gr-fg);
   font-family: var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif));
-  font-size: clamp(32px, 5vw, 58px);
+  font-size: var(--cg-title-size, clamp(2.2rem, 5.4cqi, 3.75rem));
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.04;

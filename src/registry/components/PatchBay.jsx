@@ -62,6 +62,7 @@ export default function PatchBay({
   onChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const root = useRef(null);
@@ -144,6 +145,7 @@ export default function PatchBay({
 
   return (
     <section
+      id={anchor}
       ref={root}
       className={`patch-bay ${className}`}
       data-theme={theme}
@@ -154,7 +156,7 @@ export default function PatchBay({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
           <div className="pb-count" role="status">

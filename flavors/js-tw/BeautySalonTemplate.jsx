@@ -736,6 +736,7 @@ function Compare({ result }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function BeautySalonTemplate({
   brand = 'Aurelle',
   theme = 'light',

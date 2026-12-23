@@ -115,6 +115,7 @@ const STYLES = `[data-terminal-hero]{--th-bg:var(--cg-bg, #0b0b0c);--th-fg:var(-
  * window's). Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function TerminalHero({
   eyebrow = 'Version 2.0 is out',
   title = 'Ship your next idea tonight.',
@@ -139,6 +140,7 @@ export default function TerminalHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }) {
   const rows = lines.map(parse);
@@ -187,6 +189,7 @@ export default function TerminalHero({
 
   return (
     <section
+      id={anchor}
       data-mech="terminal-hero"
       data-terminal-hero=""
       className={`relative flex min-h-[var(--th-h,100svh)] items-center overflow-hidden bg-[var(--th-bg)] text-[color:var(--th-fg)] [container-type:inline-size] ${className}`}

@@ -43,10 +43,12 @@ const GLOW =
 const EDGE =
   'pointer-events-none absolute inset-0 rounded-[inherit] p-px opacity-0 [transition:opacity_0.4s_ease] group-hover:opacity-100 [background:radial-gradient(calc(var(--spot-size)/3)_circle_at_var(--spot-x)_var(--spot-y),var(--spot-color),transparent_100%)] [filter:saturate(2)_brightness(1.6)] [-webkit-mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)] [mask-composite:exclude]';
 
+/** @param {Record<string, any>} props */
 export default function SpotlightCard({
   children,
   spotlightColor = 'rgba(255, 90, 31, 0.22)',
   size = 380,
+  id,
   className = '',
   style,
   ...rest
@@ -63,6 +65,7 @@ export default function SpotlightCard({
 
   return (
     <div
+      id={id}
       data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}

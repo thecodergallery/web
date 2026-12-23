@@ -91,6 +91,8 @@ export interface VideoHeroProps {
   /** Accent colour for the button, the ring and the light. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -121,6 +123,7 @@ export default function VideoHero({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: VideoHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -187,7 +190,7 @@ export default function VideoHero({
   };
 
   return (
-    <section data-mech="video-hero"
+    <section id={id} data-mech="video-hero"
       className={`video-hero ${className}`}
       data-theme={theme}
       data-paused={paused || undefined}

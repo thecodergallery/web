@@ -74,6 +74,7 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 const SPRING = 'transform 460ms cubic-bezier(0.3,1.5,0.5,1)';
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
+/** @param {Record<string, any>} props */
 export default function Carousel({
   slides = [],
   variant = 'row',
@@ -85,6 +86,7 @@ export default function Carousel({
   label = 'Slides',
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [index, setIndex] = useState(0);
@@ -183,6 +185,7 @@ export default function Carousel({
 
   return (
     <section
+      id={id}
       data-mech="carousel"
       data-theme={theme}
       aria-roledescription="carousel"

@@ -184,17 +184,19 @@ export interface EventScheduleProps {
   glow?: number;
   /** @deprecated No longer has any effect. */
   grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
 /** Every class is written out in full so Tailwind finds it. */
 const C = {
-  root: "group/evs relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] p-[clamp(20px,4.5vw,64px)] bg-[color:var(--evs-bg)] text-[color:var(--evs-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--evs-accent:var(--cg-accent,var(--evs-accent-prop,#ff5a1f))] [--evs-strong:var(--cg-accent-text,color-mix(in_oklab,var(--evs-accent)_78%,var(--evs-fg)))] [--evs-focus:var(--cg-focus,var(--evs-fg))] [--evs-on-accent:var(--cg-paper,#f4f4f5)] [--evs-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--evs-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--evs-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--evs-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--evs-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--evs-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--evs-control:#5e5e5e] data-[theme=dark]:[--evs-hover:rgb(255_255_255/0.04)] data-[theme=dark]:[--evs-warn:#d4a72c] data-[theme=light]:[--evs-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--evs-fg:var(--cg-fg,#101011)] data-[theme=light]:[--evs-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--evs-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--evs-control:#8f8f8f] data-[theme=light]:[--evs-hover:rgb(0_0_0/0.03)] data-[theme=light]:[--evs-warn:#946800] [&_*]:box-border",
+  root: "group/evs relative box-border w-full max-w-full min-w-0 @container isolate [interpolate-size:allow-keywords] [padding:var(--cg-section-y,clamp(64px,9cqi,120px))_max(var(--cg-section-x,clamp(20px,5cqi,56px)),calc((100%_-_var(--cg-section-max,1240px))_/_2_+_var(--cg-section-x,clamp(20px,5cqi,56px))))] bg-[color:var(--evs-bg)] text-[color:var(--evs-fg)] text-left [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] [--evs-accent:var(--cg-accent,var(--evs-accent-prop,#ff5a1f))] [--evs-strong:var(--cg-accent-text,color-mix(in_oklab,var(--evs-accent)_78%,var(--evs-fg)))] [--evs-focus:var(--cg-focus,var(--evs-fg))] [--evs-on-accent:var(--cg-paper,#f4f4f5)] [--evs-display:var(--cg-font-display,var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif))] [--evs-mono:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] data-[theme=dark]:[--evs-bg:var(--cg-bg,#0b0b0c)] data-[theme=dark]:[--evs-fg:var(--cg-fg,#f4f4f5)] data-[theme=dark]:[--evs-muted:var(--cg-muted,#a3a3ab)] data-[theme=dark]:[--evs-border:var(--cg-border,#2f2f35)] data-[theme=dark]:[--evs-control:#5e5e5e] data-[theme=dark]:[--evs-hover:rgb(255_255_255/0.04)] data-[theme=dark]:[--evs-warn:#d4a72c] data-[theme=light]:[--evs-bg:var(--cg-bg,#f0f0ef)] data-[theme=light]:[--evs-fg:var(--cg-fg,#101011)] data-[theme=light]:[--evs-muted:var(--cg-muted,#57575c)] data-[theme=light]:[--evs-border:var(--cg-border,#d2d2d1)] data-[theme=light]:[--evs-control:#8f8f8f] data-[theme=light]:[--evs-hover:rgb(0_0_0/0.03)] data-[theme=light]:[--evs-warn:#946800] [&_*]:box-border",
   head: "grid gap-3.5 max-w-[760px] mb-8",
   kicker: "flex flex-wrap items-center gap-x-3.5 gap-y-2",
   eyebrow: "inline-flex items-center gap-2.5 text-[color:var(--evs-muted)] text-[14px] font-medium leading-[1.3] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:size-2 before:rounded-[2px] before:bg-[color:var(--evs-accent)] forced-colors:before:[forced-color-adjust:none] forced-colors:before:bg-[CanvasText]",
   note: "py-[3px] px-2.5 border border-[color:var(--evs-border)] rounded-[10px] text-[color:var(--evs-muted)] text-[13px] leading-[1.4]",
-  title: "m-0 [font-family:var(--evs-display)] text-[length:clamp(32px,5.6cqi,60px)] font-semibold leading-[1.04] tracking-[-0.035em] [overflow-wrap:anywhere]",
+  title: "m-0 [font-family:var(--evs-display)] text-[length:var(--cg-title-size,clamp(2.2rem,5.4cqi,3.75rem))] font-semibold leading-[1.04] tracking-[-0.035em] [overflow-wrap:anywhere]",
   text: "m-0 max-w-[60ch] text-[color:var(--evs-muted)] text-[16px] leading-[1.6] [overflow-wrap:anywhere]",
   signal: "mb-1 overflow-x-auto [scrollbar-width:thin] [&[hidden]]:hidden",
   stops: "flex border-b border-[color:var(--evs-border)]",
@@ -560,6 +562,7 @@ export default function EventSchedule({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: EventScheduleProps) {
   const uid = useId();
@@ -879,7 +882,7 @@ export default function EventSchedule({
   };
 
   return (
-    <section data-mech="event-schedule"
+    <section id={anchor} data-mech="event-schedule"
       className={C.root + ' ' + className}
       data-theme={theme}
       style={vars}

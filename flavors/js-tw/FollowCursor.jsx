@@ -20,6 +20,7 @@ const STATES = `[data-fc][data-active] [data-fc-part]{opacity:1}
 [data-fc][data-blend] [data-fc-part]{mix-blend-mode:difference}
 @media (pointer:fine){[data-fc][data-hide][data-active],[data-fc][data-hide][data-active] *{cursor:none!important}}`;
 
+/** @param {Record<string, any>} props */
 export default function FollowCursor({
   children,
   color = '#FF5A1F',
@@ -30,6 +31,7 @@ export default function FollowCursor({
   hoverScale = 1.8,
   blend = false,
   hideCursor = true,
+  id,
   className = '',
 }) {
   const wrapRef = useRef(null);
@@ -116,6 +118,7 @@ export default function FollowCursor({
 
   return (
     <div
+      id={id}
       ref={wrapRef}
       className={`relative isolate ${className}`}
       data-fc=""

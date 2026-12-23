@@ -72,6 +72,8 @@ export interface ExpandingPanelsProps {
   gap?: number;
   /** Ms to open. */
   duration?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -82,12 +84,13 @@ export default function ExpandingPanels({
   height = 380,
   gap = 8,
   duration = 700,
+  id,
   className = '',
 }: ExpandingPanelsProps) {
   const [active, setActive] = useState(defaultIndex);
 
   return (
-    <div data-mech="expanding-panels"
+    <div id={id} data-mech="expanding-panels"
       className={`flex h-[var(--ep-height)] w-full gap-[var(--ep-gap)] max-sm:flex-col ${className}`}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ep-height': `${height}px`, '--ep-gap': `${gap}px`, '--ep-duration': `${duration}ms` } as CSSProperties}
     >

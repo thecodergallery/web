@@ -36,6 +36,8 @@ export interface TeamGridProps {
   theme?: 'dark' | 'light';
   /** Accent colour. It also tints the first tile. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -69,6 +71,7 @@ export default function TeamGrid({
   hiringHref = '#',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: TeamGridProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -97,7 +100,7 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section data-mech="team-grid" className={`team-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--tg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="team-grid" className={`team-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--tg-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="team-grid__inner">
         <header className="team-grid__head">
           <div>

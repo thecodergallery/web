@@ -10,6 +10,7 @@ const KEYFRAMES = `
 
 const BLOB_POSITION = ['left-[5%] top-[5%]', 'right-0 top-[15%]', 'bottom-0 left-[25%]'];
 
+/** @param {Record<string, any>} props */
 export default function Aurora({
   colors = ['#FF8A3D', '#FF3D8B', '#7C5CFF'],
   speed = 1,

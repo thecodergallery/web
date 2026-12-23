@@ -65,6 +65,7 @@ export default function PromptHero({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -289,7 +290,7 @@ export default function PromptHero({
   const vars = { '--ph-accent-prop': accent, minHeight: height };
 
   return (
-    <section
+    <section id={id}
       data-mech="prompt-hero"
       ref={rootRef}
       className={'cg-ph ' + className}

@@ -209,6 +209,7 @@ const styles = `.directory-404 {
   box-shadow: 0 1px 0 color-mix(in oklab, var(--a), #000 48%);
   translate: 0 3px;
 }`;
+/** @param {Record<string, any>} props */
 export default function Directory404({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -223,10 +224,12 @@ export default function Directory404({
   docs = '/components/introduction',
   journal = '/blog/',
   contact = '/links',
+  id,
   className = '',
 }) {
   return (
     <section
+      id={id}
       data-mech="directory-404"
       className={'directory-404 ' + className}
       data-theme={theme}

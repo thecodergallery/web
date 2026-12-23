@@ -491,6 +491,7 @@ const Arrow = ({ d = 'M3 13 13 3M5 3h8v8' }) => (
   </svg>
 );
 
+/** @param {Record<string, any>} props */
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   theme = 'light',

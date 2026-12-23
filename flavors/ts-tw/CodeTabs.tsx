@@ -136,6 +136,8 @@ export interface CodeTabsProps {
   theme?: 'dark' | 'light';
   accent?: string;
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -416,6 +418,7 @@ export default function CodeTabs({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }: CodeTabsProps) {
   const uid = useId();
@@ -537,7 +540,7 @@ export default function CodeTabs({
   const keys = mac ? '⌘C' : 'Ctrl+C';
 
   return (
-    <div data-mech="code-tabs" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div id={id} data-mech="code-tabs" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       {(title || text) && (
         <div className={C.head}>
           {title && <h2 className={C.title}>{title}</h2>}

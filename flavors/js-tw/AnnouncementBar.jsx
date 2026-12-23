@@ -179,6 +179,7 @@ const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #0b0b0c);--ab-fg:va
 
 const pad = (n) => String(n).padStart(2, '0');
 
+/** @param {Record<string, any>} props */
 export default function AnnouncementBar({
   messages = [
     { tag: 'New', text: 'Evening appointments now on Wednesdays until 8pm.', linkLabel: 'Book a time', href: '#' },
@@ -199,6 +200,7 @@ export default function AnnouncementBar({
   background = undefined,
   foreground = undefined,
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [i, setI] = useState(0);
@@ -262,6 +264,7 @@ export default function AnnouncementBar({
 
   return (
     <div
+      id={id}
       data-mech="announcement-bar"
       data-announcement-bar=""
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}

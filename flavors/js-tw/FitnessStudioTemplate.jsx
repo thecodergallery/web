@@ -717,6 +717,7 @@ function Film({ open, onClose, videoSrc }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function FitnessStudioTemplate({
   brand = 'Kinetik',
   theme = 'dark',

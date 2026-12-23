@@ -13,6 +13,8 @@ export interface MorphingDockProps {
   duration?: number;
   closeOutside?: boolean;
   theme?: 'light' | 'dark';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 const paths = [
@@ -46,6 +48,7 @@ export default function MorphingDock({
   duration = 360,
   closeOutside = true,
   theme = 'dark',
+  id: anchor,
   className = '',
 }: MorphingDockProps) {
   const light = theme === 'light';
@@ -290,7 +293,7 @@ export default function MorphingDock({
     last.current?.focus();
   }
   return (
-    <div data-mech="morphing-dock" data-theme={theme}
+    <div id={anchor} data-mech="morphing-dock" data-theme={theme}
       ref={root}
       className={'mdk-shell ' + className}
       style={{ ['--m-accent-prop' as string]: accent, 

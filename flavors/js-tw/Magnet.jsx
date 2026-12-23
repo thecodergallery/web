@@ -5,7 +5,8 @@ import { useEffect, useRef } from 'react';
  * comes near, then springs back. Tailwind CSS. Zero dependencies.
  */
 
-export default function Magnet({ children, strength = 0.35, padding = 80, disabled = false, className = '' }) {
+/** @param {Record<string, any>} props */
+export default function Magnet({ children, strength = 0.35, padding = 80, disabled = false, id, className = '' }) {
   const wrapRef = useRef(null);
   const innerRef = useRef(null);
 
@@ -49,6 +50,7 @@ export default function Magnet({ children, strength = 0.35, padding = 80, disabl
 
   return (
     <div
+      id={id}
       ref={wrapRef}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

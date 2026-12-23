@@ -30,6 +30,8 @@ export interface BeforeAfterSliderProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the handle and the redesign. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -99,6 +101,7 @@ export default function BeforeAfterSlider({
   changes = ['Online booking in two taps', 'Loads in 1.4s instead of 6.8s', 'Reviews and prices up front'],
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: BeforeAfterSliderProps) {
   const frame = useRef<HTMLDivElement>(null);
@@ -172,7 +175,7 @@ export default function BeforeAfterSlider({
   };
 
   return (
-    <section data-mech="before-after-slider" className={`before-after ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="before-after-slider" className={`before-after ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ba-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="before-after__inner">
         <header className="before-after__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="before-after__eyebrow">{eyebrow}</span>}

@@ -123,6 +123,7 @@ const styles = `.ocean-404 {
   box-shadow: 0 1px 0 color-mix(in oklab, var(--a), #000 48%);
   translate: 0 3px;
 }`;
+/** @param {Record<string, any>} props */
 export default function Ocean404({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -135,10 +136,12 @@ export default function Ocean404({
   showCode = true,
   animate = true,
   speed = 12,
+  id,
   className = '',
 }) {
   return (
     <section
+      id={id}
       className={'ocean-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}

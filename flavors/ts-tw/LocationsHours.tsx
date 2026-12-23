@@ -161,6 +161,8 @@ export interface LocationsHoursProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the pin, today's row and the button. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -243,6 +245,7 @@ export default function LocationsHours({
   twelveHour = false,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: LocationsHoursProps) {
   const id = useId();
@@ -269,17 +272,17 @@ export default function LocationsHours({
   const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
 
   return (
-    <section data-mech="locations-hours"
+    <section id={anchor} data-mech="locations-hours"
       data-locations-hours=""
       className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header className="flex flex-col items-start gap-[16px] max-w-[720px] mb-[clamp(32px,5cqi,56px)]">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--lh-muted)]">{eyebrow}</span>}
-          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]">{title}</h2>
           {text && <p className="max-w-[32em] m-0 text-[color:var(--lh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
         </header>
 

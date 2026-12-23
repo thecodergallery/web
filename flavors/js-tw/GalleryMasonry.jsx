@@ -180,6 +180,7 @@ function Art({ i, ratio, color }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function GalleryMasonry({
   eyebrow = 'Our work',
   title = 'Spaces we have built.',
@@ -204,6 +205,7 @@ export default function GalleryMasonry({
   allLabel = 'All',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const [filter, setFilter] = useState(null);
@@ -231,6 +233,7 @@ export default function GalleryMasonry({
 
   return (
     <section
+      id={id}
       data-mech="gallery-masonry"
       data-gallery-masonry=""
       className={`[container-type:inline-size] bg-[var(--gm-bg)] text-[color:var(--gm-fg)] ${className}`}
@@ -243,7 +246,7 @@ export default function GalleryMasonry({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-gm-head="" className="flex flex-col gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[640px]">
             {eyebrow && (
@@ -259,7 +262,7 @@ export default function GalleryMasonry({
                 fontFamily:
                   'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
               }}
-              className="m-0 [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+              className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
             >
               {title}
             </h2>

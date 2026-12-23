@@ -326,6 +326,7 @@ function Card({ c, i, total, readLabel }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function CaseStudyShowcase({
   eyebrow = 'Selected work',
   title = 'Work that moved the numbers.',
@@ -376,10 +377,12 @@ export default function CaseStudyShowcase({
   stack = true,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   return (
     <section
+      id={id}
       data-mech="case-study-showcase"
       data-case-showcase=""
       className={`[container-type:inline-size] bg-[var(--csh-bg)] text-[color:var(--csh-fg)] ${className}`}
@@ -391,7 +394,7 @@ export default function CaseStudyShowcase({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-csh-head="" className="grid gap-[20px] mb-[clamp(36px,5cqi,64px)]">
           <div>
             {eyebrow && (
@@ -407,7 +410,7 @@ export default function CaseStudyShowcase({
                 fontFamily:
                   'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
               }}
-              className="max-w-[13em] m-[18px_0_0] [font-size:clamp(2.2rem,5.2cqi,3.75rem)] font-semibold leading-none tracking-[-0.04em]"
+              className="max-w-[13em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
             >
               {title}
             </h2>

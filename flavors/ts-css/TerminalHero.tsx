@@ -42,6 +42,8 @@ export interface TerminalHeroProps {
   accent?: string;
   /** Minimum height of the section. */
   height?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -69,6 +71,7 @@ export default function TerminalHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id: anchor,
   className = '',
 }: TerminalHeroProps) {
   const rows = lines.map(parse);
@@ -116,7 +119,7 @@ export default function TerminalHero({
   const done = still ? rows.length : line;
 
   return (
-    <section data-mech="terminal-hero"
+    <section id={anchor} data-mech="terminal-hero"
       className={`terminal-hero ${className}`}
       data-theme={theme}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}

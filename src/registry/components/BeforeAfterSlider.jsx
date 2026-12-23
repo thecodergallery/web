@@ -72,6 +72,7 @@ function NewPage() {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function BeforeAfterSlider({
   eyebrow = 'Before and after',
   title = 'Same business. A new first impression.',
@@ -85,6 +86,7 @@ export default function BeforeAfterSlider({
   changes = ['Online booking in two taps', 'Loads in 1.4s instead of 6.8s', 'Reviews and prices up front'],
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const frame = useRef(null);
@@ -158,7 +160,7 @@ export default function BeforeAfterSlider({
   };
 
   return (
-    <section
+    <section id={id}
       data-mech="before-after-slider"
       className={`before-after ${className}`}
       data-theme={theme}

@@ -25,6 +25,8 @@ export interface LogoMarqueeProps {
   theme?: 'dark' | 'light';
   /** Accent colour for the logo you point at. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -38,13 +40,14 @@ export default function LogoMarquee({
   speed = 36,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }: LogoMarqueeProps) {
   const half = Math.ceil(logos.length / 2);
   const lines = rows === 2 && logos.length > 3 ? [logos.slice(0, half), logos.slice(half)] : [logos];
 
   return (
-    <section data-mech="logo-marquee" className={`logo-marquee ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` } as CSSProperties}>
+    <section id={id} data-mech="logo-marquee" className={`logo-marquee ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--lm-accent': `var(--cg-accent, ${accent})`, '--lm-speed': `${speed}s` } as CSSProperties}>
       <div className="logo-marquee__inner">
         {(eyebrow || title) && (
           <header className="logo-marquee__head">

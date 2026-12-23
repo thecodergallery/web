@@ -7,6 +7,7 @@ import { useSyncExternalStore, useEffect, useRef } from 'react';
  * themes. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function DotMatrix({
   color = 'currentColor',
   gap = 22,

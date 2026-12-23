@@ -156,6 +156,7 @@ export default function ReadingProgressToc({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -302,7 +303,7 @@ export default function ReadingProgressToc({
   const now = sections[current];
 
   return (
-    <div
+    <div id={id}
       data-mech="reading-progress-toc"
       ref={rootRef}
       className={'cg-rpt ' + className}

@@ -105,6 +105,7 @@ function Demo({ kind }) {
  * itself to its own width. Dark or light theme. Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
@@ -129,6 +130,7 @@ export default function BentoFeatures({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const desktop = columns === 'auto' ? (features.length >= 6 ? 3 : undefined) : Math.max(1, Math.floor(columns) || 1);
@@ -145,7 +147,7 @@ export default function BentoFeatures({
   }, []);
 
   return (
-    <section
+    <section id={id}
       data-mech="bento-features"
       ref={rootRef}
       className={`bento-features ${className}`}

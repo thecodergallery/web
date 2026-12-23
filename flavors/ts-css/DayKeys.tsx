@@ -46,6 +46,8 @@ export interface DayKeysProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -86,6 +88,7 @@ export default function DayKeys({
   onPick,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: DayKeysProps) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -146,7 +149,7 @@ export default function DayKeys({
   const weeks = Math.ceil((lead + length) / 7);
   const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
   return (
-    <section
+    <section id={anchor}
       className={`day-keys ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -155,7 +158,7 @@ export default function DayKeys({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             <p>
               {say(total)} in {year}
             </p>

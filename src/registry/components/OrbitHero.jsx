@@ -30,6 +30,7 @@ const ICONS = {
 
 const RINGS = [3, 4, Infinity]; // icons per ring, inner first
 
+/** @param {Record<string, any>} props */
 export default function OrbitHero({
   eyebrow = '120+ integrations',
   title = 'Plays nicely with everything you use.',
@@ -57,6 +58,7 @@ export default function OrbitHero({
   decoration = 'none',
   accent = '#FF5A1F',
   height = '100svh', // min height of the section
+  id,
   className = '',
 }) {
   // split the icons over the three rings
@@ -68,7 +70,7 @@ export default function OrbitHero({
   }
 
   return (
-    <section
+    <section id={id}
       data-mech="orbit-hero"
       className={`orbit-hero ${className}`}
       data-theme={theme}

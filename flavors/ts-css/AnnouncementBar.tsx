@@ -77,6 +77,8 @@ export interface AnnouncementBarProps {
   background?: string;
   foreground?: string;
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -97,6 +99,7 @@ export default function AnnouncementBar({
   background = undefined,
   foreground = undefined,
   accent = '#FF5A1F',
+  id,
   className = '',
 }: AnnouncementBarProps) {
   const [i, setI] = useState(0);
@@ -159,7 +162,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div data-mech="announcement-bar" className={`announcement-bar ${className}`} data-theme={theme} data-closed={closed || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div id={id} data-mech="announcement-bar" className={`announcement-bar ${className}`} data-theme={theme} data-closed={closed || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="announcement-bar__clip">
         <div
           className="announcement-bar__inner"

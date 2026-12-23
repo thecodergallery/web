@@ -90,6 +90,7 @@ const C = {
     'justify-self-end inline-flex items-center gap-2 min-w-11 min-h-11 px-4 py-0 border border-[color:var(--mrt-line)] rounded-[10px] bg-transparent text-[color:var(--mrt-muted)] [font:500_14px/1_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] cursor-pointer [transition:color_.2s_ease,border-color_.2s_ease] hover:text-[color:var(--mrt-fg)] hover:border-[color:var(--mrt-c1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--mrt-focus)] motion-reduce:invisible motion-reduce:[transition:none] forced-colors:border-[color:ButtonText] forced-colors:text-[color:ButtonText]',
 };
 
+/** @param {Record<string, any>} props */
 export default function MaskRevealText({
   text = 'Every line surfaces through a slow band of light as it scrolls into view.',
   as: Tag = 'h2',

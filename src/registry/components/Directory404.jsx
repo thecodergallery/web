@@ -1,5 +1,6 @@
 import './Directory404.css';
 
+/** @param {Record<string, any>} props */
 export default function Directory404({
   theme = 'dark',
   accent = '#FF5A1F',
@@ -14,10 +15,11 @@ export default function Directory404({
   docs = '/components/introduction',
   journal = '/blog/',
   contact = '/links',
+  id,
   className = '',
 }) {
   return (
-    <section
+    <section id={id}
       data-mech="directory-404"
       className={'directory-404 ' + className}
       data-theme={theme}

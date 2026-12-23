@@ -131,6 +131,8 @@ export interface PromptHeroProps {
   accent?: string;
   /** @deprecated No longer has any effect. */
   decoration?: 'default' | 'none';
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -230,6 +232,7 @@ export default function PromptHero({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: PromptHeroProps) {
   const uid = useId();
@@ -450,7 +453,7 @@ export default function PromptHero({
   const vars = { '--ph-accent-prop': accent, minHeight: height } as CSSProperties;
 
   return (
-    <section data-mech="prompt-hero" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
+    <section id={id} data-mech="prompt-hero" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} style={vars} aria-labelledby={titleId}>
       <div className={C.inner}>
         <div className={C.grid}>
           <header className={C.head}>

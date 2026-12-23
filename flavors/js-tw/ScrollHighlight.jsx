@@ -9,6 +9,7 @@ import { useEffect, useRef } from 'react';
 const WORD =
   'opacity-[clamp(var(--sh-dim),calc(var(--sh-p)*var(--sh-n)_-_var(--i)),1)] [transition:opacity_0.15s_linear] motion-reduce:opacity-100';
 
+/** @param {Record<string, any>} props */
 export default function ScrollHighlight({
   text = 'Great interfaces feel inevitable. Every pixel earns its place, every motion has a reason.',
   dimOpacity = 0.15,

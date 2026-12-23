@@ -454,6 +454,7 @@ function SampleScreen() {
 const fit = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const round = (n) => Math.round(n * 10) / 10;
 
+/** @param {Record<string, any>} props */
 export default function ProductTour({
   steps = SAMPLE_STEPS,
   children,
@@ -469,6 +470,7 @@ export default function ProductTour({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -723,6 +725,7 @@ export default function ProductTour({
 
   return (
     <section
+      id={id}
       data-mech="product-tour"
       ref={rootRef}
       className={C.root + ' ' + className}

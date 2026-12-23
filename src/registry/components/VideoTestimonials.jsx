@@ -93,6 +93,7 @@ export default function VideoTestimonials({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -314,7 +315,7 @@ export default function VideoTestimonials({
       : undefined;
 
   return (
-    <section
+    <section id={id}
       data-mech="video-testimonials"
       className={'cg-vt ' + className}
       data-theme={theme}

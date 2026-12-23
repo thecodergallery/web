@@ -57,6 +57,7 @@ const STYLES = `[data-keycap-cta]{--kc-bg:var(--cg-bg, #0b0b0c);--kc-fg:var(--cg
  * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function KeycapCTA({
   eyebrow = 'Ready when you are',
   word = 'SHIP IT', // the keys; a space starts the accent word
@@ -66,6 +67,7 @@ export default function KeycapCTA({
   keyboard = true, // press along with the real keyboard while in view
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const chars = Array.from(String(word).toUpperCase());
@@ -160,6 +162,7 @@ export default function KeycapCTA({
 
   return (
     <section
+      id={id}
       data-mech="keycap-cta"
       ref={rootRef}
       data-keycap-cta=""
@@ -174,7 +177,7 @@ export default function KeycapCTA({
       <style>{STYLES}</style>
       <div
         data-kc-inner
-        className="mx-auto flex max-w-[1240px] flex-col items-center px-5 py-[clamp(72px,11cqi,140px)] text-center"
+        className="mx-auto flex max-w-[var(--cg-section-max,1240px)] flex-col items-center px-5 py-[clamp(72px,11cqi,140px)] text-center"
       >
         {eyebrow && (
           <span

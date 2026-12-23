@@ -7,6 +7,7 @@ import './StackScroll.css';
  * a touch. Pure CSS sticky positioning, with a little JavaScript for the
  * depth. Your children are the cards. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function StackScroll({
   children,
   top = 80, // px from the top where the first card pins
@@ -15,6 +16,7 @@ export default function StackScroll({
   scaleStep = 0.05, // how much a card shrinks for each card on top of it
   dim = 0.12, // how much a card darkens for each card on top of it
   scrollContainer, // optional ref to a scrolling element (defaults to the page)
+  id,
   className = '',
 }) {
   const ref = useRef(null);
@@ -64,7 +66,7 @@ export default function StackScroll({
   }, [scrollContainer, top, offset, scaleStep, dim, cards.length]);
 
   return (
-    <div
+    <div id={id}
       data-mech="stack-scroll"
       ref={ref}
       className={`stack-scroll ${className}`}

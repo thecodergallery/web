@@ -27,6 +27,7 @@ const parse = (line) => {
  * from the start, so nothing jumps. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function Terminal({
   lines = [
     '$ npm create vite@latest my-app',
@@ -43,6 +44,7 @@ export default function Terminal({
   lineDelay = 420,
   loop = true,
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const rows = lines.map(parse);
@@ -92,6 +94,7 @@ export default function Terminal({
 
   return (
     <div
+      id={anchor}
       ref={ref}
       className={`w-full max-w-[640px] overflow-hidden rounded-[16px] border border-[var(--cg-paper,#f4f4f5)]/[0.12] bg-[color:var(--cg-bg,#0b0b0c)] text-left text-[color:var(--cg-fg,#f4f4f5)] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] ${className}`}
       style={{

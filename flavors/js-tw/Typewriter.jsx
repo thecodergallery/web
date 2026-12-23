@@ -54,6 +54,7 @@ const CARETS = {
   underscore: 'h-[0.08em] w-[0.55em]',
 };
 
+/** @param {Record<string, any>} props */
 export default function Typewriter({
   phrases = ['Hello, world.', 'Ship something today.'],
   typeSpeed = 70,

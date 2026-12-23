@@ -27,6 +27,8 @@ const styles = `/* Typing Deck: CoderGallery Mechanical. A keyboard that types b
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Typing Deck: CoderGallery Mechanical. A keyboard that types b
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -368,6 +370,8 @@ export interface TypingDeckProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -385,6 +389,7 @@ export default function TypingDeck({
   onSend,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: TypingDeckProps) {
   const root = useRef<HTMLElement>(null);
@@ -483,7 +488,7 @@ export default function TypingDeck({
     </button>
   );
   return (
-    <section
+    <section id={anchor}
       ref={root}
       className={`typing-deck-tw ${className}`}
       data-theme={theme}

@@ -51,9 +51,9 @@ const styles = `/* Odometer Pricing: CoderGallery Mechanical. Plans are keys, pr
     outline-offset: 3px;
   }
   & .op-board {
-    max-width: 1240px;
+    max-width: var(--cg-section-max, 1240px);
     margin-inline: auto;
-    padding: clamp(36px, 6cqi, 88px) clamp(16px, 4.5cqi, 64px);
+    padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   }
   & .op-lamp {
     flex: none;
@@ -85,7 +85,7 @@ const styles = `/* Odometer Pricing: CoderGallery Mechanical. Plans are keys, pr
   }
   & h2 {
     max-width: 16ch;
-    font: 600 clamp(32px, 5cqi, 60px) / 1.04 var(--m-display);
+    font: 600 var(--cg-title-size, clamp(2.2rem, 5.2cqi, 3.75rem)) / 1.04 var(--m-display);
     letter-spacing: -0.035em;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -425,6 +425,8 @@ export interface OdometerPricingProps {
   decoration?: 'default' | 'none';
   /** Accent for the lever, lamps and the picked plan. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -466,6 +468,7 @@ export default function OdometerPricing({
   onPlanChange,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: OdometerPricingProps) {
   const group = useId();
@@ -478,7 +481,7 @@ export default function OdometerPricing({
   );
   const [touched, setTouched] = useState(false);
   return (
-    <section
+    <section id={id}
       className={`odometer-pricing-tw ${className}`}
       data-theme={theme}
       style={{ '--m-accent-prop': accent, '--op-count': Math.min(plans.length, 4) } as CSSProperties}

@@ -32,6 +32,7 @@ const wire = (c, r) => {
   return `M${x} ${y}C${mx} ${y} ${mx} 150 250 150`;
 };
 
+/** @param {Record<string, any>} props */
 export default function IntegrationsGrid({
   eyebrow = 'Integrations',
   title = 'Plugs into the tools you already use.',
@@ -57,6 +58,7 @@ export default function IntegrationsGrid({
   linkHref = '#',
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const list = apps.slice(0, SPOTS.length);
@@ -72,7 +74,7 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section
+    <section id={id}
       data-mech="integrations-grid"
       className={`integrations-grid ${className}`}
       data-theme={theme}

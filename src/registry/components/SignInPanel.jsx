@@ -29,6 +29,7 @@ function ProviderIcon({ name }) {
   return <span className="sign-in-panel__provider-letter">{name.charAt(0)}</span>;
 }
 
+/** @param {Record<string, any>} props */
 export default function SignInPanel({
   brand = 'Northwind',
   quotes = [
@@ -60,6 +61,7 @@ export default function SignInPanel({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -112,7 +114,7 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section
+    <section id={anchor}
       data-mech="sign-in-panel"
       className={`sign-in-panel ${className}`}
       data-theme={theme}

@@ -20,6 +20,7 @@ const ICONS = {
   heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
 };
 
+/** @param {Record<string, any>} props */
 export default function HowItWorksSteps({
   eyebrow = 'How it works',
   title = 'From first call to launch in four steps.',
@@ -55,6 +56,7 @@ export default function HowItWorksSteps({
   scrollContainer,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const listRef = useRef(null);
@@ -95,7 +97,7 @@ export default function HowItWorksSteps({
   }, [scrollContainer, steps.length]);
 
   return (
-    <section
+    <section id={id}
       data-mech="how-it-works-steps"
       className={`how-it-works ${className}`}
       data-theme={theme}

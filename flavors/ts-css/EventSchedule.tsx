@@ -92,6 +92,8 @@ export interface EventScheduleProps {
   glow?: number;
   /** @deprecated No longer has any effect. */
   grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -396,6 +398,7 @@ export default function EventSchedule({
   height,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: EventScheduleProps) {
   const uid = useId();
@@ -715,7 +718,7 @@ export default function EventSchedule({
   };
 
   return (
-    <section data-mech="event-schedule"
+    <section id={anchor} data-mech="event-schedule"
       className={'cg-evs ' + className}
       data-theme={theme}
       style={vars}

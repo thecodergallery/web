@@ -687,6 +687,7 @@ const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDa
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const tabId = (s) => `lb-tab-${s.replace(/\W+/g, '-')}`;
 
+/** @param {Record<string, any>} props */
 export default function LocalBusinessTemplate({
   brand = 'Olive & Ash',
   theme = 'dark',

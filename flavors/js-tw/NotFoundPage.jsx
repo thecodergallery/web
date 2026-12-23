@@ -118,6 +118,7 @@ const STYLES = `[data-not-found-page]{--nf-bg:var(--cg-bg, #0b0b0c);--nf-fg:var(
  * dependencies.
  */
 
+/** @param {Record<string, any>} props */
 export default function NotFoundPage({
   code = '404',
   title = 'This page took a wrong turn.',
@@ -141,6 +142,7 @@ export default function NotFoundPage({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const rootRef = useRef(null);
@@ -167,6 +169,7 @@ export default function NotFoundPage({
 
   return (
     <section
+      id={id}
       data-mech="not-found-page"
       ref={rootRef}
       data-not-found-page=""

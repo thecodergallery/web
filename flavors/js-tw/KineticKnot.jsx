@@ -76,6 +76,7 @@ function draw(ctx, pitch, yaw, roll, count, color) {
   }
 }
 
+/** @param {Record<string, any>} props */
 export default function KineticKnot({ color = '#FF5A1F', folds = 216, speed = 1, interactive = true, className = '' }) {
   const ref = useRef(null);
   const pose = useRef({ pitch: 0.32, yaw: -0.09, time: 0 });

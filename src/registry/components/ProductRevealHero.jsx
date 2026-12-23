@@ -51,6 +51,7 @@ function MockApp() {
  * screen. Works with the page or any scrolling box. Dark or light theme,
  * flat colours. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function ProductRevealHero({
   children = null, // your screenshot or product UI; a sample dashboard by default
   eyebrow = 'New: Reports 2.0',
@@ -65,6 +66,7 @@ export default function ProductRevealHero({
   decoration = 'none',
   accent = '#FF5A1F',
   scrollContainer, // optional ref to a scrolling element
+  id,
   className = '',
 }) {
   const outerRef = useRef(null);
@@ -131,7 +133,7 @@ export default function ProductRevealHero({
   }, [length]);
 
   return (
-    <section
+    <section id={id}
       data-mech="product-reveal-hero"
       ref={outerRef}
       className={`reveal-hero ${className}`}

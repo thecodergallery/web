@@ -158,6 +158,7 @@ export default function PollCard({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id: anchor,
   className = '',
 }) {
   const uid = useId();
@@ -264,7 +265,7 @@ export default function PollCard({
   const pill = note ?? (sample ? 'Sample data' : '');
 
   return (
-    <div data-mech="poll-card" className={'cg-poll ' + className} data-theme={theme} style={vars}>
+    <div id={anchor} data-mech="poll-card" className={'cg-poll ' + className} data-theme={theme} style={vars}>
       <section
         className="cg-poll__card"
         aria-labelledby={qid}

@@ -20,6 +20,8 @@ export interface TileTrailProps {
   brush?: number;
   /** Faint grid lines. */
   grid?: boolean;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
   children?: ReactNode;
 }
@@ -31,6 +33,7 @@ export default function TileTrail({
   duration = 900,
   brush = 1,
   grid = true,
+  id: anchor,
   className = '',
   children,
 }: TileTrailProps) {
@@ -165,7 +168,7 @@ export default function TileTrail({
   }, [color, cellSize, grid]);
 
   return (
-    <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`tile-trail ${className}`}>
+    <div id={anchor} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} ref={wrapRef} className={`tile-trail ${className}`}>
       <canvas ref={canvasRef} className="tile-trail__canvas" aria-hidden="true" />
       {children && <div className="tile-trail__content">{children}</div>}
     </div>

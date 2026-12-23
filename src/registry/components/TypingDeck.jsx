@@ -70,6 +70,7 @@ export default function TypingDeck({
   onSend,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const root = useRef(null);
@@ -169,6 +170,7 @@ export default function TypingDeck({
   );
   return (
     <section
+      id={anchor}
       ref={root}
       className={`typing-deck ${className}`}
       data-theme={theme}

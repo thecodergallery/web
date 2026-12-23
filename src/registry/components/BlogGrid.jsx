@@ -31,6 +31,7 @@ function Cover({ post, index }) {
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function BlogGrid({
   eyebrow = 'Journal',
   title = 'Notes from the studio.',
@@ -101,6 +102,7 @@ export default function BlogGrid({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const cats = Array.from(new Set(posts.map((p) => p.category).filter((c) => Boolean(c))));
@@ -122,7 +124,7 @@ export default function BlogGrid({
   );
 
   return (
-    <section
+    <section id={id}
       data-mech="blog-grid"
       className={`blog-grid ${className}`}
       data-theme={theme}

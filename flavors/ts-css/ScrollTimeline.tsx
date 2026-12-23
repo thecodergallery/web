@@ -69,6 +69,8 @@ export interface ScrollTimelineProps {
   theme?: 'dark' | 'light';
   /** Accent colour for dots, highlights and buttons. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -111,6 +113,7 @@ export default function ScrollTimeline({
   showDetails = true,
   reverse = false,
   showProgress = true,
+  id,
   className = '',
 }: ScrollTimelineProps) {
   if (reverse) entries = [...entries].reverse();
@@ -154,7 +157,7 @@ export default function ScrollTimeline({
   }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
 
   return (
-    <section data-mech="scroll-timeline"
+    <section id={id} data-mech="scroll-timeline"
       className={`scroll-timeline ${className}`}
       data-theme={theme}
       style={

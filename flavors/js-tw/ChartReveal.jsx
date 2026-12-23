@@ -289,6 +289,7 @@ function Marker({ shape, x, y, size, className }) {
   return <circle className={className} cx={r2(x)} cy={r2(y)} r={size} />;
 }
 
+/** @param {Record<string, any>} props */
 export default function ChartReveal({
   radius = 16,
   showLegend = true,
@@ -304,6 +305,7 @@ export default function ChartReveal({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -482,6 +484,7 @@ export default function ChartReveal({
 
   return (
     <figure
+      id={id}
       data-mech="chart-reveal"
       ref={rootRef}
       className={C.root + ' ' + className}

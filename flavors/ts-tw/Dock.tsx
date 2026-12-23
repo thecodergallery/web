@@ -95,6 +95,8 @@ export interface DockProps {
   magnification?: number;
   /** Px of influence around the cursor. */
   distance?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -109,6 +111,7 @@ export default function Dock({
   baseSize = 48,
   magnification = 78,
   distance = 140,
+  id,
   className = '',
 }: DockProps) {
   const refs = useRef<(HTMLElement | null)[]>([]);
@@ -135,7 +138,7 @@ export default function Dock({
   };
 
   return (
-    <nav data-mech="dock"
+    <nav id={id} data-mech="dock"
       className={`inline-flex h-[calc(var(--dock-base)_+_20px)] items-end gap-2.5 rounded-[16px] border border-white/10 bg-[rgba(23,29,36,0.7)] px-3 py-2.5 shadow-[0_6px_0_rgb(0_0_0_/_0.32)] backdrop-blur-[16px] ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}

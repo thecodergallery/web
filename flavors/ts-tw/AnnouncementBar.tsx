@@ -198,6 +198,8 @@ export interface AnnouncementBarProps {
   background?: string;
   foreground?: string;
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -218,6 +220,7 @@ export default function AnnouncementBar({
   background = undefined,
   foreground = undefined,
   accent = '#FF5A1F',
+  id,
   className = '',
 }: AnnouncementBarProps) {
   const [i, setI] = useState(0);
@@ -280,7 +283,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div data-mech="announcement-bar"
+    <div id={id} data-mech="announcement-bar"
       data-announcement-bar=""
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}
       data-theme={theme}

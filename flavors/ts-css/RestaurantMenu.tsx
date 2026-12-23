@@ -45,6 +45,8 @@ export interface RestaurantMenuProps {
   /** Accent colour for the tab marker, chef's picks and button. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -111,6 +113,7 @@ export default function RestaurantMenu({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: RestaurantMenuProps) {
   const [tab, setTab] = useState(0);
@@ -143,7 +146,7 @@ export default function RestaurantMenu({
   };
 
   return (
-    <section data-mech="restaurant-menu" className={`restaurant-menu ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="restaurant-menu" className={`restaurant-menu ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rm-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="restaurant-menu__inner">
         <header className="restaurant-menu__head">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="restaurant-menu__eyebrow">{eyebrow}</span>}

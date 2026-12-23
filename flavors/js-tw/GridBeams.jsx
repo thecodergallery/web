@@ -47,6 +47,7 @@ const KEYFRAMES = `
 const GRID =
   'absolute inset-0 -z-10 [background-image:linear-gradient(to_right,var(--gb-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--gb-line)_1px,transparent_1px)] [background-size:var(--gb-cell)_var(--gb-cell)] [-webkit-mask-image:radial-gradient(ellipse_at_center,#000_45%,transparent_95%)] [mask-image:radial-gradient(ellipse_at_center,#000_45%,transparent_95%)]';
 
+/** @param {Record<string, any>} props */
 export default function GridBeams({
   cellSize = 48,
   beamCount = 8,

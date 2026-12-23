@@ -24,6 +24,7 @@ function scrollToEl(el) {
   else window.scrollBy({ top: el.getBoundingClientRect().top - 24, behavior });
 }
 
+/** @param {Record<string, any>} props */
 export default function Changelog({
   eyebrow = 'Changelog',
   title = 'What’s new.',
@@ -77,6 +78,7 @@ export default function Changelog({
   nav = true,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const uid = useId().replace(/:/g, '');
@@ -115,7 +117,7 @@ export default function Changelog({
   }, [releases.length]);
 
   return (
-    <section
+    <section id={id}
       data-mech="changelog"
       className={`changelog ${className}`}
       data-theme={theme}

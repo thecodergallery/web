@@ -46,6 +46,8 @@ export interface SignInPanelProps {
   /** Accent colour for the panel and the button. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -87,6 +89,7 @@ export default function SignInPanel({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: SignInPanelProps) {
   const id = useId();
@@ -139,7 +142,7 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section data-mech="sign-in-panel" className={`sign-in-panel ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={anchor} data-mech="sign-in-panel" className={`sign-in-panel ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="sign-in-panel__inner">
         <div className="sign-in-panel__card">
           <aside className="sign-in-panel__art">

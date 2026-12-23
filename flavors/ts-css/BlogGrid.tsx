@@ -41,6 +41,8 @@ export interface BlogGridProps {
   /** Accent colour for the pills and links. */
   decoration?: 'default' | 'none';
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -94,6 +96,7 @@ export default function BlogGrid({
   theme = 'dark', // 'dark' | 'light'
   decoration = 'none',
   accent = '#FF5A1F',
+  id,
   className = '',
 }: BlogGridProps) {
   const cats = Array.from(new Set(posts.map((p) => p.category).filter((c): c is string => Boolean(c))));
@@ -114,7 +117,7 @@ export default function BlogGrid({
   );
 
   return (
-    <section data-mech="blog-grid" className={`blog-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section id={id} data-mech="blog-grid" className={`blog-grid ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="blog-grid__inner">
         <header className="blog-grid__head">
           <div>

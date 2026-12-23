@@ -27,6 +27,8 @@ const styles = `/* Quiz Deck: CoderGallery Mechanical. Answer keys, a lamp per q
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Quiz Deck: CoderGallery Mechanical. Answer keys, a lamp per q
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -89,7 +91,7 @@ const styles = `/* Quiz Deck: CoderGallery Mechanical. Answer keys, a lamp per q
     gap: 12px 24px;
     margin-bottom: clamp(18px, 3.4cqi, 28px);
   }
-  & [data-head] h3 {
+  & [data-head] h2 {
     font: 600 clamp(20px, 3.4cqi, 26px) / 1.15 var(--m-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -227,14 +229,14 @@ const styles = `/* Quiz Deck: CoderGallery Mechanical. Answer keys, a lamp per q
   & .qd-lamps [data-state="wrong"]::after {
     content: "-";
   }
-  & h4 {
+  & h3 {
     margin: 26px 0 0;
     font: 600 clamp(20px, 4cqi, 26px) / 1.25 var(--m-display);
     letter-spacing: -0.02em;
     outline: none;
     text-wrap: balance;
   }
-  & h4 small {
+  & h3 small {
     display: block;
     margin-bottom: 6px;
     color: var(--m-muted);
@@ -444,6 +446,8 @@ export interface QuizDeckProps {
   theme?: 'dark' | 'light';
   /** Accent for what is on or selected. Text on it turns black or white by itself. */
   accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
   className?: string;
 }
 
@@ -483,6 +487,7 @@ export default function QuizDeck({
   onComplete,
   theme = 'dark',
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }: QuizDeckProps) {
   const group = useId();
@@ -541,7 +546,7 @@ export default function QuizDeck({
   };
   const lampText = { now: 'current', in: 'answered', right: 'right', wrong: 'wrong' };
   return (
-    <section
+    <section id={anchor}
       className={`quiz-deck-tw ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -550,7 +555,7 @@ export default function QuizDeck({
       <style>{styles}</style>
       <div data-panel="">
         <div data-head="">
-          <h3>{title}</h3>
+          <h2>{title}</h2>
           {seconds > 0 && !done && (
             <span className="qd-clock" role="timer" aria-label={`${left} seconds left`}>
               <MechDrum text={String(left).padStart(2, '0')} />
@@ -593,12 +598,12 @@ export default function QuizDeck({
               setPick(i);
             }}
           >
-            <h4 ref={heading} tabIndex={-1} id={`${group}q`}>
+            <h3 ref={heading} tabIndex={-1} id={`${group}q`}>
               <small>
                 {at + 1} of {total}
               </small>
               {now.question}
-            </h4>
+            </h3>
             <div className="qd-options" role="radiogroup" aria-labelledby={`${group}q`}>
               {now.options.slice(0, 9).map((option, i) => {
                 const mark = !locked ? undefined : i === now.answer ? 'right' : i === picks[at] ? 'wrong' : 'off';
@@ -641,14 +646,14 @@ export default function QuizDeck({
         )}
         {done && (
           <div className="qd-score">
-            <h4 ref={heading} tabIndex={-1}>
+            <h3 ref={heading} tabIndex={-1}>
               <small>Your score</small>
               <span className="qd-percent">
                 <MechDrum text={String(percent)} />
                 <span aria-hidden="true">%</span>
                 <span data-sr="">percent</span>
               </span>
-            </h4>
+            </h3>
             <p>
               {right} of {total} right.{' '}
               {passPercent > 0 && <b>{percent >= passPercent ? 'You passed.' : `You need ${passPercent}% to pass.`}</b>}

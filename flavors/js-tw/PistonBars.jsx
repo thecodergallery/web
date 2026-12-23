@@ -27,6 +27,8 @@ const styles = `/* Piston Bars: CoderGallery Mechanical. A bar chart of pistons 
   --m-mono: var(--cg-font-mono, "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   container-type: inline-size;
   width: 100%;
+  box-sizing: border-box;
+  padding: var(--cg-section-y, clamp(64px, 9cqi, 120px)) var(--cg-section-x, clamp(20px, 5cqi, 56px));
   color: var(--m-fg);
   font: 400 16px/1.5 var(--m-body);
   text-align: left;
@@ -43,7 +45,7 @@ const styles = `/* Piston Bars: CoderGallery Mechanical. A bar chart of pistons 
   & * {
     box-sizing: border-box;
   }
-  & :is(h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
+  & :is(h2, h3, h4, p, ul, ol, dl, dd, fieldset, legend) {
     margin: 0;
     padding: 0;
     border: 0;
@@ -89,7 +91,7 @@ const styles = `/* Piston Bars: CoderGallery Mechanical. A bar chart of pistons 
     gap: 12px 24px;
     margin-bottom: clamp(18px, 3.4cqi, 28px);
   }
-  & [data-head] h3 {
+  & [data-head] h2 {
     font: 600 clamp(20px, 3.4cqi, 26px) / 1.15 var(--m-display);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -392,6 +394,7 @@ function MechDrum({ text }) {
 }
 
 // A bar chart of pistons in slots. The best one starts lit; pick any other and its total rolls into the counter.
+/** @param {Record<string, any>} props */
 export default function PistonBars({
   title = 'Sign-ups by week',
   bars = [
@@ -415,6 +418,7 @@ export default function PistonBars({
   onPick,
   theme = 'dark',
   accent = '#FF5A1F',
+  id,
   className = '',
 }) {
   const group = useId();
@@ -433,6 +437,7 @@ export default function PistonBars({
   };
   return (
     <section
+      id={id}
       className={`piston-bars-tw ${className}`}
       data-theme={theme}
       data-variant={variant}
@@ -443,7 +448,7 @@ export default function PistonBars({
       <div data-panel="">
         <div data-head="">
           <div>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {now && (
               <p className="pi-total">
                 <MechDrum text={(totals[at] ?? 0).toLocaleString('en-US').padStart(width, '0')} />

@@ -14,6 +14,7 @@ const SHOWN = 'opacity-100 [filter:none] [transform:none]';
 const PIECE =
   'inline-block [transition-property:opacity,transform,filter] [transition-timing-function:cubic-bezier(0.3,1.5,0.5,1)] [will-change:opacity,transform] motion-reduce:opacity-100 motion-reduce:[filter:none] motion-reduce:[transform:none] motion-reduce:[transition:none]';
 
+/** @param {Record<string, any>} props */
 export default function SplitText({
   text = 'Hello, CoderGallery!',
   splitBy = 'chars',

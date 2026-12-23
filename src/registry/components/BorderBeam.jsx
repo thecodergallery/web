@@ -4,16 +4,18 @@ import './BorderBeam.css';
  * BorderBeam — a card whose border carries a travelling beam of light.
  * Pure CSS, works in every modern browser. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function BorderBeam({
   children,
   colors = ['#FF5A1F', '#FFC400'],
   duration = 4, // seconds per lap
   borderWidth = 1.5, // px
   radius = 16, // px
+  id,
   className = '',
 }) {
   return (
-    <div
+    <div id={id}
       data-mech="border-beam"
       className={`border-beam ${className}`}
       style={{

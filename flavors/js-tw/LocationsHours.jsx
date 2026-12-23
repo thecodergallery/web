@@ -162,6 +162,7 @@ function status(hours, now, days, twelve, openLabel, closedLabel) {
   return { open: false, text: closedLabel };
 }
 
+/** @param {Record<string, any>} props */
 export default function LocationsHours({
   eyebrow = 'Visit us',
   title = 'Three studios, one team.',
@@ -206,6 +207,7 @@ export default function LocationsHours({
   twelveHour = false,
   theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
+  id: anchor,
   className = '',
 }) {
   const id = useId();
@@ -233,6 +235,7 @@ export default function LocationsHours({
 
   return (
     <section
+      id={anchor}
       data-mech="locations-hours"
       data-locations-hours=""
       className={`[container-type:inline-size] bg-[var(--lh-bg)] text-[color:var(--lh-fg)] ${className}`}
@@ -243,7 +246,7 @@ export default function LocationsHours({
       }}
     >
       <style>{STYLES}</style>
-      <div className="max-w-[1240px] mx-auto p-[clamp(64px,9cqi,120px)_clamp(20px,5cqi,56px)]">
+      <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header className="flex flex-col items-start gap-[16px] max-w-[720px] mb-[clamp(32px,5cqi,56px)]">
           {eyebrow && (
             <span
@@ -258,7 +261,7 @@ export default function LocationsHours({
               fontFamily:
                 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
             }}
-            className="m-0 [font-size:clamp(1.9rem,8cqi,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
+            className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.04em] [text-wrap:balance]"
           >
             {title}
           </h2>

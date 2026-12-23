@@ -410,6 +410,7 @@ const ICON_DONE = 'm5 12.5 4.5 4.5L19 7.5';
 const ICON_FAIL =
   'M12 8v5m0 3.5v.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z';
 
+/** @param {Record<string, any>} props */
 export default function CodeTabs({
   tabs = SAMPLE_TABS,
   defaultIndex = 0,
@@ -422,6 +423,7 @@ export default function CodeTabs({
   theme = 'dark',
   accent = '#FF5A1F',
   decoration = 'none',
+  id,
   className = '',
 }) {
   const uid = useId();
@@ -555,6 +557,7 @@ export default function CodeTabs({
 
   return (
     <div
+      id={id}
       data-mech="code-tabs"
       className={C.root + ' ' + className}
       data-theme={theme}
