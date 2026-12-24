@@ -2153,6 +2153,7 @@ const options = [
       { prop: `interactive`, label: `Interactive`, type: `toggle` },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       [`points`, `SignalPoint[]`, `16 cities`, `Each point has id, label, lat, lng and optional value.`],
       [`routes`, `[string,string][]`, `all pairs`, `Allowed origin and destination IDs.`],
       [`theme`, `string`, `auto`, `Map palette. Auto follows the system preference.`],
@@ -2626,6 +2627,7 @@ const commands = [
       {"prop":"columns","type":"select","label":"Desktop columns","options":["auto","1","2","3","4","5","6"]},
       {"prop":"numbered","type":"toggle","label":"Number cards"},{ prop: 'title', type: 'text', label: 'Heading' }, ...sectionCommon],
     props: [
+      ['showPause', 'boolean', 'true', 'The button that plays or stops all the demos. It makes them reachable by touch and keyboard.'],
       ["columns","number | 'auto'","'auto'","At 760px and up, auto uses three equal columns for six or more cards and the original bento layout otherwise. Explicit spans are capped to fit. One column below 620px."],
       ["numbered","boolean","false","Prefix titles with the card number."],
       ["features[].span","number","4 then 2","Desktop span from 1 to 6. Capped at two on tablets and one on phones."],
@@ -3858,6 +3860,7 @@ export default function Home() {
     props: [
       ['brand', 'string', "'Ada Reyes'", 'Your name: the monogram in the navbar, the big hero name you look through, and the footer.'],
       ['email', 'string', '—', 'Contact address shown on the page. Without it a sample address is made from the brand.'],
+      ['socials', '{ label, href }[]', '4 sample links', 'The links in the footer. Point each one at your own profile.'],
       ['theme', "'dark' | 'light'", "'light'", 'Soft lilac paper, or deep ink.'],
       ['accent', 'string', "'#AA97F6'", 'One accent colour for the lens ring, the highlight word, the open months and the buttons.'],
       ['fonts', 'boolean', 'true', 'Load Bricolage Grotesque and IBM Plex Mono from Google Fonts. Set false to use your own.'],
