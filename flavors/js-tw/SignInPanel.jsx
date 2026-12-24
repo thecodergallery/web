@@ -392,6 +392,7 @@ export default function SignInPanel({
       <style>{STYLES}</style>
       <div className="max-w-[1120px] mx-auto p-[clamp(40px,7cqi,96px)_clamp(16px,4cqi,48px)]">
         <div
+          data-m="pane"
           data-si-card=""
           className="grid [border:1px_solid_var(--si-line)] rounded-[16px] bg-[var(--si-card)] overflow-hidden"
         >
@@ -570,7 +571,7 @@ export default function SignInPanel({
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-[10px]">
                       {providers.map((p) => (
                         <button
-                          data-m="key"
+                          data-m="key key"
                           style={{
                             fontFamily:
                               'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -606,7 +607,7 @@ export default function SignInPanel({
                       <label className="flex flex-col gap-[8px]">
                         <span className="[font-size:14px] font-medium">Name</span>
                         <input
-                          data-m="well"
+                          data-m="well field"
                           style={{
                             fontFamily:
                               'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -627,7 +628,7 @@ export default function SignInPanel({
                   <label className="flex flex-col gap-[8px]">
                     <span className="[font-size:14px] font-medium">Email</span>
                     <input
-                      data-m="well"
+                      data-m="well field"
                       style={{
                         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                       }}
@@ -652,7 +653,7 @@ export default function SignInPanel({
                     </span>
                     <span data-si-password="" className="relative flex">
                       <input
-                        data-m="well"
+                        data-m="well field"
                         style={{
                           fontFamily:
                             'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -705,6 +706,7 @@ export default function SignInPanel({
                   </p>
 
                   <button
+                    data-m="main"
                     style={{
                       fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                     }}

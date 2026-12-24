@@ -1,3 +1,4 @@
+import { applyStyle, styleCss } from '@/ui-styles/apply.js';
 import publishedSlugs from './published.json';
 import { BONE, SAGE, AMBER, MINT, panels } from './demoData';
 import { Big, ScrollDemo, StackScrollDemo, ZoomRevealDemo, SectionDemo, ProductRevealDemo, TimelineDemo, NavbarDemo, HowItWorksDemo, TemplateDemo, CookieDemo, AnnouncementDemo } from './Demos';
@@ -172,6 +173,9 @@ export interface RegistryItem {
 
 // Keep the downloadable source out of the initial bundle. Vite loads only the
 // selected language and styling when the visitor opens a component.
+/** The Glass rules (src/ui-styles/glass): parts.css is shared, <File>.css belongs to one component. */
+const glass = import.meta.glob<string>('/src/ui-styles/glass/*.css', { query: '?raw', import: 'default' });
+
 const raw = import.meta.glob<string>(['/src/registry/components/*.{jsx,css}', '/flavors/*/*.{tsx,jsx}'], {
   query: '?raw',
   import: 'default',
@@ -5274,13 +5278,33 @@ export const SITE_URL = 'https://codergallery.com';
    (TS + CSS and TS + Tailwind written by hand, JS + Tailwind generated from TS + Tailwind by scripts/gen-flavors.mjs). */
 export type Lang = 'js' | 'ts';
 export type Styling = 'css' | 'tw';
+/** The look. Mechanical is the source; the others are made from it by src/ui-styles/apply.js. */
+export type UiStyle = 'mechanical' | 'glass';
 export interface Flavor {
   lang: Lang;
   styling: Styling;
+  /** Left out means Mechanical. */
+  ui?: UiStyle;
 }
 export const DEFAULT_FLAVOR: Flavor = { lang: 'js', styling: 'css' };
-/** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw'. */
-export const flavorSuffix = (f: Flavor) => `${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
+/** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw', with '-glass' in front for the Glass look. */
+export const flavorSuffix = (f: Flavor) => `${f.ui === 'glass' ? '-glass' : ''}${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
+
+/** True when the component has been made in this look. */
+export const hasUiStyle = (item: RegistryItem, ui: UiStyle) => ui === 'mechanical' || `/src/ui-styles/glass/${item.file}.css` in glass;
+
+/** The rules that turn the component on the page (always the JS + CSS source) into another look. */
+export async function previewCss(item: RegistryItem) {
+  const [code, skin, own] = await Promise.all([
+    raw[`/src/registry/components/${item.file}.jsx`](),
+    glass['/src/ui-styles/glass/parts.css'](),
+    glass[`/src/ui-styles/glass/${item.file}.css`](),
+  ]);
+  const frames: string[] = [];
+  const rules = styleCss(code, item.slug, skin, own).replace(/@keyframes [\w-]+ \{(?:[^{}]*\{[^{}]*\})*\s*\}/g, (k) => (frames.push(k), ''));
+  // Only inside the preview: other components on the page keep their own look.
+  return `${frames.join('\n')}\n[data-ui='glass'] {\n${rules}\n}`;
+}
 
 export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
   const dir = f.lang === 'js' && f.styling === 'css' ? '/src/registry/components' : `/flavors/${f.lang}-${f.styling}`;
@@ -5293,8 +5317,13 @@ export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
   const uses = sectionFiles(code).map((file) => allComponents.find((r) => r.file === file)?.slug)
     .filter((slug): slug is string => Boolean(slug));
   // Next.js (App Router) needs 'use client' for anything with hooks; Vite and others ignore it. Matches scripts/build-registry.mjs.
-  const files = [{ name, code: withUseClient(linkSections(code)) }];
-  if (styles !== undefined) files.push({ name: css, code: styles });
+  let look = (text: string) => text;
+  if (f.ui === 'glass' && hasUiStyle(item, 'glass')) {
+    const [skin, own] = await Promise.all([glass['/src/ui-styles/glass/parts.css'](), glass[`/src/ui-styles/glass/${item.file}.css`]()]);
+    look = (text) => applyStyle(text, code, item.slug, skin, own);
+  }
+  const files = [{ name, code: withUseClient(linkSections(look(code))) }];
+  if (styles !== undefined) files.push({ name: css, code: look(styles) });
   return { files, uses };
 }
 

@@ -1203,6 +1203,93 @@
   border-color: var(--h-ink);
 }
 
+/* UI style menu */
+.lib-look {
+  position: relative;
+}
+.lib-look-label {
+  color: var(--h-muted);
+  font-weight: 400;
+}
+.lib-look-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  gap: 2px;
+  width: 290px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--h-line-2);
+  border-radius: 14px;
+  background: var(--h-bg);
+  color: var(--h-ink);
+  box-shadow: 0 18px 36px -20px rgb(0 0 0 / 0.45);
+}
+.lib-look-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.lib-look-item:hover,
+.lib-look-item:has(:checked) {
+  background: var(--h-sunk);
+}
+.lib-look-item:has(:disabled) {
+  background: none;
+  color: var(--h-muted);
+  cursor: not-allowed;
+}
+.lib-look-item:has(:focus-visible) {
+  outline: 2px solid var(--h-ink);
+  outline-offset: -2px;
+}
+.lib-look-item input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.lib-look-item b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lib-look-item small {
+  display: block;
+  color: var(--h-muted);
+  font-size: 13px;
+}
+.lib-look-item svg {
+  flex: none;
+  visibility: hidden;
+}
+.lib-look-item:has(:checked) svg {
+  visibility: visible;
+}
+/* Glass needs something behind it, also for a piece without a surface of its own. */
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass'] {
+  background:
+    radial-gradient(circle at 0 100%, #ff5a1f 0 210px, transparent 211px),
+    linear-gradient(114deg, transparent 56%, #2f54ff calc(56% + 1px) 78%, #8fd3ff calc(78% + 1px) 86%, transparent calc(86% + 1px)),
+    #10151f;
+}
+/* The demo box around it steps aside, so that picture shows. */
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass'] :is(.lib-device, .lib-device-fill) > :not([data-mech]) {
+  background: transparent !important;
+}
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass'][data-ui-tone='light'] {
+  background-color: #e3e9f4;
+}
+
 /* Preview on the left, settings on the right, for every component. Below 1280px the settings move under it. */
 .lib-work {
   --stage-h: clamp(500px, calc(100svh - var(--nav-h) - 250px), 860px);

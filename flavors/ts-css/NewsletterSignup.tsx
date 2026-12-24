@@ -110,7 +110,7 @@ export default function NewsletterSignup({
   return (
     <section id={anchor} data-mech="newsletter-signup" className={`newsletter-signup ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--nl-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="newsletter-signup__inner">
-        <div className="newsletter-signup__card">
+        <div data-m="pane" className="newsletter-signup__card">
           <div className="newsletter-signup__main">
             {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__eyebrow">{eyebrow}</span>}
             <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="newsletter-signup__title">{title}</h2>
@@ -129,7 +129,7 @@ export default function NewsletterSignup({
               </div>
             ) : (
               <form className="newsletter-signup__form" onSubmit={submit} noValidate>
-                <div data-m="well" className="newsletter-signup__field" data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined} data-bad={status === 'invalid' || status === 'error' || undefined}>
+                <div data-m="well field" className="newsletter-signup__field" data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined} data-bad={status === 'invalid' || status === 'error' || undefined}>
                   <label className="newsletter-signup__sr" htmlFor={`${id}-email`}>
                     Email address
                   </label>
@@ -147,7 +147,7 @@ export default function NewsletterSignup({
                       if (status === 'invalid' || status === 'error') setStatus('idle');
                     }}
                   />
-                  <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__button" type="submit" data-sending={status === 'sending' || undefined}>
+                  <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="newsletter-signup__button" type="submit" data-sending={status === 'sending' || undefined}>
                     <span className="newsletter-signup__button-label">{status === 'sending' ? 'Sending' : buttonLabel}</span>
                     <svg className="newsletter-signup__plane" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z" />

@@ -1,14 +1,16 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
-import { aiPrompt, getItem, installCommand, registry, type Control } from '@/registry';
+import { aiPrompt, getItem, hasUiStyle, installCommand, previewCss, registry, type Control } from '@/registry';
 import { useLibrary } from '@/components/gallery/useLibrary';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
+import { UiStyleMenu } from '@/components/gallery/UiStyleMenu';
 import { useComponentSource } from '@/lib/useComponentSource';
 import { demoSettings } from '@/lib/demoSettings';
 import { ACCENTS, recolor, useAccent } from '@/lib/accent';
 import { useFlavor } from '@/lib/flavor';
+import { useUiStyle } from '@/lib/uiStyle';
 import { useFavorites } from '@/lib/favorites';
 import { CopyButton } from '@/components/gallery/CopyButton';
 import { ColorPicker } from '@/components/gallery/ColorPicker';
@@ -112,9 +114,13 @@ function CodeBlock({ code }: { code: string }) {
 
 const DEVICE_WIDTH = { desktop: 1080, tablet: 820, phone: 390 };
 
+/** Chrome draws backdrop-filter wrongly inside a scaled box, so the Glass look is shrunk with zoom.
+ *  Percentages are not zoomed, so those sizes need no correction. */
+const shrink = (scale: number, zoom: boolean): CSSProperties => (zoom ? { zoom: scale } : { transform: `scale(${scale})` });
+
 /** Shows a page section at its real desktop or tablet width, scaled down to fit beside the settings.
  *  On small screens (and when there is room) nothing is scaled. */
-function SectionStage({ device, children }: { device: Device; children: ReactNode }) {
+function SectionStage({ device, zoom, children }: { device: Device; zoom: boolean; children: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(0);
   useEffect(() => {
@@ -129,7 +135,7 @@ function SectionStage({ device, children }: { device: Device; children: ReactNod
     <div ref={row} className="lib-device-row">
       <div
         className={`lib-device is-${device}`}
-        style={scale < 1 ? { width, maxWidth: 'none', height: `calc((100% - ${inset}px) / ${scale})`, transform: `scale(${scale})` } : undefined}
+        style={scale < 1 ? { width, maxWidth: 'none', height: zoom ? `calc(100% - ${inset}px)` : `calc((100% - ${inset}px) / ${scale})`, ...shrink(scale, zoom) } : undefined}
       >
         {children}
       </div>
@@ -138,7 +144,7 @@ function SectionStage({ device, children }: { device: Device; children: ReactNod
 }
 
 /** Holds a single component. One that is taller than the preview is scaled to fit instead of being cut off. */
-function PieceStage({ centered, children }: { centered: boolean; children: ReactNode }) {
+function PieceStage({ centered, zoom, children }: { centered: boolean; zoom: boolean; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   useEffect(() => {
@@ -155,7 +161,7 @@ function PieceStage({ centered, children }: { centered: boolean; children: React
     <div
       ref={box}
       className={`lib-device-fill ${centered ? 'flex items-center justify-center p-6' : ''}`}
-      style={fit ? { inset: '0 auto auto 0', width: `${100 / scale}%`, height: `${100 / scale}%`, transform: `scale(${scale})`, transformOrigin: '0 0' } : undefined}
+      style={fit ? { inset: '0 auto auto 0', width: zoom ? '100%' : `${100 / scale}%`, height: zoom ? '100%' : `${100 / scale}%`, ...shrink(scale, zoom), transformOrigin: '0 0' } : undefined}
     >
       {children}
     </div>
@@ -182,7 +188,18 @@ function ComponentDetail({ slug }: { slug: string }) {
   }
   const [tab, setTab] = useState<'preview' | 'code'>(params.get('tab') === 'code' ? 'code' : 'preview');
   const [file, setFile] = useState(0);
-  const [flavor, setFlavor] = useFlavor();
+  const [codeFlavor, setFlavor] = useFlavor();
+  // The visitor's look is remembered, but a component that isn't made in it yet is shown in Mechanical.
+  const [wantedUi, setUi] = useUiStyle();
+  const ui = item && hasUiStyle(item, wantedUi) ? wantedUi : 'mechanical';
+  const flavor = useMemo(() => (ui === 'mechanical' ? codeFlavor : { ...codeFlavor, ui }), [codeFlavor, ui]);
+  const [look, setLook] = useState('');
+  useEffect(() => {
+    if (ui === 'mechanical' || !item) return;
+    let active = true;
+    previewCss(item).then((css) => active && setLook(css), () => {});
+    return () => { active = false; };
+  }, [ui, item]);
   const { isFav, toggle } = useFavorites();
   const [device, setDevice] = useState<Device>('desktop');
   const [full, setFull] = useState(false);
@@ -190,7 +207,7 @@ function ComponentDetail({ slug }: { slug: string }) {
   const { openBrowse } = useLibrary();
   const navigate = useNavigate();
 
-  const fileGroup = flavor.lang + flavor.styling;
+  const fileGroup = flavor.lang + flavor.styling + ui;
   const [previousGroup, setPreviousGroup] = useState(fileGroup);
   if (previousGroup !== fileGroup) {
     setPreviousGroup(fileGroup);
@@ -355,7 +372,8 @@ function ComponentDetail({ slug }: { slug: string }) {
             </button>
           ))}
         </div>
-        <FlavorSwitch value={flavor} onChange={setFlavor} />
+        {item.category !== 'Templates' && <UiStyleMenu value={ui} onChange={setUi} ready={(u) => hasUiStyle(item, u)} />}
+        <FlavorSwitch value={codeFlavor} onChange={setFlavor} />
         <div className="lib-cmd">
           <Terminal size={14} className="shrink-0 opacity-60" />
           <code className="truncate">{installCommand(item.slug, flavor)}</code>
@@ -385,11 +403,12 @@ function ComponentDetail({ slug }: { slug: string }) {
                 </span>
               </div>
             )}
-            <div data-cg-palette={sharedPalette || undefined} className="lib-stage">
+            <div data-cg-palette={sharedPalette || undefined} data-ui={ui === 'mechanical' ? undefined : ui} data-ui-tone={String(values.theme ?? 'dark')} className="lib-stage">
+              {ui !== 'mechanical' && <style>{look}</style>}
               {item.section ? (
-                <SectionStage key={run + ':' + sharedPalette} device={device}>{item.preview(shown)}</SectionStage>
+                <SectionStage key={run + ':' + sharedPalette + ui} device={device} zoom={ui === 'glass'}>{item.preview(shown)}</SectionStage>
               ) : (
-                <PieceStage key={run + ':' + sharedPalette} centered={!item.fullBleed}>{item.preview(shown)}</PieceStage>
+                <PieceStage key={run + ':' + sharedPalette + ui} centered={!item.fullBleed} zoom={ui === 'glass'}>{item.preview(shown)}</PieceStage>
               )}
             </div>
           </div>

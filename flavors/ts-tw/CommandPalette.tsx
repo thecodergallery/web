@@ -639,7 +639,7 @@ export default function CommandPalette({
   const parent = stack[stack.length - 1];
 
   const panel = (
-    <div
+    <div data-m="pane"
       className={C.panel + " " + (inline ? className : C.panelDialog)}
       data-decoration={decoration}
       data-inline={inline || undefined}
@@ -709,7 +709,7 @@ export default function CommandPalette({
         )}
       </div>
       <div ref={scrollerRef} className={C.scroller}>
-        <div ref={markerRef} className={C.marker} aria-hidden="true" />
+        <div data-m="glide" ref={markerRef} className={C.marker} aria-hidden="true" />
         <div
           key={stack.map((s) => s.id).join("/")}
           data-dir={dir}

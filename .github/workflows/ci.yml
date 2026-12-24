@@ -31,6 +31,8 @@ jobs:
         run: npm run lint
       - name: Props tables match the code
         run: npm run check:props
+      - name: No split Tailwind classes
+        run: npm run check:classes
       # build = sandbox runtime, flavour generation (js-tw), registry JSON, vite client + SSR, prerender.
       - name: Build
         run: npm run build

@@ -100,7 +100,7 @@ export default function FAQStack({
           {text && <p>{text}</p>}
           {showContact && contactLabel && <a href={contactHref}>{contactLabel} ↗</a>}
         </header>
-        <div className="fs-drawer">
+        <div data-m="pane" className="fs-drawer">
           <input
             data-m="well"
             type="search"

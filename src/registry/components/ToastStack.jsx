@@ -510,8 +510,16 @@ export default function ToastStack({
                 </span>
               </button>
             )}
-            {userPaused && <span className="cg-tstack__note">Timers paused</span>}
-            {more > 0 && <span className="cg-tstack__note">{'+' + more + ' more'}</span>}
+            {userPaused && (
+              <span data-m="note" className="cg-tstack__note">
+                Timers paused
+              </span>
+            )}
+            {more > 0 && (
+              <span data-m="note" className="cg-tstack__note">
+                {'+' + more + ' more'}
+              </span>
+            )}
           </div>
         )}
       </section>

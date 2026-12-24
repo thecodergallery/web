@@ -3,6 +3,7 @@
 // Runs before `vite build`; public/r is generated, not committed.
 import fs from 'node:fs';
 import path from 'node:path';
+import { applyStyle } from '../src/ui-styles/apply.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src/registry/components');
@@ -21,6 +22,18 @@ const FLAVORS = [
   { suffix: '-ts-tw', label: 'TypeScript + Tailwind CSS', files: (m) => [[path.join(ROOT, 'flavors/ts-tw'), `${m.file}.tsx`]] },
 ];
 
+// Other looks (src/ui-styles/<look>/): one more set of install files for every component that has been made in it.
+const LOOKS = [{ suffix: '', label: '' }];
+for (const look of ['glass']) {
+  const dir = path.join(ROOT, 'src/ui-styles', look);
+  LOOKS.push({
+    suffix: `-${look}`,
+    label: look[0].toUpperCase() + look.slice(1),
+    skin: fs.readFileSync(path.join(dir, 'parts.css'), 'utf8'),
+    own: (file) => (fs.existsSync(path.join(dir, `${file}.css`)) ? fs.readFileSync(path.join(dir, `${file}.css`), 'utf8') : null),
+  });
+}
+
 // A page template imports its sections as './Name'. Installed, each component has its own folder,
 // so the template points one folder up and lists the sections as registry dependencies.
 const SECTION_IMPORT = /from '\.\/([A-Z]\w*)'/g;
@@ -30,7 +43,7 @@ const withUseClient = (code) => (/^['"]use client['"]/.test(code) ? code : `'use
 const slugOf = Object.fromEntries(meta.items.map((m) => [m.file, m.slug]));
 
 const items = meta.items.flatMap((m) =>
-  FLAVORS.map((flavor) => {
+  LOOKS.filter((look) => !look.own || look.own(m.file) !== null).flatMap((look) => FLAVORS.map((flavor) => {
     const sections = new Set();
     // A Tailwind flavour can still import its own stylesheet (the SaaS template does): ship it too.
     const listed = flavor.files(m).filter(([dir, name]) => !name.endsWith('.css') || fs.existsSync(path.join(dir, name)));
@@ -41,7 +54,9 @@ const items = meta.items.flatMap((m) =>
       listed.push([SRC, css]);
     }
     const files = listed.map(([dir, name]) => {
-      const content = fs.readFileSync(path.join(dir, name), 'utf8').replace(SECTION_IMPORT, (_, file) => {
+      let text = fs.readFileSync(path.join(dir, name), 'utf8');
+      if (look.own) text = applyStyle(text, main, m.slug, look.skin, look.own(m.file));
+      const content = text.replace(SECTION_IMPORT, (_, file) => {
         if (!slugOf[file]) throw new Error(`${name} imports ./${file}, which is not in meta.json`);
         sections.add(slugOf[file]);
         return `from '../${file}/${file}'`;
@@ -64,18 +79,18 @@ const items = meta.items.flatMap((m) =>
     }
     return {
       $schema: 'https://ui.shadcn.com/schema/registry-item.json',
-      name: `${m.slug}${flavor.suffix}`,
+      name: `${m.slug}${look.suffix}${flavor.suffix}`,
       type: 'registry:component',
-      title: flavor.suffix ? `${m.name} (${flavor.label})` : m.name,
+      title: look.label || flavor.suffix ? `${m.name} (${[look.label, flavor.label].filter(Boolean).join(', ')})` : m.name,
       description: m.tagline,
       author: 'CoderGallery <https://codergallery.com>',
       homepage: `${SITE}/components/${m.slug}`,
       categories: [m.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')],
       dependencies: [],
-      ...(sections.size ? { registryDependencies: [...sections].map((slug) => `${SITE}/r/${slug}${flavor.suffix}.json`) } : {}),
+      ...(sections.size ? { registryDependencies: [...sections].map((slug) => `${SITE}/r/${slug}${look.suffix}${flavor.suffix}.json`) } : {}),
       files,
     };
-  }),
+  })),
 );
 
 for (const item of items) fs.writeFileSync(path.join(OUT, `${item.name}.json`), JSON.stringify(item, null, 2) + '\n');

@@ -566,7 +566,7 @@ export default function UsagePricing({
       </header>
 
       <div className={C.grid}>
-        <div className={C.meters} role="group" aria-label="Your usage">
+        <div data-m="pane" className={C.meters} role="group" aria-label="Your usage">
           {list.length === 0 && <p className={C.empty}>No usage to set: the plans below are priced at their base.</p>}
           {list.map((m) => {
             const r = rangeOf(m);
@@ -616,7 +616,7 @@ export default function UsagePricing({
           })}
         </div>
 
-        <div className={C.quote}>
+        <div data-m="pane" className={C.quote}>
           <p className={C.quoteLabel}>Your monthly estimate</p>
           <p className={C.figure}>
             <span className={C.clip}>
@@ -679,14 +679,14 @@ export default function UsagePricing({
 
           {recPlan &&
             (recHref ? (
-              <a className={C.cta} href={recHref}>
+              <a data-m="main" className={C.cta} href={recHref}>
                 {ctaText}
                 <svg {...SVG} className={C.ctaIcon}>
                   <path d="M5 12h14m-5-5 5 5-5 5" />
                 </svg>
               </a>
             ) : (
-              <button type="button" className={C.cta} onClick={() => onChoose?.(recPlan.id, usage)}>
+              <button data-m="main" type="button" className={C.cta} onClick={() => onChoose?.(recPlan.id, usage)}>
                 {ctaText}
                 <svg {...SVG} className={C.ctaIcon}>
                   <path d="M5 12h14m-5-5 5 5-5 5" />
@@ -698,7 +698,7 @@ export default function UsagePricing({
       </div>
 
       {plans.length > 0 && (
-        <div className={C.ladder}>
+        <div data-m="pane" className={C.ladder}>
           <h3 className={C.ladderTitle}>Every plan at this usage</h3>
           <ul className={C.plans}>
             {result.quotes.map((q) => {
