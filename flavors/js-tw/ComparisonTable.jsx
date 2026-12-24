@@ -349,6 +349,7 @@ export default function ComparisonTable({
           </button>
         </header>
         <div
+          data-m="pane"
           ref={ref}
           className="comparison-table__scroll"
           data-seen={seen || undefined}
@@ -399,7 +400,7 @@ export default function ComparisonTable({
                 <tr>
                   <td className="comparison-table__blank" />
                   <td className="comparison-table__foot" data-yours="">
-                    <a className="comparison-table__cta" href={ctaHref}>
+                    <a data-m="main" className="comparison-table__cta" href={ctaHref}>
                       {ctaLabel}
                       <span aria-hidden="true">→</span>
                     </a>

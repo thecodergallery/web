@@ -230,7 +230,7 @@ export default function HowItWorksSteps({
               data-on={i < lit || undefined}
               style={{ '--hw-i': i } as CSSProperties}
             >
-              <div data-m="key"
+              <div data-m="key node"
                 data-hw-node=""
                 className="relative z-[1] grid place-items-center w-[48px] h-[48px] [border:1px_solid_var(--hw-line)] rounded-full bg-[var(--hw-bg)] text-[color:var(--hw-muted)] [transition:background_0.4s,border-color_0.4s,color_0.4s,transform_0.4s_cubic-bezier(0.3,1.5,0.5,1)]"
               >
@@ -261,7 +261,7 @@ export default function HowItWorksSteps({
                     </svg>
                   )}
                   {s.detail && (
-                    <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[5px_10px] [border:1px_solid_var(--hw-line)] rounded-[10px] text-[color:var(--hw-muted)] [font-size:13px] whitespace-nowrap">
+                    <span data-m="tag" style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="p-[5px_10px] [border:1px_solid_var(--hw-line)] rounded-[10px] text-[color:var(--hw-muted)] [font-size:13px] whitespace-nowrap">
                       {s.detail}
                     </span>
                   )}
@@ -275,7 +275,7 @@ export default function HowItWorksSteps({
 
         {buttonLabel && (
           <div className="flex justify-center mt-[clamp(36px,5cqi,56px)]">
-            <a
+            <a data-m="main"
               data-hw-button=""
               className="inline-flex items-center gap-[10px] p-[14px_24px] rounded-[10px] [font-size:15px] font-semibold no-underline [transition:transform_0.2s] bg-[var(--hw-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--hw-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--hw-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--hw-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--hw-accent),#000_48%)] active:[translate:0_3px]"
               href={buttonHref}

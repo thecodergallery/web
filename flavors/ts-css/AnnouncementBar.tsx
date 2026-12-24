@@ -183,7 +183,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div ref={root} id={id} data-mech="announcement-bar" className={`announcement-bar ${className}`} data-theme={theme} data-closed={closed || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div data-m="pane" ref={root} id={id} data-mech="announcement-bar" className={`announcement-bar ${className}`} data-theme={theme} data-closed={closed || undefined} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ab-bg': background || undefined, '--ab-fg': foreground || undefined, '--ab-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="announcement-bar__clip">
         <div
           className="announcement-bar__inner"
@@ -213,7 +213,7 @@ export default function AnnouncementBar({
             <div style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="announcement-bar__count" aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}>
               <span className="announcement-bar__count-label">{endsLabel}</span>
               {clock.map((c) => (
-                <span key={c.u} className="announcement-bar__unit">
+                <span data-m="cap" key={c.u} className="announcement-bar__unit">
                   <MechDrum text={String(pad(c.v))} />
                   <span className="announcement-bar__unit-name">{c.u}</span>
                 </span>

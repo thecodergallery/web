@@ -281,11 +281,11 @@ export default function PollCard({
 
   return (
     <div id={anchor} data-mech="poll-card" className={'cg-poll ' + className} data-theme={theme} style={vars}>
-      <section className="cg-poll__card" aria-labelledby={qid} aria-busy={busy || undefined} data-decoration={decoration}>
+      <section data-m="pane" className="cg-poll__card" aria-labelledby={qid} aria-busy={busy || undefined} data-decoration={decoration}>
         <div className="cg-poll__top">
           <span className="cg-poll__icon">{ballot}</span>
           {eyebrow && <span className="cg-poll__eyebrow">{eyebrow}</span>}
-          {pill && <span className="cg-poll__note">{pill}</span>}
+          {pill && <span data-m="tag" className="cg-poll__note">{pill}</span>}
         </div>
 
         {list.length === 0 ? (
@@ -366,7 +366,7 @@ export default function PollCard({
               <span className="cg-poll__hint" role="status">
                 {hint || (busy ? 'Sending your vote…' : 'Results show after you vote')}
               </span>
-              <button type="submit" className="cg-poll__button" aria-disabled={busy || undefined}>
+              <button data-m="main" type="submit" className="cg-poll__button" aria-disabled={busy || undefined}>
                 {busy && <span className="cg-poll__spinner" aria-hidden="true" />}
                 {busy ? 'Voting…' : phase === 'error' ? 'Try again' : voteLabel}
               </button>

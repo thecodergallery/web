@@ -20,3 +20,7 @@
   background: none;
   box-shadow: none;
 }
+/* Pause lies straight on your page, so its cap is nearly solid. */
+[data-mech] [data-m~='key'][aria-pressed] > [data-m~='cap'] {
+  background: color-mix(in srgb, var(--g-solid) 90%, transparent);
+}

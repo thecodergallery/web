@@ -26,10 +26,19 @@
   --g-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
   --g-blue: #2f54ff;
   --g-sky: #8fd3ff;
+  /* The round shape's size, and where the stripes start. */
+  --g-disc: min(300px, 34cqi);
+  --g-from: 56%;
   --g-backdrop: var(
     --cg-glass-backdrop,
-    radial-gradient(circle at 0 100%, var(--g-a) 0 min(300px, 34cqi), transparent calc(min(300px, 34cqi) + 1px)),
-    linear-gradient(114deg, transparent 56%, var(--g-blue) calc(56% + 1px) 78%, var(--g-sky) calc(78% + 1px) 86%, transparent calc(86% + 1px))
+    radial-gradient(circle at 0 100%, var(--g-a) 0 var(--g-disc), transparent calc(var(--g-disc) + 1px)),
+    linear-gradient(
+      114deg,
+      transparent var(--g-from),
+      var(--g-blue) calc(var(--g-from) + 1px) calc(var(--g-from) + 22%),
+      var(--g-sky) calc(var(--g-from) + 22% + 1px) calc(var(--g-from) + 30%),
+      transparent calc(var(--g-from) + 30% + 1px)
+    )
   );
 }
 [data-mech][data-theme='light'] {
@@ -54,6 +63,7 @@
 
 /* @part pane slab hatch drop */
 /* Pane: a sheet of glass. */
+[data-mech][data-m~='pane'],
 [data-mech] [data-m~='pane'],
 [data-mech] [data-m~='slab'] {
   border: 1px solid var(--g-rim);
@@ -66,7 +76,8 @@
 
 /* @part pane */
 /* Glass is never laid on glass: a card inside a pane is a flat tile. */
-[data-mech] [data-m~='pane'] [data-m~='slab'] {
+[data-mech] [data-m~='pane'] [data-m~='slab'],
+[data-mech][data-m~='pane'] [data-m~='slab'] {
   border-radius: 14px;
   background: var(--g-well);
   box-shadow: none;
@@ -74,22 +85,48 @@
   backdrop-filter: none;
 }
 
+/* @part tile */
+/* Tile: a card that moves, or one of many. Tinted, but without the blur, which is slow in numbers. */
+[data-mech] [data-m~='tile'] {
+  border: 1px solid var(--g-rim);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--g-solid) 88%, transparent);
+  box-shadow: var(--g-shine);
+}
+
+/* @part tag */
+/* Tag: a small label. */
+[data-mech] [data-m~='tag'] {
+  border: 1px solid var(--g-rim);
+  background: var(--g-fill);
+  color: var(--g-ink);
+  box-shadow: none;
+}
+
 /* @part key */
-/* Key: a clear button that brightens. */
+/* Key: a clear button that brightens. Inside a pane it is lighter; straight on the picture it is a pane of its own. */
+[data-mech]:is([data-m~='pane'], [data-m~='slab']),
+[data-mech] :is([data-m~='pane'], [data-m~='slab'], [data-m~='tile']) {
+  --g-key: var(--g-fill);
+  --g-key-hover: var(--g-hover);
+  --g-key-blur: none;
+}
 [data-mech] [data-m~='key'],
 [data-mech][data-m~='key'] {
   translate: none;
   border: 1px solid var(--g-rim);
   border-radius: 14px;
-  background: var(--g-fill);
+  background: var(--g-key, var(--g-pane));
   color: var(--g-ink);
   box-shadow: var(--g-shine);
+  -webkit-backdrop-filter: var(--g-key-blur, var(--g-blur));
+  backdrop-filter: var(--g-key-blur, var(--g-blur));
   transition: background-color 0.3s var(--g-glide), color 0.3s var(--g-glide), scale 0.3s var(--g-glide), width 0.18s, height 0.18s;
 }
 @media (hover: hover) {
   [data-mech] [data-m~='key']:hover,
   [data-mech][data-m~='key']:hover {
-    background: var(--g-hover);
+    background: var(--g-key-hover, color-mix(in srgb, var(--g-ink) 16%, var(--g-pane)));
     color: var(--g-ink);
   }
 }

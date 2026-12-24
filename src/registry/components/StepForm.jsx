@@ -396,7 +396,9 @@ export default function StepForm({
   };
 
   return (
-    <div id={anchor}
+    <div
+      data-m="pane"
+      id={anchor}
       data-mech="step-form"
       className={'cg-step ' + className}
       data-theme={theme}
@@ -541,7 +543,12 @@ export default function StepForm({
                   {backLabel}
                 </button>
               )}
-              <button type="submit" className="cg-step__btn cg-step__btn--primary" aria-disabled={busy || undefined}>
+              <button
+                data-m="main"
+                type="submit"
+                className="cg-step__btn cg-step__btn--primary"
+                aria-disabled={busy || undefined}
+              >
                 {busy && <span className="cg-step__spin" aria-hidden="true" />}
                 {step < last ? nextLabel : busy ? 'Submitting…' : submitLabel}
               </button>

@@ -303,7 +303,7 @@ export default function SignInPanel({
                     <div className="sign-in-panel__providers">
                       {providers.map((p) => (
                         <button
-                          data-m="key key"
+                          data-m="key"
                           style={{
                             fontFamily:
                               'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

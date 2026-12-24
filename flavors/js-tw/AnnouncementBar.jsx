@@ -335,6 +335,7 @@ export default function AnnouncementBar({
 
   return (
     <div
+      data-m="pane"
       ref={root}
       id={id}
       data-mech="announcement-bar"
@@ -417,6 +418,7 @@ export default function AnnouncementBar({
               <span className="mr-[4px] text-[color:var(--ab-muted)] ">{endsLabel}</span>
               {clock.map((c) => (
                 <span
+                  data-m="cap"
                   key={c.u}
                   className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ab-fg)_68%,var(--ab-accent)))]"
                 >

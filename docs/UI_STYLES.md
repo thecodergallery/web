@@ -29,3 +29,5 @@ Some names only tell a style what an element is: `pane` (a panel), `main` (the m
 Sections paint their own backdrop. Set `--cg-glass-backdrop: none` to show your own picture instead.
 Floating pieces (navbar, dock, modal, toasts, command palette) show whatever is on the page behind them.
 With "reduce transparency" switched on, the panels are solid.
+
+`--g-disc` is the size of the round shape and `--g-from` is where the stripes start. Change them for a section whose loose text would touch either one. A button straight on the picture is a pane of its own; inside a pane it is lighter (`--g-key`).

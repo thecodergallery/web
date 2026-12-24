@@ -234,7 +234,7 @@ export default function SignInPanel({
                   <>
                     <div className="sign-in-panel__providers">
                       {providers.map((p) => (
-                        <button data-m="key key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
+                        <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
                           <ProviderIcon name={p} />
                           {p}
                         </button>

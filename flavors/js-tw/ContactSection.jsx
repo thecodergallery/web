@@ -99,7 +99,7 @@ const STYLES = `[data-contact-section]{--cs-bg:var(--cg-bg, #0b0b0c);--cs-fg:var
 [data-cs-pill]:has(:focus-visible){outline:2px solid var(--cg-focus,var(--cs-fg));outline-offset:3px}
 [data-cs-input]{border:0;border-bottom:1px solid var(--cs-line);font:inherit;font-size:16px}
 [data-cs-input]:focus{outline:2px solid var(--cg-focus,var(--cs-fg));outline-offset:2px;border-bottom-color:var(--cg-focus,var(--cs-fg));box-shadow:0 1px 0 var(--cg-focus,var(--cs-fg))}
-[data-cs-input]:focus + [data-cs-label],[data-cs-input]:not(:placeholder-shown) + [data-cs-label]{transform:translateY(-24px) scale(0.8)}
+[data-cs-input]:focus + [data-cs-label],[data-cs-input]:not(:placeholder-shown) + [data-cs-label]{transform:translateY(-34px) scale(0.8)}
 [data-cs-input]:focus + [data-cs-label]{color:var(--cs-accent)}
 [data-cs-submit]{font:inherit;font-size:15px;font-weight:500}
 [data-cs-submit]:hover{background:var(--cs-accent);color: var(--cg-on-accent, oklch(from var(--cs-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
@@ -229,7 +229,7 @@ export default function ContactSection({
             </p>
           )}
           {details.length > 0 && (
-            <dl className="m-[clamp(32px,5cqi,56px)_0_0] [border-top:1px_solid_var(--cs-line)]">
+            <dl data-m="pane" className="m-[clamp(32px,5cqi,56px)_0_0] [border-top:1px_solid_var(--cs-line)]">
               {details.map((d, i) => (
                 <div
                   key={i}
@@ -261,7 +261,10 @@ export default function ContactSection({
           )}
         </div>
 
-        <div className="p-[clamp(24px,4cqi,44px)] [border:1px_solid_var(--cs-line)] rounded-[16px] bg-[var(--cs-panel)]">
+        <div
+          data-m="pane"
+          className="p-[clamp(24px,4cqi,44px)] [border:1px_solid_var(--cs-line)] rounded-[16px] bg-[var(--cs-panel)]"
+        >
           {status === 'sent' ? (
             <div
               data-m="flap"
@@ -450,6 +453,7 @@ export default function ContactSection({
               )}
               <div className="flex flex-wrap items-center gap-[16px]">
                 <button
+                  data-m="main"
                   style={{
                     fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                   }}

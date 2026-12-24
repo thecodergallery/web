@@ -126,7 +126,7 @@ export default function BlogGrid({
             {text && <p className="blog-grid__text">{text}</p>}
           </div>
           {allLabel && (
-            <a className="blog-grid__all" href={allHref}>
+            <a data-m="note" className="blog-grid__all" href={allHref}>
               {allLabel}
               <span aria-hidden="true">→</span>
             </a>
@@ -146,7 +146,7 @@ export default function BlogGrid({
         <div className="blog-grid__body" key={cat}>
           {big && (
             <a data-m="slab" className="blog-grid__feature" href={big.p.href ?? '#'} style={{ '--t': big.p.color ?? TONES[big.i % TONES.length], '--n': 0 } as CSSProperties}>
-              <div className="blog-grid__cover">
+              <div data-m="cover" className="blog-grid__cover">
                 <Cover post={big.p} index={big.i} />
               </div>
               <div className="blog-grid__feature-body">
@@ -167,7 +167,7 @@ export default function BlogGrid({
               {grid.map(({ p, i }, k) => (
                 <li key={i} className="blog-grid__item" style={{ '--t': p.color ?? TONES[i % TONES.length], '--n': k + 1 } as CSSProperties}>
                   <a data-m="slab" className="blog-grid__card" href={p.href ?? '#'}>
-                    <div className="blog-grid__cover">
+                    <div data-m="cover" className="blog-grid__cover">
                       <Cover post={p} index={i} />
                     </div>
                     {meta(p)}

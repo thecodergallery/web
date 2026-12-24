@@ -211,6 +211,7 @@ export default function OnboardingChecklist({
       tabIndex={-1}
     >
       <section
+        data-m="pane"
         className="cg-onb__card"
         aria-labelledby={titleId}
         data-complete={complete || undefined}
@@ -269,7 +270,11 @@ export default function OnboardingChecklist({
           <div className="cg-onb__intro">
             <p className="cg-onb__eyebrow">
               <span>{eyebrow}</span>
-              {pill && <span className="cg-onb__note">{pill}</span>}
+              {pill && (
+                <span data-m="tag" className="cg-onb__note">
+                  {pill}
+                </span>
+              )}
             </p>
             <h3 id={titleId} className="cg-onb__title">
               {complete ? completeTitle : title}
@@ -366,12 +371,12 @@ export default function OnboardingChecklist({
                       {step.description && <p className="cg-onb__how">{step.description}</p>}
                       {step.action &&
                         (step.href ? (
-                          <a className="cg-onb__action" href={step.href} onClick={() => act(step.id)}>
+                          <a data-m="main" className="cg-onb__action" href={step.href} onClick={() => act(step.id)}>
                             {step.action}
                             <span aria-hidden="true"> →</span>
                           </a>
                         ) : (
-                          <button type="button" className="cg-onb__action" onClick={() => act(step.id)}>
+                          <button data-m="main" type="button" className="cg-onb__action" onClick={() => act(step.id)}>
                             {step.action}
                             <span aria-hidden="true"> →</span>
                           </button>

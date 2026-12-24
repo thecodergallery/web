@@ -505,7 +505,7 @@ export default function UploadDropzone({
           }}
         />
         <button
-          data-m="well"
+          data-m="well pane"
           ref={zoneButtonRef}
           type="button"
           className={C.button}
@@ -523,7 +523,7 @@ export default function UploadDropzone({
         </button>
       </div>
       {demo && (
-        <p className={C.demo}>
+        <p data-m="note" className={C.demo}>
           <span className={C.dot} aria-hidden="true" />
           Demo upload: progress is simulated and files stay in your browser.
         </p>
@@ -535,7 +535,7 @@ export default function UploadDropzone({
             const busy = it.status === 'uploading' || it.status === 'queued';
             const style = { '--drop-p': it.progress };
             return (
-              <li data-m="drop" key={it.id} className={C.row} data-status={it.status}>
+              <li data-m="drop pane" key={it.id} className={C.row} data-status={it.status}>
                 <span className={C.thumb} aria-hidden="true">
                   {it.preview ? (
                     <img src={it.preview} alt="" decoding="async" className={C.img} />

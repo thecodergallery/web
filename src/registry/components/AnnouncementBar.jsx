@@ -174,6 +174,7 @@ export default function AnnouncementBar({
 
   return (
     <div
+      data-m="pane"
       ref={root}
       id={id}
       data-mech="announcement-bar"
@@ -235,7 +236,7 @@ export default function AnnouncementBar({
             >
               <span className="announcement-bar__count-label">{endsLabel}</span>
               {clock.map((c) => (
-                <span key={c.u} className="announcement-bar__unit">
+                <span data-m="cap" key={c.u} className="announcement-bar__unit">
                   <MechDrum text={String(pad(c.v))} />
                   <span className="announcement-bar__unit-name">{c.u}</span>
                 </span>

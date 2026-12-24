@@ -438,7 +438,9 @@ export default function CodeTabs({
   const keys = mac ? '⌘C' : 'Ctrl+C';
 
   return (
-    <div id={id}
+    <div
+      data-m="pane"
+      id={id}
       data-mech="code-tabs"
       className={'cg-ctabs ' + className}
       data-theme={theme}

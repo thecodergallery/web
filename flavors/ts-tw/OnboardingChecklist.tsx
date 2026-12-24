@@ -343,7 +343,7 @@ export default function OnboardingChecklist({
 
   return (
     <div id={id} data-mech="onboarding-checklist" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars} tabIndex={-1}>
-      <section className={C.card} aria-labelledby={titleId} data-complete={complete || undefined} data-leaving={phase === 'leaving' || undefined} hidden={phase === 'gone'}>
+      <section data-m="pane" className={C.card} aria-labelledby={titleId} data-complete={complete || undefined} data-leaving={phase === 'leaving' || undefined} hidden={phase === 'gone'}>
         <div className={C.head}>
           <div ref={ringRef} className={C.ring} aria-hidden="true">
             <svg viewBox="0 0 80 80" className={C.svg}>
@@ -387,7 +387,7 @@ export default function OnboardingChecklist({
           <div className={C.intro}>
             <p className={C.eyebrow}>
               <span>{eyebrow}</span>
-              {pill && <span className={C.note}>{pill}</span>}
+              {pill && <span data-m="tag" className={C.note}>{pill}</span>}
             </p>
             <h3 id={titleId} className={C.title}>
               {complete ? completeTitle : title}
@@ -441,12 +441,12 @@ export default function OnboardingChecklist({
                       {step.description && <p className={C.how}>{step.description}</p>}
                       {step.action &&
                         (step.href ? (
-                          <a className={C.action} href={step.href} onClick={() => act(step.id)}>
+                          <a data-m="main" className={C.action} href={step.href} onClick={() => act(step.id)}>
                             {step.action}
                             <span aria-hidden="true"> →</span>
                           </a>
                         ) : (
-                          <button type="button" className={C.action} onClick={() => act(step.id)}>
+                          <button data-m="main" type="button" className={C.action} onClick={() => act(step.id)}>
                             {step.action}
                             <span aria-hidden="true"> →</span>
                           </button>

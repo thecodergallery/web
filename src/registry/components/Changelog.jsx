@@ -175,7 +175,7 @@ export default function Changelog({
 
         <div className="changelog__layout" data-nav={nav || undefined}>
           {nav && (
-            <nav className="changelog__nav" aria-label="Versions">
+            <nav data-m="pane" className="changelog__nav" aria-label="Versions">
               <ol className="changelog__nav-list">
                 {releases.map((r, i) => (
                   <li key={r.version}>
@@ -213,7 +213,7 @@ export default function Changelog({
             </nav>
           )}
 
-          <ol className="changelog__releases">
+          <ol data-m="pane" className="changelog__releases">
             {releases.map((r, i) => {
               const list = r.changes.filter((c) => kind === 'all' || c.type === kind);
               return (

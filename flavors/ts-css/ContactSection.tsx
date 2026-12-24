@@ -110,7 +110,7 @@ export default function ContactSection({
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="contact-section__title">{title}</h2>
           {text && <p className="contact-section__text">{text}</p>}
           {details.length > 0 && (
-            <dl className="contact-section__details">
+            <dl data-m="pane" className="contact-section__details">
               {details.map((d, i) => (
                 <div key={i} className="contact-section__detail">
                   <dt style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="contact-section__detail-label">{d.label}</dt>
@@ -130,7 +130,7 @@ export default function ContactSection({
           )}
         </div>
 
-        <div className="contact-section__panel">
+        <div data-m="pane" className="contact-section__panel">
           {status === 'sent' ? (
             <div data-m="flap" className="contact-section__done" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
               <svg className="contact-section__done-icon" viewBox="0 0 52 52" aria-hidden="true">
@@ -193,7 +193,7 @@ export default function ContactSection({
               </label>
               </>}
               <div className="contact-section__actions">
-                <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="submit" className="contact-section__submit" data-state={status}>
+                <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="submit" className="contact-section__submit" data-state={status}>
                   <span className="contact-section__submit-label">{status === 'sending' ? 'Sending' : submitLabel}</span>
                   <span className="contact-section__spinner" aria-hidden="true" />
                   <span className="contact-section__arrow" aria-hidden="true">

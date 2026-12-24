@@ -153,7 +153,7 @@ export default function CookieBanner({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--ck-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
     >
       {(state === 'in' || state === 'out') && (
-        <div className="cookie-banner__panel" role="dialog" onKeyDown={onKey} aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} data-state={state}>
+        <div data-m="pane" className="cookie-banner__panel" role="dialog" onKeyDown={onKey} aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} data-state={state}>
           <div className="cookie-banner__main">
             <svg className="cookie-banner__icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d={COOKIE} />
@@ -178,7 +178,7 @@ export default function CookieBanner({
               <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="cookie-banner__ghost" onClick={() => decide(all(false))}>
                 {rejectLabel}
               </button>
-              <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="cookie-banner__accept" onClick={() => decide(all(true))}>
+              <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="cookie-banner__accept" onClick={() => decide(all(true))}>
                 {acceptLabel}
               </button>
             </div>
@@ -210,7 +210,7 @@ export default function CookieBanner({
                 ))}
               </ul>
               <div className="cookie-banner__save-row">
-                <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="cookie-banner__accept" tabIndex={prefs ? 0 : -1} onClick={() => decide(choice)}>
+                <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="cookie-banner__accept" tabIndex={prefs ? 0 : -1} onClick={() => decide(choice)}>
                   {saveLabel}
                 </button>
               </div>

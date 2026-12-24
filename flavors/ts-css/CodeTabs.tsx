@@ -426,7 +426,7 @@ export default function CodeTabs({
   const keys = mac ? '⌘C' : 'Ctrl+C';
 
   return (
-    <div id={id} data-mech="code-tabs" className={'cg-ctabs ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
+    <div data-m="pane" id={id} data-mech="code-tabs" className={'cg-ctabs ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
       {(title || text) && (
         <div className="cg-ctabs__head">
           {title && <h2 className="cg-ctabs__title">{title}</h2>}

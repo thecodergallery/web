@@ -228,7 +228,7 @@ export default function ServicesGrid({
             >
               <span className="services-grid__glow" aria-hidden="true" />
               <div className="services-grid__top">
-                <span className="services-grid__badge" aria-hidden="true">
+                <span data-m="tag" className="services-grid__badge" aria-hidden="true">
                   <svg className="services-grid__icon" viewBox="0 0 24 24">
                     <path d={ICONS[s.icon || ''] || ICONS['sparkle']} />
                   </svg>
@@ -259,7 +259,7 @@ export default function ServicesGrid({
                   )}
                   {s.duration && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="services-grid__duration">{s.duration}</span>}
                 </div>
-                <span className="services-grid__arrow" aria-hidden="true">
+                <span data-m="node" className="services-grid__arrow" aria-hidden="true">
                   <svg className="services-grid__arrow-icon" viewBox="0 0 24 24">
                     <path d="M7 17L17 7 M9 7h8v8" />
                   </svg>

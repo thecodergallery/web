@@ -372,7 +372,7 @@ function Tape({
     };
   }, [duration, index, direction]);
   return (
-    <div
+    <div data-m="tape"
       className="tc-tape"
       onPointerEnter={(e) => setHeld(e.pointerType === 'mouse')}
       onPointerLeave={() => setHeld(false)}
@@ -398,7 +398,7 @@ function Tape({
           {[0, 1].map((copy) => (
             <div className="tc-roll" key={copy} aria-hidden={copy === 1 || undefined}>
               {entries.map((t, i) => (
-                <figure key={i}>
+                <figure data-m="tile" key={i}>
                   <b aria-hidden="true">
                     {t.name
                       .split(' ')
@@ -481,7 +481,7 @@ export default function TestimonialColumns({
         </header>
         <div className="tc-mix">
           {showPortrait && lead && (
-            <figure className="tc-lead">
+            <figure data-m="lead" className="tc-lead">
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="99" fill="#101010" />
                 {Array.from({ length: 17 }, (_, i) => (

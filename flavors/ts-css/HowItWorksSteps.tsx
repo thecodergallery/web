@@ -117,7 +117,7 @@ export default function HowItWorksSteps({
           </li>
           {steps.map((s, i) => (
             <li key={i} className="how-it-works__step" data-on={i < lit || undefined} style={{ '--hw-i': i } as CSSProperties}>
-              <div data-m="key" className="how-it-works__node">
+              <div data-m="key node" className="how-it-works__node">
                 <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="how-it-works__num">{String(i + 1).padStart(2, '0')}</span>
                 <svg className="how-it-works__check" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 12.5l4 4 8-9" />
@@ -130,7 +130,7 @@ export default function HowItWorksSteps({
                       <path d={ICONS[s.icon]} />
                     </svg>
                   )}
-                  {s.detail && <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="how-it-works__detail">{s.detail}</span>}
+                  {s.detail && <span data-m="tag" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="how-it-works__detail">{s.detail}</span>}
                 </div>
                 <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="how-it-works__step-title">{s.title}</h3>
                 {s.text && <p className="how-it-works__step-text">{s.text}</p>}
@@ -141,7 +141,7 @@ export default function HowItWorksSteps({
 
         {buttonLabel && (
           <div className="how-it-works__foot">
-            <a className="how-it-works__button" href={buttonHref}>
+            <a data-m="main" className="how-it-works__button" href={buttonHref}>
               {buttonLabel}
               <span aria-hidden="true">→</span>
             </a>

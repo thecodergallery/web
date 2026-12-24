@@ -829,6 +829,7 @@ export default function FeatureTabs({
             ))}
           </div>
           <div
+            data-m="pane"
             className="feature-tabs__screen"
             role="tabpanel"
             id={`${id}-panel`}
