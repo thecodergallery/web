@@ -122,6 +122,7 @@ export default function CrewDispatch({
   }, [auto, typed, field]);
   return (
     <section
+      data-mech="crew-dispatch"
       id={anchor}
       ref={root}
       className={`crew-dispatch ${className}`}
@@ -129,7 +130,7 @@ export default function CrewDispatch({
       aria-label={title}
       style={{ '--m-accent-prop': accent, '--cd-n': team.length }}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <h2>{title}</h2>
           {showPause && !paused && (

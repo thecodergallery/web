@@ -118,7 +118,7 @@ export default function OdometerPricing({
   );
   const [touched, setTouched] = useState(false);
   return (
-    <section id={id}
+    <section data-mech="odometer-pricing" id={id}
       className={`odometer-pricing ${className}`}
       data-theme={theme}
       style={{ '--m-accent-prop': accent, '--op-count': Math.min(plans.length, 4) } as CSSProperties}
@@ -135,7 +135,7 @@ export default function OdometerPricing({
             <h2>{title}</h2>
             {text && <p className="op-text">{text}</p>}
           </div>
-          <button
+          <button data-m="pill"
             type="button"
             className="op-lever"
             role="switch"
@@ -163,7 +163,7 @@ export default function OdometerPricing({
           {plans.map((p, i) => {
             const price = Math.max(0, Math.round(yearly ? p.yearly : p.monthly));
             return (
-              <article key={p.name} data-on={i === picked || undefined}>
+              <article data-m="slab" key={p.name} data-on={i === picked || undefined}>
                 <h3>
                   <label>
                     <input
@@ -200,7 +200,7 @@ export default function OdometerPricing({
                     ))}
                   </ul>
                 )}
-                {p.cta && <a href={p.href || '#'}>{p.cta}</a>}
+                {p.cta && <a data-m="plain" href={p.href || '#'}>{p.cta}</a>}
               </article>
             );
           })}

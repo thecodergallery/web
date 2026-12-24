@@ -71,6 +71,7 @@ export default function TactileKeys({
 
   return (
     <div
+      data-mech="tactile-keys"
       id={id}
       className={`tactile-keys ${className}`}
       style={{

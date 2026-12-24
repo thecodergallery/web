@@ -1287,7 +1287,7 @@
   background: transparent !important;
 }
 /* A section paints its own picture: a second one behind it would show a seam. */
-.lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass']:has(section[data-mech]:not([data-mech='carousel'])) {
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass'][data-ui-own] {
   background-image: none;
 }
 .lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass'][data-ui-tone='light'] {

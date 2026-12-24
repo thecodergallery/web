@@ -315,7 +315,8 @@ export default function VideoTestimonials({
       : undefined;
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="video-testimonials"
       className={'cg-vt ' + className}
       data-theme={theme}
@@ -361,7 +362,7 @@ export default function VideoTestimonials({
               );
               return (
                 <li key={i} className="cg-vt__item">
-                  <article className="cg-vt__tile" aria-labelledby={tid}>
+                  <article data-m="pane" className="cg-vt__tile" aria-labelledby={tid}>
                     {it.src ? (
                       <button
                         data-m="slab"

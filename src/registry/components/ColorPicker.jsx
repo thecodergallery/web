@@ -275,7 +275,9 @@ export default function ColorPicker({
   };
 
   return (
-    <div id={id}
+    <div
+      data-m="pane"
+      id={id}
       data-mech="color-picker"
       data-theme={theme}
       data-disabled={disabled || undefined}

@@ -549,14 +549,14 @@ export default function QuizDeck({
   };
   const lampText = { now: 'current', in: 'answered', right: 'right', wrong: 'wrong' };
   return (
-    <section id={anchor}
+    <section data-mech="quiz-deck" id={anchor}
       className={`quiz-deck-tw ${className}`}
       data-theme={theme}
       aria-label={title}
       style={{ '--m-accent-prop': accent } as CSSProperties}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <h2>{title}</h2>
           {seconds > 0 && !done && (

@@ -135,7 +135,7 @@ export default function OrbitHero({
 
       <div className="orbit-hero__inner">
         {eyebrow && (
-          <span className="orbit-hero__eyebrow">
+          <span data-m="tag" className="orbit-hero__eyebrow">
             <i data-m="lamp" className="orbit-hero__dot" />
             {eyebrow}
           </span>
@@ -153,7 +153,7 @@ export default function OrbitHero({
         {(primaryLabel || secondaryLabel) && (
           <div className="orbit-hero__actions">
             {primaryLabel && (
-              <a className="orbit-hero__btn orbit-hero__btn--primary" href={primaryHref}>
+              <a data-m="main" className="orbit-hero__btn orbit-hero__btn--primary" href={primaryHref}>
                 {primaryLabel}
               </a>
             )}

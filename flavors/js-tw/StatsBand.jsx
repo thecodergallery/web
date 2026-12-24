@@ -374,6 +374,7 @@ export default function StatsBand({
           {text && <p className="stats-band__text">{text}</p>}
         </header>
         <dl
+          data-m="pane"
           style={{
             gridTemplateColumns: stats.length < 4 ? 'repeat(auto-fit,minmax(min(100%, 210px),1fr))' : undefined,
           }}

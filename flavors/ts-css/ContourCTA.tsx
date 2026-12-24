@@ -233,7 +233,7 @@ export default function ContourCTA({
 
   return (
     <section id={id} data-mech="contour-cta" className={`contour-cta ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
-      <div ref={cardRef} className="contour-cta__card">
+      <div data-m="pane" ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
         {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 16, top: 16, zIndex: 2 }} />}
         <div className="contour-cta__copy">
@@ -243,7 +243,7 @@ export default function ContourCTA({
         </div>
         <div className="contour-cta__actions">
           {primaryLabel && (
-            <a className="contour-cta__btn contour-cta__btn--primary" href={primaryHref}>
+            <a data-m="main" className="contour-cta__btn contour-cta__btn--primary" href={primaryHref}>
               {primaryLabel}
               <span className="contour-cta__arrow" aria-hidden="true">
                 →
@@ -251,7 +251,7 @@ export default function ContourCTA({
             </a>
           )}
           {secondaryLabel && (
-            <a className="contour-cta__btn contour-cta__btn--ghost" href={secondaryHref}>
+            <a data-m="plain" className="contour-cta__btn contour-cta__btn--ghost" href={secondaryHref}>
               {secondaryLabel}
             </a>
           )}

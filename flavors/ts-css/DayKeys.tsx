@@ -149,13 +149,13 @@ export default function DayKeys({
   const weeks = Math.ceil((lead + length) / 7);
   const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
   return (
-    <section id={anchor}
+    <section data-mech="day-keys" id={anchor}
       className={`day-keys ${className}`}
       data-theme={theme}
       aria-label={title}
       style={{ '--m-accent-prop': accent, '--dk-weeks': weeks } as CSSProperties}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

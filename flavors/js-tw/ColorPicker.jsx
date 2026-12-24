@@ -383,6 +383,7 @@ export default function ColorPicker({
 
   return (
     <div
+      data-m="pane"
       id={id}
       data-mech="color-picker"
       data-theme={theme}

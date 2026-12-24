@@ -166,7 +166,7 @@ export default function LensBars({
   }, [values, current, strength, height, accent, count, light]);
   if (!count)
     return (
-      <div data-mech="lens-bars" data-theme={theme} className={'lbr-card ' + className} style={{ ...(surface), ['--m-accent-prop' as string]: accent }}>
+      <div data-m="pane" data-mech="lens-bars" data-theme={theme} className={'lbr-card ' + className} style={{ ...(surface), ['--m-accent-prop' as string]: accent }}>
         No daily values
       </div>
     );
@@ -176,7 +176,7 @@ export default function LensBars({
   }
   const value = current ?? count - 1;
   return (
-    <div id={id} className={'lbr-card ' + className} style={surface}>
+    <div data-m="pane" data-mech="lens-bars" data-theme={theme} id={id} className={'lbr-card ' + className} style={surface}>
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
       <div className="lbr-total"><MechDrum text={String(format.format(total))} /></div>
       <div style={{ fontSize: 13, color: muted }}>Last {count} days</div>
@@ -246,7 +246,7 @@ export default function LensBars({
             {format.format(Math.round(total / count))}
           </strong>
         </div>
-        <button data-m="slab"
+        <button
           type="button"
           className="lbr-best"
           onPointerEnter={() => set(best)}

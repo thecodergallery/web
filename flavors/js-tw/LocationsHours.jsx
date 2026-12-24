@@ -422,7 +422,7 @@ export default function LocationsHours({
             )}
 
             <div
-              data-m="flap"
+              data-m="flap pane"
               className="flex flex-col p-[clamp(22px,3cqi,32px)] [border:1px_solid_var(--lh-line)] rounded-[16px] bg-[var(--lh-card)] motion-reduce:animate-none [animation:lh-in_0.5s_cubic-bezier(0.2,0.8,0.2,1)_both]"
               key={sel}
               role="tabpanel"
@@ -430,6 +430,7 @@ export default function LocationsHours({
               aria-labelledby={id + '-tab-' + sel}
             >
               <div
+                data-m="tag"
                 data-lh-status=""
                 className="inline-flex items-center gap-[10px] self-start p-[7px_12px] rounded-[10px] bg-[var(--lh-street)] text-[color:var(--lh-muted)] [font-size:13px]"
                 data-open={st?.open || undefined}
@@ -502,6 +503,7 @@ export default function LocationsHours({
 
               <div className="flex flex-wrap items-center gap-[12px_18px] mt-[22px]">
                 <a
+                  data-m="main"
                   data-lh-button=""
                   className="inline-flex items-center gap-[10px] h-[46px] p-[0_20px] rounded-[10px] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.5,0.5,1)] bg-[var(--lh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--lh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--lh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--lh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--lh-accent),#000_48%)] active:[translate:0_3px]"
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`}

@@ -182,6 +182,7 @@ export default function KeycapCTA({
               <i key={i} className="keycap-cta__space" aria-hidden="true" />
             ) : (
               <span
+                data-m="keycap"
                 key={i}
                 className="keycap-cta__key"
                 data-tone={firstSpace >= 0 && i > firstSpace ? 'accent' : undefined}
@@ -198,6 +199,7 @@ export default function KeycapCTA({
         </h2>
         {text && <p className="keycap-cta__text">{text}</p>}
         <a
+          data-m="main"
           ref={linkRef}
           className="keycap-cta__enter"
           href={primaryHref}

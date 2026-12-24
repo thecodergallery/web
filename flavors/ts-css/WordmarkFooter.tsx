@@ -171,7 +171,7 @@ export default function WordmarkFooter({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--wf-accent': `var(--cg-accent, ${accent})`, '--wf-n': letters.length } as CSSProperties}
     >
       <div className="wordmark-footer__inner">
-        <div className="wordmark-footer__top">
+        <div data-m="pane" className="wordmark-footer__top">
           {tagline && <p className="wordmark-footer__tagline">{tagline}</p>}
           <nav className="wordmark-footer__cols" aria-label="Footer">
             {columns.map((c) => (
@@ -191,7 +191,7 @@ export default function WordmarkFooter({
         <div className="wordmark-footer__bottom">
           {footNote && <span>{footNote}</span>}
           {legal.length > 0 && (
-            <span className="wordmark-footer__links">
+            <span data-m="pill" className="wordmark-footer__links">
               {legal.map((l) => (
                 <a key={l.label} href={l.href || '#'}>
                   {l.label}

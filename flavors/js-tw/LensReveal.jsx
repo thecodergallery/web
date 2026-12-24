@@ -467,6 +467,7 @@ export default function LensReveal({
 
   return (
     <div
+      data-m="pane"
       id={id}
       data-mech="lens-reveal"
       className={C.root + ' ' + className}

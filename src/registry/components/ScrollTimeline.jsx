@@ -47,6 +47,14 @@ function MechDrum({ text }) {
   );
 }
 
+/**
+ * ScrollTimeline — a roadmap, changelog or "how it works" section. A line
+ * draws itself down the page as you scroll and lights up each step as it
+ * reaches it. Steps sit on both sides of the line on wide screens and on
+ * one side on phones (it sizes itself to its own width). Dark or light
+ * theme, flat colours. Zero dependencies.
+ */
+
 /** @param {Record<string, any>} props */
 export default function ScrollTimeline({
   eyebrow = 'Roadmap',
@@ -80,8 +88,7 @@ export default function ScrollTimeline({
     },
   ],
   scrollContainer,
-  theme = 'dark',
-  // 'dark' | 'light'
+  theme = 'dark', // 'dark' | 'light'
   accent = '#FF5A1F',
   trigger = 60,
   showDates = true,
@@ -93,7 +100,8 @@ export default function ScrollTimeline({
 }) {
   if (reverse) entries = [...entries].reverse();
   const listRef = useRef(null);
-  const [lit, setLit] = useState(0);
+  const [lit, setLit] = useState(0); // steps the line has reached
+
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -105,6 +113,7 @@ export default function ScrollTimeline({
         ? { top: 0, height: window.innerHeight }
         : scroller.getBoundingClientRect();
       const r = list.getBoundingClientRect();
+      // The trigger is a percentage of the scroll viewport.
       const tip = box.top + (box.height * trigger) / 100 - r.top;
       const p = Math.min(1, Math.max(0, tip / r.height));
       list.style.setProperty('--st-p', p.toFixed(4));
@@ -128,8 +137,10 @@ export default function ScrollTimeline({
       window.removeEventListener('resize', onScroll);
     };
   }, [scrollContainer, entries.length, trigger, reverse, showDates, showDetails, showProgress]);
+
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="scroll-timeline"
       className={`scroll-timeline ${className}`}
       data-theme={theme}
@@ -178,13 +189,13 @@ export default function ScrollTimeline({
             <li
               key={i}
               className="scroll-timeline__entry"
-              data-on={i < lit || void 0}
+              data-on={i < lit || undefined}
               data-side={i % 2 ? 'right' : 'left'}
             >
               <span data-m="key" className="scroll-timeline__dot" data-st-dot aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div className="scroll-timeline__card">
+              <div data-m="pane" className="scroll-timeline__card">
                 {showDates && (
                   <time
                     style={{

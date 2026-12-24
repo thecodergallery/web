@@ -467,7 +467,7 @@ export default function PistonBars({
     if (bar) onPick?.(bar, i);
   };
   return (
-    <section id={id}
+    <section data-mech="piston-bars" id={id}
       className={`piston-bars-tw ${className}`}
       data-theme={theme}
       data-variant={variant}
@@ -475,7 +475,7 @@ export default function PistonBars({
       style={{ '--m-accent-prop': accent, '--pi-h': `${height}px`, '--pi-n': list.length } as CSSProperties}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

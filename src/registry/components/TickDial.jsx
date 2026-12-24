@@ -75,13 +75,14 @@ export default function TickDial({
   );
   return (
     <section
+      data-mech="tick-dial"
       id={id}
       className={`tick-dial ${className}`}
       data-theme={theme}
       aria-label={title}
       style={{ '--m-accent-prop': accent }}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

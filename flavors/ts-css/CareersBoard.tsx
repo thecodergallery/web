@@ -282,7 +282,7 @@ export default function CareersBoard({
         <div className="cg-crb__intro">
           <div className="cg-crb__kicker">
             {kicker && <span className="cg-crb__eyebrow">{kicker}</span>}
-            {shownNote && <span className="cg-crb__note">{shownNote}</span>}
+            {shownNote && <span data-m="tag" className="cg-crb__note">{shownNote}</span>}
           </div>
           <h2 id={titleId} className="cg-crb__title">
             {title}
@@ -302,7 +302,7 @@ export default function CareersBoard({
           <p className="cg-crb__none-title">No open roles right now.</p>
           <p className="cg-crb__none-text">New roles are posted here first. Check back soon.</p>
           {openHref && (
-            <a className="cg-crb__apply" href={openHref}>
+            <a data-m="main" className="cg-crb__apply" href={openHref}>
               Send an open application
               <Icon name="arrow" />
             </a>
@@ -310,7 +310,7 @@ export default function CareersBoard({
         </div>
       ) : (
         <>
-          <div className="cg-crb__panel">
+          <div data-m="pane" className="cg-crb__panel">
             <div className="cg-crb__search">
               <label htmlFor={searchId} className="cg-crb__label">
                 Search roles
@@ -408,7 +408,7 @@ export default function CareersBoard({
               </div>
             </div>
           ) : (
-            <div className="cg-crb__groups">
+            <div data-m="pane" className="cg-crb__groups">
               {groups.map(({ team, list }) => {
                 return (
                   <div key={team.name} className="cg-crb__team">
@@ -466,7 +466,7 @@ export default function CareersBoard({
                                 </>
                               )}
                               {r.href ? (
-                                <a className="cg-crb__apply" href={r.href}>
+                                <a data-m="main" className="cg-crb__apply" href={r.href}>
                                   {applyLabel}
                                   <span className="cg-crb__sr">{': ' + r.title}</span>
                                   <Icon name="arrow" />
@@ -485,7 +485,7 @@ export default function CareersBoard({
             </div>
           )}
           {openHref && groups.length > 0 && (
-            <p className="cg-crb__open">
+            <p data-m="pill" className="cg-crb__open">
               Don’t see your role?{' '}
               <a className="cg-crb__link" href={openHref}>
                 Send an open application

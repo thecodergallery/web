@@ -141,7 +141,7 @@ export default function NotFoundPage({
         {text && <p className="not-found-page__text">{text}</p>}
 
         {search && (
-          <form className="not-found-page__search" role="search" action={searchAction} method="get" onSubmit={submit}>
+          <form data-m="pane" className="not-found-page__search" role="search" action={searchAction} method="get" onSubmit={submit}>
             <svg className="not-found-page__search-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2 4 4" />
             </svg>
@@ -154,7 +154,7 @@ export default function NotFoundPage({
 
         <div className="not-found-page__actions">
           {primaryLabel && (
-            <a className="not-found-page__primary" href={primaryHref}>
+            <a data-m="main" className="not-found-page__primary" href={primaryHref}>
               <span aria-hidden="true">←</span>
               {primaryLabel}
             </a>

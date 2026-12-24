@@ -47,7 +47,7 @@ export default function Eclipse404({
 }: Eclipse404Props) {
   const [held, setHeld] = useState(false);
   return (
-    <section id={id}
+    <section data-mech="eclipse-404" id={id}
       className={'eclipse-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}
@@ -96,7 +96,7 @@ export default function Eclipse404({
           <h1>{title}</h1>
           {message && <p>{message}</p>}
           {button && (
-            <a className="home" href={href}>
+            <a data-m="main" className="home" href={href}>
               <span aria-hidden="true">←</span>
               {button}
             </a>

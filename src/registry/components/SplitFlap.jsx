@@ -24,7 +24,7 @@ function Flap({ target, stepMs }) {
   }, [cur, target, stepMs]);
 
   return (
-    <span className="split-flap__tile">
+    <span data-m="node" className="split-flap__tile">
       <span className="split-flap__half split-flap__half--top">
         <span className="split-flap__glyph">{cur}</span>
       </span>
@@ -111,6 +111,7 @@ export default function SplitFlap({
 
   return (
     <span
+      data-mech="split-flap"
       ref={ref}
       className={`split-flap ${className}`}
       style={{

@@ -272,7 +272,7 @@ export default function BeforeAfterSlider({
         {changes.length > 0 && (
           <ul className="before-after__changes">
             {changes.map((c) => (
-              <li key={c} className="before-after__change">
+              <li data-m="tag" key={c} className="before-after__change">
                 <svg className="before-after__tick" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>

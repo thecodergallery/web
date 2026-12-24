@@ -158,10 +158,10 @@ export default function ProductRevealHero({
         '--rh-accent': `var(--cg-accent, ${accent})`,
       }}
     >
-      <div ref={stageRef} className="reveal-hero__stage">
+      <div data-m="scene" ref={stageRef} className="reveal-hero__stage">
         <div ref={copyRef} className="reveal-hero__copy">
           {eyebrow && (
-            <span className="reveal-hero__eyebrow">
+            <span data-m="tag" className="reveal-hero__eyebrow">
               <i data-m="lamp" className="reveal-hero__dot" aria-hidden="true" />
               {eyebrow}
             </span>
@@ -178,7 +178,7 @@ export default function ProductRevealHero({
           {text && <p className="reveal-hero__text">{text}</p>}
           <div className="reveal-hero__actions">
             {primaryLabel && (
-              <a className="reveal-hero__btn reveal-hero__btn--primary" href={primaryHref}>
+              <a data-m="main" className="reveal-hero__btn reveal-hero__btn--primary" href={primaryHref}>
                 {primaryLabel}
                 <span className="reveal-hero__arrow" aria-hidden="true">
                   →
@@ -192,7 +192,9 @@ export default function ProductRevealHero({
             )}
           </div>
         </div>
-        <div className="reveal-hero__frame">{children ?? <MockApp />}</div>
+        <div data-m="pane" className="reveal-hero__frame">
+          {children ?? <MockApp />}
+        </div>
       </div>
     </section>
   );

@@ -705,7 +705,7 @@ export default function PodcastPlayer({
           </div>
           <div className={C.intro}>
             <p className={C.kicker}>
-              {eyebrow && <span className={C.eyebrow}>{eyebrow}</span>}
+              {eyebrow && <span data-m="tag" className={C.eyebrow}>{eyebrow}</span>}
               {show && <span className={C.show}>{show}</span>}
             </p>
             {title && (
@@ -723,7 +723,7 @@ export default function PodcastPlayer({
           </div>
         </header>
 
-        <div className={C.deck}>
+        <div data-m="pane" className={C.deck}>
           {hasSrc && (
             <audio
               ref={audioRef}
@@ -746,7 +746,7 @@ export default function PodcastPlayer({
             />
           )}
           <div className={C.top}>
-            <button data-m="key" data-main="" type="button" className={C.play} onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
+            <button data-m="key main" data-main="" type="button" className={C.play} onClick={toggle} disabled={!hasAudio} aria-describedby={hasAudio ? undefined : noteId}>
               {playing ? (
                 <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
                   <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
@@ -846,7 +846,7 @@ export default function PodcastPlayer({
         </div>
 
         <div className={C.below}>
-          <div className={C.chapters}>
+          <div data-m="pane" className={C.chapters}>
             <h3 className={C.h3Chap}>Chapters</h3>
             {chaps.length === 0 ? (
               <p className={C.empty}>No chapters for this episode.</p>
@@ -867,7 +867,7 @@ export default function PodcastPlayer({
             )}
           </div>
 
-          <div className={C.transcript}>
+          <div data-m="pane" className={C.transcript}>
             <div className={C.trHead}>
               <h3 id={trId} className={C.h3}>
                 Transcript

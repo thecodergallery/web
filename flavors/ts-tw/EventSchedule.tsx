@@ -897,7 +897,7 @@ export default function EventSchedule({
       <header className={C.head}>
         <div className={C.kicker}>
           {kicker && <span className={C.eyebrow}>{kicker}</span>}
-          {shownNote && <span className={C.note}>{shownNote}</span>}
+          {shownNote && <span data-m="tag" className={C.note}>{shownNote}</span>}
         </div>
         <h2 id={titleId} className={C.title}>
           {title}
@@ -1032,7 +1032,7 @@ export default function EventSchedule({
           </div>
 
           {dayList.map((d, i) => (
-            <div
+            <div data-m="pane"
               key={d.date}
               id={uid + '-panel' + i}
               role="tabpanel"
@@ -1101,7 +1101,7 @@ export default function EventSchedule({
               )}
             </div>
           ))}
-          <p className={C.tz}>{'Times shown in ' + zone(timeZone).replace(/_/g, ' ') + '.'}</p>
+          <p data-m="pill" className={C.tz}>{'Times shown in ' + zone(timeZone).replace(/_/g, ' ') + '.'}</p>
         </>
       )}
       <p className={C.sr} role="status" aria-live="polite">

@@ -488,7 +488,7 @@ export default function CrewDispatch({
     if (auto && input) input.scrollLeft = input.scrollWidth;
   }, [auto, typed, field]);
   return (
-    <section id={anchor}
+    <section data-mech="crew-dispatch" id={anchor}
       ref={root}
       className={`crew-dispatch-tw ${className}`}
       data-theme={theme}
@@ -496,7 +496,7 @@ export default function CrewDispatch({
       style={{ '--m-accent-prop': accent, '--cd-n': team.length } as CSSProperties}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <h2>{title}</h2>
           {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ visibility: auto ? undefined : 'hidden' }} />}

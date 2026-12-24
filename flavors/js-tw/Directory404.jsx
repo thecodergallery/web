@@ -251,7 +251,7 @@ export default function Directory404({
           {message && <p>{message}</p>}
           <div>{path && <code>{path}</code>}</div>
           {button && (
-            <a className="home" href={href}>
+            <a data-m="main" className="home" href={href}>
               <span aria-hidden="true">←</span>
               {button}
             </a>

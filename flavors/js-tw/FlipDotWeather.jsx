@@ -628,6 +628,7 @@ export default function FlipDotWeather({
   const words = hour?.label ?? LABELS[scene];
   return (
     <section
+      data-mech="flip-dot-weather"
       id={id}
       ref={root}
       className={`flip-dot-weather-tw ${className}`}
@@ -636,7 +637,7 @@ export default function FlipDotWeather({
       style={{ '--m-accent-prop': accent }}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{place}</h2>

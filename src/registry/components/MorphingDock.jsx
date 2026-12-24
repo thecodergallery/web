@@ -283,6 +283,7 @@ export default function MorphingDock({
   }
   return (
     <div
+      data-m="pane"
       id={anchor}
       data-mech="morphing-dock"
       data-theme={theme}

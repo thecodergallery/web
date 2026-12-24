@@ -453,10 +453,10 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure id={id} data-mech="chart-reveal" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
+    <figure data-m="pane" id={id} data-mech="chart-reveal" ref={rootRef} className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} data-type={type} style={vars}>
       <figcaption className={C.cap}>
         <span className={C.title}>{title}</span>
-        {noteText && <span className={C.note}>{noteText}</span>}
+        {noteText && <span data-m="tag" className={C.note}>{noteText}</span>}
       </figcaption>
       {active >= 0 && (
         <div className={C.big} aria-hidden="true">

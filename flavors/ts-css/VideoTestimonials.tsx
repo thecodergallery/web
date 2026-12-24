@@ -358,7 +358,7 @@ export default function VideoTestimonials({
               );
               return (
                 <li key={i} className="cg-vt__item">
-                  <article className="cg-vt__tile" aria-labelledby={tid}>
+                  <article data-m="pane" className="cg-vt__tile" aria-labelledby={tid}>
                     {it.src ? (
                       <button data-m="slab"
                         type="button"

@@ -438,7 +438,7 @@ export default function CareersBoard({
         <div className={C.intro}>
           <div className={C.kicker}>
             {kicker && <span className={C.eyebrow}>{kicker}</span>}
-            {shownNote && <span className={C.note}>{shownNote}</span>}
+            {shownNote && <span data-m="tag" className={C.note}>{shownNote}</span>}
           </div>
           <h2 id={titleId} className={C.title}>
             {title}
@@ -458,7 +458,7 @@ export default function CareersBoard({
           <p className={C.noneTitle}>No open roles right now.</p>
           <p className={C.noneText}>New roles are posted here first. Check back soon.</p>
           {openHref && (
-            <a className={C.apply} href={openHref}>
+            <a data-m="main" className={C.apply} href={openHref}>
               Send an open application
               <Icon name="arrow" />
             </a>
@@ -466,7 +466,7 @@ export default function CareersBoard({
         </div>
       ) : (
         <>
-          <div className={C.panel}>
+          <div data-m="pane" className={C.panel}>
             <div className={C.search}>
               <label htmlFor={searchId} className={C.label}>
                 Search roles
@@ -564,7 +564,7 @@ export default function CareersBoard({
               </div>
             </div>
           ) : (
-            <div className={C.groups}>
+            <div data-m="pane" className={C.groups}>
               {groups.map(({ team, list }) => {
                 return (
                   <div key={team.name} className={C.team}>
@@ -622,7 +622,7 @@ export default function CareersBoard({
                                 </>
                               )}
                               {r.href ? (
-                                <a className={C.apply} href={r.href}>
+                                <a data-m="main" className={C.apply} href={r.href}>
                                   {applyLabel}
                                   <span className={C.sr}>{': ' + r.title}</span>
                                   <Icon name="arrow" />
@@ -641,7 +641,7 @@ export default function CareersBoard({
             </div>
           )}
           {openHref && groups.length > 0 && (
-            <p className={C.open}>
+            <p data-m="pill" className={C.open}>
               Don’t see your role?{' '}
               <a className={C.link} href={openHref}>
                 Send an open application

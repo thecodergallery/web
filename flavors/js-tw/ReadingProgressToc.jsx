@@ -544,7 +544,7 @@ export default function ReadingProgressToc({
                 <span className={C.fill} />
               </span>
             </button>
-            <div id={listId} className={C.panel}>
+            <div data-m="pane" id={listId} className={C.panel}>
               <div className={C.head}>
                 <p id={tocHeadId} className={C.tocTitle}>
                   {tocTitle}
@@ -595,7 +595,7 @@ export default function ReadingProgressToc({
             </div>
           </nav>
         )}
-        <article ref={articleRef} className={C.article} aria-labelledby={titleId}>
+        <article data-m="pane" ref={articleRef} className={C.article} aria-labelledby={titleId}>
           <header className={C.header}>
             {eyebrow ? <p className={C.eyebrow}>{eyebrow}</p> : null}
             <h2 id={titleId} className={C.title}>

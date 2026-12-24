@@ -353,7 +353,8 @@ export default function ProductConfigurator({
   const previewLabel = 'Preview of the ' + (name || 'product') + (summary ? ': ' + summary : '');
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="product-configurator"
       className={'cg-pcf ' + className}
       data-theme={theme}
@@ -366,7 +367,13 @@ export default function ProductConfigurator({
       <div className="cg-pcf__inner">
         <div className="cg-pcf__grid">
           <div className="cg-pcf__stage-wrap">
-            <figure className="cg-pcf__stage" data-finish={look.finish} data-lit={lit || undefined} style={stageVars}>
+            <figure
+              data-m="pane"
+              className="cg-pcf__stage"
+              data-finish={look.finish}
+              data-lit={lit || undefined}
+              style={stageVars}
+            >
               <svg className="cg-pcf__svg" viewBox="0 0 320 400" role="img" aria-label={previewLabel}>
                 <defs>
                   <pattern id={sid + '-wood'} width="26" height="9" patternUnits="userSpaceOnUse">
@@ -488,7 +495,7 @@ export default function ProductConfigurator({
             </button>
           </div>
 
-          <form className="cg-pcf__form" onSubmit={submit} onKeyDown={onFormKey} noValidate>
+          <form data-m="pane" className="cg-pcf__form" onSubmit={submit} onKeyDown={onFormKey} noValidate>
             <header className="cg-pcf__head">
               {shownEyebrow && <p className="cg-pcf__eyebrow">{shownEyebrow}</p>}
               {name && (

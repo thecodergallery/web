@@ -37,6 +37,7 @@ export default function Ocean404({
   const [held, setHeld] = useState(false);
   return (
     <section
+      data-mech="ocean-404"
       id={id}
       className={'ocean-404 ' + className}
       data-theme={theme}
@@ -107,7 +108,7 @@ export default function Ocean404({
             <path stroke="var(--bg)" strokeWidth="6" d="M300 0V220M600 0V220" />
           </svg>
           {button && (
-            <a className="home" href={href}>
+            <a data-m="main" className="home" href={href}>
               <span aria-hidden="true">←</span>
               {button}
             </a>

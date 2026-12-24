@@ -10,12 +10,3 @@
   background: var(--g-pane);
   box-shadow: none;
 }
-/* The numbers sit in the glass, without dark windows. */
-[data-mech] [data-drum] {
-  gap: 0;
-}
-[data-mech] [data-drum-col] {
-  width: 0.66em;
-  background: none;
-  color: inherit;
-}

@@ -467,7 +467,7 @@ export default function ScrollTimeline({
               <span data-m="key" className="scroll-timeline__dot" data-st-dot aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <div className="scroll-timeline__card">
+              <div data-m="pane" className="scroll-timeline__card">
                 {showDates && (
                   <time
                     style={{

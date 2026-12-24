@@ -250,7 +250,7 @@ export default function ContourCTA({
         '--cc-accent': `var(--cg-accent, ${accent})`,
       }}
     >
-      <div ref={cardRef} className="contour-cta__card">
+      <div data-m="pane" ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
         {showPause && (
           <PauseButton
@@ -281,7 +281,7 @@ export default function ContourCTA({
         </div>
         <div className="contour-cta__actions">
           {primaryLabel && (
-            <a className="contour-cta__btn contour-cta__btn--primary" href={primaryHref}>
+            <a data-m="main" className="contour-cta__btn contour-cta__btn--primary" href={primaryHref}>
               {primaryLabel}
               <span className="contour-cta__arrow" aria-hidden="true">
                 →
@@ -289,7 +289,7 @@ export default function ContourCTA({
             </a>
           )}
           {secondaryLabel && (
-            <a className="contour-cta__btn contour-cta__btn--ghost" href={secondaryHref}>
+            <a data-m="plain" className="contour-cta__btn contour-cta__btn--ghost" href={secondaryHref}>
               {secondaryLabel}
             </a>
           )}

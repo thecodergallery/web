@@ -134,14 +134,14 @@ export default function ModelDial({
   };
   const now = list[at];
   return (
-    <section id={anchor}
+    <section data-mech="model-dial" id={anchor}
       ref={root}
       className={`model-dial ${className}`}
       data-theme={theme}
       aria-label={title}
       style={{ '--m-accent-prop': accent, '--md-turn': `${(shown / count) * 360}deg` } as CSSProperties}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

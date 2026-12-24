@@ -103,6 +103,8 @@ export default function Terminal({
 
   return (
     <div
+      data-m="pane"
+      data-mech="terminal"
       id={anchor}
       ref={ref}
       className={`terminal ${className}`}

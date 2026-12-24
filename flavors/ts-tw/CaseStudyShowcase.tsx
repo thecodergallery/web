@@ -449,9 +449,9 @@ export default function CaseStudyShowcase({
             <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[13em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           </div>
           <div className="flex flex-col items-start gap-[18px]">
-            {text && <p className="max-w-[26em] m-0 text-[color:var(--csh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
+            {text && <p data-m="pill" className="max-w-[26em] m-0 text-[color:var(--csh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
             {allLabel && (
-              <a
+              <a data-m="plain"
                 data-csh-all=""
                 className="inline-flex items-center gap-[8px] p-[10px_18px] [border:1px_solid_var(--csh-line)] rounded-[10px] text-inherit [font-size:14px] font-medium no-underline [transition:background-color_0.2s,border-color_0.2s]"
                 href={allHref}

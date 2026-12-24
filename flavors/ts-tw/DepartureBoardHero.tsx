@@ -137,7 +137,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
   }, [cur, target, stepMs]);
 
   return (
-    <span data-dh-tile className="relative inline-block h-[1.22em] w-[0.82em] [perspective:3em]">
+    <span data-m="node" data-dh-tile className="relative inline-block h-[1.22em] w-[0.82em] [perspective:3em]">
       <span className={TOP}>
         <span className={GLYPH}>{cur}</span>
       </span>
@@ -314,7 +314,7 @@ export default function DepartureBoardHero({
           {text && <p className="m-0 max-w-[32em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] text-[color:var(--dh-muted)]">{text}</p>}
           <div className="flex flex-wrap gap-3">
             {primaryLabel && (
-              <a className="group inline-flex h-[50px] items-center gap-2.5 rounded-[10px] px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))] bg-[var(--dh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--dh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--dh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--dh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--dh-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref}>
+              <a data-m="main" className="group inline-flex h-[50px] items-center gap-2.5 rounded-[10px] px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--dh-fg))] bg-[var(--dh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--dh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--dh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--dh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--dh-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref}>
                 {primaryLabel}
                 <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                   →

@@ -495,6 +495,7 @@ export default function ModelDial({
   const now = list[at];
   return (
     <section
+      data-mech="model-dial"
       id={anchor}
       ref={root}
       className={`model-dial-tw ${className}`}
@@ -503,7 +504,7 @@ export default function ModelDial({
       style={{ '--m-accent-prop': accent, '--md-turn': `${(shown / count) * 360}deg` }}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

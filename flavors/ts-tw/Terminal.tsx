@@ -149,7 +149,7 @@ export default function Terminal({
   const done = still ? rows.length : line;
 
   return (
-    <div id={anchor} ref={ref} className={`w-full max-w-[640px] overflow-hidden rounded-[16px] border border-[var(--cg-paper,#f4f4f5)]/[0.12] bg-[color:var(--cg-bg,#0b0b0c)] text-left text-[color:var(--cg-fg,#f4f4f5)] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div data-m="pane" data-mech="terminal" id={anchor} ref={ref} className={`w-full max-w-[640px] overflow-hidden rounded-[16px] border border-[var(--cg-paper,#f4f4f5)]/[0.12] bg-[color:var(--cg-bg,#0b0b0c)] text-left text-[color:var(--cg-fg,#f4f4f5)] shadow-[0_6px_0_rgb(0_0_0_/_0.32)] ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{KEYFRAMES}</style>
       <div className="relative flex h-[38px] items-center border-b border-[var(--cg-paper,#f4f4f5)]/[0.08] px-[14px]">
         <span className="flex gap-[7px]" aria-hidden="true">

@@ -441,7 +441,10 @@ export default function GlyphHero({
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
       <div className="mx-auto flex w-full max-w-[860px] flex-col items-center px-[clamp(20px,6cqi,48px)] py-[clamp(64px,10cqi,128px)] text-center">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--gh-line)] bg-[var(--gh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--gh-muted)]">
+          <span
+            data-m="tag"
+            className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--gh-line)] bg-[var(--gh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--gh-muted)]"
+          >
             <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--gh-accent)]" aria-hidden="true" />
             {eyebrow}
           </span>
@@ -480,6 +483,7 @@ export default function GlyphHero({
           </p>
         ) : (
           <form
+            data-m="pane"
             data-gh-form
             className="mt-9 flex w-full max-w-[460px] gap-1.5 rounded-[10px] border border-[color:var(--gh-line)] bg-[var(--gh-field)] p-1.5 transition-colors duration-200 focus-within:outline-2 focus-within:outline-solid focus-within:outline-offset-2 focus-within:outline-[color:var(--cg-focus,var(--gh-fg))]"
             onSubmit={submit}
@@ -497,6 +501,7 @@ export default function GlyphHero({
               autoComplete="email"
             />
             <button
+              data-m="main"
               style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="h-[46px] flex-none cursor-pointer rounded-[10px] border-0 px-[22px] text-[15px] font-medium transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--cg-focus,var(--gh-fg))] bg-[var(--gh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--gh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--gh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--gh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--gh-accent),#000_48%)] active:[translate:0_3px]"
               type="submit"

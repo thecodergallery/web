@@ -339,7 +339,7 @@ function SampleScreen() {
           <span className={C.grow}>Search reports…</span>
           <kbd data-m="cap" className={C.kbd}>/</kbd>
         </span>
-        <span className={C.newBtn} data-tour="create">
+        <span data-m="main" className={C.newBtn} data-tour="create">
           {icon('M12 5v14M5 12h14', 15)}
           New report
         </span>
@@ -704,7 +704,7 @@ export default function ProductTour({
   const progress = { transform: 'scaleX(' + (active ? (index + 1) / count : 0) + ')' } as CSSProperties;
 
   return (
-    <section id={id} data-mech="product-tour"
+    <section data-m="pane" id={id} data-mech="product-tour"
       ref={rootRef}
       className={C.root + ' ' + className}
       data-theme={theme}
@@ -717,7 +717,7 @@ export default function ProductTour({
         <div className={C.intro}>
           <p className={C.eyebrow}>
             <span>{eyebrow}</span>
-            {note && <span className={C.note}>{note}</span>}
+            {note && <span data-m="tag" className={C.note}>{note}</span>}
           </p>
           <h2 id={titleId} className={C.title}>
             {title}
@@ -725,7 +725,7 @@ export default function ProductTour({
           {text && <p className={C.text}>{text}</p>}
         </div>
         {count > 0 ? (
-          <button ref={startRef} type="button" className={C.start} onClick={start}>
+          <button data-m="main" ref={startRef} type="button" className={C.start} onClick={start}>
             {icon('M8 5.5v13l10.5-6.5z')}
             <span>{startLabel}</span>
           </button>

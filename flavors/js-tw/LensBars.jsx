@@ -250,6 +250,7 @@ export default function LensBars({
   if (!count)
     return (
       <div
+        data-m="pane"
         data-mech="lens-bars"
         data-theme={theme}
         className={
@@ -269,6 +270,9 @@ export default function LensBars({
   const value = current ?? count - 1;
   return (
     <div
+      data-m="pane"
+      data-mech="lens-bars"
+      data-theme={theme}
       id={id}
       className={
         'box-border w-full max-w-[576px] p-[clamp(14px,3vw,20px)] rounded-[16px] bg-[#191919] text-white text-base tabular-nums text-left border border-[#333] ' +
@@ -352,7 +356,6 @@ export default function LensBars({
           </strong>
         </div>
         <button
-          data-m="slab"
           type="button"
           className="p-0 bg-transparent border-0 cursor-pointer text-inherit text-left"
           onPointerEnter={() => set(best)}

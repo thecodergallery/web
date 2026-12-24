@@ -416,6 +416,7 @@ export default function Sidebar({
         </button>
       ) : (
         <nav
+          data-m="pane"
           id={id}
           aria-label="Workspace"
           className="cgs-box"

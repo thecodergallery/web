@@ -188,7 +188,7 @@ export default function PatchBay({
   };
 
   return (
-    <section id={anchor}
+    <section data-mech="patch-bay" id={anchor}
       ref={root}
       className={`patch-bay ${className}`}
       data-theme={theme}
@@ -196,7 +196,7 @@ export default function PatchBay({
       aria-label={title}
       style={{ '--m-accent-prop': accent, '--pb-pace': 1 / Math.max(0.1, speed) } as CSSProperties}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

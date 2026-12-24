@@ -452,7 +452,7 @@ export default function PromptHero({
             {text && <p className={C.text}>{text}</p>}
           </header>
 
-          <form className={C.form} onSubmit={submit}>
+          <form data-m="pane" className={C.form} onSubmit={submit}>
             <div className={C.bar}>
               <label htmlFor={fieldId} className={C.label}>
                 {label}
@@ -509,7 +509,7 @@ export default function PromptHero({
               <p id={hintId} className={C.hint} data-error={empty || undefined}>
                 {empty ? 'Type a prompt first.' : 'Enter to send, Shift + Enter for a new line.'}
               </p>
-              <button type="submit" className={C.send}>
+              <button data-m="main" type="submit" className={C.send}>
                 <span>{submitLabel}</span>
                 <svg
                   viewBox="0 0 20 20"
@@ -548,9 +548,11 @@ export default function PromptHero({
             </div>
           )}
 
-          <figure className={C.preview} aria-labelledby={uid + '-cap'}>
+          <figure data-m="pane" className={C.preview} aria-labelledby={uid + '-cap'}>
             <figcaption id={uid + '-cap'} className={C.cap}>
-              <span className={C.badge}>{sent !== null ? 'Sent' : previewLabel}</span>
+              <span data-m="tag" className={C.badge}>
+                {sent !== null ? 'Sent' : previewLabel}
+              </span>
               <span className={C.note}>{sent !== null ? note : previewNote}</span>
             </figcaption>
             {sent !== null ? (

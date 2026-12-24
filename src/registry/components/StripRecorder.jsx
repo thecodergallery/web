@@ -87,6 +87,7 @@ export default function StripRecorder({
   const places = [0, 1, 2].find((n) => marks.every((m) => Math.abs(m * 10 ** n - Math.round(m * 10 ** n)) < 1e-6)) ?? 3;
   return (
     <section
+      data-mech="strip-recorder"
       id={id}
       className={`strip-recorder ${className}`}
       data-theme={theme}
@@ -98,7 +99,7 @@ export default function StripRecorder({
         '--sr-n': pens.length,
       }}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

@@ -515,7 +515,8 @@ export default function PodcastPlayer({
   );
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="podcast-player"
       ref={rootRef}
       className={'cg-pp ' + className}
@@ -545,7 +546,11 @@ export default function PodcastPlayer({
           </div>
           <div className="cg-pp__intro">
             <p className="cg-pp__kicker">
-              {eyebrow && <span className="cg-pp__eyebrow">{eyebrow}</span>}
+              {eyebrow && (
+                <span data-m="tag" className="cg-pp__eyebrow">
+                  {eyebrow}
+                </span>
+              )}
               {show && <span className="cg-pp__show">{show}</span>}
             </p>
             {title && (
@@ -563,7 +568,7 @@ export default function PodcastPlayer({
           </div>
         </header>
 
-        <div className="cg-pp__deck">
+        <div data-m="pane" className="cg-pp__deck">
           {hasSrc && (
             <audio
               ref={audioRef}
@@ -587,7 +592,7 @@ export default function PodcastPlayer({
           )}
           <div className="cg-pp__top">
             <button
-              data-m="key"
+              data-m="key main"
               data-main=""
               type="button"
               className="cg-pp__play"
@@ -724,7 +729,7 @@ export default function PodcastPlayer({
         </div>
 
         <div className="cg-pp__below">
-          <div className="cg-pp__chapters">
+          <div data-m="pane" className="cg-pp__chapters">
             <h3 className="cg-pp__h3">Chapters</h3>
             {chaps.length === 0 ? (
               <p className="cg-pp__empty">No chapters for this episode.</p>
@@ -750,7 +755,7 @@ export default function PodcastPlayer({
             )}
           </div>
 
-          <div className="cg-pp__transcript">
+          <div data-m="pane" className="cg-pp__transcript">
             <div className="cg-pp__tr-head">
               <h3 id={trId} className="cg-pp__h3">
                 Transcript

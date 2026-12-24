@@ -231,7 +231,7 @@ export default function WordmarkFooter({
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[var(--cg-section-max,1240px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] pt-[clamp(56px,8cqi,100px)]">
-        <div data-wf-top className="grid gap-11">
+        <div data-m="pane" data-wf-top className="grid gap-11">
           {tagline && (
             <p className="m-0 max-w-[22em] text-[clamp(1.25rem,2.2cqi,1.625rem)] font-medium leading-[1.35] tracking-[-0.015em] [text-wrap:balance]">
               {tagline}
@@ -255,7 +255,7 @@ export default function WordmarkFooter({
         <div className="mt-[clamp(44px,6cqi,72px)] flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[color:var(--wf-line)] pt-[22px] text-[13px] text-[color:var(--wf-muted)]">
           {footNote && <span>{footNote}</span>}
           {legal.length > 0 && (
-            <span className="flex gap-5">
+            <span data-m="pill" className="flex gap-5">
               {legal.map((l) => (
                 <a key={l.label} href={l.href || '#'}>
                   {l.label}

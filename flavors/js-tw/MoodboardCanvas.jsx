@@ -714,7 +714,11 @@ export default function MoodboardCanvas({
           <h2 id={titleId} className={C.title}>
             {title}
           </h2>
-          {note ? <span className={C.pill}>{note}</span> : null}
+          {note ? (
+            <span data-m="tag" className={C.pill}>
+              {note}
+            </span>
+          ) : null}
         </div>
         <div className={C.tools} role="group" aria-label="Board controls">
           <button
@@ -815,7 +819,7 @@ export default function MoodboardCanvas({
           <rect ref={miniRef} className={C.miniView} vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
-      <p id={helpId} className={help ? C.help : C.sr}>
+      <p data-m={help ? 'pill' : undefined} id={helpId} className={help ? C.help : C.sr}>
         {help || 'Drag or use the arrow keys to move the board, + and − to zoom, 0 to reset.'}
       </p>
       <p ref={liveRef} className={C.sr} role="status" />

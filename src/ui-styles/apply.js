@@ -55,6 +55,7 @@ function withoutParts(css, redrawn) {
 export function styleCss(code, slug, skin, own = '') {
   const used = new Set([...code.matchAll(/data-m=(?:"([^"]*)"|\{([^}]*)\})/g)].flatMap((m) => (m[1] ?? m[2]).match(/[\w-]+/g) ?? []));
   if (/data-main/.test(code)) used.add('main');
+  if (/data-drum-col/.test(code)) used.add('drum');
   const [, ...blocks] = skin.split(/\/\* @part ([^*]+) \*\/\n/);
   let css = '';
   for (let i = 0; i < blocks.length; i += 2) {
@@ -71,10 +72,12 @@ export function applyStyle(content, code, slug, skin, own) {
   const added = styleCss(code, slug, skin, own);
   const isCss = !/^(import|const|export|\/\*\*)/m.test(content);
   if (isCss) return `${withoutParts(content, redrawn).trimEnd()}\n\n${added}`;
-  // Tailwind versions carry the part rules in a template string.
+  // Tailwind versions carry the part rules in a template string. A component that draws its own parts keeps all its styles
+  // in one such string: the style's rules go to the end of it.
   const mark = content.indexOf('/* Mechanical parts');
-  if (mark < 0) return content;
-  const open = content.lastIndexOf('`', mark) + 1;
-  const close = content.indexOf('`', mark);
+  const from = mark < 0 ? /^const (?:styles|STYLES|KEYFRAMES)\b[^`]*`/m.exec(content) : null;
+  if (mark < 0 && !from) return content;
+  const open = from ? from.index + from[0].length : content.lastIndexOf('`', mark) + 1;
+  const close = content.indexOf('`', from ? open : mark);
   return content.slice(0, open) + withoutParts(content.slice(open, close), redrawn).trimEnd() + '\n\n' + added + content.slice(close);
 }

@@ -101,13 +101,13 @@ export default function TickDial({
     Math.round((list.slice(0, i + 1).reduce((sum, item) => sum + Math.max(0, item.value), 0) / total) * count),
   );
   return (
-    <section id={id}
+    <section data-mech="tick-dial" id={id}
       className={`tick-dial ${className}`}
       data-theme={theme}
       aria-label={title}
       style={{ '--m-accent-prop': accent } as CSSProperties}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Bot, ChevronLeft, ChevronRight, Code2, Eye, Heart, LayoutList, Maximize2, Minimize2, Monitor, RefreshCw, RotateCcw, Smartphone, Tablet, Terminal } from 'lucide-react';
-import { aiPrompt, getItem, hasUiStyle, installCommand, previewCss, registry, type Control } from '@/registry';
+import { aiPrompt, getItem, hasUiStyle, sameInEveryStyle, installCommand, previewCss, registry, type Control } from '@/registry';
 import { useLibrary } from '@/components/gallery/useLibrary';
 import { TemplatePreviewLink } from '@/components/gallery/TemplatePreviewLink';
 import { FlavorSwitch } from '@/components/gallery/FlavorSwitch';
@@ -372,7 +372,7 @@ function ComponentDetail({ slug }: { slug: string }) {
             </button>
           ))}
         </div>
-        {item.category !== 'Templates' && <UiStyleMenu value={ui} onChange={setUi} ready={(u) => hasUiStyle(item, u)} />}
+        {item.category !== 'Templates' && <UiStyleMenu value={ui} onChange={setUi} ready={(u) => hasUiStyle(item, u)} same={sameInEveryStyle(item)} />}
         <FlavorSwitch value={codeFlavor} onChange={setFlavor} />
         <div className="lib-cmd">
           <Terminal size={14} className="shrink-0 opacity-60" />
@@ -403,7 +403,7 @@ function ComponentDetail({ slug }: { slug: string }) {
                 </span>
               </div>
             )}
-            <div data-cg-palette={sharedPalette || undefined} data-ui={ui === 'mechanical' ? undefined : ui} data-ui-tone={String(values.theme ?? 'dark')} className="lib-stage">
+            <div data-cg-palette={sharedPalette || undefined} data-ui={ui === 'mechanical' ? undefined : ui} data-ui-tone={String(values.theme ?? 'dark')} data-ui-own={(ui !== 'mechanical' && look.includes('background: var(--g-backdrop), var(--g-ground)')) || undefined} className="lib-stage">
               {ui !== 'mechanical' && <style>{look}</style>}
               {item.section ? (
                 <SectionStage key={run + ':' + sharedPalette + ui} device={device} zoom={ui === 'glass'}>{item.preview(shown)}</SectionStage>

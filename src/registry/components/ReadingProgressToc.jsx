@@ -369,7 +369,7 @@ export default function ReadingProgressToc({
                 <span className="cg-rpt__fill" />
               </span>
             </button>
-            <div id={listId} className="cg-rpt__panel">
+            <div data-m="pane" id={listId} className="cg-rpt__panel">
               <div className="cg-rpt__head">
                 <p id={tocHeadId} className="cg-rpt__toc-title">
                   {tocTitle}
@@ -420,7 +420,7 @@ export default function ReadingProgressToc({
             </div>
           </nav>
         )}
-        <article ref={articleRef} className="cg-rpt__article" aria-labelledby={titleId}>
+        <article data-m="pane" ref={articleRef} className="cg-rpt__article" aria-labelledby={titleId}>
           <header className="cg-rpt__header">
             {eyebrow ? <p className="cg-rpt__eyebrow">{eyebrow}</p> : null}
             <h2 id={titleId} className="cg-rpt__title">

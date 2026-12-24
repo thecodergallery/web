@@ -411,6 +411,7 @@ export default function TickDial({
   );
   return (
     <section
+      data-mech="tick-dial"
       id={id}
       className={`tick-dial-tw ${className}`}
       data-theme={theme}
@@ -418,7 +419,7 @@ export default function TickDial({
       style={{ '--m-accent-prop': accent }}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

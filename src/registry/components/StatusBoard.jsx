@@ -394,7 +394,8 @@ export default function StatusBoard({
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="status-board"
       className={'cg-stb ' + className}
       data-theme={theme}
@@ -404,7 +405,11 @@ export default function StatusBoard({
       <header className="cg-stb__head">
         <div className="cg-stb__kicker">
           <span className="cg-stb__eyebrow">Status</span>
-          {shownNote && <span className="cg-stb__note">{shownNote}</span>}
+          {shownNote && (
+            <span data-m="tag" className="cg-stb__note">
+              {shownNote}
+            </span>
+          )}
         </div>
         <h2 id={titleId} className="cg-stb__title">
           {title}
@@ -412,7 +417,7 @@ export default function StatusBoard({
         {desc && <p className="cg-stb__text">{desc}</p>}
       </header>
 
-      <div className="cg-stb__banner" data-status={worst ?? undefined}>
+      <div data-m="pane" className="cg-stb__banner" data-status={worst ?? undefined}>
         <span className="cg-stb__banner-icon">
           <Icon status={worst} />
         </span>
@@ -445,7 +450,7 @@ export default function StatusBoard({
             <span className="cg-stb__axis-line" />
             <span>{end !== null ? fmt.day(dayKey(end)) : 'Latest'}</span>
           </div>
-          <ul className="cg-stb__services" aria-label="Services">
+          <ul data-m="pane" className="cg-stb__services" aria-label="Services">
             {rows.map((r, ri) => {
               const sel = dayOf(ri);
               const shown = active?.row === ri;
@@ -457,7 +462,7 @@ export default function StatusBoard({
                 <li key={r.service.id + '-' + ri} className="cg-stb__row">
                   <div className="cg-stb__row-head">
                     <h3 className="cg-stb__name">{r.service.name}</h3>
-                    <span className="cg-stb__pill" data-status={r.now}>
+                    <span data-m="tag" className="cg-stb__pill" data-status={r.now}>
                       <Icon status={r.now} />
                       {label(r.now)}
                     </span>
@@ -550,7 +555,7 @@ export default function StatusBoard({
       )}
       {rows.length === 0 && <p className="cg-stb__empty">No services have been added yet.</p>}
 
-      <div className="cg-stb__incidents">
+      <div data-m="pane" className="cg-stb__incidents">
         <h3 id={incId} className="cg-stb__inc-title">
           Incident history
         </h3>
@@ -577,7 +582,7 @@ export default function StatusBoard({
                   <div className="cg-stb__inc-body">
                     <h4 className="cg-stb__inc-name">{i.title}</h4>
                     <p className="cg-stb__inc-meta">
-                      <span className="cg-stb__pill" data-status={impact}>
+                      <span data-m="tag" className="cg-stb__pill" data-status={impact}>
                         <Icon status={impact} />
                         {label(impact)}
                       </span>

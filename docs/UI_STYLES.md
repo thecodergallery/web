@@ -14,11 +14,14 @@ parts. The markup, the props, the behaviour and the accessibility stay the same.
 - `src/ui-styles/apply.js` takes the Mechanical source, removes the rules of the parts that the style redraws, and adds the
   style's rules. The registry build, the code on the site and the live preview all use it. Nothing is copied by hand.
 - In these files write `[data-mech]` for the component's root. It becomes the component's own slug.
-- Select parts (`data-m`) and data attributes, never class names: the Tailwind versions have other classes.
+- Select parts (`data-m`) and data attributes, never class names: the Tailwind versions have other classes. The exception is
+  the components that draw their own parts in one nested stylesheet (Quiz Deck, Patch Bay, Odometer Pricing and others): there
+  the inner class names are the same in all versions.
 
 ## Parts without a Mechanical rule
 Some names only tell a style what an element is: `pane` (a panel), `main` (the main button), `field` (an input),
-`plain` (a second button), `note`, `glide` (a moving highlight). Add them to `ts-css` and `ts-tw` alike.
+`plain` (a second button), `note`, `glide` (a moving highlight),
+`tile` (one of many cards), `tag` (a small label), `pill` (a loose line on the picture), `scene` (the pinned part of a tall section). Add them to `ts-css` and `ts-tw` alike.
 
 ## Adding a component to Glass
 1. Tag what needs a name in both hand-written versions, then regenerate the other two.
@@ -30,4 +33,9 @@ Sections paint their own backdrop. Set `--cg-glass-backdrop: none` to show your 
 Floating pieces (navbar, dock, modal, toasts, command palette) show whatever is on the page behind them.
 With "reduce transparency" switched on, the panels are solid.
 
-`--g-disc` is the size of the round shape and `--g-from` is where the stripes start. Change them for a section whose loose text would touch either one. A button straight on the picture is a pane of its own; inside a pane it is lighter (`--g-key`).
+`--g-disc` is the size of the round shape and `--g-from` is where the stripes start. `--g-band` is how wide the blue one is. Change them for a section whose loose text would touch either one. A button straight on the picture is a pane of its own; inside a pane it is lighter (`--g-key`).
+
+## What is not in Glass
+- Twenty effects have no panel, button or drawn part of their own (backgrounds, text effects, cursor effects). They look the
+  same in every style: see `STYLE_FREE` in `src/registry/index.tsx`.
+- The templates keep their own design.

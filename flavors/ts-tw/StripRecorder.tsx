@@ -539,7 +539,7 @@ export default function StripRecorder({
   // As many decimals as the lines of the scale really need.
   const places = [0, 1, 2].find((n) => marks.every((m) => Math.abs(m * 10 ** n - Math.round(m * 10 ** n)) < 1e-6)) ?? 3;
   return (
-    <section id={id}
+    <section data-mech="strip-recorder" id={id}
       className={`strip-recorder-tw ${className}`}
       data-theme={theme}
       aria-label={title}
@@ -553,7 +553,7 @@ export default function StripRecorder({
       }
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>
