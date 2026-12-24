@@ -3435,7 +3435,7 @@ const commands = [
     ],
     props: [
       ["ctaStyle","link | button","'link'","Use an accent outline pill with an arrow or the original underlined link."],
-      ["captionStyle","box | plain","'box'","Plain removes the caption background."],
+      ["captionStyle","box | plain","'box'","Plain drops the box: the text lies on a soft shade at the bottom of the picture."],
       ["columns","{ desktop?: number, mobile?: number }","{ desktop: 3, mobile: 2 }","Desktop starts at 760px of container width."],
       ["captions","hover | always","'hover'","Show captions on hover and focus or keep them visible."],
       ["images[].meta","string","—","Secondary caption line."],
@@ -3444,6 +3444,7 @@ const commands = [
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
       ['images', 'GalleryImage[]', '10 artworks', '{ src?, alt?, title, category?, ratio?, color?, meta?, cta? }. Without src a flat artwork stands in.'],
+      ['images[].ratio', 'number', "photo's own shape", 'Height divided by width, NOT width by height: 1.25 is tall, 0.56 is a wide 16:9 photo. The photo is cropped to it. Leave it out to show the whole photo.'],
       ['filters', 'boolean', 'true', "Category pills made from the pictures' categories."],
       ['allLabel', 'string', "'All'", 'Label of the pill that shows everything.'],
       ...themeRowsWith('#FF5A1F'),
@@ -3459,8 +3460,8 @@ const commands = [
 <GalleryMasonry${changed(v, d, ['desktop','mobile'])}
   columns={{ desktop: ${v.desktop}, mobile: ${v.mobile} }}
   images={[
-    { src: '/work/kitchen.jpg', title: 'Oak kitchen', meta: '2026', cta: {label: 'View project', href: '/work/oak'}, category: 'Kitchens', ratio: 1.3 },
-    { src: '/work/patio.jpg', title: 'Stone patio', category: 'Outdoor', ratio: 0.8 },
+    { src: '/work/kitchen.jpg', title: 'Oak kitchen', meta: '2026', cta: {label: 'View project', href: '/work/oak'}, category: 'Kitchens' },
+    { src: '/work/patio.jpg', title: 'Stone patio', category: 'Outdoor' },
   ]}
 />`,
   },
@@ -4105,7 +4106,7 @@ export default function Home() {
       ...sectionCommon,
     ],
     props: [
-      ["wordSize","number | string","auto","Pixels or a CSS size. Omit to fit the width."],
+      ["wordSize","number | string","auto","Pixels or a CSS size. Omit to fit the width. A short word stops at a third of the width, so it does not fill the page."],
       ["clip","boolean","true","Allow the bottom edge to crop the letters."],
       ['word', 'string', "'Northwind'", 'The giant wordmark. Auto-fits by default.'],
       ['tagline', 'string', '—', 'Line under the small wordmark at the top.'],

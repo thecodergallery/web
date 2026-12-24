@@ -117,7 +117,7 @@ export interface GalleryImage {
   meta?: string;
   cta?: { label: string; href: string };
   category?: string;
-  /** Height divided by width, such as 1.25 for a tall picture. Used for the stand-in artwork and to hold space while images load. */
+  /** Height divided by width: 1.25 is a tall picture, 0.56 a wide 16:9 one. The photo is cropped to it. Leave it out to show the whole photo in its own shape. */
   ratio?: number;
   /** Background colour of the stand-in artwork. */
   color?: string | undefined;
@@ -155,6 +155,10 @@ export interface GalleryMasonryProps {
 }
 
 const PALETTE = ['#c9c9cc', '#c9c9cc', '#f4f4f5', '#a9a9b0', '#e4e4e2', '#8f8f98', '#2a2a2f'];
+
+/** The shape of a picture's frame. A photo without a ratio keeps its own shape; 4:3 holds its place while it loads. */
+const frameOf = (im: GalleryImage): CSSProperties | undefined => (im.src && !im.ratio ? undefined : { aspectRatio: `1 / ${im.ratio ?? 1}` });
+const photoOf = (im: GalleryImage): CSSProperties | undefined => (im.ratio ? undefined : { height: 'auto', aspectRatio: 'auto 4 / 3' });
 
 /** A flat stand-in artwork, so the gallery looks finished before you add photos. */
 function Art({ i, ratio, color }: { i: number; ratio: number; color?: string | undefined }) {
@@ -308,21 +312,22 @@ export default function GalleryMasonry({
                 aria-label={`Open ${im.title}`}
                 onClick={() => setOpen(i)}
               >
-                <span className="block w-full overflow-hidden" style={{ aspectRatio: `1 / ${im.ratio ?? 1}` }}>
-                  {im.src ? <img data-gm-img="" src={im.src} alt={im.alt ?? im.title} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
+                <span className="block w-full overflow-hidden" style={frameOf(im)}>
+                  {im.src ? <img data-gm-img="" src={im.src} alt={im.alt ?? im.title} style={photoOf(im)} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
                 </span>
                 <span
                   data-gm-caption="" style={{
                     ...(captions === 'always' && { opacity: 1, transform: 'none' }),
                     ...(captionStyle === 'plain' && {
-                      background: 'transparent', padding: 4, textShadow: '0 1px 5px #000',
+                      inset: 'auto 0 0', maxHeight: '100%', borderRadius: 0, padding: 'clamp(18px, 5cqi, 56px) clamp(10px, 2.4cqi, 16px) clamp(8px, 2cqi, 14px)',
+                      background: 'linear-gradient(transparent, rgba(0, 0, 0, 0.78) 60%)',
                     }),
                   }}
-                  className="absolute left-[10px] right-[10px] bottom-[10px] flex flex-col gap-[2px] p-[12px_14px] rounded-[10px] bg-[var(--cg-ink,#101011)] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
+                  className="absolute left-[clamp(6px,1.6cqi,10px)] right-[clamp(6px,1.6cqi,10px)] bottom-[clamp(6px,1.6cqi,10px)] box-border [max-height:calc(100%_-_12px)] overflow-hidden flex flex-col [&>*]:flex-none gap-[2px] p-[clamp(7px,2cqi,12px)_clamp(9px,2.4cqi,14px)] rounded-[10px] bg-[var(--cg-ink,#101011)] text-[color:var(--cg-paper,#f4f4f5)] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
-                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:15px] font-semibold">{im.title}</span>
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:clamp(13px,2.4cqi,15px)] font-semibold">{im.title}</span>
                   {im.meta && <span>{im.meta}</span>}
-                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244,244,245,0.6)] [font-size:13px] ">{im.category}</span>}
+                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244,244,245,0.8)] [font-size:13px] ">{im.category}</span>}
                 </span>
               </button>
               {im.cta && (
@@ -356,9 +361,9 @@ export default function GalleryMasonry({
       >
         {current && open !== null && (
           <div data-m="drop" data-gm-view="" className="flex flex-col">
-            <div className="w-full [max-height:calc(100vh_-_140px)] overflow-hidden" style={{ aspectRatio: `1 / ${current.ratio ?? 1}` }}>
+            <div className="w-full [max-height:calc(100vh_-_140px)] overflow-hidden" style={frameOf(current)}>
               {current.src ? (
-                <img data-gm-img="" src={current.src} alt={current.alt ?? current.title} />
+                <img data-gm-img="" src={current.src} alt={current.alt ?? current.title} style={current.ratio ? undefined : { height: 'auto', maxHeight: 'calc(100vh - 140px)', objectFit: 'contain' }} />
               ) : (
                 <Art i={open} ratio={current.ratio ?? 1} color={current.color} />
               )}
