@@ -1293,6 +1293,25 @@
 .lib-frame.lib-frame .lib-stage[data-ui][data-ui='glass'][data-ui-tone='light'] {
   background-color: #e3e9f4;
 }
+/* Soft: a loose piece lies on the same calm surface that a section has. */
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='soft'] {
+  background: #1c1d21;
+}
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='soft'][data-ui-tone='light'] {
+  background: #ebebef;
+}
+.lib-frame.lib-frame .lib-stage[data-ui][data-ui='soft'] :is(.lib-device, .lib-device-fill) > :not([data-mech]) {
+  background: transparent !important;
+}
+.lib-frame.lib-frame .lib-stage[data-ui='soft'] .demo-speed {
+  color: #f5f5f7;
+}
+.lib-frame.lib-frame .lib-stage[data-ui='soft'][data-ui-tone='light'] .demo-speed {
+  color: #1b1c22;
+}
+.lib-frame.lib-frame .lib-stage[data-ui='soft'] .demo-speed > div {
+  border: 0;
+}
 
 /* Preview on the left, settings on the right, for every component. Below 1280px the settings move under it. */
 .lib-work {

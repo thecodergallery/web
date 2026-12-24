@@ -24,7 +24,7 @@ const FLAVORS = [
 
 // Other looks (src/ui-styles/<look>/): one more set of install files for every component that has been made in it.
 const LOOKS = [{ suffix: '', label: '' }];
-for (const look of ['glass']) {
+for (const look of ['glass', 'soft']) {
   const dir = path.join(ROOT, 'src/ui-styles', look);
   LOOKS.push({
     suffix: `-${look}`,

@@ -11,7 +11,8 @@
 [data-mech] div:has(> [data-m~='slab']) {
   padding: 0;
 }
-[data-mech] div:has(> [data-m~='slab'])::before {
+[data-mech] div:has(> [data-m~='slab'])::before,
+[data-mech] div:has(> [data-m~='slab']) > i {
   display: none;
 }
 /* A terminal stays dark in the light theme too: its text is light. */

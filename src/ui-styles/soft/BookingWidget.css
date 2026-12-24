@@ -34,3 +34,8 @@
 [data-mech] figcaption {
   margin-top: 12px;
 }
+/* Days that can't be picked lie flat. */
+[data-mech] [data-m~='key']:disabled:not([data-on]) {
+  border-color: transparent;
+  background: none;
+}
