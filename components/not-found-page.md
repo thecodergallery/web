@@ -34,6 +34,7 @@ import NotFoundPage from './NotFoundPage';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | code | string | '404' | The big number. Its middle digit becomes the ring. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph under the heading. |

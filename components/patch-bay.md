@@ -28,6 +28,7 @@ import PatchBay from './PatchBay';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | title | string | 'Everything plugs in' | Heading. |
 | text | string | 'Press a tool…' | Line under the heading. Empty hides it. |
 | inputs | PatchTool[] | 4 sample tools | { name, off }. Up to five tools that feed your product. off starts it unplugged. |

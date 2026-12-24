@@ -34,6 +34,7 @@ import SignInPanel from './SignInPanel';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | brand | string | 'Northwind' | Your product, on the colour panel. |
 | quotes | Quote[] | 3 quotes | { text, name, role? }. They take turns. Empty hides them. |
 | interval | number | 5 | Seconds each quote stays. |

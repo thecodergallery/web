@@ -28,6 +28,7 @@ import Eclipse404 from './Eclipse404';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | theme | 'light' \| 'dark' | 'dark' | Theme for the error page. |
 | accent | string | '#FF5A1F' | Accent for the error page. |
 | title | string | Beyond the map. | Heading for the error page. |

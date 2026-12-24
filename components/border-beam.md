@@ -30,6 +30,7 @@ import BorderBeam from './BorderBeam';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| paused | boolean | false | Stops the beam. |
 | children | ReactNode | — | Card content. |
 | colors | string[] | follows --cg-accent | One or two beam colours. They win over the page palette. |
 | theme | 'dark' \| 'light' | 'dark' | Colours of the card. The page palette wins when it is set. |

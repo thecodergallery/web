@@ -30,6 +30,7 @@ import GlyphHero from './GlyphHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Private beta' | Small pill above the headline. |
 | title | string | 'Software that feels alive.' | The headline. |
 | text | string | — | The paragraph under the headline. |

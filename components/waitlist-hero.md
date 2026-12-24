@@ -34,6 +34,7 @@ import WaitlistHero from './WaitlistHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | preset | 'stardust' \| 'aurora' \| 'signal' \| 'ink' | 'stardust' | Named look. Every setting below starts from the preset, and any prop you pass wins. |
 | shape | 'nebula' \| 'ring' \| 'wave' \| 'vortex' | from preset | What the particles settle into while nobody has joined. |
 | count | number | 60000 | Particles on the GPU (10,000 to 120,000). Quality auto lowers it on slow devices. |

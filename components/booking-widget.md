@@ -37,6 +37,7 @@ import BookingWidget from './BookingWidget';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | mode | arc \| ring | arc | Visual arrangement. |
 | secondary | string | #ffb37a | Second effect colour (hex). |
 | ticks | number | 72 | Dial graduations. |

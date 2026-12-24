@@ -35,6 +35,7 @@ import CareersBoard from './CareersBoard';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| searchPlaceholder | string | 'Search roles' | Hint inside the search field. |
 | title | string | 'Come build with us' | The heading (also names the section landmark). |
 | eyebrow | string | sample company, else 'Careers' | Small label above the heading. Empty string hides it. |
 | description | string | a sample line with the sample roles | Line under the heading. |

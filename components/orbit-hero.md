@@ -30,6 +30,7 @@ import OrbitHero from './OrbitHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | '120+ integrations' | Small label above the headline. |
 | title | string | — | The headline. |
 | text | string | — | The paragraph under the headline. |

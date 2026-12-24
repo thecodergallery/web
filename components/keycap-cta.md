@@ -30,6 +30,7 @@ import KeycapCTA from './KeycapCTA';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Ready when you are' | Small label above the keys. |
 | word | string | 'SHIP IT' | Letters on the keys. Keys after a space use the accent colour. |
 | text | string | — | The paragraph under the keys. |

@@ -37,7 +37,7 @@ import MoodboardCanvas from './MoodboardCanvas';
 | --- | --- | --- | --- |
 | title | string | 'Spring campaign moodboard' | Board name (h2). Also names the section and the board. |
 | note | string | 'Sample board' | Small pill next to the title. Empty hides it. |
-| cards | MoodboardCard[] | sample board | Each { title, kind?: 'art' \| 'note' \| 'swatch' \| 'type', text?, art?: 'arches' \| 'waves' \| 'sun' \| 'dots' \| 'bloom' \| 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. Art is drawn with SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board. |
+| cards | MoodboardCard[] | sample board | Each { title, kind?: 'art' \| 'note' \| 'swatch' \| 'type', text?, image?, art?: 'arches' \| 'waves' \| 'sun' \| 'dots' \| 'bloom' \| 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. image shows a picture instead of the drawn art, which is SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board. |
 | height | number | 520 | Height of the board view in px (capped at 80svh). |
 | minZoom | number | 0.25 | Smallest zoom. |
 | maxZoom | number | 2.5 | Largest zoom. |

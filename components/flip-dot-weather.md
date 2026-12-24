@@ -28,6 +28,7 @@ import FlipDotWeather from './FlipDotWeather';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | place | string | 'Harbour Street' | Heading. |
 | hours | WeatherHour[] | 5 sample hours | { time, temp, scene, label }. temp is always Celsius. scene is 'sun', 'night', 'partly', 'cloud', 'rain', 'storm', 'snow', 'fog' or 'wind'. |
 | defaultHour | number | 0 | Hour that shows first. |

@@ -37,7 +37,7 @@ import StatsBand from './StatsBand';
 | eyebrow | string | 'By the numbers' | Small label above the heading. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph beside the heading. |
-| stats | Stat[] | 4 figures | { value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up. |
+| stats | Stat[] | 4 figures | { value, label, prefix?, suffix?, decimals?, grouping?, fill? }. grouping: false leaves out the thousands separator, for years. fill (0 to 1) is how much of the tick bar lights up. |
 | duration | number | 1800 | Length of the count, in milliseconds. |
 | ticks | number | 24 | Ticks under each number. 0 hides them. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |

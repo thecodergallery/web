@@ -229,6 +229,7 @@ import CareersBoard from './CareersBoard';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| searchPlaceholder | string | 'Search roles' | Hint inside the search field. |
 | title | string | 'Come build with us' | The heading (also names the section landmark). |
 | eyebrow | string | sample company, else 'Careers' | Small label above the heading. Empty string hides it. |
 | description | string | a sample line with the sample roles | Line under the heading. |
@@ -333,6 +334,7 @@ import Eclipse404 from './Eclipse404';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | theme | 'light' \| 'dark' | 'dark' | Theme for the error page. |
 | accent | string | '#FF5A1F' | Accent for the error page. |
 | title | string | Beyond the map. | Heading for the error page. |
@@ -558,6 +560,7 @@ import Ocean404 from './Ocean404';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | theme | 'light' \| 'dark' | dark | Theme for the error page. |
 | accent | string | '#FF5A1F' | Accent for the error page. |
 | title | string | Lost at sea. | Heading for the error page. |
@@ -726,6 +729,7 @@ import WaitlistHero from './WaitlistHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | preset | 'stardust' \| 'aurora' \| 'signal' \| 'ink' | 'stardust' | Named look. Every setting below starts from the preset, and any prop you pass wins. |
 | shape | 'nebula' \| 'ring' \| 'wave' \| 'vortex' | from preset | What the particles settle into while nobody has joined. |
 | count | number | 60000 | Particles on the GPU (10,000 to 120,000). Quality auto lowers it on slow devices. |
@@ -804,6 +808,7 @@ import Grotto404 from './Grotto404';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | theme | 'light' \| 'dark' | dark | Theme for the error page. |
 | accent | string | '#FF5A1F' | Accent for the error page. |
 | title | string | Off the trail. | Heading for the error page. |
@@ -955,6 +960,7 @@ import EventHorizon404 from './EventHorizon404';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | theme | 'light' \| 'dark' | dark | Theme for the error page. |
 | accent | string | '#FF5A1F' | Accent for the error page. |
 | title | string | Lost in orbit. | Heading for the error page. |
@@ -1111,6 +1117,7 @@ import GlyphHero from './GlyphHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Private beta' | Small pill above the headline. |
 | title | string | 'Software that feels alive.' | The headline. |
 | text | string | — | The paragraph under the headline. |
@@ -1209,6 +1216,7 @@ import ContourCTA from './ContourCTA';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Get started' | Small label above the heading. |
 | title | string | 'Ready when you are.' | The heading. |
 | text | string | — | The paragraph under the heading. |
@@ -1256,6 +1264,7 @@ import KeycapCTA from './KeycapCTA';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Ready when you are' | Small label above the keys. |
 | word | string | 'SHIP IT' | Letters on the keys. Keys after a space use the accent colour. |
 | text | string | — | The paragraph under the keys. |
@@ -1300,6 +1309,7 @@ import OrbitHero from './OrbitHero';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | '120+ integrations' | Small label above the headline. |
 | title | string | — | The headline. |
 | text | string | — | The paragraph under the headline. |
@@ -1754,7 +1764,7 @@ import StatsBand from './StatsBand';
 | eyebrow | string | 'By the numbers' | Small label above the heading. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph beside the heading. |
-| stats | Stat[] | 4 figures | { value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up. |
+| stats | Stat[] | 4 figures | { value, label, prefix?, suffix?, decimals?, grouping?, fill? }. grouping: false leaves out the thousands separator, for years. fill (0 to 1) is how much of the tick bar lights up. |
 | duration | number | 1800 | Length of the count, in milliseconds. |
 | ticks | number | 24 | Ticks under each number. 0 hides them. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
@@ -2008,7 +2018,7 @@ import CaseStudyShowcase from './CaseStudyShowcase';
 | eyebrow | string | 'Selected work' | Small label above the heading. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph beside the heading. |
-| cases | CaseStudy[] | 3 projects | { client, title, summary?, tags?, results?, image?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up. |
+| cases | CaseStudy[] | 3 projects | { client, title, summary?, tags?, results?, image?, imageAlt?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up. |
 | readLabel | string | 'Read the case study' | Link text on each card that has an href. |
 | allLabel | string | 'All work' | Link beside the heading. Empty hides it. |
 | allHref | string | '#' | Where that link goes. |
@@ -2105,6 +2115,7 @@ import IntegrationsGrid from './IntegrationsGrid';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Integrations' | Small label above the heading. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph under the heading. |
@@ -2312,6 +2323,7 @@ import SignInPanel from './SignInPanel';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | brand | string | 'Northwind' | Your product, on the colour panel. |
 | quotes | Quote[] | 3 quotes | { text, name, role? }. They take turns. Empty hides them. |
 | interval | number | 5 | Seconds each quote stays. |
@@ -2418,6 +2430,7 @@ import BookingWidget from './BookingWidget';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | mode | arc \| ring | arc | Visual arrangement. |
 | secondary | string | #ffb37a | Second effect colour (hex). |
 | ticks | number | 72 | Dial graduations. |
@@ -2590,6 +2603,7 @@ import NotFoundPage from './NotFoundPage';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | code | string | '404' | The big number. Its middle digit becomes the ring. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph under the heading. |
@@ -4302,6 +4316,8 @@ import SplitFlap from './SplitFlap';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| paused | boolean | false | Stops the board from outside. |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | words | string[] | ['DEPARTING', 'ON TIME', 'BOARDING'] | The words to show, in turn. Letters, digits and . , : ! ? - & / flip; anything else snaps. |
 | interval | number | 3200 | Ms a word stays after its tiles land. |
 | stepMs | number | 60 | Ms per flip of a tile. |
@@ -4442,6 +4458,7 @@ import PatchBay from './PatchBay';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | title | string | 'Everything plugs in' | Heading. |
 | text | string | 'Press a tool…' | Line under the heading. Empty hides it. |
 | inputs | PatchTool[] | 4 sample tools | { name, off }. Up to five tools that feed your product. off starts it unplugged. |
@@ -4665,6 +4682,7 @@ import FlipDotWeather from './FlipDotWeather';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | place | string | 'Harbour Street' | Heading. |
 | hours | WeatherHour[] | 5 sample hours | { time, temp, scene, label }. temp is always Celsius. scene is 'sun', 'night', 'partly', 'cloud', 'rain', 'storm', 'snow', 'fog' or 'wind'. |
 | defaultHour | number | 0 | Hour that shows first. |
@@ -5010,7 +5028,8 @@ import Sidebar from './Sidebar';
 | showSections | boolean | true | Show navigation section labels and rail dividers. |
 | showAccount | boolean | true | Show the account menu at the bottom. |
 | resizable | boolean | true | Enable the resize handle in desktop layouts. |
-| mode | 'auto' \| 'open' \| 'rail' \| 'phone' | 'auto' | Auto uses a drawer in containers narrower than 768px. |
+| mode | 'auto' \| 'open' \| 'rail' \| 'phone' | 'auto' | Auto uses a drawer on screens narrower than 768px. The open drawer lies over the page. |
+| defaultOpen | boolean | false | On small screens: start with the drawer open. |
 | width | number | 272 | Expanded width in pixels, between 222 and 372. |
 | account | string | Alex Morgan | Name shown in the account menu. |
 | workspaces | string[] | 3 workspaces | Available workspace names. |
@@ -6335,6 +6354,7 @@ import BorderBeam from './BorderBeam';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| paused | boolean | false | Stops the beam. |
 | children | ReactNode | — | Card content. |
 | colors | string[] | follows --cg-accent | One or two beam colours. They win over the page palette. |
 | theme | 'dark' \| 'light' | 'dark' | Colours of the card. The page palette wins when it is set. |
@@ -6635,7 +6655,7 @@ import MoodboardCanvas from './MoodboardCanvas';
 | --- | --- | --- | --- |
 | title | string | 'Spring campaign moodboard' | Board name (h2). Also names the section and the board. |
 | note | string | 'Sample board' | Small pill next to the title. Empty hides it. |
-| cards | MoodboardCard[] | sample board | Each { title, kind?: 'art' \| 'note' \| 'swatch' \| 'type', text?, art?: 'arches' \| 'waves' \| 'sun' \| 'dots' \| 'bloom' \| 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. Art is drawn with SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board. |
+| cards | MoodboardCard[] | sample board | Each { title, kind?: 'art' \| 'note' \| 'swatch' \| 'type', text?, image?, art?: 'arches' \| 'waves' \| 'sun' \| 'dots' \| 'bloom' \| 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. image shows a picture instead of the drawn art, which is SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board. |
 | height | number | 520 | Height of the board view in px (capped at 80svh). |
 | minZoom | number | 0.25 | Smallest zoom. |
 | maxZoom | number | 2.5 | Largest zoom. |

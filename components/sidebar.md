@@ -38,7 +38,8 @@ import Sidebar from './Sidebar';
 | showSections | boolean | true | Show navigation section labels and rail dividers. |
 | showAccount | boolean | true | Show the account menu at the bottom. |
 | resizable | boolean | true | Enable the resize handle in desktop layouts. |
-| mode | 'auto' \| 'open' \| 'rail' \| 'phone' | 'auto' | Auto uses a drawer in containers narrower than 768px. |
+| mode | 'auto' \| 'open' \| 'rail' \| 'phone' | 'auto' | Auto uses a drawer on screens narrower than 768px. The open drawer lies over the page. |
+| defaultOpen | boolean | false | On small screens: start with the drawer open. |
 | width | number | 272 | Expanded width in pixels, between 222 and 372. |
 | account | string | Alex Morgan | Name shown in the account menu. |
 | workspaces | string[] | 3 workspaces | Available workspace names. |

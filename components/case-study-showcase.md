@@ -43,7 +43,7 @@ import CaseStudyShowcase from './CaseStudyShowcase';
 | eyebrow | string | 'Selected work' | Small label above the heading. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph beside the heading. |
-| cases | CaseStudy[] | 3 projects | { client, title, summary?, tags?, results?, image?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up. |
+| cases | CaseStudy[] | 3 projects | { client, title, summary?, tags?, results?, image?, imageAlt?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up. |
 | readLabel | string | 'Read the case study' | Link text on each card that has an href. |
 | allLabel | string | 'All work' | Link beside the heading. Empty hides it. |
 | allHref | string | '#' | Where that link goes. |

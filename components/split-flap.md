@@ -36,6 +36,8 @@ import SplitFlap from './SplitFlap';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| paused | boolean | false | Stops the board from outside. |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | words | string[] | ['DEPARTING', 'ON TIME', 'BOARDING'] | The words to show, in turn. Letters, digits and . , : ! ? - & / flip; anything else snaps. |
 | interval | number | 3200 | Ms a word stays after its tiles land. |
 | stepMs | number | 60 | Ms per flip of a tile. |

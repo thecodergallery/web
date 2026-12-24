@@ -34,6 +34,7 @@ import IntegrationsGrid from './IntegrationsGrid';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Integrations' | Small label above the heading. |
 | title | string | — | The heading. |
 | text | string | — | The paragraph under the heading. |

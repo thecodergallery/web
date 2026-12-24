@@ -28,6 +28,7 @@ import ContourCTA from './ContourCTA';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | eyebrow | string | 'Get started' | Small label above the heading. |
 | title | string | 'Ready when you are.' | The heading. |
 | text | string | — | The paragraph under the heading. |
