@@ -29,7 +29,7 @@
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(56px, 9cqi, 120px) clamp(20px, 6cqi, 72px);
+  padding: clamp(56px, 9cqi, 120px) clamp(20px, 5cqi, 56px);
 }
 
 @container (min-width: 760px) {

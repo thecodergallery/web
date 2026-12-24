@@ -56,6 +56,8 @@ function useRunning(ref: RefObject<HTMLElement | null>, paused: boolean) {
 }
 
 export interface PatchBayProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   title?: string;
   text?: string;
   /** Up to five tools that feed your product. */
@@ -80,6 +82,17 @@ export interface PatchBayProps {
 }
 
 // Tools on both sides of your product, joined by cables. Press a tool to pull its plug or push it back in.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function PatchBay({
   title = 'Everything plugs in',
   text = 'Press a tool to pull its plug.',
@@ -93,10 +106,12 @@ export default function PatchBay({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }: PatchBayProps) {
   const root = useRef<HTMLElement>(null);
   const bay = useRef<HTMLDivElement>(null);
-  const running = useRunning(root, paused);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held);
   // Cables are drawn in real pixels, so their bends and signals keep their shape at any width.
   const [size, setSize] = useState({ w: 150, h: 272 });
   useEffect(() => {
@@ -191,6 +206,7 @@ export default function PatchBay({
             <MechDrum text={String(connected().length).padStart(2, '0')} />
             <span>of {left.length + right.length} plugged in</span>
           </div>
+          {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
         </div>
         <div ref={bay} className="pb-bay">
           {side('in', left)}

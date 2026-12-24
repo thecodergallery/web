@@ -362,7 +362,7 @@ export default function GalleryMasonry({
                   {im.category && (
                     <span
                       style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                      className="[color:rgba(244, 244, 245,0.6)] [font-size:13px] "
+                      className="[color:rgba(244,244,245,0.6)] [font-size:13px] "
                     >
                       {im.category}
                     </span>

@@ -718,17 +718,26 @@ export default function GlobeReach({
     setView({ lon: Math.round(next.lon), lat: Math.round(next.lat) });
   };
 
+  // The globe turns by itself, so the slider reports where it is now and then.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const now = engine.current?.view();
+      if (now) setView((v) => (v.lon === now.lon && v.lat === now.lat ? v : now));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
   const titleId = uid + '-title';
   const hintId = uid + '-hint';
   const vars = { '--gr-accent-prop': accent, minHeight: height };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="globe-reach"
       ref={rootRef}
       className={'cg-gr ' + className}
       data-theme={theme}
-
       style={vars}
       aria-labelledby={titleId}
     >

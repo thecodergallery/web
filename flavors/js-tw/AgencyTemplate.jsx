@@ -456,6 +456,47 @@ function readForm(form) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root, open, close) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll('a[href], button:not(:disabled), input')].filter(
+        (el) => el.getClientRects().length,
+      );
+      const at = stops.indexOf(document.activeElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+    };
+  }, [open, root]);
+}
+
 /** @param {Record<string, any>} props */
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
@@ -493,9 +534,12 @@ export default function AgencyTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight)
+        answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -506,6 +550,7 @@ export default function AgencyTemplate({
   const magnet = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [service, setService] = useState(0);
   const [quote, setQuote] = useState(0);
   const [kinds, setKinds] = useState([]);
@@ -515,13 +560,6 @@ export default function AgencyTemplate({
   useFonts(fonts);
   useReveal(root);
   useScrollProgress(root, scrollContainer, setScrolled);
-
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   const follow = (e) => {
     const el = work.current;
@@ -630,6 +668,7 @@ export default function AgencyTemplate({
           data-ag-menu-btn=""
           className="hidden items-center [gap:12px] [padding:10px_16px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] font-medium cursor-pointer [transition:color_0.5s_ease,border-color_0.5s_ease]"
           type="button"
+          data-menu-button=""
           aria-expanded={menu}
           aria-controls="agency-template-menu"
           onClick={() => setMenu((m) => !m)}
@@ -1139,7 +1178,7 @@ export default function AgencyTemplate({
             </p>
             <a
               data-ag-text-link=""
-              className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+              className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration,linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
               href="#contact"
             >
               We are hiring a senior designer <span aria-hidden="true">→</span>
@@ -1330,14 +1369,14 @@ export default function AgencyTemplate({
             <div className="flex flex-col [gap:8px] [font-size:17px]">
               <a
                 data-ag-text-link=""
-                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration,linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
                 href={`mailto:${EMAIL}`}
               >
                 {EMAIL}
               </a>
               <a
                 data-ag-text-link=""
-                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration,linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
                 href="tel:+351210000000"
               >
                 +351 21 000 0000

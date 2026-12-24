@@ -143,6 +143,11 @@ export default function CrewDispatch({
   }, [running, auto, typed, out, down, run, prompt, typeSpeed, hold, team.length]);
 
   const value = own ?? prompt.slice(0, typed);
+  // Keep the end of the demo text in view while it types.
+  useEffect(() => {
+    const input = document.getElementById(field) as HTMLInputElement | null;
+    if (auto && input) input.scrollLeft = input.scrollWidth;
+  }, [auto, typed, field]);
   return (
     <section id={anchor}
       ref={root}
@@ -154,7 +159,7 @@ export default function CrewDispatch({
       <div data-panel="">
         <div data-head="">
           <h2>{title}</h2>
-          {showPause && auto && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
+          {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ visibility: auto ? undefined : 'hidden' }} />}
         </div>
         <form
           className="cd-form"

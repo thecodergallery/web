@@ -736,6 +736,47 @@ function readForm(form) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root, open, close) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll('a[href], button:not(:disabled), input')].filter(
+        (el) => el.getClientRects().length,
+      );
+      const at = stops.indexOf(document.activeElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+    };
+  }, [open, root]);
+}
+
 /** @param {Record<string, any>} props */
 export default function FitnessStudioTemplate({
   brand = 'Kinetik',
@@ -771,9 +812,12 @@ export default function FitnessStudioTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight)
+        answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -783,6 +827,7 @@ export default function FitnessStudioTemplate({
   const trial = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [film, setFilm] = useState(false);
   const [picked, setDay] = useState(null);
   const [filter, setFilter] = useState('all');
@@ -798,14 +843,6 @@ export default function FitnessStudioTemplate({
   useFonts(fonts);
   useReveal(root, scrollContainer);
   useScrollProgress(root, scrollContainer, setScrolled);
-
-  // Close the phone menu with Escape.
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   // The class running right now, or the next one today.
   const todays = studio.known ? sessionsFor(studio.weekday) : [];
@@ -899,6 +936,7 @@ export default function FitnessStudioTemplate({
         <button
           type="button"
           className="fitness-template__burger"
+          data-menu-button=""
           aria-expanded={menu}
           aria-controls="kn-sheet"
           aria-label={menu ? 'Close menu' : 'Open menu'}

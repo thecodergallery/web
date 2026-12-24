@@ -164,7 +164,7 @@
     text-align: center;
   }
   & [data-panel] {
-    max-width: 760px;
+    max-width: 860px;
   }
   & .td-screen {
     padding: 16px 18px 14px;

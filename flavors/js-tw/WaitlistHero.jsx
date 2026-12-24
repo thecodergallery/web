@@ -1,7 +1,61 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* The particles draw the number. A narrow screen has too few of them to read, so there it is printed as well. */
+.cg-wl-number {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width: 640px) {
+  .cg-wl-number {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0.2rem 0 0;
+    overflow: visible;
+    clip-path: none;
+    font-size: 2rem;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='waitlist-hero'] {
   --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -1215,6 +1269,23 @@ function drawFallback(canvas, p, text, font) {
 /* Component                                                            */
 /* ------------------------------------------------------------------ */
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function WaitlistHero({
   eyebrow = 'Sample waitlist',
@@ -1263,6 +1334,7 @@ export default function WaitlistHero({
   decoration = 'none',
   id,
   className = '',
+  showPause = true,
 }) {
   const uid = useId();
   const titleId = uid + '-title';
@@ -1281,6 +1353,7 @@ export default function WaitlistHero({
   const timer = useRef(0);
   const focusAfter = useRef(null);
   const fieldRef = useRef(null);
+  const [held, setHeld] = useState(false);
   const ticketHeadRef = useRef(null);
   const rootRef = useRef(null);
   const glRef = useRef(null);
@@ -1359,7 +1432,7 @@ export default function WaitlistHero({
       glow: look.glow,
       grain: look.grain,
       quality: quality === 'low' || quality === 'high' ? quality : 'auto',
-      paused: !!paused,
+      paused: !!paused || held,
       deco: decoration !== 'none',
       reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     };
@@ -1620,7 +1693,7 @@ export default function WaitlistHero({
               <p className={C.kicker}>{stubLabel + ' · ' + ticketTitle}</p>
               <h2 ref={ticketHeadRef} tabIndex={-1} className={C.doneTitle}>
                 {shownPos !== undefined ? 'Your place in line' : 'You are on the list'}
-                {shownPos !== undefined && <span className={C.sr}>{' No. ' + format(shownPos)}</span>}
+                {shownPos !== undefined && <span className="cg-wl-number">{' No. ' + format(shownPos)}</span>}
               </h2>
               {shownEmail && (
                 <p className={C.for}>
@@ -1645,6 +1718,13 @@ export default function WaitlistHero({
       <p className={C.sr} role="status" aria-live="polite">
         {announce}
       </p>
+      {showPause && !paused && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 16, zIndex: 2 }}
+        />
+      )}
       <style>{mech}</style>
     </section>
   );

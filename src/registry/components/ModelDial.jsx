@@ -125,8 +125,13 @@ export default function ModelDial({
             <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
-          {showPause && cycle > 0 && !touched && !paused && (
-            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
+          {/* It keeps its place when the visitor takes over, so nothing moves under the pointer. */}
+          {showPause && cycle > 0 && !paused && (
+            <PauseButton
+              held={held}
+              onToggle={() => setHeld((h) => !h)}
+              style={{ visibility: touched ? 'hidden' : undefined }}
+            />
           )}
         </div>
         <div className="md-body">

@@ -322,7 +322,7 @@ export default function GalleryMasonry({
                 >
                   <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:15px] font-semibold">{im.title}</span>
                   {im.meta && <span>{im.meta}</span>}
-                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244, 244, 245,0.6)] [font-size:13px] ">{im.category}</span>}
+                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244,244,245,0.6)] [font-size:13px] ">{im.category}</span>}
                 </span>
               </button>
               {im.cta && (

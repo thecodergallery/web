@@ -1,12 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from 'react';
 import './DentalClinicTemplate.css';
 
 /**
@@ -664,6 +656,45 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+    };
+  }, [open, root]);
+}
+
 export default function DentalClinicTemplate({
   brand = 'Porcelain',
   email = '',
@@ -700,9 +731,11 @@ export default function DentalClinicTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -712,6 +745,7 @@ export default function DentalClinicTemplate({
   const booking = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [reason, setReason] = useState(0);
   const [comfort, setComfort] = useState(0);
   const [start, setStart] = useState(8);
@@ -726,13 +760,6 @@ export default function DentalClinicTemplate({
   useReveal(root, scrollContainer);
   useScrollProgress(root, scrollContainer, setScrolled);
 
-  // Close the phone menu with Escape.
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   // The comfort in the middle of the view is the one shown in the pinned photo.
   useEffect(() => {
@@ -816,7 +843,7 @@ export default function DentalClinicTemplate({
           <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="dental-template__burger"
-            aria-expanded={menu}
+            data-menu-button="" aria-expanded={menu}
             aria-controls="dc-sheet"
             onClick={() => setMenu((m) => !m)}
           >
@@ -1080,6 +1107,8 @@ export default function DentalClinicTemplate({
                 type="range"
                 min={0}
                 max={14}
+                aria-label="Days of whitening"
+                aria-valuetext={`${days} days`}
                 step={1}
                 value={days}
                 style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--dc-fill': `${(days / 14) * 100}%` } as CSSProperties}
@@ -1456,7 +1485,7 @@ export default function DentalClinicTemplate({
         </div>
         <Wordmark text={brand} />
         <div className="dental-template__legal">
-          <span>© {brand} Dental Studio. Prices in CAD.</span>
+          <span>© {brand}{/dental/i.test(brand) ? '' : ' Dental Studio'}. Prices in CAD.</span>
           <a href="#dc-top">
             Back to top <span aria-hidden="true">↑</span>
           </a>

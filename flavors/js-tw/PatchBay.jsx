@@ -378,6 +378,37 @@ const styles = `/* Patch Bay: CoderGallery Mechanical. Tools plug into your prod
   to {
     stroke-dashoffset: -101;
   }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }`;
 
 const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
@@ -429,6 +460,23 @@ function useRunning(ref, paused) {
 }
 
 // Tools on both sides of your product, joined by cables. Press a tool to pull its plug or push it back in.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function PatchBay({
   title = 'Everything plugs in',
@@ -443,10 +491,12 @@ export default function PatchBay({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const root = useRef(null);
   const bay = useRef(null);
-  const running = useRunning(root, paused);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held);
   // Cables are drawn in real pixels, so their bends and signals keep their shape at any width.
   const [size, setSize] = useState({ w: 150, h: 272 });
   useEffect(() => {
@@ -543,6 +593,7 @@ export default function PatchBay({
             <MechDrum text={String(connected().length).padStart(2, '0')} />
             <span>of {left.length + right.length} plugged in</span>
           </div>
+          {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
         </div>
         <div ref={bay} className="pb-bay">
           {side('in', left)}

@@ -1,14 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent as ReactPointerEvent,
-  type RefObject,
-} from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import './PortfolioTemplate.css';
 
 /**
@@ -492,6 +482,56 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+    };
+  }, [open, root]);
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   email = '',
@@ -505,6 +545,7 @@ export default function PortfolioTemplate({
 }: PortfolioTemplateProps) {
   const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
   const EMAIL = email || `hello@${handle}.example`;
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -528,9 +569,11 @@ export default function PortfolioTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -544,6 +587,7 @@ export default function PortfolioTemplate({
   const rail = useRef<HTMLUListElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [word, setWord] = useState(0);
   const [group, setGroup] = useState<'All' | Group>('All');
   const [hovered, setHovered] = useState(-1);
@@ -563,27 +607,20 @@ export default function PortfolioTemplate({
   useReveal(root, scrollContainer);
   useScrollEffects(root, scrollContainer, setScrolled);
 
-  // Close the phone menu with Escape.
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   // The highlighted word in the hero changes every few seconds.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = window.setInterval(() => setWord((w) => (w + 1) % WORDS.length), 2600);
     return () => window.clearInterval(t);
-  }, []);
+  }, [held]);
 
   // Kind words move on by themselves unless you point at them.
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (paused || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = window.setTimeout(() => setQuote((q) => (q + 1) % QUOTES.length), 7000);
     return () => window.clearTimeout(t);
-  }, [quote, paused]);
+  }, [quote, paused, held]);
 
   // The lens over the name follows the mouse; with no mouse over it, it drifts by itself.
   useEffect(() => {
@@ -773,7 +810,7 @@ export default function PortfolioTemplate({
           <button
             type="button"
             className="portfolio-template__burger"
-            aria-expanded={menu}
+            data-menu-button="" aria-expanded={menu}
             aria-controls="pf-sheet"
             onClick={() => setMenu((m) => !m)}
           >
@@ -1170,6 +1207,7 @@ export default function PortfolioTemplate({
               <span key={i === quote ? `on-${quote}` : 'off'} />
             </button>
           ))}
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12 }} />
         </div>
       </section>
 

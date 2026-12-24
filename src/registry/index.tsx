@@ -927,6 +927,7 @@ export function Board() {
       { prop: 'background', type: 'color', label: 'Background' },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['preset', "'stardust' | 'aurora' | 'signal' | 'ink'", "'stardust'", 'Named look. Every setting below starts from the preset, and any prop you pass wins.'],
       ['shape', "'nebula' | 'ring' | 'wave' | 'vortex'", 'from preset', 'What the particles settle into while nobody has joined.'],
       ['count', 'number', '60000', 'Particles on the GPU (10,000 to 120,000). Quality auto lowers it on slow devices.'],
@@ -1711,6 +1712,7 @@ const steps = [
       { prop: "title", type: "text", label: "Heading" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["title", "string", "'Everything plugs in'", "Heading."],
       ["text", "string", "'Press a tool…'", "Line under the heading. Empty hides it."],
       ["inputs", "PatchTool[]", "4 sample tools", "{ name, off }. Up to five tools that feed your product. off starts it unplugged."],

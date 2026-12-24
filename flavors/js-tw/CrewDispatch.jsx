@@ -177,6 +177,14 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
     min-width: 92px;
     min-height: 48px;
   }
+  @container (max-width: 480px) {
+    & .cd-form {
+      flex-direction: column;
+    }
+    & .cd-form input {
+      flex: none;
+    }
+  }
   & .cd-slot {
     position: relative;
     z-index: 1;
@@ -446,6 +454,11 @@ export default function CrewDispatch({
   }, [running, auto, typed, out, down, run, prompt, typeSpeed, hold, team.length]);
 
   const value = own ?? prompt.slice(0, typed);
+  // Keep the end of the demo text in view while it types.
+  useEffect(() => {
+    const input = document.getElementById(field);
+    if (auto && input) input.scrollLeft = input.scrollWidth;
+  }, [auto, typed, field]);
   return (
     <section
       id={anchor}
@@ -459,7 +472,13 @@ export default function CrewDispatch({
       <div data-panel="">
         <div data-head="">
           <h2>{title}</h2>
-          {showPause && auto && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
+          {showPause && !paused && (
+            <PauseButton
+              held={held}
+              onToggle={() => setHeld((h) => !h)}
+              style={{ visibility: auto ? undefined : 'hidden' }}
+            />
+          )}
         </div>
         <form
           className="cd-form"

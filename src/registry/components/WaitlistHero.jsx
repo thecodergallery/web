@@ -1046,6 +1046,23 @@ function drawFallback(canvas, p, text, font) {
 /* Component                                                            */
 /* ------------------------------------------------------------------ */
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function WaitlistHero({
   eyebrow = 'Sample waitlist',
@@ -1094,6 +1111,7 @@ export default function WaitlistHero({
   decoration = 'none',
   id,
   className = '',
+  showPause = true,
 }) {
   const uid = useId();
   const titleId = uid + '-title';
@@ -1112,6 +1130,7 @@ export default function WaitlistHero({
   const timer = useRef(0);
   const focusAfter = useRef(null);
   const fieldRef = useRef(null);
+  const [held, setHeld] = useState(false);
   const ticketHeadRef = useRef(null);
   const rootRef = useRef(null);
   const glRef = useRef(null);
@@ -1190,7 +1209,7 @@ export default function WaitlistHero({
       glow: look.glow,
       grain: look.grain,
       quality: quality === 'low' || quality === 'high' ? quality : 'auto',
-      paused: !!paused,
+      paused: !!paused || held,
       deco: decoration !== 'none',
       reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     };
@@ -1361,7 +1380,8 @@ export default function WaitlistHero({
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="waitlist-hero"
       ref={rootRef}
       className={'cg-wl ' + className}
@@ -1456,7 +1476,7 @@ export default function WaitlistHero({
               <p className="cg-wl__kicker">{stubLabel + ' · ' + ticketTitle}</p>
               <h2 ref={ticketHeadRef} tabIndex={-1} className="cg-wl__done-title">
                 {shownPos !== undefined ? 'Your place in line' : 'You are on the list'}
-                {shownPos !== undefined && <span className="cg-wl__digits">{' No. ' + format(shownPos)}</span>}
+                {shownPos !== undefined && <span className="cg-wl-number">{' No. ' + format(shownPos)}</span>}
               </h2>
               {shownEmail && (
                 <p className="cg-wl__for">
@@ -1481,6 +1501,13 @@ export default function WaitlistHero({
       <p className="cg-wl__sr" role="status" aria-live="polite">
         {announce}
       </p>
+      {showPause && !paused && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 16, zIndex: 2 }}
+        />
+      )}
     </section>
   );
 }

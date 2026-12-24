@@ -140,7 +140,7 @@ function NewPage() {
         <div data-ba-new-copy="" className="flex flex-col items-start gap-[3cqi]">
           <span
             data-ba-new-chip=""
-            className="p-[1.2cqi_2.6cqi] [border:1px_solid_rgba(244, 244, 245,0.2)] rounded-[10px] [font-size:2.6cqi]"
+            className="p-[1.2cqi_2.6cqi] [border:1px_solid_rgba(244,244,245,0.2)] rounded-[10px] [font-size:2.6cqi]"
           >
             4.9 ★ from 320 reviews
           </span>

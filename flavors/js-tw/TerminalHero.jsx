@@ -259,7 +259,7 @@ export default function TerminalHero({
       <style>{STYLES}</style>
       <div
         data-th-inner
-        className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,9cqi,120px)]"
+        className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,5cqi,56px)] py-[clamp(56px,9cqi,120px)]"
       >
         <div className="min-w-0">
           {eyebrow && (
@@ -316,18 +316,18 @@ export default function TerminalHero({
             data-m="slab"
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             ref={termRef}
-            className="relative overflow-hidden rounded-[16px] border border-[rgba(244, 244, 245,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#f4f4f5)]"
+            className="relative overflow-hidden rounded-[16px] border border-[rgba(244,244,245,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#f4f4f5)]"
           >
-            <div className="relative flex h-[46px] items-center border-b border-[rgba(244, 244, 245,0.08)] px-[18px]">
+            <div className="relative flex h-[46px] items-center border-b border-[rgba(244,244,245,0.08)] px-[18px]">
               <span
-                className="flex gap-2 [&>i]:h-[11px] [&>i]:w-[11px] [&>i]:rounded-full [&>i]:bg-[rgba(244, 244, 245,0.18)]"
+                className="flex gap-2 [&>i]:h-[11px] [&>i]:w-[11px] [&>i]:rounded-full [&>i]:bg-[rgba(244,244,245,0.18)]"
                 aria-hidden="true"
               >
                 <i />
                 <i />
                 <i />
               </span>
-              <span className="absolute left-1/2 -translate-x-1/2 text-[13px] text-[rgba(244, 244, 245,0.45)]">
+              <span className="absolute left-1/2 -translate-x-1/2 text-[13px] text-[rgba(244,244,245,0.45)]">
                 {terminalTitle}
               </span>
               {showPause && (

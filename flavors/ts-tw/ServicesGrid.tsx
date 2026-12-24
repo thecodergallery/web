@@ -355,7 +355,7 @@ export default function ServicesGrid({
             >
               <span
                 data-sg-glow=""
-                className="absolute inset-0 z-[-1] [background:var(--cg-decoration, radial-gradient(420px_circle_at_var(--sg-x)_var(--sg-y),color-mix(in_srgb,var(--sg-accent)_16%,transparent),transparent_60%))] opacity-[0] [transition:opacity_0.35s] pointer-events-none"
+                className="absolute inset-0 z-[-1] [background:var(--cg-decoration,radial-gradient(420px_circle_at_var(--sg-x)_var(--sg-y),color-mix(in_srgb,var(--sg-accent)_16%,transparent),transparent_60%))] opacity-[0] [transition:opacity_0.35s] pointer-events-none"
                 aria-hidden="true"
               />
               <div className="flex items-start justify-between gap-[12px] mb-[28px]">
