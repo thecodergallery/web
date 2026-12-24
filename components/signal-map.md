@@ -29,6 +29,7 @@ import SignalMap from './SignalMap';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The pause button. If you turn it off, offer another way to stop the motion. |
 | points | SignalPoint[] | 16 cities | Each point has id, label, lat, lng and optional value. |
 | routes | [string,string][] | all pairs | Allowed origin and destination IDs. |
 | theme | string | auto | Map palette. Auto follows the system preference. |

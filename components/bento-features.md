@@ -36,6 +36,7 @@ import BentoFeatures from './BentoFeatures';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| showPause | boolean | true | The button that plays or stops all the demos. It makes them reachable by touch and keyboard. |
 | columns | number \| 'auto' | 'auto' | At 760px and up, auto uses three equal columns for six or more cards and the original bento layout otherwise. Explicit spans are capped to fit. One column below 620px. |
 | numbered | boolean | false | Prefix titles with the card number. |
 | features[].span | number | 4 then 2 | Desktop span from 1 to 6. Capped at two on tablets and one on phones. |

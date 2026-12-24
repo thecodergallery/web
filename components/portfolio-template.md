@@ -33,6 +33,7 @@ export default function Home() {
 | --- | --- | --- | --- |
 | brand | string | 'Ada Reyes' | Your name: the monogram in the navbar, the big hero name you look through, and the footer. |
 | email | string | — | Contact address shown on the page. Without it a sample address is made from the brand. |
+| socials | { label, href }[] | 4 sample links | The links in the footer. Point each one at your own profile. |
 | theme | 'dark' \| 'light' | 'light' | Soft lilac paper, or deep ink. |
 | accent | string | '#AA97F6' | One accent colour for the lens ring, the highlight word, the open months and the buttons. |
 | fonts | boolean | true | Load Bricolage Grotesque and IBM Plex Mono from Google Fonts. Set false to use your own. |

@@ -1,7 +1,37 @@
-var e=`import { useEffect, useRef, useState } from 'react';
+var e=`import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = \`/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = \`/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='bento-features'] {
   --m-a: var(--bf-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -58,6 +88,9 @@ const mech = \`/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
   }
 }\`;
 
+export type BentoDemo = 'search' | 'chart' | 'keys' | 'sync' | 'status';
+export type BentoFeature = { title: string; text?: string; demo?: BentoDemo | import('react').ReactNode; span?: number };
+
 const STYLES = \`@container (min-width:620px){[data-bf-span]{grid-column:span min(2,var(--bf-span)) !important}}
 @container (min-width:760px){[data-bf-span]{grid-column:span var(--bf-span) !important}}
 [data-bento-features]{--bf-bg:var(--cg-bg, #0b0b0c);--bf-fg:var(--cg-fg, #f4f4f5);--bf-muted:var(--cg-muted, #a3a3ab);--bf-line:var(--cg-border, #2f2f35);--bf-card:var(--cg-card, #232328);--bf-screen:#22221e;--bf-soft:rgba(244, 244, 245,.16)}
@@ -107,7 +140,7 @@ const arrow = (
 );
 
 // the small live scenes; each one plays only while its card is "on"
-function Demo({ kind }) {
+function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
   switch (kind) {
     case 'search':
       return (
@@ -136,7 +169,7 @@ function Demo({ kind }) {
               key={r}
               data-bf-result
               className={\`flex h-[30px] items-center gap-2.5 rounded-[10px] px-3 \${i === 0 ? 'bg-[var(--bf-soft)] text-[color:var(--bf-fg)]' : 'text-[color:var(--bf-muted)]'}\`}
-              style={{ '--bf-i': i }}
+              style={{ '--bf-i': i } as CSSProperties}
             >
               <i className="h-1.5 w-1.5 rounded-full bg-[var(--bf-accent)]" />
               {r}
@@ -152,7 +185,7 @@ function Demo({ kind }) {
               key={i}
               data-bf-bar
               className={\`h-[var(--bf-h)] flex-1 origin-bottom rounded-[6px_6px_2px_2px] \${i === 5 ? 'bg-[var(--bf-accent)]' : 'bg-[var(--bf-soft)]'}\`}
-              style={{ '--bf-h': \`\${h}%\`, '--bf-i': i }}
+              style={{ '--bf-h': \`\${h}%\`, '--bf-i': i } as CSSProperties}
             />
           ))}
         </div>
@@ -169,15 +202,13 @@ function Demo({ kind }) {
             <span>Invite people</span>
           </div>
           <div className="flex gap-2">
-            <kbd
-              data-m="cap"
+            <kbd data-m="cap"
               data-bf-cap
               className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-fg)] font-[inherit] text-base font-semibold text-[color:var(--bf-bg)]"
             >
               ⌘
             </kbd>
-            <kbd
-              data-m="cap"
+            <kbd data-m="cap"
               data-bf-cap
               data-tone="accent"
               className="grid h-[42px] w-[42px] place-items-center rounded-[10px] bg-[var(--bf-accent)] font-[inherit] text-base font-semibold text-[color:var(--cg-on-accent,oklch(from_var(--bf-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]"
@@ -196,25 +227,13 @@ function Demo({ kind }) {
             <i style={{ width: '58%' }} />
             <i style={{ width: '80%' }} />
           </div>
-          <span
-            data-bf-cursor
-            data-who="a"
-            className="absolute left-[30%] top-[18px] flex items-start gap-0.5 whitespace-nowrap"
-          >
+          <span data-bf-cursor data-who="a" className="absolute left-[30%] top-[18px] flex items-start gap-0.5 whitespace-nowrap">
             {arrow}
-            <b className="mt-2.5 rounded-[6px] bg-[var(--bf-tag)] px-[7px] py-[3px] text-[13px] font-semibold leading-[1.2] text-[color:var(--cg-on-accent,oklch(from_var(--bf-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]">
-              Ana
-            </b>
+            <b className="mt-2.5 rounded-[6px] bg-[var(--bf-tag)] px-[7px] py-[3px] text-[13px] font-semibold leading-[1.2] text-[color:var(--cg-on-accent,oklch(from_var(--bf-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))]">Ana</b>
           </span>
-          <span
-            data-bf-cursor
-            data-who="b"
-            className="absolute left-[62%] top-[70px] flex items-start gap-0.5 whitespace-nowrap"
-          >
+          <span data-bf-cursor data-who="b" className="absolute left-[62%] top-[70px] flex items-start gap-0.5 whitespace-nowrap">
             {arrow}
-            <b className="mt-2.5 rounded-[6px] bg-[var(--bf-tag)] px-[7px] py-[3px] text-[13px] font-semibold leading-[1.2] text-[color:var(--bf-bg)]">
-              Sam
-            </b>
+            <b className="mt-2.5 rounded-[6px] bg-[var(--bf-tag)] px-[7px] py-[3px] text-[13px] font-semibold leading-[1.2] text-[color:var(--bf-bg)]">Sam</b>
           </span>
         </div>
       );
@@ -231,16 +250,11 @@ function Demo({ kind }) {
                 key={i}
                 data-bf-tick
                 className={\`flex-1 origin-bottom rounded-[2px] \${i === 19 ? 'bg-[#d9a441]' : 'bg-[var(--bf-accent)]'}\`}
-                style={{ '--bf-i': i }}
+                style={{ '--bf-i': i } as CSSProperties}
               />
             ))}
           </div>
-          <span
-            style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-            className="font-mono text-[13px] text-[color:var(--bf-muted)]"
-          >
-            99.98% uptime · last 30 days
-          </span>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-[13px] text-[color:var(--bf-muted)]">99.98% uptime · last 30 days</span>
         </div>
       );
     default:
@@ -252,11 +266,41 @@ function Demo({ kind }) {
  * BentoFeatures — a features section laid out as a bento grid. Every card
  * carries a small live demo (search that types, a chart that grows, a
  * command palette, two cursors editing, an uptime bar) that plays while
- * you point at the card, or while it is on screen on touch devices. Sizes
+ * you point at the card, or by itself on touch devices. A button plays or stops them all. Sizes
  * itself to its own width. Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
+export interface BentoFeaturesProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
+  /** Small label above the heading. */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** The cards, in order. The first is wide. demo: 'search' | 'chart' | 'keys' | 'sync' | 'status'. */
+  columns?: number | 'auto';
+  numbered?: boolean;
+  features?: BentoFeature[];
+  /** Colour theme. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for dots, highlights and buttons. */
+  decoration?: 'default' | 'none';
+  accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
+  className?: string;
+}
 
-/** @param {Record<string, any>} props */
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
@@ -264,16 +308,8 @@ export default function BentoFeatures({
   columns = 'auto',
   numbered = false,
   features = [
-    {
-      title: 'Find anything in a keystroke',
-      text: 'Search across every doc, invoice and message, typo-proof and instant.',
-      demo: 'search',
-    },
-    {
-      title: 'Numbers that explain themselves',
-      text: 'Live charts on every page, no spreadsheet required.',
-      demo: 'chart',
-    },
+    { title: 'Find anything in a keystroke', text: 'Search across every doc, invoice and message, typo-proof and instant.', demo: 'search' },
+    { title: 'Numbers that explain themselves', text: 'Live charts on every page, no spreadsheet required.', demo: 'chart' },
     { title: 'Keyboard first', text: 'Press ⌘K and go anywhere.', demo: 'keys' },
     { title: 'Edit together', text: 'See who is where, in real time.', demo: 'sync' },
     { title: 'Always on', text: 'Status you can check at a glance.', demo: 'status' },
@@ -283,107 +319,73 @@ export default function BentoFeatures({
   accent = '#FF5A1F',
   id,
   className = '',
-}) {
-  const desktop = columns === 'auto' ? (features.length >= 6 ? 3 : undefined) : Math.max(1, Math.floor(columns) || 1);
-  const rootRef = useRef(null);
+  showPause = true,
+}: BentoFeaturesProps) {
+  const desktop = columns === 'auto'
+    ? (features.length >= 6 ? 3 : undefined)
+    : Math.max(1, Math.floor(columns) || 1);
+  const rootRef = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState(-1);
-  const [touchOn, setTouchOn] = useState(false); // no hover on this device: play while on screen
+  const [touch, setTouch] = useState(false); // no pointer to hover with: the demos start by themselves
+  const [seen, setSeen] = useState(false);
+  const [choice, setChoice] = useState<boolean | null>(null); // what the visitor asked for with the button
+  const playing = choice ?? touch;
+  const hasDemo = features.some((f) => typeof f.demo === 'string');
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !window.matchMedia('(hover: none)').matches) return;
-    const io = new IntersectionObserver(([e]) => setTouchOn(e.isIntersecting), { threshold: 0.2 });
+    if (!root) return;
+    setTouch(window.matchMedia('(hover: none)').matches);
+    const io = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting));
     io.observe(root);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section
-      id={id}
-      data-mech="bento-features"
+    <section id={id} data-mech="bento-features"
       ref={rootRef}
       data-bento-features=""
       className={\`bg-[var(--bf-bg)] text-[color:var(--bf-fg)] [container-type:inline-size] \${className}\`}
       data-theme={theme}
-      style={{
-        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-        '--cg-decoration': decoration === 'none' ? 'none' : undefined,
-        '--bf-accent': \`var(--cg-accent, \${accent})\`,
-      }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--bf-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div className="mx-auto max-w-[var(--cg-section-max,1240px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] py-[var(--cg-section-y,clamp(64px,9cqi,120px))]">
         <header className="max-w-[640px]">
-          {eyebrow && (
-            <span
-              style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="text-[13px] text-[color:var(--bf-muted)]"
-            >
-              {eyebrow}
-            </span>
-          )}
-          <h2
-            style={{
-              fontFamily:
-                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-            }}
-            className="mt-[18px] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]"
-          >
-            {title}
-          </h2>
-          {text && (
-            <p className="mt-[18px] text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--bf-muted)]">
-              {text}
-            </p>
-          )}
+          {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[13px] text-[color:var(--bf-muted)]">{eyebrow}</span>}
+          <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mt-[18px] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">{title}</h2>
+          {text && <p className="mt-[18px] text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--bf-muted)]">{text}</p>}
+          {showPause && hasDemo && <PauseButton held={!playing} onToggle={() => setChoice(!playing)} style={{ marginTop: 18 }} />}
         </header>
-        <div
-          data-bf-columns={desktop}
-          style={{ '--bf-columns': desktop }}
-          data-bf-grid
-          className="mt-[clamp(36px,5cqi,56px)] grid gap-3.5"
-        >
+        <div data-bf-columns={desktop} style={{ '--bf-columns': desktop } as CSSProperties} data-bf-grid className="mt-[clamp(36px,5cqi,56px)] grid gap-3.5">
           {features.map((f, i) => (
-            <article
-              data-m="slab"
+            <article data-m="slab"
               key={i}
               data-bf-card
               className="flex flex-col rounded-[16px] border border-[color:var(--bf-line)] bg-[var(--bf-card)] px-3.5 pb-[22px] pt-3.5 transition-[border-color] duration-[250ms]"
               data-wide={i === 0 || undefined}
               data-bf-span={f.span || undefined}
-              style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } : undefined}
-              data-play={touchOn || hovered === i || undefined}
+              style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } as CSSProperties : undefined}
+              data-play={(playing && seen) || hovered === i || undefined}
               onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(i)}
               onPointerLeave={() => setHovered((h) => (h === i ? -1 : h))}
             >
-              {typeof f.demo === 'string' && ['search', 'chart', 'keys', 'sync', 'status'].includes(f.demo) ? (
+              {typeof f.demo === 'string' && ['search','chart','keys','sync','status'].includes(f.demo) ? (
                 <div
                   data-bf-screen
                   className="relative grid h-[190px] place-items-center overflow-hidden rounded-[16px] bg-[var(--bf-screen)] text-[13px]"
                   aria-hidden="true"
                 >
-                  <Demo kind={f.demo} />
+                  <Demo kind={f.demo as BentoDemo} />
                 </div>
-              ) : (
-                f.demo
-              )}
-              <h3
-                style={{
-                  fontFamily:
-                    'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-                }}
-                className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]"
-              >
-                {numbered && String(i + 1).padStart(2, '0') + ' '}
-                {f.title}
-              </h3>
+              ) : f.demo}
+              <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mx-2 mt-5 text-lg font-semibold tracking-[-0.01em]">{numbered && String(i+1).padStart(2,'0') + ' '}{f.title}</h3>
               {f.text && <p className="mx-2 mt-2 text-[15px] leading-normal text-[color:var(--bf-muted)]">{f.text}</p>}
             </article>
           ))}
         </div>
       </div>
-      <style>{mech}</style>
-    </section>
+    <style>{mech}</style></section>
   );
 }
 `;export{e as default};

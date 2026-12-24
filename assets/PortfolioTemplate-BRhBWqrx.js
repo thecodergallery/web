@@ -1,4 +1,4 @@
-var e=`import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
+var e=`import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import './PortfolioTemplate.css';
 
 /**
@@ -20,28 +20,6 @@ import './PortfolioTemplate.css';
  * Fonts: Bricolage Grotesque and IBM Plex Mono from Google Fonts (set
  * fonts={false} to load your own).
  */
-export interface PortfolioTemplateProps {
-  /** Your name, used in the navbar, the hero and the footer. */
-  brand?: string;
-  /** Contact address. Without it a sample address is made from the brand. */
-  email?: string;
-  /** Colour theme for the whole page. */
-  theme?: 'dark' | 'light';
-  /** Hide decorative background gradients with 'none'. */
-  decoration?: 'default' | 'none';
-  /** One accent colour for highlights, the lens ring and the status light. */
-  accent?: string;
-  /** Load Bricolage Grotesque and IBM Plex Mono from Google Fonts. */
-  fonts?: boolean;
-  /** Optional scrolling element. Defaults to the window. */
-  scrollContainer?: RefObject<HTMLElement | null>;
-  /**
-   * Called for every form on the page with the form's name and its values. Return a promise to wait for your server and
-   * throw to show an error. Without it the page says that nothing was sent.
-   */
-  onSubmit?: (form: string, values: Record<string, string>) => void | Promise<void>;
-  className?: string;
-}
 
 const PHOTO = {
   portrait: '1772758058699-5b3f1abc384d',
@@ -69,10 +47,10 @@ const PHOTO = {
 const WIDTHS = [480, 800, 1200, 1800, 2400];
 
 /** One Unsplash photo at a given width (and an optional height for a fixed crop). */
-function photo(id: string, w: number, h?: number) {
+function photo(id, w, h) {
   return \`https://images.unsplash.com/photo-\${id}?auto=format&fit=crop&q=78&w=\${w}\${h ? \`&h=\${h}\` : ''}\`;
 }
-function srcSet(id: string, max = 2400) {
+function srcSet(id, max = 2400) {
   return WIDTHS.filter((w) => w <= max)
     .map((w) => \`\${photo(id, w)} \${w}w\`)
     .join(', ');
@@ -141,15 +119,54 @@ const CASES = [
   },
 ];
 
-type Group = 'Product' | 'Web' | 'Brand';
-const MORE: { name: string; kind: string; role: string; year: string; group: Group; image: string; text: string }[] = [
-  { name: 'Orbit Labs', kind: 'Mission dashboard', role: 'Front-end lead', year: '2024', group: 'Product', image: PHOTO.orbit, text: 'Live telemetry for a satellite start-up. Thousands of points a second, smooth on any laptop.' },
-  { name: 'Atlas Type', kind: 'Type foundry site', role: 'Design and build', year: '2024', group: 'Web', image: PHOTO.atlas, text: 'A shop where you test every typeface with your own words before you buy a licence.' },
-  { name: 'Quinta do Vale', kind: 'Wine brand and shop', role: 'Brand and web', year: '2023', group: 'Brand', image: PHOTO.vale, text: 'A new name, labels and a small online cellar for a family vineyard in the Douro valley.' },
-  { name: 'Lumen', kind: '3D product launch', role: 'Motion and build', year: '2023', group: 'Web', image: PHOTO.lumen, text: 'A launch page where the lamp builds itself as you scroll. Featured on three design galleries.' },
-  { name: 'Nimbus Docs', kind: 'Design system docs', role: 'Product design', year: '2022', group: 'Product', image: PHOTO.nimbus, text: 'Docs that show every component live, with the code next to it and a playground for each.' },
+const MORE = [
+  {
+    name: 'Orbit Labs',
+    kind: 'Mission dashboard',
+    role: 'Front-end lead',
+    year: '2024',
+    group: 'Product',
+    image: PHOTO.orbit,
+    text: 'Live telemetry for a satellite start-up. Thousands of points a second, smooth on any laptop.',
+  },
+  {
+    name: 'Atlas Type',
+    kind: 'Type foundry site',
+    role: 'Design and build',
+    year: '2024',
+    group: 'Web',
+    image: PHOTO.atlas,
+    text: 'A shop where you test every typeface with your own words before you buy a licence.',
+  },
+  {
+    name: 'Quinta do Vale',
+    kind: 'Wine brand and shop',
+    role: 'Brand and web',
+    year: '2023',
+    group: 'Brand',
+    image: PHOTO.vale,
+    text: 'A new name, labels and a small online cellar for a family vineyard in the Douro valley.',
+  },
+  {
+    name: 'Lumen',
+    kind: '3D product launch',
+    role: 'Motion and build',
+    year: '2023',
+    group: 'Web',
+    image: PHOTO.lumen,
+    text: 'A launch page where the lamp builds itself as you scroll. Featured on three design galleries.',
+  },
+  {
+    name: 'Nimbus Docs',
+    kind: 'Design system docs',
+    role: 'Product design',
+    year: '2022',
+    group: 'Product',
+    image: PHOTO.nimbus,
+    text: 'Docs that show every component live, with the code next to it and a playground for each.',
+  },
 ];
-const GROUPS: ('All' | Group)[] = ['All', 'Product', 'Web', 'Brand'];
+const GROUPS = ['All', 'Product', 'Web', 'Brand'];
 
 const FACTS = [
   { label: 'Years in the craft', value: '8' },
@@ -256,16 +273,16 @@ const BUDGETS = ['€5k to 10k', '€10k to 25k', '€25k+'];
 const ROOM = ['Booked', 'Booked', '1 spot', '2 spots', 'Open', 'Open'];
 
 const SOCIAL = [
-  { label: 'Dribbble', href: '#' },
-  { label: 'GitHub', href: '#' },
-  { label: 'LinkedIn', href: '#' },
-  { label: 'Read.cv', href: '#' },
+  { label: 'Dribbble', href: 'https://dribbble.com/' },
+  { label: 'GitHub', href: 'https://github.com/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { label: 'Behance', href: 'https://www.behance.net/' },
 ];
 
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=IBM+Plex+Mono:wght@400;500&display=swap';
 
-function useFonts(on: boolean) {
+function useFonts(on) {
   useEffect(() => {
     if (!on || document.querySelector(\`link[href="\${FONTS_URL}"]\`)) return;
     const link = document.createElement('link');
@@ -276,11 +293,11 @@ function useFonts(on: boolean) {
 }
 
 /** Dark or light text for a background colour, whichever reads better. */
-function textOn(hex: string) {
+function textOn(hex) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#ffffff';
-  const n = parseInt(m[1]!, 16);
-  const lin = (c: number) => {
+  const n = parseInt(m[1], 16);
+  const lin = (c) => {
     const s = c / 255;
     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
@@ -291,10 +308,15 @@ function textOn(hex: string) {
 
 /** The time where you live, read after the page loads so server and browser agree. */
 function useLocalTime() {
-  const [now, setNow] = useState<{ time: string; hour: number } | null>(null);
+  const [now, setNow] = useState(null);
   useEffect(() => {
     const read = () => {
-      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: ZONE,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(new Date());
       const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0) % 24;
       const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
       setNow({ time: \`\${String(hour).padStart(2, '0')}:\${minute}\`, hour });
@@ -308,13 +330,15 @@ function useLocalTime() {
 
 /** The next six months, starting with this one, read after the page loads. */
 function useMonths() {
-  const [months, setMonths] = useState<string[]>([]);
+  const [months, setMonths] = useState([]);
   useEffect(() => {
     const d = new Date();
     d.setDate(1);
-    const list: string[] = [];
+    const list = [];
     for (let i = 0; i < 6; i++) {
-      list.push(d.toLocaleString('en-US', { month: 'short' }) + (i === 0 || d.getMonth() === 0 ? \` \${d.getFullYear()}\` : ''));
+      list.push(
+        d.toLocaleString('en-US', { month: 'short' }) + (i === 0 || d.getMonth() === 0 ? \` \${d.getFullYear()}\` : ''),
+      );
       d.setMonth(d.getMonth() + 1);
     }
     const id = requestAnimationFrame(() => setMonths(list));
@@ -324,11 +348,11 @@ function useMonths() {
 }
 
 /** Adds data-shown to [data-reveal] elements the first time they scroll into view. */
-function useReveal(root: RefObject<HTMLElement | null>, scrollContainer?: RefObject<HTMLElement | null>) {
+function useReveal(root, scrollContainer) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const items = Array.from(el.querySelectorAll('[data-reveal]'));
     if (!('IntersectionObserver' in window)) {
       items.forEach((i) => i.setAttribute('data-shown', ''));
       return;
@@ -355,22 +379,20 @@ function useReveal(root: RefObject<HTMLElement | null>, scrollContainer?: RefObj
  * leaves the top), writes --pf-cover on every [data-stack] card (how far the
  * next card has slid over it), and reports whether the page has scrolled.
  */
-function useScrollEffects(
-  root: RefObject<HTMLElement | null>,
-  scrollContainer: RefObject<HTMLElement | null> | undefined,
-  onScrolled: (scrolled: boolean) => void,
-) {
+function useScrollEffects(root, scrollContainer, onScrolled) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const target: HTMLElement | Window = scrollContainer?.current ?? window;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-scroll]'));
-    const cards = Array.from(el.querySelectorAll<HTMLElement>('[data-stack]'));
+    const target = scrollContainer?.current ?? window;
+    const items = Array.from(el.querySelectorAll('[data-scroll]'));
+    const cards = Array.from(el.querySelectorAll('[data-stack]'));
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     const update = () => {
       frame = 0;
-      const view = !(target instanceof HTMLElement) ? { top: 0, height: window.innerHeight } : target.getBoundingClientRect();
+      const view = !(target instanceof HTMLElement)
+        ? { top: 0, height: window.innerHeight }
+        : target.getBoundingClientRect();
       onScrolled((!(target instanceof HTMLElement) ? window.scrollY : target.scrollTop) > 24);
       items.forEach((item) => {
         if (still.matches) {
@@ -408,7 +430,7 @@ function useScrollEffects(
 }
 
 /** Sets --pf-name-size on the box so the line inside fills its width exactly. */
-function useFitText(box: RefObject<HTMLElement | null>, line: RefObject<HTMLElement | null>, text: string) {
+function useFitText(box, line, text) {
   useLayoutEffect(() => {
     const el = box.current;
     const m = line.current;
@@ -434,16 +456,16 @@ function useFitText(box: RefObject<HTMLElement | null>, line: RefObject<HTMLElem
 }
 
 /** Your name in big letters, filling the row. Letters rise one after another. */
-function Name({ text, as = 'p', className }: { text: string; as?: 'h1' | 'p'; className: string }) {
-  const box = useRef<HTMLDivElement>(null);
-  const line = useRef<HTMLHeadingElement>(null);
+function Name({ text, as = 'p', className }) {
+  const box = useRef(null);
+  const line = useRef(null);
   useFitText(box, line, text);
   const Tag = as;
   return (
     <div ref={box} className={className}>
       <Tag ref={line} className="portfolio-template__name-line" aria-label={text}>
         {Array.from(text).map((ch, i) => (
-          <span key={i} aria-hidden="true" style={{ '--i': i } as CSSProperties}>
+          <span key={i} aria-hidden="true" style={{ '--i': i }}>
             {ch === ' ' ? '\\u00a0' : ch}
           </span>
         ))}
@@ -452,7 +474,7 @@ function Name({ text, as = 'p', className }: { text: string; as?: 'h1' | 'p'; cl
   );
 }
 
-function initials(name: string) {
+function initials(name) {
   const letters = name
     .split(/\\s+/)
     .filter(Boolean)
@@ -462,21 +484,26 @@ function initials(name: string) {
   return letters || 'AR';
 }
 
-const Arrow = ({ d = 'M3 13 13 3M5 3h8v8' }: { d?: string }) => (
+const Arrow = ({ d = 'M3 13 13 3M5 3h8v8' }) => (
   <svg viewBox="0 0 16 16" aria-hidden="true">
     <path d={d} />
   </svg>
 );
 
 /** Reads the typed fields of a form: the field name (or its label) and its value. Choices made with buttons are added by the page. */
-function readForm(form: HTMLFormElement | null) {
-  const values: Record<string, string> = {};
+function readForm(form) {
+  const values = {};
   for (const el of Array.from(form?.elements ?? [])) {
-    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) continue;
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement))
+      continue;
     // Sliders and unnamed lists hold the page's own numbers and keys. The page adds the readable value itself.
     if (el.type === 'range' || (el instanceof HTMLSelectElement && !el.name)) continue;
     if (el.type === 'radio' || (el instanceof HTMLInputElement && el.type === 'checkbox' && !el.checked)) continue;
-    const key = el.name || (el.type === 'email' ? 'email' : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
+    const key =
+      el.name ||
+      (el.type === 'email'
+        ? 'email'
+        : (el.labels?.[0]?.querySelector('span')?.textContent ?? el.labels?.[0]?.textContent ?? el.id).trim());
     if (key) values[key] = el.value;
   }
   return values;
@@ -486,35 +513,37 @@ function readForm(form: HTMLFormElement | null) {
  * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
  * and the page behind it does not scroll.
  */
-function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+function useMenuTrap(root, open, close) {
   const end = useRef(close);
   useEffect(() => {
     end.current = close;
   });
   useEffect(() => {
     if (!open) return;
-    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const button = root.current?.querySelector('[data-menu-button]');
     const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
     if (!button || !panel || !button.getClientRects().length) return;
     const page = document.documentElement;
     const before = page.style.overflow;
     page.style.overflow = 'hidden';
-    const key = (e: globalThis.KeyboardEvent) => {
+    const key = (e) => {
       if (e.key === 'Escape') {
         end.current();
         button.focus();
       }
       if (e.key !== 'Tab') return;
-      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
-      const at = stops.indexOf(document.activeElement as HTMLElement);
+      const stops = [button, ...panel.querySelectorAll('a[href], button:not(:disabled), input')].filter(
+        (el) => el.getClientRects().length,
+      );
+      const at = stops.indexOf(document.activeElement);
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
     // A link closes the menu, so focus goes on to the section it leads to.
-    const follow = (e: globalThis.MouseEvent) => {
-      const link = (e.target as Element).closest('a[href^="#"]');
+    const follow = (e) => {
+      const link = e.target.closest('a[href^="#"]');
       if (!link) return;
-      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      const target = document.getElementById(link.getAttribute('href').slice(1));
       window.setTimeout(() => {
         const at = document.activeElement;
         if (at && at !== document.body && !panel.contains(at)) return;
@@ -539,9 +568,15 @@ function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: 
 }
 
 /** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
-function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+function PauseButton({ held, onToggle, style = {} }) {
   return (
-    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
       <svg viewBox="0 0 12 12" aria-hidden="true">
         <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
       </svg>
@@ -549,9 +584,11 @@ function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: 
   );
 }
 
+/** @param {Record<string, any>} props */
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   email = '',
+  socials = SOCIAL,
   theme = 'light',
   decoration = 'default',
   accent = '#AA97F6',
@@ -559,15 +596,15 @@ export default function PortfolioTemplate({
   scrollContainer,
   onSubmit,
   className = '',
-}: PortfolioTemplateProps) {
+}) {
   const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
   const EMAIL = email || \`hello@\${handle}.example\`;
   const [held, setHeld] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
   const sending = useRef(false);
-  const deliver = async (name: string, form: HTMLFormElement | null, chosen: Record<string, string>, done: () => void) => {
+  const deliver = async (name, form, chosen, done) => {
     if (sending.current) return;
     const place = form?.parentElement;
     const values = { ...readForm(form), ...chosen };
@@ -586,10 +623,11 @@ export default function PortfolioTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      const answer = place?.querySelector<HTMLElement>('[role="status"]');
+      const answer = place?.querySelector('[role="status"]');
       if (!answer) return;
       const box = answer.getBoundingClientRect();
-      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (box.top < 60 || box.bottom > window.innerHeight)
+        answer.scrollIntoView({ block: 'center', behavior: 'instant' });
       if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
@@ -597,16 +635,16 @@ export default function PortfolioTemplate({
     }, 80);
   };
 
-  const hero = useRef<HTMLDivElement>(null);
-  const lens = useRef<HTMLDivElement>(null);
-  const index = useRef<HTMLDivElement>(null);
-  const follow = useRef<HTMLDivElement>(null);
-  const rail = useRef<HTMLUListElement>(null);
+  const hero = useRef(null);
+  const lens = useRef(null);
+  const index = useRef(null);
+  const follow = useRef(null);
+  const rail = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   useMenuTrap(root, menu, () => setMenu(false));
   const [word, setWord] = useState(0);
-  const [group, setGroup] = useState<'All' | Group>('All');
+  const [group, setGroup] = useState('All');
   const [hovered, setHovered] = useState(-1);
   const [open, setOpen] = useState(-1);
   const [pin, setPin] = useState(0);
@@ -623,7 +661,6 @@ export default function PortfolioTemplate({
   useFonts(fonts);
   useReveal(root, scrollContainer);
   useScrollEffects(root, scrollContainer, setScrolled);
-
 
   // The highlighted word in the hero changes every few seconds.
   useEffect(() => {
@@ -655,7 +692,7 @@ export default function PortfolioTemplate({
       glass.style.setProperty('--pf-lx', \`\${(x * 100).toFixed(2)}%\`);
       glass.style.setProperty('--pf-ly', \`\${(y * 100).toFixed(2)}%\`);
     };
-    const tick = (t: number) => {
+    const tick = (t) => {
       if (!inside) {
         const s = (t - begin) / 1000;
         tx = 0.5 + Math.sin(s * 0.38 + 0.4) * 0.38;
@@ -666,7 +703,7 @@ export default function PortfolioTemplate({
       set();
       raf = requestAnimationFrame(tick);
     };
-    const move = (e: PointerEvent) => {
+    const move = (e) => {
       if (e.pointerType !== 'mouse') return;
       const r = box.getBoundingClientRect();
       inside = true;
@@ -691,7 +728,7 @@ export default function PortfolioTemplate({
   }, []);
 
   // In the work index, a photo follows the cursor (mouse only).
-  const followMove = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
+  const followMove = useCallback((e) => {
     const box = index.current;
     const card = follow.current;
     if (!box || !card || e.pointerType !== 'mouse') return;
@@ -712,7 +749,7 @@ export default function PortfolioTemplate({
       const max = el.scrollWidth - el.clientWidth;
       setRailP(max > 0 ? el.scrollLeft / max : 1);
     };
-    const press = (e: PointerEvent) => {
+    const press = (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       down = true;
       moved = 0;
@@ -720,7 +757,7 @@ export default function PortfolioTemplate({
       startLeft = el.scrollLeft;
       el.setAttribute('data-dragging', '');
     };
-    const drag = (e: PointerEvent) => {
+    const drag = (e) => {
       if (!down) return;
       moved = Math.abs(e.clientX - startX);
       el.scrollLeft = startLeft - (e.clientX - startX);
@@ -729,7 +766,7 @@ export default function PortfolioTemplate({
       down = false;
       el.removeAttribute('data-dragging');
     };
-    const click = (e: MouseEvent) => {
+    const click = (e) => {
       if (moved > 6) e.preventDefault();
     };
     onScroll();
@@ -749,10 +786,10 @@ export default function PortfolioTemplate({
     };
   }, []);
 
-  const nudgeRail = (dir: number) => {
+  const nudgeRail = (dir) => {
     const el = rail.current;
     if (!el) return;
-    const item = el.querySelector<HTMLElement>('li');
+    const item = el.querySelector('li');
     el.scrollBy({ left: dir * ((item?.offsetWidth ?? 320) + 16), behavior: 'smooth' });
   };
 
@@ -765,16 +802,18 @@ export default function PortfolioTemplate({
     else done();
   };
 
-  const askAbout = (k: string) => {
+  const askAbout = (k) => {
     setKind(k);
     setSent('');
     root.current?.querySelector('#pf-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  const send = (e) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const who = String(data.get('name') || '').trim().split(/\\s+/)[0];
+    const who = String(data.get('name') || '')
+      .trim()
+      .split(/\\s+/)[0];
     const form = e.currentTarget;
     void deliver('brief', form, { kind: kind ?? '', budget: budget ?? '' }, () => {
       setSent(\`Thanks\${who ? \`, \${who}\` : ''}. I read every note myself and reply within two working days.\`);
@@ -789,7 +828,7 @@ export default function PortfolioTemplate({
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
     '--pf-accent': \`var(--cg-accent, \${accent})\`,
     '--pf-on-accent': \`var(--cg-on-accent, \${textOn(accent)})\`,
-  } as CSSProperties;
+  };
 
   return (
     <div ref={root} className={\`portfolio-template \${className}\`} data-theme={theme} style={style}>
@@ -827,7 +866,8 @@ export default function PortfolioTemplate({
           <button
             type="button"
             className="portfolio-template__burger"
-            data-menu-button="" aria-expanded={menu}
+            data-menu-button=""
+            aria-expanded={menu}
             aria-controls="pf-sheet"
             onClick={() => setMenu((m) => !m)}
           >
@@ -839,7 +879,7 @@ export default function PortfolioTemplate({
       <div id="pf-sheet" className="portfolio-template__sheet" data-open={menu ? '' : undefined} hidden={!menu}>
         <ul>
           {NAV.map((n, i) => (
-            <li key={n.href} style={{ '--i': i } as CSSProperties}>
+            <li key={n.href} style={{ '--i': i }}>
               <a href={n.href} onClick={() => setMenu(false)}>
                 <small>{String(i + 1).padStart(2, '0')}</small>
                 {n.label}
@@ -884,7 +924,11 @@ export default function PortfolioTemplate({
               ))}
             </span>{' '}
             products for teams who care about the small things.{' '}
-            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ verticalAlign: 'middle', width: 28, height: 28 }} />
+            <PauseButton
+              held={held}
+              onToggle={() => setHeld((h) => !h)}
+              style={{ verticalAlign: 'middle', width: 28, height: 28 }}
+            />
           </p>
           <aside className="portfolio-template__now-card">
             <img src={photo(PHOTO.portrait, 160, 160)} alt={\`\${brand}, portrait\`} loading="eager" />
@@ -898,7 +942,11 @@ export default function PortfolioTemplate({
               See selected work
               <Arrow d="M8 2v12M3 9l5 5 5-5" />
             </a>
-            <button type="button" className="portfolio-template__button portfolio-template__button--ghost" onClick={copyEmail}>
+            <button
+              type="button"
+              className="portfolio-template__button portfolio-template__button--ghost"
+              onClick={copyEmail}
+            >
               {copied ? 'Copied to clipboard' : 'Copy email'}
             </button>
           </div>
@@ -923,7 +971,7 @@ export default function PortfolioTemplate({
         </div>
         <ol className="portfolio-template__stack">
           {CASES.map((c, i) => (
-            <li key={c.name} className="portfolio-template__case" data-stack style={{ '--i': i } as CSSProperties}>
+            <li key={c.name} className="portfolio-template__case" data-stack style={{ '--i': i }}>
               <article>
                 <div className="portfolio-template__case-text">
                   <div className="portfolio-template__case-top">
@@ -995,10 +1043,26 @@ export default function PortfolioTemplate({
             ))}
           </div>
         </div>
-        <div ref={index} className="portfolio-template__rows" onPointerMove={followMove} onPointerLeave={() => setHovered(-1)}>
-          <div ref={follow} className="portfolio-template__follow" data-on={hovered >= 0 && open < 0 ? '' : undefined} aria-hidden="true">
+        <div
+          ref={index}
+          className="portfolio-template__rows"
+          onPointerMove={followMove}
+          onPointerLeave={() => setHovered(-1)}
+        >
+          <div
+            ref={follow}
+            className="portfolio-template__follow"
+            data-on={hovered >= 0 && open < 0 ? '' : undefined}
+            aria-hidden="true"
+          >
             {MORE.map((m, i) => (
-              <img key={m.name} src={photo(m.image, 720, 540)} alt="" data-on={hovered === i ? '' : undefined} loading="lazy" />
+              <img
+                key={m.name}
+                src={photo(m.image, 720, 540)}
+                alt=""
+                data-on={hovered === i ? '' : undefined}
+                loading="lazy"
+              />
             ))}
           </div>
           <ul>
@@ -1016,7 +1080,12 @@ export default function PortfolioTemplate({
                     <span className="portfolio-template__row-name">{m.name}</span>
                     <span className="portfolio-template__row-kind">{m.kind}</span>
                     <span className="portfolio-template__row-role">{m.role}</span>
-                    <img className="portfolio-template__row-thumb" src={photo(m.image, 240, 180)} alt="" loading="lazy" />
+                    <img
+                      className="portfolio-template__row-thumb"
+                      src={photo(m.image, 240, 180)}
+                      alt=""
+                      loading="lazy"
+                    />
                     <span className="portfolio-template__row-plus" aria-hidden="true" />
                   </button>
                   <div id={\`pf-row-\${i}\`} className="portfolio-template__row-body" role="region" aria-label={m.name}>
@@ -1065,9 +1134,9 @@ export default function PortfolioTemplate({
           ))}
           <figcaption aria-live="polite">
             <b>
-              {pin + 1}. {DESK[pin]!.title}
+              {pin + 1}. {DESK[pin].title}
             </b>
-            {DESK[pin]!.text}
+            {DESK[pin].text}
           </figcaption>
         </figure>
         <div className="portfolio-template__about-text">
@@ -1076,9 +1145,9 @@ export default function PortfolioTemplate({
             Hi, I’m {first}. I turn complicated products into ones that feel <em>obvious</em>.
           </h2>
           <p data-reveal>
-            For eight years I have worked between design and code, first in studios, now on my own from a small room above a
-            bakery in {CITY}. I take on four projects a year, so each one gets my full attention from the first call to the
-            last line of CSS.
+            For eight years I have worked between design and code, first in studios, now on my own from a small room
+            above a bakery in {CITY}. I take on four projects a year, so each one gets my full attention from the first
+            call to the last line of CSS.
           </p>
           <dl className="portfolio-template__facts" data-reveal>
             {FACTS.map((f) => (
@@ -1113,7 +1182,7 @@ export default function PortfolioTemplate({
         </div>
         <ul className="portfolio-template__offers">
           {SERVICES.map((s, i) => (
-            <li key={s.name} data-reveal style={{ '--i': i } as CSSProperties}>
+            <li key={s.name} data-reveal style={{ '--i': i }}>
               <span className="portfolio-template__offer-n">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.name}</h3>
               <p>{s.text}</p>
@@ -1138,7 +1207,7 @@ export default function PortfolioTemplate({
           <h3 data-reveal>How a project goes</h3>
           <ol>
             {STEPS.map((s, i) => (
-              <li key={s.name} style={{ '--i': i } as CSSProperties}>
+              <li key={s.name} style={{ '--i': i }}>
                 <small>{s.week}</small>
                 <b>{s.name}</b>
                 <p>{s.text}</p>
@@ -1163,19 +1232,34 @@ export default function PortfolioTemplate({
             </h2>
           </div>
           <div className="portfolio-template__lab-nav">
-            <button type="button" onClick={() => nudgeRail(-1)} aria-label="Previous experiments" aria-disabled={railP <= 0.01 || undefined}>
+            <button
+              type="button"
+              onClick={() => nudgeRail(-1)}
+              aria-label="Previous experiments"
+              aria-disabled={railP <= 0.01 || undefined}
+            >
               <Arrow d="M14 8H2M7 3 2 8l5 5" />
             </button>
-            <button type="button" onClick={() => nudgeRail(1)} aria-label="More experiments" aria-disabled={railP >= 0.99 || undefined}>
+            <button
+              type="button"
+              onClick={() => nudgeRail(1)}
+              aria-label="More experiments"
+              aria-disabled={railP >= 0.99 || undefined}
+            >
               <Arrow d="M2 8h12M9 3l5 5-5 5" />
             </button>
           </div>
         </div>
         <ul ref={rail} className="portfolio-template__rail" aria-label="Experiments" tabIndex={0}>
           {LAB.map((l, i) => (
-            <li key={l.name} style={{ '--i': i } as CSSProperties}>
+            <li key={l.name} style={{ '--i': i }}>
               <figure>
-                <img src={photo(l.image, 800, 1000)} alt={\`\${l.name}, an experiment made with \${l.tool}\`} loading="lazy" draggable={false} />
+                <img
+                  src={photo(l.image, 800, 1000)}
+                  alt={\`\${l.name}, an experiment made with \${l.tool}\`}
+                  loading="lazy"
+                  draggable={false}
+                />
                 <figcaption>
                   <b>{l.name}</b>
                   <span>
@@ -1187,7 +1271,7 @@ export default function PortfolioTemplate({
           ))}
         </ul>
         <div className="portfolio-template__rail-bar" aria-hidden="true">
-          <span style={{ '--pf-rail': railP } as CSSProperties} />
+          <span style={{ '--pf-rail': railP }} />
         </div>
       </section>
 
@@ -1219,13 +1303,24 @@ export default function PortfolioTemplate({
             </figure>
           ))}
         </div>
-        <div className="portfolio-template__quote-nav" role="group" aria-label="Choose a quote" data-paused={paused ? '' : undefined}>
+        <div
+          className="portfolio-template__quote-nav"
+          role="group"
+          aria-label="Choose a quote"
+          data-paused={paused ? '' : undefined}
+        >
           {QUOTES.map((q, i) => (
-            <button key={q.name} type="button" aria-pressed={i === quote} aria-label={\`Quote from \${q.name}\`} onClick={() => setQuote(i)}>
+            <button
+              key={q.name}
+              type="button"
+              aria-pressed={i === quote}
+              aria-label={\`Quote from \${q.name}\`}
+              onClick={() => setQuote(i)}
+            >
               <span key={i === quote ? \`on-\${quote}\` : 'off'} />
             </button>
           ))}
-            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12 }} />
+          <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12 }} />
         </div>
       </section>
 
@@ -1343,7 +1438,7 @@ export default function PortfolioTemplate({
       <footer className="portfolio-template__footer">
         <div className="portfolio-template__footer-row">
           <ul>
-            {SOCIAL.map((s) => (
+            {socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href}>{s.label}</a>
               </li>
@@ -1367,17 +1462,46 @@ export default function PortfolioTemplate({
       </footer>
       <div
         role="status"
-        style={{ position: 'fixed', insetInline: 16, bottom: 16, zIndex: 90, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}
+        style={{
+          position: 'fixed',
+          insetInline: 16,
+          bottom: 16,
+          zIndex: 90,
+          display: 'flex',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+        }}
       >
         {notice && (
           <p
-            style={{ display: 'flex', alignItems: 'center', gap: 12, margin: 0, padding: '10px 10px 10px 16px', borderRadius: 10, background: '#16161a', color: '#fff', font: '500 14px/1.4 system-ui, sans-serif', pointerEvents: 'auto' }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              margin: 0,
+              padding: '10px 10px 10px 16px',
+              borderRadius: 10,
+              background: '#16161a',
+              color: '#fff',
+              font: '500 14px/1.4 system-ui, sans-serif',
+              pointerEvents: 'auto',
+            }}
           >
             {notice}
             <button
               type="button"
               onClick={() => setNotice('')}
-              style={{ flex: 'none', minHeight: 32, padding: '0 12px', border: 0, borderRadius: 6, background: '#fff', color: '#16161a', font: 'inherit', cursor: 'pointer' }}
+              style={{
+                flex: 'none',
+                minHeight: 32,
+                padding: '0 12px',
+                border: 0,
+                borderRadius: 6,
+                background: '#fff',
+                color: '#16161a',
+                font: 'inherit',
+                cursor: 'pointer',
+              }}
             >
               Close
             </button>

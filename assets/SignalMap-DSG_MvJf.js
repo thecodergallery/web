@@ -1,45 +1,60 @@
-var e=`import { useEffect, useRef, useImperativeHandle, forwardRef, type CSSProperties } from 'react';
+var e=`import { useEffect, useRef, useImperativeHandle, useState, forwardRef } from 'react';
 
-export interface SignalPoint {
-  id: string;
-  label: string;
-  lat: number;
-  lng: number;
-  value?: string | number;
+const STYLES = \`@layer base {
+  .cg-signal-map {
+    position: relative;
+  }
 }
-export interface SignalMapHandle {
-  send: (from: string, to: string) => void;
-  burst: (from: string) => void;
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
-export interface SignalMapProps {
-  points?: SignalPoint[];
-  routes?: [string, string][];
-  projection?: 'miller' | 'natural' | 'equirectangular';
-  grid?: 'hex' | 'square';
-  dotShape?: 'circle' | 'square';
-  theme?: 'light' | 'dark' | 'auto';
-  labels?: 'hover' | 'always' | 'none';
-  density?: number;
-  dotSize?: number;
-  rate?: number;
-  travel?: number;
-  arcHeight?: number;
-  trail?: number;
-  rippleSize?: number;
-  height?: number;
-  ocean?: boolean;
-  trace?: boolean;
-  ripple?: boolean;
-  markers?: boolean;
-  autoplay?: boolean;
-  interactive?: boolean;
-  accentColor?: string;
-  dotColor?: string;
-  textColor?: string;
-  className?: string;
-  style?: CSSProperties;
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
 }
-const cities: SignalPoint[] = [
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+\`;
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
+const cities = [
   { id: 'lon', label: 'London', lat: 51.51, lng: -0.13 },
   { id: 'nyc', label: 'New York', lat: 40.71, lng: -74.01 },
   { id: 'sao', label: 'São Paulo', lat: -23.55, lng: -46.63 },
@@ -60,10 +75,10 @@ const cities: SignalPoint[] = [
 /** Land mask: 120 x 60 cells of 3 degrees, one bit each, row 0 at 90° N, column 0 at 180° W. Derived from Natural Earth (public domain). */
 const LAND =
   'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwL//XwAAAAAAAAAAAAAA+v//PwAfAABYAAAAAADw5OP/PwACAAH4AwwAAAA83QH+HwAAQIj/fwgAwR/r0x/8DwB4QPz///9h5f///3n8AwD++///////4P///314YID3////////4P//HzwwAMD7//////9/wMH/H3wAAMTz/////w8CAAD///wBAIT7/////wMDAAD+//8BAP7//////w8BAAD8/78CAPz//////w8AAAD8//8AAPj//////wMAAAD8/x8AAP4/7v///wkAAAD8/w8AAA7+3///fwAAAAD4/wcAAE7o////XwQAAADw/wMAAPwQ////TwcAAADg/wEAAP7/////nwAAAADgDwEAAP//7///HwAAAABADwAAgP//3///DwAAAAAADgIAwP///vj/BwAAAAAAThQAwP//f/D5AQAAAAAA+AAAwP//PXD4EAAAAAAAwAAAwP//D2DgAQAAAAAAgPgAgP//H2CAAAAAAAAAAPwAAP//H0AgIAAAAAAAAPwHAM7/DwBwDAAAAAAAAPwHAID/BwBgHwAAAAAAAP4fAID/AwBgFwEAAAAAAP7/AAD/AQDAAA4AAAAAAP7/AQD/AQCAAhwAAAAAAPz/AAD/AwAAACAAAAAAAPx/AAD/EwAAgAsAAAAAAPh/AAD/GQAA4BsAAAAAAPB/AAD/CAAA8B8AAAAAAPA/AAD+DAAA/D8AAAAAAPAPAAB+AAAA/H8AAAAAAPAPAAB+AAAA/H8AAAAAAPAHAAA8AAAA/H8AAAAAAPADAAAMAAAAGDwAAAAAAPgBAAAAAAAAADhAAAAAAHgAAAAAAAAAAABAAAAAADgAAAAAAAAAAAAwAAAAADgAAAAAAAAAAAAQAAAAABgAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAACAAAAAA+If//x8AAAAAAHAAAOj///f///8PAAAg/P8AgP////////8fAP3//x8A/P////////8HQP///wc8//////////8HAP7///////////////8P////////////////////////////////////////';
-const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(v, a));
-const wrap = (v: number) => v;
-let landBits: Uint8Array | null = null;
-function isLand(lat: number, lon: number) {
+const clamp = (v, a, b) => Math.min(b, Math.max(v, a));
+const wrap = (v) => v;
+let landBits = null;
+function isLand(lat, lon) {
   if (!landBits) {
     const s = atob(LAND);
     landBits = new Uint8Array(s.length);
@@ -75,7 +90,7 @@ function isLand(lat: number, lon: number) {
   return ((landBits[i >> 3] ?? 0) & (1 << (i & 7))) !== 0;
 }
 const rad = Math.PI / 180;
-function project(lat: number, lng: number, mode: string) {
+function project(lat, lng, mode) {
   const p = lat * rad,
     l = lng * rad;
   if (mode === 'natural') {
@@ -84,11 +99,11 @@ function project(lat: number, lng: number, mode: string) {
     return [
       (2 * Math.sqrt(3) * l * Math.cos(t)) / (3 * (1.340264 - 0.243318 * q + q ** 3 * (0.006251 + 0.003796 * q))),
       t * (1.340264 - 0.081106 * q + q ** 3 * (0.000893 + 0.000421 * q)),
-    ] as const;
+    ];
   }
-  return [l, mode === 'miller' ? 1.25 * Math.asinh(Math.tan(0.8 * p)) : p] as const;
+  return [l, mode === 'miller' ? 1.25 * Math.asinh(Math.tan(0.8 * p)) : p];
 }
-const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap(
+const SignalMap = forwardRef(function SignalMap(
   {
     points = cities,
     routes,
@@ -110,6 +125,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
     ripple = true,
     markers = true,
     autoplay = true,
+    showPause = true,
     interactive = true,
     accentColor,
     dotColor,
@@ -119,15 +135,24 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
   },
   ref,
 ) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const live = useRef<HTMLSpanElement>(null);
-  const api = useRef<SignalMapHandle>({ send: () => {}, burst: () => {} });
+  const canvas = useRef(null);
+  const live = useRef(null);
+  const [held, setHeld] = useState(false);
+  const stopped = useRef(false);
+  const wake = useRef(() => {});
+  // Stops the signals the map sends by itself. A city you choose still sends its own.
+  const toggle = () => {
+    stopped.current = !held;
+    setHeld(!held);
+    wake.current();
+  };
+  const api = useRef({ send: () => {}, burst: () => {} });
   useImperativeHandle(ref, () => ({ send: (a, b) => api.current.send(a, b), burst: (a) => api.current.burst(a) }), []);
   useEffect(() => {
-    const el = canvas.current!,
-      ctx = el.getContext('2d')!,
+    const el = canvas.current,
+      ctx = el.getContext('2d'),
       base = document.createElement('canvas'),
-      bg = base.getContext('2d')!;
+      bg = base.getContext('2d');
     const media = matchMedia('(prefers-reduced-motion: reduce)'),
       scheme = matchMedia('(prefers-color-scheme: dark)');
     let w = 0,
@@ -138,19 +163,17 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       next = 0,
       ink = '',
       accent = '',
-      dots: { x: number; y: number }[] = [],
+      dots = [],
       size = 1;
-    let nodes: { x: number; y: number; point: SignalPoint }[] = [];
-    type Flight = { a: number; b: number; time: number; ms: number };
-    let flights: Flight[] = [];
-    const id = (s: string) => points.findIndex((p) => p.id === s);
-    const pairs = (routes ?? [])
-      .map(([a, b]) => [id(a), id(b)] as const)
-      .filter(([a, b]) => a >= 0 && b >= 0 && a !== b);
+    let nodes = [];
+
+    let flights = [];
+    const id = (s) => points.findIndex((p) => p.id === s);
+    const pairs = (routes ?? []).map(([a, b]) => [id(a), id(b)]).filter(([a, b]) => a >= 0 && b >= 0 && a !== b);
     function schedule() {
       if (visible && !frame) frame = requestAnimationFrame(draw);
     }
-    function send(a: number, b: number, offset = 0) {
+    function send(a, b, offset = 0) {
       const p = nodes[a],
         q = nodes[b];
       if (!p || !q || a === b) return;
@@ -163,14 +186,19 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       if (flights.length > 48) flights.shift();
       schedule();
     }
-    function burst(a: number) {
+    function burst(a) {
       if (a < 0) return;
       if (media.matches) flights = [];
       const ends = routes
         ? pairs.filter(([i]) => i === a).map(([, j]) => j)
         : nodes.map((_, i) => i).filter((i) => i !== a);
-      for (let i = 0; i < 3 && ends.length; i++) send(a, ends.splice(Math.floor(Math.random() * ends.length), 1)[0]!);
+      for (let i = 0; i < 3 && ends.length; i++) send(a, ends.splice(Math.floor(Math.random() * ends.length), 1)[0]);
     }
+    wake.current = () => {
+      if (stopped.current) flights = [];
+      next = 0;
+      schedule();
+    };
     api.current = { send: (a, b) => send(id(a), id(b)), burst: (a) => burst(id(a)) };
     function random(offset = 0) {
       if (routes) {
@@ -181,7 +209,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
         send(i, (i + 1 + Math.floor(Math.random() * (nodes.length - 1))) % nodes.length, offset);
       }
     }
-    function dot(c: CanvasRenderingContext2D, x: number, y: number, r: number, square = false) {
+    function dot(c, x, y, r, square = false) {
       if (square) c.fillRect(x - r, y - r, r * 2, r * 2);
       else {
         c.beginPath();
@@ -242,31 +270,31 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
         }
       }
       flights = [];
-      if (autoplay && rate > 0) {
+      if (autoplay && !stopped.current && rate > 0) {
         random(540);
         random(980);
       }
       next = performance.now() + 1000 / Math.max(0.01, rate);
       schedule();
     }
-    function draw(now: number) {
+    function draw(now) {
       frame = 0;
       if (!visible || !w || !h) return;
       ctx.clearRect(0, 0, w, h);
       ctx.drawImage(base, 0, 0, w, h);
       ctx.fillStyle = ctx.strokeStyle = accent;
-      if (autoplay && !media.matches && rate > 0 && now >= next) {
+      if (autoplay && !stopped.current && !media.matches && rate > 0 && now >= next) {
         random();
         next = now + 1000 / rate;
       }
       flights = flights.filter((f) => media.matches || now < f.time + f.ms + 800);
       for (const f of flights) {
-        const a = nodes[f.a]!,
-          b = nodes[f.b]!,
+        const a = nodes[f.a],
+          b = nodes[f.b],
           elapsed = now - f.time,
           t = media.matches ? 0.7 : Math.min(1, Math.max(0, elapsed / f.ms));
         const rise = Math.min(Math.hypot(a.x - b.x, a.y - b.y) * arcHeight, Math.min(a.y, b.y) - 3);
-        const at = (u: number) => [a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u - 4 * rise * u * (1 - u)] as const;
+        const at = (u) => [a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u - 4 * rise * u * (1 - u)];
         ctx.lineWidth = 1;
         if (trace) {
           ctx.globalAlpha = 0.24 * (1 - Math.max(0, elapsed - f.ms) / 800);
@@ -301,7 +329,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       ctx.globalAlpha = 1;
       ctx.font = '500 12px system-ui';
       // The chosen point is labelled first. A label that would cover another one moves below its point, or stays away.
-      const taken: { x: number; y: number; width: number }[] = [];
+      const taken = [];
       const inOrder = [...nodes.entries()].sort((a, b) => Number(b[0] === selected) - Number(a[0] === selected));
       for (const [i, p] of inOrder) {
         ctx.fillStyle = accent;
@@ -310,7 +338,8 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
           const label = p.point.label + (p.point.value != null ? ' · ' + p.point.value : '');
           const width = ctx.measureText(label).width;
           const x = Math.max(4, Math.min(w - width - 4, p.x - width / 2)),
-            free = (top: number) => taken.every((t) => Math.abs(t.y - top) > 15 || x > t.x + t.width + 6 || x + width + 6 < t.x),
+            free = (top) =>
+              taken.every((t) => Math.abs(t.y - top) > 15 || x > t.x + t.width + 6 || x + width + 6 < t.x),
             above = Math.max(13, p.y - 10),
             y = free(above) ? above : p.y + 20;
           if (!free(y) || y > h - 3) continue;
@@ -319,13 +348,14 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
           ctx.fillText(label, x, y);
         }
       }
-      if (!media.matches && (flights.length || (autoplay && rate > 0 && nodes.length > 1))) schedule();
+      if (!media.matches && (flights.length || (autoplay && !stopped.current && rate > 0 && nodes.length > 1)))
+        schedule();
     }
     function say() {
       const p = nodes[selected]?.point;
       if (live.current) live.current.textContent = p ? p.label + (p.value != null ? ', ' + p.value : '') : '';
     }
-    function pick(e: PointerEvent) {
+    function pick(e) {
       const r = el.getBoundingClientRect();
       let best = 18;
       selected = -1;
@@ -339,7 +369,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       el.style.cursor = selected < 0 ? 'default' : 'pointer';
       schedule();
     }
-    function click(e: PointerEvent) {
+    function click(e) {
       pick(e);
       burst(selected);
     }
@@ -347,7 +377,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       selected = -1;
       schedule();
     }
-    function key(e: KeyboardEvent) {
+    function key(e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         burst(Math.max(0, selected));
@@ -415,24 +445,40 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
     textColor,
   ]);
   return (
-    <>
-    <canvas
-      ref={canvas}
-      className={
-        'block w-full min-w-0 touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ' +
-        className
-      }
+    <div
+      className={'cg-signal-map w-full min-w-0 ' + className}
       style={{ aspectRatio: projection === 'miller' ? '2 / 1' : '2.2 / 1', height, ...style }}
-      role={interactive ? 'application' : 'img'}
-      tabIndex={interactive ? 0 : undefined}
-      aria-label={
-        'World signal map. ' +
-        (interactive ? 'Use left and right arrows to choose a city, Enter to send. ' : '') +
-        points.map((p) => p.label).join(', ')
-      }
-    />
-    {interactive && <span ref={live} role="status" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }} />}
-    </>
+    >
+      <style>{STYLES}</style>
+      <canvas
+        ref={canvas}
+        className="block h-full w-full touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        role={interactive ? 'application' : 'img'}
+        tabIndex={interactive ? 0 : undefined}
+        aria-label={
+          'World signal map. ' +
+          (interactive ? 'Use left and right arrows to choose a city, Enter to send. ' : '') +
+          points.map((p) => p.label).join(', ')
+        }
+      />
+      {interactive && (
+        <span
+          ref={live}
+          role="status"
+          style={{
+            position: 'absolute',
+            width: 1,
+            height: 1,
+            overflow: 'hidden',
+            clipPath: 'inset(50%)',
+            whiteSpace: 'nowrap',
+          }}
+        />
+      )}
+      {showPause && autoplay && rate > 0 && points.length > 1 && (
+        <PauseButton held={held} onToggle={toggle} style={{ position: 'absolute', right: 8, bottom: 8 }} />
+      )}
+    </div>
   );
 });
 export default SignalMap;

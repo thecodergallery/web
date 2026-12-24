@@ -101,16 +101,33 @@ function Demo({ kind }) {
  * BentoFeatures — a features section laid out as a bento grid. Every card
  * carries a small live demo (search that types, a chart that grows, a
  * command palette, two cursors editing, an uptime bar) that plays while
- * you point at the card, or while it is on screen on touch devices. Sizes
+ * you point at the card, or by itself on touch devices. A button plays or stops them all. Sizes
  * itself to its own width. Dark or light theme. Zero dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 /** @param {Record<string, any>} props */
 export default function BentoFeatures({
   eyebrow = 'Features',
   title = 'Everything your team needs, nothing it doesn’t.',
   text = 'Fast where it counts and quiet everywhere else. Point at a card to see it work.',
-  columns = /** @type {number | 'auto'} */ ('auto'),
+  columns = 'auto',
   numbered = false,
   features = [
     {
@@ -132,22 +149,29 @@ export default function BentoFeatures({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
   const desktop = columns === 'auto' ? (features.length >= 6 ? 3 : undefined) : Math.max(1, Math.floor(columns) || 1);
   const rootRef = useRef(null);
   const [hovered, setHovered] = useState(-1);
-  const [touchOn, setTouchOn] = useState(false); // no hover on this device: play while on screen
+  const [touch, setTouch] = useState(false); // no pointer to hover with: the demos start by themselves
+  const [seen, setSeen] = useState(false);
+  const [choice, setChoice] = useState(null); // what the visitor asked for with the button
+  const playing = choice ?? touch;
+  const hasDemo = features.some((f) => typeof f.demo === 'string');
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !window.matchMedia('(hover: none)').matches) return;
-    const io = new IntersectionObserver(([e]) => setTouchOn(e.isIntersecting), { threshold: 0.2 });
+    if (!root) return;
+    setTouch(window.matchMedia('(hover: none)').matches);
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
     io.observe(root);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="bento-features"
       ref={rootRef}
       className={\`bento-features \${className}\`}
@@ -178,6 +202,9 @@ export default function BentoFeatures({
             {title}
           </h2>
           {text && <p className="bento-features__text">{text}</p>}
+          {showPause && hasDemo && (
+            <PauseButton held={!playing} onToggle={() => setChoice(!playing)} style={{ marginTop: 18 }} />
+          )}
         </header>
         <div data-bf-columns={desktop} style={{ '--bf-columns': desktop }} className="bento-features__grid">
           {features.map((f, i) => (
@@ -188,7 +215,7 @@ export default function BentoFeatures({
               data-wide={i === 0 || undefined}
               data-bf-span={f.span || undefined}
               style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } : undefined}
-              data-play={touchOn || hovered === i || undefined}
+              data-play={(playing && seen) || hovered === i || undefined}
               onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(i)}
               onPointerLeave={() => setHovered((h) => (h === i ? -1 : h))}
             >

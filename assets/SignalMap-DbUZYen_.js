@@ -1,5 +1,5 @@
-var e=`import { useEffect, useRef, useImperativeHandle, forwardRef, type CSSProperties } from 'react';
-import './SignalMap.css';
+var e=`import { useEffect, useRef, useImperativeHandle, useState, forwardRef, type CSSProperties } from 'react';
+
 export interface SignalPoint {
   id: string;
   label: string;
@@ -12,6 +12,8 @@ export interface SignalMapHandle {
   burst: (from: string) => void;
 }
 export interface SignalMapProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   points?: SignalPoint[];
   routes?: [string, string][];
   projection?: 'miller' | 'natural' | 'equirectangular';
@@ -39,6 +41,54 @@ export interface SignalMapProps {
   className?: string;
   style?: CSSProperties;
 }
+const STYLES = \`@layer base {
+  .cg-signal-map {
+    position: relative;
+  }
+}
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+\`;
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 const cities: SignalPoint[] = [
   { id: 'lon', label: 'London', lat: 51.51, lng: -0.13 },
   { id: 'nyc', label: 'New York', lat: 40.71, lng: -74.01 },
@@ -110,6 +160,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
     ripple = true,
     markers = true,
     autoplay = true,
+    showPause = true,
     interactive = true,
     accentColor,
     dotColor,
@@ -121,6 +172,15 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
 ) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<HTMLSpanElement>(null);
+  const [held, setHeld] = useState(false);
+  const stopped = useRef(false);
+  const wake = useRef(() => {});
+  // Stops the signals the map sends by itself. A city you choose still sends its own.
+  const toggle = () => {
+    stopped.current = !held;
+    setHeld(!held);
+    wake.current();
+  };
   const api = useRef<SignalMapHandle>({ send: () => {}, burst: () => {} });
   useImperativeHandle(ref, () => ({ send: (a, b) => api.current.send(a, b), burst: (a) => api.current.burst(a) }), []);
   useEffect(() => {
@@ -171,6 +231,11 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
         : nodes.map((_, i) => i).filter((i) => i !== a);
       for (let i = 0; i < 3 && ends.length; i++) send(a, ends.splice(Math.floor(Math.random() * ends.length), 1)[0]!);
     }
+    wake.current = () => {
+      if (stopped.current) flights = [];
+      next = 0;
+      schedule();
+    };
     api.current = { send: (a, b) => send(id(a), id(b)), burst: (a) => burst(id(a)) };
     function random(offset = 0) {
       if (routes) {
@@ -242,7 +307,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
         }
       }
       flights = [];
-      if (autoplay && rate > 0) {
+      if (autoplay && !stopped.current && rate > 0) {
         random(540);
         random(980);
       }
@@ -255,7 +320,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       ctx.clearRect(0, 0, w, h);
       ctx.drawImage(base, 0, 0, w, h);
       ctx.fillStyle = ctx.strokeStyle = accent;
-      if (autoplay && !media.matches && rate > 0 && now >= next) {
+      if (autoplay && !stopped.current && !media.matches && rate > 0 && now >= next) {
         random();
         next = now + 1000 / rate;
       }
@@ -319,7 +384,7 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
           ctx.fillText(label, x, y);
         }
       }
-      if (!media.matches && (flights.length || (autoplay && rate > 0 && nodes.length > 1))) schedule();
+      if (!media.matches && (flights.length || (autoplay && !stopped.current && rate > 0 && nodes.length > 1))) schedule();
     }
     function say() {
       const p = nodes[selected]?.point;
@@ -415,11 +480,11 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
     textColor,
   ]);
   return (
-    <>
+    <div className={'cg-signal-map w-full min-w-0 ' + className} style={{ aspectRatio: projection === 'miller' ? '2 / 1' : '2.2 / 1', height, ...style }}>
+      <style>{STYLES}</style>
     <canvas
       ref={canvas}
-      className={'cg-signal-map ' + className}
-      style={{ aspectRatio: projection === 'miller' ? '2 / 1' : '2.2 / 1', height, ...style }}
+      className="block h-full w-full touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
       role={interactive ? 'application' : 'img'}
       tabIndex={interactive ? 0 : undefined}
       aria-label={
@@ -429,7 +494,10 @@ const SignalMap = forwardRef<SignalMapHandle, SignalMapProps>(function SignalMap
       }
     />
     {interactive && <span ref={live} role="status" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }} />}
-    </>
+    {showPause && autoplay && rate > 0 && points.length > 1 && (
+      <PauseButton held={held} onToggle={toggle} style={{ position: 'absolute', right: 8, bottom: 8 }} />
+    )}
+    </div>
   );
 });
 export default SignalMap;

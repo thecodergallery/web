@@ -183,6 +183,9 @@ var e=`/*
   z-index: 40;
   height: 0;
 }
+.hotel-template .ht-bar {
+  display: none;
+}
 .hotel-template .ht-card {
   position: absolute;
   top: 18px;
@@ -1795,8 +1798,26 @@ var e=`/*
   .hotel-template .ht-ask {
     padding-top: clamp(24px, 7cqi, 64px);
   }
+  /* A slim bar carries the name and the tag, so the page scrolls under it and the tag never covers text. */
+  .hotel-template .ht-concierge {
+    height: 60px;
+    background: var(--mr-bg);
+    border-bottom: 1px solid var(--mr-line);
+  }
+  .hotel-template .ht-bar {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 calc(var(--mr-pad) + 60px) 0 var(--mr-pad);
+  }
+  .hotel-template .ht-hero__name {
+    display: none;
+  }
+  .hotel-template :is(section, header, footer) {
+    scroll-margin-top: 60px;
+  }
   .hotel-template .ht-card {
-    top: 12px;
+    top: 6px;
     width: auto;
     display: grid;
     justify-items: end;
@@ -1807,11 +1828,11 @@ var e=`/*
     display: grid;
     justify-items: center;
     align-content: start;
-    gap: 6px;
-    width: 46px;
-    height: 64px;
-    padding-top: 9px;
-    border-radius: 23px 23px 6px 6px;
+    gap: 1px;
+    width: 44px;
+    height: 48px;
+    padding-top: 6px;
+    border-radius: 22px 22px 6px 6px;
     background: var(--mr-ink);
     color: #f3eee5;
     box-shadow: 0 12px 24px -14px rgb(20 26 23 / 0.6);
@@ -1826,8 +1847,8 @@ var e=`/*
     transform: none;
   }
   .hotel-template .ht-card__hole {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     border: 1.5px solid currentColor;
   }
@@ -1850,7 +1871,8 @@ var e=`/*
     display: none;
   }
   .hotel-template .ht-hero__letterhead {
-    padding-right: calc(var(--mr-pad) + 64px);
+    min-height: 0;
+    padding-right: var(--mr-pad);
   }
 }
 @container (max-width: 720px) {
