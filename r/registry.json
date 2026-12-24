@@ -1810,6 +1810,92 @@
       ]
     },
     {
+      "name": "poll-card-glass",
+      "type": "registry:component",
+      "title": "Poll Card (Glass, JavaScript + CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.jsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.jsx"
+        },
+        {
+          "path": "registry/components/PollCard/PollCard.css",
+          "type": "registry:file",
+          "target": "@components/PollCard/PollCard.css"
+        }
+      ]
+    },
+    {
+      "name": "poll-card-glass-ts",
+      "type": "registry:component",
+      "title": "Poll Card (Glass, TypeScript + CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.tsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.tsx"
+        },
+        {
+          "path": "registry/components/PollCard/PollCard.css",
+          "type": "registry:file",
+          "target": "@components/PollCard/PollCard.css"
+        }
+      ]
+    },
+    {
+      "name": "poll-card-glass-tw",
+      "type": "registry:component",
+      "title": "Poll Card (Glass, JavaScript + Tailwind CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.jsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "poll-card-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Poll Card (Glass, TypeScript + Tailwind CSS)",
+      "description": "A one-question poll: pick an option with native radios, vote, and each row grows into a bar with its percentage and vote count written out and your choice marked.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/poll-card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/PollCard/PollCard.tsx",
+          "type": "registry:component",
+          "target": "@components/PollCard/PollCard.tsx"
+        }
+      ]
+    },
+    {
       "name": "drift-atlas",
       "type": "registry:component",
       "title": "Drift Atlas",
@@ -2138,6 +2224,92 @@
       "name": "onboarding-checklist-ts-tw",
       "type": "registry:component",
       "title": "Onboarding Checklist (TypeScript + Tailwind CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.tsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.tsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-glass",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (Glass, JavaScript + CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.jsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.jsx"
+        },
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.css",
+          "type": "registry:file",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.css"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-glass-ts",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (Glass, TypeScript + CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.tsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.tsx"
+        },
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.css",
+          "type": "registry:file",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.css"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-glass-tw",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (Glass, JavaScript + Tailwind CSS)",
+      "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/onboarding-checklist",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/OnboardingChecklist/OnboardingChecklist.jsx",
+          "type": "registry:component",
+          "target": "@components/OnboardingChecklist/OnboardingChecklist.jsx"
+        }
+      ]
+    },
+    {
+      "name": "onboarding-checklist-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Onboarding Checklist (Glass, TypeScript + Tailwind CSS)",
       "description": "A getting-started card: steps with native checkboxes that expand to a short how-to and an action, a segmented progress ring, a small finish burst and a dismiss button once everything is done.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/onboarding-checklist",
@@ -4562,6 +4734,92 @@
       ]
     },
     {
+      "name": "kanban-board-glass",
+      "type": "registry:component",
+      "title": "Kanban Board (Glass, JavaScript + CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.jsx"
+        },
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.css",
+          "type": "registry:file",
+          "target": "@components/KanbanBoard/KanbanBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board-glass-ts",
+      "type": "registry:component",
+      "title": "Kanban Board (Glass, TypeScript + CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.tsx"
+        },
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.css",
+          "type": "registry:file",
+          "target": "@components/KanbanBoard/KanbanBoard.css"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board-glass-tw",
+      "type": "registry:component",
+      "title": "Kanban Board (Glass, JavaScript + Tailwind CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.jsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.jsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Kanban Board (Glass, TypeScript + Tailwind CSS)",
+      "description": "Columns of paper cards you can drag with mouse, touch or pen, or pick up and move with the keyboard, with every move announced to screen readers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/kanban-board",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/KanbanBoard/KanbanBoard.tsx",
+          "type": "registry:component",
+          "target": "@components/KanbanBoard/KanbanBoard.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart-reveal",
       "type": "registry:component",
       "title": "Chart Reveal",
@@ -4734,6 +4992,92 @@
       ]
     },
     {
+      "name": "step-form-glass",
+      "type": "registry:component",
+      "title": "Step Form (Glass, JavaScript + CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.jsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.jsx"
+        },
+        {
+          "path": "registry/components/StepForm/StepForm.css",
+          "type": "registry:file",
+          "target": "@components/StepForm/StepForm.css"
+        }
+      ]
+    },
+    {
+      "name": "step-form-glass-ts",
+      "type": "registry:component",
+      "title": "Step Form (Glass, TypeScript + CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.tsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.tsx"
+        },
+        {
+          "path": "registry/components/StepForm/StepForm.css",
+          "type": "registry:file",
+          "target": "@components/StepForm/StepForm.css"
+        }
+      ]
+    },
+    {
+      "name": "step-form-glass-tw",
+      "type": "registry:component",
+      "title": "Step Form (Glass, JavaScript + Tailwind CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.jsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.jsx"
+        }
+      ]
+    },
+    {
+      "name": "step-form-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Step Form (Glass, TypeScript + Tailwind CSS)",
+      "description": "A multi-step form with a step list, per-step validation that focuses the first problem, values kept when you go back, and a review page before submit.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/step-form",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/StepForm/StepForm.tsx",
+          "type": "registry:component",
+          "target": "@components/StepForm/StepForm.tsx"
+        }
+      ]
+    },
+    {
       "name": "upload-dropzone",
       "type": "registry:component",
       "title": "Upload Dropzone",
@@ -4804,6 +5148,92 @@
       "name": "upload-dropzone-ts-tw",
       "type": "registry:component",
       "title": "Upload Dropzone (TypeScript + Tailwind CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.tsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-glass",
+      "type": "registry:component",
+      "title": "Upload Dropzone (Glass, JavaScript + CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.jsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.jsx"
+        },
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.css",
+          "type": "registry:file",
+          "target": "@components/UploadDropzone/UploadDropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-glass-ts",
+      "type": "registry:component",
+      "title": "Upload Dropzone (Glass, TypeScript + CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.tsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.tsx"
+        },
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.css",
+          "type": "registry:file",
+          "target": "@components/UploadDropzone/UploadDropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-glass-tw",
+      "type": "registry:component",
+      "title": "Upload Dropzone (Glass, JavaScript + Tailwind CSS)",
+      "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/upload-dropzone",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UploadDropzone/UploadDropzone.jsx",
+          "type": "registry:component",
+          "target": "@components/UploadDropzone/UploadDropzone.jsx"
+        }
+      ]
+    },
+    {
+      "name": "upload-dropzone-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Upload Dropzone (Glass, TypeScript + Tailwind CSS)",
       "description": "A keyboard-friendly drop area with image previews, per-file progress, cancel and retry, and clear errors for wrong type, size or count.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/upload-dropzone",
@@ -5078,6 +5508,92 @@
       ]
     },
     {
+      "name": "code-tabs-glass",
+      "type": "registry:component",
+      "title": "Code Tabs (Glass, JavaScript + CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.jsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.jsx"
+        },
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.css",
+          "type": "registry:file",
+          "target": "@components/CodeTabs/CodeTabs.css"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs-glass-ts",
+      "type": "registry:component",
+      "title": "Code Tabs (Glass, TypeScript + CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.tsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.tsx"
+        },
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.css",
+          "type": "registry:file",
+          "target": "@components/CodeTabs/CodeTabs.css"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs-glass-tw",
+      "type": "registry:component",
+      "title": "Code Tabs (Glass, JavaScript + Tailwind CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.jsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.jsx"
+        }
+      ]
+    },
+    {
+      "name": "code-tabs-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Code Tabs (Glass, TypeScript + Tailwind CSS)",
+      "description": "A tabbed code block for files or package managers, with built-in colouring, line numbers, highlighted lines and a copy button that still works when the clipboard does not.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/code-tabs",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CodeTabs/CodeTabs.tsx",
+          "type": "registry:component",
+          "target": "@components/CodeTabs/CodeTabs.tsx"
+        }
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:component",
       "title": "Carousel",
@@ -5148,6 +5664,92 @@
       "name": "carousel-ts-tw",
       "type": "registry:component",
       "title": "Carousel (TypeScript + Tailwind CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-glass",
+      "type": "registry:component",
+      "title": "Carousel (Glass, JavaScript + CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.jsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.jsx"
+        },
+        {
+          "path": "registry/components/Carousel/Carousel.css",
+          "type": "registry:file",
+          "target": "@components/Carousel/Carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-glass-ts",
+      "type": "registry:component",
+      "title": "Carousel (Glass, TypeScript + CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.tsx"
+        },
+        {
+          "path": "registry/components/Carousel/Carousel.css",
+          "type": "registry:file",
+          "target": "@components/Carousel/Carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel-glass-tw",
+      "type": "registry:component",
+      "title": "Carousel (Glass, JavaScript + Tailwind CSS)",
+      "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/carousel",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Carousel/Carousel.jsx",
+          "type": "registry:component",
+          "target": "@components/Carousel/Carousel.jsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Carousel (Glass, TypeScript + Tailwind CSS)",
       "description": "A swipeable image and content slider with keyboard navigation, autoplay and a slide counter.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/carousel",
@@ -6434,6 +7036,92 @@
       ]
     },
     {
+      "name": "testimonial-columns-glass",
+      "type": "registry:component",
+      "title": "Testimonial Columns (Glass, JavaScript + CSS)",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.jsx",
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.jsx"
+        },
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
+          "type": "registry:file",
+          "target": "@components/TestimonialColumns/TestimonialColumns.css"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns-glass-ts",
+      "type": "registry:component",
+      "title": "Testimonial Columns (Glass, TypeScript + CSS)",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.tsx",
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.tsx"
+        },
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.css",
+          "type": "registry:file",
+          "target": "@components/TestimonialColumns/TestimonialColumns.css"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns-glass-tw",
+      "type": "registry:component",
+      "title": "Testimonial Columns (Glass, JavaScript + Tailwind CSS)",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.jsx",
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.jsx"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-columns-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Testimonial Columns (Glass, TypeScript + Tailwind CSS)",
+      "description": "A featured quote with vinyl artwork and scrolling reviews. Pause each column independently.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/testimonial-columns",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TestimonialColumns/TestimonialColumns.tsx",
+          "type": "registry:component",
+          "target": "@components/TestimonialColumns/TestimonialColumns.tsx"
+        }
+      ]
+    },
+    {
       "name": "scroll-timeline",
       "type": "registry:component",
       "title": "Scroll Timeline",
@@ -7208,6 +7896,92 @@
       ]
     },
     {
+      "name": "feature-tabs-glass",
+      "type": "registry:component",
+      "title": "Feature Tabs (Glass, JavaScript + CSS)",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.jsx",
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.jsx"
+        },
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.css",
+          "type": "registry:file",
+          "target": "@components/FeatureTabs/FeatureTabs.css"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs-glass-ts",
+      "type": "registry:component",
+      "title": "Feature Tabs (Glass, TypeScript + CSS)",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.tsx",
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.tsx"
+        },
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.css",
+          "type": "registry:file",
+          "target": "@components/FeatureTabs/FeatureTabs.css"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs-glass-tw",
+      "type": "registry:component",
+      "title": "Feature Tabs (Glass, JavaScript + Tailwind CSS)",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.jsx",
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.jsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Feature Tabs (Glass, TypeScript + Tailwind CSS)",
+      "description": "Horizontal tabs with timed progress and animated previews for each feature.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/feature-tabs",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FeatureTabs/FeatureTabs.tsx",
+          "type": "registry:component",
+          "target": "@components/FeatureTabs/FeatureTabs.tsx"
+        }
+      ]
+    },
+    {
       "name": "comparison-table",
       "type": "registry:component",
       "title": "Comparison Table",
@@ -7278,6 +8052,92 @@
       "name": "comparison-table-ts-tw",
       "type": "registry:component",
       "title": "Comparison Table (TypeScript + Tailwind CSS)",
+      "description": "Compare products side by side or show only the features where they differ.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.tsx",
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-glass",
+      "type": "registry:component",
+      "title": "Comparison Table (Glass, JavaScript + CSS)",
+      "description": "Compare products side by side or show only the features where they differ.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.jsx",
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.jsx"
+        },
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.css",
+          "type": "registry:file",
+          "target": "@components/ComparisonTable/ComparisonTable.css"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-glass-ts",
+      "type": "registry:component",
+      "title": "Comparison Table (Glass, TypeScript + CSS)",
+      "description": "Compare products side by side or show only the features where they differ.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.tsx",
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.tsx"
+        },
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.css",
+          "type": "registry:file",
+          "target": "@components/ComparisonTable/ComparisonTable.css"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-glass-tw",
+      "type": "registry:component",
+      "title": "Comparison Table (Glass, JavaScript + Tailwind CSS)",
+      "description": "Compare products side by side or show only the features where they differ.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/comparison-table",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ComparisonTable/ComparisonTable.jsx",
+          "type": "registry:component",
+          "target": "@components/ComparisonTable/ComparisonTable.jsx"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Comparison Table (Glass, TypeScript + Tailwind CSS)",
       "description": "Compare products side by side or show only the features where they differ.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/comparison-table",
@@ -7380,6 +8240,92 @@
       ]
     },
     {
+      "name": "contact-section-glass",
+      "type": "registry:component",
+      "title": "Contact Section (Glass, JavaScript + CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.jsx",
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.jsx"
+        },
+        {
+          "path": "registry/components/ContactSection/ContactSection.css",
+          "type": "registry:file",
+          "target": "@components/ContactSection/ContactSection.css"
+        }
+      ]
+    },
+    {
+      "name": "contact-section-glass-ts",
+      "type": "registry:component",
+      "title": "Contact Section (Glass, TypeScript + CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.tsx",
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.tsx"
+        },
+        {
+          "path": "registry/components/ContactSection/ContactSection.css",
+          "type": "registry:file",
+          "target": "@components/ContactSection/ContactSection.css"
+        }
+      ]
+    },
+    {
+      "name": "contact-section-glass-tw",
+      "type": "registry:component",
+      "title": "Contact Section (Glass, JavaScript + Tailwind CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.jsx",
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.jsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-section-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Contact Section (Glass, TypeScript + Tailwind CSS)",
+      "description": "A contact section with floating labels, topic pills and a button that spins, then turns into a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/contact-section",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ContactSection/ContactSection.tsx",
+          "type": "registry:component",
+          "target": "@components/ContactSection/ContactSection.tsx"
+        }
+      ]
+    },
+    {
       "name": "team-grid",
       "type": "registry:component",
       "title": "Team Grid",
@@ -7450,6 +8396,92 @@
       "name": "team-grid-ts-tw",
       "type": "registry:component",
       "title": "Team Grid (TypeScript + Tailwind CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.tsx",
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-glass",
+      "type": "registry:component",
+      "title": "Team Grid (Glass, JavaScript + CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.jsx",
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.jsx"
+        },
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.css",
+          "type": "registry:file",
+          "target": "@components/TeamGrid/TeamGrid.css"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-glass-ts",
+      "type": "registry:component",
+      "title": "Team Grid (Glass, TypeScript + CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.tsx",
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.tsx"
+        },
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.css",
+          "type": "registry:file",
+          "target": "@components/TeamGrid/TeamGrid.css"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-glass-tw",
+      "type": "registry:component",
+      "title": "Team Grid (Glass, JavaScript + Tailwind CSS)",
+      "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/team-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/TeamGrid/TeamGrid.jsx",
+          "type": "registry:component",
+          "target": "@components/TeamGrid/TeamGrid.jsx"
+        }
+      ]
+    },
+    {
+      "name": "team-grid-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Team Grid (Glass, TypeScript + Tailwind CSS)",
       "description": "People cards with bold initials or portraits. Filter by team and the cards glide to their new places.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/team-grid",
@@ -7982,6 +9014,92 @@
       ]
     },
     {
+      "name": "blog-grid-glass",
+      "type": "registry:component",
+      "title": "Blog Grid (Glass, JavaScript + CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.jsx",
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.jsx"
+        },
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.css",
+          "type": "registry:file",
+          "target": "@components/BlogGrid/BlogGrid.css"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid-glass-ts",
+      "type": "registry:component",
+      "title": "Blog Grid (Glass, TypeScript + CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.tsx",
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.tsx"
+        },
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.css",
+          "type": "registry:file",
+          "target": "@components/BlogGrid/BlogGrid.css"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid-glass-tw",
+      "type": "registry:component",
+      "title": "Blog Grid (Glass, JavaScript + Tailwind CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.jsx",
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.jsx"
+        }
+      ]
+    },
+    {
+      "name": "blog-grid-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Blog Grid (Glass, TypeScript + Tailwind CSS)",
+      "description": "Your newest article as a large card and the rest in a grid, with category pills that filter in a staggered fade.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/blog-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BlogGrid/BlogGrid.tsx",
+          "type": "registry:component",
+          "target": "@components/BlogGrid/BlogGrid.tsx"
+        }
+      ]
+    },
+    {
       "name": "changelog",
       "type": "registry:component",
       "title": "Changelog",
@@ -8052,6 +9170,92 @@
       "name": "changelog-ts-tw",
       "type": "registry:component",
       "title": "Changelog (TypeScript + Tailwind CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.tsx",
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-glass",
+      "type": "registry:component",
+      "title": "Changelog (Glass, JavaScript + CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.jsx",
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.jsx"
+        },
+        {
+          "path": "registry/components/Changelog/Changelog.css",
+          "type": "registry:file",
+          "target": "@components/Changelog/Changelog.css"
+        }
+      ]
+    },
+    {
+      "name": "changelog-glass-ts",
+      "type": "registry:component",
+      "title": "Changelog (Glass, TypeScript + CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.tsx",
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.tsx"
+        },
+        {
+          "path": "registry/components/Changelog/Changelog.css",
+          "type": "registry:file",
+          "target": "@components/Changelog/Changelog.css"
+        }
+      ]
+    },
+    {
+      "name": "changelog-glass-tw",
+      "type": "registry:component",
+      "title": "Changelog (Glass, JavaScript + Tailwind CSS)",
+      "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/changelog",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Changelog/Changelog.jsx",
+          "type": "registry:component",
+          "target": "@components/Changelog/Changelog.jsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Changelog (Glass, TypeScript + Tailwind CSS)",
       "description": "Release notes marked New, Improved or Fixed, with filter pills and a sticky list of versions that follows along.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/changelog",
@@ -8326,6 +9530,92 @@
       ]
     },
     {
+      "name": "how-it-works-steps-glass",
+      "type": "registry:component",
+      "title": "How It Works Steps (Glass, JavaScript + CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.jsx",
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.jsx"
+        },
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
+          "type": "registry:file",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.css"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-steps-glass-ts",
+      "type": "registry:component",
+      "title": "How It Works Steps (Glass, TypeScript + CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.tsx",
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.tsx"
+        },
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.css",
+          "type": "registry:file",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.css"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-steps-glass-tw",
+      "type": "registry:component",
+      "title": "How It Works Steps (Glass, JavaScript + Tailwind CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.jsx",
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.jsx"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-steps-glass-ts-tw",
+      "type": "registry:component",
+      "title": "How It Works Steps (Glass, TypeScript + Tailwind CSS)",
+      "description": "Numbered steps in a row, joined by a line that draws itself as you scroll and ticks off each step it reaches.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/how-it-works-steps",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/HowItWorksSteps/HowItWorksSteps.tsx",
+          "type": "registry:component",
+          "target": "@components/HowItWorksSteps/HowItWorksSteps.tsx"
+        }
+      ]
+    },
+    {
       "name": "booking-widget",
       "type": "registry:component",
       "title": "Booking Widget",
@@ -8396,6 +9686,92 @@
       "name": "booking-widget-ts-tw",
       "type": "registry:component",
       "title": "Booking Widget (TypeScript + Tailwind CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.tsx",
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.tsx"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-glass",
+      "type": "registry:component",
+      "title": "Booking Widget (Glass, JavaScript + CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.jsx",
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.jsx"
+        },
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.css",
+          "type": "registry:file",
+          "target": "@components/BookingWidget/BookingWidget.css"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-glass-ts",
+      "type": "registry:component",
+      "title": "Booking Widget (Glass, TypeScript + CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.tsx",
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.tsx"
+        },
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.css",
+          "type": "registry:file",
+          "target": "@components/BookingWidget/BookingWidget.css"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-glass-tw",
+      "type": "registry:component",
+      "title": "Booking Widget (Glass, JavaScript + Tailwind CSS)",
+      "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/booking-widget",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BookingWidget/BookingWidget.jsx",
+          "type": "registry:component",
+          "target": "@components/BookingWidget/BookingWidget.jsx"
+        }
+      ]
+    },
+    {
+      "name": "booking-widget-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Booking Widget (Glass, TypeScript + Tailwind CSS)",
       "description": "An appointment section: pick a service, a day on the calendar and a free time, then a drawn tick confirms it.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/booking-widget",
@@ -8756,6 +10132,92 @@
       ]
     },
     {
+      "name": "cookie-banner-glass",
+      "type": "registry:component",
+      "title": "Cookie Banner (Glass, JavaScript + CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.jsx",
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.jsx"
+        },
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.css",
+          "type": "registry:file",
+          "target": "@components/CookieBanner/CookieBanner.css"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-glass-ts",
+      "type": "registry:component",
+      "title": "Cookie Banner (Glass, TypeScript + CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.tsx",
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.tsx"
+        },
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.css",
+          "type": "registry:file",
+          "target": "@components/CookieBanner/CookieBanner.css"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-glass-tw",
+      "type": "registry:component",
+      "title": "Cookie Banner (Glass, JavaScript + Tailwind CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.jsx",
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.jsx"
+        }
+      ]
+    },
+    {
+      "name": "cookie-banner-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Cookie Banner (Glass, TypeScript + Tailwind CSS)",
+      "description": "A consent bar that slides up with Accept, Reject and switches for each kind of cookie, and remembers the choice.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/cookie-banner",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CookieBanner/CookieBanner.tsx",
+          "type": "registry:component",
+          "target": "@components/CookieBanner/CookieBanner.tsx"
+        }
+      ]
+    },
+    {
       "name": "services-grid",
       "type": "registry:component",
       "title": "Services Grid",
@@ -8826,6 +10288,92 @@
       "name": "services-grid-ts-tw",
       "type": "registry:component",
       "title": "Services Grid (TypeScript + Tailwind CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.tsx",
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-glass",
+      "type": "registry:component",
+      "title": "Services Grid (Glass, JavaScript + CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.jsx",
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.jsx"
+        },
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.css",
+          "type": "registry:file",
+          "target": "@components/ServicesGrid/ServicesGrid.css"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-glass-ts",
+      "type": "registry:component",
+      "title": "Services Grid (Glass, TypeScript + CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.tsx",
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.tsx"
+        },
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.css",
+          "type": "registry:file",
+          "target": "@components/ServicesGrid/ServicesGrid.css"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-glass-tw",
+      "type": "registry:component",
+      "title": "Services Grid (Glass, JavaScript + Tailwind CSS)",
+      "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/services-grid",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ServicesGrid/ServicesGrid.jsx",
+          "type": "registry:component",
+          "target": "@components/ServicesGrid/ServicesGrid.jsx"
+        }
+      ]
+    },
+    {
+      "name": "services-grid-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Services Grid (Glass, TypeScript + Tailwind CSS)",
       "description": "Service cards with icons, what is included and a from price. A light follows the pointer and the arrow turns to face you.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/services-grid",
@@ -9084,6 +10632,92 @@
       "name": "announcement-bar-ts-tw",
       "type": "registry:component",
       "title": "Announcement Bar (TypeScript + Tailwind CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.tsx",
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-glass",
+      "type": "registry:component",
+      "title": "Announcement Bar (Glass, JavaScript + CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.jsx",
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.jsx"
+        },
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
+          "type": "registry:file",
+          "target": "@components/AnnouncementBar/AnnouncementBar.css"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-glass-ts",
+      "type": "registry:component",
+      "title": "Announcement Bar (Glass, TypeScript + CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.tsx",
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.tsx"
+        },
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.css",
+          "type": "registry:file",
+          "target": "@components/AnnouncementBar/AnnouncementBar.css"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-glass-tw",
+      "type": "registry:component",
+      "title": "Announcement Bar (Glass, JavaScript + Tailwind CSS)",
+      "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/announcement-bar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/AnnouncementBar/AnnouncementBar.jsx",
+          "type": "registry:component",
+          "target": "@components/AnnouncementBar/AnnouncementBar.jsx"
+        }
+      ]
+    },
+    {
+      "name": "announcement-bar-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Announcement Bar (Glass, TypeScript + Tailwind CSS)",
       "description": "A slim bar of messages that slide up in turn, with an optional live countdown and a close button that remembers.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/announcement-bar",
@@ -11502,6 +13136,92 @@
       "name": "card-ts-tw",
       "type": "registry:component",
       "title": "Card (TypeScript + Tailwind CSS)",
+      "description": "A surface that groups related content, with a header, sections and a tinted footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Card/Card.tsx",
+          "type": "registry:component",
+          "target": "@components/Card/Card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-glass",
+      "type": "registry:component",
+      "title": "Card (Glass, JavaScript + CSS)",
+      "description": "A surface that groups related content, with a header, sections and a tinted footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Card/Card.jsx",
+          "type": "registry:component",
+          "target": "@components/Card/Card.jsx"
+        },
+        {
+          "path": "registry/components/Card/Card.css",
+          "type": "registry:file",
+          "target": "@components/Card/Card.css"
+        }
+      ]
+    },
+    {
+      "name": "card-glass-ts",
+      "type": "registry:component",
+      "title": "Card (Glass, TypeScript + CSS)",
+      "description": "A surface that groups related content, with a header, sections and a tinted footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Card/Card.tsx",
+          "type": "registry:component",
+          "target": "@components/Card/Card.tsx"
+        },
+        {
+          "path": "registry/components/Card/Card.css",
+          "type": "registry:file",
+          "target": "@components/Card/Card.css"
+        }
+      ]
+    },
+    {
+      "name": "card-glass-tw",
+      "type": "registry:component",
+      "title": "Card (Glass, JavaScript + Tailwind CSS)",
+      "description": "A surface that groups related content, with a header, sections and a tinted footer.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/card",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Card/Card.jsx",
+          "type": "registry:component",
+          "target": "@components/Card/Card.jsx"
+        }
+      ]
+    },
+    {
+      "name": "card-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Card (Glass, TypeScript + Tailwind CSS)",
       "description": "A surface that groups related content, with a header, sections and a tinted footer.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/card",
