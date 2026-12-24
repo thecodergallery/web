@@ -12,4 +12,5 @@
   border: 1px solid var(--g-rim);
   background: var(--g-hover);
   color: var(--g-ink);
+  box-shadow: none !important;
 }
