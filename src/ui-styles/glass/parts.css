@@ -64,6 +64,16 @@
   backdrop-filter: var(--g-blur);
 }
 
+/* @part pane */
+/* Glass is never laid on glass: a card inside a pane is a flat tile. */
+[data-mech] [data-m~='pane'] [data-m~='slab'] {
+  border-radius: 14px;
+  background: var(--g-well);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* @part key */
 /* Key: a clear button that brightens. */
 [data-mech] [data-m~='key'],

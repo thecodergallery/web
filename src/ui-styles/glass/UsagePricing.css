@@ -17,3 +17,24 @@
 [data-mech] [data-m~='fader']::-webkit-slider-thumb {
   margin-top: -11px;
 }
+/* The plans: tiles with room around them, in one pane. */
+[data-mech] [data-m~='pane']:has([data-m~='slab']) {
+  padding: clamp(16px, 2.2cqi, 24px);
+}
+[data-mech] ul:has(> [data-m~='slab']) {
+  gap: 12px;
+  border: 0;
+}
+[data-mech] [data-m~='slab'] {
+  padding: 18px;
+}
+[data-mech] [data-m~='slab']::before {
+  display: none;
+}
+[data-mech] [data-m~='slab'][data-best] {
+  border-color: var(--g-a);
+  background: var(--g-fill);
+}
+[data-mech] [data-m~='slab'] [data-m~='cap'] {
+  padding: 2px 9px 2px 6px;
+}
