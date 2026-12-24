@@ -9,7 +9,7 @@ export interface GalleryImage {
   meta?: string;
   cta?: { label: string; href: string };
   category?: string;
-  /** Height divided by width, such as 1.25 for a tall picture. Used for the stand-in artwork and to hold space while images load. */
+  /** Height divided by width: 1.25 is a tall picture, 0.56 a wide 16:9 one. The photo is cropped to it. Leave it out to show the whole photo in its own shape. */
   ratio?: number;
   /** Background colour of the stand-in artwork. */
   color?: string | undefined;
@@ -47,6 +47,10 @@ export interface GalleryMasonryProps {
 }
 
 const PALETTE = ['#c9c9cc', '#c9c9cc', '#f4f4f5', '#a9a9b0', '#e4e4e2', '#8f8f98', '#2a2a2f'];
+
+/** The shape of a picture's frame. A photo without a ratio keeps its own shape; 4:3 holds its place while it loads. */
+const frameOf = (im: GalleryImage): CSSProperties | undefined => (im.src && !im.ratio ? undefined : { aspectRatio: \`1 / \${im.ratio ?? 1}\` });
+const photoOf = (im: GalleryImage): CSSProperties | undefined => (im.ratio ? undefined : { height: 'auto', aspectRatio: 'auto 4 / 3' });
 
 /** A flat stand-in artwork, so the gallery looks finished before you add photos. */
 function Art({ i, ratio, color }: { i: number; ratio: number; color?: string | undefined }) {
@@ -180,13 +184,14 @@ export default function GalleryMasonry({
           {shown.map(({ im, i }, k) => (
             <li key={i} className="gallery-masonry__item" style={{ '--gm-i': k } as CSSProperties}>
               <button data-m="slab" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="gallery-masonry__tile" aria-label={\`Open \${im.title}\`} onClick={() => setOpen(i)}>
-                <span className="gallery-masonry__frame" style={{ aspectRatio: \`1 / \${im.ratio ?? 1}\` }}>
-                  {im.src ? <img className="gallery-masonry__img" src={im.src} alt={im.alt ?? im.title} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
+                <span className="gallery-masonry__frame" style={frameOf(im)}>
+                  {im.src ? <img className="gallery-masonry__img" src={im.src} alt={im.alt ?? im.title} style={photoOf(im)} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
                 </span>
                 <span className="gallery-masonry__caption" style={{
                     ...(captions === 'always' && { opacity: 1, transform: 'none' }),
                     ...(captionStyle === 'plain' && {
-                      background: 'transparent', padding: 4, textShadow: '0 1px 5px #000',
+                      inset: 'auto 0 0', maxHeight: '100%', borderRadius: 0, padding: 'clamp(18px, 5cqi, 56px) clamp(10px, 2.4cqi, 16px) clamp(8px, 2cqi, 14px)',
+                      background: 'linear-gradient(transparent, rgba(0, 0, 0, 0.78) 60%)',
                     }),
                   }}>
                   <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="gallery-masonry__caption-title">{im.title}</span>
@@ -224,8 +229,8 @@ export default function GalleryMasonry({
       >
         {current && open !== null && (
           <div data-m="drop" className="gallery-masonry__view">
-            <div className="gallery-masonry__big" key={open} style={{ aspectRatio: \`1 / \${current.ratio ?? 1}\` }}>
-              {current.src ? <img className="gallery-masonry__img" src={current.src} alt={current.alt ?? current.title} /> : <Art i={open} ratio={current.ratio ?? 1} color={current.color} />}
+            <div className="gallery-masonry__big" key={open} style={frameOf(current)}>
+              {current.src ? <img className="gallery-masonry__img" src={current.src} alt={current.alt ?? current.title} style={current.ratio ? undefined : { height: 'auto', maxHeight: 'calc(100vh - 140px)', objectFit: 'contain' }} /> : <Art i={open} ratio={current.ratio ?? 1} color={current.color} />}
             </div>
             <div className="gallery-masonry__bar">
               <div>

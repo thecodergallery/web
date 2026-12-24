@@ -33,7 +33,7 @@ import WordmarkFooter from './WordmarkFooter';
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| wordSize | number \| string | auto | Pixels or a CSS size. Omit to fit the width. |
+| wordSize | number \| string | auto | Pixels or a CSS size. Omit to fit the width. A short word stops at a third of the width, so it does not fill the page. |
 | clip | boolean | true | Allow the bottom edge to crop the letters. |
 | word | string | 'Northwind' | The giant wordmark. Auto-fits by default. |
 | tagline | string | — | Line under the small wordmark at the top. |

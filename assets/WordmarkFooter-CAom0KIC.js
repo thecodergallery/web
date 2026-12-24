@@ -1,70 +1,12 @@
 var e=`import { useEffect, useRef, useState } from 'react';
-
-// Keys, drums, latches and the other moving parts.
-const mech = \`/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
-[data-mech='wordmark-footer'] {
-  --m-a: var(--wf-accent);
-  --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
-  --m-ground: var(--cg-bg, #0b0b0c);
-  --m-face: var(--cg-card, #232328);
-  --m-ink: var(--cg-card-fg, var(--cg-fg, #f4f4f5));
-  --m-rim: var(--cg-border, #3a3a41);
-  --m-edge: color-mix(in oklab, var(--m-face), #000 74%);
-  --m-well: color-mix(in oklab, var(--m-ground), #000 40%);
-  --m-snap: cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-[data-mech='wordmark-footer'][data-theme='light'] {
-  --m-ground: var(--cg-bg, #f0f0ef);
-  --m-face: var(--cg-card, #ffffff);
-  --m-ink: var(--cg-card-fg, var(--cg-fg, #101011));
-  --m-rim: var(--cg-border, #cfcfce);
-  --m-edge: color-mix(in oklab, var(--m-face), #000 30%);
-  --m-well: color-mix(in oklab, var(--m-ground), #000 7%);
-}
-[data-mech='wordmark-footer'] [data-wf-letter] {
-  transform-origin: bottom;
-  animation: m-stand 0.7s var(--m-snap) backwards;
-}
-[data-mech='wordmark-footer'] [data-wf-letter]:nth-child(2n) {
-  animation-delay: 0.08s;
-}
-[data-mech='wordmark-footer'] [data-wf-letter]:nth-child(3n) {
-  animation-delay: 0.16s;
-}
-@keyframes m-stand {
-  from {
-    transform: perspective(900px) rotateX(-88deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-mech='wordmark-footer'] [data-wf-letter] {
-    animation: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-mech] [data-m],
-  [data-mech] [data-m]::before,
-  [data-drum-wheel] {
-    animation: none !important;
-    transition: none !important;
-  }
-}\`;
-
-const STYLES = \`[data-wordmark-footer]{--wf-bg:var(--cg-bg, #0b0b0c);--wf-fg:var(--cg-fg, #f4f4f5);--wf-muted:var(--cg-muted, #a3a3ab);--wf-line:var(--cg-border, #2f2f35)}
-[data-wordmark-footer][data-theme=light]{--wf-bg:var(--cg-bg, #f0f0ef);--wf-fg:var(--cg-fg, #101011);--wf-muted:var(--cg-muted, #57575c);--wf-line:var(--cg-border, #d2d2d1)}
-@container (min-width:720px){[data-wf-top]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
-[data-wordmark-footer] a{color:inherit;text-decoration:none;transition:color .2s}
-[data-wordmark-footer] a:hover{color:var(--wf-accent)}
-[data-wordmark-footer] a:focus-visible{outline:2px solid var(--cg-focus,var(--wf-fg));outline-offset:3px;border-radius:3px}
-[data-wf-word]{font-size:calc((100cqi - 5cqi) / (var(--wf-n) * .58))}
-[data-wf-letter]{pointer-events:none;color:color-mix(in srgb,var(--wf-accent) var(--wf-t,0%),var(--wf-fg));transform:translateY(calc(var(--wf-up,0) * -1em));will-change:transform}\`;
+import './WordmarkFooter.css';
 
 /**
  * WordmarkFooter — a site footer that ends in your brand name, set as big
  * as the page is wide. Move the cursor across it and the letters lift away
  * from it, one by one, and settle back when you leave. Link columns, a
  * tagline and the small print sit above. Sizes itself to its own width.
- * Dark or light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
+ * Dark or light theme, flat colours. Zero dependencies.
  */
 
 /** @param {Record<string, any>} props */
@@ -124,11 +66,13 @@ export default function WordmarkFooter({
       if (wordSize !== undefined) {
         wrap.style.fontSize = typeof wordSize === 'number' ? wordSize + 'px' : wordSize;
       } else {
-        // set the word exactly as wide as the footer
+        // set the word as wide as the footer
         wrap.style.fontSize = '100px';
         const room = wrap.clientWidth;
         const ink = wrap.firstElementChild?.offsetWidth || 0;
-        if (ink > 0) wrap.style.fontSize = \`\${Math.floor((100 * room) / ink) - 0.5}px\`;
+        // a short word would grow as tall as the page, so it stops at a third of the width
+        if (ink > 0)
+          wrap.style.fontSize = \`\${Math.min(Math.floor((100 * room) / ink) - 0.5, Math.max(room * 0.34, 160))}px\`;
       }
       const r = wrap.getBoundingClientRect();
       size = r.height || 1;
@@ -208,8 +152,7 @@ export default function WordmarkFooter({
       id={id}
       data-mech="wordmark-footer"
       ref={rootRef}
-      data-wordmark-footer=""
-      className={\`overflow-hidden bg-[var(--wf-bg)] text-[color:var(--wf-fg)] [container-type:inline-size] \${className}\`}
+      className={\`wordmark-footer \${className}\`}
       data-theme={theme}
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -217,27 +160,22 @@ export default function WordmarkFooter({
         '--wf-n': letters.length,
       }}
     >
-      <style>{STYLES}</style>
-      <div className="mx-auto max-w-[var(--cg-section-max,1240px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] pt-[clamp(56px,8cqi,100px)]">
-        <div data-m="pane" data-wf-top className="grid gap-11">
-          {tagline && (
-            <p className="m-0 max-w-[22em] text-[clamp(1.25rem,2.2cqi,1.625rem)] font-medium leading-[1.35] tracking-[-0.015em] [text-wrap:balance]">
-              {tagline}
-            </p>
-          )}
-          <nav className="grid grid-cols-[repeat(auto-fit,minmax(110px,1fr))] gap-x-6 gap-y-8" aria-label="Footer">
+      <div className="wordmark-footer__inner">
+        <div data-m="pane" className="wordmark-footer__top">
+          {tagline && <p className="wordmark-footer__tagline">{tagline}</p>}
+          <nav className="wordmark-footer__cols" aria-label="Footer">
             {columns.map((c) => (
-              <div key={c.title}>
+              <div key={c.title} className="wordmark-footer__col">
                 <span
                   style={{
                     fontFamily:
                       'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
                   }}
-                  className="text-[13px] text-[color:var(--wf-muted)]"
+                  className="wordmark-footer__col-title"
                 >
                   {c.title}
                 </span>
-                <ul className="m-0 mt-4 grid list-none gap-2.5 p-0 text-[15px]">
+                <ul>
                   {c.links.map((l) => (
                     <li key={l.label}>
                       <a href={l.href || '#'}>{l.label}</a>
@@ -248,10 +186,10 @@ export default function WordmarkFooter({
             ))}
           </nav>
         </div>
-        <div className="mt-[clamp(44px,6cqi,72px)] flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[color:var(--wf-line)] pt-[22px] text-[13px] text-[color:var(--wf-muted)]">
+        <div className="wordmark-footer__bottom">
           {footNote && <span>{footNote}</span>}
           {legal.length > 0 && (
-            <span data-m="pill" className="flex gap-5">
+            <span data-m="pill" className="wordmark-footer__links">
               {legal.map((l) => (
                 <a key={l.label} href={l.href || '#'}>
                   {l.label}
@@ -268,20 +206,18 @@ export default function WordmarkFooter({
             'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
           ...(!clip && { lineHeight: 1.2, paddingBottom: '0.2em' }),
         }}
-        data-wf-word
-        className="mx-[clamp(12px,2.5cqi,36px)] mt-[clamp(12px,2cqi,28px)] touch-pan-y select-none whitespace-nowrap font-bold leading-[0.78] tracking-[-0.055em]"
+        className="wordmark-footer__word"
         aria-label={word}
         role="img"
       >
-        <span className="inline-flex pt-[0.14em]">
+        <span className="wordmark-footer__ink">
           {letters.map((c, i) => (
-            <span key={i} data-wf-letter className="inline-block" aria-hidden="true">
+            <span key={i} data-wf-letter aria-hidden="true">
               {c === ' ' ? '\xA0' : c}
             </span>
           ))}
         </span>
       </div>
-      <style>{mech}</style>
     </footer>
   );
 }

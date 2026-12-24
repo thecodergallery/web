@@ -1,4 +1,4 @@
-var e=`import { useEffect, useRef, useState } from 'react';
+var e=`import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 // Keys, drums, latches and the other moving parts.
 const mech = \`/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
@@ -109,6 +109,20 @@ const STYLES = \`[data-gallery-masonry]{--gm-bg:var(--cg-bg, #0b0b0c);--gm-fg:va
 @container (min-width:760px){[data-gm-grid]{column-count:var(--gm-desktop);column-gap:18px}[data-gm-item]{margin-bottom:18px}[data-gm-head]{flex-direction:row;align-items:flex-end;justify-content:space-between}[data-gm-filters]{justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){[data-gm-item],[data-gm-dialog][open],[data-gm-view]{animation:none}[data-gm-art],[data-gm-img],[data-gm-caption]{transition:none}}\`;
 
+export interface GalleryImage {
+  /** Image URL. Without one, a flat colour artwork stands in. */
+  src?: string;
+  alt?: string;
+  title: string;
+  meta?: string;
+  cta?: { label: string; href: string };
+  category?: string;
+  /** Height divided by width: 1.25 is a tall picture, 0.56 a wide 16:9 one. The photo is cropped to it. Leave it out to show the whole photo in its own shape. */
+  ratio?: number;
+  /** Background colour of the stand-in artwork. */
+  color?: string | undefined;
+}
+
 /**
  * GalleryMasonry — a portfolio or photo gallery section. Pictures of any
  * shape fall into a masonry grid, category pills filter them with a soft
@@ -116,11 +130,38 @@ const STYLES = \`[data-gallery-masonry]{--gm-bg:var(--cg-bg, #0b0b0c);--gm-fg:va
  * keyboard keys to move through them. Sizes itself to its own width. Dark or
  * light theme, flat colours. Tailwind CSS (v3 or v4). Zero dependencies.
  */
+export interface GalleryMasonryProps {
+  /** Small label above the heading. */
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** The pictures: { src?, alt?, title, category?, ratio?, color? }. */
+  columns?: { desktop?: number; mobile?: number };
+  ctaStyle?: 'link' | 'button';
+  captionStyle?: 'box' | 'plain';
+  captions?: 'hover' | 'always';
+  images?: GalleryImage[];
+  /** Shows category pills made from the pictures' categories. */
+  filters?: boolean;
+  /** Label of the pill that shows everything. */
+  allLabel?: string;
+  /** Colour theme. Both use flat colours. */
+  theme?: 'dark' | 'light';
+  /** Accent colour for the pills and focus rings. */
+  accent?: string;
+  /** Anchor for links such as #pricing. */
+  id?: string;
+  className?: string;
+}
 
 const PALETTE = ['#c9c9cc', '#c9c9cc', '#f4f4f5', '#a9a9b0', '#e4e4e2', '#8f8f98', '#2a2a2f'];
 
+/** The shape of a picture's frame. A photo without a ratio keeps its own shape; 4:3 holds its place while it loads. */
+const frameOf = (im: GalleryImage): CSSProperties | undefined => (im.src && !im.ratio ? undefined : { aspectRatio: \`1 / \${im.ratio ?? 1}\` });
+const photoOf = (im: GalleryImage): CSSProperties | undefined => (im.ratio ? undefined : { height: 'auto', aspectRatio: 'auto 4 / 3' });
+
 /** A flat stand-in artwork, so the gallery looks finished before you add photos. */
-function Art({ i, ratio, color }) {
+function Art({ i, ratio, color }: { i: number; ratio: number; color?: string | undefined }) {
   const w = 300;
   const h = Math.round(w * ratio);
   const bg = color || PALETTE[i % PALETTE.length];
@@ -134,11 +175,7 @@ function Art({ i, ratio, color }) {
       {kind === 0 && (
         <>
           <circle cx={w * 0.68} cy={h * 0.34} r={w * 0.17} fill={alt === bg ? ink : alt} />
-          <path
-            d={\`M0 \${h * 0.72} Q \${w * 0.3} \${h * 0.55} \${w * 0.55} \${h * 0.7} T \${w} \${h * 0.64} V \${h} H 0 Z\`}
-            fill={ink}
-            opacity="0.85"
-          />
+          <path d={\`M0 \${h * 0.72} Q \${w * 0.3} \${h * 0.55} \${w * 0.55} \${h * 0.7} T \${w} \${h * 0.64} V \${h} H 0 Z\`} fill={ink} opacity="0.85" />
         </>
       )}
       {kind === 1 &&
@@ -154,15 +191,7 @@ function Art({ i, ratio, color }) {
         ))}
       {kind === 2 &&
         Array.from({ length: 6 }, (_, k) => (
-          <rect
-            key={k}
-            x={0}
-            y={(h / 6) * k}
-            width={w}
-            height={h / 12}
-            fill={k % 2 ? alt : ink}
-            opacity={k % 2 ? 1 : 0.12}
-          />
+          <rect key={k} x={0} y={(h / 6) * k} width={w} height={h / 12} fill={k % 2 ? alt : ink} opacity={k % 2 ? 1 : 0.12} />
         ))}
       {kind === 2 && <circle cx={w / 2} cy={h / 2} r={w * 0.22} fill={bg} stroke={ink} strokeWidth="3" />}
       {kind === 3 &&
@@ -180,7 +209,6 @@ function Art({ i, ratio, color }) {
   );
 }
 
-/** @param {Record<string, any>} props */
 export default function GalleryMasonry({
   eyebrow = 'Our work',
   title = 'Spaces we have built.',
@@ -207,12 +235,12 @@ export default function GalleryMasonry({
   accent = '#FF5A1F',
   id,
   className = '',
-}) {
-  const [filter, setFilter] = useState(null);
-  const [open, setOpen] = useState(null);
-  const dialogRef = useRef(null);
+}: GalleryMasonryProps) {
+  const [filter, setFilter] = useState<string | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const cats = Array.from(new Set(images.map((im) => im.category).filter(Boolean)));
+  const cats = Array.from(new Set(images.map((im) => im.category).filter(Boolean))) as string[];
   const shown = images.map((im, i) => ({ im, i })).filter(({ im }) => !filter || im.category === filter);
   const pos = open === null ? -1 : shown.findIndex((s) => s.i === open);
 
@@ -232,65 +260,32 @@ export default function GalleryMasonry({
     };
   }, [open]);
 
-  const step = (by) => {
+  const step = (by: number) => {
     if (pos < 0 || !shown.length) return;
-    setOpen(shown[(pos + by + shown.length) % shown.length].i);
+    setOpen(shown[(pos + by + shown.length) % shown.length]!.i);
   };
 
   const current = open !== null ? images[open] : null;
 
   return (
-    <section
-      id={id}
-      data-mech="gallery-masonry"
+    <section id={id} data-mech="gallery-masonry"
       data-gallery-masonry=""
       className={\`[container-type:inline-size] bg-[var(--gm-bg)] text-[color:var(--gm-fg)] \${className}\`}
       data-theme={theme}
-      style={{
-        fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-        '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)),
-        '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)),
-        '--gm-accent': \`var(--cg-accent, \${accent})\`,
-      }}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--gm-mobile': Math.max(1, Math.floor(columns.mobile || 2)), '--gm-desktop': Math.max(1, Math.floor(columns.desktop || 3)), '--gm-accent': \`var(--cg-accent, \${accent})\` } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div
-        key={open}
-        className="[animation:gallery-masonry-fade_0.3s] motion-reduce:[animation:none] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]"
-      >
+      <div key={open} className="[animation:gallery-masonry-fade_0.3s] motion-reduce:[animation:none] max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <header data-gm-head="" className="flex flex-col gap-[24px] mb-[clamp(32px,5cqi,56px)]">
           <div className="flex flex-col items-start gap-[16px] max-w-[640px]">
-            {eyebrow && (
-              <span
-                style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                className="[font-size:13px] text-[color:var(--gm-muted)]"
-              >
-                {eyebrow}
-              </span>
-            )}
-            <h2
-              style={{
-                fontFamily:
-                  'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-              }}
-              className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]"
-            >
-              {title}
-            </h2>
-            {text && (
-              <p className="max-w-[30em] m-0 text-[color:var(--gm-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">
-                {text}
-              </p>
-            )}
+            {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--gm-muted)]">{eyebrow}</span>}
+            <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
+            {text && <p className="max-w-[30em] m-0 text-[color:var(--gm-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {filters && cats.length > 1 && (
             <div data-gm-filters="" className="flex flex-wrap gap-[8px]" role="group" aria-label="Filter pictures">
               {[null, ...cats].map((c) => (
-                <button
-                  data-m="key"
-                  style={{
-                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-                  }}
+                <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   key={c ?? 'all'}
                   type="button"
                   data-gm-filter=""
@@ -300,94 +295,47 @@ export default function GalleryMasonry({
                   onClick={() => setFilter(c)}
                 >
                   {c ?? allLabel}
-                  <span
-                    style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                    className="font-mono [font-size:13px] opacity-[0.9]"
-                  >
-                    {c ? images.filter((im) => im.category === c).length : images.length}
-                  </span>
+                  <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono [font-size:13px] opacity-[0.9]">{c ? images.filter((im) => im.category === c).length : images.length}</span>
                 </button>
               ))}
             </div>
           )}
         </header>
 
-        <ul
-          data-gm-grid=""
-          className="m-0 p-0 list-none [column-count:var(--gm-mobile)] [column-gap:14px]"
-          key={filter ?? 'all'}
-        >
+        <ul data-gm-grid="" className="m-0 p-0 list-none [column-count:var(--gm-mobile)] [column-gap:14px]" key={filter ?? 'all'}>
           {shown.map(({ im, i }, k) => (
-            <li key={i} data-gm-item="" className="mb-[14px] [break-inside:avoid]" style={{ '--gm-i': k }}>
-              <button
-                data-m="slab"
-                style={{
-                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-                }}
+            <li key={i} data-gm-item="" className="mb-[14px] [break-inside:avoid]" style={{ '--gm-i': k } as CSSProperties}>
+              <button data-m="slab" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                 type="button"
                 data-gm-tile=""
                 className="relative block w-full p-0 border-0 rounded-[16px] bg-[var(--gm-card)] text-[var(--cg-paper,#f4f4f5)] [font:inherit] text-left [cursor:zoom-in] overflow-hidden"
                 aria-label={\`Open \${im.title}\`}
                 onClick={() => setOpen(i)}
               >
-                <span className="block w-full overflow-hidden" style={{ aspectRatio: \`1 / \${im.ratio ?? 1}\` }}>
-                  {im.src ? (
-                    <img data-gm-img="" src={im.src} alt={im.alt ?? im.title} loading="lazy" />
-                  ) : (
-                    <Art i={i} ratio={im.ratio ?? 1} color={im.color} />
-                  )}
+                <span className="block w-full overflow-hidden" style={frameOf(im)}>
+                  {im.src ? <img data-gm-img="" src={im.src} alt={im.alt ?? im.title} style={photoOf(im)} loading="lazy" /> : <Art i={i} ratio={im.ratio ?? 1} color={im.color} />}
                 </span>
                 <span
-                  data-gm-caption=""
-                  style={{
+                  data-gm-caption="" style={{
                     ...(captions === 'always' && { opacity: 1, transform: 'none' }),
                     ...(captionStyle === 'plain' && {
-                      background: 'transparent',
-                      padding: 4,
-                      textShadow: '0 1px 5px #000',
+                      inset: 'auto 0 0', maxHeight: '100%', borderRadius: 0, padding: 'clamp(18px, 5cqi, 56px) clamp(10px, 2.4cqi, 16px) clamp(8px, 2cqi, 14px)',
+                      background: 'linear-gradient(transparent, rgba(0, 0, 0, 0.78) 60%)',
                     }),
                   }}
-                  className="absolute left-[10px] right-[10px] bottom-[10px] flex flex-col gap-[2px] p-[12px_14px] rounded-[10px] bg-[var(--cg-ink,#101011)] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
+                  className="absolute left-[clamp(6px,1.6cqi,10px)] right-[clamp(6px,1.6cqi,10px)] bottom-[clamp(6px,1.6cqi,10px)] box-border [max-height:calc(100%_-_12px)] overflow-hidden flex flex-col [&>*]:flex-none gap-[2px] p-[clamp(7px,2cqi,12px)_clamp(9px,2.4cqi,14px)] rounded-[10px] bg-[var(--cg-ink,#101011)] text-[color:var(--cg-paper,#f4f4f5)] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
-                  <span
-                    style={{
-                      fontFamily:
-                        'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-                    }}
-                    className="[font-size:15px] font-semibold"
-                  >
-                    {im.title}
-                  </span>
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:clamp(13px,2.4cqi,15px)] font-semibold">{im.title}</span>
                   {im.meta && <span>{im.meta}</span>}
-                  {im.category && (
-                    <span
-                      style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                      className="[color:rgba(244,244,245,0.6)] [font-size:13px] "
-                    >
-                      {im.category}
-                    </span>
-                  )}
+                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244,244,245,0.8)] [font-size:13px] ">{im.category}</span>}
                 </span>
               </button>
               {im.cta && (
-                <a
-                  href={im.cta.href}
-                  style={
-                    ctaStyle === 'button'
-                      ? {
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 10,
-                          marginTop: 10,
-                          border: '1px solid currentColor',
-                          borderRadius: 999,
-                          padding: '8px 16px',
-                          color: 'var(--gm-accent)',
-                          textDecoration: 'none',
-                        }
-                      : { display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }
-                  }
-                >
+                <a href={im.cta.href} style={ctaStyle === 'button' ? {
+                  display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: 10,
+                  border: '1px solid currentColor', borderRadius: 999, padding: '8px 16px',
+                  color: 'var(--gm-accent)', textDecoration: 'none',
+                } : { display: 'inline-block', paddingBlock: 8, color: 'inherit', textDecoration: 'underline' }}>
                   {im.cta.label}
                   {ctaStyle === 'button' && <span aria-hidden="true">→</span>}
                 </a>
@@ -413,27 +361,16 @@ export default function GalleryMasonry({
       >
         {current && open !== null && (
           <div data-m="drop" data-gm-view="" className="flex flex-col">
-            <div
-              className="w-full [max-height:calc(100vh_-_140px)] overflow-hidden"
-              style={{ aspectRatio: \`1 / \${current.ratio ?? 1}\` }}
-            >
+            <div className="w-full [max-height:calc(100vh_-_140px)] overflow-hidden" style={frameOf(current)}>
               {current.src ? (
-                <img data-gm-img="" src={current.src} alt={current.alt ?? current.title} />
+                <img data-gm-img="" src={current.src} alt={current.alt ?? current.title} style={current.ratio ? undefined : { height: 'auto', maxHeight: 'calc(100vh - 140px)', objectFit: 'contain' }} />
               ) : (
                 <Art i={open} ratio={current.ratio ?? 1} color={current.color} />
               )}
             </div>
             <div className="flex items-center justify-between gap-[16px] p-[16px_20px]">
               <div>
-                <p
-                  style={{
-                    fontFamily:
-                      'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-                  }}
-                  className="m-0 [font-size:17px] font-semibold"
-                >
-                  {current.title}
-                </p>
+                <p style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="m-0 [font-size:17px] font-semibold">{current.title}</p>
                 <p className="m-[2px_0_0] text-[color:var(--gm-muted)] [font-size:13px]">
                   {current.category && \`\${current.category} · \`}
                   {pos + 1} of {shown.length}
@@ -441,11 +378,7 @@ export default function GalleryMasonry({
                 </p>
               </div>
               <div className="flex gap-[8px]">
-                <button
-                  data-m="key"
-                  style={{
-                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-                  }}
+                <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   data-gm-nav=""
                   className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--gm-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s]"
@@ -454,11 +387,7 @@ export default function GalleryMasonry({
                 >
                   ←
                 </button>
-                <button
-                  data-m="key"
-                  style={{
-                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-                  }}
+                <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   data-gm-nav=""
                   className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--gm-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s]"
@@ -467,11 +396,7 @@ export default function GalleryMasonry({
                 >
                   →
                 </button>
-                <button
-                  data-m="key"
-                  style={{
-                    fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
-                  }}
+                <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   data-gm-nav=""
                   className="grid place-items-center w-[40px] h-[40px] [border:1px_solid_var(--gm-line)] rounded-full bg-transparent text-inherit cursor-pointer [transition:background_0.2s]"
@@ -485,8 +410,7 @@ export default function GalleryMasonry({
           </div>
         )}
       </dialog>
-      <style>{mech}</style>
-    </section>
+    <style>{mech}</style></section>
   );
 }
 `;export{e as default};

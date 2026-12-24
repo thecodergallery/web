@@ -24,8 +24,8 @@ import GalleryMasonry from './GalleryMasonry';
 <GalleryMasonry
   columns={{ desktop: 3, mobile: 2 }}
   images={[
-    { src: '/work/kitchen.jpg', title: 'Oak kitchen', meta: '2026', cta: {label: 'View project', href: '/work/oak'}, category: 'Kitchens', ratio: 1.3 },
-    { src: '/work/patio.jpg', title: 'Stone patio', category: 'Outdoor', ratio: 0.8 },
+    { src: '/work/kitchen.jpg', title: 'Oak kitchen', meta: '2026', cta: {label: 'View project', href: '/work/oak'}, category: 'Kitchens' },
+    { src: '/work/patio.jpg', title: 'Stone patio', category: 'Outdoor' },
   ]}
 />
 ```
@@ -35,7 +35,7 @@ import GalleryMasonry from './GalleryMasonry';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | ctaStyle | link \| button | 'link' | Use an accent outline pill with an arrow or the original underlined link. |
-| captionStyle | box \| plain | 'box' | Plain removes the caption background. |
+| captionStyle | box \| plain | 'box' | Plain drops the box: the text lies on a soft shade at the bottom of the picture. |
 | columns | { desktop?: number, mobile?: number } | { desktop: 3, mobile: 2 } | Desktop starts at 760px of container width. |
 | captions | hover \| always | 'hover' | Show captions on hover and focus or keep them visible. |
 | images[].meta | string | — | Secondary caption line. |
@@ -44,6 +44,7 @@ import GalleryMasonry from './GalleryMasonry';
 | title | string | — | The heading. |
 | text | string | — | The paragraph under the heading. |
 | images | GalleryImage[] | 10 artworks | { src?, alt?, title, category?, ratio?, color?, meta?, cta? }. Without src a flat artwork stands in. |
+| images[].ratio | number | photo's own shape | Height divided by width, NOT width by height: 1.25 is tall, 0.56 is a wide 16:9 photo. The photo is cropped to it. Leave it out to show the whole photo. |
 | filters | boolean | true | Category pills made from the pictures' categories. |
 | allLabel | string | 'All' | Label of the pill that shows everything. |
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |

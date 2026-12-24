@@ -84,11 +84,12 @@ export default function WordmarkFooter({
       if (wordSize !== undefined) {
         wrap.style.fontSize = typeof wordSize === 'number' ? wordSize + 'px' : wordSize;
       } else {
-        // set the word exactly as wide as the footer
+        // set the word as wide as the footer
         wrap.style.fontSize = '100px';
         const room = wrap.clientWidth;
         const ink = (wrap.firstElementChild as HTMLElement | null)?.offsetWidth || 0;
-        if (ink > 0) wrap.style.fontSize = \`\${Math.floor((100 * room) / ink) - 0.5}px\`;
+        // a short word would grow as tall as the page, so it stops at a third of the width
+        if (ink > 0) wrap.style.fontSize = \`\${Math.min(Math.floor((100 * room) / ink) - 0.5, Math.max(room * 0.34, 160))}px\`;
       }
       const r = wrap.getBoundingClientRect();
       size = r.height || 1;
