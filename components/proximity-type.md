@@ -14,7 +14,7 @@ npx shadcn@latest add https://codergallery.com/r/proximity-type.json
 npx shadcn@latest add https://codergallery.com/r/proximity-type-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: proximity-type-soft-ts-tw.
 
 ## Usage
 

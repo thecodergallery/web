@@ -4,6 +4,7 @@
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
 - Install any component with the shadcn CLI: `npx shadcn@latest add https://codergallery.com/r/<slug>.json`. Add -ts, -tw or -ts-tw after the slug for the other versions.
+- Most components come in three UI styles: Mechanical (default), Glass and Soft. Add -glass or -soft right after the slug, before the version: https://codergallery.com/r/<slug>-soft-ts-tw.json.
 - AI editors can search and install components through the free MCP server at https://mcp.codergallery.com/mcp.
 - No account is needed for the components, the MCP server or the lessons.
 
@@ -74,7 +75,7 @@ npx shadcn@latest add https://codergallery.com/r/product-configurator.json
 npx shadcn@latest add https://codergallery.com/r/product-configurator-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-configurator-soft-ts-tw.
 
 ### Usage
 
@@ -141,7 +142,7 @@ npx shadcn@latest add https://codergallery.com/r/podcast-player.json
 npx shadcn@latest add https://codergallery.com/r/podcast-player-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: podcast-player-soft-ts-tw.
 
 ### Usage
 
@@ -208,7 +209,7 @@ npx shadcn@latest add https://codergallery.com/r/careers-board.json
 npx shadcn@latest add https://codergallery.com/r/careers-board-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: careers-board-soft-ts-tw.
 
 ### Usage
 
@@ -261,7 +262,7 @@ npx shadcn@latest add https://codergallery.com/r/event-schedule.json
 npx shadcn@latest add https://codergallery.com/r/event-schedule-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: event-schedule-soft-ts-tw.
 
 ### Usage
 
@@ -320,7 +321,7 @@ npx shadcn@latest add https://codergallery.com/r/eclipse-404.json
 npx shadcn@latest add https://codergallery.com/r/eclipse-404-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: eclipse-404-soft-ts-tw.
 
 ### Usage
 
@@ -366,7 +367,7 @@ npx shadcn@latest add https://codergallery.com/r/video-testimonials.json
 npx shadcn@latest add https://codergallery.com/r/video-testimonials-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: video-testimonials-soft-ts-tw.
 
 ### Usage
 
@@ -421,7 +422,7 @@ npx shadcn@latest add https://codergallery.com/r/horizontal-showcase.json
 npx shadcn@latest add https://codergallery.com/r/horizontal-showcase-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: horizontal-showcase-soft-ts-tw.
 
 ### Usage
 
@@ -485,7 +486,7 @@ npx shadcn@latest add https://codergallery.com/r/globe-reach.json
 npx shadcn@latest add https://codergallery.com/r/globe-reach-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: globe-reach-soft-ts-tw.
 
 ### Usage
 
@@ -546,7 +547,7 @@ npx shadcn@latest add https://codergallery.com/r/ocean-404.json
 npx shadcn@latest add https://codergallery.com/r/ocean-404-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: ocean-404-soft-ts-tw.
 
 ### Usage
 
@@ -592,7 +593,7 @@ npx shadcn@latest add https://codergallery.com/r/status-board.json
 npx shadcn@latest add https://codergallery.com/r/status-board-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: status-board-soft-ts-tw.
 
 ### Usage
 
@@ -648,7 +649,7 @@ npx shadcn@latest add https://codergallery.com/r/usage-pricing.json
 npx shadcn@latest add https://codergallery.com/r/usage-pricing-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: usage-pricing-soft-ts-tw.
 
 ### Usage
 
@@ -709,7 +710,7 @@ npx shadcn@latest add https://codergallery.com/r/waitlist-hero.json
 npx shadcn@latest add https://codergallery.com/r/waitlist-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: waitlist-hero-soft-ts-tw.
 
 ### Usage
 
@@ -794,7 +795,7 @@ npx shadcn@latest add https://codergallery.com/r/grotto-404.json
 npx shadcn@latest add https://codergallery.com/r/grotto-404-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: grotto-404-soft-ts-tw.
 
 ### Usage
 
@@ -840,7 +841,7 @@ npx shadcn@latest add https://codergallery.com/r/prompt-hero.json
 npx shadcn@latest add https://codergallery.com/r/prompt-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: prompt-hero-soft-ts-tw.
 
 ### Usage
 
@@ -898,7 +899,7 @@ npx shadcn@latest add https://codergallery.com/r/directory-404.json
 npx shadcn@latest add https://codergallery.com/r/directory-404-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: directory-404-soft-ts-tw.
 
 ### Usage
 
@@ -946,7 +947,7 @@ npx shadcn@latest add https://codergallery.com/r/event-horizon-404.json
 npx shadcn@latest add https://codergallery.com/r/event-horizon-404-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: event-horizon-404-soft-ts-tw.
 
 ### Usage
 
@@ -992,7 +993,7 @@ npx shadcn@latest add https://codergallery.com/r/terminal-hero.json
 npx shadcn@latest add https://codergallery.com/r/terminal-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: terminal-hero-soft-ts-tw.
 
 ### Usage
 
@@ -1049,7 +1050,7 @@ npx shadcn@latest add https://codergallery.com/r/departure-board-hero.json
 npx shadcn@latest add https://codergallery.com/r/departure-board-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: departure-board-hero-soft-ts-tw.
 
 ### Usage
 
@@ -1101,7 +1102,7 @@ npx shadcn@latest add https://codergallery.com/r/glyph-hero.json
 npx shadcn@latest add https://codergallery.com/r/glyph-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: glyph-hero-soft-ts-tw.
 
 ### Usage
 
@@ -1153,7 +1154,7 @@ npx shadcn@latest add https://codergallery.com/r/product-reveal-hero.json
 npx shadcn@latest add https://codergallery.com/r/product-reveal-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-reveal-hero-soft-ts-tw.
 
 ### Usage
 
@@ -1202,7 +1203,7 @@ npx shadcn@latest add https://codergallery.com/r/contour-cta.json
 npx shadcn@latest add https://codergallery.com/r/contour-cta-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: contour-cta-soft-ts-tw.
 
 ### Usage
 
@@ -1248,7 +1249,7 @@ npx shadcn@latest add https://codergallery.com/r/keycap-cta.json
 npx shadcn@latest add https://codergallery.com/r/keycap-cta-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: keycap-cta-soft-ts-tw.
 
 ### Usage
 
@@ -1293,7 +1294,7 @@ npx shadcn@latest add https://codergallery.com/r/orbit-hero.json
 npx shadcn@latest add https://codergallery.com/r/orbit-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: orbit-hero-soft-ts-tw.
 
 ### Usage
 
@@ -1343,7 +1344,7 @@ npx shadcn@latest add https://codergallery.com/r/bento-features.json
 npx shadcn@latest add https://codergallery.com/r/bento-features-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: bento-features-soft-ts-tw.
 
 ### Usage
 
@@ -1397,7 +1398,7 @@ npx shadcn@latest add https://codergallery.com/r/odometer-pricing.json
 npx shadcn@latest add https://codergallery.com/r/odometer-pricing-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: odometer-pricing-soft-ts-tw.
 
 ### Usage
 
@@ -1447,7 +1448,7 @@ npx shadcn@latest add https://codergallery.com/r/testimonial-columns.json
 npx shadcn@latest add https://codergallery.com/r/testimonial-columns-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: testimonial-columns-soft-ts-tw.
 
 ### Usage
 
@@ -1496,7 +1497,7 @@ npx shadcn@latest add https://codergallery.com/r/scroll-timeline.json
 npx shadcn@latest add https://codergallery.com/r/scroll-timeline-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: scroll-timeline-soft-ts-tw.
 
 ### Usage
 
@@ -1542,7 +1543,7 @@ npx shadcn@latest add https://codergallery.com/r/faq-stack.json
 npx shadcn@latest add https://codergallery.com/r/faq-stack-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: faq-stack-soft-ts-tw.
 
 ### Usage
 
@@ -1593,7 +1594,7 @@ npx shadcn@latest add https://codergallery.com/r/morphing-navbar.json
 npx shadcn@latest add https://codergallery.com/r/morphing-navbar-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: morphing-navbar-soft-ts-tw.
 
 ### Usage
 
@@ -1647,7 +1648,7 @@ npx shadcn@latest add https://codergallery.com/r/wordmark-footer.json
 npx shadcn@latest add https://codergallery.com/r/wordmark-footer-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: wordmark-footer-soft-ts-tw.
 
 ### Usage
 
@@ -1696,7 +1697,7 @@ npx shadcn@latest add https://codergallery.com/r/logo-marquee.json
 npx shadcn@latest add https://codergallery.com/r/logo-marquee-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: logo-marquee-soft-ts-tw.
 
 ### Usage
 
@@ -1742,7 +1743,7 @@ npx shadcn@latest add https://codergallery.com/r/stats-band.json
 npx shadcn@latest add https://codergallery.com/r/stats-band-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: stats-band-soft-ts-tw.
 
 ### Usage
 
@@ -1790,7 +1791,7 @@ npx shadcn@latest add https://codergallery.com/r/feature-tabs.json
 npx shadcn@latest add https://codergallery.com/r/feature-tabs-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: feature-tabs-soft-ts-tw.
 
 ### Usage
 
@@ -1839,7 +1840,7 @@ npx shadcn@latest add https://codergallery.com/r/comparison-table.json
 npx shadcn@latest add https://codergallery.com/r/comparison-table-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: comparison-table-soft-ts-tw.
 
 ### Usage
 
@@ -1889,7 +1890,7 @@ npx shadcn@latest add https://codergallery.com/r/contact-section.json
 npx shadcn@latest add https://codergallery.com/r/contact-section-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: contact-section-soft-ts-tw.
 
 ### Usage
 
@@ -1941,7 +1942,7 @@ npx shadcn@latest add https://codergallery.com/r/team-grid.json
 npx shadcn@latest add https://codergallery.com/r/team-grid-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: team-grid-soft-ts-tw.
 
 ### Usage
 
@@ -1990,7 +1991,7 @@ npx shadcn@latest add https://codergallery.com/r/case-study-showcase.json
 npx shadcn@latest add https://codergallery.com/r/case-study-showcase-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: case-study-showcase-soft-ts-tw.
 
 ### Usage
 
@@ -2046,7 +2047,7 @@ npx shadcn@latest add https://codergallery.com/r/before-after-slider.json
 npx shadcn@latest add https://codergallery.com/r/before-after-slider-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: before-after-slider-soft-ts-tw.
 
 ### Usage
 
@@ -2096,7 +2097,7 @@ npx shadcn@latest add https://codergallery.com/r/integrations-grid.json
 npx shadcn@latest add https://codergallery.com/r/integrations-grid-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: integrations-grid-soft-ts-tw.
 
 ### Usage
 
@@ -2148,7 +2149,7 @@ npx shadcn@latest add https://codergallery.com/r/newsletter-signup.json
 npx shadcn@latest add https://codergallery.com/r/newsletter-signup-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: newsletter-signup-soft-ts-tw.
 
 ### Usage
 
@@ -2200,7 +2201,7 @@ npx shadcn@latest add https://codergallery.com/r/blog-grid.json
 npx shadcn@latest add https://codergallery.com/r/blog-grid-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: blog-grid-soft-ts-tw.
 
 ### Usage
 
@@ -2250,7 +2251,7 @@ npx shadcn@latest add https://codergallery.com/r/changelog.json
 npx shadcn@latest add https://codergallery.com/r/changelog-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: changelog-soft-ts-tw.
 
 ### Usage
 
@@ -2304,7 +2305,7 @@ npx shadcn@latest add https://codergallery.com/r/sign-in-panel.json
 npx shadcn@latest add https://codergallery.com/r/sign-in-panel-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: sign-in-panel-soft-ts-tw.
 
 ### Usage
 
@@ -2359,7 +2360,7 @@ npx shadcn@latest add https://codergallery.com/r/how-it-works-steps.json
 npx shadcn@latest add https://codergallery.com/r/how-it-works-steps-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: how-it-works-steps-soft-ts-tw.
 
 ### Usage
 
@@ -2408,7 +2409,7 @@ npx shadcn@latest add https://codergallery.com/r/booking-widget.json
 npx shadcn@latest add https://codergallery.com/r/booking-widget-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: booking-widget-soft-ts-tw.
 
 ### Usage
 
@@ -2475,7 +2476,7 @@ npx shadcn@latest add https://codergallery.com/r/restaurant-menu.json
 npx shadcn@latest add https://codergallery.com/r/restaurant-menu-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: restaurant-menu-soft-ts-tw.
 
 ### Usage
 
@@ -2530,7 +2531,7 @@ npx shadcn@latest add https://codergallery.com/r/gallery-masonry.json
 npx shadcn@latest add https://codergallery.com/r/gallery-masonry-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: gallery-masonry-soft-ts-tw.
 
 ### Usage
 
@@ -2584,7 +2585,7 @@ npx shadcn@latest add https://codergallery.com/r/not-found-page.json
 npx shadcn@latest add https://codergallery.com/r/not-found-page-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: not-found-page-soft-ts-tw.
 
 ### Usage
 
@@ -2642,7 +2643,7 @@ npx shadcn@latest add https://codergallery.com/r/cookie-banner.json
 npx shadcn@latest add https://codergallery.com/r/cookie-banner-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: cookie-banner-soft-ts-tw.
 
 ### Usage
 
@@ -2698,7 +2699,7 @@ npx shadcn@latest add https://codergallery.com/r/services-grid.json
 npx shadcn@latest add https://codergallery.com/r/services-grid-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: services-grid-soft-ts-tw.
 
 ### Usage
 
@@ -2749,7 +2750,7 @@ npx shadcn@latest add https://codergallery.com/r/locations-hours.json
 npx shadcn@latest add https://codergallery.com/r/locations-hours-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: locations-hours-soft-ts-tw.
 
 ### Usage
 
@@ -2805,7 +2806,7 @@ npx shadcn@latest add https://codergallery.com/r/video-hero.json
 npx shadcn@latest add https://codergallery.com/r/video-hero-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: video-hero-soft-ts-tw.
 
 ### Usage
 
@@ -2870,7 +2871,7 @@ npx shadcn@latest add https://codergallery.com/r/announcement-bar.json
 npx shadcn@latest add https://codergallery.com/r/announcement-bar-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: announcement-bar-soft-ts-tw.
 
 ### Usage
 
@@ -3461,7 +3462,7 @@ npx shadcn@latest add https://codergallery.com/r/light-rays.json
 npx shadcn@latest add https://codergallery.com/r/light-rays-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: light-rays-soft-ts-tw.
 
 ### Usage
 
@@ -3511,7 +3512,7 @@ npx shadcn@latest add https://codergallery.com/r/flow-field.json
 npx shadcn@latest add https://codergallery.com/r/flow-field-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: flow-field-soft-ts-tw.
 
 ### Usage
 
@@ -3694,7 +3695,7 @@ npx shadcn@latest add https://codergallery.com/r/grid-beams.json
 npx shadcn@latest add https://codergallery.com/r/grid-beams-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: grid-beams-soft-ts-tw.
 
 ### Usage
 
@@ -3937,7 +3938,7 @@ npx shadcn@latest add https://codergallery.com/r/mask-reveal-text.json
 npx shadcn@latest add https://codergallery.com/r/mask-reveal-text-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: mask-reveal-text-soft-ts-tw.
 
 ### Usage
 
@@ -3984,7 +3985,7 @@ npx shadcn@latest add https://codergallery.com/r/proximity-type.json
 npx shadcn@latest add https://codergallery.com/r/proximity-type-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: proximity-type-soft-ts-tw.
 
 ### Usage
 
@@ -4076,7 +4077,7 @@ npx shadcn@latest add https://codergallery.com/r/shiny-text.json
 npx shadcn@latest add https://codergallery.com/r/shiny-text-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: shiny-text-soft-ts-tw.
 
 ### Usage
 
@@ -4202,7 +4203,7 @@ npx shadcn@latest add https://codergallery.com/r/number-ticker.json
 npx shadcn@latest add https://codergallery.com/r/number-ticker-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: number-ticker-soft-ts-tw.
 
 ### Usage
 
@@ -4250,7 +4251,7 @@ npx shadcn@latest add https://codergallery.com/r/typewriter.json
 npx shadcn@latest add https://codergallery.com/r/typewriter-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: typewriter-soft-ts-tw.
 
 ### Usage
 
@@ -4296,7 +4297,7 @@ npx shadcn@latest add https://codergallery.com/r/split-flap.json
 npx shadcn@latest add https://codergallery.com/r/split-flap-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: split-flap-soft-ts-tw.
 
 ### Usage
 
@@ -4402,7 +4403,7 @@ npx shadcn@latest add https://codergallery.com/r/relay-board.json
 npx shadcn@latest add https://codergallery.com/r/relay-board-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: relay-board-soft-ts-tw.
 
 ### Usage
 
@@ -4446,7 +4447,7 @@ npx shadcn@latest add https://codergallery.com/r/patch-bay.json
 npx shadcn@latest add https://codergallery.com/r/patch-bay-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: patch-bay-soft-ts-tw.
 
 ### Usage
 
@@ -4491,7 +4492,7 @@ npx shadcn@latest add https://codergallery.com/r/crew-dispatch.json
 npx shadcn@latest add https://codergallery.com/r/crew-dispatch-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: crew-dispatch-soft-ts-tw.
 
 ### Usage
 
@@ -4536,7 +4537,7 @@ npx shadcn@latest add https://codergallery.com/r/model-dial.json
 npx shadcn@latest add https://codergallery.com/r/model-dial-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: model-dial-soft-ts-tw.
 
 ### Usage
 
@@ -4581,7 +4582,7 @@ npx shadcn@latest add https://codergallery.com/r/typing-deck.json
 npx shadcn@latest add https://codergallery.com/r/typing-deck-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: typing-deck-soft-ts-tw.
 
 ### Usage
 
@@ -4628,7 +4629,7 @@ npx shadcn@latest add https://codergallery.com/r/quiz-deck.json
 npx shadcn@latest add https://codergallery.com/r/quiz-deck-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: quiz-deck-soft-ts-tw.
 
 ### Usage
 
@@ -4670,7 +4671,7 @@ npx shadcn@latest add https://codergallery.com/r/flip-dot-weather.json
 npx shadcn@latest add https://codergallery.com/r/flip-dot-weather-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: flip-dot-weather-soft-ts-tw.
 
 ### Usage
 
@@ -4715,7 +4716,7 @@ npx shadcn@latest add https://codergallery.com/r/strip-recorder.json
 npx shadcn@latest add https://codergallery.com/r/strip-recorder-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: strip-recorder-soft-ts-tw.
 
 ### Usage
 
@@ -4764,7 +4765,7 @@ npx shadcn@latest add https://codergallery.com/r/piston-bars.json
 npx shadcn@latest add https://codergallery.com/r/piston-bars-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: piston-bars-soft-ts-tw.
 
 ### Usage
 
@@ -4809,7 +4810,7 @@ npx shadcn@latest add https://codergallery.com/r/tick-dial.json
 npx shadcn@latest add https://codergallery.com/r/tick-dial-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: tick-dial-soft-ts-tw.
 
 ### Usage
 
@@ -4854,7 +4855,7 @@ npx shadcn@latest add https://codergallery.com/r/day-keys.json
 npx shadcn@latest add https://codergallery.com/r/day-keys-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: day-keys-soft-ts-tw.
 
 ### Usage
 
@@ -4899,7 +4900,7 @@ npx shadcn@latest add https://codergallery.com/r/command-palette.json
 npx shadcn@latest add https://codergallery.com/r/command-palette-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: command-palette-soft-ts-tw.
 
 ### Usage
 
@@ -4960,7 +4961,7 @@ npx shadcn@latest add https://codergallery.com/r/orbit-prints.json
 npx shadcn@latest add https://codergallery.com/r/orbit-prints-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: orbit-prints-soft-ts-tw.
 
 ### Usage
 
@@ -5006,7 +5007,7 @@ npx shadcn@latest add https://codergallery.com/r/sidebar.json
 npx shadcn@latest add https://codergallery.com/r/sidebar-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: sidebar-soft-ts-tw.
 
 ### Usage
 
@@ -5122,7 +5123,7 @@ npx shadcn@latest add https://codergallery.com/r/morphing-dock.json
 npx shadcn@latest add https://codergallery.com/r/morphing-dock-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: morphing-dock-soft-ts-tw.
 
 ### Usage
 
@@ -5161,7 +5162,7 @@ npx shadcn@latest add https://codergallery.com/r/pinboard-editions.json
 npx shadcn@latest add https://codergallery.com/r/pinboard-editions-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: pinboard-editions-soft-ts-tw.
 
 ### Usage
 
@@ -5208,7 +5209,7 @@ npx shadcn@latest add https://codergallery.com/r/lens-bars.json
 npx shadcn@latest add https://codergallery.com/r/lens-bars-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: lens-bars-soft-ts-tw.
 
 ### Usage
 
@@ -5249,7 +5250,7 @@ npx shadcn@latest add https://codergallery.com/r/morphing-modal-cards.json
 npx shadcn@latest add https://codergallery.com/r/morphing-modal-cards-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: morphing-modal-cards-soft-ts-tw.
 
 ### Usage
 
@@ -5286,7 +5287,7 @@ npx shadcn@latest add https://codergallery.com/r/poll-card.json
 npx shadcn@latest add https://codergallery.com/r/poll-card-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: poll-card-soft-ts-tw.
 
 ### Usage
 
@@ -5351,7 +5352,7 @@ npx shadcn@latest add https://codergallery.com/r/drift-atlas.json
 npx shadcn@latest add https://codergallery.com/r/drift-atlas-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: drift-atlas-soft-ts-tw.
 
 ### Usage
 
@@ -5397,7 +5398,7 @@ npx shadcn@latest add https://codergallery.com/r/product-tour.json
 npx shadcn@latest add https://codergallery.com/r/product-tour-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-tour-soft-ts-tw.
 
 ### Usage
 
@@ -5457,7 +5458,7 @@ npx shadcn@latest add https://codergallery.com/r/code-diff.json
 npx shadcn@latest add https://codergallery.com/r/code-diff-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: code-diff-soft-ts-tw.
 
 ### Usage
 
@@ -5512,7 +5513,7 @@ npx shadcn@latest add https://codergallery.com/r/onboarding-checklist.json
 npx shadcn@latest add https://codergallery.com/r/onboarding-checklist-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: onboarding-checklist-soft-ts-tw.
 
 ### Usage
 
@@ -5584,7 +5585,7 @@ npx shadcn@latest add https://codergallery.com/r/passage-gallery.json
 npx shadcn@latest add https://codergallery.com/r/passage-gallery-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: passage-gallery-soft-ts-tw.
 
 ### Usage
 
@@ -5630,7 +5631,7 @@ npx shadcn@latest add https://codergallery.com/r/drum-strip.json
 npx shadcn@latest add https://codergallery.com/r/drum-strip-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: drum-strip-soft-ts-tw.
 
 ### Usage
 
@@ -5676,7 +5677,7 @@ npx shadcn@latest add https://codergallery.com/r/kanban-board.json
 npx shadcn@latest add https://codergallery.com/r/kanban-board-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: kanban-board-soft-ts-tw.
 
 ### Usage
 
@@ -5734,7 +5735,7 @@ npx shadcn@latest add https://codergallery.com/r/chart-reveal.json
 npx shadcn@latest add https://codergallery.com/r/chart-reveal-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: chart-reveal-soft-ts-tw.
 
 ### Usage
 
@@ -5789,7 +5790,7 @@ npx shadcn@latest add https://codergallery.com/r/step-form.json
 npx shadcn@latest add https://codergallery.com/r/step-form-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: step-form-soft-ts-tw.
 
 ### Usage
 
@@ -5854,7 +5855,7 @@ npx shadcn@latest add https://codergallery.com/r/upload-dropzone.json
 npx shadcn@latest add https://codergallery.com/r/upload-dropzone-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: upload-dropzone-soft-ts-tw.
 
 ### Usage
 
@@ -5916,7 +5917,7 @@ npx shadcn@latest add https://codergallery.com/r/toast-stack.json
 npx shadcn@latest add https://codergallery.com/r/toast-stack-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: toast-stack-soft-ts-tw.
 
 ### Usage
 
@@ -5979,7 +5980,7 @@ npx shadcn@latest add https://codergallery.com/r/code-tabs.json
 npx shadcn@latest add https://codergallery.com/r/code-tabs-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: code-tabs-soft-ts-tw.
 
 ### Usage
 
@@ -6032,7 +6033,7 @@ npx shadcn@latest add https://codergallery.com/r/carousel.json
 npx shadcn@latest add https://codergallery.com/r/carousel-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: carousel-soft-ts-tw.
 
 ### Usage
 
@@ -6076,7 +6077,7 @@ npx shadcn@latest add https://codergallery.com/r/modal.json
 npx shadcn@latest add https://codergallery.com/r/modal-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: modal-soft-ts-tw.
 
 ### Usage
 
@@ -6159,7 +6160,7 @@ npx shadcn@latest add https://codergallery.com/r/card.json
 npx shadcn@latest add https://codergallery.com/r/card-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: card-soft-ts-tw.
 
 ### Usage
 
@@ -6206,7 +6207,7 @@ npx shadcn@latest add https://codergallery.com/r/color-picker.json
 npx shadcn@latest add https://codergallery.com/r/color-picker-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: color-picker-soft-ts-tw.
 
 ### Usage
 
@@ -6252,7 +6253,7 @@ npx shadcn@latest add https://codergallery.com/r/spotlight-card.json
 npx shadcn@latest add https://codergallery.com/r/spotlight-card-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: spotlight-card-soft-ts-tw.
 
 ### Usage
 
@@ -6292,7 +6293,7 @@ npx shadcn@latest add https://codergallery.com/r/tilt-card.json
 npx shadcn@latest add https://codergallery.com/r/tilt-card-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: tilt-card-soft-ts-tw.
 
 ### Usage
 
@@ -6341,7 +6342,7 @@ npx shadcn@latest add https://codergallery.com/r/border-beam.json
 npx shadcn@latest add https://codergallery.com/r/border-beam-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: border-beam-soft-ts-tw.
 
 ### Usage
 
@@ -6384,7 +6385,7 @@ npx shadcn@latest add https://codergallery.com/r/dock.json
 npx shadcn@latest add https://codergallery.com/r/dock-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: dock-soft-ts-tw.
 
 ### Usage
 
@@ -6479,7 +6480,7 @@ npx shadcn@latest add https://codergallery.com/r/expanding-panels.json
 npx shadcn@latest add https://codergallery.com/r/expanding-panels-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: expanding-panels-soft-ts-tw.
 
 ### Usage
 
@@ -6525,7 +6526,7 @@ npx shadcn@latest add https://codergallery.com/r/tactile-keys.json
 npx shadcn@latest add https://codergallery.com/r/tactile-keys-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: tactile-keys-soft-ts-tw.
 
 ### Usage
 
@@ -6577,7 +6578,7 @@ npx shadcn@latest add https://codergallery.com/r/terminal.json
 npx shadcn@latest add https://codergallery.com/r/terminal-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: terminal-soft-ts-tw.
 
 ### Usage
 
@@ -6635,7 +6636,7 @@ npx shadcn@latest add https://codergallery.com/r/moodboard-canvas.json
 npx shadcn@latest add https://codergallery.com/r/moodboard-canvas-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: moodboard-canvas-soft-ts-tw.
 
 ### Usage
 
@@ -6687,7 +6688,7 @@ npx shadcn@latest add https://codergallery.com/r/reading-progress-toc.json
 npx shadcn@latest add https://codergallery.com/r/reading-progress-toc-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: reading-progress-toc-soft-ts-tw.
 
 ### Usage
 
@@ -6740,7 +6741,7 @@ npx shadcn@latest add https://codergallery.com/r/hover-preview-list.json
 npx shadcn@latest add https://codergallery.com/r/hover-preview-list-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: hover-preview-list-soft-ts-tw.
 
 ### Usage
 
@@ -6789,7 +6790,7 @@ npx shadcn@latest add https://codergallery.com/r/lens-reveal.json
 npx shadcn@latest add https://codergallery.com/r/lens-reveal-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: lens-reveal-soft-ts-tw.
 
 ### Usage
 
@@ -6923,7 +6924,7 @@ npx shadcn@latest add https://codergallery.com/r/velocity-marquee.json
 npx shadcn@latest add https://codergallery.com/r/velocity-marquee-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: velocity-marquee-soft-ts-tw.
 
 ### Usage
 
@@ -7055,7 +7056,7 @@ npx shadcn@latest add https://codergallery.com/r/stack-scroll.json
 npx shadcn@latest add https://codergallery.com/r/stack-scroll-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: stack-scroll-soft-ts-tw.
 
 ### Usage
 

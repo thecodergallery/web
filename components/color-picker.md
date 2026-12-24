@@ -14,7 +14,7 @@ npx shadcn@latest add https://codergallery.com/r/color-picker.json
 npx shadcn@latest add https://codergallery.com/r/color-picker-ts-tw.json
 ```
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: color-picker-soft-ts-tw.
 
 ## Usage
 
