@@ -290,6 +290,12 @@ export default function UsagePricing({
   };
   const meterOf = (id) => list.find((m) => m.id === id);
   const labelOf = (id) => meterOf(id)?.label ?? id;
+  /** 'Over the team seats, API calls per month and storage limits'. Names that start with an acronym keep their capitals. */
+  const overText = (ids) => {
+    const names = ids.map(labelOf).map((n) => (/^\p{Lu}{2}/u.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)));
+    const last = names.pop();
+    return 'Over the ' + (names.length ? names.join(', ') + ' and ' + last + ' limits' : last + ' limit');
+  };
 
   const total = rec?.total ?? null;
   const figure = total === null ? (rec ? 'Custom' : '—') : fmt.money(total);
@@ -447,7 +453,7 @@ export default function UsagePricing({
           </p>
           {rec ? (
             <p className="cg-upr__rec">
-              <span className="cg-upr__badge">
+              <span data-m="tag" className="cg-upr__badge">
                 <svg {...SVG}>
                   <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
@@ -548,7 +554,7 @@ export default function UsagePricing({
                         <svg {...SVG} width={14} height={14}>
                           <path d="M6 6l12 12M18 6 6 18" />
                         </svg>
-                        {'Over the ' + q.over.map((o) => labelOf(o).toLowerCase()).join(' and ') + ' limit'}
+                        {overText(q.over)}
                       </span>
                     ) : q.total === null ? (
                       'Custom price'
