@@ -13,3 +13,6 @@
 [data-mech] [data-m~='pane'] {
   padding: clamp(18px, 2.6cqi, 32px);
 }
+[data-mech] summary [data-m~='cap'] {
+  border-radius: 50%;
+}

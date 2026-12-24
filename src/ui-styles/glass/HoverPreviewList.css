@@ -25,3 +25,6 @@
   background: none;
   box-shadow: none;
 }
+[data-mech] [data-m~='row'] {
+  border-radius: 14px;
+}

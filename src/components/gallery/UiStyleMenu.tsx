@@ -8,7 +8,7 @@ const STYLES: { id: UiStyle; name: string; hint: string }[] = [
 ];
 
 /** Picks the look of the component: it changes the preview, the code and the install command. */
-export function UiStyleMenu({ value, onChange, ready }: { value: UiStyle; onChange: (ui: UiStyle) => void; ready: (ui: UiStyle) => boolean }) {
+export function UiStyleMenu({ value, onChange, ready, same = false }: { value: UiStyle; onChange: (ui: UiStyle) => void; ready: (ui: UiStyle) => boolean; same?: boolean }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -52,7 +52,7 @@ export function UiStyleMenu({ value, onChange, ready }: { value: UiStyle; onChan
               <input type="radio" name={id} value={s.id} checked={value === s.id} disabled={!ready(s.id)} onChange={() => onChange(s.id)} onClick={(e) => e.detail > 0 && close()} />
               <span>
                 <b>{s.name}</b>
-                <small>{ready(s.id) ? s.hint : 'Not ready for this component yet'}</small>
+                <small>{ready(s.id) ? s.hint : same ? 'Not needed: this one looks the same in every style' : 'Not ready for this component yet'}</small>
               </span>
               <Check size={16} aria-hidden="true" />
             </label>

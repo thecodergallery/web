@@ -19,3 +19,7 @@
 [data-mech] [data-m~='key']:has(:checked) {
   --pcf-muted: color-mix(in srgb, var(--g-solid) 82%, var(--g-ink));
 }
+[data-mech] figcaption span {
+  border-radius: 14px;
+  box-shadow: none;
+}

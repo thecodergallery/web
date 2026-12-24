@@ -5290,6 +5290,10 @@ export const DEFAULT_FLAVOR: Flavor = { lang: 'js', styling: 'css' };
 /** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw', with '-glass' in front for the Glass look. */
 export const flavorSuffix = (f: Flavor) => `${f.ui === 'glass' ? '-glass' : ''}${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
 
+/** Effects without a panel, a button or a drawn part of their own. There is nothing to restyle: they suit every style. */
+const STYLE_FREE = new Set(['Aurora', 'CardStack', 'ClickSpark', 'ContourMap', 'DotMatrix', 'ElasticLetters', 'FollowCursor', 'KineticKnot', 'LiquidGradient', 'Magnet', 'ParticleField', 'RotatingText', 'ScrambleText', 'ScrollHighlight', 'SignalMap', 'SilkCurrent', 'SplitText', 'TileTrail', 'WaveLines', 'ZoomReveal']);
+export const sameInEveryStyle = (item: RegistryItem) => STYLE_FREE.has(item.file);
+
 /** True when the component has been made in this look. */
 export const hasUiStyle = (item: RegistryItem, ui: UiStyle) => ui === 'mechanical' || `/src/ui-styles/glass/${item.file}.css` in glass;
 

@@ -21,3 +21,6 @@
   background: rgb(16 21 31 / 0.88);
   color: #f4f6fb;
 }
+[data-mech] [data-m~='slab'] > div:first-child > span {
+  color: rgb(244 246 251 / 0.75);
+}
