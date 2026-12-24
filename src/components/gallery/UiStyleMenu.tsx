@@ -5,6 +5,7 @@ import type { UiStyle } from '@/registry';
 const STYLES: { id: UiStyle; name: string; hint: string }[] = [
   { id: 'mechanical', name: 'Mechanical', hint: 'Default. Solid edges, keys that press' },
   { id: 'glass', name: 'Glass', hint: 'See-through layers over a picture' },
+  { id: 'soft', name: 'Soft', hint: 'Gentle shadows, buttons that squash' },
 ];
 
 /** Picks the look of the component: it changes the preview, the code and the install command. */

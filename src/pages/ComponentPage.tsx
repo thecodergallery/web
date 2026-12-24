@@ -197,7 +197,7 @@ function ComponentDetail({ slug }: { slug: string }) {
   useEffect(() => {
     if (ui === 'mechanical' || !item) return;
     let active = true;
-    previewCss(item).then((css) => active && setLook(css), () => {});
+    previewCss(item, ui).then((css) => active && setLook(css), () => {});
     return () => { active = false; };
   }, [ui, item]);
   const { isFav, toggle } = useFavorites();

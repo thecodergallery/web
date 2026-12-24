@@ -173,8 +173,8 @@ export interface RegistryItem {
 
 // Keep the downloadable source out of the initial bundle. Vite loads only the
 // selected language and styling when the visitor opens a component.
-/** The Glass rules (src/ui-styles/glass): parts.css is shared, <File>.css belongs to one component. */
-const glass = import.meta.glob<string>('/src/ui-styles/glass/*.css', { query: '?raw', import: 'default' });
+/** The other looks (src/ui-styles/<style>): parts.css is shared, <File>.css belongs to one component. */
+const looks = import.meta.glob<string>('/src/ui-styles/*/*.css', { query: '?raw', import: 'default' });
 
 const raw = import.meta.glob<string>(['/src/registry/components/*.{jsx,css}', '/flavors/*/*.{tsx,jsx}'], {
   query: '?raw',
@@ -5279,7 +5279,7 @@ export const SITE_URL = 'https://codergallery.com';
 export type Lang = 'js' | 'ts';
 export type Styling = 'css' | 'tw';
 /** The look. Mechanical is the source; the others are made from it by src/ui-styles/apply.js. */
-export type UiStyle = 'mechanical' | 'glass';
+export type UiStyle = 'mechanical' | 'glass' | 'soft';
 export interface Flavor {
   lang: Lang;
   styling: Styling;
@@ -5287,27 +5287,27 @@ export interface Flavor {
   ui?: UiStyle;
 }
 export const DEFAULT_FLAVOR: Flavor = { lang: 'js', styling: 'css' };
-/** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw', with '-glass' in front for the Glass look. */
-export const flavorSuffix = (f: Flavor) => `${f.ui === 'glass' ? '-glass' : ''}${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
+/** Suffix used in registry URLs: '' (JS + CSS), '-ts', '-tw', '-ts-tw', with '-glass' or '-soft' in front for another look. */
+export const flavorSuffix = (f: Flavor) => `${f.ui && f.ui !== 'mechanical' ? `-${f.ui}` : ''}${f.lang === 'ts' ? '-ts' : ''}${f.styling === 'tw' ? '-tw' : ''}`;
 
 /** Effects without a panel, a button or a drawn part of their own. There is nothing to restyle: they suit every style. */
 const STYLE_FREE = new Set(['Aurora', 'CardStack', 'ClickSpark', 'ContourMap', 'DotMatrix', 'ElasticLetters', 'FollowCursor', 'KineticKnot', 'LiquidGradient', 'Magnet', 'ParticleField', 'RotatingText', 'ScrambleText', 'ScrollHighlight', 'SignalMap', 'SilkCurrent', 'SplitText', 'TileTrail', 'WaveLines', 'ZoomReveal']);
 export const sameInEveryStyle = (item: RegistryItem) => STYLE_FREE.has(item.file);
 
 /** True when the component has been made in this look. */
-export const hasUiStyle = (item: RegistryItem, ui: UiStyle) => ui === 'mechanical' || `/src/ui-styles/glass/${item.file}.css` in glass;
+export const hasUiStyle = (item: RegistryItem, ui: UiStyle) => ui === 'mechanical' || `/src/ui-styles/${ui}/${item.file}.css` in looks;
 
 /** The rules that turn the component on the page (always the JS + CSS source) into another look. */
-export async function previewCss(item: RegistryItem) {
+export async function previewCss(item: RegistryItem, ui: UiStyle) {
   const [code, skin, own] = await Promise.all([
     raw[`/src/registry/components/${item.file}.jsx`](),
-    glass['/src/ui-styles/glass/parts.css'](),
-    glass[`/src/ui-styles/glass/${item.file}.css`](),
+    looks[`/src/ui-styles/${ui}/parts.css`](),
+    looks[`/src/ui-styles/${ui}/${item.file}.css`](),
   ]);
   const frames: string[] = [];
   const rules = styleCss(code, item.slug, skin, own).replace(/@keyframes [\w-]+ \{(?:[^{}]*\{[^{}]*\})*\s*\}/g, (k) => (frames.push(k), ''));
   // Only inside the preview: other components on the page keep their own look.
-  return `${frames.join('\n')}\n[data-ui='glass'] {\n${rules}\n}`;
+  return `${frames.join('\n')}\n[data-ui='${ui}'] {\n${rules}\n}`;
 }
 
 export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
@@ -5322,8 +5322,8 @@ export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
     .filter((slug): slug is string => Boolean(slug));
   // Next.js (App Router) needs 'use client' for anything with hooks; Vite and others ignore it. Matches scripts/build-registry.mjs.
   let look = (text: string) => text;
-  if (f.ui === 'glass' && hasUiStyle(item, 'glass')) {
-    const [skin, own] = await Promise.all([glass['/src/ui-styles/glass/parts.css'](), glass[`/src/ui-styles/glass/${item.file}.css`]()]);
+  if (f.ui && f.ui !== 'mechanical' && hasUiStyle(item, f.ui)) {
+    const [skin, own] = await Promise.all([looks[`/src/ui-styles/${f.ui}/parts.css`](), looks[`/src/ui-styles/${f.ui}/${item.file}.css`]()]);
     look = (text) => applyStyle(text, code, item.slug, skin, own);
   }
   const files = [{ name, code: withUseClient(linkSections(look(code))) }];

@@ -1,0 +1,4 @@
+/* The beams glide instead of going notch by notch. */
+[data-mech] [data-m~='step'] {
+  animation-timing-function: linear;
+}

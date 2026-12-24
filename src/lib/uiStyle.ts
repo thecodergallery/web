@@ -6,7 +6,8 @@ const EVENT = 'cg-ui-style';
 
 function read(): UiStyle {
   try {
-    return localStorage.getItem(KEY) === 'glass' ? 'glass' : 'mechanical';
+    const saved = localStorage.getItem(KEY);
+    return saved === 'glass' || saved === 'soft' ? saved : 'mechanical';
   } catch {
     return 'mechanical';
   }

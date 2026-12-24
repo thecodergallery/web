@@ -41,9 +41,9 @@ const C = {
   action: 'relative z-[1] self-start [grid-area:1/2/3/3]',
   content: 'min-w-0 text-[14px] leading-[1.55]',
   section:
-    '[margin-inline:calc(var(--card-pad)*-1)] first:mt-[calc(var(--card-pad)*-1)] first:rounded-t-[inherit] last:mb-[calc(var(--card-pad)*-1)] last:rounded-b-[inherit] overflow-hidden [&>img]:block [&>img]:w-full [&>img]:h-full [&>img]:object-cover [&>video]:block [&>video]:w-full [&>video]:h-full [&>video]:object-cover',
+    '[margin-inline:calc(var(--card-pad)*-1)] first:mt-[calc(var(--card-pad)*-1)] first:rounded-t-[inherit] last:mb-[calc(var(--card-pad)*-1)] [&:not(:has(~:not(style)))]:rounded-b-[inherit] overflow-hidden [&>img]:block [&>img]:w-full [&>img]:h-full [&>img]:object-cover [&>video]:block [&>video]:w-full [&>video]:h-full [&>video]:object-cover',
   footer:
-    '[margin-inline:calc(var(--card-pad)*-1)] mb-[calc(var(--card-pad)*-1)] last:rounded-b-[inherit] flex items-center gap-3 py-3.5 px-[var(--card-pad)] border-t border-[color:var(--card-border)] bg-[color:color-mix(in_oklab,var(--card-fg)_4%,var(--card-bg))]',
+    '[margin-inline:calc(var(--card-pad)*-1)] mb-[calc(var(--card-pad)*-1)] [&:not(:has(~:not(style)))]:rounded-b-[inherit] flex items-center gap-3 py-3.5 px-[var(--card-pad)] border-t border-[color:var(--card-border)] bg-[color:color-mix(in_oklab,var(--card-fg)_4%,var(--card-bg))]',
   link: "relative z-[1] [color:inherit] no-underline after:content-[''] after:absolute after:inset-0 after:z-[1] after:rounded-[inherit]",
 };
 
