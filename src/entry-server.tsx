@@ -8,7 +8,7 @@ import App from './App';
 import { ssrHead, type Head } from '@/lib/useSeo';
 import { courseIndex, preloadAllCourses } from '@/lib/learn';
 import { publishedCategoryPages } from '@/lib/categoryPages';
-import { allComponents, filesFor, registry, SITE_URL } from '@/registry';
+import { allComponents, filesFor, hasUiStyle, registry, sameInEveryStyle, SITE_URL, UI_STYLES } from '@/registry';
 
 export { structuredData } from '@/lib/structuredData';
 export { textFiles } from '@/lib/llmsText';
@@ -43,12 +43,15 @@ export async function catalog() {
       { id: 'js-tw', label: 'JavaScript + Tailwind CSS', suffix: '-tw' },
       { id: 'ts-tw', label: 'TypeScript + Tailwind CSS', suffix: '-ts-tw' },
     ],
+    styles: UI_STYLES.map((id) => ({ id, suffix: id === 'mechanical' ? '' : `-${id}` })),
     components: registry.map((r, i) => ({
       slug: r.slug,
       name: r.name,
       category: r.category,
       description: r.tagline,
       section: Boolean(r.section),
+      styles: UI_STYLES.filter((ui) => hasUiStyle(r, ui)),
+      ...(sameInEveryStyle(r) ? { sameInEveryStyle: true } : {}),
       ...(sources[i].uses.length ? { uses: sources[i].uses } : {}),
       isNew: Boolean(r.isNew),
       url: `${SITE_URL}/components/${r.slug}`,

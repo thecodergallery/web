@@ -12,7 +12,7 @@ test('every variant installs all local files next to its entry point', () => {
   const published = JSON.parse(fs.readFileSync(new URL('../../src/registry/published.json', import.meta.url)));
   assert.deepEqual(json('catalog').components.map(c => c.slug).sort(), published.sort());
   const { items } = json('registry');
-  assert.equal(items.length, json('catalog').components.length * 4);
+  assert.equal(items.length, json('catalog').components.reduce((n, c) => n + c.styles.length * 4, 0));
   for (const { name } of items) {
     const { files } = json(name);
     const folder = files[0].path.split('/').at(-2);
@@ -80,4 +80,49 @@ test('page requests get a section plan, templates only on request, and theming i
   const theming = await call('get_theming');
   for (const v of ['--cg-bg', '--cg-fg', '--cg-card-fg', '--cg-accent', '--cg-ink', '--cg-paper', '--cg-hero-shade', '--cg-font-display', '--cg-font-body']) assert.ok(theming.includes(v), v);
   assert.match(await call('get_component', { slug: catalog.components.find(c => c.props.some(p => p.name === 'CSS variables')).slug }), /## Theming[\s\S]*:root/);
+});
+
+test('every tool gives the UI style that was asked for', async t => {
+  const catalog = json('catalog');
+  t.mock.method(globalThis, 'fetch', async url => Response.json(json(new URL(url).pathname.slice(3, -5))));
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  const server = createServer();
+  const client = new Client({ name: 'style-test', version: '1' });
+  t.after(async () => {
+    await client.close();
+    await server.close();
+  });
+  await server.connect(b);
+  await client.connect(a);
+  const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
+  const flavors = { 'js-css': '', 'ts-css': '-ts', 'js-tw': '-tw', 'ts-tw': '-ts-tw' };
+
+  for (const c of catalog.components) {
+    for (const style of ['mechanical', 'glass', 'soft']) {
+      const has = c.styles.includes(style);
+      const suffix = has && style !== 'mechanical' ? '-' + style : '';
+      for (const [flavor, end] of Object.entries(flavors)) {
+        const out = await call('get_install_command', { slug: c.slug, style, flavor });
+        assert.ok(out.includes('/r/' + c.slug + suffix + end + '.json\n'), c.slug + style + flavor);
+        assert.ok(json(c.slug + suffix + end).files.length);
+      }
+      const details = await call('get_component', { slug: c.slug, style });
+      assert.equal(details.includes('has no separate'), !has, c.slug + style);
+    }
+  }
+  assert.match(await call('get_install_command', { slug: 'usage-pricing-soft-ts-tw' }), /usage-pricing-soft-ts-tw\.json/);
+  assert.match(await call('get_install_command', { slug: 'usage-pricing' }), /\/usage-pricing\.json/);
+  assert.match(await call('get_component_code', { slug: 'kanban-board', style: 'soft' }), /--s-raise/);
+  assert.match(await call('get_component_code', { slug: 'kanban-board', style: 'glass', flavor: 'ts-tw' }), /--g-pane/);
+  assert.doesNotMatch(await call('get_component_code', { slug: 'kanban-board' }), /--s-raise|--g-pane/);
+  assert.match(await call('get_theming', { style: 'soft' }), /--cg-bg: #1c1d21/);
+  assert.match(await call('get_theming'), /--cg-bg: #0b0b0c/);
+
+  const pricing = await call('search_components', { query: 'a pricing section in soft' });
+  assert.match(pricing, /slug: usage-pricing,/);
+  assert.match(pricing, /style "soft"/);
+  assert.match(await call('search_components', { query: 'glassmorphism navbar' }), /slug: morphing-navbar[\s\S]*style "glass"/);
+  assert.match(await call('search_components', { query: 'landing page for a bakery in the soft style' }), /pass style "soft"/);
+  assert.doesNotMatch(await call('search_components', { query: 'card with a soft glow' }), /style "soft"/);
+  assert.match(await call('search_components', { query: 'card with a soft glow' }), /spotlight-card/);
 });

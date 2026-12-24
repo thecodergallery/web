@@ -8,4 +8,5 @@ export const aiFaq: [string, string][] = [
   ['Where does the code go?', 'Into your project, as plain files you own. There is no package to install or keep updated.'],
   ['How does it stay current?', 'The server reads the live catalog on codergallery.com, so new components show up in your editor the day they ship.'],
   ['Does it work with TypeScript and Tailwind CSS?', 'Yes. It can fetch each component in JavaScript or TypeScript, with plain CSS or Tailwind CSS, to match your project.'],
+  ['Can I choose the look of the components?', 'Yes. Ask for Mechanical (the default), Glass or Soft, for example "a pricing section from CoderGallery in Soft". Backgrounds and text effects look the same in every style, and the full-page templates keep their own design.'],
 ];
