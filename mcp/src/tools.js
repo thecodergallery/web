@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.5.1';
+export const VERSION = '1.6.0';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -46,6 +46,20 @@ function styleIn(query) {
   }
   return { rest: query };
 }
+
+// In a page request a bare "glass" or "soft" can be the business (glass repair, soft drinks), so there the look must be named as one.
+const PAGE_STYLE = [
+  ['glass', /\b(glassmorphi(sm|c)|liquid glass|glassy?[- ](ui|styled?|look|theme|design)|(in|using) (the )?glass(?=$|[,.;]| (and|dark|light)\b))/],
+  ['soft', /\b(neumorphi(sm|c)|soft[- ](ui|styled?|look|theme|design)|(in|using) (the )?soft(?=$|[,.;]| (and|dark|light)\b))/],
+  ['mechanical', /\bmechanical[- ](ui|styled?|look|theme|design)|\b(in|using) (the )?mechanical(?=$|[,.;]| (and|dark|light)\b)/],
+];
+const pageStyleIn = (query) => PAGE_STYLE.find(([, re]) => re.test(query))?.[0];
+
+/** What the AI does when a whole page is wanted and nobody picked a look. */
+const ASK_STYLE =
+  `UI STYLE FIRST: a page is built in one UI style, and the user picks it. If the user already named one, call search_components again with it as style. If the project already has CoderGallery components, keep their style. Otherwise, before you write any code, ask the user this one question and wait for the answer:\n` +
+  `"Which look do you want: Mechanical (solid edges, buttons that press), Glass (see-through panels over bold shapes) or Soft (raised cushions, gentle shadows)?"\n` +
+  `If you cannot ask, or the user leaves it to you, pick the one that suits the business (for example Mechanical for tech and tools, Glass for events, music and nightlife, Soft for wellness, family and care), use it for every section and tell the user which one you picked and that the other two exist.`;
 
 // Shared theming: every component reads these custom properties, so a page sets them once.
 const THEME_ROOT = `:root {
@@ -93,7 +107,7 @@ ${themeRoot(style)}
 
 ## UI styles
 ${STYLE_LIST}
-Pick one for the whole page and pass it as \`style\` to get_component, get_component_code and get_install_command. Props and usage are the same in all three.${style ? '' : ' Glass and Soft have their own colours: call get_theming with that style for the right block.'}
+Use one for the whole page (the user picks: ask if they have not named one) and pass it as \`style\` to get_component, get_component_code and get_install_command. Props and usage are the same in all three.${style ? '' : ' Glass and Soft have their own colours: call get_theming with that style for the right block.'}
 
 Rules that keep a page consistent:
 - Pass the same \`theme\` ('dark' or 'light') and \`accent\` to every component, and match --cg-accent to that accent.
@@ -146,12 +160,13 @@ function recipe(components) {
 }
 
 const PAGE_GUIDE = (components, style) =>
+  (style ? '' : `${ASK_STYLE}\n\n`) +
   `Build the page from these CoderGallery sections, top to bottom. Use one for every step (skip only the steps marked optional), and hand-build a section only when none of the listed ones fits:\n` +
   recipe(components).map((l, i) => `${i + 1}. ${l}`).join('\n') +
   `\n\nGive every section the same theme and accent, and set the shared --cg-* variables once on :root (call get_theming${style ? ` with style "${style}"` : ''} for the copy-paste block). ` +
-  (style && style !== 'mechanical'
+  (style
     ? `The page is in the ${STYLES[style].label} style: pass style "${style}" to get_component, get_component_code and get_install_command for every section. `
-    : `Every section also comes in the Glass and Soft UI styles: use one style for the whole page. `) +
+    : `Once the style is known, pass it as style to get_theming, get_component, get_component_code and get_install_command for every section. Never mix styles on one page. `) +
   `Then call get_component for each slug.`;
 
 let cache = { at: 0, data: null };
@@ -247,7 +262,7 @@ export function createServer() {
         'CoderGallery is a free library of animated React components and full page sections (heroes, CTA banners, pricing, FAQ, navbars, footers, backgrounds, text animations). ' +
         'Use search_components to find candidates, get_component for props and a usage example, then get_install_command and run it in the user\'s project (it needs the shadcn CLI, which runs through npx), or get_component_code to write the files yourself. ' +
         'Pick the flavour that matches the project: TypeScript or JavaScript, Tailwind or plain CSS. Components have zero dependencies besides React.\n\n' +
-        'UI styles: components come in three looks, mechanical (default), glass and soft. When the user names one (also "glassmorphism" or "soft UI"), pass it as style to every tool, and use the same style for the whole page.\n\n' +
+        'UI styles: components come in three looks, mechanical (default), glass and soft. When the user names one (also "glassmorphism" or "soft UI"), pass it as style to every tool. When the user wants a whole page or website and has not named one, ask which of the three they want before you build. If you cannot ask, or they leave it to you, pick the one that suits the business and tell them. Use one style for the whole page and never mix them.\n\n' +
         'Building a whole page: compose it from sections in this order: navbar, hero, features or services, how it works, proof (stats, work, team), testimonials, pricing or booking, FAQ, call to action, footer. ' +
         'search_components with a page request (e.g. "landing page for a yoga studio") returns the matching sections for each step. Use a CoderGallery section for every step that has one, and hand-build a section only when none fits. Only use a Templates entry when the user asks for a ready-made template.\n\n' +
         'Theming: call get_theming once, then set the shared --cg-* CSS variables (colours plus --cg-font-display and --cg-font-body) on :root and pass the same theme and accent to every component. ' +
@@ -307,7 +322,7 @@ export function createServer() {
       const style = asked ?? found.style;
       const q = found.rest;
       const templatesOk = !q.trim() || components.every((c) => c.category === 'Templates') || wantsTemplate(q) || /^templates$/i.test(category ?? '');
-      if (!category && isPageQuery(q) && recipe(components).length) return text(PAGE_GUIDE(components, style));
+      if (!category && isPageQuery(raw) && recipe(components).length) return text(PAGE_GUIDE(components, asked ?? pageStyleIn(raw)));
       const pool = templatesOk ? components : components.filter((c) => c.category !== 'Templates');
       let hits = rank(pool, q, category).slice(0, limit);
       if (!hits.length) hits = rank(pool, raw, category).slice(0, limit);
