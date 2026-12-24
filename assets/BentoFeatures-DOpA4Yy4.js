@@ -12,5 +12,6 @@ var e=`[data-mech][data-theme] {
   border: 1px solid var(--g-rim);
   background: var(--g-hover);
   color: var(--g-ink);
+  box-shadow: none !important;
 }
 `;export{e as default};

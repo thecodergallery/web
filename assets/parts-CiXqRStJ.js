@@ -64,6 +64,16 @@ var e=`/* Glass: see-through layers over a picture, with light on the top edge. 
   backdrop-filter: var(--g-blur);
 }
 
+/* @part pane */
+/* Glass is never laid on glass: a card inside a pane is a flat tile. */
+[data-mech] [data-m~='pane'] [data-m~='slab'] {
+  border-radius: 14px;
+  background: var(--g-well);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* @part key */
 /* Key: a clear button that brightens. */
 [data-mech] [data-m~='key'],
@@ -168,13 +178,29 @@ var e=`/* Glass: see-through layers over a picture, with light on the top edge. 
 
 /* @part fader */
 /* Fader: a clear lozenge on a thin track. */
+[data-mech] [data-m~='fader'] {
+  /* Over the marks on its track. */
+  position: relative;
+  z-index: 1;
+}
+[data-mech] [data-m~='fader']:focus-visible {
+  outline: none;
+}
+[data-mech] [data-m~='fader']:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--g-ink);
+  outline-offset: 3px;
+}
+[data-mech] [data-m~='fader']:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--g-ink);
+  outline-offset: 3px;
+}
 [data-mech] [data-m~='fader']::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 38px;
   height: 26px;
   border: 1px solid #fff;
   border-radius: 13px;
-  background: rgb(255 255 255 / 0.9);
+  background: #fff;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
   cursor: grab;
 }
@@ -183,7 +209,7 @@ var e=`/* Glass: see-through layers over a picture, with light on the top edge. 
   height: 24px;
   border: 1px solid #fff;
   border-radius: 13px;
-  background: rgb(255 255 255 / 0.9);
+  background: #fff;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
   cursor: grab;
 }

@@ -1,12 +1,12 @@
-var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+var e=`import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import './UsagePricing.css';
 
 // The wheel carries a 9 above the 0 and a 0 below the 9, so its overshoot never shows a gap.
 const WHEEL = [9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
 
 /** Number drums: each digit rolls in its own window, first when it scrolls into view and again on every change. */
-function MechDrum({ text }) {
-  const ref = useRef(null);
+function MechDrum({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -25,12 +25,7 @@ function MechDrum({ text }) {
       <span data-drum-text="">{text}</span>
       {chars.map((c, i) =>
         c >= '0' && c <= '9' ? (
-          <span
-            key={'d' + (chars.length - i)}
-            data-drum-col=""
-            aria-hidden="true"
-            style={{ '--d': on ? Number(c) : 0, '--i': i }}
-          >
+          <span key={'d' + (chars.length - i)} data-drum-col="" aria-hidden="true" style={{ '--d': on ? Number(c) : 0, '--i': i } as CSSProperties}>
             <span data-drum-wheel="">
               {WHEEL.map((n, k) => (
                 <span key={k}>{n}</span>
@@ -47,13 +42,99 @@ function MechDrum({ text }) {
   );
 }
 
-const cents = (n) => Math.round(n * 100);
-const clean = (n) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0);
+/** One usage slider, e.g. seats, API calls or storage. */
+export interface UsageMeter {
+  /** Key used in plans' included / rates / limits. */
+  id: string;
+  label: string;
+  /** Unit after the number, e.g. 'seats', 'GB'. */
+  unit?: string;
+  /** Unit used when the number is exactly 1, e.g. 'seat'. */
+  unitOne?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  /** Fixed values to snap to (e.g. 0, 10K, 100K, 1M). Replaces min / max / step. */
+  stops?: number[];
+  /** Starting value. */
+  defaultValue?: number;
+}
 
-function rateCost(units, rate) {
+/** Graduated tier: \`price\` per \`per\` units for billable units up to \`upTo\` (no \`upTo\` = the rest). */
+export interface UsageTier {
+  upTo?: number;
+  price: number;
+}
+
+/** What a plan charges for one meter beyond its included amount. */
+export interface UsageRate {
+  /** Price applies per this many units. Default 1. */
+  per?: number;
+  /** Flat price per \`per\` units (used when there are no tiers). */
+  price?: number;
+  /** Graduated tiers over the billable units. */
+  tiers?: UsageTier[];
+}
+
+export interface UsagePlan {
+  id: string;
+  name: string;
+  /** Monthly base price. */
+  base: number;
+  description?: string;
+  /** Units included in the base price, per meter id. */
+  included?: Record<string, number>;
+  /** Price beyond the included units, per meter id. A meter with no rate is not charged. */
+  rates?: Record<string, UsageRate>;
+  /** Hard limits per meter id: more usage than this and the plan does not fit. */
+  limits?: Record<string, number>;
+  /** Monthly spend cap: the total never goes above it. */
+  maxPrice?: number;
+  /** Price on request (e.g. Enterprise). Recommended only when no priced plan fits. */
+  custom?: boolean;
+  cta?: string;
+  href?: string;
+}
+
+export interface QuoteLine {
+  meter: string;
+  used: number;
+  included: number;
+  billable: number;
+  /** Charge for this meter, rounded to cents. */
+  amount: number;
+}
+
+export interface PlanQuote {
+  id: string;
+  name: string;
+  custom: boolean;
+  /** False when usage goes over one of the plan's limits. */
+  fits: boolean;
+  /** Meter ids that are over the plan's limits. */
+  over: string[];
+  base: number;
+  lines: QuoteLine[];
+  /** Base plus usage before any cap. */
+  subtotal: number;
+  /** What is billed: subtotal, capped at maxPrice. null for custom plans. */
+  total: number | null;
+  capped: boolean;
+}
+
+export interface PriceResult {
+  quotes: PlanQuote[];
+  /** Cheapest priced plan that fits; a custom plan if none does; null if nothing fits. */
+  recommended: string | null;
+}
+
+const cents = (n: number) => Math.round(n * 100);
+const clean = (n: number | undefined) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0);
+
+function rateCost(units: number, rate: UsageRate): number {
   if (units <= 0) return 0;
   const per = rate.per && rate.per > 0 ? rate.per : 1;
-  const tiers = rate.tiers && rate.tiers.length ? rate.tiers : [{ price: rate.price ?? 0 }];
+  const tiers: UsageTier[] = rate.tiers && rate.tiers.length ? rate.tiers : [{ price: rate.price ?? 0 }];
   let cost = 0;
   let from = 0;
   for (const t of tiers) {
@@ -74,12 +155,12 @@ function rateCost(units, rate) {
  * Deterministic, no DOM. Money is summed in whole cents.
  */
 // oxlint-disable-next-line react/only-export-components -- the price maths is public so it can be tested and reused
-export function priceFor(usage, plans) {
-  const meters = new Set(Object.keys(usage));
+export function priceFor(usage: Record<string, number>, plans: UsagePlan[]): PriceResult {
+  const meters = new Set<string>(Object.keys(usage));
   for (const p of plans) for (const k of Object.keys(p.rates ?? {})) meters.add(k);
-  const quotes = plans.map((p) => {
-    const lines = [];
-    const over = [];
+  const quotes = plans.map((p): PlanQuote => {
+    const lines: QuoteLine[] = [];
+    const over: string[] = [];
     let sum = cents(clean(p.base));
     for (const m of meters) {
       const used = clean(usage[m]);
@@ -107,7 +188,7 @@ export function priceFor(usage, plans) {
       capped: !custom && sum > cap,
     };
   });
-  let best = null;
+  let best: PlanQuote | null = null;
   for (const q of quotes)
     if (q.fits && q.total !== null && (best === null || best.total === null || q.total < best.total)) best = q;
   if (!best) best = quotes.find((q) => q.fits && q.custom) ?? null;
@@ -121,9 +202,52 @@ export function priceFor(usage, plans) {
  * recommended with a line-by-line breakdown, and every plan is priced for the
  * same usage underneath. Raspberry accent, zero dependencies besides React.
  */
+export interface UsagePricingProps {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+  /** Small pill by the title, e.g. 'Sample pricing'. Defaults to that with the sample plans. */
+  note?: string;
+  /** 1–4 sliders. Defaults to sample seats, API calls and storage. */
+  meters?: UsageMeter[];
+  /** The plans. Defaults to a sample set. */
+  plans?: UsagePlan[];
+  /** ISO 4217 code, e.g. 'USD', 'EUR'. */
+  currency?: string;
+  /** Fixed locale for numbers, so server and client print the same text. */
+  locale?: string;
+  /** Starting usage by meter id (overrides each meter's defaultValue). */
+  defaultUsage?: Record<string, number>;
+  onUsageChange?: (usage: Record<string, number>, result: PriceResult) => void;
+  /** Called by the recommended plan's button when it has no href. */
+  onChoose?: (planId: string, usage: Record<string, number>) => void;
+  theme?: 'dark' | 'light';
+  accent?: string;
+  /** @deprecated No longer has any effect. */
+  decoration?: 'default' | 'none';
+  /** @deprecated The animated background was removed; these no longer have any effect. */
+  mode?: 'orb' | 'tank';
+  /** @deprecated No longer has any effect. */
+  secondary?: string;
+  /** @deprecated No longer has any effect. */
+  bubbles?: number;
+  /** @deprecated No longer has any effect. */
+  speed?: number;
+  /** @deprecated No longer has any effect. */
+  intensity?: number;
+  /** @deprecated No longer has any effect. */
+  response?: number;
+  /** @deprecated No longer has any effect. */
+  glow?: number;
+  /** @deprecated No longer has any effect. */
+  grain?: number;
+  /** Anchor for links such as #pricing. */
+  id?: string;
+  className?: string;
+}
 
 /** Sample meters: replace them with your own. */
-const SAMPLE_METERS = [
+const SAMPLE_METERS: UsageMeter[] = [
   { id: 'seats', label: 'Team seats', unit: 'seats', unitOne: 'seat', min: 1, max: 50, step: 1, defaultValue: 5 },
   {
     id: 'calls',
@@ -136,7 +260,7 @@ const SAMPLE_METERS = [
 ];
 
 /** Sample plans and prices, not real ones: replace them with your own. */
-const SAMPLE_PLANS = [
+const SAMPLE_PLANS: UsagePlan[] = [
   {
     id: 'starter',
     name: 'Starter',
@@ -198,9 +322,9 @@ const SVG = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
   'aria-hidden': true,
-};
+} as const;
 
-function nearestIndex(stops, v) {
+function nearestIndex(stops: number[], v: number) {
   let best = 0;
   stops.forEach((s, i) => {
     if (Math.abs(s - v) < Math.abs((stops[best] ?? 0) - v)) best = i;
@@ -208,17 +332,25 @@ function nearestIndex(stops, v) {
   return best;
 }
 
-function rangeOf(m) {
+interface Range {
+  min: number;
+  max: number;
+  step: number;
+  stops: number[] | null;
+}
+
+function rangeOf(m: UsageMeter): Range {
   if (m.stops && m.stops.length > 1) return { min: 0, max: m.stops.length - 1, step: 1, stops: m.stops };
   const min = m.min ?? 0;
   const max = Math.max(min + 1, m.max ?? 100);
   return { min, max, step: m.step && m.step > 0 ? m.step : 1, stops: null };
 }
 
-const clampTo = (r, v) => (r.stops ? (r.stops[nearestIndex(r.stops, v)] ?? 0) : Math.min(r.max, Math.max(r.min, v)));
-const position = (r, v) => (r.stops ? nearestIndex(r.stops, v) : v);
+const clampTo = (r: Range, v: number) =>
+  r.stops ? (r.stops[nearestIndex(r.stops, v)] ?? 0) : Math.min(r.max, Math.max(r.min, v));
+const position = (r: Range, v: number) => (r.stops ? nearestIndex(r.stops, v) : v);
 /** 0–1 position of a value on the track (stops are evenly spaced). */
-function fraction(r, v) {
+function fraction(r: Range, v: number) {
   if (r.stops) {
     const s = r.stops;
     if (v <= (s[0] ?? 0)) return 0;
@@ -232,7 +364,6 @@ function fraction(r, v) {
   return Math.min(1, Math.max(0, (v - r.min) / (r.max - r.min)));
 }
 
-/** @param {Record<string, any>} props */
 export default function UsagePricing({
   eyebrow = 'Pricing',
   title = 'Pay for what you use, nothing more.',
@@ -249,15 +380,15 @@ export default function UsagePricing({
   accent = '#FF5A1F',
   id,
   className = '',
-}) {
+}: UsagePricingProps) {
   const uid = useId();
   const list = useMemo(() => meters.slice(0, 4), [meters]);
-  const [usage, setUsage] = useState(() => {
-    const out = {};
+  const [usage, setUsage] = useState<Record<string, number>>(() => {
+    const out: Record<string, number> = {};
     for (const m of list) out[m.id] = clampTo(rangeOf(m), defaultUsage?.[m.id] ?? m.defaultValue ?? m.min ?? 0);
     return out;
   });
-  const value = (m) => usage[m.id] ?? clampTo(rangeOf(m), m.defaultValue ?? m.min ?? 0);
+  const value = (m: UsageMeter) => usage[m.id] ?? clampTo(rangeOf(m), m.defaultValue ?? m.min ?? 0);
   const result = useMemo(() => priceFor(usage, plans), [usage, plans]);
   const rec = result.quotes.find((q) => q.id === result.recommended) ?? null;
   const recPlan = plans.find((p) => p.id === result.recommended) ?? null;
@@ -279,17 +410,23 @@ export default function UsagePricing({
     const plain = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
     const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
     return {
-      money: (n) => (Number.isInteger(n) ? whole : exact).format(n),
-      parts: (n) => (Number.isInteger(n) ? whole : exact).formatToParts(n),
-      count: (n) => (Math.abs(n) >= 10_000 ? compact : plain).format(n),
+      money: (n: number) => (Number.isInteger(n) ? whole : exact).format(n),
+      parts: (n: number) => (Number.isInteger(n) ? whole : exact).formatToParts(n),
+      count: (n: number) => (Math.abs(n) >= 10_000 ? compact : plain).format(n),
     };
   }, [locale, currency]);
-  const amount = (m, n) => {
+  const amount = (m: UsageMeter | undefined, n: number) => {
     const unit = n === 1 && m?.unitOne ? m.unitOne : m?.unit;
     return fmt.count(n) + (unit ? ' ' + unit : '');
   };
-  const meterOf = (id) => list.find((m) => m.id === id);
-  const labelOf = (id) => meterOf(id)?.label ?? id;
+  const meterOf = (id: string) => list.find((m) => m.id === id);
+  const labelOf = (id: string) => meterOf(id)?.label ?? id;
+  /** 'Over the team seats, API calls per month and storage limits'. Names that start with an acronym keep their capitals. */
+  const overText = (ids: string[]) => {
+    const names = ids.map(labelOf).map((n) => (/^\\p{Lu}{2}/u.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1)));
+    const last = names.pop();
+    return 'Over the ' + (names.length ? names.join(', ') + ' and ' + last + ' limits' : last + ' limit');
+  };
 
   const total = rec?.total ?? null;
   const figure = total === null ? (rec ? 'Custom' : '—') : fmt.money(total);
@@ -309,8 +446,8 @@ export default function UsagePricing({
   }, [sentence]);
 
   // The figure slides in the direction of the change: up when it grows, down when it shrinks.
-  const numRef = useRef(null);
-  const ghostRef = useRef(null);
+  const numRef = useRef<HTMLSpanElement>(null);
+  const ghostRef = useRef<HTMLSpanElement>(null);
   const prev = useRef({ text: figure, total });
   useLayoutEffect(() => {
     const before = prev.current;
@@ -346,7 +483,7 @@ export default function UsagePricing({
     };
   }, []);
 
-  const set = (m, raw) => {
+  const set = (m: UsageMeter, raw: number) => {
     const r = rangeOf(m);
     const v = r.stops ? (r.stops[Math.round(raw)] ?? 0) : clampTo(r, raw);
     touched.current = true;
@@ -356,15 +493,13 @@ export default function UsagePricing({
     onUsageChange?.(next, priceFor(next, plans));
   };
 
-  const vars = { '--upr-accent-prop': accent };
+  const vars = { '--upr-accent-prop': accent } as CSSProperties;
   const titleId = uid + '-t';
   const recHref = recPlan?.href;
   const ctaText = recPlan ? (recPlan.cta ?? 'Choose ' + recPlan.name) : '';
 
   return (
-    <section
-      id={id}
-      data-mech="usage-pricing"
+    <section id={id} data-mech="usage-pricing"
       className={'cg-upr ' + className}
       data-theme={theme}
       style={vars}
@@ -392,7 +527,7 @@ export default function UsagePricing({
             const id = uid + '-m-' + m.id;
             const inc = rec?.lines.find((l) => l.meter === m.id)?.included ?? 0;
             const incFrac = fraction(r, inc);
-            const style = { '--upr-p': fraction(r, v), '--upr-inc': incFrac };
+            const style = { '--upr-p': fraction(r, v), '--upr-inc': incFrac } as CSSProperties;
             const lo = r.stops ? (r.stops[0] ?? 0) : r.min;
             const hi = r.stops ? (r.stops[r.stops.length - 1] ?? 0) : r.max;
             return (
@@ -401,13 +536,10 @@ export default function UsagePricing({
                   <label htmlFor={id} className="cg-upr__label">
                     {m.label}
                   </label>
-                  <output htmlFor={id} aria-live="off" className="cg-upr__value">
-                    <MechDrum text={String(amount(m, v))} />
-                  </output>
+                  <output htmlFor={id} aria-live="off" className="cg-upr__value"><MechDrum text={String(amount(m, v))} /></output>
                 </div>
                 <div className="cg-upr__track">
-                  <input
-                    data-m="fader"
+                  <input data-m="fader"
                     id={id}
                     className="cg-upr__range"
                     type="range"
@@ -438,16 +570,14 @@ export default function UsagePricing({
           <p className="cg-upr__quote-label">Your monthly estimate</p>
           <p className="cg-upr__figure">
             <span className="cg-upr__clip">
-              <span ref={numRef} className="cg-upr__num">
-                <MechDrum text={figure} />
-              </span>
+              <span ref={numRef} className="cg-upr__num"><MechDrum text={figure} /></span>
               <span ref={ghostRef} className="cg-upr__ghost" aria-hidden="true" />
             </span>
             {total !== null && <span className="cg-upr__per">/ month</span>}
           </p>
           {rec ? (
             <p className="cg-upr__rec">
-              <span className="cg-upr__badge">
+              <span data-m="tag" className="cg-upr__badge">
                 <svg {...SVG}>
                   <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
@@ -523,13 +653,7 @@ export default function UsagePricing({
               const best = q.id === result.recommended;
               const p = plans.find((x) => x.id === q.id);
               return (
-                <li
-                  data-m="slab"
-                  key={q.id}
-                  className="cg-upr__plan"
-                  data-best={best || undefined}
-                  data-fits={q.fits || undefined}
-                >
+                <li data-m="slab" key={q.id} className="cg-upr__plan" data-best={best || undefined} data-fits={q.fits || undefined}>
                   <span className="cg-upr__plan-name">
                     {q.name}
                     {best && (
@@ -548,7 +672,7 @@ export default function UsagePricing({
                         <svg {...SVG} width={14} height={14}>
                           <path d="M6 6l12 12M18 6 6 18" />
                         </svg>
-                        {'Over the ' + q.over.map((o) => labelOf(o).toLowerCase()).join(' and ') + ' limit'}
+                        {overText(q.over)}
                       </span>
                     ) : q.total === null ? (
                       'Custom price'
@@ -559,18 +683,13 @@ export default function UsagePricing({
                       </>
                     )}
                   </span>
-                  {!best &&
-                    p &&
-                    (p.href || (onChoose && p.cta)) &&
-                    (p.href ? (
-                      <a className="cg-upr__plan-link" href={p.href}>
-                        {p.cta ?? 'Choose ' + p.name}
-                      </a>
+                  {!best && p && (p.href || (onChoose && p.cta)) && (
+                    p.href ? (
+                      <a className="cg-upr__plan-link" href={p.href}>{p.cta ?? 'Choose ' + p.name}</a>
                     ) : (
-                      <button type="button" className="cg-upr__plan-link" onClick={() => onChoose?.(p.id, usage)}>
-                        {p.cta ?? 'Choose ' + p.name}
-                      </button>
-                    ))}
+                      <button type="button" className="cg-upr__plan-link" onClick={() => onChoose?.(p.id, usage)}>{p.cta ?? 'Choose ' + p.name}</button>
+                    )
+                  )}
                 </li>
               );
             })}
