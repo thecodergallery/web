@@ -1,12 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import type { UiStyle } from '@/registry';
+import { UI_STYLE_INFO } from './uiStyleInfo';
 
-const STYLES: { id: UiStyle; name: string; hint: string }[] = [
-  { id: 'mechanical', name: 'Mechanical', hint: 'Default. Solid edges, keys that press' },
-  { id: 'glass', name: 'Glass', hint: 'See-through layers over a picture' },
-  { id: 'soft', name: 'Soft', hint: 'Gentle shadows, buttons that squash' },
-];
+const STYLES = UI_STYLE_INFO.map((s) => (s.id === 'mechanical' ? { ...s, hint: `Default. ${s.hint}` } : s));
 
 /** Picks the look of the component: it changes the preview, the code and the install command. */
 export function UiStyleMenu({ value, onChange, ready, same = false }: { value: UiStyle; onChange: (ui: UiStyle) => void; ready: (ui: UiStyle) => boolean; same?: boolean }) {

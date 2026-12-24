@@ -1,60 +1,95 @@
-# React + TypeScript + Vite
+# CoderGallery
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Free animated React components in three UI styles.** Copy the code, or install with one command.
 
-Currently, two official plugins are available:
+[Browse components](https://codergallery.com/components) · [Templates](https://codergallery.com/components/templates) · [Use with AI](https://codergallery.com/ai) · [Playground](https://codergallery.com/playground)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[![The same poll card in the Mechanical, Glass and Soft styles](docs/images/ui-styles.webp)](https://codergallery.com)
 
-## React Compiler
+- **142 components, sections and templates.** Heroes, pricing, navbars, galleries, charts, backgrounds, text animations, 404 pages and 12 full-page templates.
+- **Three UI styles.** 110 components come in Mechanical, Glass and Soft. Same props, same code, another look.
+- **Your stack.** Every component comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
+- **No dependencies.** A component imports React and nothing else. The code is yours to edit.
+- **Made for AI tools.** An MCP server lets Claude Code, Cursor, Codex, VS Code and Lovable search and install components.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Install a component
 
-## Expanding the Oxlint configuration
+You need a React project with [shadcn/ui](https://ui.shadcn.com/docs/installation) set up.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npx shadcn@latest add https://codergallery.com/r/usage-pricing.json
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Add an ending to the name to pick the version:
 
-## One palette across a page
+| | JavaScript | TypeScript |
+|---|---|---|
+| **CSS** | `usage-pricing` | `usage-pricing-ts` |
+| **Tailwind CSS** | `usage-pricing-tw` | `usage-pricing-ts-tw` |
 
-Turn on **Preview page palette** in a component demo to try the colours below. Set any subset of these custom properties on a wrapper or on :root. Unset values keep each component's own theme and accent. Headings, titles, large figures and wordmarks use --cg-font-display. Other text uses --cg-font-body. The display font falls back to the body override. Omit both to preserve the original typefaces. Text effects use the foreground, panels use the card colour (text on a card uses the optional --cg-card-fg, falling back to --cg-fg; dark text on accent fills uses --cg-ink and light text on ink fills uses --cg-paper; the video hero also reads --cg-hero-title-size, --cg-hero-title-weight, --cg-hero-copy-width and --cg-hero-shade) and canvas effects use the accent. Use six-digit hex for canvas and WebGL colours. Remount canvas effects after switching palettes if they sample colours on mount.
+For another UI style, put `-glass` or `-soft` after the component's name, as in `usage-pricing-glass-ts-tw`.
 
-```css
-.launch {
-  --cg-bg: #101318;
-  --cg-fg: #f8fafc;
-  --cg-muted: #b1bccb;
-  --cg-card: #1a202b;
-  --cg-border: #354052;
-  --cg-accent: #72e6bd;
-  --cg-font-display: Georgia, serif;
-  --cg-font-body: Arial, sans-serif;
-}
-```
+Then use it:
 
 ```jsx
-<main className="launch">
-  <StatsBand />
-  <BentoFeatures decoration="none" />
-  <ContactSection decoration="none" />
-  <WordmarkFooter />
-</main>
+import UsagePricing from '@/components/UsagePricing/UsagePricing';
+
+export default function Page() {
+  return <UsagePricing theme="light" accent="#2F54FF" />;
+}
 ```
 
-Use the Gradients control in section demos to compare the original artwork with a flat background. Set --cg-decoration to none on the wrapper to turn off those gradients together. Check button contrast when overriding the accent.
+Every component page on [codergallery.com](https://codergallery.com/components) has a live preview, settings, props and the full source, so you can also copy the files yourself.
+
+## Use it with an AI tool
+
+```bash
+claude mcp add --transport http codergallery https://mcp.codergallery.com/mcp
+```
+
+Then ask for a page:
+
+> Build a landing page for a yoga studio with CoderGallery components, in the Soft style.
+
+Setup for Cursor, Codex, VS Code and Lovable is on [codergallery.com/ai](https://codergallery.com/ai). The server's code is in [`mcp/`](mcp).
+
+## One look for the whole page
+
+Set these once and every component follows:
+
+```css
+:root {
+  --cg-bg: #101318;
+  --cg-fg: #f8fafc;
+  --cg-card: #1a202b;
+  --cg-accent: #72e6bd;
+  --cg-font-display: 'Your heading font', serif;
+  --cg-font-body: 'Your text font', sans-serif;
+}
+```
+
+All variables are in [docs/THEMING.md](docs/THEMING.md).
+
+## Work on this repo
+
+```bash
+npm ci
+npm run dev
+```
+
+| Folder | What is in it |
+|---|---|
+| `src/registry/components` | The components in JavaScript and CSS |
+| `flavors` | The TypeScript and Tailwind versions |
+| `src/ui-styles` | The Glass and Soft styles |
+| `src/pages` | The website |
+| `mcp` | The MCP server |
+| `docs` | The design system, component standards and UI styles |
+
+Found a bug or have an idea? [Open an issue](https://github.com/thecodergallery/web/issues). Before you change a component, read [AGENTS.md](AGENTS.md) and [docs/COMPONENT_STANDARDS.md](docs/COMPONENT_STANDARDS.md).
+
+## License
+
+[MIT](LICENSE). Free for personal and commercial projects.
+
+Made by Saifullah Khan, [@codergallery](https://instagram.com/codergallery) on Instagram.

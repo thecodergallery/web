@@ -82,7 +82,7 @@ export function Hero() {
           <span className="hm-mask"><span className="hm-quiet">Copy, paste, ship.</span></span>
         </h1>
         <p className="hm-lead hm-rise" style={{ ['--i' as string]: 2 }}>
-          {registry.length} components, sections and templates in TypeScript or JavaScript, with Tailwind or plain CSS. Free and open source.
+          {registry.length} components, sections and templates, with three UI styles to pick from. TypeScript or JavaScript, Tailwind or plain CSS. Free and open source.
         </p>
         <div className="hm-actions hm-rise" style={{ ['--i' as string]: 3 }}>
           <Link to="/components" className="main-action">Browse components <ArrowRight size={17} className="hm-arrow" /></Link>

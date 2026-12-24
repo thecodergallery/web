@@ -7,6 +7,7 @@ import { useInView } from '@/lib/motion';
 const questions = [
   ['Can I use these components in client projects?', 'Yes. All components, sections and templates are free for personal and commercial projects. You can edit the source to fit your project.'],
   ['How do I add a component to my app?', 'Open a component, adjust the preview and choose your language and styling. Run the shadcn command or copy the source files into your project. The usage example shows how to import and render it.'],
+  ['What are Mechanical, Glass and Soft?', 'Three looks for the same components. Mechanical has solid edges and keys that press, Glass has see-through panels, and Soft has raised, cushioned surfaces. Props and code stay the same, so you can switch by installing the other version. Background and text effects look the same in every style, and templates keep their own design.'],
   ['Do I need TypeScript or Tailwind CSS?', 'You can choose JavaScript or TypeScript and pair either with plain CSS or Tailwind CSS. The components use React and work without a separate animation library.'],
   ['Can I use CoderGallery with an AI editor?', <>Yes. Copy a prompt with the component source into your editor, or <Link className="underline underline-offset-4" to="/ai">connect to the CoderGallery MCP server</Link> to search the library and install components.</>],
 ] as const;
