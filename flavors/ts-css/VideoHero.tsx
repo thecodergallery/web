@@ -195,6 +195,7 @@ export default function VideoHero({
     setPaused(!paused);
   };
 
+  const hasToggle = showControls && ((!count && (!!src || decoration !== 'none')) || (count > 1 && slideshow));
   return (
     <section id={id} data-mech="video-hero"
       className={`video-hero ${className}`}
@@ -256,6 +257,8 @@ export default function VideoHero({
           </div>
         </div>
 
+        {/* Without facts or a pause button there is nothing for the line to divide. */}
+        {(stats.length > 0 || hasToggle) && (
         <div className="video-hero__bar">
           {stats.length > 0 && (
             <dl className="video-hero__stats">
@@ -267,7 +270,7 @@ export default function VideoHero({
               ))}
             </dl>
           )}
-          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
+          {hasToggle && (
           <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="video-hero__toggle" onClick={toggle} aria-label={paused ? 'Play background' : 'Pause background'}>
             <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
               <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
@@ -279,6 +282,7 @@ export default function VideoHero({
           </button>
           )}
         </div>
+        )}
       </div>
 
       {film && full && (

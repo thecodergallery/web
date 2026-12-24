@@ -360,11 +360,11 @@ export default function GalleryMasonry({
                       fontFamily:
                         'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
                     }}
-                    className="[font-size:clamp(13px,2.4cqi,15px)] font-semibold"
+                    className="[font-size:clamp(15px,2.4cqi,17px)] leading-[1.3] font-semibold"
                   >
                     {im.title}
                   </span>
-                  {im.meta && <span>{im.meta}</span>}
+                  {im.meta && <span className="[font-size:13px]">{im.meta}</span>}
                   {im.category && (
                     <span
                       style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}

@@ -9,7 +9,7 @@
   overflow: clip;
   box-sizing: border-box;
   width: 100%;
-  padding: clamp(40px, 8vw, 104px) clamp(16px, 5vw, 64px);
+  padding: clamp(40px, 8vw, 104px) var(--cg-section-x, clamp(20px, 5vw, 56px));
   background: var(--ph-bg);
   color: var(--ph-fg);
   font-family: var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
@@ -42,7 +42,7 @@
 .cg-ph__inner {
   width: 100%;
   container-type: inline-size;
-  max-width: 1200px;
+  max-width: calc(var(--cg-section-max, 1240px) - 2 * var(--cg-section-x, clamp(20px, 5vw, 56px)));
   margin: 0 auto;
 }
 .cg-ph__grid {

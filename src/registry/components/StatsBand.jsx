@@ -189,7 +189,9 @@ export default function StatsBand({
                     <span className="stats-band__ticks" aria-hidden="true">
                       {Array.from({ length: ticks }, (_, k) => (
                         <i
-                          style={{ height: 18 + (65 * (k + 1)) / ticks + 16 * Math.sin(k * 4 + i * 3) + '%' }}
+                          style={{
+                            height: (18 + (65 * (k + 1)) / ticks + 16 * Math.sin(k * 4 + i * 3)).toFixed(2) + '%',
+                          }}
                           key={k}
                           data-on={k < lit || undefined}
                         />

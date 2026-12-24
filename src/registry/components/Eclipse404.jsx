@@ -56,8 +56,8 @@ export default function Eclipse404({
           {Array.from({ length: 70 }, (_, i) => (
             <circle
               key={i}
-              cx={100 + Math.cos(i * 32) * (i + 6)}
-              cy={100 + Math.sin(i * 32) * (i + 6)}
+              cx={+(100 + Math.cos(i * 32) * (i + 6)).toFixed(2)}
+              cy={+(100 + Math.sin(i * 32) * (i + 6)).toFixed(2)}
               fill="white"
               r={(i % 4) * 0.28}
             />
@@ -71,7 +71,7 @@ export default function Eclipse404({
               key={i}
               cx="100"
               cy={126 + i * 2.35}
-              rx={Math.sqrt(Math.max(0, 7396 - (26 + i * 2.35) ** 2))}
+              rx={+Math.sqrt(Math.max(0, 7396 - (26 + i * 2.35) ** 2)).toFixed(2)}
               ry={7 + i * 0.04}
               fill="#19181d"
               stroke="var(--a)"

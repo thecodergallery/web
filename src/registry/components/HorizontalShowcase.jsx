@@ -416,9 +416,9 @@ export default function HorizontalShowcase({
                                 return (
                                   <ellipse
                                     key={k}
-                                    cx={Math.sin(t * 6.28 + i) * 62}
+                                    cx={+(Math.sin(t * 6.28 + i) * 62).toFixed(2)}
                                     cy={210 - t * 420}
-                                    rx={Math.max(42, rad + 44)}
+                                    rx={+Math.max(42, rad + 44).toFixed(2)}
                                     ry={45 + i * 6}
                                     transform={'rotate(' + i * 35 * t + ')'}
                                     stroke="#161316"

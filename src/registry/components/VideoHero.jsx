@@ -157,6 +157,7 @@ export default function VideoHero({
     setPaused(!paused);
   };
 
+  const hasToggle = showControls && ((!count && (!!src || decoration !== 'none')) || (count > 1 && slideshow));
   return (
     <section
       id={id}
@@ -275,52 +276,57 @@ export default function VideoHero({
           </div>
         </div>
 
-        <div className="video-hero__bar">
-          {stats.length > 0 && (
-            <dl className="video-hero__stats">
-              {stats.map((s, i) => (
-                <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i }}>
-                  <dt className="video-hero__stat-label">{s.label}</dt>
-                  <dd
-                    style={{
-                      fontFamily:
-                        'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-                    }}
-                    className="video-hero__stat-value"
-                  >
-                    <MechDrum text={String(s.value)} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
-            <button
-              data-m="key"
-              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
-              type="button"
-              className="video-hero__toggle"
-              onClick={toggle}
-              aria-label={paused ? 'Play background' : 'Pause background'}
-            >
-              <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
-                <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
-                <circle
-                  ref={ringRef}
-                  className="video-hero__ring-fill"
-                  data-scene={!!count || !src || undefined}
-                  cx="24"
-                  cy="24"
-                  r="22"
-                  pathLength={1}
-                />
-              </svg>
-              <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
-              </svg>
-            </button>
-          )}
-        </div>
+        {/* Without facts or a pause button there is nothing for the line to divide. */}
+        {(stats.length > 0 || hasToggle) && (
+          <div className="video-hero__bar">
+            {stats.length > 0 && (
+              <dl className="video-hero__stats">
+                {stats.map((s, i) => (
+                  <div key={s.label} className="video-hero__stat" style={{ '--vh-i': i }}>
+                    <dt className="video-hero__stat-label">{s.label}</dt>
+                    <dd
+                      style={{
+                        fontFamily:
+                          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                      }}
+                      className="video-hero__stat-value"
+                    >
+                      <MechDrum text={String(s.value)} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {hasToggle && (
+              <button
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                type="button"
+                className="video-hero__toggle"
+                onClick={toggle}
+                aria-label={paused ? 'Play background' : 'Pause background'}
+              >
+                <svg className="video-hero__ring" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle className="video-hero__ring-track" cx="24" cy="24" r="22" pathLength={1} />
+                  <circle
+                    ref={ringRef}
+                    className="video-hero__ring-fill"
+                    data-scene={!!count || !src || undefined}
+                    cx="24"
+                    cy="24"
+                    r="22"
+                    pathLength={1}
+                  />
+                </svg>
+                <svg className="video-hero__toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
+                </svg>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {film && full && (

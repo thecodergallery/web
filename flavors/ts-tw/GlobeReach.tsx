@@ -313,8 +313,8 @@ const wrap = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const rgba = (c: Rgb, a: number) => `rgba(${Math.round(c[0])}, ${Math.round(c[1])}, ${Math.round(c[2])}, ${a})`;
 const toVec = (lat: number, lon: number): Vec => [Math.cos(lat * DEG) * Math.sin(lon * DEG), Math.sin(lat * DEG), Math.cos(lat * DEG) * Math.cos(lon * DEG)];
-const fmtLat = (v: number) => Math.abs(Math.round(v)) + '° ' + (v >= 0 ? 'N' : 'S');
-const fmtLon = (v: number) => Math.abs(Math.round(v)) + '° ' + (v >= 0 ? 'E' : 'W');
+const fmtLat = (v: number) => Math.abs(Math.round(v)) + '°\u00a0' + (v >= 0 ? 'N' : 'S');
+const fmtLon = (v: number) => Math.abs(Math.round(v)) + '°\u00a0' + (v >= 0 ? 'E' : 'W');
 const where = (v: View) => 'Centred on ' + fmtLon(v.lon) + ', ' + fmtLat(v.lat);
 
 let landBits: Uint8Array | null = null;

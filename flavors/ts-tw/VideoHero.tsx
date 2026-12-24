@@ -324,6 +324,7 @@ export default function VideoHero({
     setPaused(!paused);
   };
 
+  const hasToggle = showControls && ((!count && (!!src || decoration !== 'none')) || (count > 1 && slideshow));
   return (
     <section id={id} data-mech="video-hero"
       data-video-hero=""
@@ -432,6 +433,8 @@ export default function VideoHero({
           </div>
         </div>
 
+        {/* Without facts or a pause button there is nothing for the line to divide. */}
+        {(stats.length > 0 || hasToggle) && (
         <div className="flex items-end justify-between gap-[20px] pt-[22px] [border-top:1px_solid_var(--vh-line)]">
           {stats.length > 0 && (
             <dl className="flex flex-wrap gap-[18px_clamp(24px,5cqi,64px)] m-0">
@@ -443,7 +446,7 @@ export default function VideoHero({
               ))}
             </dl>
           )}
-          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
+          {hasToggle && (
           <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
             type="button"
             data-vh-toggle=""
@@ -470,6 +473,7 @@ export default function VideoHero({
           </button>
           )}
         </div>
+        )}
       </div>
 
       {film && full && (

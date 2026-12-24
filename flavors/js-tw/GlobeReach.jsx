@@ -236,8 +236,8 @@ const toVec = (lat, lon) => [
   Math.sin(lat * DEG),
   Math.cos(lat * DEG) * Math.cos(lon * DEG),
 ];
-const fmtLat = (v) => Math.abs(Math.round(v)) + '° ' + (v >= 0 ? 'N' : 'S');
-const fmtLon = (v) => Math.abs(Math.round(v)) + '° ' + (v >= 0 ? 'E' : 'W');
+const fmtLat = (v) => Math.abs(Math.round(v)) + '°\u00a0' + (v >= 0 ? 'N' : 'S');
+const fmtLon = (v) => Math.abs(Math.round(v)) + '°\u00a0' + (v >= 0 ? 'E' : 'W');
 const where = (v) => 'Centred on ' + fmtLon(v.lon) + ', ' + fmtLat(v.lat);
 
 let landBits = null;

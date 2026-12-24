@@ -391,6 +391,11 @@
   color: var(--evs-muted);
   font: 500 13px/1.3 var(--evs-mono);
 }
+/* A session with its slot to itself has room for its title on one line. */
+.cg-evs__list > .cg-evs__session:only-child {
+  grid-column: 1 / -1;
+  max-width: 640px;
+}
 .cg-evs__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));

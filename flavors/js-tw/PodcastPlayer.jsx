@@ -725,8 +725,8 @@ export default function PodcastPlayer({
   const nowChapter = chapAt >= 0 ? chaps[chapAt] : undefined;
   const W = Math.max(1, bars.length) * 4;
   const barRects = bars.map((v, i) => {
-    const h = 6 + v * 88;
-    return <rect key={i} x={i * 4 + 0.7} y={50 - h / 2} width={2.6} height={h} rx={1.3} />;
+    const h = +(6 + v * 88).toFixed(2); // rounded, so server and browser agree
+    return <rect key={i} x={i * 4 + 0.7} y={+(50 - h / 2).toFixed(2)} width={2.6} height={h} rx={1.3} />;
   });
   const wave = (
     <svg

@@ -286,6 +286,7 @@ export default function VideoHero({
     setPaused(!paused);
   };
 
+  const hasToggle = showControls && ((!count && (!!src || decoration !== 'none')) || (count > 1 && slideshow));
   return (
     <section
       id={id}
@@ -446,64 +447,74 @@ export default function VideoHero({
           </div>
         </div>
 
-        <div className="flex items-end justify-between gap-[20px] pt-[22px] [border-top:1px_solid_var(--vh-line)]">
-          {stats.length > 0 && (
-            <dl className="flex flex-wrap gap-[18px_clamp(24px,5cqi,64px)] m-0">
-              {stats.map((s, i) => (
-                <div key={s.label} data-vh-stat="" className="flex flex-col-reverse gap-[4px]" style={{ '--vh-i': i }}>
-                  <dt className="text-[color:var(--vh-muted)] [font-size:13px]">{s.label}</dt>
-                  <dd
-                    style={{
-                      fontFamily:
-                        'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
-                    }}
-                    className="m-0 [font-size:clamp(1.35rem,3cqi,2rem)] font-semibold tracking-[-0.03em] tabular-nums"
+        {/* Without facts or a pause button there is nothing for the line to divide. */}
+        {(stats.length > 0 || hasToggle) && (
+          <div className="flex items-end justify-between gap-[20px] pt-[22px] [border-top:1px_solid_var(--vh-line)]">
+            {stats.length > 0 && (
+              <dl className="flex flex-wrap gap-[18px_clamp(24px,5cqi,64px)] m-0">
+                {stats.map((s, i) => (
+                  <div
+                    key={s.label}
+                    data-vh-stat=""
+                    className="flex flex-col-reverse gap-[4px]"
+                    style={{ '--vh-i': i }}
                   >
-                    <MechDrum text={String(s.value)} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {showControls && ((!count && (src || decoration !== 'none')) || (count > 1 && slideshow)) && (
-            <button
-              data-m="key"
-              style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
-              type="button"
-              data-vh-toggle=""
-              className="relative grid place-items-center flex-none w-[48px] h-[48px] p-0 border-0 rounded-full bg-transparent text-inherit cursor-pointer"
-              onClick={toggle}
-              aria-label={paused ? 'Play background' : 'Pause background'}
-            >
-              <svg
-                className="absolute inset-0 w-full h-full [transform:rotate(-90deg)]"
-                viewBox="0 0 48 48"
-                aria-hidden="true"
+                    <dt className="text-[color:var(--vh-muted)] [font-size:13px]">{s.label}</dt>
+                    <dd
+                      style={{
+                        fontFamily:
+                          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+                      }}
+                      className="m-0 [font-size:clamp(1.35rem,3cqi,2rem)] font-semibold tracking-[-0.03em] tabular-nums"
+                    >
+                      <MechDrum text={String(s.value)} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {hasToggle && (
+              <button
+                data-m="key"
+                style={{
+                  fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
+                }}
+                type="button"
+                data-vh-toggle=""
+                className="relative grid place-items-center flex-none w-[48px] h-[48px] p-0 border-0 rounded-full bg-transparent text-inherit cursor-pointer"
+                onClick={toggle}
+                aria-label={paused ? 'Play background' : 'Pause background'}
               >
-                <circle
-                  className="fill-none [stroke:var(--vh-line)] [stroke-width:2]"
-                  cx="24"
-                  cy="24"
-                  r="22"
-                  pathLength={1}
-                />
-                <circle
-                  ref={ringRef}
-                  data-vh-ring-fill=""
-                  className="fill-none [stroke:var(--vh-accent)] [stroke-width:2] [stroke-linecap:round] [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_0.25s_linear]"
-                  data-scene={!!count || !src || undefined}
-                  cx="24"
-                  cy="24"
-                  r="22"
-                  pathLength={1}
-                />
-              </svg>
-              <svg className="w-[16px] h-[16px] [fill:currentColor]" viewBox="0 0 24 24" aria-hidden="true">
-                <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
-              </svg>
-            </button>
-          )}
-        </div>
+                <svg
+                  className="absolute inset-0 w-full h-full [transform:rotate(-90deg)]"
+                  viewBox="0 0 48 48"
+                  aria-hidden="true"
+                >
+                  <circle
+                    className="fill-none [stroke:var(--vh-line)] [stroke-width:2]"
+                    cx="24"
+                    cy="24"
+                    r="22"
+                    pathLength={1}
+                  />
+                  <circle
+                    ref={ringRef}
+                    data-vh-ring-fill=""
+                    className="fill-none [stroke:var(--vh-accent)] [stroke-width:2] [stroke-linecap:round] [stroke-dasharray:1] [stroke-dashoffset:1] [transition:stroke-dashoffset_0.25s_linear]"
+                    data-scene={!!count || !src || undefined}
+                    cx="24"
+                    cy="24"
+                    r="22"
+                    pathLength={1}
+                  />
+                </svg>
+                <svg className="w-[16px] h-[16px] [fill:currentColor]" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7z M13.5 5H17v14h-3.5z'} />
+                </svg>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {film && full && (

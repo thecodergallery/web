@@ -325,8 +325,8 @@ export default function GalleryMasonry({
                   }}
                   className="absolute left-[clamp(6px,1.6cqi,10px)] right-[clamp(6px,1.6cqi,10px)] bottom-[clamp(6px,1.6cqi,10px)] box-border [max-height:calc(100%_-_12px)] overflow-hidden flex flex-col [&>*]:flex-none gap-[2px] p-[clamp(7px,2cqi,12px)_clamp(9px,2.4cqi,14px)] rounded-[10px] bg-[var(--cg-ink,#101011)] text-[color:var(--cg-paper,#f4f4f5)] opacity-[0] [transform:translateY(12px)] [transition:opacity_0.3s,transform_0.35s_cubic-bezier(0.2,0.8,0.2,1)]"
                 >
-                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:clamp(13px,2.4cqi,15px)] font-semibold">{im.title}</span>
-                  {im.meta && <span>{im.meta}</span>}
+                  <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:clamp(15px,2.4cqi,17px)] leading-[1.3] font-semibold">{im.title}</span>
+                  {im.meta && <span className="[font-size:13px]">{im.meta}</span>}
                   {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244,244,245,0.8)] [font-size:13px] ">{im.category}</span>}
                 </span>
               </button>
