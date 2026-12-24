@@ -18,7 +18,7 @@ for v in "$([ "$LANG_" = ts ] && echo -ts || echo '')" "$([ "$LANG_" = ts ] && e
   if npx next build > build.log 2>&1; then echo "RESULT build ok$T"; else echo "RESULT BUILD FAILED$T"; tail -80 build.log; FAILED=1; continue; fi
   grep -iE "warn|error" build.log | sort | uniq -c | head -20
   npx next start -p 4300 > start.log 2>&1 & PID=$!; sleep 5
-  node "$REPO/scripts/next-test-look.mjs" "$T" "$RUNNER_TEMP/shots" || FAILED=1
+  cp "$REPO/scripts/next-test-look.mjs" . ; node next-test-look.mjs "$T" "$RUNNER_TEMP/shots" || FAILED=1
   grep -iE "error" start.log | sort | uniq -c | head; kill $PID; pkill -f next-server; sleep 1
 done
 exit $FAILED
