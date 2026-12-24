@@ -172,7 +172,7 @@
 }
 
 .changelog__nav-version {
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 14px;
   font-weight: 600;
 }
@@ -223,7 +223,7 @@
   padding: 5px 12px;
   border: 1px solid var(--cl-line);
   border-radius: 10px;
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 13px;
   font-weight: 600;
 }

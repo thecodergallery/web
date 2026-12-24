@@ -30,11 +30,13 @@ Some names only tell a style what an element is: `pane` (a panel), `main` (the m
 3. Check all four versions, both themes, 390 and 1280px, your own `--cg-*` colours, and text contrast.
 
 ## The picture behind Glass
-Sections paint their own backdrop. Set `--cg-glass-backdrop: none` to show your own picture instead.
+Sections paint their own backdrop: a round shape and two stripes. Without a `--cg-accent` on the page they are orange, blue and sky.
+With one they are quiet tones of it (`--g-tone-a`, `-b`, `-c`): dark ones in the dark theme, pale ones in the light theme, so text stays readable on them.
+Only set `--cg-glass-backdrop: none` when the page has a picture of its own there. On a plain page glass has nothing to show and looks flat.
 Floating pieces (navbar, dock, modal, toasts, command palette) show whatever is on the page behind them.
 With "reduce transparency" switched on, the panels are solid.
 
-`--g-disc` is the size of the round shape and `--g-from` is where the stripes start. `--g-band` is how wide the blue one is. Change them for a section whose loose text would touch either one. A button straight on the picture is a pane of its own; inside a pane it is lighter (`--g-key`).
+`--g-disc` is the size of the round shape and `--g-from` is where the stripes start. `--g-band` is how wide the first one is. Change them for a section whose loose text would touch either one. A button straight on the picture is a pane of its own; inside a pane it is lighter (`--g-key`).
 
 ## Soft
 - One calm surface. A panel (`pane`) rises out of it, a field or a tray is pressed into it, and a card inside a panel is a

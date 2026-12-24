@@ -27,9 +27,9 @@
   gap: clamp(44px, 7cqi, 80px);
   align-items: center;
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
-  padding: clamp(56px, 9cqi, 120px) clamp(20px, 5cqi, 56px);
+  padding: clamp(56px, 9cqi, 120px) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 
 @container (min-width: 760px) {
@@ -157,7 +157,7 @@
   border-radius: 16px;
   background: var(--th-term);
   color: var(--cg-paper, #f4f4f5);
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: clamp(12.5px, 1.5cqi, 14.5px);
   text-align: left;
 }
@@ -262,7 +262,7 @@
 
 .terminal-hero {background-image: var(--cg-decoration, linear-gradient(var(--th-line) 1px, transparent 1px)),var(--cg-decoration, linear-gradient(90deg,var(--th-line) 1px,transparent 1px)); background-size: 56px 56px;}
 .terminal-hero > div {background: var(--cg-decoration, radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%));}
-.terminal-hero h1 {font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.075em; font-weight: 700;}
+.terminal-hero h1 {font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace); letter-spacing: -.075em; font-weight: 700;}
 .terminal-hero a {border-radius: 10px;}
 
 /* Key: a solid edge that presses down. */

@@ -186,7 +186,7 @@
 .cg-lens__value {
   min-width: 5ch;
   color: var(--lr-muted);
-  font: 500 13px/1 Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 13px/1 var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }

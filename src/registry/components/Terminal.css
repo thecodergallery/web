@@ -37,7 +37,7 @@
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font: 500 13px/1 Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 13px/1 var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   letter-spacing: 0.04em;
   opacity: 0.75;
 }

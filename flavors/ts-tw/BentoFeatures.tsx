@@ -254,7 +254,7 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
               />
             ))}
           </div>
-          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="font-mono text-[13px] text-[color:var(--bf-muted)]">99.98% uptime · last 30 days</span>
+          <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13px] text-[color:var(--bf-muted)]">99.98% uptime · last 30 days</span>
         </div>
       );
     default:

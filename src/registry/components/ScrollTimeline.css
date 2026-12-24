@@ -84,11 +84,11 @@
   align-self: start;
 }
 .scroll-timeline__count {
-  font: bold 48px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: bold 48px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   margin-top: 32px;
 }
 .scroll-timeline__count small {
-  font: 16px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 16px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   color: var(--muted);
 }
 .scroll-timeline__list {
@@ -123,7 +123,7 @@
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 100%;
-  font: 14px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 14px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 .scroll-timeline__entry[data-on] .scroll-timeline__dot {
   background: var(--a);
@@ -136,7 +136,7 @@
   border-top: 1px solid var(--line);
 }
 .scroll-timeline__date {
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 .scroll-timeline__entry-text {
   color: var(--muted);

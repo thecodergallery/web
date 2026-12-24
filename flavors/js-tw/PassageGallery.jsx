@@ -83,7 +83,7 @@ const styles = `.passage-gallery {
   margin: 0;
 }
 .passage-gallery small {
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   color: var(--dim);
   letter-spacing: 0.06em;
 }
@@ -140,7 +140,7 @@ const styles = `.passage-gallery {
   min-height: 0;
 }
 .passage-gallery .print span {
-  font: 10px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 10px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
@@ -258,7 +258,7 @@ const styles = `.passage-gallery {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-  font: 600 clamp(30px, 8cqw, 90px) Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 600 clamp(30px, 8cqw, 90px) var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   letter-spacing: -0.08em;
   color: var(--accent);
 }

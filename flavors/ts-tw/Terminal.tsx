@@ -157,11 +157,11 @@ export default function Terminal({
           <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#f4f4f5)]/[0.16]" />
           <i className="h-[11px] w-[11px] rounded-full bg-[var(--cg-paper,#f4f4f5)]/[0.16]" />
         </span>
-        <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="absolute left-1/2 -translate-x-1/2 font-mono text-[13px] font-medium leading-none tracking-[0.04em] opacity-75">{title}</span>
+        <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="absolute left-1/2 -translate-x-1/2 [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13px] font-medium leading-none tracking-[0.04em] opacity-75">{title}</span>
         {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto', width: 28, height: 28, border: 0 }} />}
       </div>
       <pre className="sr-only">{lines.join('\n')}</pre>
-      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="px-5 pb-[22px] pt-[18px] font-mono text-[13.5px] leading-[1.75]" aria-hidden="true">
+      <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="px-5 pb-[22px] pt-[18px] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13.5px] leading-[1.75]" aria-hidden="true">
         {rows.map((row, i) => {
           const shown = i < done || (i === done && row.kind === 'cmd' && active);
           const text = i === done && row.kind === 'cmd' ? row.text.slice(0, chars) : row.text;

@@ -162,6 +162,7 @@ function Tape({
                   <b aria-hidden="true">
                     {t.name
                       .split(' ')
+                      .filter((word) => /^[\p{L}\p{N}]/u.test(word))
                       .map((word) => word[0])
                       .join('')
                       .slice(0, 2)}

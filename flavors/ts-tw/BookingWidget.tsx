@@ -216,7 +216,7 @@ const styles = `.booking-widget {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   color: var(--bk-muted);
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 13px;
   text-align: center;
 }

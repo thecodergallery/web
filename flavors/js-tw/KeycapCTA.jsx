@@ -301,7 +301,7 @@ export default function KeycapCTA({
           <p
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             data-kc-hint
-            className="mb-0 mt-6 font-mono text-[13px] tracking-[0.08em] text-[color:var(--kc-muted)]"
+            className="mb-0 mt-6 [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13px] tracking-[0.08em] text-[color:var(--kc-muted)]"
             aria-hidden="true"
           >
             {armed ? 'Now press Enter' : `or type ${letters.join(' ')} on your keyboard`}

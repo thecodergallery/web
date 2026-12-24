@@ -156,6 +156,7 @@ export default function MorphingNavbar({
       style={{
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--mn-accent': `var(--cg-accent, ${accent})`,
+        marginBottom: transparentAtTop ? -68 : undefined,
       }}
     >
       <div
@@ -171,7 +172,17 @@ export default function MorphingNavbar({
       >
         <nav
           data-m="pane"
-          style={transparentAtTop && !scrolled ? { background: 'transparent', borderColor: 'transparent' } : undefined}
+          style={
+            transparentAtTop && !scrolled
+              ? {
+                  background: 'none',
+                  borderColor: 'transparent',
+                  boxShadow: 'none',
+                  backdropFilter: 'none',
+                  WebkitBackdropFilter: 'none',
+                }
+              : undefined
+          }
           className="morphing-navbar__bar"
           aria-label="Main"
         >

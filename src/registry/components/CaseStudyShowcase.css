@@ -283,7 +283,7 @@
   padding: 3px 10px;
   border-radius: 10px;
   background: #fbfaf7;
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 13px;
   color: rgba(16,16,17,0.72);
 }

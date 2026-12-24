@@ -180,7 +180,7 @@ export default function MorphingNavbar({
       data-mn-layout={mobileBreakpoint === 760 ? 'auto' : compact ? 'mobile' : 'desktop'}
       data-scrolled={scrolled || undefined}
       data-open={(panel?.items && true) || mobile || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})`, marginBottom: transparentAtTop ? -68 : undefined } as CSSProperties}
     >
       <div className="morphing-navbar__frame" onPointerLeave={(e) => e.pointerType !== 'touch' && release()} onKeyDown={onMenuKey} onBlur={(e) => {
         if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) {
@@ -188,7 +188,7 @@ export default function MorphingNavbar({
           setMobile(false);
         }
       }}>
-        <nav data-m="pane" style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined} className="morphing-navbar__bar" aria-label="Main">
+        <nav data-m="pane" style={transparentAtTop && !scrolled ? { background: 'none', borderColor: 'transparent', boxShadow: 'none', backdropFilter: 'none', WebkitBackdropFilter: 'none' } : undefined} className="morphing-navbar__bar" aria-label="Main">
           <a style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="morphing-navbar__brand" href={brandHref}>
             {logo ?? <><i aria-hidden="true">{brand.charAt(0)}</i>
             {brand}</>}

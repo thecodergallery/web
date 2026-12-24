@@ -127,7 +127,7 @@ export default function ExpandingPanels({
             }}
           >
             {item.image && <span className="absolute inset-0 [background:linear-gradient(to_top,rgba(10,10,9,0.82),rgba(10,10,9,0.62)_60%)]" aria-hidden="true" />}
-            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="absolute left-[18px] top-[18px] font-mono text-[13px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0">{String(i + 1).padStart(2, '0')}</span>
+            <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="absolute left-[18px] top-[18px] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0">{String(i + 1).padStart(2, '0')}</span>
             <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="absolute bottom-[22px] left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap text-[15px] font-medium tracking-[-0.01em] [writing-mode:vertical-rl] [transition:opacity_calc(var(--ep-duration)*0.5)_ease] group-data-[open]:opacity-0 max-sm:bottom-auto max-sm:left-[56px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:translate-x-0 max-sm:rotate-0 max-sm:[writing-mode:horizontal-tb] motion-reduce:!transition-none" aria-hidden={open}>
               {item.title}
             </span>

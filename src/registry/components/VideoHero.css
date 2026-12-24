@@ -147,7 +147,7 @@
   width: 100%;
   max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
-  padding: clamp(110px, 14cqi, 160px) clamp(20px, 5cqi, 56px) clamp(24px, 4cqi, 44px);
+  padding: clamp(110px, 14cqi, 160px) var(--cg-section-x, clamp(20px, 5cqi, 56px)) clamp(24px, 4cqi, 44px);
 }
 
 .video-hero__copy {

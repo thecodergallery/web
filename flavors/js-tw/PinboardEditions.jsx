@@ -83,7 +83,7 @@ const styles = `.pinboard-editions {
   margin: 0;
 }
 .pinboard-editions small {
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   color: var(--dim);
   letter-spacing: 0.06em;
 }
@@ -140,7 +140,7 @@ const styles = `.pinboard-editions {
   min-height: 0;
 }
 .pinboard-editions .print span {
-  font: 10px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 10px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;

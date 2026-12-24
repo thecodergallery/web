@@ -20,7 +20,7 @@ function MechDrum({ text }: { text: string }) {
   }, []);
   const chars = Array.from(text);
   return (
-    <span ref={ref} data-drum="">
+    <span ref={ref} data-drum={/\d/.test(text) ? '' : undefined}>
       <span data-drum-text="">{text}</span>
       {chars.map((c, i) =>
         c >= '0' && c <= '9' ? (
@@ -365,7 +365,7 @@ export default function VideoHero({
         <span className="absolute inset-0 [background:var(--vh-shade)]" />
       </div>
 
-      <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[var(--cg-section-max,1240px)] mx-auto p-[clamp(110px,14cqi,160px)_clamp(20px,5cqi,56px)_clamp(24px,4cqi,44px)]">
+      <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[var(--cg-section-max,1240px)] mx-auto p-[clamp(110px,14cqi,160px)_var(--cg-section-x,clamp(20px,5cqi,56px))_clamp(24px,4cqi,44px)]">
         <div className="flex flex-col items-start gap-[20px] max-w-[var(--cg-hero-copy-width,980px)]">
           {eyebrow && (
             <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}

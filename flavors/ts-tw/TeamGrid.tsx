@@ -177,7 +177,7 @@ const TONES = ['#c9c9cc', '#a9a9b0', '#e4e4e2', '#8f8f98', '#d6d6d3', '#b7b7bd']
 const initials = (name: string) =>
   name
     .split(/\s+/)
-    .filter(Boolean)
+    .filter((w) => /^[\p{L}\p{N}]/u.test(w))
     .slice(0, 2)
     .map((w) => w[0]!.toUpperCase())
     .join('');

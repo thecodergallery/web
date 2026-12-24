@@ -2,7 +2,8 @@
    [data-mech] becomes the component's own root when the style is applied (apply.js). See docs/UI_STYLES.md. */
 
 /* @part base */
-/* Glass (docs/UI_STYLES.md). Set --cg-glass-backdrop: none to put your own picture behind it. */
+/* Glass (docs/UI_STYLES.md). The picture behind it takes its colours from --cg-accent.
+   Only set --cg-glass-backdrop: none when your page has a picture of its own there: on a plain page glass has nothing to show. */
 [data-mech] {
   --g-a: var(--m-a);
   --g-ground: var(--cg-bg, #10151f);
@@ -24,25 +25,33 @@
   --m-well: var(--g-well);
   --m-edge: transparent;
   --g-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --g-blue: #2f54ff;
-  --g-sky: #8fd3ff;
-  /* The round shape's size, and where the stripes start, and how wide the blue one is. */
+  /* With a --cg-accent on the page, the shapes are quiet tones of it, dark enough to read on. Without one they are orange, blue and sky. */
+  --g-tone-a: oklch(from var(--cg-accent) min(l, 0.32) min(c, 0.13) h);
+  --g-tone-b: oklch(from var(--cg-accent) min(l, 0.29) min(c, 0.1) calc(h - 14));
+  --g-tone-c: oklch(from var(--cg-accent) min(l, 0.33) min(c, 0.09) calc(h + 14));
+  --g-shape-a: var(--g-tone-a, var(--g-a));
+  --g-shape-b: var(--g-tone-b, #2f54ff);
+  --g-shape-c: var(--g-tone-c, #8fd3ff);
+  /* The round shape's size, and where the stripes start, and how wide the first one is. */
   --g-disc: min(300px, 34cqi);
   --g-from: 56%;
   --g-band: 22%;
   --g-backdrop: var(
     --cg-glass-backdrop,
-    radial-gradient(circle at 0 100%, var(--g-a) 0 var(--g-disc), transparent calc(var(--g-disc) + 1px)),
+    radial-gradient(circle at 0 100%, var(--g-shape-a) 0 var(--g-disc), transparent calc(var(--g-disc) + 1px)),
     linear-gradient(
       114deg,
       transparent var(--g-from),
-      var(--g-blue) calc(var(--g-from) + 1px) calc(var(--g-from) + var(--g-band)),
-      var(--g-sky) calc(var(--g-from) + var(--g-band) + 1px) calc(var(--g-from) + var(--g-band) + 8%),
+      var(--g-shape-b) calc(var(--g-from) + 1px) calc(var(--g-from) + var(--g-band)),
+      var(--g-shape-c) calc(var(--g-from) + var(--g-band) + 1px) calc(var(--g-from) + var(--g-band) + 8%),
       transparent calc(var(--g-from) + var(--g-band) + 8% + 1px)
     )
   );
 }
 [data-mech][data-theme='light'] {
+  --g-tone-a: oklch(from var(--cg-accent) max(l, 0.9) min(c, 0.09) h);
+  --g-tone-b: oklch(from var(--cg-accent) max(l, 0.92) min(c, 0.075) calc(h - 14));
+  --g-tone-c: oklch(from var(--cg-accent) max(l, 0.9) min(c, 0.075) calc(h + 14));
   --g-ground: var(--cg-bg, #e3e9f4);
   --g-ink: var(--cg-fg, #0e1524);
   --g-muted: var(--cg-muted, #3b4760);

@@ -280,21 +280,21 @@ export default function MorphingNavbar({
     <header id={id} data-mech="morphing-navbar"
       ref={rootRef}
       data-morphing-navbar=""
-      className={`sticky top-0 z-50 text-sm text-[color:var(--mn-fg)] [container-type:inline-size] ${className}`}
+      className={`pointer-events-none sticky top-0 z-50 h-[68px] text-sm text-[color:var(--mn-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
       data-mn-layout={mobileBreakpoint === 760 ? 'auto' : compact ? 'mobile' : 'desktop'}
       data-scrolled={scrolled || undefined}
       data-open={(panel?.items && true) || mobile || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})` } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--mn-accent': `var(--cg-accent, ${accent})`, marginBottom: transparentAtTop ? -68 : undefined } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div data-mn-frame className="relative mx-auto w-full max-w-full" onPointerLeave={(e) => e.pointerType !== 'touch' && release()} onKeyDown={onMenuKey} onBlur={(e) => {
+      <div data-mn-frame className="pointer-events-auto relative mx-auto w-full max-w-full" onPointerLeave={(e) => e.pointerType !== 'touch' && release()} onKeyDown={onMenuKey} onBlur={(e) => {
         if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) {
           setMenu(-1);
           setMobile(false);
         }
       }}>
-        <nav data-m="pane" style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined}
+        <nav data-m="pane" style={transparentAtTop && !scrolled ? { background: 'none', borderColor: 'transparent', boxShadow: 'none', backdropFilter: 'none', WebkitBackdropFilter: 'none' } : undefined}
           data-mn-bar
           className="flex h-[68px] items-center gap-2 rounded-none border border-transparent bg-[var(--mn-bg)] px-[clamp(16px,4cqi,40px)]"
           aria-label="Main"

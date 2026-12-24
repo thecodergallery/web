@@ -138,7 +138,7 @@ const STYLES = `[data-terminal-hero]{--th-bg:var(--cg-bg, #0b0b0c);--th-fg:var(-
 @media (prefers-reduced-motion:reduce){[data-th-line],[data-th-caret]{animation:none}}
 [data-terminal-hero] {background-image: var(--cg-decoration, linear-gradient(var(--th-line) 1px, transparent 1px)),var(--cg-decoration, linear-gradient(90deg,var(--th-line) 1px,transparent 1px)); background-size: 56px 56px;}
 [data-terminal-hero] > div {background: var(--cg-decoration, radial-gradient(ellipse at 32% 50%,var(--th-bg) 13%,transparent 77%));}
-[data-terminal-hero] h1 {font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.075em; font-weight: 700;}
+[data-terminal-hero] h1 {font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace); letter-spacing: -.075em; font-weight: 700;}
 [data-terminal-hero] a {border-radius: 10px;}`;
 
 /**
@@ -259,7 +259,7 @@ export default function TerminalHero({
       <style>{STYLES}</style>
       <div
         data-th-inner
-        className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,5cqi,56px)] py-[clamp(56px,9cqi,120px)]"
+        className="mx-auto grid w-full max-w-[var(--cg-section-max,1240px)] items-center gap-[clamp(44px,7cqi,80px)] px-[var(--cg-section-x,clamp(20px,5cqi,56px))] py-[clamp(56px,9cqi,120px)]"
       >
         <div className="min-w-0">
           {eyebrow && (
@@ -317,7 +317,7 @@ export default function TerminalHero({
             data-m="slab"
             style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             ref={termRef}
-            className="relative overflow-hidden rounded-[16px] border border-[rgba(244,244,245,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#f4f4f5)]"
+            className="relative overflow-hidden rounded-[16px] border border-[rgba(244,244,245,0.1)] bg-[var(--th-term)] text-left [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#f4f4f5)]"
           >
             <div className="relative flex h-[46px] items-center border-b border-[rgba(244,244,245,0.08)] px-[18px]">
               <span

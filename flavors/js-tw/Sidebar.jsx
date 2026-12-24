@@ -600,6 +600,7 @@ export default function Sidebar({
                 >
                   {account
                     .split(' ')
+                    .filter((t) => /^[\p{L}\p{N}]/u.test(t))
                     .map((t) => t[0])
                     .join('')
                     .slice(0, 2)}

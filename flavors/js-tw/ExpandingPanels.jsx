@@ -119,7 +119,7 @@ export default function ExpandingPanels({
             )}
             <span
               style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-              className="absolute left-[18px] top-[18px] font-mono text-[13px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0"
+              className="absolute left-[18px] top-[18px] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13px] max-sm:top-1/2 max-sm:-translate-y-1/2 max-sm:group-data-[open]:top-[18px] max-sm:group-data-[open]:translate-y-0"
             >
               {String(i + 1).padStart(2, '0')}
             </span>
