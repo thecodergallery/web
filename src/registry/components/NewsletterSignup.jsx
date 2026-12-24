@@ -90,7 +90,7 @@ export default function NewsletterSignup({
       }}
     >
       <div className="newsletter-signup__inner">
-        <div className="newsletter-signup__card">
+        <div data-m="pane" className="newsletter-signup__card">
           <div className="newsletter-signup__main">
             {eyebrow && (
               <span
@@ -134,7 +134,7 @@ export default function NewsletterSignup({
             ) : (
               <form className="newsletter-signup__form" onSubmit={submit} noValidate>
                 <div
-                  data-m="well"
+                  data-m="well field"
                   className="newsletter-signup__field"
                   data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined}
                   data-bad={status === 'invalid' || status === 'error' || undefined}
@@ -160,6 +160,7 @@ export default function NewsletterSignup({
                     }}
                   />
                   <button
+                    data-m="main"
                     style={{
                       fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                     }}

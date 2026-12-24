@@ -539,6 +539,7 @@ export default function CommandPalette({
 
   const panel = (
     <div
+      data-m="pane"
       className={C.panel + ' ' + (inline ? className : C.panelDialog)}
       data-decoration={decoration}
       data-inline={inline || undefined}
@@ -597,7 +598,7 @@ export default function CommandPalette({
         )}
       </div>
       <div ref={scrollerRef} className={C.scroller}>
-        <div ref={markerRef} className={C.marker} aria-hidden="true" />
+        <div data-m="glide" ref={markerRef} className={C.marker} aria-hidden="true" />
         <div key={stack.map((s) => s.id).join('/')} data-dir={dir} className={C.page}>
           {count > 0 ? (
             <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className={C.list}>

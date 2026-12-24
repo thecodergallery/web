@@ -294,7 +294,7 @@ export default function MorphingNavbar({
           setMobile(false);
         }
       }}>
-        <nav style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined}
+        <nav data-m="pane" style={transparentAtTop && !scrolled ? {background:'transparent',borderColor:'transparent'} : undefined}
           data-mn-bar
           className="flex h-[68px] items-center gap-2 rounded-none border border-transparent bg-[var(--mn-bg)] px-[clamp(16px,4cqi,40px)]"
           aria-label="Main"
@@ -360,7 +360,7 @@ export default function MorphingNavbar({
               </a>
             )}
             {ctaLabel && (
-              <a style={showCtaOnMobile === undefined ? undefined : {display: !compact || showCtaOnMobile ? 'inline-flex' : 'none'}}
+              <a data-m="main" style={showCtaOnMobile === undefined ? undefined : {display: !compact || showCtaOnMobile ? 'inline-flex' : 'none'}}
                 data-mn-cta=""
                 className="inline-flex h-10 items-center whitespace-nowrap rounded-[10px] px-[18px] font-medium no-underline transition-colors duration-200 bg-[var(--mn-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--mn-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--mn-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] active:[translate:0_3px]"
                 href={ctaHref}
@@ -391,7 +391,7 @@ export default function MorphingNavbar({
           onClick={(e) => (e.target as Element).closest('a') && setMenu(-1)} onPointerEnter={() => clearTimeout(closeTimer.current)}
         >
           {panel?.items && (
-            <div data-m="hatch" data-mn-mega className="mx-auto grid max-w-[860px] gap-2 rounded-[16px] border border-[color:var(--mn-line)] bg-[var(--mn-card)] p-2" key={menu}>
+            <div data-m="hatch pane" data-mn-mega className="mx-auto grid max-w-[860px] gap-2 rounded-[16px] border border-[color:var(--mn-line)] bg-[var(--mn-card)] p-2" key={menu}>
               <ul className="m-0 grid list-none grid-cols-2 gap-0.5 p-0">
                 {panel.items.map((s) => (
                   <li key={s.title}>
@@ -431,7 +431,7 @@ export default function MorphingNavbar({
         </div>
 
         {/* phone menu */}
-        <div
+        <div data-m="pane"
           data-mn-sheet
           className="absolute left-3 right-3 top-[calc(100%+8px)] grid max-h-[min(70vh,560px)] gap-[18px] overflow-y-auto rounded-[16px] border border-[color:var(--mn-line)] bg-[var(--mn-card)] p-5"
           data-show={mobile || undefined}
@@ -461,7 +461,7 @@ export default function MorphingNavbar({
             </a>
           )}
           {ctaLabel && showCtaOnMobile !== false && (
-            <a
+            <a data-m="main"
               className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] px-[18px] text-[15px] font-medium no-underline transition-colors duration-200 hover:text-[var(--cg-ink,#101011)] bg-[var(--mn-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--mn-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--mn-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] active:[translate:0_3px]"
               href={ctaHref}
             >

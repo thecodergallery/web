@@ -202,6 +202,7 @@ export default function NewsletterSignup({
       <style>{STYLES}</style>
       <div className="max-w-[var(--cg-section-max,1240px)] mx-auto p-[var(--cg-section-y,clamp(64px,9cqi,120px))_var(--cg-section-x,clamp(20px,5cqi,56px))]">
         <div
+          data-m="pane"
           data-nl-card=""
           className="grid gap-[clamp(32px,5cqi,64px)] p-[clamp(24px,5cqi,64px)] [border:1px_solid_var(--nl-line)] rounded-[16px] bg-[var(--nl-card)]"
         >
@@ -258,7 +259,7 @@ export default function NewsletterSignup({
             ) : (
               <form className="flex flex-col gap-[10px] w-full max-w-[480px] mt-[8px]" onSubmit={submit} noValidate>
                 <div
-                  data-m="well"
+                  data-m="well field"
                   data-nl-field=""
                   className="flex items-center gap-[6px] p-[6px] [border:1px_solid_var(--nl-line)] rounded-[10px] bg-[var(--nl-field)] [transition:border-color_0.2s]"
                   data-shake={shake ? (shake % 2 ? 'a' : 'b') : undefined}
@@ -289,6 +290,7 @@ export default function NewsletterSignup({
                     }}
                   />
                   <button
+                    data-m="main"
                     style={{
                       fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                     }}

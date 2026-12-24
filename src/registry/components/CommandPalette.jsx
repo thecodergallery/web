@@ -192,6 +192,7 @@ function Highlight({ text, marks }) {
 }
 
 /** @param {Record<string, any>} props */
+/** @param {Record<string, any>} props */
 export default function CommandPalette({
   items = SAMPLE_COMMANDS,
   onSelect,
@@ -394,6 +395,7 @@ export default function CommandPalette({
 
   const panel = (
     <div
+      data-m="pane"
       className={'cg-cmdk__panel' + (inline ? ' ' + className : '')}
       data-decoration={decoration}
       data-inline={inline || undefined}
@@ -452,7 +454,7 @@ export default function CommandPalette({
         )}
       </div>
       <div ref={scrollerRef} className="cg-cmdk__scroller">
-        <div ref={markerRef} className="cg-cmdk__marker" aria-hidden="true" />
+        <div data-m="glide" ref={markerRef} className="cg-cmdk__marker" aria-hidden="true" />
         <div key={stack.map((s) => s.id).join('/')} data-dir={dir} className="cg-cmdk__page">
           {count > 0 ? (
             <div id={listId} role="listbox" aria-label={parent ? parent.label : label} className="cg-cmdk__list">

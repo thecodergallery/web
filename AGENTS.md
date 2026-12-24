@@ -37,4 +37,5 @@ Whether Hostinger pulls `deploy` automatically is not set up in this repo. Check
 - `src/registry/published.json` which components are visible on the site
 - `checks/` one-off test scripts (browser gates, contrast); paths inside are machine-specific, see `checks/README.md`
 - `hosting/`, `wordpress/` server files and blog theme
+- `src/ui-styles/` other looks for the same components (Glass), see `docs/UI_STYLES.md`
 - `mcp/` the CoderGallery MCP server

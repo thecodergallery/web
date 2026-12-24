@@ -174,7 +174,7 @@ export default function SignInPanel({
   return (
     <section ref={boxRef} id={anchor} data-mech="sign-in-panel" data-held={held || undefined} className={`sign-in-panel ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="sign-in-panel__inner">
-        <div className="sign-in-panel__card">
+        <div data-m="pane" className="sign-in-panel__card">
           <aside className="sign-in-panel__art">
             <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="sign-in-panel__brand">
               <i style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} aria-hidden="true" />
@@ -234,7 +234,7 @@ export default function SignInPanel({
                   <>
                     <div className="sign-in-panel__providers">
                       {providers.map((p) => (
-                        <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
+                        <button data-m="key key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={p} type="button" className="sign-in-panel__provider" onClick={() => onProvider?.(p)}>
                           <ProviderIcon name={p} />
                           {p}
                         </button>
@@ -251,7 +251,7 @@ export default function SignInPanel({
                     <div className="sign-in-panel__collapse-inner">
                       <label className="sign-in-panel__field">
                         <span className="sign-in-panel__label">Name</span>
-                        <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                        <input data-m="well field" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                           className="sign-in-panel__input"
                           type="text"
                           autoComplete="name"
@@ -266,7 +266,7 @@ export default function SignInPanel({
                   </div>
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label">Email</span>
-                    <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} {...bad('email')} />
+                    <input data-m="well field" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} {...bad('email')} />
                   </label>
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label-row">
@@ -278,7 +278,7 @@ export default function SignInPanel({
                       )}
                     </span>
                     <span className="sign-in-panel__password">
-                      <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                      <input data-m="well field" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                         className="sign-in-panel__input"
                         type={show ? 'text' : 'password'}
                         autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
@@ -308,7 +308,7 @@ export default function SignInPanel({
                     {error}
                   </p>
 
-                  <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="sign-in-panel__submit" type="submit" data-sending={status === 'sending' || undefined}>
+                  <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="sign-in-panel__submit" type="submit" data-sending={status === 'sending' || undefined}>
                     {status === 'sending' ? <span className="sign-in-panel__spinner" aria-label="Working" /> : mode === 'signin' ? 'Sign in' : 'Create account'}
                   </button>
 

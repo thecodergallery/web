@@ -170,6 +170,7 @@ export default function MorphingNavbar({
         }}
       >
         <nav
+          data-m="pane"
           style={transparentAtTop && !scrolled ? { background: 'transparent', borderColor: 'transparent' } : undefined}
           className="morphing-navbar__bar"
           aria-label="Main"
@@ -235,6 +236,7 @@ export default function MorphingNavbar({
             )}
             {ctaLabel && (
               <a
+                data-m="main"
                 style={
                   showCtaOnMobile === undefined
                     ? undefined
@@ -271,7 +273,7 @@ export default function MorphingNavbar({
           onPointerEnter={() => clearTimeout(closeTimer.current)}
         >
           {panel?.items && (
-            <div data-m="hatch" className="morphing-navbar__mega" key={menu}>
+            <div data-m="hatch pane" className="morphing-navbar__mega" key={menu}>
               <ul className="morphing-navbar__grid">
                 {panel.items.map((s) => (
                   <li key={s.title}>
@@ -304,7 +306,12 @@ export default function MorphingNavbar({
         </div>
 
         {/* phone menu */}
-        <div className="morphing-navbar__sheet" data-show={mobile || undefined} inert={!mobile || undefined}>
+        <div
+          data-m="pane"
+          className="morphing-navbar__sheet"
+          data-show={mobile || undefined}
+          inert={!mobile || undefined}
+        >
           {links.map((l) => (
             <div key={l.label} className="morphing-navbar__group">
               {l.items?.length ? (
@@ -344,7 +351,7 @@ export default function MorphingNavbar({
             </a>
           )}
           {ctaLabel && showCtaOnMobile !== false && (
-            <a className="morphing-navbar__cta morphing-navbar__cta--wide" href={ctaHref}>
+            <a data-m="main" className="morphing-navbar__cta morphing-navbar__cta--wide" href={ctaHref}>
               {ctaLabel}
             </a>
           )}

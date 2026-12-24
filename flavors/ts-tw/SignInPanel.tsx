@@ -406,7 +406,7 @@ export default function SignInPanel({
     >
       <style>{STYLES}</style>
       <div className="max-w-[1120px] mx-auto p-[clamp(40px,7cqi,96px)_clamp(16px,4cqi,48px)]">
-        <div data-si-card="" className="grid [border:1px_solid_var(--si-line)] rounded-[16px] bg-[var(--si-card)] overflow-hidden">
+        <div data-m="pane" data-si-card="" className="grid [border:1px_solid_var(--si-line)] rounded-[16px] bg-[var(--si-card)] overflow-hidden">
           <aside
             data-si-art=""
             className="relative flex flex-col justify-between gap-[28px] min-h-[240px] p-[clamp(24px,4cqi,44px)] bg-[var(--si-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--si-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] overflow-hidden"
@@ -522,7 +522,7 @@ export default function SignInPanel({
                   <>
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-[10px]">
                       {providers.map((p) => (
-                        <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                        <button data-m="key key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                           key={p}
                           type="button"
                           data-si-provider=""
@@ -550,7 +550,7 @@ export default function SignInPanel({
                     <div className="min-h-[0] overflow-hidden">
                       <label className="flex flex-col gap-[8px]">
                         <span className="[font-size:14px] font-medium">Name</span>
-                        <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                        <input data-m="well field" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                           data-si-input=""
                           className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[16px] bg-[var(--si-field)] text-inherit [outline:2px_solid_transparent] [transition:border-color_0.2s,box-shadow_0.2s]"
                           type="text"
@@ -566,7 +566,7 @@ export default function SignInPanel({
                   </div>
                   <label className="flex flex-col gap-[8px]">
                     <span className="[font-size:14px] font-medium">Email</span>
-                    <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                    <input data-m="well field" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                       data-si-input=""
                       className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[16px] bg-[var(--si-field)] text-inherit [outline:2px_solid_transparent] [transition:border-color_0.2s,box-shadow_0.2s]"
                       type="email"
@@ -586,7 +586,7 @@ export default function SignInPanel({
                       )}
                     </span>
                     <span data-si-password="" className="relative flex">
-                      <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                      <input data-m="well field" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                         data-si-input=""
                         className="w-full p-[13px_16px] [border:1px_solid_var(--si-line)] rounded-[16px] bg-[var(--si-field)] text-inherit [outline:2px_solid_transparent] [transition:border-color_0.2s,box-shadow_0.2s]"
                         type={show ? 'text' : 'password'}
@@ -630,7 +630,7 @@ export default function SignInPanel({
                     {error}
                   </p>
 
-                  <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                  <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                     data-si-submit=""
                     className="grid place-items-center h-[50px] mt-[4px] border-0 rounded-[16px] cursor-pointer [transition:transform_0.2s] bg-[var(--si-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--si-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--si-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--si-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--si-accent),#000_48%)] active:[translate:0_3px]"
                     type="submit"

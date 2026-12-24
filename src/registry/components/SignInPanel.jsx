@@ -163,7 +163,7 @@ export default function SignInPanel({
       }}
     >
       <div className="sign-in-panel__inner">
-        <div className="sign-in-panel__card">
+        <div data-m="pane" className="sign-in-panel__card">
           <aside className="sign-in-panel__art">
             <span
               style={{
@@ -303,7 +303,7 @@ export default function SignInPanel({
                     <div className="sign-in-panel__providers">
                       {providers.map((p) => (
                         <button
-                          data-m="key"
+                          data-m="key key"
                           style={{
                             fontFamily:
                               'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -334,7 +334,7 @@ export default function SignInPanel({
                       <label className="sign-in-panel__field">
                         <span className="sign-in-panel__label">Name</span>
                         <input
-                          data-m="well"
+                          data-m="well field"
                           style={{
                             fontFamily:
                               'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -354,7 +354,7 @@ export default function SignInPanel({
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label">Email</span>
                     <input
-                      data-m="well"
+                      data-m="well field"
                       style={{
                         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                       }}
@@ -378,7 +378,7 @@ export default function SignInPanel({
                     </span>
                     <span className="sign-in-panel__password">
                       <input
-                        data-m="well"
+                        data-m="well field"
                         style={{
                           fontFamily:
                             'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -428,6 +428,7 @@ export default function SignInPanel({
                   </p>
 
                   <button
+                    data-m="main"
                     style={{
                       fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                     }}

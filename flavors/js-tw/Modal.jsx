@@ -60,6 +60,7 @@ export default function Modal({
     const solid = variant === 'solid';
     return (
       <button
+        data-m={solid ? 'main' : 'plain'}
         type="button"
         onClick={() => (item.onClick ? item.onClick() : change(false))}
         style={{
@@ -99,6 +100,8 @@ export default function Modal({
     <>
       {trigger != null && (
         <button
+          data-m="main"
+          data-mech="modal"
           className="rounded-[10px] px-5 py-3 cursor-pointer active:[translate:0_2px]"
           style={{
             fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
