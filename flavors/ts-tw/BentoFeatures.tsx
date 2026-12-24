@@ -1,7 +1,37 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='bento-features'] {
   --m-a: var(--bf-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -236,10 +266,12 @@ function Demo({ kind }: { kind?: BentoDemo }): ReactNode {
  * BentoFeatures — a features section laid out as a bento grid. Every card
  * carries a small live demo (search that types, a chart that grows, a
  * command palette, two cursors editing, an uptime bar) that plays while
- * you point at the card, or while it is on screen on touch devices. Sizes
+ * you point at the card, or by itself on touch devices. A button plays or stops them all. Sizes
  * itself to its own width. Dark or light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface BentoFeaturesProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -256,6 +288,17 @@ export interface BentoFeaturesProps {
   /** Anchor for links such as #pricing. */
   id?: string;
   className?: string;
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 export default function BentoFeatures({
@@ -276,18 +319,24 @@ export default function BentoFeatures({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: BentoFeaturesProps) {
   const desktop = columns === 'auto'
     ? (features.length >= 6 ? 3 : undefined)
     : Math.max(1, Math.floor(columns) || 1);
   const rootRef = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState(-1);
-  const [touchOn, setTouchOn] = useState(false); // no hover on this device: play while on screen
+  const [touch, setTouch] = useState(false); // no pointer to hover with: the demos start by themselves
+  const [seen, setSeen] = useState(false);
+  const [choice, setChoice] = useState<boolean | null>(null); // what the visitor asked for with the button
+  const playing = choice ?? touch;
+  const hasDemo = features.some((f) => typeof f.demo === 'string');
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !window.matchMedia('(hover: none)').matches) return;
-    const io = new IntersectionObserver(([e]) => setTouchOn(e!.isIntersecting), { threshold: 0.2 });
+    if (!root) return;
+    setTouch(window.matchMedia('(hover: none)').matches);
+    const io = new IntersectionObserver(([e]) => setSeen(e!.isIntersecting));
     io.observe(root);
     return () => io.disconnect();
   }, []);
@@ -306,6 +355,7 @@ export default function BentoFeatures({
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="text-[13px] text-[color:var(--bf-muted)]">{eyebrow}</span>}
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mt-[18px] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">{title}</h2>
           {text && <p className="mt-[18px] text-[clamp(1rem,1.5cqi,1.125rem)] leading-[1.55] text-[color:var(--bf-muted)]">{text}</p>}
+          {showPause && hasDemo && <PauseButton held={!playing} onToggle={() => setChoice(!playing)} style={{ marginTop: 18 }} />}
         </header>
         <div data-bf-columns={desktop} style={{ '--bf-columns': desktop } as CSSProperties} data-bf-grid className="mt-[clamp(36px,5cqi,56px)] grid gap-3.5">
           {features.map((f, i) => (
@@ -316,7 +366,7 @@ export default function BentoFeatures({
               data-wide={i === 0 || undefined}
               data-bf-span={f.span || undefined}
               style={f.span ? { '--bf-span': Math.max(1, Math.min(6, Math.floor(f.span))) } as CSSProperties : undefined}
-              data-play={touchOn || hovered === i || undefined}
+              data-play={(playing && seen) || hovered === i || undefined}
               onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(i)}
               onPointerLeave={() => setHovered((h) => (h === i ? -1 : h))}
             >

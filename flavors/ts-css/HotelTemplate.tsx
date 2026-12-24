@@ -1069,6 +1069,12 @@ export default function HotelTemplate({
     <div ref={root} className={`hotel-template ${className}`} data-theme={theme} style={style}>
       {/* ── Concierge card (the navigation) ───────────────── */}
       <div className="ht-concierge">
+        <div className="ht-bar">
+          <a href="#ht-top" className="ht-card__brand" onClick={(e) => (e.preventDefault(), go('ht-top'))}>
+            <Mark />
+            <span>{brand}</span>
+          </a>
+        </div>
         <div
           ref={card}
           className="ht-card"

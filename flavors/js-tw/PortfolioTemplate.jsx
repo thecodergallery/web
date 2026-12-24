@@ -304,10 +304,10 @@ const BUDGETS = ['€5k to 10k', '€10k to 25k', '€25k+'];
 const ROOM = ['Booked', 'Booked', '1 spot', '2 spots', 'Open', 'Open'];
 
 const SOCIAL = [
-  { label: 'Dribbble', href: '#' },
-  { label: 'GitHub', href: '#' },
-  { label: 'LinkedIn', href: '#' },
-  { label: 'Read.cv', href: '#' },
+  { label: 'Dribbble', href: 'https://dribbble.com/' },
+  { label: 'GitHub', href: 'https://github.com/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { label: 'Behance', href: 'https://www.behance.net/' },
 ];
 
 const FONTS_URL =
@@ -619,6 +619,7 @@ function PauseButton({ held, onToggle, style = {} }) {
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   email = '',
+  socials = SOCIAL,
   theme = 'light',
   decoration = 'default',
   accent = '#AA97F6',
@@ -1469,7 +1470,7 @@ export default function PortfolioTemplate({
       <footer className="portfolio-template__footer">
         <div className="portfolio-template__footer-row">
           <ul>
-            {SOCIAL.map((s) => (
+            {socials.map((s) => (
               <li key={s.label}>
                 <a href={s.href}>{s.label}</a>
               </li>
