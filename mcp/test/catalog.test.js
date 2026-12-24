@@ -124,5 +124,23 @@ test('every tool gives the UI style that was asked for', async t => {
   assert.match(await call('search_components', { query: 'glassmorphism navbar' }), /slug: morphing-navbar[\s\S]*style "glass"/);
   assert.match(await call('search_components', { query: 'landing page for a bakery in the soft style' }), /pass style "soft"/);
   assert.doesNotMatch(await call('search_components', { query: 'card with a soft glow' }), /style "soft"/);
+
+  // A whole page without a style: ask first. With one: never ask, never fall back to another.
+  assert.match(client.getInstructions(), /ask which of the three/);
+  for (const query of ['landing page for a bakery', 'landing page for a soft drink brand', 'website for a glass repair company', 'landing page for a mechanical engineer', 'homepage for a shop that specialises in soft toys']) {
+    const out = await call('search_components', { query });
+    assert.match(out, /^UI STYLE FIRST/, query);
+    assert.doesNotMatch(out, /The page is in the/, query);
+  }
+  for (const [query, style] of [['landing page for a spa in the soft style', 'soft'], ['glassmorphism landing page for a club', 'glass'], ['landing page for a studio, Glass style, dark', 'glass'], ['website for a garage in mechanical style', 'mechanical'], ['landing page for a yoga studio in soft', 'soft']]) {
+    const out = await call('search_components', { query });
+    assert.doesNotMatch(out, /UI STYLE FIRST/, query);
+    assert.ok(out.includes('pass style "' + style + '"'), query);
+  }
+  for (const style of ['mechanical', 'glass', 'soft']) {
+    const out = await call('search_components', { query: 'landing page for a glass repair company', style });
+    assert.doesNotMatch(out, /UI STYLE FIRST/, style);
+    assert.ok(out.includes('pass style "' + style + '"'), style);
+  }
   assert.match(await call('search_components', { query: 'card with a soft glow' }), /spotlight-card/);
 });
