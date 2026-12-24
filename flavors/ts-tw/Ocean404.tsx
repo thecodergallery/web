@@ -243,7 +243,7 @@ export default function Ocean404({
                   ' H0Z'
                 }
                 fill="var(--a)"
-                opacity={0.55 * Math.exp(-i / 10)}
+                opacity={+(0.55 * Math.exp(-i / 10)).toFixed(3)}
               />
             ))}
             {Array.from({ length: 120 }, (_, i) => (

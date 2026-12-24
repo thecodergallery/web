@@ -262,7 +262,7 @@ export default function EventHorizon404({
                 cx="240"
                 cy="200"
                 r={73 + i * 1.4}
-                opacity={0.5 * Math.exp(-i / 11)}
+                opacity={+(0.5 * Math.exp(-i / 11)).toFixed(3)}
                 strokeWidth="2"
               />
             ))}

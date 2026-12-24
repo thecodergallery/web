@@ -693,11 +693,15 @@ export default function StatusBoard({
                       <span className={C.incState}>{i.state ?? (i.end ? 'Resolved' : 'Ongoing')}</span>
                     </p>
                     <p className={C.incWhen}>
-                      <time dateTime={i.start}>{fmt.time(i.start)}</time>
+                      <time dateTime={i.start} suppressHydrationWarning>
+                        {fmt.time(i.start)}
+                      </time>
                       {i.end ? (
                         <>
                           {' to '}
-                          <time dateTime={i.end}>{fmt.time(i.end)}</time>
+                          <time dateTime={i.end} suppressHydrationWarning>
+                            {fmt.time(i.end)}
+                          </time>
                           {dur && <span className={C.incDur}>{' (' + dur + ')'}</span>}
                         </>
                       ) : (

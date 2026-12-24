@@ -125,6 +125,10 @@ test('every tool gives the UI style that was asked for', async t => {
   assert.match(await call('search_components', { query: 'landing page for a bakery in the soft style' }), /pass style "soft"/);
   assert.doesNotMatch(await call('search_components', { query: 'card with a soft glow' }), /style "soft"/);
 
+  assert.match(await call('get_component', { slug: 'kanban-board' }), /Placement: this is a panel/);
+  assert.match(await call('search_components', { query: 'kanban' }), /panel, needs a wrapper/);
+  assert.doesNotMatch(await call('get_component', { slug: 'services-grid' }), /Placement:/);
+
   // A whole page without a style: ask first. With one: never ask, never fall back to another.
   assert.match(client.getInstructions(), /ask which of the three/);
   for (const query of ['landing page for a bakery', 'landing page for a soft drink brand', 'website for a glass repair company', 'landing page for a mechanical engineer', 'homepage for a shop that specialises in soft toys']) {
@@ -137,10 +141,12 @@ test('every tool gives the UI style that was asked for', async t => {
     assert.doesNotMatch(out, /UI STYLE FIRST/, query);
     assert.ok(out.includes('pass style "' + style + '"'), query);
   }
+  for (const slug of ['prompt-hero', 'waitlist-hero', 'usage-pricing', 'video-testimonials', 'event-schedule']) assert.ok((await call('search_components', { query: 'landing page for a bakery' })).includes(slug), slug);
   for (const style of ['mechanical', 'glass', 'soft']) {
     const out = await call('search_components', { query: 'landing page for a glass repair company', style });
     assert.doesNotMatch(out, /UI STYLE FIRST/, style);
     assert.ok(out.includes('pass style "' + style + '"'), style);
+    assert.match(out, /Did the user choose/, style);
   }
   assert.match(await call('search_components', { query: 'card with a soft glow' }), /spotlight-card/);
 });

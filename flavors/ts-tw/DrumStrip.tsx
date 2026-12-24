@@ -545,7 +545,7 @@ export default function DrumStrip({
                 zIndex: Math.round(1000 - a * 100),
                 opacity: count === 1 ? 1 : visibility,
                 pointerEvents: far ? 'none' : 'auto',
-                transform: `translate(-50%,-50%) translate3d(${(Math.sin((u * bend * Math.PI) / 180) / Math.sin((bend * Math.PI) / 180)) * 108}%,0,${-(1 - Math.cos((u * bend * Math.PI) / 180)) * 550}px) rotateY(${u * bend}deg)`,
+                transform: `translate(-50%,-50%) translate3d(${((Math.sin((u * bend * Math.PI) / 180) / Math.sin((bend * Math.PI) / 180)) * 108).toFixed(3)}%,0,${(-(1 - Math.cos((u * bend * Math.PI) / 180)) * 550).toFixed(2)}px) rotateY(${u * bend}deg)`,
               }}
               onClick={(e) => {
                 if (e.detail && dragged.current) return;

@@ -276,7 +276,7 @@ export default function DriftAtlas({
                 zIndex: Math.round(1000 - a * 100),
                 opacity: count === 1 ? 1 : visibility,
                 pointerEvents: far ? 'none' : 'auto',
-                transform: `translate(-50%,-50%) translate3d(calc(${Math.tanh(u * 1.8) * (117 + a * 40)}% + var(--dx,0px)*${u}),calc(${Math.sin(u * 2.15) * 54}% + var(--dy,0px)*${u}),${-a * 210}px) rotate(${u * 4}deg)`,
+                transform: `translate(-50%,-50%) translate3d(calc(${(Math.tanh(u * 1.8) * (117 + a * 40)).toFixed(3)}% + var(--dx,0px)*${u}),calc(${(Math.sin(u * 2.15) * 54).toFixed(3)}% + var(--dy,0px)*${u}),${-a * 210}px) rotate(${u * 4}deg)`,
               }}
               onClick={(e) => {
                 if (e.detail && dragged.current) return;

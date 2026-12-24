@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.6.0';
+export const VERSION = '1.6.1';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -27,7 +27,7 @@ const STYLES = {
 const styleSchema = z
   .enum(['mechanical', 'glass', 'soft'])
   .optional()
-  .describe('UI style: mechanical (default), glass (see-through panels, glassmorphism) or soft (raised cushions, soft UI). Use the same one for every component on a page.');
+  .describe('UI style: mechanical (default), glass (see-through panels, glassmorphism) or soft (raised cushions, soft UI). Use the same one for every component on a page. The user picks it: for a whole page, only send a style the user named, or leave it out to get the question to ask them.');
 const STYLE_LIST = Object.entries(STYLES).map(([id, s]) => `- ${id}: ${s.about}`).join('\n');
 
 /** What a file is, e.g. "Soft, TypeScript + CSS". Without the look when the component has only one. */
@@ -59,7 +59,7 @@ const pageStyleIn = (query) => PAGE_STYLE.find(([, re]) => re.test(query))?.[0];
 const ASK_STYLE =
   `UI STYLE FIRST: a page is built in one UI style, and the user picks it. If the user already named one, call search_components again with it as style. If the project already has CoderGallery components, keep their style. Otherwise, before you write any code, ask the user this one question and wait for the answer:\n` +
   `"Which look do you want: Mechanical (solid edges, buttons that press), Glass (see-through panels over bold shapes) or Soft (raised cushions, gentle shadows)?"\n` +
-  `If you cannot ask, or the user leaves it to you, pick the one that suits the business (for example Mechanical for tech and tools, Glass for events, music and nightlife, Soft for wellness, family and care), use it for every section and tell the user which one you picked and that the other two exist.`;
+  `If you cannot ask, or the user leaves it to you, pick the one that suits the business (for example Mechanical for tech and tools, Glass for events, music and nightlife, Soft for wellness, family and care), use it for every section. Then end your final message to the user with this line, filled in: "Built in the CoderGallery <style> look. It also comes in <the other two>: tell me if you want to switch."`;
 
 // Shared theming: every component reads these custom properties, so a page sets them once.
 const THEME_ROOT = `:root {
@@ -111,6 +111,7 @@ Use one for the whole page (the user picks: ask if they have not named one) and 
 
 Rules that keep a page consistent:
 - Pass the same \`theme\` ('dark' or 'light') and \`accent\` to every component, and match --cg-accent to that accent.
+- Give the page itself the same ground: \`body { background: var(--cg-bg); color: var(--cg-fg); }\`.
 - Light page: light --cg-bg and --cg-card, dark --cg-fg. Dark page: the opposite. Keep text readable on --cg-card (set --cg-card-fg if needed).
 - Load the two fonts at page level (e.g. @fontsource or Google Fonts) and name them in --cg-font-display and --cg-font-body. Numbers and small labels use a monospaced font: for a classic or elegant brand, set --cg-font-mono to the body font.
 - \`decoration="none"\` removes decorative gradients and glows. Readability shading stays.
@@ -123,15 +124,16 @@ Rules that keep a page consistent:
 const PAGE_RECIPE = [
   ['Announcement bar (optional; use it for any thin strip of text above the navbar)', ['announcement-bar']],
   ['Navbar', ['morphing-navbar']],
-  ['Hero', ['video-hero', 'orbit-hero', 'product-reveal-hero', 'glyph-hero', 'terminal-hero', 'departure-board-hero']],
+  ['Hero', ['video-hero', 'orbit-hero', 'product-reveal-hero', 'glyph-hero', 'terminal-hero', 'departure-board-hero', 'prompt-hero', 'waitlist-hero']],
   ['Logos / trust (optional)', ['logo-marquee']],
   ['Features or services', ['bento-features', 'feature-tabs', 'services-grid', 'integrations-grid']],
   ['How it works', ['how-it-works-steps', 'scroll-timeline']],
   ['Proof: numbers, work, people', ['stats-band', 'gallery-masonry', 'case-study-showcase', 'team-grid', 'before-after-slider']],
-  ['Testimonials', ['testimonial-columns']],
-  ['Pricing or booking', ['odometer-pricing', 'comparison-table', 'booking-widget', 'restaurant-menu']],
+  ['Testimonials', ['testimonial-columns', 'video-testimonials']],
+  ['Pricing or booking', ['odometer-pricing', 'usage-pricing', 'comparison-table', 'booking-widget', 'restaurant-menu']],
   ['FAQ', ['faq-stack']],
   ['Call to action or contact', ['contour-cta', 'keycap-cta', 'newsletter-signup', 'contact-section', 'locations-hours']],
+  ['Only when the business needs it (optional)', ['event-schedule', 'careers-board', 'blog-grid', 'changelog', 'podcast-player', 'globe-reach', 'horizontal-showcase', 'product-configurator', 'status-board', 'cookie-banner']],
   ['Footer', ['wordmark-footer']],
 ];
 
@@ -151,6 +153,11 @@ function pickStyle(c, asked, slug) {
   return { style: 'mechanical', note: `${c.name} has no separate ${STYLES[style].label} version: ${why}.` };
 }
 
+// Panels fill the box they are in and have no outer space, so on a page they need a section around them.
+const PANELS = new Set(['kanban-board', 'chart-reveal', 'step-form', 'upload-dropzone', 'code-diff', 'code-tabs', 'terminal', 'onboarding-checklist', 'poll-card', 'moodboard-canvas', 'expanding-panels', 'carousel', 'lens-bars', 'lens-reveal', 'color-picker', 'product-tour', 'toast-stack']);
+const kindOf = (c) => (PANELS.has(c.slug) ? 'panel, needs a wrapper' : c.section ? 'full section' : '');
+const PLACEMENT = 'Placement: this is a panel, not a full-width section. It fills its container and has no space around it. On a page, wrap it: `<section style={{ background: \'var(--cg-bg)\', padding: \'var(--cg-section-y, clamp(64px, 9vw, 120px)) var(--cg-section-x, clamp(20px, 5vw, 56px))\' }}><div style={{ maxWidth: 1128, margin: \'0 auto\' }}>…</div></section>`, with a heading above it. Small ones (poll, form, dropzone, checklist) look best centred or two side by side.';
+
 function recipe(components) {
   const bySlug = new Map(components.map((c) => [c.slug, c]));
   return PAGE_RECIPE.map(([step, slugs]) => {
@@ -165,7 +172,7 @@ const PAGE_GUIDE = (components, style) =>
   recipe(components).map((l, i) => `${i + 1}. ${l}`).join('\n') +
   `\n\nGive every section the same theme and accent, and set the shared --cg-* variables once on :root (call get_theming${style ? ` with style "${style}"` : ''} for the copy-paste block). ` +
   (style
-    ? `The page is in the ${STYLES[style].label} style: pass style "${style}" to get_component, get_component_code and get_install_command for every section. `
+    ? `Did the user choose ${STYLES[style].label}, in their request or in answer to your question? If you chose it for them, ask them now, before you write code: Mechanical, Glass or Soft? If you cannot ask, keep it and end your final message with: "Built in the CoderGallery ${STYLES[style].label} look. It also comes in ${Object.values(STYLES).filter((s) => s !== STYLES[style]).map((s) => s.label).join(' and ')}: tell me if you want to switch."\nThe page is in the ${STYLES[style].label} style: pass style "${style}" to get_component, get_component_code and get_install_command for every section. `
     : `Once the style is known, pass it as style to get_theming, get_component, get_component_code and get_install_command for every section. Never mix styles on one page. `) +
   `Then call get_component for each slug.`;
 
@@ -329,7 +336,7 @@ export function createServer() {
       if (!hits.length) return text(`No components match "${query ?? ''}". Try other words, or call list_categories.`);
       return text(
         hits
-          .map((c) => `- ${c.name} (slug: ${c.slug}, ${c.category}${c.section ? ', full section' : ''}${style && style !== 'mechanical' && !c.styles?.includes(style) ? `, no separate ${STYLES[style].label} version` : ''}): ${c.description}`)
+          .map((c) => `- ${c.name} (slug: ${c.slug}, ${c.category}${kindOf(c) ? `, ${kindOf(c)}` : ''}${style && style !== 'mechanical' && !c.styles?.includes(style) ? `, no separate ${STYLES[style].label} version` : ''}): ${c.description}`)
           .join('\n') +
           `\n\nCall get_component with a slug${style && style !== 'mechanical' ? ` and style "${style}"` : ''} for its props and a usage example.`,
       );
@@ -351,7 +358,7 @@ export function createServer() {
       const others = (c.styles ?? []).filter((s) => s !== style);
       const props = c.props.map((p) => `| ${p.name} | ${p.type.replace(/\|/g, '\\|')} | ${p.default} | ${p.description} |`).join('\n');
       return text(
-        `# ${c.name}\n${c.description}\n\nCategory: ${c.category}${c.section ? ' (full page section)' : ''}${c.styles?.length > 1 ? `\nUI style: ${STYLES[style].label}` : ''}${others.length ? ` (also comes in ${others.map((s) => STYLES[s].label).join(' and ')}: call again with style)` : ''}\nLive demo: ${c.url}\n${note ? `\n${note}\n` : ''}\n` +
+        `# ${c.name}\n${c.description}\n\nCategory: ${c.category}${c.section && !PANELS.has(c.slug) ? ' (full page section)' : ''}${PANELS.has(c.slug) ? `\n${PLACEMENT}` : ''}${c.styles?.length > 1 ? `\nUI style: ${STYLES[style].label}` : ''}${others.length ? ` (also comes in ${others.map((s) => STYLES[s].label).join(' and ')}: call again with style)` : ''}\nLive demo: ${c.url}\n${note ? `\n${note}\n` : ''}\n` +
           `## Props\n| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n${props}\n\n` +
           `## Usage\n\`\`\`jsx\n${c.usage.trim()}\n\`\`\`\n\n` +
           (themed(c) ? `## Theming\nSet these once on :root so every section matches (details: get_theming):\n\`\`\`css\n${themeRoot(asked ?? style)}\n\`\`\`\n\n` : '') +

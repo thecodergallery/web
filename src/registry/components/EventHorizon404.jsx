@@ -78,7 +78,14 @@ export default function EventHorizon404({
               />
             ))}
             {Array.from({ length: 60 }, (_, i) => (
-              <circle key={i} cx="240" cy="200" r={73 + i * 1.4} opacity={0.5 * Math.exp(-i / 11)} strokeWidth="2" />
+              <circle
+                key={i}
+                cx="240"
+                cy="200"
+                r={73 + i * 1.4}
+                opacity={+(0.5 * Math.exp(-i / 11)).toFixed(3)}
+                strokeWidth="2"
+              />
             ))}
             <circle cx="240" cy="200" r="74" fill="#050506" strokeWidth="2" />
             {Array.from({ length: 22 }, (_, i) => (
