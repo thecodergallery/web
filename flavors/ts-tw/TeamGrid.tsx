@@ -302,7 +302,7 @@ export default function TeamGrid({
               </>
             );
             return (
-              <li key={i} data-tg-card="" className="min-w-[0]" style={{ viewTransitionName: `${uid}-p${i}` } as CSSProperties}>
+              <li data-m="pane" key={i} data-tg-card="" className="min-w-[0]" style={{ viewTransitionName: `${uid}-p${i}` } as CSSProperties}>
                 {p.href ? (
                   <a data-tg-link="" href={p.href}>
                     {body}
@@ -314,7 +314,7 @@ export default function TeamGrid({
             );
           })}
           {hiringLabel && (
-            <li data-tg-card="" className="min-w-[0]" style={{ viewTransitionName: `${uid}-hiring` } as CSSProperties}>
+            <li data-m="pane" data-tg-card="" className="min-w-[0]" style={{ viewTransitionName: `${uid}-hiring` } as CSSProperties}>
               <a
                 data-tg-hiring=""
                 className="box-border w-full justify-end aspect-[4/5] p-[9%] [border:1.5px_dashed_var(--tg-line)] rounded-[16px] [transition:border-color_0.3s,background-color_0.3s]"

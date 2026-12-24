@@ -557,6 +557,7 @@ export default function CodeTabs({
 
   return (
     <div
+      data-m="pane"
       id={id}
       data-mech="code-tabs"
       className={C.root + ' ' + className}

@@ -97,7 +97,8 @@ export default function HowItWorksSteps({
   }, [scrollContainer, steps.length]);
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="how-it-works-steps"
       className={`how-it-works ${className}`}
       data-theme={theme}
@@ -134,7 +135,7 @@ export default function HowItWorksSteps({
           </li>
           {steps.map((s, i) => (
             <li key={i} className="how-it-works__step" data-on={i < lit || undefined} style={{ '--hw-i': i }}>
-              <div data-m="key" className="how-it-works__node">
+              <div data-m="key node" className="how-it-works__node">
                 <span
                   style={{
                     fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
@@ -156,6 +157,7 @@ export default function HowItWorksSteps({
                   )}
                   {s.detail && (
                     <span
+                      data-m="tag"
                       style={{
                         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                       }}
@@ -182,7 +184,7 @@ export default function HowItWorksSteps({
 
         {buttonLabel && (
           <div className="how-it-works__foot">
-            <a className="how-it-works__button" href={buttonHref}>
+            <a data-m="main" className="how-it-works__button" href={buttonHref}>
               {buttonLabel}
               <span aria-hidden="true">→</span>
             </a>

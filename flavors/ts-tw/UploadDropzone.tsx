@@ -486,7 +486,7 @@ export default function UploadDropzone({
             e.target.value = '';
           }}
         />
-        <button data-m="well" ref={zoneButtonRef} type="button" className={C.button} disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()}>
+        <button data-m="well pane" ref={zoneButtonRef} type="button" className={C.button} disabled={disabled} aria-describedby={hintId} onClick={() => inputRef.current?.click()}>
           <span data-m="cap" className={C.badge} aria-hidden="true">
             {svg(ICON_UP, 24)}
           </span>
@@ -497,7 +497,7 @@ export default function UploadDropzone({
         </button>
       </div>
       {demo && (
-        <p className={C.demo}>
+        <p data-m="note" className={C.demo}>
           <span className={C.dot} aria-hidden="true" />
           Demo upload: progress is simulated and files stay in your browser.
         </p>
@@ -509,7 +509,7 @@ export default function UploadDropzone({
             const busy = it.status === 'uploading' || it.status === 'queued';
             const style = { '--drop-p': it.progress } as CSSProperties;
             return (
-              <li data-m="drop" key={it.id} className={C.row} data-status={it.status}>
+              <li data-m="drop pane" key={it.id} className={C.row} data-status={it.status}>
                 <span className={C.thumb} aria-hidden="true">
                   {it.preview ? <img src={it.preview} alt="" decoding="async" className={C.img} /> : <span className={C.ext}>{extOf(it.file.name)}</span>}
                   {it.status === 'done' && <span className={C.check}>{svg(ICON_OK, 14)}</span>}

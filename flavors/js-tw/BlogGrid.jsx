@@ -326,6 +326,7 @@ export default function BlogGrid({
           </div>
           {allLabel && (
             <a
+              data-m="note"
               data-bl-all=""
               className="inline-flex items-center gap-[10px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--bl-fg)_68%,var(--bl-accent)))] [font-size:15px] font-semibold no-underline"
               href={allHref}
@@ -370,7 +371,7 @@ export default function BlogGrid({
               href={big.p.href ?? '#'}
               style={{ '--t': big.p.color ?? TONES[big.i % TONES.length], '--n': 0 }}
             >
-              <div className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
+              <div data-m="cover" className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
                 <Cover post={big.p} index={big.i} />
               </div>
               <div className="flex flex-col justify-center gap-[16px] p-[4px_6px_10px]">
@@ -411,7 +412,10 @@ export default function BlogGrid({
                     className="flex flex-col gap-[14px] h-full text-inherit no-underline"
                     href={p.href ?? '#'}
                   >
-                    <div className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
+                    <div
+                      data-m="cover"
+                      className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden"
+                    >
                       <Cover post={p} index={i} />
                     </div>
                     {meta(p)}

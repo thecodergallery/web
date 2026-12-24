@@ -351,6 +351,7 @@ export default function ServicesGrid({
               />
               <div className="flex items-start justify-between gap-[12px] mb-[28px]">
                 <span
+                  data-m="tag"
                   data-sg-badge=""
                   className="grid place-items-center w-[48px] h-[48px] [border:1px_solid_var(--sg-line)] rounded-[16px] text-[color:var(--sg-accent)] [transition:transform_0.45s_cubic-bezier(0.3,1.5,0.5,1),background-color_0.3s,color_0.3s]"
                   aria-hidden="true"
@@ -429,6 +430,7 @@ export default function ServicesGrid({
                   )}
                 </div>
                 <span
+                  data-m="node"
                   data-sg-arrow=""
                   className="grid place-items-center flex-none w-[44px] h-[44px] [border:1px_solid_var(--sg-line)] rounded-full [transition:background-color_0.3s,border-color_0.3s,color_0.3s]"
                   aria-hidden="true"

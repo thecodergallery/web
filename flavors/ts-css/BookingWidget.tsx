@@ -496,7 +496,7 @@ export default function BookingWidget({
           </figcaption>
           {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 12, top: 12, zIndex: 2 }} />}
         </figure>
-        <div className="booking-widget__card">
+        <div data-m="pane" className="booking-widget__card">
           {status === 'done' && picked && time ? (
             <div data-m="flap" className="booking-widget__done" ref={doneRef} tabIndex={-1} style={{ outline: 'none' }} role="status">
               <svg className="booking-widget__done-icon" viewBox="0 0 52 52" aria-hidden="true">
@@ -646,7 +646,7 @@ export default function BookingWidget({
                     <span>{s.name}</span>
                   )}
                 </p>
-                <button
+                <button data-m="main"
                   style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   className="booking-widget__book"

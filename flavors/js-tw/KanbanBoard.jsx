@@ -594,6 +594,7 @@ export default function KanbanBoard({
 
   return (
     <div
+      data-m="pane"
       id={anchor}
       data-mech="kanban-board"
       ref={rootRef}
@@ -607,7 +608,11 @@ export default function KanbanBoard({
         <p className={C.title} id={uid + '-title'}>
           {boardTitle}
         </p>
-        {noteText && <span className={C.note}>{noteText}</span>}
+        {noteText && (
+          <span data-m="tag" className={C.note}>
+            {noteText}
+          </span>
+        )}
         <p className={C.hint} aria-hidden="true" data-on={keyHeld ? '' : undefined}>
           {keyHeld
             ? "Moving '" + titleOf(view, keyHeld) + "' · arrows move · Enter drops · Esc cancels"

@@ -261,7 +261,7 @@ export default function CookieBanner({
     >
       <style>{STYLES}</style>
       {(state === 'in' || state === 'out') && (
-        <div
+        <div data-m="pane"
           data-ck-panel=""
           className="w-full max-w-[1120px] mx-auto [border:1px_solid_var(--ck-line)] rounded-[16px] bg-[var(--ck-bg)] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] [pointer-events:auto] [animation:cookie-banner-in_0.5s_cubic-bezier(0.3,1.5,0.5,1)]"
           role="dialog" onKeyDown={onKey}
@@ -310,7 +310,7 @@ export default function CookieBanner({
               >
                 {rejectLabel}
               </button>
-              <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" data-ck-accept="" onClick={() => decide(all(true))}>
+              <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" data-ck-accept="" onClick={() => decide(all(true))}>
                 {acceptLabel}
               </button>
             </div>
@@ -351,7 +351,7 @@ export default function CookieBanner({
                 ))}
               </ul>
               <div data-ck-save-row="" className="flex justify-end p-[16px_20px_20px]">
-                <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="button"
                   data-ck-accept=""
                  

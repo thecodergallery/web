@@ -128,6 +128,7 @@ export default function CookieBanner({
     >
       {(state === 'in' || state === 'out') && (
         <div
+          data-m="pane"
           className="cookie-banner__panel"
           role="dialog"
           onKeyDown={onKey}
@@ -185,6 +186,7 @@ export default function CookieBanner({
                 {rejectLabel}
               </button>
               <button
+                data-m="main"
                 style={{
                   fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                 }}
@@ -228,6 +230,7 @@ export default function CookieBanner({
               </ul>
               <div className="cookie-banner__save-row">
                 <button
+                  data-m="main"
                   style={{
                     fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                   }}

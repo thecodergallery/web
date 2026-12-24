@@ -213,7 +213,7 @@
 
 .contact-section__input:focus + .contact-section__label,
 .contact-section__input:not(:placeholder-shown) + .contact-section__label {
-  transform: translateY(-24px) scale(0.8);
+  transform: translateY(-34px) scale(0.8);
 }
 
 .contact-section__input:focus + .contact-section__label {

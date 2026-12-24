@@ -99,7 +99,7 @@ const STYLES = `[data-contact-section]{--cs-bg:var(--cg-bg, #0b0b0c);--cs-fg:var
 [data-cs-pill]:has(:focus-visible){outline:2px solid var(--cg-focus,var(--cs-fg));outline-offset:3px}
 [data-cs-input]{border:0;border-bottom:1px solid var(--cs-line);font:inherit;font-size:16px}
 [data-cs-input]:focus{outline:2px solid var(--cg-focus,var(--cs-fg));outline-offset:2px;border-bottom-color:var(--cg-focus,var(--cs-fg));box-shadow:0 1px 0 var(--cg-focus,var(--cs-fg))}
-[data-cs-input]:focus + [data-cs-label],[data-cs-input]:not(:placeholder-shown) + [data-cs-label]{transform:translateY(-24px) scale(0.8)}
+[data-cs-input]:focus + [data-cs-label],[data-cs-input]:not(:placeholder-shown) + [data-cs-label]{transform:translateY(-34px) scale(0.8)}
 [data-cs-input]:focus + [data-cs-label]{color:var(--cs-accent)}
 [data-cs-submit]{font:inherit;font-size:15px;font-weight:500}
 [data-cs-submit]:hover{background:var(--cs-accent);color: var(--cg-on-accent, oklch(from var(--cs-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0))}
@@ -236,7 +236,7 @@ export default function ContactSection({
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="max-w-[10em] m-[18px_0_0] [font-size:var(--cg-title-size,clamp(2.2rem,5.2cqi,3.75rem))] font-semibold leading-none tracking-[-0.04em]">{title}</h2>
           {text && <p className="max-w-[26em] m-[18px_0_0] text-[color:var(--cs-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           {details.length > 0 && (
-            <dl className="m-[clamp(32px,5cqi,56px)_0_0] [border-top:1px_solid_var(--cs-line)]">
+            <dl data-m="pane" className="m-[clamp(32px,5cqi,56px)_0_0] [border-top:1px_solid_var(--cs-line)]">
               {details.map((d, i) => (
                 <div key={i} className="flex flex-wrap items-baseline justify-between gap-[6px_20px] p-[18px_0] [border-bottom:1px_solid_var(--cs-line)]">
                   <dt style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[font-size:13px] text-[color:var(--cs-muted)]">{d.label}</dt>
@@ -256,7 +256,7 @@ export default function ContactSection({
           )}
         </div>
 
-        <div className="p-[clamp(24px,4cqi,44px)] [border:1px_solid_var(--cs-line)] rounded-[16px] bg-[var(--cs-panel)]">
+        <div data-m="pane" className="p-[clamp(24px,4cqi,44px)] [border:1px_solid_var(--cs-line)] rounded-[16px] bg-[var(--cs-panel)]">
           {status === 'sent' ? (
             <div data-m="flap"
               data-cs-done=""
@@ -374,7 +374,7 @@ export default function ContactSection({
               </label>
               </>}
               <div className="flex flex-wrap items-center gap-[16px]">
-                <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
+                <button data-m="main" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                   type="submit"
                   data-cs-submit=""
                   className="relative inline-flex items-center gap-[10px] h-[52px] p-[0_26px] border-0 rounded-[10px] cursor-pointer [transition:background-color_0.2s] bg-[var(--cs-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--cs-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--cs-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--cs-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--cs-accent),#000_48%)] active:[translate:0_3px]"

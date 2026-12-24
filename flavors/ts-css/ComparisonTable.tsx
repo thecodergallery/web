@@ -141,7 +141,7 @@ export default function ComparisonTable({
             Differences only
           </button>
         </header>
-        <div ref={ref} className="comparison-table__scroll" data-seen={seen || undefined} tabIndex={0} role="region" aria-label="Comparison table">
+        <div data-m="pane" ref={ref} className="comparison-table__scroll" data-seen={seen || undefined} tabIndex={0} role="region" aria-label="Comparison table">
           <table className="comparison-table__table">
             <thead>
               <tr>
@@ -183,7 +183,7 @@ export default function ComparisonTable({
                 <tr>
                   <td className="comparison-table__blank" />
                   <td className="comparison-table__foot" data-yours="">
-                    <a className="comparison-table__cta" href={ctaHref}>
+                    <a data-m="main" className="comparison-table__cta" href={ctaHref}>
                       {ctaLabel}
                       <span aria-hidden="true">→</span>
                     </a>

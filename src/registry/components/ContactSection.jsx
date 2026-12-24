@@ -100,7 +100,7 @@ export default function ContactSection({
           </h2>
           {text && <p className="contact-section__text">{text}</p>}
           {details.length > 0 && (
-            <dl className="contact-section__details">
+            <dl data-m="pane" className="contact-section__details">
               {details.map((d, i) => (
                 <div key={i} className="contact-section__detail">
                   <dt
@@ -127,7 +127,7 @@ export default function ContactSection({
           )}
         </div>
 
-        <div className="contact-section__panel">
+        <div data-m="pane" className="contact-section__panel">
           {status === 'sent' ? (
             <div
               data-m="flap"
@@ -283,6 +283,7 @@ export default function ContactSection({
               )}
               <div className="contact-section__actions">
                 <button
+                  data-m="main"
                   style={{
                     fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                   }}

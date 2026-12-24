@@ -67,7 +67,8 @@ export default function TeamGrid({
   const shown = people.map((p, i) => ({ p, i })).filter(({ p }) => team === 'All' || p.team === team);
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="team-grid"
       className={`team-grid ${className}`}
       data-theme={theme}
@@ -143,7 +144,7 @@ export default function TeamGrid({
               </>
             );
             return (
-              <li key={i} className="team-grid__card" style={{ viewTransitionName: `${uid}-p${i}` }}>
+              <li data-m="pane" key={i} className="team-grid__card" style={{ viewTransitionName: `${uid}-p${i}` }}>
                 {p.href ? (
                   <a className="team-grid__link" href={p.href}>
                     {body}
@@ -155,7 +156,7 @@ export default function TeamGrid({
             );
           })}
           {hiringLabel && (
-            <li className="team-grid__card" style={{ viewTransitionName: `${uid}-hiring` }}>
+            <li data-m="pane" className="team-grid__card" style={{ viewTransitionName: `${uid}-hiring` }}>
               <a className="team-grid__hiring" href={hiringHref}>
                 <span data-m="cap" className="team-grid__plus" aria-hidden="true" />
                 <span className="team-grid__name">{hiringLabel}</span>

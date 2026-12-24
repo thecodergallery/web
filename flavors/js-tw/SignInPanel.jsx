@@ -571,7 +571,7 @@ export default function SignInPanel({
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-[10px]">
                       {providers.map((p) => (
                         <button
-                          data-m="key key"
+                          data-m="key"
                           style={{
                             fontFamily:
                               'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',

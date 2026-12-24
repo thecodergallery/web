@@ -344,7 +344,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div ref={root} id={id} data-mech="announcement-bar"
+    <div data-m="pane" ref={root} id={id} data-mech="announcement-bar"
       data-announcement-bar=""
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}
       data-theme={theme}
@@ -403,7 +403,7 @@ export default function AnnouncementBar({
             >
               <span className="mr-[4px] text-[color:var(--ab-muted)] ">{endsLabel}</span>
               {clock.map((c) => (
-                <span key={c.u} className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ab-fg)_68%,var(--ab-accent)))]">
+                <span data-m="cap" key={c.u} className="p-[3px_6px] [border:1px_solid_var(--ab-line)] rounded-[6px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--ab-fg)_68%,var(--ab-accent)))]">
                   <MechDrum text={String(pad(c.v))} />
                   <span className="ml-[1px] text-[color:var(--ab-muted)]">{c.u}</span>
                 </span>

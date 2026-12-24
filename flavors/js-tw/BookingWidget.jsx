@@ -2,6 +2,7 @@ import { useRef, useEffect, useMemo, useState } from 'react';
 
 // Scoped styles, container queries and motion.
 const styles = `.booking-widget {
+  position: relative;
   --bk-bg: var(--cg-bg, #0b0b0c);
   --bk-fg: var(--cg-fg, #f4f4f5);
   --bk-muted: var(--cg-muted, #a3a3ab);
@@ -1175,7 +1176,7 @@ export default function BookingWidget({
             />
           )}
         </figure>
-        <div className="booking-widget__card">
+        <div data-m="pane" className="booking-widget__card">
           {status === 'done' && picked && time ? (
             <div
               data-m="flap"
@@ -1352,6 +1353,7 @@ export default function BookingWidget({
                   )}
                 </p>
                 <button
+                  data-m="main"
                   style={{
                     fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                   }}

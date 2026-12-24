@@ -8,6 +8,8 @@
   --upr-thumb: 38px;
   --upr-strong: var(--g-ink);
   background: var(--g-backdrop), var(--g-ground);
+  /* The intro runs wide on a tablet, so the stripes start later. */
+  --g-from: 63%;
 }
 /* The numbers sit in the glass, without dark windows. */
 [data-mech] [data-drum] {
@@ -25,11 +27,6 @@
 [data-mech] [data-m~='pane'][role='group'] {
   align-self: stretch;
   align-content: space-evenly;
-}
-[data-mech] [data-m~='tag'] {
-  border: 1px solid var(--g-rim);
-  background: var(--g-fill);
-  color: var(--g-ink);
 }
 [data-mech] [data-m~='fader']::-webkit-slider-thumb {
   margin-top: -11px;

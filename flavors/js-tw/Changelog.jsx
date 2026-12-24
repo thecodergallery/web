@@ -292,7 +292,7 @@ export default function Changelog({
 
         <div data-cl-layout="" className="grid gap-[40px]" data-nav={nav || undefined}>
           {nav && (
-            <nav data-cl-nav="" className="hidden" aria-label="Versions">
+            <nav data-m="pane" data-cl-nav="" className="hidden" aria-label="Versions">
               <ol className="flex flex-col gap-[2px] m-0 p-[0_0_0_14px] [border-left:1px_solid_var(--cl-line)] list-none">
                 {releases.map((r, i) => (
                   <li key={r.version}>
@@ -328,7 +328,7 @@ export default function Changelog({
             </nav>
           )}
 
-          <ol className="flex flex-col m-0 p-0 list-none">
+          <ol data-m="pane" className="flex flex-col m-0 p-0 list-none">
             {releases.map((r, i) => {
               const list = r.changes.filter((c) => kind === 'all' || c.type === kind);
               return (

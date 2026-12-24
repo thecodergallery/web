@@ -15,3 +15,8 @@
   background: var(--g-ink);
   color: var(--g-solid);
 }
+[data-mech] {
+  --g-key: var(--g-fill);
+  --g-key-hover: var(--g-hover);
+  --g-key-blur: none;
+}

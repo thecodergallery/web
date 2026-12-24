@@ -31,6 +31,7 @@ export default function Card({
 }) {
   return (
     <As
+      data-m="pane"
       data-mech="card"
       data-theme={theme}
       data-variant={variant}

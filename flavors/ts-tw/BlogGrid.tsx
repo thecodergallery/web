@@ -304,7 +304,7 @@ export default function BlogGrid({
             {text && <p className="max-w-[28em] m-[16px_0_0] text-[color:var(--bl-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">{text}</p>}
           </div>
           {allLabel && (
-            <a
+            <a data-m="note"
               data-bl-all=""
               className="inline-flex items-center gap-[10px] text-[color:var(--cg-accent-text,color-mix(in_srgb,var(--bl-fg)_68%,var(--bl-accent)))] [font-size:15px] font-semibold no-underline"
               href={allHref}
@@ -340,7 +340,7 @@ export default function BlogGrid({
               href={big.p.href ?? '#'}
               style={{ '--t': big.p.color ?? TONES[big.i % TONES.length], '--n': 0 } as CSSProperties}
             >
-              <div className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
+              <div data-m="cover" className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
                 <Cover post={big.p} index={big.i} />
               </div>
               <div className="flex flex-col justify-center gap-[16px] p-[4px_6px_10px]">
@@ -361,7 +361,7 @@ export default function BlogGrid({
               {grid.map(({ p, i }, k) => (
                 <li key={i} data-bl-item="" style={{ '--t': p.color ?? TONES[i % TONES.length], '--n': k + 1 } as CSSProperties}>
                   <a data-m="slab" data-bl-card="" className="flex flex-col gap-[14px] h-full text-inherit no-underline" href={p.href ?? '#'}>
-                    <div className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
+                    <div data-m="cover" className="relative aspect-[16/10] rounded-[16px] bg-[var(--t)] overflow-hidden">
                       <Cover post={p} index={i} />
                     </div>
                     {meta(p)}

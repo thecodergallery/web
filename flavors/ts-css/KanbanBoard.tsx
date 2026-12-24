@@ -513,12 +513,12 @@ export default function KanbanBoard({
   const placeholder = <li key="__ph" className="cg-kanban__ph" aria-hidden="true" style={{ height: ghost ? ghost.h : 64 }} />;
 
   return (
-    <div id={anchor} data-mech="kanban-board" ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
+    <div data-m="pane" id={anchor} data-mech="kanban-board" ref={rootRef} className={'cg-kanban ' + className} data-theme={theme} data-decoration={decoration} data-dragging={pointerHeld ? '' : undefined} style={vars}>
       <div className="cg-kanban__head">
         <p className="cg-kanban__title" id={uid + '-title'}>
           {boardTitle}
         </p>
-        {noteText && <span className="cg-kanban__note">{noteText}</span>}
+        {noteText && <span data-m="tag" className="cg-kanban__note">{noteText}</span>}
         <p className="cg-kanban__hint" aria-hidden="true" data-on={keyHeld ? '' : undefined}>
           {keyHeld
             ? "Moving '" + titleOf(view, keyHeld) + "' · arrows move · Enter drops · Esc cancels"
