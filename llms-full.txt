@@ -124,7 +124,7 @@ import ProductConfigurator, { priceFor } from './ProductConfigurator';
 | decoration | 'default' \| 'none' | 'none' | none removes the corner wash and the wall glow. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Podcast Player
 
@@ -191,7 +191,7 @@ import PodcastPlayer from './PodcastPlayer';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Careers Board
 
@@ -244,7 +244,7 @@ import CareersBoard from './CareersBoard';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Event Schedule
 
@@ -303,7 +303,7 @@ import EventSchedule from './EventSchedule';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Eclipse 404
 
@@ -349,7 +349,7 @@ import Eclipse404 from './Eclipse404';
 | speed | number | 12 | Cycle (s) for the error page. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Video Testimonials
 
@@ -404,7 +404,7 @@ import VideoTestimonials from './VideoTestimonials';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Horizontal Showcase
 
@@ -467,7 +467,7 @@ import HorizontalShowcase from './HorizontalShowcase';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Globe Reach
@@ -529,7 +529,7 @@ import GlobeReach from './GlobeReach';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Ocean 404
 
@@ -575,7 +575,7 @@ import Ocean404 from './Ocean404';
 | speed | number | 12 | Cycle (s) for the error page. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Status Board
 
@@ -631,7 +631,7 @@ import StatusBoard from './StatusBoard';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Usage Pricing
 
@@ -692,7 +692,7 @@ import UsagePricing, { priceFor } from './UsagePricing';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Waitlist Hero
 
@@ -776,7 +776,7 @@ import WaitlistHero from './WaitlistHero';
 | accent | string | from preset | Particle and button colour. --cg-accent overrides the preset, this prop overrides both. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Grotto 404
@@ -823,7 +823,7 @@ import Grotto404 from './Grotto404';
 | speed | number | 12 | Cycle (s) for the error page. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Prompt Hero
 
@@ -881,7 +881,7 @@ import PromptHero from './PromptHero';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Directory 404
 
@@ -929,7 +929,7 @@ import Directory404 from './Directory404';
 | destinations | { label, href, icon? }[] | — | Your own cards instead of the four built-in ones. icon is an SVG path on a 24 by 24 grid. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Event Horizon 404
 
@@ -975,7 +975,7 @@ import EventHorizon404 from './EventHorizon404';
 | speed | number | 12 | Cycle (s) for the error page. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Terminal Hero
 
@@ -1031,7 +1031,7 @@ import TerminalHero from './TerminalHero';
 | height | string | '100svh' | Minimum height of the section. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Departure Board Hero
@@ -1083,7 +1083,7 @@ import DepartureBoardHero from './DepartureBoardHero';
 | height | string | '100svh' | Minimum height of the section. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Glyph Hero
@@ -1135,7 +1135,7 @@ import GlyphHero from './GlyphHero';
 | height | string | '100svh' | Minimum height of the section. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Product Reveal Hero
@@ -1184,7 +1184,7 @@ import ProductRevealHero from './ProductRevealHero';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Contour CTA Banner
@@ -1231,7 +1231,7 @@ import ContourCTA from './ContourCTA';
 | accent | string | '#FF5A1F' | Card colour (dark) or line colour (light). |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Keycap CTA
 
@@ -1276,7 +1276,7 @@ import KeycapCTA from './KeycapCTA';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Orbit Hero
 
@@ -1325,7 +1325,7 @@ import OrbitHero from './OrbitHero';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Bento Features
@@ -1379,7 +1379,7 @@ import BentoFeatures from './BentoFeatures';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Odometer Pricing
@@ -1430,7 +1430,7 @@ import OdometerPricing from './OdometerPricing';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Testimonial Columns
 
@@ -1479,7 +1479,7 @@ import TestimonialColumns from './TestimonialColumns';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Scroll Timeline
 
@@ -1525,7 +1525,7 @@ import ScrollTimeline from './ScrollTimeline';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## FAQ Stack
 
@@ -1576,7 +1576,7 @@ import FAQStack from './FAQStack';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Morphing Navbar
 
@@ -1614,7 +1614,7 @@ import MorphingNavbar from './MorphingNavbar';
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | logo | ReactNode | — | Replaces the initial and name inside the brand link. |
-| transparentAtTop | boolean | false | Transparent until the scroll threshold. |
+| transparentAtTop | boolean | false | No bar until the scroll threshold: the menu lies on the first section, for example a hero photo. |
 | mobileBreakpoint | number | 760 | Container width in pixels below which the menu collapses. |
 | showCtaOnMobile | boolean | undefined | Auto hides the bar CTA through 400px. False also hides the drawer CTA. |
 | brand | string | 'Northwind' | Your name, at the left. |
@@ -1630,7 +1630,7 @@ import MorphingNavbar from './MorphingNavbar';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Wordmark Footer
 
@@ -1679,7 +1679,7 @@ import WordmarkFooter from './WordmarkFooter';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Logo Marquee
 
@@ -1725,7 +1725,7 @@ import LogoMarquee from './LogoMarquee';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Stats Band
 
@@ -1773,7 +1773,7 @@ import StatsBand from './StatsBand';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Feature Tabs
 
@@ -1822,7 +1822,7 @@ import FeatureTabs from './FeatureTabs';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Comparison Table
 
@@ -1872,7 +1872,7 @@ import ComparisonTable from './ComparisonTable';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Contact Section
 
@@ -1923,7 +1923,7 @@ import ContactSection from './ContactSection';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Team Grid
@@ -1973,7 +1973,7 @@ import TeamGrid from './TeamGrid';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Case Study Showcase
 
@@ -2029,7 +2029,7 @@ import CaseStudyShowcase from './CaseStudyShowcase';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Before and After Slider
 
@@ -2079,7 +2079,7 @@ import BeforeAfterSlider from './BeforeAfterSlider';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Integrations Grid
 
@@ -2131,7 +2131,7 @@ import IntegrationsGrid from './IntegrationsGrid';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Newsletter Signup
 
@@ -2183,7 +2183,7 @@ import NewsletterSignup from './NewsletterSignup';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Blog Grid
 
@@ -2232,7 +2232,7 @@ import BlogGrid from './BlogGrid';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Changelog
@@ -2287,7 +2287,7 @@ import Changelog from './Changelog';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Sign-in Panel
 
@@ -2341,7 +2341,7 @@ import SignInPanel from './SignInPanel';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## How It Works Steps
@@ -2391,7 +2391,7 @@ import HowItWorksSteps from './HowItWorksSteps';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Booking Widget
 
@@ -2457,7 +2457,7 @@ import BookingWidget from './BookingWidget';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Restaurant Menu
@@ -2512,7 +2512,7 @@ import RestaurantMenu from './RestaurantMenu';
 | accent | string | '#FF5A1F' | Accent colour for the tab marker, chef's picks and button. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Gallery Masonry
@@ -2568,7 +2568,7 @@ import GalleryMasonry from './GalleryMasonry';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## 404 Page
 
@@ -2625,7 +2625,7 @@ import NotFoundPage from './NotFoundPage';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Cookie Banner
@@ -2682,7 +2682,7 @@ import CookieBanner from './CookieBanner';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Services Grid
 
@@ -2732,7 +2732,7 @@ import ServicesGrid from './ServicesGrid';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Locations and Hours
@@ -2789,7 +2789,7 @@ import LocationsHours from './LocationsHours';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Video Hero
 
@@ -2853,7 +2853,7 @@ import VideoHero from './VideoHero';
 | height | string | '100svh' | Minimum height of the section. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Announcement Bar
@@ -2906,7 +2906,7 @@ import AnnouncementBar from './AnnouncementBar';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 # React website templates
 
@@ -2954,7 +2954,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Agency Website
@@ -2998,7 +2998,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Local Business Website
@@ -3041,7 +3041,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Law Firm Website
@@ -3084,7 +3084,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Dental Clinic Website
@@ -3128,7 +3128,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Construction Website
@@ -3172,7 +3172,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Portfolio Website
@@ -3217,7 +3217,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Fitness Studio Website
@@ -3261,7 +3261,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Beauty Salon Website
@@ -3306,7 +3306,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Travel Agency Website
@@ -3351,7 +3351,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. The route rail follows it. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Hotel Website
 
@@ -3395,7 +3395,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Event & Conference Website
 
@@ -3439,7 +3439,7 @@ export default function Home() {
 | scrollContainer | RefObject | window | Optional scrolling element, used for the current tab. |
 | className | string | '' | Extra classes for size, font and colour. |
 | onSubmit | (form, values) => void \| Promise | — | Gets every form on the page: its name (such as 'booking' or 'newsletter') and its values. Throw to show an error. Without it the page says that nothing was sent. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 # React animated backgrounds
 
@@ -3495,7 +3495,7 @@ import LightRays from './LightRays';
 | decoration | 'default' \| 'none' | 'default' | none removes the source glow and the sky gradient. |
 | children | ReactNode | — | Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Flow Field
 
@@ -3546,7 +3546,7 @@ import FlowField from './FlowField';
 | decoration | 'default' \| 'none' | 'default' | none removes the corner glows. |
 | children | ReactNode | — | Content shown on top. Defaults to a sample heading and line of text; pass null for the effect alone. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Silk Current
 
@@ -3587,7 +3587,7 @@ import SilkCurrent from './SilkCurrent';
 | spread | number | 1 | Distance between light strands. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Liquid Gradient
 
@@ -3635,7 +3635,7 @@ import LiquidGradient from './LiquidGradient';
 | interactive | boolean | true | Drift gently toward the cursor. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Particle Field
 
@@ -3678,7 +3678,7 @@ import ParticleField from './ParticleField';
 | mouseRadius | number | 140 | Cursor push radius in px. 0 turns it off. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Grid Beams
 
@@ -3721,7 +3721,7 @@ import GridBeams from './GridBeams';
 | speed | number | 1 | Speed multiplier. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Aurora
 
@@ -3763,7 +3763,7 @@ import Aurora from './Aurora';
 | opacity | number | 0.4 | Strength of the light. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Dot Matrix
 
@@ -3813,7 +3813,7 @@ import DotMatrix from './DotMatrix';
 | speed | number | 1 | Wave speed multiplier. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Wave Lines
 
@@ -3863,7 +3863,7 @@ import WaveLines from './WaveLines';
 | radius | number | 160 | Cursor reach in px. 0 turns it off. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Contour Map
 
@@ -3915,7 +3915,7 @@ import ContourMap from './ContourMap';
 | indexEvery | number | 5 | Every Nth line is drawn bolder, like the index lines on a map. 0 turns it off. |
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 # React text animations
 
@@ -3967,7 +3967,7 @@ import MaskRevealText from './MaskRevealText';
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Proximity Type
@@ -4015,7 +4015,7 @@ import ProximityType from './ProximityType';
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'default' | Decorative background gradients: default shows them, none hides them. |
 
 ## Split Text
@@ -4060,7 +4060,7 @@ import SplitText from './SplitText';
 | threshold | number | 0.2 | How much must be visible before it plays (0–1). |
 | as | string | 'p' | HTML tag to render, e.g. 'h1'. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Shiny Text
 
@@ -4100,7 +4100,7 @@ import ShinyText from './ShinyText';
 | shineColor | string | follows --cg-accent | Colour of the light sweep. |
 | disabled | boolean | false | Pause the animation. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Scramble Text
 
@@ -4142,7 +4142,7 @@ import ScrambleText from './ScrambleText';
 | characters | string | '!<>-_\\/[]{}…' | Glyphs used while scrambling. |
 | as | string | 'span' | HTML tag to render. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Rotating Text
 
@@ -4186,7 +4186,7 @@ import RotatingText from './RotatingText';
 | interval | number | 2200 | Milliseconds each word stays. |
 | stagger | number | 30 | Milliseconds between letters. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Number Ticker
 
@@ -4234,7 +4234,7 @@ import NumberTicker from './NumberTicker';
 | duration | number | 1600 | Milliseconds each reel rolls. |
 | stagger | number | 70 | Milliseconds between reels, from the right. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Typewriter
 
@@ -4280,7 +4280,7 @@ import Typewriter from './Typewriter';
 | caret | 'bar' \| 'block' \| 'underscore' | 'bar' | Caret style. It blinks only while waiting. |
 | as | string | 'span' | HTML tag to render. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Split Flap
 
@@ -4329,7 +4329,7 @@ import SplitFlap from './SplitFlap';
 | tileColor | string | follows --cg-card | Tile colour. |
 | textColor | string | follows --cg-fg | Letter colour. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Elastic Letters
 
@@ -4380,7 +4380,7 @@ import ElasticLetters from './ElasticLetters';
 | stiffness | number | 0.12 | 0–1. How hard each spring pulls its letter home. |
 | damping | number | 0.8 | 0–1. Lower wobbles longer. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 # React cards and UI components
 
@@ -4430,7 +4430,7 @@ import RelayBoard from './RelayBoard';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Patch Bay
 
@@ -4475,7 +4475,7 @@ import PatchBay from './PatchBay';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Crew Dispatch
 
@@ -4520,7 +4520,7 @@ import CrewDispatch from './CrewDispatch';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Model Dial
 
@@ -4565,7 +4565,7 @@ import ModelDial from './ModelDial';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Typing Deck
 
@@ -4612,7 +4612,7 @@ import TypingDeck from './TypingDeck';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Quiz Deck
 
@@ -4654,7 +4654,7 @@ import QuizDeck from './QuizDeck';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Flip-dot Weather
 
@@ -4699,7 +4699,7 @@ import FlipDotWeather from './FlipDotWeather';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Strip Recorder
 
@@ -4748,7 +4748,7 @@ import StripRecorder from './StripRecorder';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Piston Bars
 
@@ -4793,7 +4793,7 @@ import PistonBars from './PistonBars';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Tick Dial
 
@@ -4838,7 +4838,7 @@ import TickDial from './TickDial';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Day Keys
 
@@ -4883,7 +4883,7 @@ import DayKeys from './DayKeys';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Command Palette
 
@@ -4943,7 +4943,7 @@ const commands = [
 | theme | 'dark' \| 'light' | 'dark' | Colour theme. |
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes on the trigger (on the panel when inline). |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Orbit Prints
@@ -4990,7 +4990,7 @@ import OrbitPrints from './OrbitPrints';
 | items | PrintItem[] | Nine prints | { title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Sidebar
 
@@ -5045,7 +5045,7 @@ import Sidebar from './Sidebar';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Signal Map
 
@@ -5106,7 +5106,7 @@ import SignalMap from './SignalMap';
 | ref | SignalMapHandle | — | Call send(from,to) or burst(from) with city IDs. |
 | style | CSSProperties | — | Canvas styles. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Morphing Dock
 
@@ -5145,7 +5145,7 @@ import MorphingDock from './MorphingDock';
 | closeOutside | boolean | true | Dismiss on outside press. Escape always closes. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Pinboard Editions
 
@@ -5192,7 +5192,7 @@ import PinboardEditions from './PinboardEditions';
 | items | PrintItem[] | Nine prints | { title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Lens Bars
 
@@ -5233,7 +5233,7 @@ import LensBars from './LensBars';
 | height | number | 184 | Plot height in pixels. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Morphing Modal Cards
 
@@ -5270,7 +5270,7 @@ import MorphingModalCards from './MorphingModalCards';
 | blur | number | 10 | Backdrop blur in pixels. |
 | duration | number | 460 | Animation time in milliseconds. Respects reduced motion. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Poll Card
 
@@ -5335,7 +5335,7 @@ const options = [
 | decoration | 'default' \| 'none' | 'none' | none removes the glow. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Drift Atlas
 
@@ -5381,7 +5381,7 @@ import DriftAtlas from './DriftAtlas';
 | items | PrintItem[] | Nine prints | { title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Product Tour
 
@@ -5441,7 +5441,7 @@ const steps = [
 | decoration | 'default' \| 'none' | 'none' | Set to none to hide the accent outline around the highlighted step. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Code Diff
 
@@ -5496,7 +5496,7 @@ import CodeDiff, { diffLines } from './CodeDiff';
 | decoration | 'default' \| 'none' | 'none' | none removes the glow and hairline. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Onboarding Checklist
 
@@ -5568,7 +5568,7 @@ export function GettingStarted() {
 | decoration | 'default' \| 'none' | 'none' | none removes the glow, hairline and finish burst. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Passage Gallery
 
@@ -5614,7 +5614,7 @@ import PassageGallery from './PassageGallery';
 | items | PrintItem[] | Nine prints | { title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Drum Strip
 
@@ -5660,7 +5660,7 @@ import DrumStrip from './DrumStrip';
 | items | PrintItem[] | Nine prints | { title, src?, alt? }. Replace the artwork with your image URLs. alt says what the picture shows. |
 | className | string | — | Extra classes on the root. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Kanban Board
 
@@ -5718,7 +5718,7 @@ export function Board() {
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Chart Reveal
 
@@ -5773,7 +5773,7 @@ import ChartReveal from './ChartReveal';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Step Form
 
@@ -5838,7 +5838,7 @@ const steps = [
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Upload Dropzone
 
@@ -5900,7 +5900,7 @@ import UploadDropzone from './UploadDropzone';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Toast Stack
 
@@ -5963,7 +5963,7 @@ function App() {
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Code Tabs
 
@@ -6015,7 +6015,7 @@ import CodeTabs from './CodeTabs';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Carousel
@@ -6060,7 +6060,7 @@ import Carousel from './Carousel';
 | accent | string | '#FF5A1F' | Highlight colour. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Modal
 
@@ -6104,7 +6104,7 @@ import Modal from './Modal';
 | theme | dark \| light | 'dark' | Colour scheme. |
 | accent | string | '#FF5A1F' | Highlight colour. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Kinetic Knot
 
@@ -6143,7 +6143,7 @@ import KineticKnot from './KineticKnot';
 | speed | number | 1 | Motion speed. Set to zero to hold the pose. |
 | interactive | boolean | true | Enable dragging and arrow keys. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Card
 
@@ -6190,7 +6190,7 @@ import Card, {
 | variant | 'default' \| 'plain' \| 'bare' | 'default' | plain drops the surface (fill, border, corner, shadow) and keeps the padding and gap, for a card inside a frame of its own. bare drops the padding too. |
 | as | ElementType | 'div' | Render as a different element, e.g. 'article' or 'li'. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Color Picker
 
@@ -6236,7 +6236,7 @@ import ColorPicker from './ColorPicker';
 | disabled | boolean | false | Disable every control. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Spotlight Card
 
@@ -6276,7 +6276,7 @@ import SpotlightCard from './SpotlightCard';
 | size | number | 380 | Diameter of the glow in px. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Tilt Card
 
@@ -6325,7 +6325,7 @@ import TiltCard from './TiltCard';
 | glareOpacity | number | 0.35 | Glare strength. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Border Beam
 
@@ -6368,7 +6368,7 @@ import BorderBeam from './BorderBeam';
 | radius | number | 16 | Corner radius in px. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Dock
 
@@ -6411,7 +6411,7 @@ const items = [
 | distance | number | 140 | How far the swell reaches in px. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Card Stack
@@ -6463,7 +6463,7 @@ import CardStack from './CardStack';
 | threshold | number | 90 | Px of drag that throws the top card. A click or Enter throws it too. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Expanding Panels
 
@@ -6509,7 +6509,7 @@ const items = [
 | duration | number | 700 | Milliseconds to open. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Tactile Keys
 
@@ -6561,7 +6561,7 @@ import TactileKeys from './TactileKeys';
 | onPress | (key: string) => void | — | Called with the label or code of each key pressed. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Terminal
 
@@ -6613,7 +6613,7 @@ import Terminal from './Terminal';
 | accent | string | '#FF5A1F' | Prompt and success colour. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 # React scroll and cursor effects
 
@@ -6670,7 +6670,7 @@ import MoodboardCanvas from './MoodboardCanvas';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Reading Progress TOC
@@ -6723,7 +6723,7 @@ import ReadingProgressToc from './ReadingProgressToc';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Hover Preview List
@@ -6772,7 +6772,7 @@ import HoverPreviewList from './HoverPreviewList';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Lens Reveal
@@ -6824,7 +6824,7 @@ import LensReveal from './LensReveal';
 | accent | string | '#FF5A1F' | Accent colour for dots, highlights and buttons. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 | decoration | 'default' \| 'none' | 'none' | Decorative background gradients: default shows them, none hides them. |
 
 ## Magnet
@@ -6865,7 +6865,7 @@ import Magnet from './Magnet';
 | disabled | boolean | false | Turn the effect off. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Click Spark
 
@@ -6907,7 +6907,7 @@ import ClickSpark from './ClickSpark';
 | duration | number | 450 | Milliseconds per burst. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Velocity Marquee
 
@@ -6952,7 +6952,7 @@ import VelocityMarquee from './VelocityMarquee';
 | gap | number | 40 | Space between items in px. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Scroll Highlight
 
@@ -6993,7 +6993,7 @@ import ScrollHighlight from './ScrollHighlight';
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | as | string | 'p' | HTML tag to render. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Follow Cursor
 
@@ -7039,7 +7039,7 @@ import FollowCursor from './FollowCursor';
 | hideCursor | boolean | true | Hide the normal cursor inside the area. Touch screens are left alone. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Stack Scroll
 
@@ -7084,7 +7084,7 @@ import StackScroll from './StackScroll';
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Tile Trail
 
@@ -7129,7 +7129,7 @@ import TileTrail from './TileTrail';
 | children | ReactNode | — | Content shown on top. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
 
 ## Zoom Reveal
 
@@ -7172,4 +7172,4 @@ import ZoomReveal from './ZoomReveal';
 | scrollContainer | RefObject | window | Optional scrolling element. |
 | className | string | '' | Extra classes for size, font and colour. |
 | id | string | — | Anchor for links such as #pricing. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |

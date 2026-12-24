@@ -43,4 +43,4 @@ import Card, {
 | variant | 'default' \| 'plain' \| 'bare' | 'default' | plain drops the surface (fill, border, corner, shadow) and keeps the padding and gap, for a card inside a frame of its own. bare drops the padding too. |
 | as | ElementType | 'div' | Render as a different element, e.g. 'article' or 'li'. |
 | className | string | '' | Extra classes for size, font and colour. |
-| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor. |
+| CSS variables | CSS | local palette | Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor. |
