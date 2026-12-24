@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "typecheck:flavors": "tsc -p tsconfig.flavors.json",
     "check:props": "node scripts/check-props.mjs",
+    "check:classes": "node scripts/check-classes.mjs",
     "build:previews": "node scripts/build-previews.mjs",
     "build:theme": "node scripts/build-wp-theme.mjs"
   },

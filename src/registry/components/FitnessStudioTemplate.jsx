@@ -764,15 +764,49 @@ function useMenuTrap(root, open, close) {
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 /** @param {Record<string, any>} props */
@@ -787,6 +821,7 @@ export default function FitnessStudioTemplate({
   onSubmit,
   className = '',
 }) {
+  const [held, setHeld] = useState(false);
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -897,7 +932,7 @@ export default function FitnessStudioTemplate({
 
   const style = {
     '--kn-accent': `var(--cg-accent, ${accent})`,
-    '--kn-on-accent': textOn(accent),
+    '--kn-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
   };
 
@@ -975,7 +1010,7 @@ export default function FitnessStudioTemplate({
                 fetchPriority={i === 0 ? 'high' : 'low'}
                 loading={i === 0 ? 'eager' : 'lazy'}
                 decoding="async"
-                style={{ '--kn-i': i }}
+                style={{ '--kn-i': i, animationPlayState: held ? 'paused' : undefined }}
               />
             ))
           )}
@@ -1039,7 +1074,11 @@ export default function FitnessStudioTemplate({
         {[0, 1].map((row) => (
           <div key={row} className="fitness-template__band-row" data-row={row}>
             {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 || row === 1 ? true : undefined}>
+              <ul
+                key={copy}
+                aria-hidden={copy === 1 || row === 1 ? true : undefined}
+                style={{ animationPlayState: held ? 'paused' : undefined }}
+              >
                 {(row === 0
                   ? ['Strength', 'HIIT', 'Boxing', 'Ride', 'Flow', 'Recovery']
                   : ['Lift heavy', 'Breathe deep', 'Hit harder', 'Ride fast', 'Rest well', 'Show up']
@@ -1055,6 +1094,9 @@ export default function FitnessStudioTemplate({
             ))}
           </div>
         ))}
+        <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px calc(2% + 16px)' }}>
+          <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
+        </div>
       </section>
 
       {/* ── Programs ───────────────────────────────────────── */}

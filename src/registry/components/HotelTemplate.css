@@ -41,7 +41,7 @@
 }
 .hotel-template {
   --mr-muted: var(--cg-muted, color-mix(in srgb, var(--mr-fg) 70%, transparent));
-  --mr-faint: color-mix(in srgb, var(--mr-fg) 58%, transparent);
+  --mr-faint: color-mix(in srgb, var(--mr-fg) 66%, transparent);
   --mr-line: var(--cg-border, color-mix(in srgb, var(--mr-fg) 14%, transparent));
   --mr-line-strong: color-mix(in srgb, var(--mr-fg) 32%, transparent);
   --mr-soft: color-mix(in srgb, var(--mr-accent) 14%, var(--mr-bg));
@@ -400,6 +400,8 @@
   padding: max(clamp(28px, 6cqi, 110px), 104px) var(--mr-pad) 0;
 }
 .hotel-template .ht-ask__line {
+  font-family: var(--mr-display);
+  font-weight: 400;
   max-width: 25ch;
   font-size: clamp(40px, 6.2cqi, 116px);
   line-height: 1.14;
@@ -841,7 +843,7 @@
 .hotel-template .ht-cal__bar button:first-child svg {
   transform: rotate(180deg);
 }
-.hotel-template .ht-cal__bar button:disabled {
+.hotel-template .ht-cal__bar button:is(:disabled, [aria-disabled='true']) {
   opacity: 0.35;
   cursor: default;
 }

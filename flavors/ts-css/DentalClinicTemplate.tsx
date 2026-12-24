@@ -684,15 +684,43 @@ function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: 
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 export default function DentalClinicTemplate({
@@ -708,6 +736,7 @@ export default function DentalClinicTemplate({
 }: DentalClinicTemplateProps) {
   const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
   const EMAIL = email || `hello@${handle}.example`;
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -809,7 +838,7 @@ export default function DentalClinicTemplate({
   const style = {
     fontFamily: 'var(--cg-font-body, revert-layer)',
     '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dc-accent': `var(--cg-accent, ${accent})`,
-    '--dc-on-accent': textOn(accent),
+    '--dc-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
   } as CSSProperties;
 
   return (
@@ -942,7 +971,7 @@ export default function DentalClinicTemplate({
       <section style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="dental-template__ticker" aria-label="Insurance plans we bill directly">
         <p>We bill your plan directly</p>
         <div className="dental-template__ticker-track">
-          <ul>
+          <ul style={{ animationPlayState: held ? 'paused' : undefined }}>
             {[...INSURERS, ...INSURERS].map((name, i) => (
               <li key={i} aria-hidden={i >= INSURERS.length ? true : undefined}>
                 {name}
@@ -950,6 +979,7 @@ export default function DentalClinicTemplate({
             ))}
           </ul>
         </div>
+        <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
       </section>
 
       {/* ── Treatment finder ───────────────────────────────── */}

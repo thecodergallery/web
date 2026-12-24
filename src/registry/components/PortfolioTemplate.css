@@ -54,7 +54,7 @@
 /* Colours worked out from the text colour. */
 .portfolio-template {
   --pf-muted: var(--cg-muted, color-mix(in srgb, var(--pf-fg) 62%, transparent));
-  --pf-faint: color-mix(in srgb, var(--pf-fg) 38%, transparent);
+  --pf-faint: color-mix(in srgb, var(--pf-fg) 66%, transparent);
   --pf-line: var(--cg-border, color-mix(in srgb, var(--pf-fg) 12%, transparent));
   --pf-line-strong: color-mix(in srgb, var(--pf-fg) 28%, transparent);
 }
@@ -1427,11 +1427,11 @@
     color 0.3s,
     opacity 0.3s;
 }
-.portfolio-template__lab-nav button:hover:not(:disabled) {
+.portfolio-template__lab-nav button:hover:not(:is(:disabled, [aria-disabled='true'])) {
   background: var(--pf-fg);
   color: var(--pf-bg);
 }
-.portfolio-template__lab-nav button:disabled {
+.portfolio-template__lab-nav button:is(:disabled, [aria-disabled='true']) {
   opacity: 0.3;
   cursor: default;
 }

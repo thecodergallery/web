@@ -597,13 +597,30 @@ function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: 
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
 }
@@ -778,7 +795,7 @@ export default function LocalBusinessTemplate({
       ref={root}
       className={`local-business-template ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': inkOn(accent) } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': `var(--cg-on-accent, ${inkOn(accent)})` } as CSSProperties}
     >
       <div className="lb-topbar">
         <span className="lb-status" data-open={status.open ? 'true' : 'false'}>
@@ -892,7 +909,7 @@ export default function LocalBusinessTemplate({
               <Pic id={PHOTO.room} alt={`Guests at candlelit tables inside ${brand}`} sizes="100vw" eager />
             </div>
             <a href="#book" className="lb-badge" aria-label="Book a table">
-              <svg className="lb-badge__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <svg className="lb-badge__ring" style={{ animationPlayState: held ? 'paused' : undefined }} viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
                   <path id="lb-badge-path" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0" />
                 </defs>
@@ -923,7 +940,7 @@ export default function LocalBusinessTemplate({
           {SPECIALS.map((row, r) => (
             <div key={r} className="lb-marquee__row" data-reverse={r % 2 ? '' : undefined}>
               {[0, 1].map((copy) => (
-                <ul key={copy} className="lb-marquee__track" aria-hidden={copy === 1}>
+                <ul key={copy} className="lb-marquee__track" aria-hidden={copy === 1} style={{ animationPlayState: held ? 'paused' : undefined }}>
                   {row.map((s) => (
                     <li key={s.text}>
                       <span className="lb-marquee__dot">
@@ -936,6 +953,9 @@ export default function LocalBusinessTemplate({
               ))}
             </div>
           ))}
+          <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 16px' }}>
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
+          </div>
         </section>
 
         {/* The story */}
@@ -1262,13 +1282,13 @@ export default function LocalBusinessTemplate({
                     <fieldset className="lb-book__field">
                       <legend>Guests</legend>
                       <div className="lb-stepper">
-                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest fewer" disabled={guests <= 1} onClick={() => setGuests((g) => g - 1)}>
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest fewer" aria-disabled={guests <= 1 || undefined} onClick={() => setGuests((g) => Math.max(1, g - 1))}>
                           −
                         </button>
                         <output aria-live="polite">
                           {guests} {guests === 1 ? 'guest' : 'guests'}
                         </output>
-                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest more" disabled={guests >= MAX_GUESTS} onClick={() => setGuests((g) => g + 1)}>
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest more" aria-disabled={guests >= MAX_GUESTS || undefined} onClick={() => setGuests((g) => Math.min(MAX_GUESTS, g + 1))}>
                           +
                         </button>
                       </div>

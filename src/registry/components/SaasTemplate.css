@@ -1,11 +1,11 @@
 /* SaasTemplate: editorial serif on a hairline grid. One accent, two themes. */
 .saas-template {
   --ss-bg: var(--cg-bg, #0a0a09);
-  --ss-bg-2: #10100f;
+  --ss-bg-2: var(--cg-card, #10100f);
   --ss-panel: var(--cg-card, #141413);
   --ss-fg: var(--cg-fg, #eeebe4);
   --ss-muted: var(--cg-muted, rgba(238, 235, 228, 0.62));
-  --ss-faint: rgba(238, 235, 228, 0.38);
+  --ss-faint: color-mix(in srgb, var(--ss-fg) 66%, transparent);
   --ss-line: var(--cg-border, rgba(238, 235, 228, 0.1));
   --ss-line-2: rgba(238, 235, 228, 0.2);
   --ss-dot: rgba(238, 235, 228, 0.13);
@@ -34,11 +34,11 @@
 
 .saas-template[data-theme='light'] {
   --ss-bg: var(--cg-bg, #f3f1eb);
-  --ss-bg-2: #ebe8e0;
+  --ss-bg-2: var(--cg-card, #ebe8e0);
   --ss-panel: var(--cg-card, #faf9f5);
   --ss-fg: var(--cg-fg, #121211);
   --ss-muted: var(--cg-muted, rgba(18, 18, 17, 0.64));
-  --ss-faint: rgba(18, 18, 17, 0.42);
+  --ss-faint: color-mix(in srgb, var(--ss-fg) 66%, transparent);
   --ss-line: var(--cg-border, rgba(18, 18, 17, 0.11));
   --ss-line-2: rgba(18, 18, 17, 0.22);
   --ss-dot: rgba(18, 18, 17, 0.14);

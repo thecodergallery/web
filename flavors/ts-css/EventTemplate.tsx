@@ -503,7 +503,7 @@ const SESSIONS: Session[] = [
     room: 'Main hall',
     start: t(16, 15),
     end: t(16, 45),
-    title: 'Closing, and where we go next year',
+    title: 'Closing, and next year',
     kind: 'Talk',
     speakers: [],
   },
@@ -1043,7 +1043,7 @@ export default function EventTemplate({
 
   const style = {
     '--of-accent': accent,
-    '--of-on-accent': textOn(accent),
+    '--of-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
   } as CSSProperties;
   const tiers: Speaker['tier'][] = [1, 2, 3];
 
@@ -1296,6 +1296,7 @@ export default function EventTemplate({
                 max={BOARD_END - STEP}
                 step={STEP}
                 value={at}
+                aria-label="Time on the agenda"
                 aria-valuetext={clock(at)}
                 onChange={(e) => setAt(Number(e.target.value))}
               />
@@ -1421,7 +1422,7 @@ export default function EventTemplate({
                     <button
                       type="button"
                       aria-label={`One fewer ${tier.name}`}
-                      disabled={qty[tier.id] === 0}
+                      aria-disabled={qty[tier.id] === 0 || undefined}
                       onClick={() => change(tier.id, -1)}
                     >
                       <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -1435,7 +1436,7 @@ export default function EventTemplate({
                     <button
                       type="button"
                       aria-label={`One more ${tier.name}`}
-                      disabled={qty[tier.id] === 20}
+                      aria-disabled={qty[tier.id] === 20 || undefined}
                       onClick={() => change(tier.id, 1)}
                     >
                       <svg viewBox="0 0 20 20" aria-hidden="true">

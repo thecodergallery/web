@@ -6,7 +6,7 @@
   --ct-panel: var(--cg-card, #dedad2);
   --ct-paper: #f3f1ec;
   --ct-muted: var(--cg-muted, color-mix(in srgb, var(--ct-fg) 62%, var(--ct-bg)));
-  --ct-faint: color-mix(in srgb, var(--ct-fg) 34%, var(--ct-bg));
+  --ct-faint: color-mix(in srgb, var(--ct-fg) 66%, var(--ct-bg));
   --ct-line: var(--cg-border, color-mix(in srgb, var(--ct-fg) 14%, transparent));
   --ct-line-strong: color-mix(in srgb, var(--ct-fg) 32%, transparent);
   --ct-accent-ink: color-mix(in srgb, var(--ct-accent) 82%, #000);

@@ -40,7 +40,7 @@
 .law-template,
 .law-template__consult {
   --lw-muted: var(--cg-muted, color-mix(in srgb, var(--lw-fg) 66%, transparent));
-  --lw-faint: color-mix(in srgb, var(--lw-fg) 42%, transparent);
+  --lw-faint: color-mix(in srgb, var(--lw-fg) 66%, transparent);
   --lw-line: var(--cg-border, color-mix(in srgb, var(--lw-fg) 14%, transparent));
   --lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent);
 }

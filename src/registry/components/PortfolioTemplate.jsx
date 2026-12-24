@@ -539,13 +539,30 @@ function useMenuTrap(root, open, close) {
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
 }
@@ -809,7 +826,7 @@ export default function PortfolioTemplate({
   const style = {
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
     '--pf-accent': `var(--cg-accent, ${accent})`,
-    '--pf-on-accent': textOn(accent),
+    '--pf-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
   };
 
   return (
@@ -905,7 +922,12 @@ export default function PortfolioTemplate({
                 </span>
               ))}
             </span>{' '}
-            products for teams who care about the small things.
+            products for teams who care about the small things.{' '}
+            <PauseButton
+              held={held}
+              onToggle={() => setHeld((h) => !h)}
+              style={{ verticalAlign: 'middle', width: 28, height: 28 }}
+            />
           </p>
           <aside className="portfolio-template__now-card">
             <img src={photo(PHOTO.portrait, 160, 160)} alt={`${brand}, portrait`} loading="eager" />
@@ -1213,11 +1235,16 @@ export default function PortfolioTemplate({
               type="button"
               onClick={() => nudgeRail(-1)}
               aria-label="Previous experiments"
-              disabled={railP <= 0.01}
+              aria-disabled={railP <= 0.01 || undefined}
             >
               <Arrow d="M14 8H2M7 3 2 8l5 5" />
             </button>
-            <button type="button" onClick={() => nudgeRail(1)} aria-label="More experiments" disabled={railP >= 0.99}>
+            <button
+              type="button"
+              onClick={() => nudgeRail(1)}
+              aria-label="More experiments"
+              aria-disabled={railP >= 0.99 || undefined}
+            >
               <Arrow d="M2 8h12M9 3l5 5-5 5" />
             </button>
           </div>

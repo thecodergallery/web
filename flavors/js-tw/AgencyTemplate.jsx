@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset){margin:0;padding:0}:where([data-agency-template]) :where(ul, ol){list-style:none}:where([data-agency-template]) img{display:block;max-width:100%}:where([data-agency-template]) a{color:inherit}}
-[data-agency-template]{--ag-bg:var(--cg-bg, #f2eee7);--ag-fg:var(--cg-fg, #131211);--ag-panel:var(--cg-card, #e7e1d7);--ag-on-accent:#131211;--ag-muted:var(--cg-muted, color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg)));--ag-line:var(--cg-border, color-mix(in srgb, var(--ag-fg) 15%, transparent));--ag-sans:'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--ag-serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;--ag-gutter:clamp(16px, 2.4cqi, 40px);--ag-space:clamp(88px, 10cqi, 180px);--ag-ease:cubic-bezier(0.16, 1, 0.3, 1);position:relative;container-type:inline-size;overflow-x:clip;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--ag-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+[data-agency-template]{--ag-bg:var(--cg-bg, #f2eee7);--ag-fg:var(--cg-fg, #131211);--ag-panel:var(--cg-card, #e7e1d7);--ag-on-accent: var(--cg-on-accent, #131211);--ag-muted:var(--cg-muted, color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg)));--ag-line:var(--cg-border, color-mix(in srgb, var(--ag-fg) 15%, transparent));--ag-sans:'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--ag-serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;--ag-gutter:clamp(16px, 2.4cqi, 40px);--ag-space:clamp(88px, 10cqi, 180px);--ag-ease:cubic-bezier(0.16, 1, 0.3, 1);position:relative;container-type:inline-size;overflow-x:clip;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--ag-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 [data-agency-template][data-theme='dark']{--ag-bg:var(--cg-bg, #0e0d0c);--ag-fg:var(--cg-fg, #ede8df);--ag-panel:var(--cg-card, #1a1816);color-scheme:dark}
 [data-agency-template] *,[data-agency-template] *::before,[data-agency-template] *::after{box-sizing:border-box}
 [data-agency-template] :focus-visible{outline:2px solid var(--ag-accent);outline-offset:3px}
@@ -486,13 +486,30 @@ function useMenuTrap(root, open, close) {
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
 }

@@ -585,13 +585,30 @@ function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: 
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
 }
@@ -773,7 +790,7 @@ export default function LawFirmTemplate({
       ref={root}
       className={`law-template ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': textOn(accent) } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': `var(--cg-on-accent, ${textOn(accent)})` } as CSSProperties}
     >
       {/* ── Navbar ─────────────────────────────────────────────── */}
       <header className="law-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
@@ -907,7 +924,7 @@ export default function LawFirmTemplate({
 
         {/* ── Honours ledger ────────────────────────────────────── */}
         <section className="law-template__ledger" aria-label="Honours">
-          <div className="law-template__ledger-track">
+          <div className="law-template__ledger-track" style={{ animationPlayState: held ? 'paused' : undefined }}>
             {[0, 1].map((copy) => (
               <ul key={copy} className="law-template__ledger-row" aria-hidden={copy === 1 || undefined}>
                 {HONOURS.map((h) => (
@@ -919,6 +936,9 @@ export default function LawFirmTemplate({
                 ))}
               </ul>
             ))}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '14px 16px 0' }}>
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
           </div>
         </section>
 

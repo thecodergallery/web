@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 // Styles ship inside the component so this file works on its own.
 const STYLES = `.dental-template{--dc-bg:var(--cg-bg, #f4f2ed);--dc-panel:var(--cg-card, #e9e6de);--dc-card:var(--cg-card, #fcfbf8);--dc-fg:var(--cg-fg, #0d1626);--dc-stage:#0d1626;--dc-ok:#2f8a57;--dc-accent-ink:var(--dc-accent);--dc-display:"Funnel Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--dc-sans:"Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--dc-gutter:clamp(18px, 3.2cqi, 56px);--dc-pad:max(var(--dc-gutter), calc((100cqi - 1760px) / 2));--dc-space:clamp(96px, 10cqi, 184px);--dc-radius:clamp(20px, 2.2cqi, 36px);--dc-ease:cubic-bezier(.2, .7, .1, 1);background:var(--dc-bg);color:var(--dc-fg);font-family:var(--dc-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:16px;line-height:1.6;position:relative;overflow-x:clip;container-type:inline-size}
 .dental-template[data-theme=dark]{--dc-bg:var(--cg-bg, #0a101c);--dc-panel:var(--cg-card, #111a2b);--dc-card:var(--cg-card, #152038);--dc-fg:var(--cg-fg, #edf0f5);--dc-stage:#060b14;--dc-ok:#5fc48a;--dc-accent-ink:color-mix(in srgb, var(--dc-accent) 55%, #fff)}
-.dental-template{--dc-muted:var(--cg-muted, color-mix(in srgb, var(--dc-fg) 64%, transparent));--dc-faint:color-mix(in srgb, var(--dc-fg) 40%, transparent);--dc-line:var(--cg-border, color-mix(in srgb, var(--dc-fg) 12%, transparent));--dc-line-strong:color-mix(in srgb, var(--dc-fg) 26%, transparent)}
+.dental-template{--dc-muted:var(--cg-muted, color-mix(in srgb, var(--dc-fg) 64%, transparent));--dc-faint:color-mix(in srgb, var(--dc-fg) 66%, transparent);--dc-line:var(--cg-border, color-mix(in srgb, var(--dc-fg) 12%, transparent));--dc-line-strong:color-mix(in srgb, var(--dc-fg) 26%, transparent)}
 .dental-template *,.dental-template :before,.dental-template :after{box-sizing:border-box}
 @layer base{:where(.dental-template) :where(h1,h2,h3,p,figure,dl,dd,ul,ol,blockquote,fieldset,legend){margin:0;padding:0}
 :where(.dental-template) :where(ul,ol){list-style:none}
@@ -262,7 +262,7 @@ to{clip-path:inset(0)}}
 .dental-template__faq summary span:after{transform:translate(-50%,-50%)rotate(90deg)}
 .dental-template__faq details[open] summary span{background:var(--dc-accent);border-color:var(--dc-accent);color:var(--dc-on-accent);transform:rotate(45deg)}
 .dental-template__faq details p{max-width:62ch;color:var(--dc-muted);padding-bottom:26px;font-size:17px}
-.dental-template__footer{margin-top:var(--dc-space);padding:clamp(56px, 7cqi, 120px) var(--dc-pad) 28px;background:var(--dc-stage);color:#eef1f6;border-radius:calc(var(--dc-radius) * 1.4) calc(var(--dc-radius) * 1.4) 0 0;--dc-line:var(--cg-border, #eef1f624);--dc-muted:var(--cg-muted, #eef1f69e)}
+.dental-template__footer{margin-top:var(--dc-space);padding:clamp(56px, 7cqi, 120px) var(--dc-pad) 28px;background:var(--dc-stage);color:#eef1f6;border-radius:calc(var(--dc-radius) * 1.4) calc(var(--dc-radius) * 1.4) 0 0;--dc-line: #eef1f624;--dc-muted: #eef1f69e}
 .dental-template__footer em{color:color-mix(in srgb, var(--dc-accent) 55%, #fff)}
 .dental-template__cta{flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;padding-bottom:clamp(48px,6cqi,100px);display:flex}
 .dental-template__cta h2{font-family:var(--dc-display);letter-spacing:-.025em;padding-bottom:.06em;font-size:clamp(48px,8cqi,164px);line-height:1}
@@ -318,7 +318,38 @@ to{clip-path:inset(0)}}
 .dental-template__cta .dental-template__button--big{width:100%}}
 @media (prefers-reduced-motion:reduce){.dental-template *,.dental-template :before,.dental-template :after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 .dental-template [data-reveal]{opacity:1;transform:none}
-.dental-template__ticker ul{animation:none}}`;
+.dental-template__ticker ul{animation:none}}
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+`;
 
 /**
  * DentalClinicTemplate — a whole site for a dental clinic, set up like a calm
@@ -992,15 +1023,49 @@ function useMenuTrap(root, open, close) {
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 /** @param {Record<string, any>} props */
@@ -1017,6 +1082,7 @@ export default function DentalClinicTemplate({
 }) {
   const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
   const EMAIL = email || `hello@${handle}.example`;
+  const [held, setHeld] = useState(false);
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -1126,7 +1192,7 @@ export default function DentalClinicTemplate({
     fontFamily: 'var(--cg-font-body, revert-layer)',
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
     '--dc-accent': `var(--cg-accent, ${accent})`,
-    '--dc-on-accent': textOn(accent),
+    '--dc-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
   };
 
   return (
@@ -1275,7 +1341,7 @@ export default function DentalClinicTemplate({
       <section className="dental-template__ticker" aria-label="Insurance plans we bill directly">
         <p>We bill your plan directly</p>
         <div className="dental-template__ticker-track">
-          <ul>
+          <ul style={{ animationPlayState: held ? 'paused' : undefined }}>
             {[...INSURERS, ...INSURERS].map((name, i) => (
               <li key={i} aria-hidden={i >= INSURERS.length ? true : undefined}>
                 {name}
@@ -1283,6 +1349,7 @@ export default function DentalClinicTemplate({
             ))}
           </ul>
         </div>
+        <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
       </section>
 
       {/* ── Treatment finder ───────────────────────────────── */}

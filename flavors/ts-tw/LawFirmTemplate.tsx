@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 
 const STYLES = `[data-law-template]{--lw-bg: var(--cg-bg, #0c100e);--lw-panel: var(--cg-card, #131916);--lw-fg: var(--cg-fg, #ece6da);--lw-photo: #1b211e;--lw-ok: #5fb37b;--lw-display: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;--lw-text: var(--cg-fg, 'Libre Caslon Text', Georgia, 'Times New Roman', serif);--lw-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--lw-gutter: clamp(18px, 3.4cqi, 64px);--lw-space: clamp(84px, 11cqi, 200px);--lw-ease: cubic-bezier(0.2, 0.7, 0.1, 1);container-type: inline-size;position: relative;overflow-x: clip;background: var(--lw-bg);color: var(--lw-fg);font-family: var(--lw-text);font-size: 16px;line-height: 1.6;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;text-rendering: optimizeLegibility}
 [data-law-template][data-theme='light']{--lw-bg: var(--cg-bg, #f2eee5);--lw-panel: var(--cg-card, #e8e2d4);--lw-fg: var(--cg-fg, #17150f);--lw-photo: #ddd6c6;--lw-ok: #2f7d4a}
-[data-law-template], [data-lw-consult]{--lw-muted: var(--cg-muted, color-mix(in srgb, var(--lw-fg) 66%, transparent));--lw-faint: color-mix(in srgb, var(--lw-fg) 42%, transparent);--lw-line: var(--cg-border, color-mix(in srgb, var(--lw-fg) 14%, transparent));--lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent)}
+[data-law-template], [data-lw-consult]{--lw-muted: var(--cg-muted, color-mix(in srgb, var(--lw-fg) 66%, transparent));--lw-faint: color-mix(in srgb, var(--lw-fg) 66%, transparent);--lw-line: var(--cg-border, color-mix(in srgb, var(--lw-fg) 14%, transparent));--lw-line-strong: color-mix(in srgb, var(--lw-fg) 30%, transparent)}
 [data-law-template] *, [data-law-template] *::before, [data-law-template] *::after{box-sizing: border-box}
 @layer base{:where([data-law-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset, legend){margin: 0;padding: 0}
 :where([data-law-template]) :where(ul, ol){list-style: none}
@@ -840,13 +840,30 @@ function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: 
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
 }
@@ -1032,7 +1049,7 @@ export default function LawFirmTemplate({
       data-law-template=""
       className={className}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': textOn(accent) } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': `var(--cg-on-accent, ${textOn(accent)})` } as CSSProperties}
     >
       <style>{STYLES}</style>
       {/* ── Navbar ─────────────────────────────────────────────── */}
@@ -1299,7 +1316,7 @@ export default function LawFirmTemplate({
         >
           <div
             data-lw-ledger-track=""
-            className="[display:flex] [width:max-content] [animation:lw-marquee_46s_linear_infinite]"
+            className="[display:flex] [width:max-content] [animation:lw-marquee_46s_linear_infinite]" style={{ animationPlayState: held ? 'paused' : undefined }}
           >
             {[0, 1].map((copy) => (
               <ul key={copy} data-lw-ledger-row="" className="[display:flex]" aria-hidden={copy === 1 || undefined}>
@@ -1331,6 +1348,9 @@ export default function LawFirmTemplate({
                 ))}
               </ul>
             ))}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '14px 16px 0' }}>
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
           </div>
         </section>
 

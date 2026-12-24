@@ -709,6 +709,8 @@ function Stars({ value, label = true }: { value: number; label?: boolean }) {
   );
 }
 
+const isEmail = (text: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim());
+
 function Arrow() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -835,13 +837,30 @@ function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: 
       e.preventDefault();
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
     };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
     const resize = () => !button.getClientRects().length && end.current();
     window.addEventListener('keydown', key);
     window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
     return () => {
       page.style.overflow = before;
       window.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
     };
   }, [open, root]);
 }
@@ -952,11 +971,13 @@ export default function BeautySalonTemplate({
 
   // The next free chair, shown in the hero.
   let nextFree: string | null = null;
+  let nextChair: { day: number; slot: number } | null = null;
   if (week) {
     for (const d of week) {
       const i = SLOTS.findIndex((s, n) => slotState(d.offset, d.weekday, s, n) === 'free');
       if (i >= 0) {
         nextFree = `${d.offset === 0 ? 'Today' : d.offset === 1 ? 'Tomorrow' : DAY_NAMES[d.weekday]} at ${clock(SLOTS[i]!)}`;
+        nextChair = { day: d.offset, slot: i };
         break;
       }
     }
@@ -993,9 +1014,21 @@ export default function BeautySalonTemplate({
       return;
     }
     const data = new FormData(e.currentTarget);
+    const field = (key: string) => e.currentTarget.elements.namedItem(key) as HTMLInputElement | null;
     const name = String(data.get('name') ?? '')
       .trim()
       .split(' ')[0];
+    const contact = String(data.get('contact') ?? '');
+    if (!name) {
+      setBooked('Tell us your name, so we know who is coming.');
+      field('name')?.focus();
+      return;
+    }
+    if (!isEmail(contact) && contact.replace(/\D/g, '').length < 7) {
+      setBooked('Add a phone number or an email address, so we can confirm.');
+      field('contact')?.focus();
+      return;
+    }
     const who = artist === 'any' ? 'the first free artist' : ARTISTS.find((a) => a.key === artist)!.name.split(' ')[0];
     const text =
       `Thank you${name ? `, ${name}` : ''}. ${service.name} with ${who} is held for ${DAY_NAMES[day.weekday]} ${day.label} at ${clock(SLOTS[slot]!)}. We will send a confirmation shortly.`;
@@ -1026,7 +1059,13 @@ export default function BeautySalonTemplate({
   const sendGift = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const to = String(data.get('to') ?? '').trim() || 'someone lovely';
+    const to = String(data.get('to') ?? '').trim();
+    const missing = !to ? 'to' : !isEmail(String(data.get('email') ?? '')) ? 'email' : '';
+    if (missing) {
+      setGiftNote(missing === 'to' ? 'Tell us who the card is for.' : 'Add the email address we should send it to.');
+      (e.currentTarget.elements.namedItem(missing) as HTMLInputElement | null)?.focus();
+      return;
+    }
     void deliver('gift-card', e.currentTarget, { amount: `${currency}${gift}` }, () =>
       setGiftNote(`A ${currency}${gift} ${brand} gift card for ${to} is ready to send. It never expires.`),
     );
@@ -1034,7 +1073,7 @@ export default function BeautySalonTemplate({
 
   const style = {
     '--au-accent': `var(--cg-accent, ${accent})`,
-    '--au-on-accent': textOn(accent),
+    '--au-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
   } as CSSProperties;
 
@@ -1164,7 +1203,16 @@ export default function BeautySalonTemplate({
           <div className="beauty-template__hero-chair" aria-live="polite">
             <span>Next free chair</span>
             <strong>{nextFree ?? 'Checking the book…'}</strong>
-            <button type="button" onClick={() => goBook()}>
+            <button type="button" 
+              onClick={() => {
+                if (nextChair) {
+                  setDayPick(nextChair.day);
+                  setSlot(nextChair.slot);
+                  setBooked('');
+                }
+                goBook();
+              }}
+            >
               Take it <Arrow />
             </button>
           </div>
@@ -1773,6 +1821,10 @@ export default function BeautySalonTemplate({
             <label className="beauty-template__inline">
               <span>Who is it for?</span>
               <input name="to" placeholder="Their name" autoComplete="off" />
+            </label>
+            <label className="beauty-template__inline">
+              <span>Where should it go?</span>
+              <input name="email" type="email" placeholder="Their email" autoComplete="off" />
               <button type="submit" className="beauty-template__button">
                 Send gift card
               </button>

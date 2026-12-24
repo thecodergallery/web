@@ -1010,7 +1010,7 @@ export default function HotelTemplate({
 
   const style = {
     '--mr-accent': `var(--cg-accent, ${accent})`,
-    '--mr-on-accent': textOn(accent),
+    '--mr-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
   };
 
   const way0 = ARRIVALS[way];
@@ -1108,7 +1108,8 @@ export default function HotelTemplate({
         </div>
 
         <form className="ht-ask" onSubmit={(e) => (e.preventDefault(), go('ht-stay'))}>
-          <h1 className="ht-ask__line">
+          <h1 className="ht-sr">Book a room for your dates</h1>
+          <div className="ht-ask__line" role="group" aria-label="Your stay">
             <span className="ht-ask__lead">A</span>{' '}
             <label className="ht-word">
               <span className="ht-sr">Room</span>
@@ -1187,7 +1188,7 @@ export default function HotelTemplate({
               </select>
             </label>
             <span className="ht-ask__stop">.</span>
-          </h1>
+          </div>
           <div className="ht-ask__foot">
             <p className="ht-ask__price" aria-live="polite">
               {valid ? (
@@ -1367,7 +1368,7 @@ export default function HotelTemplate({
                 <button
                   type="button"
                   aria-label="Earlier months"
-                  disabled={monthShift === 0}
+                  aria-disabled={monthShift === 0 || undefined}
                   onClick={() => setMonthShift((s) => Math.max(0, s - 1))}
                 >
                   <Arrow />
@@ -1380,7 +1381,7 @@ export default function HotelTemplate({
                 <button
                   type="button"
                   aria-label="Later months"
-                  disabled={monthShift >= 10}
+                  aria-disabled={monthShift >= 10 || undefined}
                   onClick={() => setMonthShift((s) => Math.min(10, s + 1))}
                 >
                   <Arrow />
