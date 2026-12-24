@@ -1,0 +1,442 @@
+var e=`import './ColorPicker.css';
+import { useEffect, useId, useRef, useState } from 'react';
+
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+const round = (n, d = 0) => {
+  const m = 10 ** d;
+  return Math.round(n * m) / m;
+};
+
+/** Resolves any CSS colour string to 0-255 r/g/b and 0-1 alpha, via a 1x1 canvas round-trip. */
+/** A pure hex parser, so a plain #hex default renders the same on the server (no document there) as on the client. */
+function parseHex(input) {
+  const m = input.trim().match(/^#([0-9a-f]{3,8})$/i);
+  if (!m) return null;
+  let h = m[1] ?? '';
+  if (h.length === 3 || h.length === 4) h = [...h].map((ch) => ch + ch).join('');
+  if (h.length !== 6 && h.length !== 8) return null;
+  const r = Number.parseInt(h.slice(0, 2), 16);
+  const g = Number.parseInt(h.slice(2, 4), 16);
+  const b = Number.parseInt(h.slice(4, 6), 16);
+  const a = h.length === 8 ? Number.parseInt(h.slice(6, 8), 16) / 255 : 1;
+  return { r, g, b, a };
+}
+
+function parseToRgba(input) {
+  const hex = parseHex(input);
+  if (hex) return hex;
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 1;
+  c.height = 1;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = '#000';
+  try {
+    ctx.fillStyle = input;
+  } catch {
+    return null;
+  }
+  if (ctx.fillStyle === '#000000' && input.trim().toLowerCase() !== 'black' && !/^#?000/.test(input.trim())) {
+    // fillStyle silently keeps the old value on an unparsable string; a second probe catches that.
+    ctx.fillStyle = '#fff';
+    try {
+      ctx.fillStyle = input;
+    } catch {
+      return null;
+    }
+    if (ctx.fillStyle === '#ffffff' && input.trim().toLowerCase() !== 'white') return null;
+  }
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+  return { r: r ?? 0, g: g ?? 0, b: b ?? 0, a: (a ?? 255) / 255 };
+}
+
+function rgbToHsv(r, g, b) {
+  const rr = r / 255;
+  const gg = g / 255;
+  const bb = b / 255;
+  const max = Math.max(rr, gg, bb);
+  const min = Math.min(rr, gg, bb);
+  const d = max - min;
+  let h = 0;
+  if (d !== 0) {
+    if (max === rr) h = ((gg - bb) / d) % 6;
+    else if (max === gg) h = (bb - rr) / d + 2;
+    else h = (rr - gg) / d + 4;
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+  const s = max === 0 ? 0 : d / max;
+  return { h, s, v: max };
+}
+
+function hsvToRgb(h, s, v) {
+  const c = v * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = v - c;
+  let rr = 0;
+  let gg = 0;
+  let bb = 0;
+  if (h < 60) [rr, gg, bb] = [c, x, 0];
+  else if (h < 120) [rr, gg, bb] = [x, c, 0];
+  else if (h < 180) [rr, gg, bb] = [0, c, x];
+  else if (h < 240) [rr, gg, bb] = [0, x, c];
+  else if (h < 300) [rr, gg, bb] = [x, 0, c];
+  else [rr, gg, bb] = [c, 0, x];
+  return { r: Math.round((rr + m) * 255), g: Math.round((gg + m) * 255), b: Math.round((bb + m) * 255) };
+}
+
+function rgbToHsl(r, g, b) {
+  const { h, s, v } = rgbToHsv(r, g, b);
+  const l = v * (1 - s / 2);
+  const sl = l === 0 || l === 1 ? 0 : (v - l) / Math.min(l, 1 - l);
+  return { h, s: sl, l };
+}
+
+const cbrt = (n) => Math.sign(n) * Math.abs(n) ** (1 / 3);
+
+/** sRGB (0-255) to OKLCH, via Bjorn Ottosson's OKLab formulas. L 0-1, C roughly 0-0.4, H in degrees. */
+function rgbToOklch(r, g, b) {
+  const lin = (n) => {
+    const u = n / 255;
+    return u <= 0.04045 ? u / 12.92 : ((u + 0.055) / 1.055) ** 2.4;
+  };
+  const [rl, gl, bl] = [lin(r), lin(g), lin(b)];
+  const l_ = cbrt(0.4122214708 * rl + 0.5363325363 * gl + 0.0514459929 * bl);
+  const m_ = cbrt(0.2119034982 * rl + 0.6806995451 * gl + 0.1073969566 * bl);
+  const s_ = cbrt(0.0883024619 * rl + 0.2817188376 * gl + 0.6299787005 * bl);
+  const L = 0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_;
+  const A = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_;
+  const B = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_;
+  const C = Math.sqrt(A * A + B * B);
+  let H = (Math.atan2(B, A) * 180) / Math.PI;
+  if (H < 0) H += 360;
+  return { l: L, c: C, h: H };
+}
+
+function hsvaToString(hsva, format) {
+  const { r, g, b } = hsvToRgb(hsva.h, hsva.s, hsva.v);
+  const a = round(hsva.a, 2);
+  if (format === 'rgb') return a < 1 ? \`rgba(\${r}, \${g}, \${b}, \${a})\` : \`rgb(\${r}, \${g}, \${b})\`;
+  if (format === 'hsl') {
+    const { h, s, l } = rgbToHsl(r, g, b);
+    return a < 1
+      ? \`hsl(\${round(h)} \${round(s * 100)}% \${round(l * 100)}% / \${a})\`
+      : \`hsl(\${round(h)} \${round(s * 100)}% \${round(l * 100)}%)\`;
+  }
+  if (format === 'oklch') {
+    const { l, c, h } = rgbToOklch(r, g, b);
+    return a < 1
+      ? \`oklch(\${round(l, 3)} \${round(c, 3)} \${round(h, 1)} / \${a})\`
+      : \`oklch(\${round(l, 3)} \${round(c, 3)} \${round(h, 1)})\`;
+  }
+  const hex = (n) => n.toString(16).padStart(2, '0');
+  return a < 1 ? \`#\${hex(r)}\${hex(g)}\${hex(b)}\${hex(Math.round(a * 255))}\` : \`#\${hex(r)}\${hex(g)}\${hex(b)}\`;
+}
+
+const C = {
+  root: 'cg-cp',
+  area: 'cg-cp__area',
+  areaThumb: 'cg-cp__area-thumb',
+  row: 'cg-cp__row',
+  sliders: 'cg-cp__sliders',
+  trackWrap: 'cg-cp__track-wrap',
+  hue: 'cg-cp__hue',
+  alpha: 'cg-cp__alpha',
+  swatchPreview: 'cg-cp__preview',
+  swatchFill: 'cg-cp__fill',
+  inputRow: 'cg-cp__input-row',
+  input: 'cg-cp__input',
+  iconBtn: 'cg-cp__icon-btn',
+  formatSel: 'cg-cp__format',
+  swatches: 'cg-cp__swatches',
+  swatch: 'cg-cp__swatch',
+  sr: 'cg-cp__sr',
+};
+
+const DEFAULT_PRESETS = ['#FF5A1F', '#FF6E8B', '#2BD9A3', '#FFB454', '#8B5CF6', '#111111', '#FFFFFF'];
+
+/**
+ * ColorPicker — a saturation/brightness area, hue and alpha sliders, a
+ * typed value in hex, rgb, hsl or oklch, and presets. Reads any CSS colour.
+ * Plain CSS gradients, zero dependencies besides React.
+ */
+/** @param {Record<string, any>} props */
+export default function ColorPicker({
+  value = undefined,
+  defaultValue = '#FF5A1F',
+  onChange = undefined,
+  format = undefined,
+  defaultFormat = 'hex',
+  onFormatChange = undefined,
+  presets = DEFAULT_PRESETS,
+  showFormat = true,
+  showEyeDropper = true,
+  label = 'Colour',
+  disabled = false,
+  theme = 'dark',
+  id,
+  className = '',
+}) {
+  const uid = useId();
+  const controlled = value !== undefined;
+  const [fmtState, setFmtState] = useState(defaultFormat);
+  const fmt = format ?? fmtState;
+  const [hsva, setHsva] = useState(() => {
+    const rgba = parseToRgba(value ?? defaultValue) ?? { r: 110, g: 139, b: 255, a: 1 };
+    return { ...rgbToHsv(rgba.r, rgba.g, rgba.b), a: rgba.a };
+  });
+  const [isEditingText, setIsEditingText] = useState(false);
+  const [editingText, setEditingText] = useState('');
+  // Detected after mount, not during the initial render: some browsers define \`EyeDropper\`
+  // without being able to use it (e.g. a headless one), which would make this render differ
+  // from the server's and break hydration.
+  const [hasEyeDropper, setHasEyeDropper] = useState(false);
+  useEffect(() => {
+    setHasEyeDropper(typeof window !== 'undefined' && 'EyeDropper' in window);
+  }, []);
+  const areaRef = useRef(null);
+  const [lastEmitted, setLastEmitted] = useState(undefined);
+
+  // Controlled: adopt an externally-changed \`value\`, unless it is just an echo of what we last emitted.
+  // Adjusting state while rendering (not in an effect) per https://react.dev/learn/you-might-not-need-an-effect
+  const [prevValue, setPrevValue] = useState(value);
+  if (controlled && value !== prevValue) {
+    setPrevValue(value);
+    if (value !== undefined && value !== lastEmitted) {
+      const rgba = parseToRgba(value);
+      if (rgba) setHsva({ ...rgbToHsv(rgba.r, rgba.g, rgba.b), a: rgba.a });
+    }
+  }
+
+  const text = isEditingText ? editingText : hsvaToString(hsva, fmt);
+
+  const emit = (next) => {
+    setHsva(next);
+    const str = hsvaToString(next, fmt);
+    setLastEmitted(str);
+    onChange?.(str);
+  };
+
+  const { r, g, b } = hsvToRgb(hsva.h, hsva.s, hsva.v);
+  const rgbaCss = \`rgba(\${r}, \${g}, \${b}, \${hsva.a})\`;
+  const opaqueCss = \`rgb(\${r}, \${g}, \${b})\`;
+
+  const setFromPointer = (clientX, clientY) => {
+    const el = areaRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const s = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+    const v = 1 - clamp((clientY - rect.top) / Math.max(1, rect.height), 0, 1);
+    emit({ ...hsva, s, v });
+  };
+
+  const onAreaDown = (e) => {
+    if (disabled) return;
+    e.target.setPointerCapture(e.pointerId);
+    setFromPointer(e.clientX, e.clientY);
+  };
+  const onAreaMove = (e) => {
+    if (disabled || e.buttons !== 1) return;
+    setFromPointer(e.clientX, e.clientY);
+  };
+  const onAreaKey = (e) => {
+    const step = e.shiftKey ? 0.1 : 0.01;
+    if (e.key === 'ArrowRight') emit({ ...hsva, s: clamp(hsva.s + step, 0, 1) });
+    else if (e.key === 'ArrowLeft') emit({ ...hsva, s: clamp(hsva.s - step, 0, 1) });
+    else if (e.key === 'ArrowUp') emit({ ...hsva, v: clamp(hsva.v + step, 0, 1) });
+    else if (e.key === 'ArrowDown') emit({ ...hsva, v: clamp(hsva.v - step, 0, 1) });
+    else return;
+    e.preventDefault();
+  };
+
+  const commitText = () => {
+    const rgba = parseToRgba(editingText);
+    if (rgba) emit({ ...rgbToHsv(rgba.r, rgba.g, rgba.b), a: rgba.a });
+    setIsEditingText(false);
+  };
+
+  const pickFromScreen = async () => {
+    const EyeDropperCtor = window.EyeDropper;
+    if (!EyeDropperCtor) return;
+    try {
+      const res = await new EyeDropperCtor().open();
+      const rgba = parseToRgba(res.sRGBHex);
+      if (rgba) emit({ ...rgbToHsv(rgba.r, rgba.g, rgba.b), a: rgba.a });
+    } catch {
+      /* cancelled */
+    }
+  };
+
+  const vars = {
+    '--cp-alpha-grad': \`linear-gradient(to right, transparent, \${opaqueCss})\`,
+  };
+
+  return (
+    <div
+      data-m="pane"
+      id={id}
+      data-mech="color-picker"
+      data-theme={theme}
+      data-disabled={disabled || undefined}
+      className={C.root + ' ' + className}
+      style={vars}
+    >
+      <div
+        ref={areaRef}
+        className={C.area}
+        role="slider"
+        tabIndex={disabled ? -1 : 0}
+        aria-label={label + ' saturation and brightness'}
+        aria-valuetext={\`saturation \${Math.round(hsva.s * 100)}%, brightness \${Math.round(hsva.v * 100)}%\`}
+        style={{
+          background: \`linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(\${hsva.h} 100% 50%)\`,
+        }}
+        onPointerDown={onAreaDown}
+        onPointerMove={onAreaMove}
+        onKeyDown={onAreaKey}
+      >
+        <span
+          className={C.areaThumb}
+          style={{ left: \`\${hsva.s * 100}%\`, top: \`\${(1 - hsva.v) * 100}%\`, background: opaqueCss }}
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className={C.row}>
+        <div className={C.swatchPreview} aria-hidden="true">
+          <span className={C.swatchFill} style={{ background: rgbaCss }} />
+        </div>
+        <div className={C.sliders}>
+          <div className={C.trackWrap}>
+            <input
+              data-m="fader"
+              type="range"
+              className={C.hue}
+              min={0}
+              max={360}
+              step={1}
+              value={hsva.h}
+              disabled={disabled}
+              aria-label={label + ' hue'}
+              onChange={(e) => emit({ ...hsva, h: Number(e.target.value) })}
+            />
+          </div>
+          <div className={C.trackWrap}>
+            <input
+              data-m="fader"
+              type="range"
+              className={C.alpha}
+              min={0}
+              max={1}
+              step={0.01}
+              value={hsva.a}
+              disabled={disabled}
+              aria-label={label + ' opacity'}
+              onChange={(e) => emit({ ...hsva, a: Number(e.target.value) })}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className={C.inputRow}>
+        <label className={C.sr} htmlFor={uid + '-text'}>
+          {label}
+        </label>
+        <input
+          data-m="well"
+          id={uid + '-text'}
+          type="text"
+          className={C.input}
+          value={text}
+          disabled={disabled}
+          spellCheck={false}
+          onFocus={() => {
+            setEditingText(text);
+            setIsEditingText(true);
+          }}
+          onChange={(e) => setEditingText(e.target.value)}
+          onBlur={commitText}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              commitText();
+            } else if (e.key === 'Escape') {
+              setIsEditingText(false);
+            }
+          }}
+        />
+        {showFormat && (
+          <select
+            className={C.formatSel}
+            value={fmt}
+            disabled={disabled}
+            aria-label="Colour format"
+            onChange={(e) => {
+              const next = e.target.value;
+              setFmtState(next);
+              onFormatChange?.(next);
+            }}
+          >
+            <option value="hex">Hex</option>
+            <option value="rgb">RGB</option>
+            <option value="hsl">HSL</option>
+            <option value="oklch">OKLCH</option>
+          </select>
+        )}
+        {showEyeDropper && hasEyeDropper && (
+          <button
+            data-m="key"
+            type="button"
+            className={C.iconBtn}
+            disabled={disabled}
+            aria-label="Pick a colour from the screen"
+            onClick={pickFromScreen}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M19.5 7.5 16.5 4.5a2.1 2.1 0 0 0-3 0L11 7l6 6 2.5-2.5a2.1 2.1 0 0 0 0-3Z" />
+              <path d="m10 8-6.5 6.5a2 2 0 0 0-.55 1.02L2 20l4.48-.95a2 2 0 0 0 1.02-.55L14 12" />
+            </svg>
+          </button>
+        )}
+      </div>
+
+      {presets.length > 0 && (
+        <div className={C.swatches} role="group" aria-label="Preset colours">
+          {presets.map((p, i) => {
+            const rgba = parseToRgba(p);
+            const selected = rgba && rgba.r === r && rgba.g === g && rgba.b === b && Math.abs(rgba.a - hsva.a) < 0.01;
+            return (
+              <button
+                data-m="pip"
+                key={p + i}
+                type="button"
+                className={C.swatch}
+                data-selected={selected || undefined}
+                disabled={disabled}
+                aria-label={p}
+                aria-pressed={selected || undefined}
+                onClick={() => {
+                  if (rgba) emit({ ...rgbToHsv(rgba.r, rgba.g, rgba.b), a: rgba.a });
+                }}
+              >
+                <span className={C.swatchFill} style={{ background: p }} />
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+`;export{e as default};
