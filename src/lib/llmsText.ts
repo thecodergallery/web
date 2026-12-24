@@ -1,6 +1,6 @@
 // Plain-text versions of the site for AI tools: /llms.txt (index), /llms-full.txt (every component with
 // props and usage) and a .md file next to each component, lesson and the MCP page. Built by scripts/prerender.mjs.
-import { registry, installCommand, type RegistryItem } from '@/registry';
+import { hasUiStyle, registry, installCommand, type RegistryItem } from '@/registry';
 import { categoryPages, categoryPath, itemsIn, publishedCategoryPages, summaryOf } from '@/lib/categoryPages';
 import { agentSetup, MCP_URL } from '@/lib/agentSetup';
 import { aiFaq } from '@/lib/aiFaq';
@@ -58,7 +58,7 @@ ${installCommand(r.slug)}
 ${installCommand(r.slug, { lang: 'ts', styling: 'tw' })}
 \`\`\`
 
-The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
+The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.${hasUiStyle(r, 'glass') && hasUiStyle(r, 'soft') ? ` For another UI style, put -glass or -soft right after the slug: ${r.slug}-soft-ts-tw.` : ''}
 
 ${level}# Usage
 
@@ -79,6 +79,7 @@ const intro = `# CoderGallery
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
 - Install any component with the shadcn CLI: \`npx shadcn@latest add ${SITE}/r/<slug>.json\`. Add -ts, -tw or -ts-tw after the slug for the other versions.
+- Most components come in three UI styles: Mechanical (default), Glass and Soft. Add -glass or -soft right after the slug, before the version: ${SITE}/r/<slug>-soft-ts-tw.json.
 - AI editors can search and install components through the free MCP server at ${MCP_URL}.
 - No account is needed for the components, the MCP server or the lessons.
 `;

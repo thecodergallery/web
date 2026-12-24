@@ -86,12 +86,13 @@ const PROMPTS = [
   "List the available CoderGallery templates",
   `Install CoderGallery's ${example.name} in my project`,
   `What props does CoderGallery's ${example.name} take?`,
+  'Build a pricing page with CoderGallery in the Soft style',
 ];
 
 const TOOLS = [
   ['search_components', 'Finds the right piece from a plain description'],
   ['get_component', 'Props, defaults and a usage example'],
-  ['get_component_code', 'Full source in any of the four flavours'],
+  ['get_component_code', 'Full source in any of the four flavours and three UI styles'],
   ['get_install_command', 'The one-line install for your package manager'],
 ];
 

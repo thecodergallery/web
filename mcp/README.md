@@ -8,6 +8,10 @@ templates only when asked for), `get_component` (props, usage, theming block, in
 `get_component_code` (full source in any of 4 flavours), `get_install_command` and `get_theming`
 (the shared `--cg-*` colour and font variables with a copy-paste `:root` block).
 
+Every tool except `list_categories` takes a `style`: `mechanical` (default), `glass` or `soft`. A search also understands it
+in plain words ("pricing in soft", "glassmorphism navbar"). The catalog says per component which styles exist; effects that
+look the same everywhere and templates get their normal version with a line that says why.
+
 It reads the live catalog at `https://codergallery.com/r/catalog.json` (written by the site build),
 so new components appear without a new release of this server.
 

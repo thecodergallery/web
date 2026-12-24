@@ -5279,7 +5279,8 @@ export const SITE_URL = 'https://codergallery.com';
 export type Lang = 'js' | 'ts';
 export type Styling = 'css' | 'tw';
 /** The look. Mechanical is the source; the others are made from it by src/ui-styles/apply.js. */
-export type UiStyle = 'mechanical' | 'glass' | 'soft';
+export const UI_STYLES = ['mechanical', 'glass', 'soft'] as const;
+export type UiStyle = (typeof UI_STYLES)[number];
 export interface Flavor {
   lang: Lang;
   styling: Styling;
