@@ -1,0 +1,212 @@
+var e=`/* Glass: see-through layers over a picture, with light on the top edge. Things glide instead of click.
+   [data-mech] becomes the component's own root when the style is applied (apply.js). See docs/UI_STYLES.md. */
+
+/* @part base */
+/* Glass (docs/UI_STYLES.md). Set --cg-glass-backdrop: none to put your own picture behind it. */
+[data-mech] {
+  --g-a: var(--m-a);
+  --g-ground: var(--cg-bg, #10151f);
+  --g-ink: var(--cg-fg, #ffffff);
+  --g-muted: var(--cg-muted, #dde3ee);
+  --g-solid: var(--cg-card, #18202f);
+  --g-pane: color-mix(in srgb, var(--g-solid) 66%, transparent);
+  --g-well: color-mix(in srgb, var(--g-ground) 62%, transparent);
+  --g-fill: color-mix(in srgb, var(--g-ink) 13%, transparent);
+  --g-hover: color-mix(in srgb, var(--g-ink) 22%, transparent);
+  --g-rim: color-mix(in srgb, var(--g-ink) 28%, transparent);
+  --g-shine: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  --g-lift: 0 24px 48px -26px rgb(0 0 0 / 0.75);
+  --g-blur: blur(22px) saturate(1.5);
+  --m-ground: var(--g-ground);
+  --m-face: var(--g-solid);
+  --m-ink: var(--g-ink);
+  --m-rim: var(--g-rim);
+  --m-well: var(--g-well);
+  --m-edge: transparent;
+  --g-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --g-blue: #2f54ff;
+  --g-sky: #8fd3ff;
+  --g-backdrop: var(
+    --cg-glass-backdrop,
+    radial-gradient(circle at 0 100%, var(--g-a) 0 min(300px, 34cqi), transparent calc(min(300px, 34cqi) + 1px)),
+    linear-gradient(114deg, transparent 56%, var(--g-blue) calc(56% + 1px) 78%, var(--g-sky) calc(78% + 1px) 86%, transparent calc(86% + 1px))
+  );
+}
+[data-mech][data-theme='light'] {
+  --g-ground: var(--cg-bg, #e3e9f4);
+  --g-ink: var(--cg-fg, #0e1524);
+  --g-muted: var(--cg-muted, #3b4760);
+  --g-solid: var(--cg-card, #ffffff);
+  --g-pane: color-mix(in srgb, var(--g-solid) 72%, transparent);
+  --g-well: color-mix(in srgb, var(--g-ground) 62%, transparent);
+  --g-fill: color-mix(in srgb, var(--g-solid) 60%, transparent);
+  --g-hover: color-mix(in srgb, var(--g-solid) 90%, transparent);
+  --g-rim: color-mix(in srgb, var(--g-ink) 20%, transparent);
+  --g-shine: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --g-lift: 0 24px 48px -28px rgb(20 35 70 / 0.55);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-mech][data-mech] {
+    --g-pane: var(--g-solid);
+    --g-blur: none;
+  }
+}
+
+/* @part pane slab hatch drop */
+/* Pane: a sheet of glass. */
+[data-mech] [data-m~='pane'],
+[data-mech] [data-m~='slab'] {
+  border: 1px solid var(--g-rim);
+  border-radius: 24px;
+  background: var(--g-pane);
+  box-shadow: var(--g-shine), var(--g-lift);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+
+/* @part key */
+/* Key: a clear button that brightens. */
+[data-mech] [data-m~='key'],
+[data-mech][data-m~='key'] {
+  translate: none;
+  border: 1px solid var(--g-rim);
+  border-radius: 14px;
+  background: var(--g-fill);
+  color: var(--g-ink);
+  box-shadow: var(--g-shine);
+  transition: background-color 0.3s var(--g-glide), color 0.3s var(--g-glide), scale 0.3s var(--g-glide), width 0.18s, height 0.18s;
+}
+@media (hover: hover) {
+  [data-mech] [data-m~='key']:hover,
+  [data-mech][data-m~='key']:hover {
+    background: var(--g-hover);
+    color: var(--g-ink);
+  }
+}
+[data-mech] [data-m~='key']:active,
+[data-mech][data-m~='key']:active {
+  scale: 0.97;
+}
+[data-mech] [data-m~='key']:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current]:not([aria-current='false']), [data-on]:not([data-on='false']), :has(> input:checked)) {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--g-ink) 92%, transparent);
+  color: var(--g-solid);
+}
+[data-mech] [data-m~='key']:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [data-on]:not([data-on='false'])) :is(span, small, strong, b, em, time) {
+  color: inherit;
+}
+[data-mech] [data-m~='key']:is(:disabled, [aria-disabled='true']) {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+/* @part main */
+/* Main: the one button in the accent colour. */
+[data-mech] :is([data-m~='main'], [data-main]),
+[data-mech][data-m~='main'] {
+  border: 1px solid color-mix(in srgb, #fff 45%, transparent);
+  border-radius: 14px;
+  background: var(--g-a) !important;
+  color: var(--cg-on-accent, oklch(from var(--g-a) clamp(0, (0.64 - l) * 1000, 1) 0 0)) !important;
+  box-shadow: var(--g-shine), 0 14px 26px -16px var(--g-a) !important;
+  translate: none;
+  transition: scale 0.3s var(--g-glide), filter 0.3s var(--g-glide);
+}
+[data-mech] :is([data-m~='main'], [data-main]):hover,
+[data-mech][data-m~='main']:hover {
+  background: var(--g-a) !important;
+  filter: brightness(1.08);
+}
+[data-mech] :is([data-m~='main'], [data-main]):active,
+[data-mech][data-m~='main']:active {
+  scale: 0.97;
+}
+
+/* @part well field */
+/* Well: a darker window in the glass. */
+[data-mech] [data-m~='well'],
+[data-mech] [data-m~='field'] {
+  border: 1px solid var(--g-rim);
+  border-radius: 14px;
+  background: var(--g-well);
+  color: var(--g-ink);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25);
+}
+[data-mech] :is([data-m~='well'], [data-m~='field'])::placeholder {
+  color: var(--g-muted);
+  opacity: 1;
+}
+
+/* @part cap */
+/* Cap: a small clear tag. */
+[data-mech] [data-m~='cap'] {
+  border: 1px solid var(--g-rim);
+  border-radius: 8px;
+  background: var(--g-fill);
+  color: inherit;
+  box-shadow: none;
+}
+
+/* @part lamp */
+[data-mech] [data-m~='lamp'] {
+  border-radius: 50%;
+}
+
+/* @part gauge */
+/* Gauge: one smooth bar. */
+[data-mech] [data-m~='gauge'] {
+  min-height: 4px;
+  border-radius: 4px;
+  -webkit-mask: none;
+  mask: none;
+}
+
+/* @part gone */
+[data-mech] [data-m~='gone'] {
+  display: none;
+}
+
+/* @part fader */
+/* Fader: a clear lozenge on a thin track. */
+[data-mech] [data-m~='fader']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 38px;
+  height: 26px;
+  border: 1px solid #fff;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
+  cursor: grab;
+}
+[data-mech] [data-m~='fader']::-moz-range-thumb {
+  width: 36px;
+  height: 24px;
+  border: 1px solid #fff;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
+  cursor: grab;
+}
+
+/* @part hatch drop flap */
+/* Things arrive by fading up into place. */
+[data-mech] :is([data-m~='hatch'], [data-m~='drop'], [data-m~='flap']),
+[data-mech]:is([data-m~='drop'])[open] {
+  animation: g-rise 0.4s var(--g-glide) backwards;
+}
+@keyframes g-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* @part base */
+@media (prefers-reduced-motion: reduce) {
+  [data-mech],
+  [data-mech] [data-m] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+`;export{e as default};

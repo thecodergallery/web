@@ -1036,6 +1036,92 @@
       ]
     },
     {
+      "name": "command-palette-glass",
+      "type": "registry:component",
+      "title": "Command Palette (Glass, JavaScript + CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.jsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.jsx"
+        },
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.css",
+          "type": "registry:file",
+          "target": "@components/CommandPalette/CommandPalette.css"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-glass-ts",
+      "type": "registry:component",
+      "title": "Command Palette (Glass, TypeScript + CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.tsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.tsx"
+        },
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.css",
+          "type": "registry:file",
+          "target": "@components/CommandPalette/CommandPalette.css"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-glass-tw",
+      "type": "registry:component",
+      "title": "Command Palette (Glass, JavaScript + Tailwind CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.jsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.jsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Command Palette (Glass, TypeScript + Tailwind CSS)",
+      "description": "Ctrl/Cmd + K search with grouped commands, fuzzy matching and pages of choices. A marker glides to the active row and matched letters are underlined.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/command-palette",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/CommandPalette/CommandPalette.tsx",
+          "type": "registry:component",
+          "target": "@components/CommandPalette/CommandPalette.tsx"
+        }
+      ]
+    },
+    {
       "name": "orbit-prints",
       "type": "registry:component",
       "title": "Orbit Prints",
@@ -3358,6 +3444,92 @@
       ]
     },
     {
+      "name": "usage-pricing-glass",
+      "type": "registry:component",
+      "title": "Usage Pricing (Glass, JavaScript + CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.jsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.jsx"
+        },
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.css",
+          "type": "registry:file",
+          "target": "@components/UsagePricing/UsagePricing.css"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-glass-ts",
+      "type": "registry:component",
+      "title": "Usage Pricing (Glass, TypeScript + CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.tsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.tsx"
+        },
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.css",
+          "type": "registry:file",
+          "target": "@components/UsagePricing/UsagePricing.css"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-glass-tw",
+      "type": "registry:component",
+      "title": "Usage Pricing (Glass, JavaScript + Tailwind CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.jsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.jsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Usage Pricing (Glass, TypeScript + Tailwind CSS)",
+      "description": "A usage-based pricing section: native range sliders for seats, API calls or storage drive a live monthly estimate, the best-fitting plan and a price for every plan.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/usage-pricing",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/UsagePricing/UsagePricing.tsx",
+          "type": "registry:component",
+          "target": "@components/UsagePricing/UsagePricing.tsx"
+        }
+      ]
+    },
+    {
       "name": "waitlist-hero",
       "type": "registry:component",
       "title": "Waitlist Hero",
@@ -4734,6 +4906,92 @@
       ]
     },
     {
+      "name": "toast-stack-glass",
+      "type": "registry:component",
+      "title": "Toast Stack (Glass, JavaScript + CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.jsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.jsx"
+        },
+        {
+          "path": "registry/components/ToastStack/ToastStack.css",
+          "type": "registry:file",
+          "target": "@components/ToastStack/ToastStack.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-glass-ts",
+      "type": "registry:component",
+      "title": "Toast Stack (Glass, TypeScript + CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.tsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.tsx"
+        },
+        {
+          "path": "registry/components/ToastStack/ToastStack.css",
+          "type": "registry:file",
+          "target": "@components/ToastStack/ToastStack.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-glass-tw",
+      "type": "registry:component",
+      "title": "Toast Stack (Glass, JavaScript + Tailwind CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.jsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.jsx"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Toast Stack (Glass, TypeScript + Tailwind CSS)",
+      "description": "Notifications that rest as a neat stack and fan out on hover or focus, with timers that pause while you read, swipe or Escape to dismiss, and polite announcements.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/toast-stack",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/ToastStack/ToastStack.tsx",
+          "type": "registry:component",
+          "target": "@components/ToastStack/ToastStack.tsx"
+        }
+      ]
+    },
+    {
       "name": "code-tabs",
       "type": "registry:component",
       "title": "Code Tabs",
@@ -4976,6 +5234,92 @@
       "name": "modal-ts-tw",
       "type": "registry:component",
       "title": "Modal (TypeScript + Tailwind CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.tsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "modal-glass",
+      "type": "registry:component",
+      "title": "Modal (Glass, JavaScript + CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.jsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.jsx"
+        },
+        {
+          "path": "registry/components/Modal/Modal.css",
+          "type": "registry:file",
+          "target": "@components/Modal/Modal.css"
+        }
+      ]
+    },
+    {
+      "name": "modal-glass-ts",
+      "type": "registry:component",
+      "title": "Modal (Glass, TypeScript + CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.tsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.tsx"
+        },
+        {
+          "path": "registry/components/Modal/Modal.css",
+          "type": "registry:file",
+          "target": "@components/Modal/Modal.css"
+        }
+      ]
+    },
+    {
+      "name": "modal-glass-tw",
+      "type": "registry:component",
+      "title": "Modal (Glass, JavaScript + Tailwind CSS)",
+      "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/modal",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Modal/Modal.jsx",
+          "type": "registry:component",
+          "target": "@components/Modal/Modal.jsx"
+        }
+      ]
+    },
+    {
+      "name": "modal-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Modal (Glass, TypeScript + Tailwind CSS)",
       "description": "A native dialog with focus trapping, Escape dismissal and a configurable trigger.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/modal",
@@ -5832,6 +6176,92 @@
       ]
     },
     {
+      "name": "bento-features-glass",
+      "type": "registry:component",
+      "title": "Bento Features (Glass, JavaScript + CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.jsx",
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.jsx"
+        },
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.css",
+          "type": "registry:file",
+          "target": "@components/BentoFeatures/BentoFeatures.css"
+        }
+      ]
+    },
+    {
+      "name": "bento-features-glass-ts",
+      "type": "registry:component",
+      "title": "Bento Features (Glass, TypeScript + CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.tsx",
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.tsx"
+        },
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.css",
+          "type": "registry:file",
+          "target": "@components/BentoFeatures/BentoFeatures.css"
+        }
+      ]
+    },
+    {
+      "name": "bento-features-glass-tw",
+      "type": "registry:component",
+      "title": "Bento Features (Glass, JavaScript + Tailwind CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.jsx",
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.jsx"
+        }
+      ]
+    },
+    {
+      "name": "bento-features-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Bento Features (Glass, TypeScript + Tailwind CSS)",
+      "description": "A bento grid of feature cards, each with a small live demo that plays while you point at it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/bento-features",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/BentoFeatures/BentoFeatures.tsx",
+          "type": "registry:component",
+          "target": "@components/BentoFeatures/BentoFeatures.tsx"
+        }
+      ]
+    },
+    {
       "name": "odometer-pricing",
       "type": "registry:component",
       "title": "Odometer Pricing",
@@ -6176,6 +6606,92 @@
       ]
     },
     {
+      "name": "faq-stack-glass",
+      "type": "registry:component",
+      "title": "FAQ Stack (Glass, JavaScript + CSS)",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.jsx",
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.jsx"
+        },
+        {
+          "path": "registry/components/FAQStack/FAQStack.css",
+          "type": "registry:file",
+          "target": "@components/FAQStack/FAQStack.css"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack-glass-ts",
+      "type": "registry:component",
+      "title": "FAQ Stack (Glass, TypeScript + CSS)",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.tsx",
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.tsx"
+        },
+        {
+          "path": "registry/components/FAQStack/FAQStack.css",
+          "type": "registry:file",
+          "target": "@components/FAQStack/FAQStack.css"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack-glass-tw",
+      "type": "registry:component",
+      "title": "FAQ Stack (Glass, JavaScript + Tailwind CSS)",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.jsx",
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.jsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-stack-glass-ts-tw",
+      "type": "registry:component",
+      "title": "FAQ Stack (Glass, TypeScript + Tailwind CSS)",
+      "description": "Search questions and answers, then expand one or several numbered entries.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/faq-stack",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/FAQStack/FAQStack.tsx",
+          "type": "registry:component",
+          "target": "@components/FAQStack/FAQStack.tsx"
+        }
+      ]
+    },
+    {
       "name": "morphing-navbar",
       "type": "registry:component",
       "title": "Morphing Navbar",
@@ -6246,6 +6762,92 @@
       "name": "morphing-navbar-ts-tw",
       "type": "registry:component",
       "title": "Morphing Navbar (TypeScript + Tailwind CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.tsx",
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-glass",
+      "type": "registry:component",
+      "title": "Morphing Navbar (Glass, JavaScript + CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.jsx",
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.jsx"
+        },
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
+          "type": "registry:file",
+          "target": "@components/MorphingNavbar/MorphingNavbar.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-glass-ts",
+      "type": "registry:component",
+      "title": "Morphing Navbar (Glass, TypeScript + CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.tsx",
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.tsx"
+        },
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.css",
+          "type": "registry:file",
+          "target": "@components/MorphingNavbar/MorphingNavbar.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-glass-tw",
+      "type": "registry:component",
+      "title": "Morphing Navbar (Glass, JavaScript + Tailwind CSS)",
+      "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/morphing-navbar",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/MorphingNavbar/MorphingNavbar.jsx",
+          "type": "registry:component",
+          "target": "@components/MorphingNavbar/MorphingNavbar.jsx"
+        }
+      ]
+    },
+    {
+      "name": "morphing-navbar-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Morphing Navbar (Glass, TypeScript + Tailwind CSS)",
       "description": "A full-width header that shrinks into a floating pill as you scroll, with a big dropdown menu.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/morphing-navbar",
@@ -7208,6 +7810,92 @@
       ]
     },
     {
+      "name": "newsletter-signup-glass",
+      "type": "registry:component",
+      "title": "Newsletter Signup (Glass, JavaScript + CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.jsx",
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.jsx"
+        },
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
+          "type": "registry:file",
+          "target": "@components/NewsletterSignup/NewsletterSignup.css"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup-glass-ts",
+      "type": "registry:component",
+      "title": "Newsletter Signup (Glass, TypeScript + CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.tsx",
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.tsx"
+        },
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.css",
+          "type": "registry:file",
+          "target": "@components/NewsletterSignup/NewsletterSignup.css"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup-glass-tw",
+      "type": "registry:component",
+      "title": "Newsletter Signup (Glass, JavaScript + Tailwind CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.jsx",
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.jsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-signup-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Newsletter Signup (Glass, TypeScript + Tailwind CSS)",
+      "description": "An email field with a paper plane that flies off on send, a drawn tick when it's done, and your latest issues beside it.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/newsletter-signup",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/NewsletterSignup/NewsletterSignup.tsx",
+          "type": "registry:component",
+          "target": "@components/NewsletterSignup/NewsletterSignup.tsx"
+        }
+      ]
+    },
+    {
       "name": "blog-grid",
       "type": "registry:component",
       "title": "Blog Grid",
@@ -7450,6 +8138,92 @@
       "name": "sign-in-panel-ts-tw",
       "type": "registry:component",
       "title": "Sign-in Panel (TypeScript + Tailwind CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.tsx",
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-glass",
+      "type": "registry:component",
+      "title": "Sign-in Panel (Glass, JavaScript + CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.jsx",
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.jsx"
+        },
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.css",
+          "type": "registry:file",
+          "target": "@components/SignInPanel/SignInPanel.css"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-glass-ts",
+      "type": "registry:component",
+      "title": "Sign-in Panel (Glass, TypeScript + CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.tsx",
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.tsx"
+        },
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.css",
+          "type": "registry:file",
+          "target": "@components/SignInPanel/SignInPanel.css"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-glass-tw",
+      "type": "registry:component",
+      "title": "Sign-in Panel (Glass, JavaScript + Tailwind CSS)",
+      "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/sign-in-panel",
+      "categories": [
+        "sections"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/SignInPanel/SignInPanel.jsx",
+          "type": "registry:component",
+          "target": "@components/SignInPanel/SignInPanel.jsx"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-panel-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Sign-in Panel (Glass, TypeScript + Tailwind CSS)",
       "description": "A split-screen sign-in with rotating quotes, a switch to create an account, a show-password toggle and a drawn tick.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/sign-in-panel",
@@ -11158,6 +11932,92 @@
       "name": "dock-ts-tw",
       "type": "registry:component",
       "title": "Dock (TypeScript + Tailwind CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.tsx",
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dock-glass",
+      "type": "registry:component",
+      "title": "Dock (Glass, JavaScript + CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.jsx",
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.jsx"
+        },
+        {
+          "path": "registry/components/Dock/Dock.css",
+          "type": "registry:file",
+          "target": "@components/Dock/Dock.css"
+        }
+      ]
+    },
+    {
+      "name": "dock-glass-ts",
+      "type": "registry:component",
+      "title": "Dock (Glass, TypeScript + CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.tsx",
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.tsx"
+        },
+        {
+          "path": "registry/components/Dock/Dock.css",
+          "type": "registry:file",
+          "target": "@components/Dock/Dock.css"
+        }
+      ]
+    },
+    {
+      "name": "dock-glass-tw",
+      "type": "registry:component",
+      "title": "Dock (Glass, JavaScript + Tailwind CSS)",
+      "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
+      "author": "CoderGallery <https://codergallery.com>",
+      "homepage": "https://codergallery.com/components/dock",
+      "categories": [
+        "cards-ui"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/Dock/Dock.jsx",
+          "type": "registry:component",
+          "target": "@components/Dock/Dock.jsx"
+        }
+      ]
+    },
+    {
+      "name": "dock-glass-ts-tw",
+      "type": "registry:component",
+      "title": "Dock (Glass, TypeScript + Tailwind CSS)",
       "description": "A macOS-style dock: icons swell as the cursor passes, with labels on hover.",
       "author": "CoderGallery <https://codergallery.com>",
       "homepage": "https://codergallery.com/components/dock",
