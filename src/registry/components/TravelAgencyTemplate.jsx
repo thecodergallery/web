@@ -815,10 +815,11 @@ function useRoute(root, scrollContainer, onStop) {
 /** Roving focus for a row of buttons: arrows, Home and End move and pick. */
 function roving(e, i, n, pick, refs, vertical = false) {
   let to = -1;
-  const next = vertical ? 'ArrowDown' : 'ArrowRight';
-  const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
-  if (e.key === next) to = (i + 1) % n;
-  else if (e.key === prev) to = (i - 1 + n) % n;
+  // A vertical list lies on its side on a phone, so it takes both pairs of arrows.
+  const next = e.key === 'ArrowRight' || (vertical && e.key === 'ArrowDown');
+  const prev = e.key === 'ArrowLeft' || (vertical && e.key === 'ArrowUp');
+  if (next) to = (i + 1) % n;
+  else if (prev) to = (i - 1 + n) % n;
   else if (e.key === 'Home') to = 0;
   else if (e.key === 'End') to = n - 1;
   if (to < 0) return;
@@ -995,9 +996,12 @@ export default function TravelAgencyTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight)
+        answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -1199,7 +1203,7 @@ export default function TravelAgencyTemplate({
 
   const style2 = {
     ['--md-accent']: `var(--cg-accent, ${accent})`,
-    ['--md-on-accent']: textOn(accent),
+    ['--md-on-accent']: `var(--cg-on-accent, ${textOn(accent)})`,
     ['--cg-decoration']: decoration === 'none' ? 'none' : undefined,
   };
 
@@ -1549,7 +1553,7 @@ export default function TravelAgencyTemplate({
                   type="button"
                   className="travel-template__icon-btn"
                   onClick={() => setDay(Math.max(0, day - 1))}
-                  disabled={day === 0}
+                  aria-disabled={day === 0 || undefined}
                   aria-label="Previous day"
                 >
                   <Arrow dir="left" />
@@ -1561,7 +1565,7 @@ export default function TravelAgencyTemplate({
                   type="button"
                   className="travel-template__icon-btn"
                   onClick={() => setDay(Math.min(trip.plan.length - 1, day + 1))}
-                  disabled={day === trip.plan.length - 1}
+                  aria-disabled={day === trip.plan.length - 1 || undefined}
                   aria-label="Next day"
                 >
                   <Arrow />
@@ -1689,7 +1693,7 @@ export default function TravelAgencyTemplate({
                   <button
                     type="button"
                     onClick={() => setPeople(Math.max(1, people - 1))}
-                    disabled={people === 1}
+                    aria-disabled={people === 1 || undefined}
                     aria-label="One fewer traveller"
                   >
                     −
@@ -1698,7 +1702,7 @@ export default function TravelAgencyTemplate({
                   <button
                     type="button"
                     onClick={() => setPeople(Math.min(8, people + 1))}
-                    disabled={people === 8}
+                    aria-disabled={people === 8 || undefined}
                     aria-label="One more traveller"
                   >
                     +
@@ -2111,6 +2115,7 @@ export default function TravelAgencyTemplate({
                         <span>Your name</span>
                         <input
                           type="text"
+                          name="name"
                           autoComplete="name"
                           value={form.name}
                           onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -2140,6 +2145,7 @@ export default function TravelAgencyTemplate({
                         <span>Anything we should know (optional)</span>
                         <textarea
                           rows={3}
+                          name="note"
                           value={form.note}
                           onChange={(e) => setForm({ ...form, note: e.target.value })}
                         />
@@ -2157,7 +2163,7 @@ export default function TravelAgencyTemplate({
                     type="button"
                     className="travel-template__btn travel-template__btn--line"
                     onClick={() => setStep(Math.max(0, step - 1))}
-                    disabled={step === 0}
+                    aria-disabled={step === 0 || undefined}
                   >
                     Back
                   </button>
@@ -2275,8 +2281,8 @@ export default function TravelAgencyTemplate({
             <a href="#md-top" onClick={(e) => (e.preventDefault(), goTo('md-top'))}>
               Back to the start
             </a>
-            <a href="#privacy">Privacy</a>
-            <a href="#terms">Booking terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Booking terms</a>
             <span>Licensed travel agent, BC licence 00000 (demo)</span>
           </div>
         </footer>

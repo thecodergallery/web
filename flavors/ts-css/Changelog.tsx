@@ -54,8 +54,10 @@ function scrollToEl(el: HTMLElement) {
   }
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior: ScrollBehavior = smooth ? 'smooth' : 'auto';
-  if (p) p.scrollBy({ top: el.getBoundingClientRect().top - p.getBoundingClientRect().top - 24, behavior });
-  else window.scrollBy({ top: el.getBoundingClientRect().top - 24, behavior });
+  // A page with a sticky header sets scroll-padding-top; leave the same room here.
+  const room = Math.max(24, parseFloat(getComputedStyle(p ?? document.documentElement).scrollPaddingTop) || 0);
+  if (p) p.scrollBy({ top: el.getBoundingClientRect().top - p.getBoundingClientRect().top - room, behavior });
+  else window.scrollBy({ top: el.getBoundingClientRect().top - room, behavior });
 }
 
 export default function Changelog({
@@ -118,6 +120,7 @@ export default function Changelog({
   const [kind, setKind] = useState<ChangeType | 'all'>('all');
   const [current, setCurrent] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);
+  const jump = useRef(0);
 
   useEffect(() => {
     const els = refs.current.filter((e): e is HTMLElement => Boolean(e));
@@ -135,9 +138,9 @@ export default function Changelog({
     );
     const spy = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCurrent(Number((e.target as HTMLElement).dataset['index']));
+        for (const e of entries) if (e.isIntersecting && performance.now() > jump.current) setCurrent(Number((e.target as HTMLElement).dataset['index']));
       },
-      { rootMargin: '-30% 0px -60% 0px' },
+      { rootMargin: '-14% 0px -80% 0px' },
     );
     els.forEach((el) => {
       reveal.observe(el);
@@ -179,7 +182,11 @@ export default function Changelog({
                       aria-current={i === current || undefined}
                       onClick={() => {
                         const el = refs.current[i];
-                        if (el) scrollToEl(el);
+                        if (!el) return;
+                        // The chosen version stays marked, also when the page ends before it can reach the top.
+                        jump.current = performance.now() + 1200;
+                        setCurrent(i);
+                        scrollToEl(el);
                       }}
                     >
                       <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="changelog__nav-version">v{r.version}</span>

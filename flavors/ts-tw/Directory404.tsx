@@ -120,7 +120,7 @@ const styles = `.directory-404 {
 }
 .directory-404 small {
   display: block;
-  font: 600 clamp(80px, 12cqw, 160px)/1 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
+  font: 600 clamp(80px, 12cqw, 160px)/1 var(--cg-font-display, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   letter-spacing: -0.09em;
 }
 .directory-404 h1 {
@@ -148,6 +148,7 @@ const styles = `.directory-404 {
   align-items: start;
   justify-content: space-between;
   gap: 44px;
+  text-align: left;
   border: 1px solid var(--line);
   padding: 20px;
   border-radius: 16px;
@@ -157,7 +158,6 @@ const styles = `.directory-404 {
 }
 .directory-404 nav a:hover {
   border-color: var(--a);
-  transform: translateY(-4px);
 }
 .directory-404 nav svg {
   color: var(--a);

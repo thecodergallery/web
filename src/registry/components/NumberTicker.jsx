@@ -15,6 +15,7 @@ const format = (value, decimals, separator) => {
  * reel when the number scrolls into view, and rolls again whenever the
  * value changes. Inherits your font and colour. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function NumberTicker({
   value = 12480,
   decimals = 0,

@@ -29,7 +29,7 @@ const styles = `/* Strip Recorder: CoderGallery Mechanical. An area chart with a
   width: 100%;
   box-sizing: border-box;
   /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
-  --m-wide: calc((100% - 100vw + 40px) * 999);
+  --m-wide: calc((100% - 100vw + 20px) * 999);
   padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
     var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
@@ -502,6 +502,8 @@ export default function StripRecorder({
     onIndexChange?.(i);
   };
   const marks = [1, 0.75, 0.5, 0.25, 0].map((n) => low + (top - low) * n);
+  // As many decimals as the lines of the scale really need.
+  const places = [0, 1, 2].find((n) => marks.every((m) => Math.abs(m * 10 ** n - Math.round(m * 10 ** n)) < 1e-6)) ?? 3;
   return (
     <section
       id={id}
@@ -566,7 +568,7 @@ export default function StripRecorder({
         <div className="sr-chart">
           <div className="sr-scale" aria-hidden="true">
             {marks.map((m) => (
-              <span key={m}>{print(m, top < 5 ? 1 : 0)}</span>
+              <span key={m}>{print(m, places)}</span>
             ))}
           </div>
           <div

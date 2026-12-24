@@ -1,12 +1,12 @@
 .mdk-shell {
   box-sizing: border-box;
   max-width: 100%;
-  background: #1d1d1f;
-  color: #fafafa;
-  border: 1px solid #ffffff24;
+  background: var(--cg-card, #1d1d1f);
+  color: var(--cg-card-fg, var(--cg-fg, #fafafa));
+  border: 1px solid var(--cg-border, #ffffff24);
   border-radius: 16px;
   box-shadow: none;
-  font: 15px/1.45 system-ui;
+  font: 15px/1.45 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   text-align: left;
   transition-property: width;
   transition-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -41,7 +41,7 @@
   border-radius: 50%;
   background: #ffffff15;
   color: white;
-  font: 20px/1 system-ui;
+  font: 20px/1 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   cursor: pointer;
   width: 30px;
   height: 30px;

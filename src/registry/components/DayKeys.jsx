@@ -215,7 +215,12 @@ export default function DayKeys({
               <div>
                 <dt>Best day</dt>
                 <dd>
-                  <button type="button" data-m="key" disabled={at === best} onClick={() => pick(best)}>
+                  <button
+                    type="button"
+                    data-m="key"
+                    aria-disabled={at === best || undefined}
+                    onClick={() => pick(best)}
+                  >
                     {days[best]?.date} {MONTHS[days[best]?.month ?? 0]?.slice(0, 3)}
                   </button>
                 </dd>

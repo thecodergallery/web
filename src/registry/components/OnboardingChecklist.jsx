@@ -165,6 +165,18 @@ export default function OnboardingChecklist({
   const act = (id) => {
     onAction?.(id);
     if (completeOnAction && !doneSet.has(id)) toggle(id);
+    // The button folds away with its step: carry on at the step that is open now.
+    window.setTimeout(() => {
+      const card = rootRef.current;
+      if (
+        !card ||
+        (document.activeElement && document.activeElement !== document.body && document.activeElement.offsetParent)
+      )
+        return;
+      (
+        card.querySelector('[aria-expanded="true"]') ?? card.querySelector('[aria-expanded], button:not(:disabled)')
+      )?.focus({ preventScroll: true });
+    }, 60);
   };
 
   const dismiss = () => {

@@ -32,6 +32,23 @@ const wire = (c, r) => {
   return `M${x} ${y}C${mx} ${y} ${mx} 150 250 150`;
 };
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function IntegrationsGrid({
   eyebrow = 'Integrations',
@@ -60,10 +77,14 @@ export default function IntegrationsGrid({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
   const list = apps.slice(0, SPOTS.length);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [held, setHeld] = useState(false);
+  const paused = hovered || focused || held;
 
   useEffect(() => {
     if (!interval || paused || list.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -74,11 +95,14 @@ export default function IntegrationsGrid({
   const current = list[Math.min(active, list.length - 1)];
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="integrations-grid"
+      data-held={held || undefined}
       className={`integrations-grid ${className}`}
       data-theme={theme}
       style={{
+        position: 'relative',
         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--ig-accent': `var(--cg-accent, ${accent})`,
       }}
@@ -114,8 +138,10 @@ export default function IntegrationsGrid({
         <div className="integrations-grid__stage">
           <div
             className="integrations-grid__board"
-            onPointerEnter={() => setPaused(true)}
-            onPointerLeave={() => setPaused(false)}
+            onPointerEnter={() => setHovered(true)}
+            onPointerLeave={(e) => setHovered(e.pointerType === 'touch')}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
           >
             <svg className="integrations-grid__wires" viewBox="0 0 500 300" aria-hidden="true">
               {list.map((_, i) => {
@@ -174,7 +200,7 @@ export default function IntegrationsGrid({
           </div>
 
           {current && (
-            <div className="integrations-grid__caption" aria-live="polite" key={current.name}>
+            <div className="integrations-grid__caption" aria-live={paused ? 'polite' : 'off'} key={current.name}>
               <span
                 data-m="lamp"
                 className="integrations-grid__dot"
@@ -200,6 +226,13 @@ export default function IntegrationsGrid({
           )}
         </div>
       </div>
+      {showPause && interval > 0 && list.length > 1 && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 16 }}
+        />
+      )}
     </section>
   );
 }

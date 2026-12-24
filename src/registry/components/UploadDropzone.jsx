@@ -344,7 +344,8 @@ export default function UploadDropzone({
             : (it.error ?? 'Failed');
 
   return (
-    <div id={anchor}
+    <div
+      id={anchor}
       data-mech="upload-dropzone"
       className={'cg-drop ' + className}
       data-theme={theme}
@@ -447,7 +448,15 @@ export default function UploadDropzone({
                       type="button"
                       className="cg-drop__act"
                       aria-label={'Retry ' + it.file.name}
-                      onClick={() => start(it.id, it.file)}
+                      onClick={(e) => {
+                        const row = e.currentTarget.closest('li');
+                        start(it.id, it.file);
+                        // Retry turns into Cancel: stay on it.
+                        window.setTimeout(() => {
+                          if (document.activeElement === document.body)
+                            row?.querySelector('button')?.focus({ preventScroll: true });
+                        }, 60);
+                      }}
                     >
                       {svg(ICON_RETRY)}
                     </button>

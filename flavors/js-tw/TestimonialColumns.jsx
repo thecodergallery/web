@@ -100,7 +100,7 @@ const styles = `.testimonial-columns {
   display: flex;
   align-items: center;
   gap: 9px;
-  font: 600 13px/1.4 Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif;
+  font: 600 13px/1.4 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
   margin-bottom: 20px;
 }
 .testimonial-columns__eyebrow:before,
@@ -227,6 +227,11 @@ const styles = `.testimonial-columns {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tc-tape > button {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
   .tc-window {
     overflow: auto;
   }
@@ -341,7 +346,7 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
         }}
       >
         <span>
-          {paused || focused || held ? 'Ⅱ' : '▶'} TRK {String(index + 1).padStart(2, '0')}
+          {paused ? '▶' : 'Ⅱ'} TRK {String(index + 1).padStart(2, '0')}
         </span>
         <span ref={counter}>00:00</span>
       </button>

@@ -1,7 +1,37 @@
-import { useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
+import { useState, useSyncExternalStore, useEffect, useRef, type CSSProperties } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='contour-cta'] {
   --m-a: var(--cc-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -46,6 +76,8 @@ const STYLES = `[data-contour-cta]{--cc-bg:var(--cg-bg, #0b0b0c);--cc-card:var(-
  * dependencies.
  */
 export interface ContourCTAProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small label above the heading. */
   eyebrow?: string;
   title?: string;
@@ -69,6 +101,17 @@ export interface ContourCTAProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function ContourCTA({
   eyebrow = 'Get started',
   title = 'Ready when you are.',
@@ -83,8 +126,16 @@ export default function ContourCTA({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: ContourCTAProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  const wake = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    hold.current = held;
+    if (!held) wake.current?.();
+  }, [held]);
   const cardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const opts = useRef({ levels, speed });
@@ -180,11 +231,12 @@ export default function ContourCTA({
     const tick = (now: number) => {
       raf = 0;
       if (!visible) return;
-      if (!still) t += Math.min(64, now - last) / 1000;
+      const calm = still || hold.current;
+      if (!calm) t += Math.min(64, now - last) / 1000;
       last = now;
       mouse.f += ((mouse.on ? 1 : 0) - mouse.f) * 0.08;
       draw();
-      if (!still || Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01) raf = requestAnimationFrame(tick);
+      if (!calm || Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01) raf = requestAnimationFrame(tick);
     };
     const start = () => {
       if (!raf && visible) {
@@ -192,6 +244,7 @@ export default function ContourCTA({
         raf = requestAnimationFrame(tick);
       }
     };
+    wake.current = start;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = card.getBoundingClientRect();
@@ -247,6 +300,7 @@ export default function ContourCTA({
       <style>{STYLES}</style>
       <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[var(--cg-section-max,1240px)] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
+        {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 16, top: 16, zIndex: 2 }} />}
         <div className="min-w-0">
           {eyebrow && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="inline-block text-[13px] opacity-70">{eyebrow}</span>}
           <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="mb-0 mt-[18px] max-w-[12ch] text-[clamp(2.5rem,7.4cqi,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]">{title}</h2>

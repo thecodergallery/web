@@ -29,7 +29,7 @@ const styles = `/* Quiz Deck: CoderGallery Mechanical. Answer keys, a lamp per q
   width: 100%;
   box-sizing: border-box;
   /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
-  --m-wide: calc((100% - 100vw + 40px) * 999);
+  --m-wide: calc((100% - 100vw + 20px) * 999);
   padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
     var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
@@ -651,6 +651,7 @@ export default function QuizDeck({
                 setPicks([]);
                 setPick(null);
                 setLeft(seconds);
+                setStarted(false);
               }}
             >
               Try again

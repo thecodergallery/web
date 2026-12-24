@@ -393,7 +393,7 @@ const C = {
   track: "relative",
   range: "block box-border w-full h-11 m-0 p-0 bg-transparent [-webkit-appearance:none] appearance-none cursor-pointer touch-pan-y rounded-[10px] focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)] [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded [&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded [&::-moz-range-track]:[background:linear-gradient(to_right,var(--upr-accent)_calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-p)),var(--upr-rail)_0)] [&::-webkit-slider-thumb]:[-webkit-appearance:none] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:box-border [&::-webkit-slider-thumb]:size-[var(--upr-thumb)] [&::-webkit-slider-thumb]:mt-[calc((4px_-_var(--upr-thumb))_/_2)] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-[color:var(--upr-fg)] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[color:var(--upr-bg)] [&::-webkit-slider-thumb]:[transition:transform_.18s_ease] [&::-moz-range-thumb]:box-border [&::-moz-range-thumb]:size-[var(--upr-thumb)] [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-[color:var(--upr-fg)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[color:var(--upr-bg)] [&::-moz-range-thumb]:[transition:transform_.18s_ease] active:[&::-webkit-slider-thumb]:[transform:scale(1.12)] active:[&::-moz-range-thumb]:[transform:scale(1.12)] motion-reduce:[&::-webkit-slider-thumb]:[transition:none] motion-reduce:[&::-moz-range-thumb]:[transition:none] forced-colors:[&::-webkit-slider-runnable-track]:[background:CanvasText] forced-colors:[&::-moz-range-track]:[background:CanvasText] forced-colors:[&::-webkit-slider-thumb]:border-[CanvasText] forced-colors:[&::-webkit-slider-thumb]:bg-[Canvas] forced-colors:[&::-moz-range-thumb]:border-[CanvasText] forced-colors:[&::-moz-range-thumb]:bg-[Canvas]",
   inc: "absolute top-1/2 left-[calc(var(--upr-thumb)_/_2_+_(100%_-_var(--upr-thumb))_*_var(--upr-inc))] w-0.5 h-3.5 rounded-[1px] bg-[color:var(--upr-fg)] [transform:translate(-50%,-50%)] pointer-events-none forced-colors:bg-[CanvasText]",
-  scale: "flex flex-wrap justify-between gap-x-3 gap-y-1 text-[color:var(--upr-muted)] text-[13px] leading-[1.4] tabular-nums",
+  scale: "[&>:last-child]:text-right flex justify-between gap-x-3 gap-y-1 text-[color:var(--upr-muted)] text-[13px] leading-[1.4] tabular-nums",
   included: "inline-flex items-center gap-1.5 text-[color:var(--upr-fg)] [overflow-wrap:anywhere] before:content-[''] before:flex-none before:w-0.5 before:h-3 before:rounded-[2px] before:bg-[color:var(--upr-fg)] forced-colors:before:bg-[CanvasText]",
   empty: "m-0 py-[18px] text-[color:var(--upr-muted)] text-[14px]",
   quote: "@container grid gap-3.5 min-w-0 p-[clamp(20px,3vw,28px)] border border-[color:var(--upr-border)] rounded-[10px] bg-transparent",
@@ -424,6 +424,7 @@ const C = {
   planName: "flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[16px] font-semibold leading-[1.3] [overflow-wrap:anywhere]",
   planBest: "inline-flex items-center gap-1 text-[color:var(--upr-strong)] text-[13px] font-semibold",
   planDesc: "text-[color:var(--upr-muted)] text-[13.5px] leading-[1.45] [overflow-wrap:anywhere]",
+  planLink: "inline-flex items-center self-start min-h-8 p-0 border-0 bg-transparent text-[color:var(--upr-fg)] [font:600_14px/1.3_var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] underline underline-offset-4 cursor-pointer focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--upr-focus)]",
   planPrice: "mt-auto pt-1.5 [font:600_18px/1.3_var(--upr-mono)] tabular-nums [overflow-wrap:anywhere]",
   planSmall: "text-[color:var(--upr-muted)] text-[13px] font-medium",
   planOver: "inline-flex items-start gap-1.5 text-[color:var(--upr-muted)] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] text-[13.5px] font-medium leading-[1.4]",
@@ -748,6 +749,13 @@ export default function UsagePricing({
                       </>
                     )}
                   </span>
+                  {!best && p && (p.href || (onChoose && p.cta)) && (
+                    p.href ? (
+                      <a className={C.planLink} href={p.href}>{p.cta ?? 'Choose ' + p.name}</a>
+                    ) : (
+                      <button type="button" className={C.planLink} onClick={() => onChoose?.(p.id, usage)}>{p.cta ?? 'Choose ' + p.name}</button>
+                    )
+                  )}
                 </li>
               );
             })}

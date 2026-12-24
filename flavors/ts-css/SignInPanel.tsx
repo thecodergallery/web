@@ -23,6 +23,8 @@ export interface SignInValues {
  * Dark or light theme. Zero dependencies.
  */
 export interface SignInPanelProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Your product's name, on the colour panel. */
   brand?: string;
   /** Quotes that take turns on the colour panel. Empty hides them. */
@@ -70,6 +72,17 @@ function ProviderIcon({ name }: { name: string }) {
   return <span className="sign-in-panel__provider-letter">{name.charAt(0)}</span>;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function SignInPanel({
   brand = 'Northwind',
   quotes = [
@@ -91,12 +104,20 @@ export default function SignInPanel({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }: SignInPanelProps) {
   const id = useId();
   const [mode, setMode] = useState(initialMode);
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
+  const [field, setField] = useState('');
+  const wrong = (name: string, text: string) => {
+    setField(name);
+    setError(text);
+  };
+  // Ties the message to the field it is about.
+  const bad = (name: string) => (error && field === name ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {});
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
   // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
   const boxRef = useRef<HTMLElement>(null);
@@ -105,6 +126,7 @@ export default function SignInPanel({
     if (status === 'done' && (!document.activeElement || document.activeElement === document.body)) doneRef.current?.focus({ preventScroll: true });
   }, [status]);
   const [q, setQ] = useState(0);
+  const [held, setHeld] = useState(false);
 
   const [previous, remember] = useState(initialMode);
   if (previous !== initialMode) {
@@ -113,16 +135,18 @@ export default function SignInPanel({
   }
 
   useEffect(() => {
-    if (quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (held || quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setQ((n) => (n + 1) % quotes.length), interval * 1000);
     return () => clearInterval(t);
-  }, [quotes.length, interval]);
+  }, [held, quotes.length, interval]);
 
   const set = (k: keyof typeof values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
     setError('');
+    setField('');
   };
   const switchTo = (m: 'signin' | 'signup') => {
+    if (status === 'sending') return; // the answer belongs to the form that was sent
     setMode(m);
     setError('');
     setStatus('idle');
@@ -131,9 +155,9 @@ export default function SignInPanel({
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (status === 'sending') return;
-    if (mode === 'signup' && !values.name.trim()) return setError('Please add your name.');
-    if (!emailOk(values.email)) return setError('That email address doesn’t look right.');
-    if (values.password.length < 8) return setError('Passwords are at least 8 characters.');
+    if (mode === 'signup' && !values.name.trim()) return wrong('name', 'Please add your name.');
+    if (!emailOk(values.email)) return wrong('email', 'That email address doesn’t look right.');
+    if (values.password.length < 8) return wrong('password', 'Passwords are at least 8 characters.');
     setStatus('sending');
     try {
       if (onSubmit) await onSubmit({ mode, ...values, email: values.email.trim() });
@@ -148,7 +172,7 @@ export default function SignInPanel({
   const quote = quotes[q % Math.max(1, quotes.length)];
 
   return (
-    <section ref={boxRef} id={anchor} data-mech="sign-in-panel" className={`sign-in-panel ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <section ref={boxRef} id={anchor} data-mech="sign-in-panel" data-held={held || undefined} className={`sign-in-panel ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--si-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="sign-in-panel__inner">
         <div className="sign-in-panel__card">
           <aside className="sign-in-panel__art">
@@ -174,6 +198,7 @@ export default function SignInPanel({
                 ))}
               </div>
             )}
+            {showPause && quotes.length > 1 && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }} />}
           </aside>
 
           <div className="sign-in-panel__panel">
@@ -185,7 +210,7 @@ export default function SignInPanel({
                 </svg>
                 <h2 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="sign-in-panel__title">{mode === 'signin' ? 'You’re signed in.' : 'Account created.'}</h2>
                 <p className="sign-in-panel__sub">{mode === 'signin' ? 'Taking you to your workspace.' : `Welcome to ${brand}. Check your inbox to confirm your email.`}</p>
-                <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="sign-in-panel__text-button" onClick={() => { switchTo(mode); requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>('form input')?.focus()); }}>
+                <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="sign-in-panel__text-button" onClick={() => { switchTo(mode); requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>('form input:not([tabindex="-1"])')?.focus()); }}>
                   Back to the form
                 </button>
               </div>
@@ -233,6 +258,7 @@ export default function SignInPanel({
                           placeholder="Ada Lovelace"
                           value={values.name}
                           onChange={set('name')}
+                          {...bad('name')}
                           tabIndex={mode === 'signup' ? 0 : -1}
                         />
                       </label>
@@ -240,7 +266,7 @@ export default function SignInPanel({
                   </div>
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label">Email</span>
-                    <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} />
+                    <input data-m="well" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} className="sign-in-panel__input" type="email" autoComplete="email" placeholder="you@company.com" value={values.email} onChange={set('email')} {...bad('email')} />
                   </label>
                   <label className="sign-in-panel__field">
                     <span className="sign-in-panel__label-row">
@@ -259,6 +285,8 @@ export default function SignInPanel({
                         placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
                         value={values.password}
                         onChange={set('password')}
+                        aria-label="Password"
+                        {...bad('password')}
                       />
                       <button style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} type="button" className="sign-in-panel__eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow((s) => !s)}>
                         <svg viewBox="0 0 24 24" aria-hidden="true">

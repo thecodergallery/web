@@ -398,7 +398,7 @@
 }
 
 .morphing-navbar__featured small {
-  color: rgba(16, 16, 17, 0.7);
+  color: inherit;
 }
 
 .morphing-navbar__featured span {

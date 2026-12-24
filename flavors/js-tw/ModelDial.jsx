@@ -29,7 +29,7 @@ const styles = `/* Model Dial: CoderGallery Mechanical. A rotary switch that cli
   width: 100%;
   box-sizing: border-box;
   /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
-  --m-wide: calc((100% - 100vw + 40px) * 999);
+  --m-wide: calc((100% - 100vw + 20px) * 999);
   padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
     var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
@@ -509,8 +509,13 @@ export default function ModelDial({
             <h2>{title}</h2>
             {text && <p>{text}</p>}
           </div>
-          {showPause && cycle > 0 && !touched && !paused && (
-            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
+          {/* It keeps its place when the visitor takes over, so nothing moves under the pointer. */}
+          {showPause && cycle > 0 && !paused && (
+            <PauseButton
+              held={held}
+              onToggle={() => setHeld((h) => !h)}
+              style={{ visibility: touched ? 'hidden' : undefined }}
+            />
           )}
         </div>
         <div className="md-body">

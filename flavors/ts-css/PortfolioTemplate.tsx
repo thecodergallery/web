@@ -1,14 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent as ReactPointerEvent,
-  type RefObject,
-} from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import './PortfolioTemplate.css';
 
 /**
@@ -492,6 +482,73 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function PortfolioTemplate({
   brand = 'Ada Reyes',
   email = '',
@@ -505,6 +562,7 @@ export default function PortfolioTemplate({
 }: PortfolioTemplateProps) {
   const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
   const EMAIL = email || `hello@${handle}.example`;
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -528,9 +586,11 @@ export default function PortfolioTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -544,6 +604,7 @@ export default function PortfolioTemplate({
   const rail = useRef<HTMLUListElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [word, setWord] = useState(0);
   const [group, setGroup] = useState<'All' | Group>('All');
   const [hovered, setHovered] = useState(-1);
@@ -563,27 +624,20 @@ export default function PortfolioTemplate({
   useReveal(root, scrollContainer);
   useScrollEffects(root, scrollContainer, setScrolled);
 
-  // Close the phone menu with Escape.
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   // The highlighted word in the hero changes every few seconds.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = window.setInterval(() => setWord((w) => (w + 1) % WORDS.length), 2600);
     return () => window.clearInterval(t);
-  }, []);
+  }, [held]);
 
   // Kind words move on by themselves unless you point at them.
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (paused || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = window.setTimeout(() => setQuote((q) => (q + 1) % QUOTES.length), 7000);
     return () => window.clearTimeout(t);
-  }, [quote, paused]);
+  }, [quote, paused, held]);
 
   // The lens over the name follows the mouse; with no mouse over it, it drifts by itself.
   useEffect(() => {
@@ -734,7 +788,7 @@ export default function PortfolioTemplate({
   const style = {
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
     '--pf-accent': `var(--cg-accent, ${accent})`,
-    '--pf-on-accent': textOn(accent),
+    '--pf-on-accent': `var(--cg-on-accent, ${textOn(accent)})`,
   } as CSSProperties;
 
   return (
@@ -773,7 +827,7 @@ export default function PortfolioTemplate({
           <button
             type="button"
             className="portfolio-template__burger"
-            aria-expanded={menu}
+            data-menu-button="" aria-expanded={menu}
             aria-controls="pf-sheet"
             onClick={() => setMenu((m) => !m)}
           >
@@ -829,7 +883,8 @@ export default function PortfolioTemplate({
                 </span>
               ))}
             </span>{' '}
-            products for teams who care about the small things.
+            products for teams who care about the small things.{' '}
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ verticalAlign: 'middle', width: 28, height: 28 }} />
           </p>
           <aside className="portfolio-template__now-card">
             <img src={photo(PHOTO.portrait, 160, 160)} alt={`${brand}, portrait`} loading="eager" />
@@ -1108,10 +1163,10 @@ export default function PortfolioTemplate({
             </h2>
           </div>
           <div className="portfolio-template__lab-nav">
-            <button type="button" onClick={() => nudgeRail(-1)} aria-label="Previous experiments" disabled={railP <= 0.01}>
+            <button type="button" onClick={() => nudgeRail(-1)} aria-label="Previous experiments" aria-disabled={railP <= 0.01 || undefined}>
               <Arrow d="M14 8H2M7 3 2 8l5 5" />
             </button>
-            <button type="button" onClick={() => nudgeRail(1)} aria-label="More experiments" disabled={railP >= 0.99}>
+            <button type="button" onClick={() => nudgeRail(1)} aria-label="More experiments" aria-disabled={railP >= 0.99 || undefined}>
               <Arrow d="M2 8h12M9 3l5 5-5 5" />
             </button>
           </div>
@@ -1170,6 +1225,7 @@ export default function PortfolioTemplate({
               <span key={i === quote ? `on-${quote}` : 'off'} />
             </button>
           ))}
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12 }} />
         </div>
       </section>
 

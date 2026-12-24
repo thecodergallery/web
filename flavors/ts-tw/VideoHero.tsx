@@ -167,7 +167,7 @@ const STYLES = `/* The words sit on a photo or film, not on the page. theme deci
 [data-vh-toggle]:focus-visible{outline:2px solid var(--cg-focus,var(--vh-fg));outline-offset:3px}
 [data-vh-ring-fill][data-scene]{animation:vh-ring 11s linear infinite}
 @keyframes vh-ring{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@container (max-width:520px){[data-vh-stat]:nth-child(n + 3){display:none}}
+
 @media (prefers-reduced-motion:reduce){[data-vh-blob],[data-vh-sweep],[data-vh-ring-fill][data-scene],[data-vh-word],[data-vh-eyebrow],[data-vh-text],[data-vh-actions],[data-vh-stat]{animation:none}}
 @media (max-width:760px){[data-video-hero][data-theme='light']{--vh-shade:var(--cg-hero-shade, linear-gradient(180deg,color-mix(in srgb,var(--vh-bg) 55%,transparent) 0%,color-mix(in srgb,var(--vh-bg) 78%,transparent) 45%,color-mix(in srgb,var(--vh-bg) 94%,transparent) 100%))}}`;
 
@@ -258,6 +258,7 @@ export default function VideoHero({
   const videoRef = useRef<HTMLVideoElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
   const filmRef = useRef<HTMLVideoElement>(null);
+  const playerRef = useRef<HTMLDialogElement>(null);
   const [paused, setPaused] = useState(false);
   const [film, setFilm] = useState(false);
   const [slide, setSlide] = useState(0);
@@ -300,11 +301,16 @@ export default function VideoHero({
     if (!film) return;
     const v = videoRef.current;
     v?.pause();
+    const opener = document.activeElement;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    const player = playerRef.current;
+    if (player && !player.open) player.showModal();
+    page.style.overflow = 'hidden';
     filmRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFilm(false);
-    window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('keydown', onKey);
+      page.style.overflow = before;
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
       if (v && !paused) v.play().catch(() => {});
     };
   }, [film, paused]);
@@ -351,7 +357,7 @@ export default function VideoHero({
             <span data-vh-blob="" className="absolute w-[60%] aspect-[1] rounded-full opacity-[0.75] [animation:vh-drift_18s_ease-in-out_infinite_alternate]" />
             <span
               data-vh-sweep=""
-              className="absolute top-[-20%] bottom-[-20%] left-[-40%] w-[40%] [background:var(--cg-decoration, linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent))] [transform:skewX(-18deg)] [animation:vh-sweep_11s_ease-in-out_infinite]"
+              className="absolute top-[-20%] bottom-[-20%] left-[-40%] w-[40%] [background:var(--cg-decoration,linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent))] [transform:skewX(-18deg)] [animation:vh-sweep_11s_ease-in-out_infinite]"
             />
           </div>
         )}
@@ -359,7 +365,7 @@ export default function VideoHero({
         <span className="absolute inset-0 [background:var(--vh-shade)]" />
       </div>
 
-      <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[1320px] mx-auto p-[clamp(110px,14cqi,160px)_clamp(20px,5cqi,56px)_clamp(24px,4cqi,44px)]">
+      <div className="relative flex flex-col justify-end gap-[clamp(36px,6cqi,72px)] w-full max-w-[var(--cg-section-max,1240px)] mx-auto p-[clamp(110px,14cqi,160px)_clamp(20px,5cqi,56px)_clamp(24px,4cqi,44px)]">
         <div className="flex flex-col items-start gap-[20px] max-w-[var(--cg-hero-copy-width,980px)]">
           {eyebrow && (
             <span style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
@@ -467,10 +473,10 @@ export default function VideoHero({
       </div>
 
       {film && full && (
-        <div
-          className="absolute inset-0 z-[5] grid place-items-center p-[clamp(16px,5cqi,64px)] [background:rgba(8,8,7,0.86)] [backdrop-filter:blur(14px)] [animation:vh-fade_0.35s_both]"
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={playerRef}
+          className="fixed inset-0 m-0 box-border w-screen max-w-none h-dvh max-h-none border-0 grid place-items-center p-[clamp(16px,5vw,64px)] [background:rgba(8,8,7,0.86)] [backdrop-filter:blur(14px)] [animation:vh-fade_0.35s_both]"
+          onClose={() => setFilm(false)}
           aria-label={filmLabel}
           onClick={() => setFilm(false)}
         >
@@ -494,7 +500,7 @@ export default function VideoHero({
               <path d="M6 6l12 12 M18 6L6 18" />
             </svg>
           </button>
-        </div>
+        </dialog>
       )}
     <style>{mech}</style></section>
   );

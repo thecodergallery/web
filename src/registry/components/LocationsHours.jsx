@@ -118,7 +118,8 @@ export default function LocationsHours({
   const pan = `translate(200px, 150px) scale(1.25) translate(${-px}px, ${-py}px)`;
 
   return (
-    <section id={anchor}
+    <section
+      id={anchor}
       data-mech="locations-hours"
       className={`locations-hours ${className}`}
       data-theme={theme}
@@ -233,6 +234,9 @@ export default function LocationsHours({
                   event.preventDefault();
                   setSel(next);
                   event.currentTarget.querySelectorAll('button')[next]?.focus();
+                  event.currentTarget
+                    .querySelectorAll('button')
+                    [next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
                 }}
               >
                 {locations.map((l, i) => (
@@ -249,7 +253,10 @@ export default function LocationsHours({
                     tabIndex={i === sel ? 0 : -1}
                     className="locations-hours__tab"
                     aria-selected={i === sel}
-                    onClick={() => setSel(i)}
+                    onClick={(e) => {
+                      setSel(i);
+                      e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    }}
                   >
                     <span className="locations-hours__tab-name">{l.name}</span>
                     {l.area && <span className="locations-hours__tab-area">{l.area}</span>}

@@ -132,8 +132,19 @@ export default function ElasticLetters({
         color: 'var(--cg-fg, revert-layer)',
       }}
       className={`relative m-0 ${className}`}
-      aria-label={text}
     >
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
       {words.map((word, wi) => (
         <span key={wi} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">

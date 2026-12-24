@@ -111,11 +111,18 @@ export default function LiquidGradient({
     window.addEventListener('pointermove', onMove);
 
     let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    let raf = 0;
+    // Runs only while it is on screen; without motion it draws a single frame.
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      wake();
+    });
     io.observe(wrap);
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let t = 0;
     let last = performance.now();
     const frame = (now) => {
@@ -141,14 +148,16 @@ export default function LiquidGradient({
         gl.uniform3fv(U.bg, hexToRgb(o.background ?? (tokens.getPropertyValue('--cg-bg').trim() || '#0B0B0C')));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
-      if (!still) raf = requestAnimationFrame(frame);
+      raf = visible && !still.matches ? requestAnimationFrame(frame) : 0;
     };
-    raf = requestAnimationFrame(frame);
+    still.addEventListener('change', wake);
+    wake();
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      still.removeEventListener('change', wake);
       window.removeEventListener('pointermove', onMove);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };

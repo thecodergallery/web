@@ -288,7 +288,8 @@ export default function ProductTour({
     const box = stage.getBoundingClientRect();
     let el: Element | null = null;
     try {
-      el = stage.querySelector('[data-tour="' + CSS.escape(s.target) + '"]');
+      const where = '[data-tour="' + CSS.escape(s.target) + '"]';
+      el = stage.querySelector(where);
     } catch {
       el = null;
     }
@@ -360,8 +361,10 @@ export default function ProductTour({
     // An unmoved box covering target and popover, so scrolling can bring both into view mid-glide.
     const top = Math.min(r.y, py);
     const bottom = Math.max(r.y + r.h, py + ph);
-    probe.style.top = top + 'px';
-    probe.style.height = bottom - top + 'px';
+    // When both do not fit on the screen, the buttons in the popover matter most.
+    const both = bottom - top <= window.innerHeight - 24;
+    probe.style.top = (both ? top : py) + 'px';
+    probe.style.height = (both ? bottom - top : ph) + 'px';
   };
 
   const placeRef = useRef(place);

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import './SaasTemplate.css';
 
 /**
@@ -611,6 +611,86 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
+/** Arrow keys, Home and End move between the tabs of a tab list. */
+function tabKeys(e: ReactKeyboardEvent<HTMLElement>) {
+  const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
+  const at = tabs.indexOf(document.activeElement as HTMLElement);
+  const steps: Record<string, number> = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: tabs.length - 1 };
+  const to = steps[e.key];
+  if (at < 0 || to === undefined) return;
+  e.preventDefault();
+  const next = tabs[(to + tabs.length) % tabs.length];
+  next?.focus();
+  next?.click();
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function SaasTemplate({
   brand = 'Northwind',
   theme = 'dark', // 'dark' | 'light'
@@ -621,6 +701,7 @@ export default function SaasTemplate({
   onSubmit,
   className = '',
 }: SaasTemplateProps) {
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -644,9 +725,11 @@ export default function SaasTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -663,6 +746,7 @@ export default function SaasTemplate({
   const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [signed, setSigned] = useState(false);
   const [step, setStep] = useState(0);
   const [yearly, setYearly] = useState(true);
@@ -738,10 +822,10 @@ export default function SaasTemplate({
 
   // Quotes move on by themselves unless you point at them or ask for less motion.
   useEffect(() => {
-    if (paused || reduce) return;
+    if (paused || held || reduce) return;
     const id = window.setTimeout(() => setQuote((q) => (q + 1) % QUOTES.length), 7000);
     return () => window.clearTimeout(id);
-  }, [quote, paused, reduce]);
+  }, [quote, paused, held, reduce]);
 
   const sign = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -778,7 +862,7 @@ export default function SaasTemplate({
       data-theme={theme}
       data-ready={ready || undefined}
       data-reduce={reduce || undefined}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ss-accent': `var(--cg-accent, ${accent})`, '--ss-on-accent': onAccent(accent) } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--ss-accent': `var(--cg-accent, ${accent})`, '--ss-on-accent': `var(--cg-on-accent, ${onAccent(accent)})` } as CSSProperties}
     >
       {/* ------------------------------------------------------------ navbar */}
       <header style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
@@ -787,7 +871,7 @@ export default function SaasTemplate({
             <Mark />
             {brand}
           </a>
-          <nav className="saas-template__links" aria-label="Main">
+          <nav id="saas-template-menu" className="saas-template__links" aria-label="Main">
             {LINKS.map((l, i) => (
               <a key={l.href} className="saas-template__link" href={l.href} onClick={go} style={{ '--ss-i': i } as CSSProperties}>
                 <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__link-n">0{i + 1}</span>
@@ -802,7 +886,7 @@ export default function SaasTemplate({
             Start free
             <Arrow />
           </a>
-          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__burger" type="button" aria-expanded={menu} aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu((m) => !m)}>
+          <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__burger" type="button" data-menu-button="" aria-expanded={menu} aria-controls="saas-template-menu" aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu((m) => !m)}>
             <span />
             <span />
           </button>
@@ -1108,7 +1192,7 @@ export default function SaasTemplate({
             if (!quotesBox.current?.contains(e.relatedTarget as Node)) setPaused(false);
           }}
         >
-          <div className="saas-template__who" role="tablist" aria-label="Customers">
+          <div className="saas-template__who" role="tablist" aria-label="Customers" onKeyDown={tabKeys}>
             <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__label">Customers</span>
             {QUOTES.map((x, i) => (
               <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
@@ -1117,6 +1201,7 @@ export default function SaasTemplate({
                 role="tab"
                 id={`saas-template-tab-${i}`}
                 aria-selected={i === quote}
+                tabIndex={i === quote ? 0 : -1}
                 aria-controls="saas-template-quote"
                 className="saas-template__who-btn"
                 data-on={i === quote || undefined}
@@ -1129,6 +1214,7 @@ export default function SaasTemplate({
                 <span className="saas-template__who-bar" data-run={(i === quote && !paused && !reduce) || undefined} key={`${quote}-${paused}`} />
               </button>
             ))}
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginTop: 12 }} />
           </div>
           <figure className="saas-template__quote" id="saas-template-quote" role="tabpanel" aria-labelledby={`saas-template-tab-${quote}`} key={quote}>
             <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="saas-template__quote-metric">{q.metric}</span>

@@ -1,11 +1,11 @@
 /* SaasTemplate: editorial serif on a hairline grid. One accent, two themes. */
 .saas-template {
   --ss-bg: var(--cg-bg, #0a0a09);
-  --ss-bg-2: #10100f;
+  --ss-bg-2: var(--cg-card, #10100f);
   --ss-panel: var(--cg-card, #141413);
   --ss-fg: var(--cg-fg, #eeebe4);
   --ss-muted: var(--cg-muted, rgba(238, 235, 228, 0.62));
-  --ss-faint: rgba(238, 235, 228, 0.38);
+  --ss-faint: color-mix(in srgb, var(--ss-fg) 66%, transparent);
   --ss-line: var(--cg-border, rgba(238, 235, 228, 0.1));
   --ss-line-2: rgba(238, 235, 228, 0.2);
   --ss-dot: rgba(238, 235, 228, 0.13);
@@ -34,11 +34,11 @@
 
 .saas-template[data-theme='light'] {
   --ss-bg: var(--cg-bg, #f3f1eb);
-  --ss-bg-2: #ebe8e0;
+  --ss-bg-2: var(--cg-card, #ebe8e0);
   --ss-panel: var(--cg-card, #faf9f5);
   --ss-fg: var(--cg-fg, #121211);
   --ss-muted: var(--cg-muted, rgba(18, 18, 17, 0.64));
-  --ss-faint: rgba(18, 18, 17, 0.42);
+  --ss-faint: color-mix(in srgb, var(--ss-fg) 66%, transparent);
   --ss-line: var(--cg-border, rgba(18, 18, 17, 0.11));
   --ss-line-2: rgba(18, 18, 17, 0.22);
   --ss-dot: rgba(18, 18, 17, 0.14);
@@ -2575,4 +2575,35 @@
 .saas-template[data-reduce] [data-reveal] {
   opacity: 1;
   transform: none;
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }

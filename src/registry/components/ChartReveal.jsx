@@ -352,7 +352,8 @@ export default function ChartReveal({
   const slot = allSeries.length ? groupW / allSeries.length : groupW;
 
   return (
-    <figure id={id}
+    <figure
+      id={id}
       data-mech="chart-reveal"
       ref={rootRef}
       className={'cg-chrev ' + className}

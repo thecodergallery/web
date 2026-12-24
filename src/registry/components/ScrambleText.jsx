@@ -5,25 +5,27 @@ import './ScrambleText.css';
  * ScrambleText — text that decrypts itself, left to right, out of random
  * glyphs. Plays when it scrolls into view and/or on hover. Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function ScrambleText({
   text = 'Decrypting the future',
-  trigger = 'both', // 'view' | 'hover' | 'both'
-  speed = 30, // ms per frame
-  scramble = 6, // random frames before each letter settles
+  trigger = 'both',
+  speed = 30,
+  scramble = 6,
   characters = '!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',
   as: Tag = 'span',
   className = '',
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const ref = useRef(null);
-  const timer = useRef(0);
+  const timer = useRef(undefined);
   const [out, setOut] = useState(text);
 
   const play = useCallback(() => {
     clearInterval(timer.current);
     if (reduced) return;
     let frame = 0;
-    const total = text.length * 1 + scramble;
+    const total = text.length + scramble;
     timer.current = setInterval(() => {
       const settled = Math.max(0, frame - scramble);
       setOut(
@@ -32,7 +34,7 @@ export default function ScrambleText({
             if (ch === ' ' || i < settled) return ch;
             return characters[Math.floor(Math.random() * characters.length)];
           })
-          .join('')
+          .join(''),
       );
       if (frame++ >= total) {
         clearInterval(timer.current);
@@ -49,6 +51,7 @@ export default function ScrambleText({
   useEffect(() => {
     if (reduced || trigger === 'hover') return () => clearInterval(timer.current);
     const el = ref.current;
+    if (!el) return;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         play();
@@ -65,11 +68,52 @@ export default function ScrambleText({
   return (
     <Tag
       ref={ref}
-      style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`scramble-text ${className}`}
+      style={{
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
+      className={`scramble-text ${className}`}
       onMouseEnter={trigger !== 'view' ? play : undefined}
     >
-      <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{text}</span>
-      <span aria-hidden="true">{reduced ? text : out}</span>
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          padding: 0,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
+      <span aria-hidden="true">
+        {reduced || out === text
+          ? text
+          : // The real letters keep their place while others are shown over them, so the text never changes size.
+            Array.from(out).map((shown, i) => {
+              const real = Array.from(text)[i] ?? '';
+              if (shown === real) return <span key={i}>{real}</span>;
+              return (
+                <span key={i} style={{ position: 'relative' }}>
+                  <span style={{ visibility: 'hidden' }}>{real}</span>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: '50%',
+                      lineHeight: 'normal',
+                      transform: 'translateX(-50%)',
+                    }}
+                  >
+                    {shown}
+                  </span>
+                </span>
+              );
+            })}
+      </span>
     </Tag>
   );
 }

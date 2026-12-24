@@ -927,6 +927,7 @@ export function Board() {
       { prop: 'background', type: 'color', label: 'Background' },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['preset', "'stardust' | 'aurora' | 'signal' | 'ink'", "'stardust'", 'Named look. Every setting below starts from the preset, and any prop you pass wins.'],
       ['shape', "'nebula' | 'ring' | 'wave' | 'vortex'", 'from preset', 'What the particles settle into while nobody has joined.'],
       ['count', 'number', '60000', 'Particles on the GPU (10,000 to 120,000). Quality auto lowers it on slow devices.'],
@@ -1081,7 +1082,9 @@ export function Board() {
   },
   'eclipse-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","'dark'","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":'dark',"accent":'#FF5A1F',"title":"Beyond the map.","message":"","button":"Back to home","href":"/","scale":100,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"scale","label":"Satellite size","type":"range","min":60,"max":135,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
+      ["theme","'light' | 'dark'","'dark'","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Beyond the map.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["scale","number","100","Satellite size for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Eclipse404 {...v}/>,
     usage:(v,d)=>sectionExample('Eclipse404',v,d),
   },
@@ -1229,7 +1232,9 @@ export function Board() {
   },
   'ocean-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost at sea.","message":"","button":"Back to home","href":"/","fish":17,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"fish","label":"Fish count","type":"range","min":3,"max":30,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
+      ["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Lost at sea.","Heading for the error page."],["message","string","","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["fish","number","17","Fish count for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Ocean404 {...v}/>,
     usage:(v,d)=>sectionExample('Ocean404',v,d),
   },
@@ -1288,6 +1293,7 @@ export function Board() {
       ...sectionCommon,
     ],
     props: [
+      ['searchPlaceholder', 'string', "'Search roles'", 'Hint inside the search field.'],
       ['title', 'string', "'Come build with us'", 'The heading (also names the section landmark).'],
       ['eyebrow', 'string', "sample company, else 'Careers'", 'Small label above the heading. Empty string hides it.'],
       ['description', 'string', 'a sample line with the sample roles', 'Line under the heading.'],
@@ -1370,7 +1376,9 @@ export function Board() {
   },
   'grotto-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Off the trail.","message":"We couldn’t find this page. Follow the lights back to familiar ground.","button":"Back to home","href":"/","lights":170,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"lights","label":"Fireflies","type":"range","min":30,"max":280,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
+      ["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Off the trail.","Heading for the error page."],["message","string","We couldn’t find this page. Follow the lights back to familiar ground.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["lights","number","170","Fireflies for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><Grotto404 {...v}/>,
     usage:(v,d)=>sectionExample('Grotto404',v,d),
   },
@@ -1479,7 +1487,7 @@ export function Board() {
     props: [
       ['title', 'string', "'Spring campaign moodboard'", 'Board name (h2). Also names the section and the board.'],
       ['note', 'string', "'Sample board'", 'Small pill next to the title. Empty hides it.'],
-      ['cards', 'MoodboardCard[]', 'sample board', "Each { title, kind?: 'art' | 'note' | 'swatch' | 'type', text?, art?: 'arches' | 'waves' | 'sun' | 'dots' | 'bloom' | 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. Art is drawn with SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board."],
+      ['cards', 'MoodboardCard[]', 'sample board', "Each { title, kind?: 'art' | 'note' | 'swatch' | 'type', text?, image?, art?: 'arches' | 'waves' | 'sun' | 'dots' | 'bloom' | 'stripes', tone?, id?, x?, y?, w?, h?, rotate? }. image shows a picture instead of the drawn art, which is SVG in the tone colour; cards without x and y are laid out in a loose masonry. The built-in 14 cards are a sample board."],
       ['height', 'number', '520', 'Height of the board view in px (capped at 80svh).'],
       ['minZoom', 'number', '0.25', 'Smallest zoom.'],
       ['maxZoom', 'number', '2.5', 'Largest zoom.'],
@@ -1657,7 +1665,9 @@ const steps = [
   },
   'event-horizon-404': {
     transparentPreview:true,section:true,fullBleed:true,
-    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
+    defaults:{"theme":"dark","accent":'#FF5A1F',"title":"Lost in orbit.","message":"The page you’re looking for has drifted out of reach.","button":"Back to home","href":"/","tilt":-12,"height":620,"showCode":true,"animate":true,"speed":12},controls:[{"prop":"theme","label":"Theme","type":"select","options":["light","dark"]},{ prop: 'accent', type: 'color', label: 'Accent', presets: mechanicalPalettes },{"prop":"title","label":"Heading","type":"text"},{"prop":"message","label":"Description","type":"text"},{"prop":"button","label":"Button text","type":"text"},{"prop":"href","label":"Home URL","type":"text"},{"prop":"tilt","label":"Disc tilt","type":"range","min":-35,"max":35,"step":1},{"prop":"height","label":"Page height","type":"range","min":440,"max":920,"step":20},{"prop":"showCode","label":"Error code","type":"toggle"},{"prop":"animate","label":"Motion","type":"toggle"},{"prop":"speed","label":"Cycle (s)","type":"range","min":4,"max":28,"step":1}],props:[
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
+      ["theme","'light' | 'dark'","dark","Theme for the error page."],["accent","string","'#FF5A1F'","Accent for the error page."],["title","string","Lost in orbit.","Heading for the error page."],["message","string","The page you’re looking for has drifted out of reach.","Description for the error page."],["button","string","Back to home","Button text for the error page."],["href","string","/","Home URL for the error page."],["tilt","number","-12","Disc tilt for the error page."],["height","number","620","Page height for the error page."],["showCode","boolean","true","Error code for the error page."],["animate","boolean","true","Motion for the error page."],["speed","number","12","Cycle (s) for the error page."],["className","string","—","Extra classes on the root."]],
     preview:(v)=><EventHorizon404 {...v}/>,
     usage:(v,d)=>sectionExample('EventHorizon404',v,d),
   },
@@ -1702,6 +1712,7 @@ const steps = [
       { prop: "title", type: "text", label: "Heading" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["title", "string", "'Everything plugs in'", "Heading."],
       ["text", "string", "'Press a tool…'", "Line under the heading. Empty hides it."],
       ["inputs", "PatchTool[]", "4 sample tools", "{ name, off }. Up to five tools that feed your product. off starts it unplugged."],
@@ -1855,6 +1866,7 @@ const steps = [
       { prop: "place", type: "text", label: "Place" },
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["place", "string", "'Harbour Street'", "Heading."],
       ["hours", "WeatherHour[]", "5 sample hours", "{ time, temp, scene, label }. temp is always Celsius. scene is 'sun', 'night', 'partly', 'cloud', 'rain', 'storm', 'snow', 'fog' or 'wind'."],
       ["defaultHour", "number", "0", "Hour that shows first."],
@@ -2076,7 +2088,8 @@ const options = [
       ["showSections","boolean","true","Show navigation section labels and rail dividers."],
       ["showAccount","boolean","true","Show the account menu at the bottom."],
       ["resizable","boolean","true","Enable the resize handle in desktop layouts."],
-      ['mode', "'auto' | 'open' | 'rail' | 'phone'", "'auto'", 'Auto uses a drawer in containers narrower than 768px.'],
+      ['mode', "'auto' | 'open' | 'rail' | 'phone'", "'auto'", 'Auto uses a drawer on screens narrower than 768px. The open drawer lies over the page.'],
+      ['defaultOpen', 'boolean', 'false', 'On small screens: start with the drawer open.'],
       ['width', 'number', '272', 'Expanded width in pixels, between 222 and 372.'],
       ['account', 'string', 'Alex Morgan', 'Name shown in the account menu.'],
       ['workspaces', 'string[]', '3 workspaces', 'Available workspace names.'],
@@ -2455,6 +2468,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Private beta'", 'Small pill above the headline.'],
       ['title', 'string', "'Software that feels alive.'", 'The headline.'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
@@ -2520,6 +2534,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Get started'", 'Small label above the heading.'],
       ['title', 'string', "'Ready when you are.'", 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -2549,6 +2564,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Ready when you are'", 'Small label above the keys.'],
       ['word', 'string', "'SHIP IT'", 'Letters on the keys. Keys after a space use the accent colour.'],
       ['text', 'string', '—', 'The paragraph under the keys.'],
@@ -2580,6 +2596,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'120+ integrations'", 'Small label above the headline.'],
       ['title', 'string', '—', 'The headline.'],
       ['text', 'string', '—', 'The paragraph under the headline.'],
@@ -2817,7 +2834,7 @@ const commands = [
       ['eyebrow', 'string', "'By the numbers'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph beside the heading.'],
-      ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, fill? }. fill (0 to 1) is how much of the tick bar lights up.'],
+      ['stats', 'Stat[]', '4 figures', '{ value, label, prefix?, suffix?, decimals?, grouping?, fill? }. grouping: false leaves out the thousands separator, for years. fill (0 to 1) is how much of the tick bar lights up.'],
       ['duration', 'number', '1800', 'Length of the count, in milliseconds.'],
       ['ticks', 'number', '24', 'Ticks under each number. 0 hides them.'],
       ...themeRowsWith('#FF5A1F'),
@@ -3004,7 +3021,7 @@ const commands = [
       ['eyebrow', 'string', "'Selected work'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph beside the heading.'],
-      ['cases', 'CaseStudy[]', '3 projects', '{ client, title, summary?, tags?, results?, image?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up.'],
+      ['cases', 'CaseStudy[]', '3 projects', '{ client, title, summary?, tags?, results?, image?, imageAlt?, color?, url?, href? }. results are { value, label, prefix?, suffix?, decimals? } and count up.'],
       ['readLabel', 'string', "'Read the case study'", 'Link text on each card that has an href.'],
       ['allLabel', 'string', "'All work'", 'Link beside the heading. Empty hides it.'],
       ['allHref', 'string', "'#'", 'Where that link goes.'],
@@ -3081,6 +3098,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['eyebrow', 'string', "'Integrations'", 'Small label above the heading.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -3235,6 +3253,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['brand', 'string', "'Northwind'", 'Your product, on the colour panel.'],
       ['quotes', 'Quote[]', '3 quotes', '{ text, name, role? }. They take turns. Empty hides them.'],
       ['interval', 'number', '5', 'Seconds each quote stays.'],
@@ -3312,6 +3331,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ["mode","arc | ring","arc","Visual arrangement."],
       ["secondary","string","#ffb37a","Second effect colour (hex)."],
       ["ticks","number","72","Dial graduations."],
@@ -3449,6 +3469,7 @@ const commands = [
       ...sectionCommon,
     ],
     props: [
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['code', 'string', "'404'", 'The big number. Its middle digit becomes the ring.'],
       ['title', 'string', '—', 'The heading.'],
       ['text', 'string', '—', 'The paragraph under the heading.'],
@@ -4652,6 +4673,7 @@ export default function Home() {
       { prop: 'radius', type: 'range', label: 'Radius (px)', min: 0, max: 40, step: 2 },
     ],
     props: [
+      ['paused', 'boolean', 'false', 'Stops the beam.'],
       kids('Card content.'),
       ['colors', 'string[]', 'follows --cg-accent', 'One or two beam colours. They win over the page palette.'],
       ['theme', "'dark' | 'light'", "'dark'", 'Colours of the card. The page palette wins when it is set.'],
@@ -5007,6 +5029,8 @@ const items = [
       { prop: 'textColor', type: 'color', label: 'Letter colour' },
     ],
     props: [
+      ['paused', 'boolean', 'false', 'Stops the board from outside.'],
+      ['showPause', 'boolean', 'true', 'The pause button. If you turn it off, offer another way to stop the motion.'],
       ['words', 'string[]', "['DEPARTING', 'ON TIME', 'BOARDING']", 'The words to show, in turn. Letters, digits and . , : ! ? - & / flip; anything else snaps.'],
       ['interval', 'number', '3200', 'Ms a word stays after its tiles land.'],
       ['stepMs', 'number', '60', 'Ms per flip of a tile.'],

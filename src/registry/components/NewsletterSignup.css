@@ -513,3 +513,16 @@
     transition: none !important;
   }
 }
+/* On a phone the button goes under the field, so an address can be read while it is typed. */
+@container (max-width: 420px) {
+  .newsletter-signup__field {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .newsletter-signup__field > input {
+    flex: none;
+  }
+  .newsletter-signup__field > button {
+    justify-content: center;
+  }
+}

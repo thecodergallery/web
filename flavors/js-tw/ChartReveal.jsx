@@ -172,10 +172,10 @@ const C = {
     '[stroke:color-mix(in_oklab,var(--chrev-fg)_55%,transparent)] [stroke-width:1] forced-colors:[stroke:Highlight] forced-colors:[stroke-width:2]',
   dot: '[fill:var(--c)] [stroke:var(--chrev-bg)] [stroke-width:2.5] forced-colors:[fill:CanvasText] forced-colors:[stroke:Canvas]',
   wipe: 'group-data-[anim]/cr:[transform:scaleX(0)] group-data-[anim=play]/cr:[transform:scaleX(1)] group-data-[anim=play]/cr:[transition:transform_1.5s_cubic-bezier(0.5,0.05,0.25,1)] motion-reduce:[transform:none]! motion-reduce:[transition:none]!',
-  tip: 'absolute top-0.5 z-[2] grid gap-1 box-border w-max max-w-[min(240px,calc(50%_-_14px))] py-[7px] px-2.5 border border-[color:var(--chrev-border)] rounded-[10px] bg-[color-mix(in_oklab,var(--chrev-bg)_92%,var(--chrev-fg))] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] text-[color:var(--chrev-fg)] text-[13px] leading-[1.3] pointer-events-none forced-colors:border-[CanvasText]',
+  tip: 'absolute top-0.5 z-[2] grid gap-1 box-border w-max max-w-[min(240px,calc(100%_-_28px))] py-[7px] px-2.5 border border-[color:var(--chrev-border)] rounded-[10px] bg-[color-mix(in_oklab,var(--chrev-bg)_92%,var(--chrev-fg))] [box-shadow:0_6px_0_rgb(0_0_0_/_0.32)] text-[color:var(--chrev-fg)] text-[13px] leading-[1.3] pointer-events-none forced-colors:border-[CanvasText]',
   tipLabel: 'font-bold [overflow-wrap:anywhere]',
   tipRow: 'grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5',
-  tipName: 'text-[color:var(--chrev-muted)] [overflow-wrap:anywhere]',
+  tipName: 'text-[color:var(--chrev-muted)] whitespace-nowrap',
   tipValue: 'font-semibold tabular-nums',
   tipKey:
     'w-2 h-2 border-2 border-[color:var(--c)] rounded-full bg-[color:var(--c)] data-[k=1]:rounded-[1px] data-[k=2]:rounded-[1px] data-[k=2]:bg-transparent data-[k=2]:[transform:rotate(45deg)_scale(.85)] forced-colors:[forced-color-adjust:none] forced-colors:border-[CanvasText] forced-colors:bg-[CanvasText] forced-colors:data-[k=2]:bg-[Canvas]',

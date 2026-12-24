@@ -286,7 +286,8 @@ export default function HoverPreviewList({
   const total = items.length;
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="hover-preview-list"
       ref={rootRef}
       className={'cg-hpl ' + className}

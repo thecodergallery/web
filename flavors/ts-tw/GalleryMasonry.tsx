@@ -246,6 +246,14 @@ export default function GalleryMasonry({
     if (!d) return;
     if (open !== null && !d.open) d.showModal();
     if (open === null && d.open) d.close();
+    if (open === null) return;
+    // The page behind stays put while a picture is open.
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    return () => {
+      page.style.overflow = before;
+    };
   }, [open]);
 
   const step = (by: number) => {
@@ -314,7 +322,7 @@ export default function GalleryMasonry({
                 >
                   <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="[font-size:15px] font-semibold">{im.title}</span>
                   {im.meta && <span>{im.meta}</span>}
-                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244, 244, 245,0.6)] [font-size:13px] ">{im.category}</span>}
+                  {im.category && <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="[color:rgba(244,244,245,0.6)] [font-size:13px] ">{im.category}</span>}
                 </span>
               </button>
               {im.cta && (
@@ -361,6 +369,7 @@ export default function GalleryMasonry({
                 <p className="m-[2px_0_0] text-[color:var(--gm-muted)] [font-size:13px]">
                   {current.category && `${current.category} · `}
                   {pos + 1} of {shown.length}
+                  {current.meta && ` · ${current.meta}`}
                 </p>
               </div>
               <div className="flex gap-[8px]">

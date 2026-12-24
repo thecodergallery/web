@@ -507,8 +507,14 @@ export default function EventSchedule({
   const starrable = (i: Item) => !i.isBreak;
   const myCount = items.filter((i) => starrable(i) && starSet.has(i.s.id)).length;
 
-  const toggle = (i: Item) => {
+  const toggle = (i: Item, from?: HTMLElement) => {
     const on = !starSet.has(i.s.id);
+    if (mine && !on && from) {
+      // This row leaves the list: carry on with the row after it, or with the My schedule button.
+      const all = Array.from(from.closest('section')?.querySelectorAll<HTMLElement>('[data-evs-save]') ?? []);
+      const next = all[all.indexOf(from) + 1] ?? all[all.indexOf(from) - 1] ?? from.closest('section')?.querySelector<HTMLElement>('[data-evs-mine]');
+      next?.focus({ preventScroll: true });
+    }
     const next = on ? [...starList.filter((x) => x !== i.s.id), i.s.id] : starList.filter((x) => x !== i.s.id);
     if (starred === undefined) setInner(next);
     onStarChange?.(next, { id: i.s.id, starred: on });
@@ -703,7 +709,7 @@ export default function EventSchedule({
           <span className="cg-evs__dur" aria-hidden="true">
             {mins === null ? '·' : duration(mins)}
           </span>
-          <button type="button" className="cg-evs__save" aria-pressed={on} onClick={() => toggle(i)}>
+          <button type="button" className="cg-evs__save" aria-pressed={on} data-evs-save="" onClick={(e) => toggle(i, e.currentTarget)}>
             <span className="cg-evs__hole" aria-hidden="true">
               <span className="cg-evs__chad" />
             </span>
@@ -844,6 +850,7 @@ export default function EventSchedule({
               type="button"
               className="cg-evs__mine"
               aria-pressed={mine}
+              data-evs-mine=""
               onClick={() => {
                 if (!mine && !dayItems.some((x) => starSet.has(x.s.id))) {
                   const first = items.find((x) => starSet.has(x.s.id));
@@ -892,7 +899,8 @@ export default function EventSchedule({
                         <button data-m="key"
                           type="button"
                           className="cg-evs__chip"
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.currentTarget.closest('section')?.querySelector<HTMLElement>('[data-evs-mine]')?.focus({ preventScroll: true });
                             setMine(false);
                             setFilterTo([], false);
                           }}

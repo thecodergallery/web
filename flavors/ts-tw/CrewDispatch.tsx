@@ -29,7 +29,7 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
   width: 100%;
   box-sizing: border-box;
   /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
-  --m-wide: calc((100% - 100vw + 40px) * 999);
+  --m-wide: calc((100% - 100vw + 20px) * 999);
   padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
     var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
@@ -176,6 +176,14 @@ const styles = `/* Crew Dispatch: CoderGallery Mechanical. Send a request and jo
   & .cd-form button {
     min-width: 92px;
     min-height: 48px;
+  }
+  @container (max-width: 480px) {
+    & .cd-form {
+      flex-direction: column;
+    }
+    & .cd-form input {
+      flex: none;
+    }
   }
   & .cd-slot {
     position: relative;
@@ -474,6 +482,11 @@ export default function CrewDispatch({
   }, [running, auto, typed, out, down, run, prompt, typeSpeed, hold, team.length]);
 
   const value = own ?? prompt.slice(0, typed);
+  // Keep the end of the demo text in view while it types.
+  useEffect(() => {
+    const input = document.getElementById(field) as HTMLInputElement | null;
+    if (auto && input) input.scrollLeft = input.scrollWidth;
+  }, [auto, typed, field]);
   return (
     <section id={anchor}
       ref={root}
@@ -486,7 +499,7 @@ export default function CrewDispatch({
       <div data-panel="">
         <div data-head="">
           <h2>{title}</h2>
-          {showPause && auto && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />}
+          {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ visibility: auto ? undefined : 'hidden' }} />}
         </div>
         <form
           className="cd-form"

@@ -442,7 +442,9 @@ export default function FlowField({
       style={style}
     >
       <canvas ref={canvasRef} className="cg-ffield__canvas" aria-hidden="true" />
-      <div className="cg-ffield__content">{children === undefined ? <DefaultCopy /> : children}</div>
+      <div className="cg-ffield__content">
+        {children === undefined ? <DefaultCopy /> : <div style={{ minWidth: 0, maxWidth: '100%' }}>{children}</div>}
+      </div>
       <button
         data-m="key"
         type="button"

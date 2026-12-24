@@ -119,7 +119,7 @@ export default function PistonBars({
               </p>
             )}
           </div>
-          <button type="button" data-m="key action" disabled={at === best} onClick={() => pick(best)}>
+          <button type="button" data-m="key action" aria-disabled={at === best || undefined} onClick={() => pick(best)}>
             {at === best ? 'This is the best' : 'Go to the best'}
           </button>
         </div>

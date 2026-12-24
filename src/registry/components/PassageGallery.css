@@ -139,7 +139,7 @@
   object-fit: cover;
 }
 .passage-gallery footer b {
-  width: 145px;
+  width: clamp(145px, 22%, 260px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

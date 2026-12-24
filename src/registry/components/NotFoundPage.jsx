@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useState, useRef } from 'react';
 import './NotFoundPage.css';
 
 /**
@@ -8,6 +8,23 @@ import './NotFoundPage.css';
  * itself to its own width. Dark or light theme. Zero
  * dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 /** @param {Record<string, any>} props */
 export default function NotFoundPage({
@@ -35,7 +52,9 @@ export default function NotFoundPage({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   const rootRef = useRef(null);
   const [a, , b] = code.split('');
 
@@ -59,8 +78,10 @@ export default function NotFoundPage({
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="not-found-page"
+      data-held={held || undefined}
       ref={rootRef}
       className={`not-found-page ${className}`}
       data-theme={theme}
@@ -173,6 +194,13 @@ export default function NotFoundPage({
           </nav>
         )}
       </div>
+      {showPause && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }}
+        />
+      )}
     </section>
   );
 }

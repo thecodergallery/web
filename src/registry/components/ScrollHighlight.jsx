@@ -6,6 +6,7 @@ import './ScrollHighlight.css';
  * scroll through it. One CSS variable drives every word, so it stays
  * smooth even for long text. Zero dependencies.
  */
+/** @param {Record<string, any>} props */
 export default function ScrollHighlight({
   text = 'Great interfaces feel inevitable. Every pixel earns its place, every motion has a reason.',
   dimOpacity = 0.15,

@@ -1,4 +1,4 @@
-import { useSyncExternalStore, useEffect, useRef } from 'react';
+import { useState, useSyncExternalStore, useEffect, useRef } from 'react';
 import './ContourCTA.css';
 
 // marching squares: which cell edges (0 top, 1 right, 2 bottom, 3 left) each case joins
@@ -34,6 +34,24 @@ const CASES = [
  * based, pauses off screen. Dark or light theme, flat colours. Zero
  * dependencies.
  */
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function ContourCTA({
   eyebrow = 'Get started',
@@ -49,11 +67,19 @@ export default function ContourCTA({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  const wake = useRef(null);
+  useEffect(() => {
+    hold.current = held;
+    if (!held) wake.current?.();
+  }, [held]);
   const cardRef = useRef(null);
   const canvasRef = useRef(null);
-  const opts = useRef({});
+  const opts = useRef({ levels, speed });
   const redraw = useRef(null);
   useEffect(() => {
     opts.current = { levels, speed };
@@ -62,9 +88,13 @@ export default function ContourCTA({
   useEffect(() => {
     const card = cardRef.current;
     // a shared --cg-card colour replaces the card colour, so the text and lines follow the shared foreground instead
-    card.toggleAttribute('data-cc-shared', getComputedStyle(card).getPropertyValue('--cg-card').trim() !== '');
+    card?.toggleAttribute(
+      'data-cc-shared',
+      !!card && getComputedStyle(card).getPropertyValue('--cg-card').trim() !== '',
+    );
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas?.getContext('2d');
+    if (!card || !canvas || !ctx) return;
     const still = reduced;
     let w = 0;
     let h = 0;
@@ -145,11 +175,12 @@ export default function ContourCTA({
     const tick = (now) => {
       raf = 0;
       if (!visible) return;
-      if (!still) t += Math.min(64, now - last) / 1000;
+      const calm = still || hold.current;
+      if (!calm) t += Math.min(64, now - last) / 1000;
       last = now;
       mouse.f += ((mouse.on ? 1 : 0) - mouse.f) * 0.08;
       draw();
-      if (!still || Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01) raf = requestAnimationFrame(tick);
+      if (!calm || Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01) raf = requestAnimationFrame(tick);
     };
     const start = () => {
       if (!raf && visible) {
@@ -157,6 +188,7 @@ export default function ContourCTA({
         raf = requestAnimationFrame(tick);
       }
     };
+    wake.current = start;
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = card.getBoundingClientRect();
@@ -208,7 +240,8 @@ export default function ContourCTA({
   }, [theme, accent]);
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="contour-cta"
       className={`contour-cta ${className}`}
       data-theme={theme}
@@ -219,6 +252,13 @@ export default function ContourCTA({
     >
       <div ref={cardRef} className="contour-cta__card">
         <canvas ref={canvasRef} className="contour-cta__canvas" aria-hidden="true" />
+        {showPause && (
+          <PauseButton
+            held={held}
+            onToggle={() => setHeld((h) => !h)}
+            style={{ position: 'absolute', right: 16, top: 16, zIndex: 2 }}
+          />
+        )}
         <div className="contour-cta__copy">
           {eyebrow && (
             <span

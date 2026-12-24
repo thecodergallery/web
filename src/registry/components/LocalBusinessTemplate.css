@@ -4,7 +4,7 @@
   --lb-fg: var(--cg-fg, #f1e9dc);
   --lb-panel: var(--cg-card, #1c1814);
   --lb-muted: var(--cg-muted, color-mix(in srgb, var(--lb-fg) 64%, var(--lb-bg)));
-  --lb-faint: color-mix(in srgb, var(--lb-fg) 38%, var(--lb-bg));
+  --lb-faint: color-mix(in srgb, var(--lb-fg) 66%, var(--lb-bg));
   --lb-line: var(--cg-border, color-mix(in srgb, var(--lb-fg) 14%, transparent));
   --lb-accent-ink: var(--lb-accent);
   --lb-photo-ink: #f6efe3;
@@ -310,8 +310,8 @@
 .local-business-template .lb-book__hint { max-width: 32ch; font-size: 14px; color: var(--lb-muted); }
 .local-business-template .lb-stepper { display: inline-flex; align-items: center; height: 48px; border: 1px solid var(--lb-line); border-radius: 999px; }
 .local-business-template .lb-stepper button { width: 48px; height: 100%; border: 0; border-radius: 999px; background: none; font-size: 20px; line-height: 1; cursor: pointer; transition: background-color 0.3s; }
-.local-business-template .lb-stepper button:hover:not(:disabled) { background: color-mix(in srgb, var(--lb-fg) 9%, transparent); }
-.local-business-template .lb-stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
+.local-business-template .lb-stepper button:hover:not(:is(:disabled, [aria-disabled='true'])) { background: color-mix(in srgb, var(--lb-fg) 9%, transparent); }
+.local-business-template .lb-stepper button:is(:disabled, [aria-disabled='true']) { opacity: 0.3; cursor: not-allowed; }
 .local-business-template .lb-stepper output { min-width: 92px; font-size: 15px; text-align: center; }
 .local-business-template .lb-book__times { display: flex; flex-wrap: wrap; gap: 8px; }
 .local-business-template .lb-chip { height: 40px; padding: 0 16px; border: 1px solid var(--lb-line); border-radius: 999px; background: none; font: 400 14px/1 var(--lb-mono); cursor: pointer; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
@@ -470,4 +470,35 @@
 }
 @media (hover: none) {
   .local-business-template .lb-wall__item figcaption { opacity: 1; translate: 0 0; }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }

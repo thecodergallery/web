@@ -102,7 +102,7 @@ const styles = `.cg-hs {
   gap: 10px;
   min-height: 44px;
   margin-top: 14px;
-  padding: 0 2px;
+  padding: 0 16px;
   border-bottom: 1px solid var(--hs-strong);
   color: var(--hs-fg);
   font-size: 15px;

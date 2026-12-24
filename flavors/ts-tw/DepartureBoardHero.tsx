@@ -162,7 +162,7 @@ const clock = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute:
 
 const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(--cg-fg, #f4f4f5);--dh-muted:var(--cg-muted, #a3a3ab);--dh-line:var(--cg-border, #2f2f35);--dh-tile:var(--cg-card, #232328);--dh-tile-text:var(--cg-paper, #f4f4f5)}
 [data-departure-hero][data-theme=light]{--dh-bg:var(--cg-bg, #f0f0ef);--dh-fg:var(--cg-fg, #101011);--dh-muted:var(--cg-muted, #57575c);--dh-line:var(--cg-border, #d2d2d1);--dh-tile:var(--cg-card, #232328);--dh-tile-text:#f0f0ef}
-[data-dh-board]{font-size:min(10.5rem,calc((100cqi - clamp(40px,12cqi,144px)) / (var(--dh-size) * 0.9)))}
+[data-dh-board]{font-size:min(10.5rem,calc((min(100cqi,1240px) - clamp(40px,10cqi,112px)) / (var(--dh-size) * 0.9)))}
 [data-dh-tile]::after{content:'';position:absolute;left:0;right:0;top:50%;z-index:3;height:2px;margin-top:-1px;background:var(--dh-bg)}
 [data-dh-leaf=top]{animation:departure-hero-fall calc(var(--dh-step) / 2) ease-in both}
 [data-dh-leaf=bottom]{transform:rotateX(90deg);animation:departure-hero-land calc(var(--dh-step) / 2) ease-out calc(var(--dh-step) / 2) both}
@@ -172,7 +172,7 @@ const STYLES = `[data-departure-hero]{--dh-bg:var(--cg-bg, #0b0b0c);--dh-fg:var(
 @keyframes departure-hero-land{from{transform:rotateX(90deg)}to{transform:rotateX(0deg)}}
 @keyframes departure-hero-pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){[data-dh-leaf]{display:none}[data-dh-dot]{animation:none}}
-[data-departure-hero][data-theme='light'] {--dh-tile-text: var(--dh-accent); border-block: 12px solid; border-image: var(--cg-decoration, repeating-linear-gradient(125deg,#161718 0 14px,transparent 14px 28px)) 12;}
+[data-departure-hero][data-theme='light'] {--dh-tile-text: var(--dh-accent); }
 [data-departure-hero] a {border-radius: 10px;}`;
 
 /**
@@ -286,7 +286,7 @@ export default function DepartureBoardHero({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dh-accent': `var(--cg-accent, ${accent})`, '--dh-h': height, '--dh-step': `${stepMs}ms`, '--dh-size': size } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div className="mx-auto w-full max-w-[1240px] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,8cqi,112px)]">
+      <div className="mx-auto w-full max-w-[1240px] px-[clamp(20px,5cqi,56px)] py-[clamp(56px,8cqi,112px)]">
         <div style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex items-center gap-3.5 text-[13px] text-[color:var(--dh-muted)]">
           <span>{board}</span>
           <i data-m="rail" className="h-px flex-1 bg-[var(--dh-line)]" aria-hidden="true" />

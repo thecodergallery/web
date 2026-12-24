@@ -1,7 +1,40 @@
-import { type CSSProperties, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+[data-mech='orbit-hero'][data-held] * {
+  animation-play-state: paused !important;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='orbit-hero'] {
   --m-a: var(--oh-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -121,6 +154,8 @@ const STYLES = `[data-orbit-hero]{--oh-bg:var(--cg-bg, #0b0b0c);--oh-fg:var(--cg
  * Zero dependencies.
  */
 export interface OrbitHeroProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small pill above the headline. */
   eyebrow?: string;
   title?: string;
@@ -148,6 +183,17 @@ export interface OrbitHeroProps {
 }
 
 const RINGS = [3, 4, Infinity]; // icons per ring, inner first
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 export default function OrbitHero({
   eyebrow = '120+ integrations',
@@ -178,7 +224,9 @@ export default function OrbitHero({
   height = '100svh', // min height of the section
   id,
   className = '',
+  showPause = true,
 }: OrbitHeroProps) {
+  const [held, setHeld] = useState(false);
   // split the icons over the three rings
   const rings: { label: string; icon?: string }[][] = [[], [], []];
   let r = 0;
@@ -190,11 +238,11 @@ export default function OrbitHero({
     'inline-flex h-[50px] items-center rounded-[10px] border px-6 text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--oh-fg))]';
 
   return (
-    <section id={id} data-mech="orbit-hero"
+    <section id={id} data-mech="orbit-hero" data-held={held || undefined}
       data-orbit-hero=""
       className={`relative flex min-h-[var(--oh-h,100svh)] items-center overflow-hidden bg-[var(--oh-bg)] text-[color:var(--oh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
+      style={{ position: 'relative', fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--oh-accent': `var(--cg-accent, ${accent})`, '--oh-h': height, '--oh-turn': `${Math.max(4, duration)}s` } as CSSProperties}
     >
       <style>{STYLES}</style>
       <div data-oh-stage className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -268,6 +316,8 @@ export default function OrbitHero({
           </div>
         )}
       </div>
+      {items.length > 0 && <p style={{ position: 'absolute', width: 1, height: 1, margin: 0, overflow: 'hidden', clipPath: 'inset(50%)' }}>{items.map((it) => (typeof it === 'string' ? it : it.label)).join(', ')}</p>}
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 16, zIndex: 2 }} />}
     <style>{mech}</style></section>
   );
 }

@@ -367,7 +367,7 @@ export default function BlogGrid({
                     {meta(p)}
                     <h3 style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }}
                       data-bl-card-title=""
-                      className="m-0 [font-size:20px] font-semibold leading-[1.25] tracking-[-0.02em] [background-image:var(--cg-decoration, linear-gradient(currentColor,currentColor))] [background-repeat:no-repeat] [background-position:0_100%] [background-size:0_1px] [transition:background-size_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
+                      className="m-0 [font-size:20px] font-semibold leading-[1.25] tracking-[-0.02em] [background-image:var(--cg-decoration,linear-gradient(currentColor,currentColor))] [background-repeat:no-repeat] [background-position:0_100%] [background-size:0_1px] [transition:background-size_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
                     >
                       {p.title}
                     </h3>

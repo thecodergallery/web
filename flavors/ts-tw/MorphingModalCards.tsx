@@ -230,7 +230,7 @@ export default function MorphingModalCards({
       <dialog
         ref={dialog}
         aria-labelledby={id}
-        className="fixed inset-0 m-auto w-[min(92vw,490px)] max-h-[90dvh] overflow-auto overscroll-contain origin-top-left border-0 p-0 bg-[#fffaf1] text-[#182332] text-left backdrop:bg-black/60 backdrop:[backdrop-filter:blur(var(--mm-blur))]"
+        className="fixed inset-0 m-auto w-[min(92vw,490px)] max-h-[90dvh] overflow-auto overscroll-contain origin-top-left border-0 p-0 bg-[color:var(--cg-card,#fffaf1)] text-[color:var(--cg-card-fg,var(--cg-fg,#182332))] text-left backdrop:bg-black/60 backdrop:[backdrop-filter:blur(var(--mm-blur))]"
         style={{ borderRadius: radius, '--mm-blur': blur + 'px' } as CSSProperties}
         onCancel={(e) => {
           e.preventDefault();
@@ -255,7 +255,7 @@ export default function MorphingModalCards({
               <span className="block font-semibold text-[13px] leading-[2] ">
                 {card.label}
               </span>
-              <h2 id={id} style={{ fontSize: 32, lineHeight: 1.1, margin: '6px 0 12px' }}>
+              <h2 id={id} style={{ fontFamily: 'var(--cg-font-display, inherit)', fontSize: 32, lineHeight: 1.1, margin: '6px 0 12px' }}>
                 {card.title}
               </h2>
               <div style={{ lineHeight: 1.6, fontSize: 16 }}>{card.description}</div>

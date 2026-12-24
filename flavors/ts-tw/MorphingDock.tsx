@@ -374,12 +374,12 @@ export default function MorphingDock({
     <div id={anchor} data-mech="morphing-dock" data-theme={theme}
       ref={root}
       className={
-        'box-border max-w-full bg-[#1d1d1f] text-[#fafafa] border border-white/15 rounded-[16px] shadow-none text-[15px] leading-normal text-left motion-safe:transition-[width] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:!transition-none ' +
+        'box-border max-w-full bg-[color:var(--cg-card,#1d1d1f)] text-[color:var(--cg-card-fg,var(--cg-fg,#fafafa))] [font-family:var(--cg-font-body,Geist_Variable,Geist,ui-sans-serif,system-ui,sans-serif)] border border-[color:var(--cg-border,rgb(255_255_255_/_0.15))] rounded-[16px] shadow-none text-[15px] leading-normal text-left motion-safe:transition-[width] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)] motion-reduce:!transition-none ' +
         className
       }
       style={{ ['--m-accent-prop' as string]: accent, 
         ...(light
-          ? ({ background: '#fff', color: '#1c2026', borderColor: '#d9dce1', colorScheme: 'light' } as const)
+          ? ({ background: 'var(--cg-card, #fff)', color: 'var(--cg-card-fg, var(--cg-fg, #1c2026))', borderColor: 'var(--cg-border, #d9dce1)', colorScheme: 'light' } as const)
           : {}),
         width: active?.width ?? (active ? 320 : tools.length * 56 + 10),
         transitionDuration: duration + 'ms',
@@ -404,7 +404,7 @@ export default function MorphingDock({
               overflow: 'hidden',
               borderRadius: 24,
               margin: 5,
-              background: light ? '#f4f5f7' : '#111113',
+              background: !items && index === 0 ? (light ? '#f4f5f7' : '#111113') : light ? 'var(--cg-bg, #f4f5f7)' : 'var(--cg-bg, #111113)',
               color: !items && index === 0 ? '#fff' : 'inherit',
             }}
           >
@@ -442,6 +442,8 @@ export default function MorphingDock({
               if (i === 2) mark(false);
               last.current = e.currentTarget;
               select(index === i ? -1 : i);
+              // Opened from the keyboard: go to the panel, which stands before the buttons.
+              if (e.detail === 0 && index !== i) requestAnimationFrame(() => content.current?.querySelector<HTMLElement>('textarea, input, a[href], button')?.focus());
             }}
           >
             {i === index ? glyph(5) : item.icon}

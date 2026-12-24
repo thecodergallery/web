@@ -275,7 +275,7 @@ export default function TerminalHero({
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--th-accent': `var(--cg-accent, ${accent})`, '--th-h': height } as CSSProperties}
     >
       <style>{STYLES}</style>
-      <div data-th-inner className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,6cqi,72px)] py-[clamp(56px,9cqi,120px)]">
+      <div data-th-inner className="mx-auto grid w-full max-w-[1240px] items-center gap-[clamp(44px,7cqi,80px)] px-[clamp(20px,5cqi,56px)] py-[clamp(56px,9cqi,120px)]">
         <div className="min-w-0">
           {eyebrow && (
             <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--th-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--th-muted)]">
@@ -305,14 +305,14 @@ export default function TerminalHero({
 
         <div className="relative pb-4 pr-4">
           <i aria-hidden="true" className="absolute inset-[16px_0_0_16px] rounded-[16px] bg-[var(--th-accent)]" />
-          <div data-m="slab" style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="relative overflow-hidden rounded-[16px] border border-[rgba(244, 244, 245,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#f4f4f5)]">
-            <div className="relative flex h-[46px] items-center border-b border-[rgba(244, 244, 245,0.08)] px-[18px]">
-              <span className="flex gap-2 [&>i]:h-[11px] [&>i]:w-[11px] [&>i]:rounded-full [&>i]:bg-[rgba(244, 244, 245,0.18)]" aria-hidden="true">
+          <div data-m="slab" style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} ref={termRef} className="relative overflow-hidden rounded-[16px] border border-[rgba(244,244,245,0.1)] bg-[var(--th-term)] text-left font-mono text-[clamp(12.5px,1.5cqi,14.5px)] text-[var(--cg-paper,#f4f4f5)]">
+            <div className="relative flex h-[46px] items-center border-b border-[rgba(244,244,245,0.08)] px-[18px]">
+              <span className="flex gap-2 [&>i]:h-[11px] [&>i]:w-[11px] [&>i]:rounded-full [&>i]:bg-[rgba(244,244,245,0.18)]" aria-hidden="true">
                 <i />
                 <i />
                 <i />
               </span>
-              <span className="absolute left-1/2 -translate-x-1/2 text-[13px] text-[rgba(244, 244, 245,0.45)]">{terminalTitle}</span>
+              <span className="absolute left-1/2 -translate-x-1/2 text-[13px] text-[rgba(244,244,245,0.45)]">{terminalTitle}</span>
               {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto', width: 28, height: 28, border: 0 }} />}
             </div>
             <pre className="sr-only">{lines.join('\n')}</pre>

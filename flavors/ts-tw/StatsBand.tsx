@@ -268,6 +268,8 @@ export interface Stat {
   suffix?: string;
   /** Digits after the decimal point. */
   decimals?: number;
+  /** Set to false for years and other numbers without thousands separators. */
+  grouping?: boolean;
   /** How much of the tick bar lights up, 0 to 1. */
   fill?: number;
 }
@@ -307,7 +309,7 @@ export interface StatsBandProps {
 
 const ease = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const format = (s: Stat, v: number) =>
-  `${s.prefix ?? ''}${v.toLocaleString('en-US', { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
+  `${s.prefix ?? ''}${v.toLocaleString('en-US', { useGrouping: s.grouping ?? true, minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 })}${s.suffix ?? ''}`;
 
 export default function StatsBand({
   eyebrow = 'By the numbers',

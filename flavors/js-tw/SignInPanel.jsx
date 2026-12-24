@@ -1,7 +1,45 @@
 import { useRef, useEffect, useId, useState } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Fields show the same ring as the buttons. */
+[data-mech='sign-in-panel'] input:focus-visible {
+  outline: 2px solid var(--cg-focus, var(--si-fg));
+  outline-offset: 2px;
+}
+[data-mech='sign-in-panel'][data-held] aside * {
+  animation-play-state: paused !important;
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='sign-in-panel'] {
   --m-a: var(--si-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -217,6 +255,23 @@ function ProviderIcon({ name }) {
   );
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function SignInPanel({
   brand = 'Northwind',
@@ -251,12 +306,20 @@ export default function SignInPanel({
   accent = '#FF5A1F',
   id: anchor,
   className = '',
+  showPause = true,
 }) {
   const id = useId();
   const [mode, setMode] = useState(initialMode);
   const [values, setValues] = useState({ name: '', email: '', password: '' });
   const [show, setShow] = useState(false);
   const [error, setError] = useState('');
+  const [field, setField] = useState('');
+  const wrong = (name, text) => {
+    setField(name);
+    setError(text);
+  };
+  // Ties the message to the field it is about.
+  const bad = (name) => (error && field === name ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {});
   const [status, setStatus] = useState('idle');
   // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
   const boxRef = useRef(null);
@@ -266,6 +329,7 @@ export default function SignInPanel({
       doneRef.current?.focus({ preventScroll: true });
   }, [status]);
   const [q, setQ] = useState(0);
+  const [held, setHeld] = useState(false);
 
   const [previous, remember] = useState(initialMode);
   if (previous !== initialMode) {
@@ -274,16 +338,18 @@ export default function SignInPanel({
   }
 
   useEffect(() => {
-    if (quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (held || quotes.length < 2 || !interval || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => setQ((n) => (n + 1) % quotes.length), interval * 1000);
     return () => clearInterval(t);
-  }, [quotes.length, interval]);
+  }, [held, quotes.length, interval]);
 
   const set = (k) => (e) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
     setError('');
+    setField('');
   };
   const switchTo = (m) => {
+    if (status === 'sending') return; // the answer belongs to the form that was sent
     setMode(m);
     setError('');
     setStatus('idle');
@@ -292,9 +358,9 @@ export default function SignInPanel({
   const submit = async (e) => {
     e.preventDefault();
     if (status === 'sending') return;
-    if (mode === 'signup' && !values.name.trim()) return setError('Please add your name.');
-    if (!emailOk(values.email)) return setError('That email address doesn’t look right.');
-    if (values.password.length < 8) return setError('Passwords are at least 8 characters.');
+    if (mode === 'signup' && !values.name.trim()) return wrong('name', 'Please add your name.');
+    if (!emailOk(values.email)) return wrong('email', 'That email address doesn’t look right.');
+    if (values.password.length < 8) return wrong('password', 'Passwords are at least 8 characters.');
     setStatus('sending');
     try {
       if (onSubmit) await onSubmit({ mode, ...values, email: values.email.trim() });
@@ -313,6 +379,7 @@ export default function SignInPanel({
       ref={boxRef}
       id={anchor}
       data-mech="sign-in-panel"
+      data-held={held || undefined}
       data-sign-in-panel=""
       className={`[container-type:inline-size] bg-[var(--si-bg)] text-[color:var(--si-fg)] ${className}`}
       data-theme={theme}
@@ -383,6 +450,13 @@ export default function SignInPanel({
                 ))}
               </div>
             )}
+            {showPause && quotes.length > 1 && (
+              <PauseButton
+                held={held}
+                onToggle={() => setHeld((h) => !h)}
+                style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }}
+              />
+            )}
           </aside>
 
           <div className="flex flex-col justify-center gap-[22px] p-[clamp(24px,5cqi,56px)]">
@@ -425,10 +499,12 @@ export default function SignInPanel({
                   }}
                   type="button"
                   data-si-text-button=""
-                  className="p-0 border-0 bg-transparent text-[color:var(--si-accent)] cursor-pointer"
+                  className="p-0 border-0 bg-transparent text-[color:var(--si-fg)] underline underline-offset-4 cursor-pointer"
                   onClick={() => {
                     switchTo(mode);
-                    requestAnimationFrame(() => boxRef.current?.querySelector('form input')?.focus());
+                    requestAnimationFrame(() =>
+                      boxRef.current?.querySelector('form input:not([tabindex="-1"])')?.focus(),
+                    );
                   }}
                 >
                   Back to the form
@@ -542,6 +618,7 @@ export default function SignInPanel({
                           placeholder="Ada Lovelace"
                           value={values.name}
                           onChange={set('name')}
+                          {...bad('name')}
                           tabIndex={mode === 'signup' ? 0 : -1}
                         />
                       </label>
@@ -561,6 +638,7 @@ export default function SignInPanel({
                       placeholder="you@company.com"
                       value={values.email}
                       onChange={set('email')}
+                      {...bad('email')}
                     />
                   </label>
                   <label className="flex flex-col gap-[8px]">
@@ -586,6 +664,8 @@ export default function SignInPanel({
                         placeholder={mode === 'signin' ? 'Your password' : 'At least 8 characters'}
                         value={values.password}
                         onChange={set('password')}
+                        aria-label="Password"
+                        {...bad('password')}
                       />
                       <button
                         style={{

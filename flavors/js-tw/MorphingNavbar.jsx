@@ -216,6 +216,37 @@ export default function MorphingNavbar({
   };
   const panel = menu >= 0 ? links[menu] : undefined;
 
+  // The open dropdown follows its button in the keyboard order, and closes when you move past it.
+  const onMenuKey = (e) => {
+    const box = rootRef.current?.querySelector('[data-mn-panel]');
+    const here = document.activeElement;
+    if (!box || !(here instanceof HTMLElement)) return;
+    const items = Array.from(box.querySelectorAll('a'));
+    const i = items.indexOf(here);
+    const trigger = e.currentTarget.querySelector('ul button[aria-expanded="true"]');
+    const focus = (el) => {
+      if (!el) return;
+      e.preventDefault();
+      el.focus();
+    };
+    if (here === trigger && (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey))) focus(items[0]);
+    else if (e.key === 'ArrowDown' && here.matches('ul button[aria-expanded="false"]')) {
+      e.preventDefault();
+      here.click();
+      requestAnimationFrame(() => box.querySelector('a')?.focus());
+    } else if (i >= 0) {
+      if (e.key === 'ArrowDown') focus(items[(i + 1) % items.length]);
+      else if (e.key === 'ArrowUp') focus(items[(i - 1 + items.length) % items.length]);
+      else if (e.key === 'Tab' && e.shiftKey && i === 0) focus(trigger);
+      else if (e.key === 'Tab' && !e.shiftKey && i === items.length - 1) {
+        const stops = Array.from(e.currentTarget.querySelectorAll('nav a, nav button')).filter((el) => el.offsetParent);
+        const next = trigger ? stops[stops.indexOf(trigger) + 1] : undefined;
+        focus(next);
+        setMenu(-1);
+      }
+    }
+  };
+
   return (
     <header
       id={id}
@@ -237,6 +268,13 @@ export default function MorphingNavbar({
         data-mn-frame
         className="relative mx-auto w-full max-w-full"
         onPointerLeave={(e) => e.pointerType !== 'touch' && release()}
+        onKeyDown={onMenuKey}
+        onBlur={(e) => {
+          if (e.relatedTarget instanceof Node && !rootRef.current?.contains(e.relatedTarget)) {
+            setMenu(-1);
+            setMobile(false);
+          }
+        }}
       >
         <nav
           style={transparentAtTop && !scrolled ? { background: 'transparent', borderColor: 'transparent' } : undefined}
@@ -356,6 +394,7 @@ export default function MorphingNavbar({
           data-mn-panel
           className="absolute left-[clamp(0px,2cqi,24px)] right-[clamp(0px,2cqi,24px)] top-[calc(100%+8px)]"
           data-show={(panel?.items && true) || undefined}
+          onClick={(e) => e.target.closest('a') && setMenu(-1)}
           onPointerEnter={() => clearTimeout(closeTimer.current)}
         >
           {panel?.items && (
@@ -405,7 +444,7 @@ export default function MorphingNavbar({
                 >
                   <b>{panel.featured.title}</b>
                   {panel.featured.text && (
-                    <small className="text-[13px] leading-[1.4] text-[rgba(16,16,17,.7)]">{panel.featured.text}</small>
+                    <small className="text-[13px] leading-[1.4] text-inherit">{panel.featured.text}</small>
                   )}
                   <span
                     className="mt-2 text-lg transition-transform duration-[250ms] group-hover:translate-x-1"
@@ -460,6 +499,11 @@ export default function MorphingNavbar({
               )}
             </div>
           ))}
+          {signInLabel && (
+            <a href={signInHref} onClick={() => setMobile(false)}>
+              {signInLabel}
+            </a>
+          )}
           {ctaLabel && showCtaOnMobile !== false && (
             <a
               className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-[10px] px-[18px] text-[15px] font-medium no-underline transition-colors duration-200 hover:text-[var(--cg-ink,#101011)] bg-[var(--mn-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--mn-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--mn-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--mn-accent),#000_48%)] active:[translate:0_3px]"

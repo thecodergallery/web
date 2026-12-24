@@ -42,6 +42,7 @@ export default function FollowCursor({
     if (!wrap || !ring || !dot || !label) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = { x: 0, y: 0 };
+    const last = { x: 0, y: 0 };
     const pos = { x: 0, y: 0, s: 1 };
     let scale = 1;
     let raf = 0;
@@ -66,6 +67,13 @@ export default function FollowCursor({
 
     const onMove = (e) => {
       if (e.pointerType !== 'mouse') return;
+      // An open dialog sits above everything, the ring included: give the normal pointer back there.
+      if (e.target instanceof Element && e.target.closest('dialog[open]')) {
+        wrap.removeAttribute('data-active');
+        return;
+      }
+      last.x = e.clientX;
+      last.y = e.clientY;
       const r = wrap.getBoundingClientRect();
       target.x = e.clientX - r.left;
       target.y = e.clientY - r.top;
@@ -84,6 +92,16 @@ export default function FollowCursor({
       scale = hit ? (text ? opts.current.hoverScale * 1.6 : opts.current.hoverScale) : 1;
       kick();
     };
+    // The page moves under a pointer that stands still, so the ring has to move back to it.
+    const onScroll = () => {
+      if (!wrap.hasAttribute('data-active')) return;
+      const r = wrap.getBoundingClientRect();
+      pos.x += last.x - r.left - target.x;
+      pos.y += last.y - r.top - target.y;
+      target.x = last.x - r.left;
+      target.y = last.y - r.top;
+      render();
+    };
     const onLeave = () => wrap.removeAttribute('data-active');
     const onDown = () => {
       scale *= 0.8;
@@ -94,12 +112,14 @@ export default function FollowCursor({
       kick();
     };
 
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
     wrap.addEventListener('pointermove', onMove);
     wrap.addEventListener('pointerleave', onLeave);
     wrap.addEventListener('pointerdown', onDown);
     wrap.addEventListener('pointerup', onUp);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll, { capture: true });
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
       wrap.removeEventListener('pointerdown', onDown);

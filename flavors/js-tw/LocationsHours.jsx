@@ -389,6 +389,9 @@ export default function LocationsHours({
                   event.preventDefault();
                   setSel(next);
                   event.currentTarget.querySelectorAll('button')[next]?.focus();
+                  event.currentTarget
+                    .querySelectorAll('button')
+                    [next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
                 }}
               >
                 {locations.map((l, i) => (
@@ -406,7 +409,10 @@ export default function LocationsHours({
                     data-lh-tab=""
                     className="flex flex-col items-start gap-[2px] flex-none p-[10px_16px] [border:1px_solid_var(--lh-line)] rounded-[16px] bg-transparent text-inherit [font:inherit] text-left cursor-pointer [transition:background-color_0.2s,border-color_0.2s,color_0.2s]"
                     aria-selected={i === sel}
-                    onClick={() => setSel(i)}
+                    onClick={(e) => {
+                      setSel(i);
+                      e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    }}
                   >
                     <span className="[font-size:15px] font-semibold whitespace-nowrap">{l.name}</span>
                     {l.area && <span className="[font-size:13px] opacity-[0.65] whitespace-nowrap">{l.area}</span>}

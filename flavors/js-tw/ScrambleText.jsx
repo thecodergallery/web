@@ -88,7 +88,31 @@ export default function ScrambleText({
       >
         {text}
       </span>
-      <span aria-hidden="true">{reduced ? text : out}</span>
+      <span aria-hidden="true">
+        {reduced || out === text
+          ? text
+          : // The real letters keep their place while others are shown over them, so the text never changes size.
+            Array.from(out).map((shown, i) => {
+              const real = Array.from(text)[i] ?? '';
+              if (shown === real) return <span key={i}>{real}</span>;
+              return (
+                <span key={i} style={{ position: 'relative' }}>
+                  <span style={{ visibility: 'hidden' }}>{real}</span>
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: '50%',
+                      lineHeight: 'normal',
+                      transform: 'translateX(-50%)',
+                    }}
+                  >
+                    {shown}
+                  </span>
+                </span>
+              );
+            })}
+      </span>
     </Tag>
   );
 }

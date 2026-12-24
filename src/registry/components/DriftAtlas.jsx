@@ -1,6 +1,5 @@
 import { useCallback, useState, useEffect, useRef } from 'react';
 import './DriftAtlas.css';
-
 const collection = [
   {
     title: 'Open road',
@@ -156,9 +155,21 @@ export default function DriftAtlas({
     el.addEventListener('wheel', wheel, { passive: false });
     return () => el.removeEventListener('wheel', wheel);
   }, [speed, step]);
+  // The keyboard goes along with the prints: a print that turned away must not keep the focus.
+  useEffect(() => {
+    const at = document.activeElement;
+    if (
+      at instanceof HTMLElement &&
+      at.closest('.scene') &&
+      root.current?.contains(at) &&
+      at.getAttribute('aria-current') === 'false'
+    )
+      root.current.querySelector('.scene [aria-current="true"]')?.focus({ preventScroll: true });
+  }, [active]);
   if (!count) return null;
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="drift-atlas"
       ref={root}
       className={'drift-atlas ' + className}
@@ -177,7 +188,6 @@ export default function DriftAtlas({
           e.preventDefault();
           step(e.key === 'ArrowRight' ? 1 : -1);
         }
-        if (e.key === 'Escape') root.current?.blur();
       }}
       onPointerMove={(e) => {
         if (e.pointerType === 'mouse') hold(!!e.target.closest('.scene'));

@@ -29,7 +29,7 @@ const styles = `/* Piston Bars: CoderGallery Mechanical. A bar chart of pistons 
   width: 100%;
   box-sizing: border-box;
   /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
-  --m-wide: calc((100% - 100vw + 40px) * 999);
+  --m-wide: calc((100% - 100vw + 20px) * 999);
   padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
     var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
@@ -292,13 +292,12 @@ const styles = `/* Piston Bars: CoderGallery Mechanical. A bar chart of pistons 
   }
   & .pi-label {
     display: block;
-    height: 30px;
-    overflow: hidden;
+    min-height: 30px;
     padding-top: 9px;
     color: var(--m-muted);
-    font: 500 clamp(11px, 1.9cqi, 14px) / 1.4 var(--m-mono);
+    font: 500 clamp(11px, 1.9cqi, 14px) / 1.25 var(--m-mono);
     text-align: center;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   & [data-picked] .pi-label {
     color: var(--m-fg);
@@ -489,7 +488,7 @@ export default function PistonBars({
               </p>
             )}
           </div>
-          <button type="button" data-m="key action" disabled={at === best} onClick={() => pick(best)}>
+          <button type="button" data-m="key action" aria-disabled={at === best || undefined} onClick={() => pick(best)}>
             {at === best ? 'This is the best' : 'Go to the best'}
           </button>
         </div>

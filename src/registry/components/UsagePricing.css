@@ -221,7 +221,6 @@
 }
 .cg-upr__scale {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 12px;
   color: var(--upr-muted);
@@ -708,4 +707,25 @@
     animation: none !important;
     transition: none !important;
   }
+}
+.cg-upr__plan-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--upr-fg);
+  font: 600 14px/1.3 var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cg-upr__plan-link:focus-visible {
+  outline: 2px solid var(--upr-focus);
+  outline-offset: 2px;
+}
+.cg-upr__scale > :last-child {
+  text-align: right;
 }

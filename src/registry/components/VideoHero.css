@@ -145,7 +145,7 @@
   justify-content: flex-end;
   gap: clamp(36px, 6cqi, 72px);
   width: 100%;
-  max-width: 1320px;
+  max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
   padding: clamp(110px, 14cqi, 160px) clamp(20px, 5cqi, 56px) clamp(24px, 4cqi, 44px);
 }
@@ -414,12 +414,18 @@
 }
 
 .video-hero__player {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 5;
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
   display: grid;
   place-items: center;
-  padding: clamp(16px, 5cqi, 64px);
+  padding: clamp(16px, 5vw, 64px);
   background: rgba(8, 8, 7, 0.86);
   backdrop-filter: blur(14px);
   animation: vh-fade 0.35s both;
@@ -459,8 +465,8 @@
 }
 
 @container (max-width: 520px) {
-  .video-hero__stat:nth-child(n + 3) {
-    display: none;
+  .video-hero__stats {
+    gap: 14px 24px;
   }
 }
 

@@ -151,7 +151,7 @@ function NewPage() {
       </div>
       <div data-ba-new-hero="" className="flex flex-1 flex-col gap-[6cqi] p-[4cqi_5cqi_6cqi]">
         <div data-ba-new-copy="" className="flex flex-col items-start gap-[3cqi]">
-          <span data-ba-new-chip="" className="p-[1.2cqi_2.6cqi] [border:1px_solid_rgba(244, 244, 245,0.2)] rounded-[10px] [font-size:2.6cqi]">
+          <span data-ba-new-chip="" className="p-[1.2cqi_2.6cqi] [border:1px_solid_rgba(244,244,245,0.2)] rounded-[10px] [font-size:2.6cqi]">
             4.9 ★ from 320 reviews
           </span>
           <strong>Dentistry that feels calm.</strong>
@@ -185,6 +185,7 @@ export default function BeforeAfterSlider({
 }: BeforeAfterSliderProps) {
   const frame = useRef<HTMLDivElement>(null);
   const touched = useRef(false);
+  const finger = useRef<{ x: number; y: number } | null>(null);
   const [pos, setPos] = useState(clamp(start));
   const [dragging, setDragging] = useState(false);
 
@@ -233,14 +234,28 @@ export default function BeforeAfterSlider({
   };
   const down = (e: PointerEvent<HTMLDivElement>) => {
     touched.current = true;
+    // A finger may be about to scroll the page: wait until it moves sideways, or taps.
+    if (e.pointerType === 'touch') {
+      finger.current = { x: e.clientX, y: e.clientY };
+      return;
+    }
     setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     moveTo(e.clientX);
   };
   const move = (e: PointerEvent<HTMLDivElement>) => {
-    if (dragging) moveTo(e.clientX);
+    if (finger.current !== null && Math.abs(e.clientX - finger.current.x) > 6) {
+      finger.current = null;
+      setDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+      moveTo(e.clientX);
+    } else if (dragging) moveTo(e.clientX);
   };
-  const up = () => setDragging(false);
+  const up = (e: PointerEvent<HTMLDivElement>) => {
+    if (finger.current && e.type === 'pointerup' && Math.abs(e.clientY - finger.current.y) < 6) moveTo(e.clientX);
+    finger.current = null;
+    setDragging(false);
+  };
   const key = (e: KeyboardEvent<HTMLButtonElement>) => {
     const steps: Record<string, number> = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20 };
     let next: number | null = null;

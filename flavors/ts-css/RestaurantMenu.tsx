@@ -143,6 +143,7 @@ export default function RestaurantMenu({
     const next = (tab + (e.key === 'ArrowRight' ? 1 : -1) + categories.length) % categories.length;
     setTab(next);
     tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
+    tabsRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 
   return (

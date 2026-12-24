@@ -1,13 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from 'react';
 import './AgencyTemplate.css';
 
 /**
@@ -375,6 +366,62 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   email = '',
@@ -411,9 +458,11 @@ export default function AgencyTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -424,6 +473,7 @@ export default function AgencyTemplate({
   const magnet = useRef<HTMLAnchorElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [service, setService] = useState(0);
   const [quote, setQuote] = useState(0);
   const [kinds, setKinds] = useState<string[]>([]);
@@ -434,12 +484,6 @@ export default function AgencyTemplate({
   useReveal(root);
   useScrollProgress(root, scrollContainer, setScrolled);
 
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   const follow = (e: PointerEvent<HTMLDivElement>) => {
     const el = work.current;
@@ -515,7 +559,7 @@ export default function AgencyTemplate({
         <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
           className="agency-template__menu-btn"
           type="button"
-          aria-expanded={menu}
+          data-menu-button="" aria-expanded={menu}
           aria-controls="agency-template-menu"
           onClick={() => setMenu((m) => !m)}
         >

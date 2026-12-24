@@ -7,18 +7,20 @@ import './ElasticLetters.css';
  * Inherits your font, size and colour. Respects reduced motion.
  * Zero dependencies.
  */
+
+/** @param {Record<string, any>} props */
 export default function ElasticLetters({
   text = 'Push the letters around',
   as: Tag = 'h2',
-  radius = 110, // cursor reach in px
-  strength = 36, // how far letters get pushed, in px
-  stiffness = 0.12, // spring pull, 0–1
-  damping = 0.8, // 0–1, lower wobbles longer
+  radius = 110,
+  strength = 36,
+  stiffness = 0.12,
+  damping = 0.8,
   className = '',
 }) {
   const wrapRef = useRef(null);
   const letters = useRef([]);
-  const opts = useRef({});
+  const opts = useRef({ radius, strength, stiffness, damping });
   useEffect(() => {
     opts.current = { radius, strength, stiffness, damping };
   });
@@ -26,7 +28,7 @@ export default function ElasticLetters({
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const els = letters.current.filter(Boolean);
+    const els = letters.current.filter((el) => el !== null);
     const s = els.map(() => ({ cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0 }));
     const mouse = { x: -9999, y: -9999, on: false };
     let raf = 0;
@@ -82,10 +84,14 @@ export default function ElasticLetters({
     const onMove = (e) => {
       const r = wrap.getBoundingClientRect();
       const reach = opts.current.radius;
-      const inside = e.clientX > r.left - reach && e.clientX < r.right + reach && e.clientY > r.top - reach && e.clientY < r.bottom + reach;
+      const inside =
+        e.clientX > r.left - reach &&
+        e.clientX < r.right + reach &&
+        e.clientY > r.top - reach &&
+        e.clientY < r.bottom + reach;
       if (!inside && !mouse.on) return;
-      mouse.x = (e.clientX - r.left) * wrap.offsetWidth / (r.width || 1);
-      mouse.y = (e.clientY - r.top) * wrap.offsetHeight / (r.height || 1);
+      mouse.x = ((e.clientX - r.left) * wrap.offsetWidth) / (r.width || 1);
+      mouse.y = ((e.clientY - r.top) * wrap.offsetHeight) / (r.height || 1);
       mouse.on = inside;
       start();
     };
@@ -119,16 +125,46 @@ export default function ElasticLetters({
   const words = text.split(' ');
 
   return (
-    <Tag ref={wrapRef} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`elastic-letters ${className}`} aria-label={text}>
+    <Tag
+      ref={wrapRef}
+      style={{
+        fontFamily:
+          'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+        color: 'var(--cg-fg, revert-layer)',
+      }}
+      className={`elastic-letters ${className}`}
+    >
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
       {words.map((word, wi) => (
         <span key={wi} aria-hidden="true">
-          <span style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))' }} className="elastic-letters__word">
+          <span
+            style={{
+              fontFamily:
+                'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
+            }}
+            className="elastic-letters__word"
+          >
             {Array.from(word).map((ch) => {
               const i = k++;
               return (
-                <span key={i} ref={(el) => {
+                <span
+                  key={i}
+                  ref={(el) => {
                     letters.current[i] = el;
-                  }} className="elastic-letters__char">
+                  }}
+                  className="elastic-letters__char"
+                >
                   {ch}
                 </span>
               );

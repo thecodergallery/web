@@ -38,6 +38,7 @@ export default function SpotlightCard({
     <div id={id} data-mech="spotlight-card"
       ref={ref}
       onPointerMove={handleMove}
+      onPointerDown={handleMove}
       className={`spotlight-card ${className}`}
       {...rest}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', ...style, '--spot-color': spotlightColor ?? 'color-mix(in srgb, var(--cg-accent, #ff5a1f) 22%, transparent)', '--spot-size': `${size}px` } as CSSProperties}

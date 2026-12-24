@@ -248,7 +248,7 @@ export default function HowItWorksSteps({
               </div>
               <div data-m="slab"
                 data-hw-card=""
-                className="flex flex-col gap-[10px] p-[22px] [border:1px_solid_var(--hw-line)] rounded-[16px] bg-[var(--hw-card)] opacity-[0.55] [transform:translateY(10px)] [transition:opacity_0.5s,transform_0.5s_cubic-bezier(0.2,0.8,0.2,1),border-color_0.5s]"
+                className="flex flex-col gap-[10px] p-[22px] [border:1px_solid_var(--hw-line)] rounded-[16px] bg-[var(--hw-card)] opacity-[0.85] [transform:translateY(10px)] [transition:opacity_0.5s,transform_0.5s_cubic-bezier(0.2,0.8,0.2,1),border-color_0.5s]"
               >
                 <div className="flex items-center justify-between gap-[12px] min-h-[28px]">
                   {s.icon && ICONS[s.icon] && (

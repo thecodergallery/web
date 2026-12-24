@@ -78,7 +78,21 @@ export default function ScrambleText({
   return (
     <Tag ref={ref} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`inline-block whitespace-pre-wrap tabular-nums ${className}`} onMouseEnter={trigger !== 'view' ? play : undefined}>
       <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{text}</span>
-      <span aria-hidden="true">{reduced ? text : out}</span>
+      <span aria-hidden="true">
+        {reduced || out === text
+          ? text
+          : // The real letters keep their place while others are shown over them, so the text never changes size.
+            Array.from(out).map((shown, i) => {
+              const real = Array.from(text)[i] ?? '';
+              if (shown === real) return <span key={i}>{real}</span>;
+              return (
+                <span key={i} style={{ position: 'relative' }}>
+                  <span style={{ visibility: 'hidden' }}>{real}</span>
+                  <span style={{ position: 'absolute', top: 0, left: '50%', lineHeight: 'normal', transform: 'translateX(-50%)' }}>{shown}</span>
+                </span>
+              );
+            })}
+      </span>
     </Tag>
   );
 }

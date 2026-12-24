@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type FormEvent, type PointerEvent } from 'react';
+import { useState, useRef, type CSSProperties, type FormEvent, type PointerEvent } from 'react';
 import './NotFoundPage.css';
 
 export interface PageLink {
@@ -14,6 +14,8 @@ export interface PageLink {
  * dependencies.
  */
 export interface NotFoundPageProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** The big number. Use 404, 410 or any code whose middle digit is 0. */
   code?: string;
   title?: string;
@@ -45,6 +47,17 @@ export interface NotFoundPageProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function NotFoundPage({
   code = '404',
   title = 'This page took a wrong turn.',
@@ -70,7 +83,9 @@ export default function NotFoundPage({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: NotFoundPageProps) {
+  const [held, setHeld] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const [a, , b] = code.split('');
 
@@ -94,7 +109,7 @@ export default function NotFoundPage({
   };
 
   return (
-    <section id={id} data-mech="not-found-page"
+    <section id={id} data-mech="not-found-page" data-held={held || undefined}
       ref={rootRef}
       className={`not-found-page ${className}`}
       data-theme={theme}
@@ -166,6 +181,7 @@ export default function NotFoundPage({
           </nav>
         )}
       </div>
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }} />}
     </section>
   );
 }

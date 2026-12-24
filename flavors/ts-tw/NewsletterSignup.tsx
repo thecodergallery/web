@@ -1,7 +1,19 @@
 import { useEffect, useRef, useId, useState, type CSSProperties, type FormEvent } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `@container (max-width: 420px) {
+  [data-nl-field] {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  [data-nl-field] > input {
+    flex: none !important;
+  }
+  [data-nl-field] > button {
+    justify-content: center;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='newsletter-signup'] {
   --m-a: var(--nl-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));

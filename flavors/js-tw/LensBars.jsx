@@ -154,7 +154,13 @@ export default function LensBars({
   className = '',
 }) {
   const light = theme === 'light';
-  const surface = light ? { background: '#fff', color: '#181a1e', borderColor: '#dfe1e5' } : undefined;
+  const surface = light
+    ? {
+        background: 'var(--cg-card, #fff)',
+        color: 'var(--cg-card-fg, var(--cg-fg, #181a1e))',
+        borderColor: 'var(--cg-border, #dfe1e5)',
+      }
+    : undefined;
   const muted = light ? '#565c66' : '#b9b9b9';
   const canvas = useRef(null);
   const [selected, set] = useState(null);
@@ -181,6 +187,7 @@ export default function LensBars({
     let frame = 0;
     const goal = current === null ? 0 : Math.max(0, strength - 1);
     if (current !== null) state.center = (current + 0.5) / count;
+    const ink = getComputedStyle(el).getPropertyValue('--cg-accent').trim() || accent;
     const draw = () => {
       const w = el.clientWidth,
         h = el.clientHeight,
@@ -208,7 +215,7 @@ export default function LensBars({
           end = project((i + 1) / count),
           width = end - x;
         const size = ((data[i] ?? 0) / max) * (h - 6);
-        ctx.fillStyle = i === current ? (light ? '#163577' : '#c6d9ff') : accent;
+        ctx.fillStyle = i === current ? (light ? '#163577' : '#c6d9ff') : ink;
         ctx.globalAlpha =
           current === null
             ? light

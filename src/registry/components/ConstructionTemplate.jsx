@@ -763,6 +763,81 @@ function readForm(form) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root, open, close) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll('a[href], button:not(:disabled), input')].filter(
+        (el) => el.getClientRects().length,
+      );
+      const at = stops.indexOf(document.activeElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 /** @param {Record<string, any>} props */
 export default function ConstructionTemplate({
   brand = 'Halvard Build',
@@ -777,6 +852,7 @@ export default function ConstructionTemplate({
 }) {
   const handle = brand.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'brand';
   const EMAIL = email || `build@${handle}.example`;
+  const [held, setHeld] = useState(false);
   const root = useRef(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -800,9 +876,12 @@ export default function ConstructionTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight)
+        answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -812,6 +891,7 @@ export default function ConstructionTemplate({
   const elevation = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   // How far down the screen the navbar sits when the menu opens, so the menu ends at the bottom of the screen.
   const [menuTop, setMenuTop] = useState(0);
   const [service, setService] = useState(0);
@@ -844,15 +924,15 @@ export default function ConstructionTemplate({
 
   // Client words turn over every 8 seconds.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setTimeout(() => setQuote((q) => (q + 1) % QUOTES.length), 8000);
     return () => window.clearTimeout(id);
-  }, [quote]);
+  }, [quote, held]);
 
   const style = {
     '--cg-decoration': decoration === 'none' ? 'none' : undefined,
     '--ct-accent': `var(--cg-accent, ${accent})`,
-    '--ct-on-accent': inkOn(accent),
+    '--ct-on-accent': `var(--cg-on-accent, ${inkOn(accent)})`,
   };
   const projects = PROJECTS.filter((p) => kind === 'All' || p.kind === kind);
   const phase = Math.min(PHASES.length - 1, Math.floor(rise.progress * PHASES.length));
@@ -951,6 +1031,7 @@ export default function ConstructionTemplate({
           <button
             type="button"
             className="ct-nav__toggle"
+            data-menu-button=""
             aria-expanded={menu}
             aria-controls="ct-menu"
             onClick={(e) => {
@@ -1418,12 +1499,14 @@ export default function ConstructionTemplate({
                 type="button"
                 aria-pressed={quote === i}
                 aria-label={`Show what ${q.name} said`}
+                onFocus={(e) => e.currentTarget.matches(':focus-visible') && setHeld(true)}
                 onClick={() => setQuote(i)}
               >
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 <i />
               </button>
             ))}
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12 }} />
           </div>
         </section>
 
@@ -1497,6 +1580,19 @@ export default function ConstructionTemplate({
                   min={0}
                   max={1000}
                   value={Math.round(sliderFromArea(area) * 1000)}
+                  aria-valuetext={`${area.toLocaleString('en-US')} square feet`}
+                  onKeyDown={(e) => {
+                    const by =
+                      e.key === 'ArrowRight' || e.key === 'ArrowUp'
+                        ? 1
+                        : e.key === 'ArrowLeft' || e.key === 'ArrowDown'
+                          ? -1
+                          : 0;
+                    if (!by) return;
+                    e.preventDefault();
+                    const step = area < 1000 ? 50 : area < 5000 ? 100 : 500;
+                    setArea(Math.min(AREA_MAX, Math.max(AREA_MIN, area + by * step)));
+                  }}
                   onChange={(e) => setArea(areaFromSlider(Number(e.target.value) / 1000))}
                   style={{ '--ct-fill': `${sliderFromArea(area) * 100}%` }}
                 />

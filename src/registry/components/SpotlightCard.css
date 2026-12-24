@@ -7,7 +7,7 @@
   border-radius: 16px;
   padding: 28px;
   background: var(--cg-card, #232328);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--cg-border, rgba(255, 255, 255, 0.08));
 }
 
 /* soft glow */

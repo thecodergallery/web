@@ -1,13 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import './LocalBusinessTemplate.css';
 
 /**
@@ -578,6 +569,86 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
+/** Arrow keys, Home and End move between the tabs of a tab list. */
+function tabKeys(e: ReactKeyboardEvent<HTMLElement>) {
+  const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
+  const at = tabs.indexOf(document.activeElement as HTMLElement);
+  const steps: Record<string, number> = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: tabs.length - 1 };
+  const to = steps[e.key];
+  if (at < 0 || to === undefined) return;
+  e.preventDefault();
+  const next = tabs[(to + tabs.length) % tabs.length];
+  next?.focus();
+  next?.click();
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function LocalBusinessTemplate({
   brand = 'Olive & Ash',
   theme = 'dark',
@@ -588,6 +659,7 @@ export default function LocalBusinessTemplate({
   onSubmit,
   className = '',
 }: LocalBusinessTemplateProps) {
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -611,9 +683,11 @@ export default function LocalBusinessTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -622,6 +696,7 @@ export default function LocalBusinessTemplate({
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  useMenuTrap(root, menuOpen, () => setMenuOpen(false));
   const [tab, setTab] = useState(Object.keys(MENU)[0]);
   const [dish, setDish] = useState(0);
   const [review, setReview] = useState(0);
@@ -635,17 +710,12 @@ export default function LocalBusinessTemplate({
   useReveal(root);
   useScrollFx(root, scrollContainer, setScrolled);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menuOpen]);
 
   useEffect(() => {
+    if (held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setTimeout(() => setReview((i) => (i + 1) % REVIEWS.length), 7000);
     return () => window.clearTimeout(id);
-  }, [review]);
+  }, [review, held]);
 
   const status = openState(now);
   const today = now ? now.getDay() : -1;
@@ -725,7 +795,7 @@ export default function LocalBusinessTemplate({
       ref={root}
       className={`local-business-template ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': inkOn(accent) } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lb-accent': `var(--cg-accent, ${accent})`, '--lb-on-accent': `var(--cg-on-accent, ${inkOn(accent)})` } as CSSProperties}
     >
       <div className="lb-topbar">
         <span className="lb-status" data-open={status.open ? 'true' : 'false'}>
@@ -759,7 +829,7 @@ export default function LocalBusinessTemplate({
           <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="lb-nav__toggle"
-            aria-expanded={menuOpen}
+            data-menu-button="" aria-expanded={menuOpen}
             aria-controls="lb-overlay"
             onClick={() => setMenuOpen((o) => !o)}
           >
@@ -839,7 +909,7 @@ export default function LocalBusinessTemplate({
               <Pic id={PHOTO.room} alt={`Guests at candlelit tables inside ${brand}`} sizes="100vw" eager />
             </div>
             <a href="#book" className="lb-badge" aria-label="Book a table">
-              <svg className="lb-badge__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <svg className="lb-badge__ring" style={{ animationPlayState: held ? 'paused' : undefined }} viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
                   <path id="lb-badge-path" d="M100 100 m-76 0 a76 76 0 1 1 152 0 a76 76 0 1 1 -152 0" />
                 </defs>
@@ -870,7 +940,7 @@ export default function LocalBusinessTemplate({
           {SPECIALS.map((row, r) => (
             <div key={r} className="lb-marquee__row" data-reverse={r % 2 ? '' : undefined}>
               {[0, 1].map((copy) => (
-                <ul key={copy} className="lb-marquee__track" aria-hidden={copy === 1}>
+                <ul key={copy} className="lb-marquee__track" aria-hidden={copy === 1} style={{ animationPlayState: held ? 'paused' : undefined }}>
                   {row.map((s) => (
                     <li key={s.text}>
                       <span className="lb-marquee__dot">
@@ -883,6 +953,9 @@ export default function LocalBusinessTemplate({
               ))}
             </div>
           ))}
+          <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '10px 16px' }}>
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
+          </div>
         </section>
 
         {/* The story */}
@@ -937,7 +1010,7 @@ export default function LocalBusinessTemplate({
               Simple plates, <em>big fire</em>
             </h2>
           </div>
-          <div className="lb-menu__tabs" role="tablist" aria-label="Menu sections">
+          <div className="lb-menu__tabs" role="tablist" aria-label="Menu sections" onKeyDown={tabKeys}>
             {Object.keys(MENU).map((name) => (
               <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                 key={name}
@@ -945,6 +1018,7 @@ export default function LocalBusinessTemplate({
                 role="tab"
                 id={tabId(name)}
                 aria-selected={tab === name}
+                tabIndex={tab === name ? 0 : -1}
                 aria-controls="lb-menu-panel"
                 className="lb-menu__tab"
                 onClick={() => {
@@ -1095,10 +1169,11 @@ export default function LocalBusinessTemplate({
             </div>
             <div className="lb-reviews__dots" role="group" aria-label="Choose a review">
               {REVIEWS.map((r, i) => (
-                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={r.name} type="button" aria-label={`Review by ${r.name}`} aria-pressed={i === review} onClick={() => setReview(i)}>
+                <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} key={r.name} type="button" aria-label={`Review by ${r.name}`} aria-pressed={i === review} onFocus={(e) => e.currentTarget.matches(':focus-visible') && setHeld(true)} onClick={() => setReview(i)}>
                   <i />
                 </button>
               ))}
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12 }} />
             </div>
           </div>
         </section>
@@ -1207,13 +1282,13 @@ export default function LocalBusinessTemplate({
                     <fieldset className="lb-book__field">
                       <legend>Guests</legend>
                       <div className="lb-stepper">
-                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest fewer" disabled={guests <= 1} onClick={() => setGuests((g) => g - 1)}>
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest fewer" aria-disabled={guests <= 1 || undefined} onClick={() => setGuests((g) => Math.max(1, g - 1))}>
                           −
                         </button>
                         <output aria-live="polite">
                           {guests} {guests === 1 ? 'guest' : 'guests'}
                         </output>
-                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest more" disabled={guests >= MAX_GUESTS} onClick={() => setGuests((g) => g + 1)}>
+                        <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} type="button" aria-label="One guest more" aria-disabled={guests >= MAX_GUESTS || undefined} onClick={() => setGuests((g) => Math.min(MAX_GUESTS, g + 1))}>
                           +
                         </button>
                       </div>

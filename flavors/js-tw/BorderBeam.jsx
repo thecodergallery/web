@@ -48,6 +48,7 @@ export default function BorderBeam({
   borderWidth = 1.5,
   radius = 16,
   id,
+  paused = false,
   className = '',
 }) {
   return (
@@ -71,7 +72,10 @@ export default function BorderBeam({
         data-border-beam=""
         aria-hidden="true"
         className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[200%] [translate:-50%_-50%] [background:conic-gradient(from_0deg,transparent_0deg_250deg,var(--bb-c1)_300deg,var(--bb-c2)_345deg,transparent_360deg)]"
-        style={{ animation: `border-beam-spin ${duration}s linear infinite` }}
+        style={{
+          animation: `border-beam-spin ${duration}s linear infinite`,
+          animationPlayState: paused ? 'paused' : 'running',
+        }}
       />
       <div className="relative h-full rounded-[calc(var(--bb-radius)_-_var(--bb-width))] bg-[var(--m-face)] text-[color:var(--m-ink)]">
         {children}

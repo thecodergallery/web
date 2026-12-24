@@ -495,7 +495,8 @@ export default function KanbanBoard({
   );
 
   return (
-    <div id={anchor}
+    <div
+      id={anchor}
       data-mech="kanban-board"
       ref={rootRef}
       className={'cg-kanban ' + className}

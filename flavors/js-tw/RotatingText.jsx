@@ -44,7 +44,7 @@ export default function RotatingText({
   return (
     <span
       ref={rootRef}
-      className={`relative inline-flex overflow-hidden pb-[0.08em] align-bottom [transition:width_0.5s_cubic-bezier(0.2,0.8,0.2,1)] ${className}`}
+      className={`relative inline-flex overflow-hidden pb-[0.08em] mb-[-0.08em] align-bottom [transition:width_0.5s_cubic-bezier(0.2,0.8,0.2,1)] ${className}`}
       style={{
         fontFamily:
           'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
@@ -53,23 +53,22 @@ export default function RotatingText({
       }}
     >
       <style>{KEYFRAMES}</style>
+      <span
+        style={{
+          position: 'absolute',
+          width: 1,
+          height: 1,
+          overflow: 'hidden',
+          clipPath: 'inset(50%)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {words.join(', ')}
+      </span>
       <span ref={measureRef} className="pointer-events-none invisible absolute whitespace-pre" aria-hidden="true">
         {word}
       </span>
       <span key={index} className="inline-flex whitespace-pre">
-        <span
-          style={{
-            position: 'absolute',
-            width: 1,
-            height: 1,
-            padding: 0,
-            overflow: 'hidden',
-            clipPath: 'inset(50%)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {word}
-        </span>
         {Array.from(word).map((ch, i) => (
           <span
             key={i}

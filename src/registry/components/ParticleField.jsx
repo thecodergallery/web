@@ -36,7 +36,8 @@ export default function ParticleField({
     const mouse = { x: -9999, y: -9999 };
 
     const seed = () => {
-      parts = Array.from({ length: count }, () => ({
+      // count is meant for a wide section; a small one gets fewer, so the web is no denser behind the text.
+      parts = Array.from({ length: Math.max(12, Math.round(count * Math.min(1, (w * h) / 450000))) }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         vx: Math.random() - 0.5,
@@ -72,12 +73,15 @@ export default function ParticleField({
     document.addEventListener('pointerleave', onLeave);
 
     let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf && !reduced) raf = requestAnimationFrame(tick);
+    });
     io.observe(wrap);
 
-    let raf = 0;
     const tick = () => {
-      if (!reduced) raf = requestAnimationFrame(tick);
+      raf = !reduced && visible ? requestAnimationFrame(tick) : 0;
       if (!visible && !reduced) return;
       const { color: chosen, linkDistance, speed, mouseRadius } = opts.current;
       const color = chosen ?? (getComputedStyle(wrap).getPropertyValue('--cg-accent').trim() || '#FF5A1F');

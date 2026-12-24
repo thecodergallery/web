@@ -101,7 +101,7 @@ export interface DockProps {
 }
 
 const ITEM =
-  'group relative grid flex-none cursor-pointer place-items-center rounded-[28%] border border-white/10 [background:var(--cg-card,var(--cg-decoration,linear-gradient(180deg,#232b34,#161b21)))] p-0 text-[color:var(--cg-fg,#f4f4f5)] h-[var(--dock-base)] w-[var(--dock-base)] [transition:width_0.18s_ease-out,height_0.18s_ease-out]';
+  'group relative grid box-border min-w-0 flex-[0_1_auto] aspect-square cursor-pointer place-items-center rounded-[28%] border border-white/10 [background:var(--cg-card,var(--cg-decoration,linear-gradient(180deg,#232b34,#161b21)))] p-0 text-[color:var(--cg-fg,#f4f4f5)] w-[var(--dock-base)] [transition:width_0.18s_ease-out]';
 const LABEL =
   'pointer-events-none absolute bottom-[calc(100%_+_10px)] left-1/2 whitespace-nowrap rounded-[6px] bg-[#edeff2] px-[9px] py-1 text-[13px] font-semibold text-[#0c1014] opacity-0 [translate:-50%_4px] [transition:opacity_0.15s,translate_0.15s] group-hover:opacity-100 group-hover:[translate:-50%_0] group-focus-visible:opacity-100 group-focus-visible:[translate:-50%_0]';
 
@@ -123,23 +123,24 @@ export default function Dock({
   };
 
   const onMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     refs.current.forEach((el) => {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const s = size(Math.abs(e.clientX - (r.left + r.width / 2)));
-      el.style.width = el.style.height = `${s}px`;
+      el.style.width = `${s}px`;
     });
   };
 
   const onLeave = () => {
     refs.current.forEach((el) => {
-      if (el) el.style.width = el.style.height = `${baseSize}px`;
+      if (el) el.style.width = `${baseSize}px`;
     });
   };
 
   return (
     <nav id={id} data-mech="dock"
-      className={`inline-flex h-[calc(var(--dock-base)_+_20px)] items-end gap-2.5 rounded-[16px] border border-white/10 bg-[rgba(23,29,36,0.7)] px-3 py-2.5 shadow-[0_6px_0_rgb(0_0_0_/_0.32)] backdrop-blur-[16px] ${className}`}
+      className={`box-border max-w-full inline-flex h-[calc(var(--dock-base)_+_20px)] items-end gap-2.5 rounded-[16px] border border-white/10 bg-[rgba(23,29,36,0.7)] px-3 py-2.5 shadow-[0_6px_0_rgb(0_0_0_/_0.32)] backdrop-blur-[16px] ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', background: 'var(--cg-bg, #0b0b0c)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--dock-base': `${baseSize}px` } as CSSProperties}

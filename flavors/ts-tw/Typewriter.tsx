@@ -1,7 +1,12 @@
 import { useRef, useSyncExternalStore, useEffect, useState, type ElementType } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-mech='typewriter'] [data-wait] {
+    visibility: hidden;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='typewriter'] {
   --m-a: var(--cg-accent, var(--m-accent-prop, #ff5a1f));
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -93,6 +98,12 @@ export default function Typewriter({
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  // The server sends the first phrase in full; hide it until typing starts, so it does not flash.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const phrase = phrases[index % phrases.length] || '';
   const chars = Array.from(phrase);
 
@@ -119,8 +130,8 @@ export default function Typewriter({
   return (
     <Tag ref={rootRef} data-mech="typewriter" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`whitespace-pre-wrap ${className}`}>
       <style>{KEYFRAMES}</style>
-      <span className="sr-only">{phrases.join('. ')}</span>
-      <span aria-hidden="true">
+      <span className="sr-only">{phrases.map((p) => (/[.!?…]$/.test(p.trim()) ? p.trim() : p.trim() + '.')).join(' ')}</span>
+      <span aria-hidden="true" data-wait={!ready || undefined}>
         {reduced ? phrase : chars.slice(0, length).join('')}
         <span data-m="type"
           data-typewriter-caret=""

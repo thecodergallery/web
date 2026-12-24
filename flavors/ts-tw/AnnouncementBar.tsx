@@ -72,6 +72,11 @@ const mech = `/* Pause button for content that moves by itself. */
     display: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  [data-mech='announcement-bar'] [data-cg-pause][data-cg-pause] {
+    display: inline-grid;
+  }
+}
 /* A closed bar keeps nothing in the tab order. */
 [data-mech='announcement-bar'][data-closed] > div {
   visibility: hidden;
@@ -194,7 +199,7 @@ const STYLES = `[data-announcement-bar]{--ab-bg:var(--cg-bg, #0b0b0c);--ab-fg:va
 [data-ab-message][data-state='out']{opacity:0;transform:translateY(-100%);pointer-events:none}
 [data-ab-link]:hover [data-ab-arrow]{transform:translateX(4px)}
 [data-ab-close]:hover{background:var(--ab-line);color:var(--ab-fg)}
-@container (max-width:640px){[data-ab-count]{display:none}[data-ab-message]{justify-content:flex-start;font-size:13px}}
+@container (max-width:640px){[data-ab-inner]{flex-wrap:wrap;row-gap:0}[data-ab-count]{order:1;width:100%;padding-bottom:10px}[data-ab-text]{white-space:normal!important}[data-ab-message]{justify-content:flex-start;font-size:13px}}
 @container (max-width:420px){[data-ab-tag]{display:none}}
 @media (prefers-reduced-motion:reduce){[data-announcement-bar],[data-ab-message]{transition:none}}`;
 
@@ -294,7 +299,6 @@ export default function AnnouncementBar({
 
   useEffect(() => {
     if (messages.length < 2 || hold || held || closed) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setTimeout(() => setI((n) => (n + 1) % messages.length), interval);
     return () => clearTimeout(t);
   }, [i, hold, held, closed, interval, messages.length]);
@@ -314,7 +318,14 @@ export default function AnnouncementBar({
     };
   }, [endsAt]);
 
+  const root = useRef<HTMLDivElement>(null);
   const close = () => {
+    // Keyboard: carry on with the next control on the page.
+    if (document.activeElement?.matches(':focus-visible')) {
+      const stops = Array.from(document.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea, [tabindex="0"]'));
+      const next = stops.find((el) => !root.current?.contains(el) && !!(root.current!.compareDocumentPosition(el) & 4) && el.offsetParent && !(el as HTMLButtonElement).disabled);
+      next?.focus({ preventScroll: true });
+    }
     setClosed(true);
     if (!storageKey) return;
     try {
@@ -333,7 +344,7 @@ export default function AnnouncementBar({
   ];
 
   return (
-    <div id={id} data-mech="announcement-bar"
+    <div ref={root} id={id} data-mech="announcement-bar"
       data-announcement-bar=""
       className={`grid grid-rows-[1fr] [container-type:inline-size] bg-[var(--ab-bg)] text-[color:var(--ab-fg)] [transition:grid-template-rows_0.45s_cubic-bezier(0.65,0,0.25,1)] ${className}`}
       data-theme={theme}
@@ -343,7 +354,7 @@ export default function AnnouncementBar({
       <style>{STYLES}</style>
       <div data-ab-clip="" className="min-h-[0] overflow-hidden [border-bottom:1px_solid_var(--ab-line)] [transition:border-color_0.45s]">
         <div
-          className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
+          data-ab-inner="" className="relative flex items-center gap-[16px] max-w-[1320px] min-h-[44px] mx-auto p-[0_clamp(12px,3cqi,32px)]"
           onPointerEnter={() => setHold(true)}
           onPointerLeave={() => setHold(false)}
           onFocus={(e) => setHold(!(e.target as HTMLElement).closest('[data-cg-pause]'))}
@@ -366,7 +377,7 @@ export default function AnnouncementBar({
                     {m.tag}
                   </span>
                 )}
-                <span className="min-w-[0] overflow-hidden [text-overflow:ellipsis] whitespace-nowrap">{m.text}</span>
+                <span data-ab-text="" className="min-w-[0] overflow-hidden [text-overflow:ellipsis] whitespace-nowrap">{m.text}</span>
                 {m.linkLabel && (
                   <a
                     data-ab-link=""

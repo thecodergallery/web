@@ -133,7 +133,8 @@ export default function ElasticLetters({
   const words = text.split(' ');
 
   return (
-    <Tag ref={wrapRef} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`relative m-0 ${className}`} aria-label={text}>
+    <Tag ref={wrapRef} style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`relative m-0 ${className}`}>
+      <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>{text}</span>
       {words.map((word, wi) => (
         <span key={wi} aria-hidden="true">
           <span className="inline-block whitespace-nowrap">

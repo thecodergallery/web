@@ -177,6 +177,12 @@ export default function OrbitPrints({
     el.addEventListener('wheel', wheel, { passive: false });
     return () => el.removeEventListener('wheel', wheel);
   }, [speed, step]);
+  // The keyboard goes along with the prints: a print that turned away must not keep the focus.
+  useEffect(() => {
+    const at = document.activeElement;
+    if (at instanceof HTMLElement && at.closest('.scene') && root.current?.contains(at) && at.getAttribute('aria-current') === 'false')
+      root.current.querySelector<HTMLElement>('.scene [aria-current="true"]')?.focus({ preventScroll: true });
+  }, [active]);
   if (!count) return null;
   return (
     <section id={id} data-mech="orbit-prints"
@@ -199,7 +205,6 @@ export default function OrbitPrints({
           e.preventDefault();
           step(e.key === 'ArrowRight' ? 1 : -1);
         }
-        if (e.key === 'Escape') root.current?.blur();
       }}
       onPointerMove={(e) => {
         if (e.pointerType === 'mouse') hold(!!(e.target as Element).closest('.scene'));

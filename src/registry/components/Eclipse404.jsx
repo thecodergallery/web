@@ -1,4 +1,21 @@
+import { useState } from 'react';
 import './Eclipse404.css';
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 /** @param {Record<string, any>} props */
 export default function Eclipse404({
@@ -15,13 +32,18 @@ export default function Eclipse404({
   speed = 12,
   id,
   className = '',
+  showPause = true,
 }) {
+  const [held, setHeld] = useState(false);
   return (
-    <section id={id}
+    <section
+      id={id}
       className={'eclipse-404 ' + className}
       data-theme={theme}
       data-still={!animate || undefined}
+      data-held={held || undefined}
       style={{
+        position: 'relative',
         '--a': 'var(--cg-accent,' + accent + ')',
         '--height': height + 'px',
         '--cycle': speed + 's',
@@ -69,6 +91,13 @@ export default function Eclipse404({
           )}
         </div>
       </div>
+      {showPause && animate && (
+        <PauseButton
+          held={held}
+          onToggle={() => setHeld((h) => !h)}
+          style={{ position: 'absolute', right: 20, bottom: 20, zIndex: 2 }}
+        />
+      )}
     </section>
   );
 }

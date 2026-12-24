@@ -121,10 +121,12 @@ export default function RestaurantMenu({
     const next = (tab + (e.key === 'ArrowRight' ? 1 : -1) + categories.length) % categories.length;
     setTab(next);
     tabsRef.current?.querySelectorAll('[role="tab"]')[next]?.focus();
+    tabsRef.current?.querySelectorAll('[role="tab"]')[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
 
   return (
-    <section id={id}
+    <section
+      id={id}
       data-mech="restaurant-menu"
       className={`restaurant-menu ${className}`}
       data-theme={theme}

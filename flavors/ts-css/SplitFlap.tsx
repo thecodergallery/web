@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState, type CSSProperties } from 'react';
 import './SplitFlap.css';
 
 const CHARSET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:!?-&/';
@@ -51,6 +51,8 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
  * Font size sets the tile size. Zero dependencies.
  */
 export interface SplitFlapProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Words to show in turn. Letters, digits and . , : ! ? - & / flip; anything else just appears. */
   words?: string[];
   /** Ms a word stays after it lands. */
@@ -61,7 +63,20 @@ export interface SplitFlapProps {
   length?: number;
   tileColor?: string;
   textColor?: string;
+  /** Stops the board from outside. */
+  paused?: boolean;
   className?: string;
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
 }
 
 export default function SplitFlap({
@@ -71,28 +86,34 @@ export default function SplitFlap({
   length = 0,
   tileColor,
   textColor,
+  paused = false,
   className = '',
+  showPause = true,
 }: SplitFlapProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(false);
+  const [seen, setSeen] = useState(false);
+  if (active && !seen) setSeen(true);
   const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(false);
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const list = words.length ? words.map((w) => String(w).toUpperCase()) : [''];
   const size = length || Math.max(...list.map((w) => w.length));
   const word = list[index % list.length]!;
-  const shown = (active ? word : '').padEnd(size, ' ').slice(0, size);
+  const shown = (seen ? word : '').padEnd(size, ' ').slice(0, size);
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => e!.isIntersecting && setActive(true), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => setActive(e!.isIntersecting), { threshold: 0.3 });
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!active || list.length < 2) return undefined;
+    if (!active || held || paused || reduced || list.length < 2) return undefined;
     // the longest a tile can take to land, plus the hold
     const id = setTimeout(() => setIndex((i) => (i + 1) % list.length), CHARSET.length * stepMs + interval);
     return () => clearTimeout(id);
-  }, [active, index, list.length, stepMs, interval]);
+  }, [active, held, paused, reduced, index, list.length, stepMs, interval]);
 
   return (
     <span
@@ -100,14 +121,23 @@ export default function SplitFlap({
       className={`split-flap ${className}`}
       style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': tileColor ?? 'var(--cg-card, #1b1b1f)', '--sf-text': textColor ?? 'var(--cg-fg, #f4f4f5)', '--sf-step': `${stepMs}ms` } as CSSProperties}
     >
-      <span className="split-flap__sr" aria-live="polite">
-        {word}
+      <span className="split-flap__sr">
+        {list.join(', ')}
       </span>
       <span className="split-flap__board" aria-hidden="true">
         {Array.from(shown).map((c, i) => (
           <Flap key={i} target={c} stepMs={stepMs} />
         ))}
       </span>
+      {showPause && !paused && !reduced && list.length > 1 && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 12, verticalAlign: 'middle' }} />}
     </span>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

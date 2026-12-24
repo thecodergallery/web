@@ -373,7 +373,6 @@
   letter-spacing: -0.02em;
   outline: none;
 }
-.cg-wl__digits,
 .cg-wl__sr {
   position: absolute;
   width: 1px;
@@ -584,5 +583,60 @@
   [data-drum-wheel] {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* The particles draw the number. A narrow screen has too few of them to read, so there it is printed as well. */
+.cg-wl-number {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (max-width: 640px) {
+  .cg-wl-number {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0.2rem 0 0;
+    overflow: visible;
+    clip-path: none;
+    font-size: 2rem;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
   }
 }

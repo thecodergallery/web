@@ -52,8 +52,8 @@
   transform-origin: top left;
   border: 0;
   padding: 0;
-  background: #fffaf1;
-  color: #182332;
+  background: var(--cg-card, #fffaf1);
+  color: var(--cg-card-fg, var(--cg-fg, #182332));
   text-align: left;
 }
 .mm-hero {

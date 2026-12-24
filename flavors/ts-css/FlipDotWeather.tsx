@@ -150,6 +150,8 @@ function useRunning(ref: RefObject<HTMLElement | null>, paused: boolean) {
 }
 
 export interface FlipDotWeatherProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   place?: string;
   /** The hours to choose from: { time, temp in Celsius, scene, label }. */
   hours?: WeatherHour[];
@@ -172,6 +174,17 @@ export interface FlipDotWeatherProps {
 }
 
 // The weather on a flip-dot board, like the signs on old buses. Every dot is a disc that turns over.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function FlipDotWeather({
   place = 'Harbour Street',
   hours = [
@@ -195,13 +208,15 @@ export default function FlipDotWeather({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: FlipDotWeatherProps) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const group = useId();
   const [at, setAt] = useState(defaultHour);
   const [unit, setUnit] = useState(defaultUnit);
-  const running = useRunning(root, paused);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held);
   const hour = hours[Math.min(at, hours.length - 1)];
   const scene = hour?.scene ?? 'cloud';
   // How far each disc has turned: 0 shows the dark side, 1 the bright side.
@@ -296,6 +311,7 @@ export default function FlipDotWeather({
             <h2>{place}</h2>
             <p role="status">{words}</p>
           </div>
+          {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto' }} />}
           <button
             type="button"
             role="switch"

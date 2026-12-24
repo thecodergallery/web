@@ -303,7 +303,7 @@ export default function FeatureTabs({
           </div>
         </div>
       </div>
-      {showPause && auto && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 16 }} />}
+      {showPause && auto && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 'calc(max(0px, (100% - var(--cg-section-max, 1240px)) / 2) + var(--cg-section-x, clamp(20px, 5cqi, 56px)))', bottom: 16 }} />}
     </section>
   );
 }

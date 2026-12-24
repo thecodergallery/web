@@ -10,6 +10,8 @@ export interface SidebarItem {
 export interface SidebarProps {
   theme?: 'dark' | 'light';
   mode?: 'auto' | 'open' | 'rail' | 'phone';
+  /** On small screens: start with the drawer open. */
+  defaultOpen?: boolean;
   workspaceName?: string;
   radius?: number;
   inboxCount?: number;
@@ -79,6 +81,7 @@ const sample: SidebarItem[] = [
 export default function Sidebar({
   theme = 'dark',
   mode = 'auto',
+  defaultOpen = false,
   workspaceName = 'Forma Studio',
   radius = 16,
   inboxCount = 8,
@@ -108,7 +111,7 @@ export default function Sidebar({
   const drag = useRef<{ start: number; size: number; last: number; time: number; speed: number } | null>(null);
   const [narrow, setNarrow] = useState(false),
     [rail, fold] = useState(mode === 'rail'),
-    [opened, show] = useState(true),
+    [opened, show] = useState(defaultOpen || mode === 'phone'),
     [size, resize] = useState(width),
     [held, hold] = useState(false),
     [offset, shift] = useState(0);
@@ -130,26 +133,38 @@ export default function Sidebar({
     phone = mode === 'phone' || (mode === 'auto' && narrow),
     mini = rail && !phone,
     light = theme === 'light';
-  const line = light ? '#e5e5e5' : '#262626',
-    muted = light ? '#525252' : '#a3a3a3',
-    fg = light ? '#0a0a0a' : '#f5f5f5',
-    bg = light ? '#fff' : '#0a0a0a',
-    fill = light ? '#f2f2f2' : '#1c1c1c';
+  const line = `var(--cg-border, ${light ? '#e5e5e5' : '#262626'})`,
+    muted = `var(--cg-muted, ${light ? '#525252' : '#a3a3a3'})`,
+    fg = `var(--cg-fg, ${light ? '#0a0a0a' : '#f5f5f5'})`,
+    bg = `var(--cg-bg, ${light ? '#fff' : '#0a0a0a'})`,
+    fill = `color-mix(in oklab, ${bg}, ${fg} 8%)`,
+    tint = `var(--cg-accent, ${accent})`,
+    onTint = `var(--cg-on-accent, oklch(from ${tint} clamp(0, (0.64 - l) * 1000, 1) 0 0))`;
   const clamp = (v: number) => Math.max(222, Math.min(372, v));
   const actual = held && !phone ? size : mini ? 60 : clamp(size);
   useEffect(() => {
-    const r = new ResizeObserver(([entry]) => {
-      if (entry) setNarrow(entry.contentRect.width < 768);
-    });
-    r.observe(root.current!);
-    return () => r.disconnect();
+    const small = window.matchMedia('(max-width: 767px)');
+    const read = () => setNarrow(small.matches);
+    read();
+    small.addEventListener('change', read);
+    return () => small.removeEventListener('change', read);
   }, []);
+  // On a small screen the open drawer lies over the page, so a tap beside it closes it.
+  const over = mode === 'auto' && narrow && opened;
+  useEffect(() => {
+    if (!over) return;
+    const away = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) show(false);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [over]);
   useEffect(() => {
     fold(mode === 'rail');
-    show(true);
+    show(defaultOpen || mode === 'phone');
     popup('');
     peek('');
-  }, [mode]);
+  }, [mode, defaultOpen]);
   useEffect(() => resize(width), [width]);
   useEffect(() => {
     if (searching && !mini) search.current?.focus();
@@ -164,6 +179,21 @@ export default function Sidebar({
     document.addEventListener('pointerdown', outside);
     return () => document.removeEventListener('pointerdown', outside);
   }, []);
+  // Ctrl K works from anywhere on the page, unless something else already used it.
+  useEffect(() => {
+    if (!showSearch) return;
+    const quick = (e: globalThis.KeyboardEvent) => {
+      if (e.defaultPrevented || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') return;
+      e.preventDefault();
+      show(true);
+      fold(false);
+      find(true);
+      popup('');
+      requestAnimationFrame(() => search.current?.focus());
+    };
+    window.addEventListener('keydown', quick);
+    return () => window.removeEventListener('keydown', quick);
+  }, [showSearch]);
   function dismiss() {
     popup('');
     peek('');
@@ -186,6 +216,7 @@ export default function Sidebar({
       requestAnimationFrame(() => menuButton.current?.focus());
     } else {
       fold(!rail);
+      requestAnimationFrame(() => toggle.current?.focus());
       onModeChange?.(rail ? 'open' : 'rail');
     }
   }
@@ -197,8 +228,8 @@ export default function Sidebar({
     height: 26,
     flexShrink: 0,
     borderRadius: 8,
-    background: accent,
-    color: '#fff',
+    background: tint,
+    color: onTint,
   };
   const row = (item: SidebarItem) => {
     const children = item.pages ?? [],
@@ -256,8 +287,8 @@ export default function Sidebar({
                 padding: '0 3px',
                 textAlign: 'center',
                 borderRadius: 7,
-                background: small ? accent : line,
-                color: small ? 'white' : fg,
+                background: small ? tint : line,
+                color: small ? onTint : fg,
                 position: small ? 'absolute' : 'static',
                 right: 0,
                 top: 0,
@@ -351,20 +382,13 @@ export default function Sidebar({
     <div id={anchor} data-mech="sidebar" data-theme={theme}
       ref={root}
       className={'cgs-root ' + className}
-      style={{ ['--m-accent-prop' as string]: accent,  '--cgs-fill': fill, color: fg } as CSSProperties}
+      style={{ ['--m-accent-prop' as string]: accent,  '--cgs-fill': fill, color: fg, ...(over ? { position: 'relative', minHeight: 44 } : {}) } as CSSProperties}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           if (menu || searching || hover) {
             dismiss();
             toggle.current?.focus();
           } else if (phone) collapse();
-        }
-        if (showSearch && (e.metaKey || e.ctrlKey) && e.key === 'k') {
-          e.preventDefault();
-          show(true);
-          fold(false);
-          find(true);
-          popup('');
         }
       }}
       onPointerDown={(e) => {
@@ -402,6 +426,7 @@ export default function Sidebar({
             borderColor: line,
             transform: 'translateX(' + offset + 'px)',
             transition: held ? 'none' : undefined,
+            ...(over ? { position: 'absolute', zIndex: 50, top: 0, left: 0, maxWidth: 'calc(100vw - 32px)' } : {}),
           }}
           onTouchStart={(e) => {
             if (phone && e.touches[0]) drag.current = { start: e.touches[0].clientX, size, last: 0, time: 0, speed: 0 };
@@ -445,6 +470,7 @@ export default function Sidebar({
                       switchTo(w);
                       onWorkspaceChange?.(w);
                       dismiss();
+                      root.current?.querySelector<HTMLElement>('[aria-label="Switch workspace"]')?.focus();
                     }}
                   >
                     {w}
@@ -528,7 +554,10 @@ export default function Sidebar({
               {menu === 'account' && (
                 <div data-m="hatch" className="cgs-menu" style={{ background: bg, borderColor: line, bottom: 42 }}>
                   {['Profile', 'Preferences'].map((p) => (
-                    <button data-m="row" type="button" key={p} className="cgs-row" onClick={() => navigate(p)}>
+                    <button data-m="row" type="button" key={p} className="cgs-row" onClick={() => {
+                        navigate(p);
+                        if (!phone) root.current?.querySelector<HTMLElement>('[aria-label="Account"]')?.focus();
+                      }}>
                       {p}
                     </button>
                   ))}

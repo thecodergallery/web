@@ -46,6 +46,12 @@ export default function Typewriter({
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  // The server sends the first phrase in full; hide it until typing starts, so it does not flash.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const phrase = phrases[index % phrases.length] || '';
   const chars = Array.from(phrase);
 
@@ -71,8 +77,8 @@ export default function Typewriter({
 
   return (
     <Tag ref={rootRef} data-mech="typewriter" style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', color: 'var(--cg-fg, revert-layer)' }} className={`typewriter ${className}`}>
-      <span className="typewriter__sr">{phrases.join('. ')}</span>
-      <span aria-hidden="true">
+      <span className="typewriter__sr">{phrases.map((p) => (/[.!?…]$/.test(p.trim()) ? p.trim() : p.trim() + '.')).join(' ')}</span>
+      <span aria-hidden="true" data-wait={!ready || undefined}>
         {reduced ? phrase : chars.slice(0, length).join('')}
         <span data-m="type" className={`typewriter__caret typewriter__caret--${caret}`} data-typing={length < chars.length || deleting ? '' : undefined} />
       </span>

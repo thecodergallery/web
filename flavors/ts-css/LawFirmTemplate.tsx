@@ -1,13 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import './LawFirmTemplate.css';
 
 /**
@@ -566,6 +557,86 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
+/** Arrow keys, Home and End move between the tabs of a tab list. */
+function tabKeys(e: ReactKeyboardEvent<HTMLElement>) {
+  const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
+  const at = tabs.indexOf(document.activeElement as HTMLElement);
+  const steps: Record<string, number> = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: tabs.length - 1 };
+  const to = steps[e.key];
+  if (at < 0 || to === undefined) return;
+  e.preventDefault();
+  const next = tabs[(to + tabs.length) % tabs.length];
+  next?.focus();
+  next?.click();
+}
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function LawFirmTemplate({
   brand = 'Hale & Mercer',
   theme = 'dark',
@@ -579,6 +650,7 @@ export default function LawFirmTemplate({
   // The founding partners take their surnames from the firm's name: "Hale & Mercer".
   const [one, two] = brand.split(/\s*(?:&|\+|,|\band\b)\s*/);
   const founders = one && two ? [`Eleanor ${one}`, `James ${two}`] : ['Eleanor Hale', 'James Mercer'];
+  const [held, setHeld] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   // Forms go to onSubmit. Without it the page says that nothing was sent instead of pretending.
   const [notice, setNotice] = useState('');
@@ -602,9 +674,11 @@ export default function LawFirmTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -615,6 +689,7 @@ export default function LawFirmTemplate({
   const drag = useRef({ on: false, x: 0, left: 0, moved: false });
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [area, setArea] = useState(0);
   const [step, setStep] = useState(0);
   const [word, setWord] = useState(0);
@@ -628,20 +703,13 @@ export default function LawFirmTemplate({
   useReveal(root, scrollContainer);
   useScrollProgress(root, scrollContainer, setScrolled);
 
-  // Close the contents menu with Escape.
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   // Client words turn every seven seconds, unless the reader is on them.
   useEffect(() => {
-    if (hold || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (hold || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setTimeout(() => setWord((i) => (i + 1) % WORDS.length), 7000);
     return () => window.clearTimeout(id);
-  }, [word, hold]);
+  }, [word, hold, held]);
 
   // The step in the middle of the view is the active one.
   useEffect(() => {
@@ -722,7 +790,7 @@ export default function LawFirmTemplate({
       ref={root}
       className={`law-template ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': textOn(accent) } as CSSProperties}
+      style={{ fontFamily: 'var(--cg-font-body, revert-layer)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--lw-accent': `var(--cg-accent, ${accent})`, '--lw-on-accent': `var(--cg-on-accent, ${textOn(accent)})` } as CSSProperties}
     >
       {/* ── Navbar ─────────────────────────────────────────────── */}
       <header className="law-template__nav" data-scrolled={scrolled || undefined} data-open={menu || undefined}>
@@ -750,7 +818,7 @@ export default function LawFirmTemplate({
           <button style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
             type="button"
             className="law-template__menu-btn"
-            aria-expanded={menu}
+            data-menu-button="" aria-expanded={menu}
             aria-controls="lw-contents"
             onClick={() => setMenu((m) => !m)}
           >
@@ -856,7 +924,7 @@ export default function LawFirmTemplate({
 
         {/* ── Honours ledger ────────────────────────────────────── */}
         <section className="law-template__ledger" aria-label="Honours">
-          <div className="law-template__ledger-track">
+          <div className="law-template__ledger-track" style={{ animationPlayState: held ? 'paused' : undefined }}>
             {[0, 1].map((copy) => (
               <ul key={copy} className="law-template__ledger-row" aria-hidden={copy === 1 || undefined}>
                 {HONOURS.map((h) => (
@@ -868,6 +936,9 @@ export default function LawFirmTemplate({
                 ))}
               </ul>
             ))}
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '14px 16px 0' }}>
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} />
           </div>
         </section>
 
@@ -1134,19 +1205,22 @@ export default function LawFirmTemplate({
             </span>
           </div>
           <div className="law-template__words-main">
-            <figure className="law-template__testimony" key={word}>
+            <figure className="law-template__testimony" id="lw-word" role="tabpanel" aria-label={q.matter} key={word}>
               <blockquote style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__testimony-text">{q.quote}</blockquote>
               <figcaption style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="law-template__testimony-who">
                 {q.name} <span>· {q.matter} client</span>
               </figcaption>
             </figure>
-            <div style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__word-tabs" role="tablist" aria-label="Client words">
+            <div style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }} className="law-template__word-tabs" role="tablist" aria-label="Client words"
+              onKeyDown={tabKeys}>
               {WORDS.map((w, i) => (
                 <button style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, revert-layer))' }}
                   key={w.name}
                   type="button"
                   role="tab"
                   aria-selected={word === i}
+                  aria-controls="lw-word"
+                  tabIndex={word === i ? 0 : -1}
                   className="law-template__word-tab"
                   data-active={word === i || undefined}
                   data-hold={hold || undefined}
@@ -1158,6 +1232,7 @@ export default function LawFirmTemplate({
                 </button>
               ))}
             </div>
+            <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginTop: 16 }} />
           </div>
         </section>
 

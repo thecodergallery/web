@@ -29,7 +29,7 @@ const styles = `/* Flip-dot Weather: CoderGallery Mechanical. A board of discs t
   width: 100%;
   box-sizing: border-box;
   /* Section spacing only when it spans the page. In a column or grid the parent sets the gaps, so this is 0. */
-  --m-wide: calc((100% - 100vw + 40px) * 999);
+  --m-wide: calc((100% - 100vw + 20px) * 999);
   padding: var(--cg-section-y, clamp(0px, var(--m-wide), clamp(64px, 9cqi, 120px)))
     var(--cg-section-x, clamp(0px, var(--m-wide), clamp(20px, 5cqi, 56px)));
   color: var(--m-fg);
@@ -325,6 +325,37 @@ const styles = `/* Flip-dot Weather: CoderGallery Mechanical. A board of discs t
       background: Highlight;
     }
   }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }`;
 
 export type FlipDotScene = 'sun' | 'night' | 'partly' | 'cloud' | 'rain' | 'storm' | 'snow' | 'fog' | 'wind';
@@ -476,6 +507,8 @@ function useRunning(ref: RefObject<HTMLElement | null>, paused: boolean) {
 }
 
 export interface FlipDotWeatherProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   place?: string;
   /** The hours to choose from: { time, temp in Celsius, scene, label }. */
   hours?: WeatherHour[];
@@ -498,6 +531,17 @@ export interface FlipDotWeatherProps {
 }
 
 // The weather on a flip-dot board, like the signs on old buses. Every dot is a disc that turns over.
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function FlipDotWeather({
   place = 'Harbour Street',
   hours = [
@@ -521,13 +565,15 @@ export default function FlipDotWeather({
   accent = '#FF5A1F',
   id,
   className = '',
+  showPause = true,
 }: FlipDotWeatherProps) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const group = useId();
   const [at, setAt] = useState(defaultHour);
   const [unit, setUnit] = useState(defaultUnit);
-  const running = useRunning(root, paused);
+  const [held, setHeld] = useState(false);
+  const running = useRunning(root, paused || held);
   const hour = hours[Math.min(at, hours.length - 1)];
   const scene = hour?.scene ?? 'cloud';
   // How far each disc has turned: 0 shows the dark side, 1 the bright side.
@@ -623,6 +669,7 @@ export default function FlipDotWeather({
             <h2>{place}</h2>
             <p role="status">{words}</p>
           </div>
+          {showPause && !paused && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ marginLeft: 'auto' }} />}
           <button
             type="button"
             role="switch"

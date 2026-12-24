@@ -1,7 +1,43 @@
 import { useSyncExternalStore, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 
 // Keys, drums, latches and the other moving parts.
-const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
+const mech = `@container (max-width: 480px) {
+  [data-gh-form] > input {
+    flex: none !important;
+    height: 46px !important;
+  }
+}
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
+}
+/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
 [data-mech='glyph-hero'] {
   --m-a: var(--gh-accent);
   --m-on: var(--cg-on-accent, oklch(from var(--m-a) clamp(0, (0.64 - l) * 1000, 1) 0 0));
@@ -66,8 +102,8 @@ const mech = `/* Mechanical parts (docs/DESIGN_SYSTEM.md). */
   }
 }`;
 
-const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #0b0b0c);--gh-fg:var(--cg-fg, #f4f4f5);--gh-muted:var(--cg-muted, #a3a3ab);--gh-line:var(--cg-border, #2f2f35);--gh-field:#1b1b1f;--gh-glyph:var(--gh-accent)}
-[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #f0f0ef);--gh-fg:var(--cg-fg, #101011);--gh-muted:var(--cg-muted, #57575c);--gh-line:var(--cg-border, #d2d2d1);--gh-field:#fff;--gh-glyph:var(--cg-ink, #101011)}
+const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #0b0b0c);--gh-fg:var(--cg-fg, #f4f4f5);--gh-muted:var(--cg-muted, #a3a3ab);--gh-line:var(--cg-border, #2f2f35);--gh-field:var(--cg-card, #1b1b1f);--gh-glyph:var(--gh-accent)}
+[data-glyph-hero][data-theme=light]{--gh-bg:var(--cg-bg, #f0f0ef);--gh-fg:var(--cg-fg, #101011);--gh-muted:var(--cg-muted, #57575c);--gh-line:var(--cg-border, #d2d2d1);--gh-field:var(--cg-card, #fff);--gh-glyph:var(--cg-ink, #101011)}
 @container (max-width:479px){[data-gh-form]{flex-direction:column;border-radius:22px}[data-gh-form] input{height:46px}}
 [data-gh-done]{animation:glyph-hero-in .4s ease both}
 @keyframes glyph-hero-in{from{opacity:0;transform:translateY(6px)}}
@@ -83,6 +119,8 @@ const STYLES = `[data-glyph-hero]{--gh-bg:var(--cg-bg, #0b0b0c);--gh-fg:var(--cg
  * light theme. Tailwind CSS (v3 or v4). Zero dependencies.
  */
 export interface GlyphHeroProps {
+  /** Shows the pause button. Keep it on, or offer your own: people must be able to stop motion that runs by itself. */
+  showPause?: boolean;
   /** Small pill above the headline. */
   eyebrow?: string;
   title?: string;
@@ -113,6 +151,17 @@ export interface GlyphHeroProps {
   className?: string;
 }
 
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }: { held: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button type="button" data-cg-pause="" aria-label={held ? 'Play animation' : 'Pause animation'} style={style} onClick={onToggle}>
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
+
 export default function GlyphHero({
   eyebrow = 'Private beta',
   title = 'Software that feels alive.',
@@ -131,6 +180,7 @@ export default function GlyphHero({
   height = '100svh', // min height of the section
   id,
   className = '',
+  showPause = true,
 }: GlyphHeroProps) {
   const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
   const wrapRef = useRef<HTMLElement>(null);
@@ -141,6 +191,13 @@ export default function GlyphHero({
     opts.current = { chars, cellSize, speed };
   });
   const [email, setEmail] = useState('');
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  const wake = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    hold.current = held;
+    if (!held) wake.current?.();
+  }, [held]);
   const [sent, setSent] = useState(false);
   // The form is replaced by this message, so the keyboard position moves here instead of getting lost.
   const doneRef = useRef<HTMLParagraphElement>(null);
@@ -273,14 +330,15 @@ export default function GlyphHero({
       if (!visible) return;
       const dt = Math.min(50, now - (last || now)) / 1000;
       last = now;
-      if (!still || waves.length) t += dt;
+      const calm = still || hold.current;
+      if (!calm || waves.length) t += dt;
       const k = 1 - Math.exp(-dt * 12);
       mouse.f += ((mouse.on ? 1 : 0) - mouse.f) * k;
       mouse.sx += (mouse.x - mouse.sx) * Math.min(1, k * 1.6);
       mouse.sy += (mouse.y - mouse.sy) * Math.min(1, k * 1.6);
       draw();
       const settling = Math.abs(mouse.f - (mouse.on ? 1 : 0)) > 0.01 || Math.hypot(mouse.x - mouse.sx, mouse.y - mouse.sy) > 0.5;
-      if (!still || waves.length || settling) raf = requestAnimationFrame(tick);
+      if (!calm || waves.length || settling) raf = requestAnimationFrame(tick);
     };
     const start = () => {
       if (!raf && visible) {
@@ -288,6 +346,7 @@ export default function GlyphHero({
         raf = requestAnimationFrame(tick);
       }
     };
+    wake.current = start;
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
       const nd = Math.min(window.devicePixelRatio || 1, 2);
@@ -376,7 +435,7 @@ export default function GlyphHero({
       ref={wrapRef}
       data-glyph-hero="" className={`relative isolate flex min-h-[var(--gh-h,100svh)] items-center overflow-hidden bg-[var(--gh-bg)] text-[color:var(--gh-fg)] [container-type:inline-size] ${className}`}
       data-theme={theme}
-      style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
+      style={{ position: 'relative', fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--gh-accent': `var(--cg-accent, ${accent})`, '--gh-h': height } as CSSProperties}
     >
       <style>{STYLES}</style>
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
@@ -415,6 +474,7 @@ export default function GlyphHero({
         )}
         {note && !sent && <p className="mb-0 mt-4 text-[13px] text-[color:var(--gh-muted)]">{note}</p>}
       </div>
+      {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 20, bottom: 16, zIndex: 2 }} />}
     <style>{mech}</style></section>
   );
 }

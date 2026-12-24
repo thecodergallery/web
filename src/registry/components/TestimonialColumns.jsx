@@ -106,7 +106,7 @@ function Tape({ direction, startPaused, showRoles, entries, index, duration }) {
         }}
       >
         <span>
-          {paused || focused || held ? 'Ⅱ' : '▶'} TRK {String(index + 1).padStart(2, '0')}
+          {paused ? '▶' : 'Ⅱ'} TRK {String(index + 1).padStart(2, '0')}
         </span>
         <span ref={counter}>00:00</span>
       </button>

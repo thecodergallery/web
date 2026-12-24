@@ -98,6 +98,8 @@ export default function TypingDeck({
   // null while the demo types.
   const [own, setOwn] = useState(null);
   const [down, setDown] = useState([]);
+  // The key the demo holds down. Kept apart, so it can never stay lit once the visitor takes over.
+  const [ghost, setGhost] = useState('');
   const [count, setCount] = useState(0);
   const [sent, setSent] = useState('');
   const [held, setHeld] = useState(false);
@@ -113,6 +115,11 @@ export default function TypingDeck({
     setCount((c) => c + 1);
     told.current?.(key);
   };
+  const demoTap = (key) => {
+    setGhost(key);
+    setCount((c) => c + 1);
+    told.current?.(key);
+  };
   const lift = (key) => setDown((d) => d.filter((k) => k !== key));
 
   useEffect(() => {
@@ -122,7 +129,7 @@ export default function TypingDeck({
     let wait = (70 + ((demo.at * 37) % 60)) * pace;
     let next = () => {
       const key = (text[demo.at] ?? '').toUpperCase();
-      tap(key);
+      demoTap(key);
       up = undefined;
       setDemo({ ...demo, at: demo.at + 1 });
     };
@@ -132,7 +139,7 @@ export default function TypingDeck({
     } else if (demo.at === text.length) {
       wait = 650 * pace;
       next = () => {
-        tap('Enter');
+        demoTap('Enter');
         setSent(text);
         setDemo({ ...demo, at: demo.at + 1 });
       };
@@ -141,7 +148,7 @@ export default function TypingDeck({
       next = () => setDemo({ line: (demo.line + 1) % lines.length, at: 0, fresh: false });
     }
     // Lift the last key a moment before the next one goes down.
-    up = setTimeout(() => setDown([]), wait * 0.62);
+    up = setTimeout(() => setGhost(''), wait * 0.62);
     const step = setTimeout(next, wait);
     return () => {
       clearTimeout(step);
@@ -152,6 +159,12 @@ export default function TypingDeck({
   const value = own ?? (demo.at > text.length ? '' : text.slice(0, demo.at));
   const takeOver = () => {
     if (own !== null) return;
+    // The pause button goes away now. If the keyboard was on it, carry on in the field.
+    if (
+      document.activeElement?.matches('[data-cg-pause]:focus-visible') &&
+      root.current?.contains(document.activeElement)
+    )
+      field.current?.focus({ preventScroll: true });
     setOwn('');
     setDown([]);
   };
@@ -172,7 +185,7 @@ export default function TypingDeck({
       tabIndex={-1}
       className={`td-key ${size}`}
       data-m="key"
-      data-on={down.includes(key) || undefined}
+      data-on={down.includes(key) || (own === null && ghost === key) || undefined}
       onPointerDown={(e) => {
         e.preventDefault();
         takeOver();
@@ -229,8 +242,12 @@ export default function TypingDeck({
           />
           <div className="td-foot">
             <p role={own === null ? undefined : 'status'}>{sent && <span key={sent}>Sent: {sent}</span>}</p>
-            {showPause && own === null && !paused && (
-              <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ order: 1, color: 'var(--m-fg)' }} />
+            {showPause && !paused && (
+              <PauseButton
+                held={held}
+                onToggle={() => setHeld((h) => !h)}
+                style={{ order: 1, color: 'var(--m-fg)', visibility: own === null ? undefined : 'hidden' }}
+              />
             )}
             {showCount && (
               <span className="td-count">

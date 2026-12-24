@@ -37,6 +37,8 @@ export interface CareersTeam {
  * besides React.
  */
 export interface CareersBoardProps {
+  /** Hint inside the search field. */
+  searchPlaceholder?: string;
   title?: string;
   /** Small label above the title. Defaults to the sample company, or 'Careers'. Empty hides it. */
   eyebrow?: string;
@@ -180,6 +182,7 @@ const SAMPLE_ROLES: CareersRole[] = [
 const NO_TEAMS: CareersTeam[] = [];
 
 export default function CareersBoard({
+  searchPlaceholder = 'Search roles',
   title = 'Come build with us',
   eyebrow,
   description,
@@ -319,7 +322,7 @@ export default function CareersBoard({
                   className="cg-crb__input"
                   type="search"
                   value={query}
-                  placeholder="Try “design” or “engineer”"
+                  placeholder={searchPlaceholder}
                   autoComplete="off"
                   spellCheck={false}
                   onChange={(e) => {

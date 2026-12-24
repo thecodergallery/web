@@ -19,6 +19,8 @@ export interface BorderBeamProps {
   radius?: number;
   /** Anchor for links such as #pricing. */
   id?: string;
+  /** Stops the beam. */
+  paused?: boolean;
   className?: string;
 }
 
@@ -30,6 +32,7 @@ export default function BorderBeam({
   borderWidth = 1.5,
   radius = 16,
   id,
+  paused = false,
   className = '',
 }: BorderBeamProps) {
   return (
@@ -45,7 +48,7 @@ export default function BorderBeam({
         } as CSSProperties
       }
     >
-      <span data-m="step" className="border-beam__spin" aria-hidden="true" />
+      <span data-m="step" className="border-beam__spin" style={paused ? { animationPlayState: 'paused' } : undefined} aria-hidden="true" />
       <div className="border-beam__content">{children}</div>
     </div>
   );

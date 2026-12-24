@@ -577,7 +577,15 @@ export default function UploadDropzone({
                       type="button"
                       className={C.act}
                       aria-label={'Retry ' + it.file.name}
-                      onClick={() => start(it.id, it.file)}
+                      onClick={(e) => {
+                        const row = e.currentTarget.closest('li');
+                        start(it.id, it.file);
+                        // Retry turns into Cancel: stay on it.
+                        window.setTimeout(() => {
+                          if (document.activeElement === document.body)
+                            row?.querySelector('button')?.focus({ preventScroll: true });
+                        }, 60);
+                      }}
                     >
                       {svg(ICON_RETRY)}
                     </button>

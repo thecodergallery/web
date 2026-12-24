@@ -1,16 +1,7 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type FormEvent,
-  type PointerEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type RefObject } from 'react';
 
 const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p, figure, dl, dd, ul, ol, blockquote, fieldset){margin:0;padding:0}:where([data-agency-template]) :where(ul, ol){list-style:none}:where([data-agency-template]) img{display:block;max-width:100%}:where([data-agency-template]) a{color:inherit}}
-[data-agency-template]{--ag-bg:var(--cg-bg, #f2eee7);--ag-fg:var(--cg-fg, #131211);--ag-panel:var(--cg-card, #e7e1d7);--ag-on-accent:#131211;--ag-muted:var(--cg-muted, color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg)));--ag-line:var(--cg-border, color-mix(in srgb, var(--ag-fg) 15%, transparent));--ag-sans:'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--ag-serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;--ag-gutter:clamp(16px, 2.4cqi, 40px);--ag-space:clamp(88px, 10cqi, 180px);--ag-ease:cubic-bezier(0.16, 1, 0.3, 1);position:relative;container-type:inline-size;overflow-x:clip;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--ag-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+[data-agency-template]{--ag-bg:var(--cg-bg, #f2eee7);--ag-fg:var(--cg-fg, #131211);--ag-panel:var(--cg-card, #e7e1d7);--ag-on-accent: var(--cg-on-accent, #131211);--ag-muted:var(--cg-muted, color-mix(in srgb, var(--ag-fg) 60%, var(--ag-bg)));--ag-line:var(--cg-border, color-mix(in srgb, var(--ag-fg) 15%, transparent));--ag-sans:'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;--ag-serif:'Instrument Serif', 'Iowan Old Style', Georgia, serif;--ag-gutter:clamp(16px, 2.4cqi, 40px);--ag-space:clamp(88px, 10cqi, 180px);--ag-ease:cubic-bezier(0.16, 1, 0.3, 1);position:relative;container-type:inline-size;overflow-x:clip;background:var(--ag-bg);color:var(--ag-fg);font-family:var(--ag-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 [data-agency-template][data-theme='dark']{--ag-bg:var(--cg-bg, #0e0d0c);--ag-fg:var(--cg-fg, #ede8df);--ag-panel:var(--cg-card, #1a1816);color-scheme:dark}
 [data-agency-template] *,[data-agency-template] *::before,[data-agency-template] *::after{box-sizing:border-box}
 [data-agency-template] :focus-visible{outline:2px solid var(--ag-accent);outline-offset:3px}
@@ -57,7 +48,8 @@ const STYLES = `@layer base{:where([data-agency-template]) :where(h1, h2, h3, p,
 [data-agency-template] [data-ag-case-media][data-reveal]{opacity:1;translate:0 0;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ag-ease)}
 [data-agency-template] [data-ag-case-media][data-reveal][data-shown]{clip-path:inset(-8px)}
 [data-agency-template] [data-ag-case]:focus-visible{outline:none}
-[data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]{outline:2px solid var(--ag-accent);outline-offset:4px}
+[data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]{position:relative}
+[data-agency-template] [data-ag-case]:focus-visible [data-ag-case-media]::after{content:'';position:absolute;inset:0;z-index:4;border:3px solid var(--ag-accent);box-shadow:inset 0 0 0 2px var(--ag-bg);pointer-events:none}
 @media (hover: hover) and (pointer: fine) {[data-agency-template] [data-ag-cursor]{display:grid}[data-agency-template] [data-ag-case]{cursor:none}[data-agency-template] [data-ag-work]:has([data-ag-case]:hover) [data-ag-cursor]{scale:1}[data-agency-template] [data-ag-case]:hover [data-ag-case-img]{scale:1.2}[data-agency-template] [data-ag-work]:has([data-ag-case]:hover) [data-ag-case]:not(:hover) [data-ag-case-img]{opacity:0.45;filter:grayscale(1)}}
 [data-agency-template] [data-ag-service-btn]:hover [data-ag-service-name],[data-agency-template] [data-ag-service][data-on] [data-ag-service-name]{opacity:1}
 [data-agency-template] [data-ag-service][data-on] [data-ag-service-name]{translate:0.12em 0}
@@ -481,6 +473,62 @@ function readForm(form: HTMLFormElement | null) {
   return values;
 }
 
+/**
+ * While the phone menu is open Tab stays in it and on its button, Escape closes it and goes back to the button,
+ * and the page behind it does not scroll.
+ */
+function useMenuTrap(root: RefObject<HTMLElement | null>, open: boolean, close: () => void) {
+  const end = useRef(close);
+  useEffect(() => {
+    end.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const button = root.current?.querySelector<HTMLElement>('[data-menu-button]');
+    const panel = document.getElementById(button?.getAttribute('aria-controls') ?? '');
+    if (!button || !panel || !button.getClientRects().length) return;
+    const page = document.documentElement;
+    const before = page.style.overflow;
+    page.style.overflow = 'hidden';
+    const key = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        end.current();
+        button.focus();
+      }
+      if (e.key !== 'Tab') return;
+      const stops = [button, ...panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input')].filter((el) => el.getClientRects().length);
+      const at = stops.indexOf(document.activeElement as HTMLElement);
+      e.preventDefault();
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+    };
+    // A link closes the menu, so focus goes on to the section it leads to.
+    const follow = (e: globalThis.MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('href')!.slice(1));
+      window.setTimeout(() => {
+        const at = document.activeElement;
+        if (at && at !== document.body && !panel.contains(at)) return;
+        if (target && !target.matches('a, button, input, [tabindex]')) {
+          target.tabIndex = -1;
+          target.style.outline = 'none';
+        }
+        (target ?? button).focus({ preventScroll: true });
+      }, 80);
+    };
+    const resize = () => !button.getClientRects().length && end.current();
+    window.addEventListener('keydown', key);
+    window.addEventListener('resize', resize);
+    panel.addEventListener('click', follow);
+    return () => {
+      page.style.overflow = before;
+      window.removeEventListener('keydown', key);
+      window.removeEventListener('resize', resize);
+      panel.removeEventListener('click', follow);
+    };
+  }, [open, root]);
+}
+
 export default function AgencyTemplate({
   brand = 'Studio Atlas',
   email = '',
@@ -517,9 +565,11 @@ export default function AgencyTemplate({
     done();
     // The form is often replaced by its answer. Move focus there, so keyboard users keep their place.
     window.setTimeout(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
       const answer = place?.querySelector<HTMLElement>('[role="status"]');
       if (!answer) return;
+      const box = answer.getBoundingClientRect();
+      if (box.top < 60 || box.bottom > window.innerHeight) answer.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (document.activeElement && document.activeElement !== document.body) return;
       answer.tabIndex = -1;
       answer.style.outline = 'none';
       answer.focus({ preventScroll: true });
@@ -530,6 +580,7 @@ export default function AgencyTemplate({
   const magnet = useRef<HTMLAnchorElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  useMenuTrap(root, menu, () => setMenu(false));
   const [service, setService] = useState(0);
   const [quote, setQuote] = useState(0);
   const [kinds, setKinds] = useState<string[]>([]);
@@ -540,12 +591,6 @@ export default function AgencyTemplate({
   useReveal(root);
   useScrollProgress(root, scrollContainer, setScrolled);
 
-  useEffect(() => {
-    if (!menu) return;
-    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [menu]);
 
   const follow = (e: PointerEvent<HTMLDivElement>) => {
     const el = work.current;
@@ -648,7 +693,7 @@ export default function AgencyTemplate({
           data-ag-menu-btn=""
           className="hidden items-center [gap:12px] [padding:10px_16px] [border:1px_solid_var(--ag-line)] rounded-full bg-none [color:inherit] [font:inherit] font-medium cursor-pointer [transition:color_0.5s_ease,border-color_0.5s_ease]"
           type="button"
-          aria-expanded={menu}
+          data-menu-button="" aria-expanded={menu}
           aria-controls="agency-template-menu"
           onClick={() => setMenu((m) => !m)}
         >
@@ -1131,7 +1176,7 @@ export default function AgencyTemplate({
             </p>
             <a
               data-ag-text-link=""
-              className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+              className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration,linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
               href="#contact"
             >
               We are hiring a senior designer <span aria-hidden="true">→</span>
@@ -1314,14 +1359,14 @@ export default function AgencyTemplate({
             <div className="flex flex-col [gap:8px] [font-size:17px]">
               <a
                 data-ag-text-link=""
-                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration,linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
                 href={`mailto:${EMAIL}`}
               >
                 {EMAIL}
               </a>
               <a
                 data-ag-text-link=""
-                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration, linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
+                className="inline-flex [gap:8px] [width:fit-content] [padding-bottom:2px] [background:var(--cg-decoration,linear-gradient(currentColor,currentColor))_0_100%_/_100%_1px_no-repeat] font-medium no-underline [transition:background-size_0.5s_var(--ag-ease),color_0.3s_ease]"
                 href="tel:+351210000000"
               >
                 +351 21 000 0000

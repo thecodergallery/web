@@ -36,7 +36,7 @@
 }
 .event-template {
   --of-muted: var(--cg-muted, color-mix(in srgb, var(--of-fg) 70%, transparent));
-  --of-faint: color-mix(in srgb, var(--of-fg) 56%, transparent);
+  --of-faint: color-mix(in srgb, var(--of-fg) 66%, transparent);
   --of-line: var(--cg-border, color-mix(in srgb, var(--of-fg) 14%, transparent));
   --of-line-strong: color-mix(in srgb, var(--of-fg) 34%, transparent);
   --of-soft: color-mix(in srgb, var(--of-accent) 12%, var(--of-bg));
@@ -135,15 +135,15 @@
     background-color 0.3s var(--of-ease),
     color 0.3s var(--of-ease);
 }
-.event-template .ev-button:hover:not(:disabled) {
+.event-template .ev-button:hover:not(:is(:disabled, [aria-disabled='true'])) {
   background: var(--of-fg);
   color: var(--of-bg);
 }
-.event-template .ev-button:hover:not(:disabled) .ev-arrow,
+.event-template .ev-button:hover:not(:is(:disabled, [aria-disabled='true'])) .ev-arrow,
 .event-template .ev-link:hover .ev-arrow {
   transform: translateX(3px);
 }
-.event-template .ev-button:disabled {
+.event-template .ev-button:is(:disabled, [aria-disabled='true']) {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -986,11 +986,11 @@
   height: 44px;
   border-radius: 999px;
 }
-.event-template .ev-stepper button:hover:not(:disabled) {
+.event-template .ev-stepper button:hover:not(:is(:disabled, [aria-disabled='true'])) {
   background: var(--of-fg);
   color: var(--of-bg);
 }
-.event-template .ev-stepper button:disabled {
+.event-template .ev-stepper button:is(:disabled, [aria-disabled='true']) {
   opacity: 0.35;
   cursor: not-allowed;
 }

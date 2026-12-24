@@ -112,16 +112,24 @@ export default function ProductRevealHero({
     const box = scrollContainer?.current ?? null;
     const target = box ?? window;
     let raf = 0;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // The headline has faded once the product is open. If the keyboard comes back to its links, so does the headline.
+    const back = () => {
+      if (Number(stage.style.getPropertyValue('--rh-fade')) > 0.5) return;
+      target.scrollBy({ top: outer.getBoundingClientRect().top - (box ? box.getBoundingClientRect().top : 0), behavior: 'instant' });
+    };
+    copy.addEventListener('focusin', back);
+    still.addEventListener('change', () => queue());
 
     const update = () => {
       raf = 0;
       const vh = box ? box.clientHeight : window.innerHeight;
-      const H = Math.max(vh, vh * (1 + lenRef.current));
+      const H = still.matches ? vh * 1.35 : Math.max(vh, vh * (1 + lenRef.current));
       if (Math.abs(outer.offsetHeight - H) > 1) outer.style.height = `${H}px`;
-      stage.style.height = `${vh}px`;
+      stage.style.height = `${still.matches ? H : vh}px`;
       const W = stage.clientWidth;
       const top = outer.getBoundingClientRect().top - (box ? box.getBoundingClientRect().top : 0);
-      const raw = Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
+      const raw = still.matches ? 0 : Math.min(1, Math.max(0, -top / Math.max(1, H - vh)));
       const p = raw * raw * (3 - 2 * raw);
       // where the frame starts: just under the headline, inset from the sides
       const start = Math.min(copy.offsetTop + copy.offsetHeight + Math.min(56, vh * 0.06), vh * 0.8);
@@ -148,6 +156,7 @@ export default function ProductRevealHero({
     return () => {
       cancelAnimationFrame(raf);
       refresh.current = null;
+      copy.removeEventListener('focusin', back);
       target.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
       ro.disconnect();

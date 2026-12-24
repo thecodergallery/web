@@ -3,7 +3,7 @@
   --gh-fg: var(--cg-fg, #f4f4f5);
   --gh-muted: var(--cg-muted, #a3a3ab);
   --gh-line: var(--cg-border, #2f2f35);
-  --gh-field: #1b1b1f;
+  --gh-field: var(--cg-card, #1b1b1f);
   --gh-glyph: var(--gh-accent);
   container-type: inline-size;
   position: relative;
@@ -21,7 +21,7 @@
   --gh-fg: var(--cg-fg, #101011);
   --gh-muted: var(--cg-muted, #57575c);
   --gh-line: var(--cg-border, #d2d2d1);
-  --gh-field: #ffffff;
+  --gh-field: var(--cg-card, #ffffff);
   --gh-glyph: var(--cg-ink, #101011);
 }
 
@@ -152,6 +152,7 @@
     border-radius: 16px;
   }
   .glyph-hero__input {
+    flex: none;
     height: 46px;
   }
 }
@@ -279,5 +280,36 @@
   [data-drum-wheel] {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
   }
 }

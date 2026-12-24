@@ -224,9 +224,13 @@ export default function LocationsHours({
                   event.preventDefault();
                   setSel(next);
                   event.currentTarget.querySelectorAll('button')[next]?.focus();
+                  event.currentTarget.querySelectorAll('button')[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
                 }}>
                 {locations.map((l, i) => (
-                  <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={l.name} type="button" role="tab" id={id + '-tab-' + i} aria-controls={id + '-panel'} tabIndex={i === sel ? 0 : -1} className="locations-hours__tab" aria-selected={i === sel} onClick={() => setSel(i)}>
+                  <button data-m="key" style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }} key={l.name} type="button" role="tab" id={id + '-tab-' + i} aria-controls={id + '-panel'} tabIndex={i === sel ? 0 : -1} className="locations-hours__tab" aria-selected={i === sel} onClick={(e) => {
+                      setSel(i);
+                      e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    }}>
                     <span className="locations-hours__tab-name">{l.name}</span>
                     {l.area && <span className="locations-hours__tab-area">{l.area}</span>}
                   </button>

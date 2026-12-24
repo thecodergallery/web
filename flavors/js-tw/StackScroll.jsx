@@ -65,7 +65,7 @@ export default function StackScroll({
 
     const update = () => {
       raf = 0;
-      const items = Array.from(list.children);
+      const items = Array.from(list.children).filter((el) => el.tagName !== 'STYLE');
       const boxTop = box ? box.getBoundingClientRect().top : 0;
       // how far each card has slid over the one before it (0 to 1)
       const arrive = items.map((el, j) => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useSyncExternalStore, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import './Carousel.css';
 
 export type CarouselVariant = 'row' | 'centered' | 'stacked';
@@ -59,7 +59,8 @@ export default function Carousel({
   const count = slides.length;
   const wrap = loop || variant === 'stacked';
   const current = count ? ((index % count) + count) % count : 0;
-  const playing = autoplay && count > 1 && !paused && !hover && !focus && !dragging;
+  const reduced = useSyncExternalStore(watchMotion, readMotion, () => true);
+  const playing = autoplay && !reduced && count > 1 && !paused && !hover && !focus && !dragging;
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -317,4 +318,12 @@ export default function Carousel({
       )}
     </section>
   );
+}
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+const readMotion = () => window.matchMedia(motionQuery).matches;
+function watchMotion(update: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', update);
+  return () => media.removeEventListener('change', update);
 }

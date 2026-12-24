@@ -673,6 +673,37 @@ const styles = `.booking-widget {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Pause button for content that moves by itself. */
+[data-cg-pause][data-cg-pause] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-cg-pause] svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+[data-cg-pause][data-cg-pause]:focus-visible {
+  outline: 2px solid var(--cg-focus, currentColor);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cg-pause][data-cg-pause] {
+    display: none;
+  }
 }`;
 
 /**
@@ -690,6 +721,23 @@ const demoTaken = (d, t) => {
   for (const c of t) h = (h * 33 + c.charCodeAt(0)) % 9973;
   return h % 3 === 0;
 };
+
+/** Stops and restarts the motion. Hidden when the visitor asks for less motion. */
+function PauseButton({ held, onToggle, style = {} }) {
+  return (
+    <button
+      type="button"
+      data-cg-pause=""
+      aria-label={held ? 'Play animation' : 'Pause animation'}
+      style={style}
+      onClick={onToggle}
+    >
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path d={held ? 'M3 1l8 5-8 5z' : 'M2 1h3v10H2zM7 1h3v10H7z'} />
+      </svg>
+    </button>
+  );
+}
 
 /** @param {Record<string, any>} props */
 export default function BookingWidget({
@@ -723,6 +771,7 @@ export default function BookingWidget({
   grain = 0.25,
   id,
   className = '',
+  showPause = true,
 }) {
   // Dates depend on the visitor's clock, so the calendar fills in after the page loads.
   const [today, setToday] = useState(null);
@@ -802,6 +851,13 @@ export default function BookingWidget({
 
   const s = services[service];
   const canvasRef = useRef(null);
+  const [held, setHeld] = useState(false);
+  const hold = useRef(false);
+  const nudge = useRef(null);
+  useEffect(() => {
+    hold.current = held;
+    nudge.current?.();
+  }, [held]);
   const preview = picked ?? cells.find((c) => c?.open && c.inMonth && times.some((t) => !isTaken(c.d, t)))?.d;
   const available = times.map((t) => !!preview && !isTaken(preview, t));
   const previewLabel = preview ? fmt(preview, { weekday: 'short', month: 'short', day: 'numeric' }) : 'Choose a date';
@@ -866,7 +922,7 @@ export default function BookingWidget({
         ctx.setTransform(d, 0, 0, d, 0, 0);
         ctx.clearRect(0, 0, w, h);
         ctx.save();
-        clock = still ? 0 : clock + dt * 0.016 * speed;
+        clock = still ? 0 : hold.current ? clock : clock + dt * 0.016 * speed;
         x = still ? 0 : x + (px - x) * 0.09 * dt;
         y = still ? 0 : y + (py - y) * 0.09 * dt;
         const tint = getComputedStyle(canvas).color;
@@ -912,7 +968,7 @@ export default function BookingWidget({
         const delta = Math.atan2(Math.sin(target - spring.angle), Math.cos(target - spring.angle));
         const k = Math.min(1.5, dt * speed);
         spring.v = (spring.v + delta * 0.095 * k) * Math.pow(0.64, k);
-        spring.angle = still ? target : spring.angle + spring.v * k;
+        spring.angle = still || hold.current ? target : spring.angle + spring.v * k;
         for (let j = 0; j < count; j++) {
           const a = start + j * stepAngle;
           const color = flags[j] === '0' ? '#ffffff20' : j === active ? secondary : tint;
@@ -956,11 +1012,12 @@ export default function BookingWidget({
           ctx.globalAlpha = 1;
         }
       }
-      if (!still) wake();
+      if (!still && !hold.current) wake();
     };
     function wake() {
       if (visible && !frame) frame = requestAnimationFrame(paint);
     }
+    nudge.current = wake;
     const observer = new IntersectionObserver(([entry]) => {
       visible = !!entry?.isIntersecting;
       wake();
@@ -1060,6 +1117,20 @@ export default function BookingWidget({
                 className="booking-widget__service"
                 data-on={i === service || undefined}
                 disabled={locked}
+                tabIndex={i === service ? 0 : -1}
+                onKeyDown={(e) => {
+                  const by =
+                    e.key === 'ArrowDown' || e.key === 'ArrowRight'
+                      ? 1
+                      : e.key === 'ArrowUp' || e.key === 'ArrowLeft'
+                        ? -1
+                        : 0;
+                  if (!by) return;
+                  e.preventDefault();
+                  const next = (i + by + services.length) % services.length;
+                  setService(next);
+                  e.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
+                }}
                 onClick={() => setService(i)}
               >
                 <span className="booking-widget__radio" aria-hidden="true" />
@@ -1096,6 +1167,13 @@ export default function BookingWidget({
                 ? previewLabel + ' · ' + available.filter(Boolean).length + ' open · Tap an arc'
                 : 'Select an available day'}
           </figcaption>
+          {showPause && (
+            <PauseButton
+              held={held}
+              onToggle={() => setHeld((h) => !h)}
+              style={{ position: 'absolute', right: 12, top: 12, zIndex: 2 }}
+            />
+          )}
         </figure>
         <div className="booking-widget__card">
           {status === 'done' && picked && time ? (
@@ -1153,8 +1231,9 @@ export default function BookingWidget({
                   type="button"
                   className="booking-widget__arrow"
                   aria-label="Previous month"
-                  disabled={locked || !canBack}
-                  onClick={() => move(-1)}
+                  disabled={locked}
+                  aria-disabled={!canBack || undefined}
+                  onClick={() => canBack && move(-1)}
                 >
                   ←
                 </button>
@@ -1169,8 +1248,9 @@ export default function BookingWidget({
                   type="button"
                   className="booking-widget__arrow"
                   aria-label="Next month"
-                  disabled={locked || !canNext}
-                  onClick={() => move(1)}
+                  disabled={locked}
+                  aria-disabled={!canNext || undefined}
+                  onClick={() => canNext && move(1)}
                 >
                   →
                 </button>
