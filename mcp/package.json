@@ -1,6 +1,6 @@
 {
   "name": "codergallery-mcp",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "MCP server for CoderGallery: lets Cursor, Claude Code, Codex, VS Code and Lovable find, explain and install free animated React components and page sections.",
   "type": "module",
   "license": "MIT",

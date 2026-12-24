@@ -178,7 +178,7 @@ const styles = `.faq-stack {
 }
 .fs-index {
   justify-content: space-between;
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   padding: 10px 0;
   color: var(--muted);
 }
@@ -196,7 +196,7 @@ const styles = `.faq-stack {
 .fs-tab {
   flex: none;
   white-space: nowrap;
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   color: var(--muted);
 }
 .fs-mark {

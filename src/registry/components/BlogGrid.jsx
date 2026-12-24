@@ -14,7 +14,7 @@ const SHAPES = ['circle', 'arch', 'stripes', 'grid', 'half'];
 const initials = (name) =>
   name
     .split(/\s+/)
-    .filter(Boolean)
+    .filter((w) => /^[\p{L}\p{N}]/u.test(w))
     .slice(0, 2)
     .map((w) => w[0].toUpperCase())
     .join('');

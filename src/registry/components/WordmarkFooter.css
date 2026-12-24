@@ -19,7 +19,7 @@
 .wordmark-footer__inner {
   max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
-  padding: clamp(56px, 8cqi, 100px) clamp(20px, 5cqi, 56px) 0;
+  padding: clamp(56px, 8cqi, 100px) var(--cg-section-x, clamp(20px, 5cqi, 56px)) 0;
 }
 
 .wordmark-footer__top {

@@ -252,7 +252,7 @@ const C = {
   swatchFill: 'absolute inset-0',
   inputRow: 'flex items-stretch gap-2',
   input:
-    'flex-1 min-w-0 h-10 px-3 rounded-[10px] border border-[color:var(--cp-border)] bg-[color:var(--cp-well)] text-[color:var(--cp-fg)] [font:inherit] text-[13px] font-[var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cg-focus,var(--cp-fg))]',
+    'flex-1 min-w-0 h-10 px-3 rounded-[10px] border border-[color:var(--cp-border)] bg-[color:var(--cp-well)] text-[color:var(--cp-fg)] [font:inherit] text-[13px] [font-family:var(--cg-font-mono,Geist_Mono_Variable,Geist_Mono,ui-monospace,SFMono-Regular,Menlo,monospace)] focus-visible:[outline-style:solid] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cg-focus,var(--cp-fg))]',
   iconBtn:
     'flex-none inline-grid place-items-center size-10 rounded-[10px] border border-[color:var(--cp-border)] bg-transparent text-[color:var(--cp-fg)] cursor-pointer hover:bg-[color:color-mix(in_oklab,var(--cp-fg)_8%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--cg-focus,var(--cp-fg))]',
   formatSel:

@@ -165,7 +165,7 @@ export default function Terminal({
             fontFamily:
               'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))',
           }}
-          className="absolute left-1/2 -translate-x-1/2 font-mono text-[13px] font-medium leading-none tracking-[0.04em] opacity-75"
+          className="absolute left-1/2 -translate-x-1/2 [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13px] font-medium leading-none tracking-[0.04em] opacity-75"
         >
           {title}
         </span>
@@ -180,7 +180,7 @@ export default function Terminal({
       <pre className="sr-only">{lines.join('\n')}</pre>
       <div
         style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-        className="px-5 pb-[22px] pt-[18px] font-mono text-[13.5px] leading-[1.75]"
+        className="px-5 pb-[22px] pt-[18px] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] text-[13.5px] leading-[1.75]"
         aria-hidden="true"
       >
         {rows.map((row, i) => {

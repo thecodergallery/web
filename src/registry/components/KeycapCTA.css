@@ -140,7 +140,7 @@
 .keycap-cta__hint {
   margin: 24px 0 0;
   color: var(--kc-muted);
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 13px;
   letter-spacing: 0.08em;
 }

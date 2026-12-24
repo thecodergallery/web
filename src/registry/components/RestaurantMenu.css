@@ -258,7 +258,7 @@
   border: 1px solid var(--rm-line);
   border-radius: 6px;
   color: var(--rm-muted);
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.06em;

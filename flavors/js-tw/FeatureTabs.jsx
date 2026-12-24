@@ -240,7 +240,7 @@ const styles = `.feature-tabs {
 }
 .feature-tabs__num {
   display: block;
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   margin-bottom: 10px;
 }
 .feature-tabs__num:empty {
@@ -475,7 +475,7 @@ const styles = `.feature-tabs {
 .feature-tabs__code {
   display: grid;
   gap: 4px;
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: clamp(13px, 1.6cqi, 15px);
 }
 

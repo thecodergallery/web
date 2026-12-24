@@ -20,7 +20,7 @@ function MechDrum({ text }: { text: string }) {
   }, []);
   const chars = Array.from(text);
   return (
-    <span ref={ref} data-drum="">
+    <span ref={ref} data-drum={/\d/.test(text) ? '' : undefined}>
       <span data-drum-text="">{text}</span>
       {chars.map((c, i) =>
         c >= '0' && c <= '9' ? (
@@ -322,7 +322,7 @@ function Card({ c, i, total, readLabel }: { c: CaseStudy; i: number; total: numb
               <i />
               <i />
               <i />
-              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex-1 ml-[8px] p-[3px_10px] rounded-[10px] bg-[#fbfaf7] font-mono [font-size:13px] [color:rgba(16,16,17,0.72)]">
+              <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="flex-1 ml-[8px] p-[3px_10px] rounded-[10px] bg-[#fbfaf7] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] [color:rgba(16,16,17,0.72)]">
                 {c.url ?? c.client.toLowerCase().replace(/[^a-z0-9]+/g, '') + '.com'}
               </span>
             </div>

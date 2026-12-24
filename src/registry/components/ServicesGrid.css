@@ -339,7 +339,7 @@
 
 .services-grid__duration {
   color: var(--sg-muted);
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 13px;
   letter-spacing: 0.04em;
 }

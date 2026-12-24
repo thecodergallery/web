@@ -264,7 +264,7 @@ export default function HowItWorksSteps({
                 <span
                   style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                   data-hw-num=""
-                  className="font-mono [font-size:13px] font-semibold [transition:opacity_0.3s,transform_0.3s]"
+                  className="[font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] font-semibold [transition:opacity_0.3s,transform_0.3s]"
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>

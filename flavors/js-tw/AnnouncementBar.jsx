@@ -20,7 +20,7 @@ function MechDrum({ text }) {
   }, []);
   const chars = Array.from(text);
   return (
-    <span ref={ref} data-drum="">
+    <span ref={ref} data-drum={/\d/.test(text) ? '' : undefined}>
       <span data-drum-text="">{text}</span>
       {chars.map((c, i) =>
         c >= '0' && c <= '9' ? (
@@ -412,7 +412,7 @@ export default function AnnouncementBar({
             <div
               style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               data-ab-count=""
-              className="flex items-center gap-[6px] flex-none font-mono [font-size:13px] tabular-nums"
+              className="flex items-center gap-[6px] flex-none [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] tabular-nums"
               aria-label={`${endsLabel} ${clock.map((c) => `${c.v}${c.u}`).join(' ')}`}
             >
               <span className="mr-[4px] text-[color:var(--ab-muted)] ">{endsLabel}</span>

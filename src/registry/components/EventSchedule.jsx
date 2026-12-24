@@ -590,6 +590,7 @@ export default function EventSchedule({
                       <span className="cg-evs__avatar" aria-hidden="true">
                         {p.name
                           .split(/\s+/)
+                          .filter((w) => /^[\p{L}\p{N}]/u.test(w))
                           .slice(0, 2)
                           .map((w) => w.charAt(0))
                           .join('')}

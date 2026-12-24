@@ -316,7 +316,7 @@ export default function Changelog({
                     >
                       <span
                         style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                        className="font-mono [font-size:14px] font-semibold"
+                        className="[font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:14px] font-semibold"
                       >
                         v{r.version}
                       </span>
@@ -348,7 +348,7 @@ export default function Changelog({
                         fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
                       }}
                       data-cl-version=""
-                      className="p-[5px_12px] [border:1px_solid_var(--cl-line)] rounded-[10px] font-mono [font-size:13px] font-semibold"
+                      className="p-[5px_12px] [border:1px_solid_var(--cl-line)] rounded-[10px] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] font-semibold"
                       data-latest={i === 0 || undefined}
                     >
                       v{r.version}

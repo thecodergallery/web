@@ -234,7 +234,7 @@ export default function HowItWorksSteps({
                 data-hw-node=""
                 className="relative z-[1] grid place-items-center w-[48px] h-[48px] [border:1px_solid_var(--hw-line)] rounded-full bg-[var(--hw-bg)] text-[color:var(--hw-muted)] [transition:background_0.4s,border-color_0.4s,color_0.4s,transform_0.4s_cubic-bezier(0.3,1.5,0.5,1)]"
               >
-                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-hw-num="" className="font-mono [font-size:13px] font-semibold [transition:opacity_0.3s,transform_0.3s]">
+                <span style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} data-hw-num="" className="[font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] font-semibold [transition:opacity_0.3s,transform_0.3s]">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <svg

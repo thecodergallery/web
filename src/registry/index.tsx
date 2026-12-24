@@ -4069,7 +4069,7 @@ export default function Home() {
     ],
     props: [
       ["logo","ReactNode","—","Replaces the initial and name inside the brand link."],
-      ["transparentAtTop","boolean","false","Transparent until the scroll threshold."],
+      ["transparentAtTop","boolean","false","No bar until the scroll threshold: the menu lies on the first section, for example a hero photo."],
       ["mobileBreakpoint","number","760","Container width in pixels below which the menu collapses."],
       ["showCtaOnMobile","boolean","undefined","Auto hides the bar CTA through 400px. False also hides the drawer CTA."],
       ['brand', 'string', "'Northwind'", 'Your name, at the left.'],
@@ -5249,7 +5249,7 @@ const anchorRow: PropRow = ['id', 'string', '—', 'Anchor for links such as #pr
 export const allComponents: RegistryItem[] = meta.items.map((m) => {
   const base = m.category === 'Templates' ? { ...defs[m.slug], props: [...defs[m.slug].props, submitRow] } : defs[m.slug];
   const def = anchored.has(m.category) && !noAnchor.has(m.slug) ? { ...base, props: [...base.props, anchorRow] } : base;
-  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display and --cg-font-body on an ancestor.'];
+  const palette: PropRow = ['CSS variables', 'CSS', 'local palette', 'Try Preview page palette. Inherit colours where used. Set --cg-bg, --cg-fg, --cg-muted, --cg-card, --cg-card-fg (optional), --cg-border, --cg-accent, --cg-ink and --cg-paper (optional: dark and light text on accent or ink surfaces), --cg-font-display, --cg-font-body and --cg-font-mono (numbers and small labels) on an ancestor.'];
   if (!decorated.has(m.slug)) return { ...m, ...def, props: [...def.props, palette] };
   return {
     ...m, ...def,

@@ -78,7 +78,7 @@ const styles = `/* Pause button for content that moves by itself. */
   font-size: clamp(15px, 1.8cqw, 19px);
 }
 .event-horizon-404 small {
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   letter-spacing: 0.14em;
 }
 .event-horizon-404 .home {

@@ -369,7 +369,7 @@ export default function RestaurantMenu({
                         TAGS[t] ? (
                           <abbr style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
                             key={t}
-                            className="p-[2px_7px] [border:1px_solid_var(--rm-line)] rounded-[6px] text-[color:var(--rm-muted)] font-mono [font-size:10px] font-semibold tracking-[0.06em] no-underline [cursor:help]"
+                            className="p-[2px_7px] [border:1px_solid_var(--rm-line)] rounded-[6px] text-[color:var(--rm-muted)] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:10px] font-semibold tracking-[0.06em] no-underline [cursor:help]"
                             title={TAGS[t]}
                           >
                             {t === 'spicy' ? 'HOT' : t.toUpperCase()}

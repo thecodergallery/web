@@ -122,7 +122,7 @@
   align-items: center;
   gap: 6px;
   flex: none;
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }

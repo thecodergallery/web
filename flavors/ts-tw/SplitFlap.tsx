@@ -160,7 +160,7 @@ export default function SplitFlap({
   return (
     <span data-mech="split-flap"
       ref={ref}
-      className={`inline-block font-mono font-semibold leading-none ${className}`}
+      className={`inline-block [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] font-semibold leading-none ${className}`}
       style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': tileColor ?? 'var(--cg-card, #1b1b1f)', '--sf-text': textColor ?? 'var(--cg-fg, #f4f4f5)', '--sf-step': `${stepMs}ms` } as CSSProperties}
     >
       <style>{STYLES}</style>

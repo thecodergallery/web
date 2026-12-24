@@ -423,7 +423,7 @@ export default function ServicesGrid({
                     <span
                       style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
                       data-sg-duration=""
-                      className="text-[color:var(--sg-muted)] font-mono [font-size:13px] tracking-[0.04em]"
+                      className="text-[color:var(--sg-muted)] [font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] tracking-[0.04em]"
                     >
                       {s.duration}
                     </span>

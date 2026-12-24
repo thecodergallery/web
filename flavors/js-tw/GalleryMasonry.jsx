@@ -306,7 +306,7 @@ export default function GalleryMasonry({
                   {c ?? allLabel}
                   <span
                     style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }}
-                    className="font-mono [font-size:13px] opacity-[0.9]"
+                    className="[font-family:var(--cg-font-mono,var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace))] [font-size:13px] opacity-[0.9]"
                   >
                     {c ? images.filter((im) => im.category === c).length : images.length}
                   </span>

@@ -43,7 +43,7 @@ Rules enforced by `scripts/build-registry.mjs`: a component may import only `rea
 2. Accessibility: full keyboard support; visible focus with `--cg-focus`; correct ARIA and roles; `prefers-reduced-motion` respected (animation stops or simplifies); text on accent fills uses `--cg-accent-text`; contrast checked (`node checks/contrast.mjs <fg> <bg>`).
 3. Performance: clean up listeners, requestAnimationFrame, observers and timers on unmount; animate `transform` and `opacity` where possible; no layout thrash; avoid heavy work on every render; canvas/WebGL pauses off-screen.
 4. No glitches: fast resize, mount/unmount, route changes, React StrictMode double-mount, hidden tab, touch, 320px to 1440px width with no horizontal overflow.
-5. Theming: read `--cg-bg`, `--cg-fg`, `--cg-muted`, `--cg-card`, `--cg-card-fg`, `--cg-border`, `--cg-accent`, `--cg-ink`, `--cg-paper`, `--cg-font-display`, `--cg-font-body` with sensible fallbacks, so the palette demo works (see README, "One palette across a page").
+5. Theming: read `--cg-bg`, `--cg-fg`, `--cg-muted`, `--cg-card`, `--cg-card-fg`, `--cg-border`, `--cg-accent`, `--cg-ink`, `--cg-paper`, `--cg-font-display`, `--cg-font-body`, `--cg-font-mono` with sensible fallbacks, so the palette demo works (see README, "One palette across a page").
 6. Props are typed (TS flavours), documented in the props table, and have sensible defaults.
 7. Do not put real personal data, real brand logos or third-party copyrighted images in demos.
 

@@ -542,7 +542,7 @@ function MechDrum({ text }) {
   }, []);
   const chars = Array.from(text);
   return (
-    <span ref={ref} data-drum="">
+    <span ref={ref} data-drum={/\d/.test(text) ? '' : undefined}>
       <span data-drum-text="">{text}</span>
       {chars.map((c, i) =>
         c >= '0' && c <= '9' ? (

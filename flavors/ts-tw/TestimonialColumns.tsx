@@ -170,7 +170,7 @@ const styles = `.testimonial-columns {
   color: var(--cg-on-accent, oklch(from var(--tc-accent) clamp(0, (0.64 - l) * 1000, 1) 0 0));
   width: 100%;
   padding: 12px;
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 .tc-window {
   height: calc(var(--tc-wall) - 38px);
@@ -194,7 +194,7 @@ const styles = `.testimonial-columns {
   height: 34px;
   background: var(--soft);
   border-radius: 50%;
-  font: 13px Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 13px var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   margin-bottom: 16px;
 }
 .tc-room figcaption {
@@ -402,6 +402,7 @@ function Tape({
                   <b aria-hidden="true">
                     {t.name
                       .split(' ')
+                      .filter((word) => /^[\p{L}\p{N}]/u.test(word))
                       .map((word) => word[0])
                       .join('')
                       .slice(0, 2)}

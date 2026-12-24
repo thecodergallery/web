@@ -26,9 +26,9 @@
 
 .departure-hero__inner {
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--cg-section-max, 1240px);
   margin: 0 auto;
-  padding: clamp(56px, 8cqi, 112px) clamp(20px, 5cqi, 56px);
+  padding: clamp(56px, 8cqi, 112px) var(--cg-section-x, clamp(20px, 5cqi, 56px));
 }
 
 .departure-hero__meta {
@@ -85,8 +85,8 @@
   display: inline-flex;
   gap: 0.08em;
   margin-top: 0.22em;
-  font-family: Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: min(10.5rem, calc((min(100cqi, 1240px) - clamp(40px, 10cqi, 112px)) / (var(--dh-size) * 0.9)));
+  font-family: var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: min(10.5rem, calc((min(100cqi, var(--cg-section-max, 1240px)) - 2 * var(--cg-section-x, clamp(20px, 5cqi, 56px))) / (var(--dh-size) * 0.9)));
   line-height: 1;
 }
 

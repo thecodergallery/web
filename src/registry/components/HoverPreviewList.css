@@ -135,7 +135,7 @@
   align-self: start;
   padding-top: 0.6em;
   color: var(--hpl-muted);
-  font: 500 13px/1 Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 13px/1 var(--cg-font-mono, Geist Mono Variable, Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-variant-numeric: tabular-nums;
   transition: color 0.3s ease;
 }

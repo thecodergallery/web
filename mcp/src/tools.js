@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.5.0';
+export const VERSION = '1.5.1';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -60,6 +60,7 @@ const THEME_ROOT = `:root {
   --cg-paper: #f4f4f5;     /* optional: light text on ink fills */
   --cg-font-display: "Geist", ui-sans-serif, sans-serif; /* headings, big numbers, wordmarks */
   --cg-font-body: "Geist", ui-sans-serif, sans-serif;            /* everything else */
+  --cg-font-mono: "Geist Mono", ui-monospace, monospace; /* rolling numbers and small technical labels */
 }`;
 
 // Glass and Soft have colours of their own. The Mechanical ones above would flatten their layers.
@@ -75,8 +76,9 @@ function themeRoot(style = 'mechanical') {
   /* These are the ${STYLES[style].label} colours for theme="dark". Leave them out to keep them, or put your own here. */
 ${names.map((n, i) => `  ${n}: ${dark[i]};`).join('\n')}
   --cg-accent: #ff5a1f;
-${style === 'glass' ? '  /* --cg-glass-backdrop: none;  add this to show your own picture behind the panels */\n' : ''}  --cg-font-display: "Geist", ui-sans-serif, sans-serif;
+${style === 'glass' ? '  /* The shapes behind the glass take their colours from --cg-accent. Keep them: on a plain page the panels look flat without them.\n     Only when the page has its own photo or gradient behind the sections, add --cg-glass-backdrop: none; */\n' : ''}  --cg-font-display: "Geist", ui-sans-serif, sans-serif;
   --cg-font-body: "Geist", ui-sans-serif, sans-serif;
+  --cg-font-mono: "Geist Mono", ui-monospace, monospace; /* rolling numbers and small technical labels */
 }
 /* For theme="light" use: ${names.map((n, i) => `${n}: ${light[i]}`).join('; ')} */`;
 }
@@ -96,7 +98,7 @@ Pick one for the whole page and pass it as \`style\` to get_component, get_compo
 Rules that keep a page consistent:
 - Pass the same \`theme\` ('dark' or 'light') and \`accent\` to every component, and match --cg-accent to that accent.
 - Light page: light --cg-bg and --cg-card, dark --cg-fg. Dark page: the opposite. Keep text readable on --cg-card (set --cg-card-fg if needed).
-- Load the two fonts at page level (e.g. @fontsource or Google Fonts) and name them in --cg-font-display and --cg-font-body.
+- Load the two fonts at page level (e.g. @fontsource or Google Fonts) and name them in --cg-font-display and --cg-font-body. Numbers and small labels use a monospaced font: for a classic or elegant brand, set --cg-font-mono to the body font.
 - \`decoration="none"\` removes decorative gradients and glows. Readability shading stays.
 - Video hero only (optional): --cg-hero-title-size, --cg-hero-title-weight, --cg-hero-copy-width and --cg-hero-shade (a full background value, e.g. a left-to-right gradient when the copy sits on the left).
 - Sections line up by themselves: the same page width, side and top spacing and heading size. To change them for the whole page, set --cg-section-max (1240px), --cg-section-x, --cg-section-y and --cg-title-size on :root.
