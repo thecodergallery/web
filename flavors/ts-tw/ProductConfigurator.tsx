@@ -538,7 +538,7 @@ export default function ProductConfigurator({
       <div className={C.inner}>
         <div className={C.grid}>
           <div className={C.stageWrap}>
-            <figure className={C.stage} data-finish={look.finish} data-lit={lit || undefined} style={stageVars}>
+            <figure data-m="pane" className={C.stage} data-finish={look.finish} data-lit={lit || undefined} style={stageVars}>
               <svg className={C.svg} viewBox="0 0 320 400" role="img" aria-label={previewLabel}>
                 <defs>
                   <pattern id={sid + '-wood'} width="26" height="9" patternUnits="userSpaceOnUse">
@@ -600,7 +600,7 @@ export default function ProductConfigurator({
             </button>
           </div>
 
-          <form className={C.form} onSubmit={submit} onKeyDown={onFormKey} noValidate>
+          <form data-m="pane" className={C.form} onSubmit={submit} onKeyDown={onFormKey} noValidate>
             <header className={C.head}>
               {shownEyebrow && <p className={C.eyebrow}>{shownEyebrow}</p>}
               {name && (

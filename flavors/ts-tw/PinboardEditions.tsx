@@ -491,7 +491,7 @@ export default function PinboardEditions({
       <style>{styles}</style>
       <header>
         <h2>{title}</h2>
-        <small>
+        <small data-m="pill">
           {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
         </small>
       </header>
@@ -589,7 +589,7 @@ export default function PinboardEditions({
         })}
       </div>
       <footer>
-        <b aria-live={playing ? 'off' : 'polite'}>{showLabels ? items[active]?.title : ''}</b>
+        <b data-m="pill" aria-live={playing ? 'off' : 'polite'}>{showLabels ? items[active]?.title : ''}</b>
         {showControls && items.length <= 12 && (
           <div className="film">
             {items.map((item, i) => (

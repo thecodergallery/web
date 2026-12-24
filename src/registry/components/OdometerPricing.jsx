@@ -80,6 +80,7 @@ export default function OdometerPricing({
   const [touched, setTouched] = useState(false);
   return (
     <section
+      data-mech="odometer-pricing"
       id={id}
       className={`odometer-pricing ${className}`}
       data-theme={theme}
@@ -98,6 +99,7 @@ export default function OdometerPricing({
             {text && <p className="op-text">{text}</p>}
           </div>
           <button
+            data-m="pill"
             type="button"
             className="op-lever"
             role="switch"
@@ -125,7 +127,7 @@ export default function OdometerPricing({
           {plans.map((p, i) => {
             const price = Math.max(0, Math.round(yearly ? p.yearly : p.monthly));
             return (
-              <article key={p.name} data-on={i === picked || undefined}>
+              <article data-m="slab" key={p.name} data-on={i === picked || undefined}>
                 <h3>
                   <label>
                     <input
@@ -162,7 +164,11 @@ export default function OdometerPricing({
                     ))}
                   </ul>
                 )}
-                {p.cta && <a href={p.href || '#'}>{p.cta}</a>}
+                {p.cta && (
+                  <a data-m="plain" href={p.href || '#'}>
+                    {p.cta}
+                  </a>
+                )}
               </article>
             );
           })}

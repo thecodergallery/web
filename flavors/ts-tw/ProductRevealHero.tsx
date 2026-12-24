@@ -268,11 +268,11 @@ export default function ProductRevealHero({
 
   return (
     <section id={id} data-mech="product-reveal-hero" ref={outerRef} data-reveal-hero="" className={`relative h-[300svh] bg-[var(--rh-bg)] text-[color:var(--rh-fg)] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cg-decoration': decoration === 'none' ? 'none' : undefined, '--rh-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
-      <div ref={stageRef} data-rh-stage className="sticky top-0 h-[100svh] overflow-hidden [container-type:inline-size]">
+      <div data-m="scene" ref={stageRef} data-rh-stage className="sticky top-0 h-[100svh] overflow-hidden [container-type:inline-size]">
         <style>{STYLES}</style>
         <div ref={copyRef} className="relative mx-auto flex max-w-[900px] translate-y-[var(--rh-lift)] flex-col items-center px-[clamp(20px,6cqi,48px)] pt-[clamp(48px,8cqi,104px)] text-center opacity-[var(--rh-fade)]">
           {eyebrow && (
-            <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--rh-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--rh-muted)]">
+            <span data-m="tag" className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--rh-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--rh-muted)]">
               <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--rh-accent)]" aria-hidden="true" />
               {eyebrow}
             </span>
@@ -281,7 +281,7 @@ export default function ProductRevealHero({
           {text && <p className="mb-0 mt-[18px] max-w-[30em] text-[clamp(1rem,1.6cqi,1.125rem)] leading-[1.55] text-[color:var(--rh-muted)] [text-wrap:balance]">{text}</p>}
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {primaryLabel && (
-              <a className="group inline-flex h-12 items-center gap-2.5 rounded-[10px] px-[22px] text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))] bg-[var(--rh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--rh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref}>
+              <a data-m="main" className="group inline-flex h-12 items-center gap-2.5 rounded-[10px] px-[22px] text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))] bg-[var(--rh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--rh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref}>
                 {primaryLabel}
                 <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                   →
@@ -295,7 +295,7 @@ export default function ProductRevealHero({
             )}
           </div>
         </div>
-        <div data-rh-frame className="absolute left-0 top-0 h-full w-full origin-top-left overflow-hidden rounded-[var(--rh-r)] border border-[color:var(--rh-line)] bg-[var(--rh-surface)] [container-type:inline-size] [will-change:transform]">{children ?? <MockApp />}</div>
+        <div data-m="pane" data-rh-frame className="absolute left-0 top-0 h-full w-full origin-top-left overflow-hidden rounded-[var(--rh-r)] border border-[color:var(--rh-line)] bg-[var(--rh-surface)] [container-type:inline-size] [will-change:transform]">{children ?? <MockApp />}</div>
       </div>
     <style>{mech}</style></section>
   );

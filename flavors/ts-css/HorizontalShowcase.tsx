@@ -341,7 +341,7 @@ export default function HorizontalShowcase({
         </h2>
       </div>
       <div className="cg-hs__aside">
-        {text ? <p className="cg-hs__text">{text}</p> : null}
+        {text ? <p data-m="pill" className="cg-hs__text">{text}</p> : null}
         {allLabel ? (
           <a data-m="key" className="cg-hs__all" href={allHref}>
             <span>{allLabel}</span>
@@ -411,7 +411,7 @@ export default function HorizontalShowcase({
         </div>
       ) : (
         <div ref={trackRef} className="cg-hs__track">
-          <div ref={pinRef} className="cg-hs__pin">
+          <div data-m="scene" ref={pinRef} className="cg-hs__pin">
             {head}
             <ul ref={reelRef} className="cg-hs__reel">
               {projects.map((p, i) => {

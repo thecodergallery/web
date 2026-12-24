@@ -97,7 +97,7 @@ export default function TactileKeys({
   }, [keyboard]);
 
   return (
-    <div id={id}
+    <div data-mech="tactile-keys" id={id}
       className={`tactile-keys ${className}`}
       style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)',
         '--tk-size': `${size}px`,

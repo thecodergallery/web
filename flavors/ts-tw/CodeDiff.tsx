@@ -588,11 +588,11 @@ export default function CodeDiff({
 
   return (
     <div id={id} data-mech="code-diff" className={C.root + ' ' + className} data-theme={theme} data-decoration={decoration} style={vars}>
-      <div className={C.card}>
+      <div data-m="pane" className={C.card}>
         <div className={C.head}>
           <div className={C.info}>
             {file && <span className={C.file}>{file}</span>}
-            {(note ?? (sample ? 'Sample code' : '')) && <span className={C.note}>{note ?? 'Sample code'}</span>}
+            {(note ?? (sample ? 'Sample code' : '')) && <span data-m="tag" className={C.note}>{note ?? 'Sample code'}</span>}
             <span className={C.stats}>
               <span className={C.stat} data-kind="add" aria-hidden="true">
                 +{adds}

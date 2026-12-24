@@ -766,7 +766,11 @@ export default function PodcastPlayer({
           </div>
           <div className={C.intro}>
             <p className={C.kicker}>
-              {eyebrow && <span className={C.eyebrow}>{eyebrow}</span>}
+              {eyebrow && (
+                <span data-m="tag" className={C.eyebrow}>
+                  {eyebrow}
+                </span>
+              )}
               {show && <span className={C.show}>{show}</span>}
             </p>
             {title && (
@@ -784,7 +788,7 @@ export default function PodcastPlayer({
           </div>
         </header>
 
-        <div className={C.deck}>
+        <div data-m="pane" className={C.deck}>
           {hasSrc && (
             <audio
               ref={audioRef}
@@ -808,7 +812,7 @@ export default function PodcastPlayer({
           )}
           <div className={C.top}>
             <button
-              data-m="key"
+              data-m="key main"
               data-main=""
               type="button"
               className={C.play}
@@ -940,7 +944,7 @@ export default function PodcastPlayer({
         </div>
 
         <div className={C.below}>
-          <div className={C.chapters}>
+          <div data-m="pane" className={C.chapters}>
             <h3 className={C.h3Chap}>Chapters</h3>
             {chaps.length === 0 ? (
               <p className={C.empty}>No chapters for this episode.</p>
@@ -966,7 +970,7 @@ export default function PodcastPlayer({
             )}
           </div>
 
-          <div className={C.transcript}>
+          <div data-m="pane" className={C.transcript}>
             <div className={C.trHead}>
               <h3 id={trId} className={C.h3}>
                 Transcript

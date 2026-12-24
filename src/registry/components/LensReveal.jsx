@@ -333,7 +333,9 @@ export default function LensReveal({
   const mag = clamp(magnify, 1, 4);
 
   return (
-    <div id={id}
+    <div
+      data-m="pane"
+      id={id}
       data-mech="lens-reveal"
       className={'cg-lens ' + className}
       data-theme={theme}

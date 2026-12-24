@@ -202,6 +202,7 @@ export default function TypingDeck({
   );
   return (
     <section
+      data-mech="typing-deck"
       id={anchor}
       ref={root}
       className={`typing-deck ${className}`}
@@ -209,7 +210,7 @@ export default function TypingDeck({
       aria-label={label}
       style={{ '--m-accent-prop': accent }}
     >
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <form
           className="td-screen"
           data-m="well"

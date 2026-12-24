@@ -274,6 +274,7 @@ export default function ProductRevealHero({
       }}
     >
       <div
+        data-m="scene"
         ref={stageRef}
         data-rh-stage
         className="sticky top-0 h-[100svh] overflow-hidden [container-type:inline-size]"
@@ -284,7 +285,10 @@ export default function ProductRevealHero({
           className="relative mx-auto flex max-w-[900px] translate-y-[var(--rh-lift)] flex-col items-center px-[clamp(20px,6cqi,48px)] pt-[clamp(48px,8cqi,104px)] text-center opacity-[var(--rh-fade)]"
         >
           {eyebrow && (
-            <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--rh-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--rh-muted)]">
+            <span
+              data-m="tag"
+              className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--rh-line)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--rh-muted)]"
+            >
               <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--rh-accent)]" aria-hidden="true" />
               {eyebrow}
             </span>
@@ -306,6 +310,7 @@ export default function ProductRevealHero({
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             {primaryLabel && (
               <a
+                data-m="main"
                 className="group inline-flex h-12 items-center gap-2.5 rounded-[10px] px-[22px] text-[15px] font-medium no-underline transition-colors focus-visible:transition-none duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cg-focus,var(--rh-fg))] bg-[var(--rh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--rh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--rh-accent),#000_48%)] active:[translate:0_3px]"
                 href={primaryHref}
               >
@@ -330,6 +335,7 @@ export default function ProductRevealHero({
           </div>
         </div>
         <div
+          data-m="pane"
           data-rh-frame
           className="absolute left-0 top-0 h-full w-full origin-top-left overflow-hidden rounded-[var(--rh-r)] border border-[color:var(--rh-line)] bg-[var(--rh-surface)] [container-type:inline-size] [will-change:transform]"
         >

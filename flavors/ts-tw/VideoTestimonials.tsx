@@ -526,7 +526,7 @@ export default function VideoTestimonials({
               );
               return (
                 <li key={i} className={C.item}>
-                  <article className={C.tile} aria-labelledby={tid}>
+                  <article data-m="pane" className={C.tile} aria-labelledby={tid}>
                     {it.src ? (
                       <button data-m="slab"
                         type="button"

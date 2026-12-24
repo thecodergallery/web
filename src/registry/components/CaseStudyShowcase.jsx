@@ -323,9 +323,13 @@ export default function CaseStudyShowcase({
             </h2>
           </div>
           <div className="case-showcase__aside">
-            {text && <p className="case-showcase__text">{text}</p>}
+            {text && (
+              <p data-m="pill" className="case-showcase__text">
+                {text}
+              </p>
+            )}
             {allLabel && (
-              <a className="case-showcase__all" href={allHref}>
+              <a data-m="plain" className="case-showcase__all" href={allHref}>
                 {allLabel}
                 <span aria-hidden="true">↗</span>
               </a>

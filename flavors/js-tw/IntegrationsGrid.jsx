@@ -354,6 +354,7 @@ export default function IntegrationsGrid({
 
           {current && (
             <div
+              data-m="pane"
               data-ig-caption=""
               className="flex items-start gap-[14px] min-h-[72px] p-[18px_20px] [border:1px_solid_var(--ig-line)] rounded-[16px] [animation:integrations-grid-in_0.4s_cubic-bezier(0.2,0.8,0.2,1)]"
               aria-live={paused ? 'polite' : 'off'}

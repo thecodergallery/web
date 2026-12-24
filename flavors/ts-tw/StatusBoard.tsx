@@ -495,7 +495,7 @@ export default function StatusBoard({
       <header className={C.head}>
         <div className={C.kicker}>
           <span className={C.eyebrow}>Status</span>
-          {shownNote && <span className={C.note}>{shownNote}</span>}
+          {shownNote && <span data-m="tag" className={C.note}>{shownNote}</span>}
         </div>
         <h2 id={titleId} className={C.title}>
           {title}
@@ -503,7 +503,7 @@ export default function StatusBoard({
         {desc && <p className={C.text}>{desc}</p>}
       </header>
 
-      <div className={C.banner} data-status={worst ?? undefined}>
+      <div data-m="pane" className={C.banner} data-status={worst ?? undefined}>
         <span className={C.bannerIcon}>
           <Icon status={worst} />
         </span>
@@ -526,7 +526,7 @@ export default function StatusBoard({
             <span className={C.axisLine} />
             <span>{end !== null ? fmt.day(dayKey(end)) : 'Latest'}</span>
           </div>
-          <ul className={C.services} aria-label="Services">
+          <ul data-m="pane" className={C.services} aria-label="Services">
             {rows.map((r, ri) => {
               const sel = dayOf(ri);
               const shown = active?.row === ri;
@@ -536,7 +536,7 @@ export default function StatusBoard({
                 <li key={r.service.id + '-' + ri} className={C.row}>
                   <div className={C.rowHead}>
                     <h3 className={C.name}>{r.service.name}</h3>
-                    <span className={C.pill} data-status={r.now}>
+                    <span data-m="tag" className={C.pill} data-status={r.now}>
                       <Icon status={r.now} />
                       {label(r.now)}
                     </span>
@@ -607,7 +607,7 @@ export default function StatusBoard({
       )}
       {rows.length === 0 && <p className={C.empty}>No services have been added yet.</p>}
 
-      <div className={C.incidents}>
+      <div data-m="pane" className={C.incidents}>
         <h3 id={incId} className={C.incTitle}>
           Incident history
         </h3>
@@ -629,7 +629,7 @@ export default function StatusBoard({
                   <div className={C.incBody}>
                     <h4 className={C.incName}>{i.title}</h4>
                     <p className={C.incMeta}>
-                      <span className={C.pill} data-status={impact}>
+                      <span data-m="tag" className={C.pill} data-status={impact}>
                         <Icon status={impact} />
                         {label(impact)}
                       </span>

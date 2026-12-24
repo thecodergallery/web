@@ -401,6 +401,7 @@ export default function VideoHero({
           >
             {primaryLabel && (
               <a
+                data-m="main"
                 data-vh-primary=""
                 className="inline-flex items-center gap-[10px] h-[52px] p-[0_24px] rounded-[10px] [font-size:15px] font-semibold no-underline whitespace-nowrap [transition:transform_0.3s_cubic-bezier(0.3,1.5,0.5,1)] bg-[var(--vh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--vh-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--vh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--vh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--vh-accent),#000_48%)] active:[translate:0_3px]"
                 href={primaryHref}

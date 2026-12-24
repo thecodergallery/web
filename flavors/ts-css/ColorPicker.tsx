@@ -307,7 +307,7 @@ export default function ColorPicker({
   } as CSSProperties;
 
   return (
-    <div id={id} data-mech="color-picker" data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
+    <div data-m="pane" id={id} data-mech="color-picker" data-theme={theme} data-disabled={disabled || undefined} className={C.root + ' ' + className} style={vars}>
       <div
         ref={areaRef}
         className={C.area}

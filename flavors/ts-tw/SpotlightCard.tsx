@@ -72,7 +72,7 @@ export default function SpotlightCard({
   };
 
   return (
-    <div id={id} data-mech="spotlight-card"
+    <div id={id} data-mech="spotlight-card" data-m="pane"
       ref={ref}
       onPointerMove={handleMove}
       onPointerDown={handleMove}

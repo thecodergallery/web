@@ -285,7 +285,10 @@ export default function OrbitHero({
 
       <div className="pointer-events-none relative z-[1] mx-auto flex w-full max-w-[720px] flex-col items-center px-6 py-[clamp(64px,9cqi,120px)] text-center [&>*]:pointer-events-auto">
         {eyebrow && (
-          <span className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--oh-line)] bg-[var(--oh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--oh-muted)]">
+          <span
+            data-m="tag"
+            className="inline-flex items-center gap-2.5 rounded-[10px] border border-[color:var(--oh-line)] bg-[var(--oh-bg)] py-1.5 pl-2.5 pr-3.5 text-[13px] leading-[1.4] text-[color:var(--oh-muted)]"
+          >
             <i data-m="lamp" className="h-2 w-2 rounded-full bg-[var(--oh-accent)]" />
             {eyebrow}
           </span>
@@ -308,6 +311,7 @@ export default function OrbitHero({
           <div className="mt-[34px] flex flex-wrap justify-center gap-3">
             {primaryLabel && (
               <a
+                data-m="main"
                 className={`${btn} bg-[var(--oh-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--oh-accent)_clamp(0,(0.64_-_l)*1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--oh-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--oh-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--oh-accent),#000_48%)] active:[translate:0_3px]`}
                 href={primaryHref}
               >

@@ -1,0 +1,5 @@
+[data-mech][data-theme] {
+  --mrt-bg: var(--g-ground);
+  --mrt-fg: var(--g-ink);
+  --mrt-muted: var(--g-muted);
+}

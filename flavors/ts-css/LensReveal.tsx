@@ -331,7 +331,7 @@ export default function LensReveal({
   const mag = clamp(magnify, 1, 4);
 
   return (
-    <div id={id} data-mech="lens-reveal" className={'cg-lens ' + className} data-theme={theme} data-decoration={decoration} style={{ '--lr-accent-prop': accent } as CSSProperties}>
+    <div data-m="pane" id={id} data-mech="lens-reveal" className={'cg-lens ' + className} data-theme={theme} data-decoration={decoration} style={{ '--lr-accent-prop': accent } as CSSProperties}>
       <div
         ref={stageRef}
         className="cg-lens__stage"

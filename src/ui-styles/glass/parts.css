@@ -26,18 +26,19 @@
   --g-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
   --g-blue: #2f54ff;
   --g-sky: #8fd3ff;
-  /* The round shape's size, and where the stripes start. */
+  /* The round shape's size, and where the stripes start, and how wide the blue one is. */
   --g-disc: min(300px, 34cqi);
   --g-from: 56%;
+  --g-band: 22%;
   --g-backdrop: var(
     --cg-glass-backdrop,
     radial-gradient(circle at 0 100%, var(--g-a) 0 var(--g-disc), transparent calc(var(--g-disc) + 1px)),
     linear-gradient(
       114deg,
       transparent var(--g-from),
-      var(--g-blue) calc(var(--g-from) + 1px) calc(var(--g-from) + 22%),
-      var(--g-sky) calc(var(--g-from) + 22% + 1px) calc(var(--g-from) + 30%),
-      transparent calc(var(--g-from) + 30% + 1px)
+      var(--g-blue) calc(var(--g-from) + 1px) calc(var(--g-from) + var(--g-band)),
+      var(--g-sky) calc(var(--g-from) + var(--g-band) + 1px) calc(var(--g-from) + var(--g-band) + 8%),
+      transparent calc(var(--g-from) + var(--g-band) + 8% + 1px)
     )
   );
 }
@@ -101,6 +102,19 @@
   background: var(--g-fill);
   color: var(--g-ink);
   box-shadow: none;
+}
+
+/* @part pill */
+/* Pill: a loose line of text that lies straight on the picture. */
+[data-mech] [data-m~='pill'] {
+  width: fit-content;
+  padding: 7px 14px;
+  border: 1px solid var(--g-rim);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--g-solid) 78%, transparent);
+  color: var(--g-ink);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
 }
 
 /* @part key */
@@ -249,6 +263,35 @@
   background: #fff;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
   cursor: grab;
+}
+
+/* @part scene */
+/* Scene: the part of a tall section that stays on screen. It carries the picture, so that doesn't slide past. */
+[data-mech] [data-m~='scene'] {
+  background: var(--g-backdrop), var(--g-ground);
+}
+
+/* @part belt */
+/* Belt: a strip of glass that things ride on. */
+[data-mech] [data-m~='belt'] {
+  padding-block: 14px;
+  border: 1px solid var(--g-rim);
+  border-inline: 0;
+  background: var(--g-pane);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+}
+
+/* @part drum */
+/* The numbers sit in the glass, without dark windows. */
+[data-mech] [data-drum] {
+  gap: 0;
+}
+[data-mech] [data-drum-col] {
+  width: 0.66em;
+  background: none;
+  color: inherit;
+  box-shadow: none;
 }
 
 /* @part hatch drop flap */

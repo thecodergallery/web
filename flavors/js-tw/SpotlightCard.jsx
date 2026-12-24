@@ -59,6 +59,7 @@ export default function SpotlightCard({ children, spotlightColor, size = 380, id
     <div
       id={id}
       data-mech="spotlight-card"
+      data-m="pane"
       ref={ref}
       onPointerMove={handleMove}
       onPointerDown={handleMove}

@@ -215,7 +215,13 @@ export default function RestaurantMenu({
           )}
         </div>
 
-        <div className="restaurant-menu__panel" role="tabpanel" aria-label={cat?.name} key={`${tab}-${want.join()}`}>
+        <div
+          data-m="pane"
+          className="restaurant-menu__panel"
+          role="tabpanel"
+          aria-label={cat?.name}
+          key={`${tab}-${want.join()}`}
+        >
           {cat?.note && (
             <p
               style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
@@ -295,9 +301,13 @@ export default function RestaurantMenu({
 
         {(note || buttonLabel) && (
           <div className="restaurant-menu__foot">
-            {note && <p className="restaurant-menu__note">{note}</p>}
+            {note && (
+              <p data-m="pill" className="restaurant-menu__note">
+                {note}
+              </p>
+            )}
             {buttonLabel && (
-              <a className="restaurant-menu__button" href={buttonHref}>
+              <a data-m="main" className="restaurant-menu__button" href={buttonHref}>
                 {buttonLabel}
               </a>
             )}

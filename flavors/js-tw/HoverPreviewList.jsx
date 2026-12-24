@@ -386,6 +386,7 @@ export default function HoverPreviewList({
       )}
       {total > 0 ? (
         <ul
+          data-m="pane"
           ref={listRef}
           className={C.list}
           onPointerMove={onMove}

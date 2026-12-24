@@ -11,15 +11,6 @@
   /* The intro runs wide on a tablet, so the stripes start later. */
   --g-from: 63%;
 }
-/* The numbers sit in the glass, without dark windows. */
-[data-mech] [data-drum] {
-  gap: 0;
-}
-[data-mech] [data-drum-col] {
-  width: 0.62em;
-  background: none;
-  color: inherit;
-}
 /* The three panes share one side padding, and the sliders fill their pane when the estimate is taller. */
 [data-mech] [data-m~='pane'] {
   padding-inline: clamp(18px, 3cqi, 28px);

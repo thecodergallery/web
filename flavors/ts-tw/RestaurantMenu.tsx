@@ -330,7 +330,7 @@ export default function RestaurantMenu({
           )}
         </div>
 
-        <div className="min-h-[240px]" role="tabpanel" aria-label={cat?.name} key={`${tab}-${want.join()}`}>
+        <div data-m="pane" className="min-h-[240px]" role="tabpanel" aria-label={cat?.name} key={`${tab}-${want.join()}`}>
           {cat?.note && (
             <p style={{ fontFamily: 'var(--cg-font-body, revert-layer)' }} className="m-[18px_0_0] text-[color:var(--rm-muted)] [font-size:13px] text-center ">{cat.note}</p>
           )}
@@ -393,9 +393,9 @@ export default function RestaurantMenu({
 
         {(note || buttonLabel) && (
           <div className="flex flex-wrap items-center justify-center gap-[16px_24px] mt-[clamp(36px,5cqi,56px)] text-center">
-            {note && <p className="m-0 text-[color:var(--rm-muted)] [font-size:14px]">{note}</p>}
+            {note && <p data-m="pill" className="m-0 text-[color:var(--rm-muted)] [font-size:14px]">{note}</p>}
             {buttonLabel && (
-              <a
+              <a data-m="main"
                 data-rm-button=""
                 className="inline-flex items-center p-[13px_22px] rounded-[10px] [font-size:15px] font-semibold no-underline [transition:transform_0.2s] bg-[var(--rm-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--rm-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--rm-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--rm-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--rm-accent),#000_48%)] active:[translate:0_3px]"
                 href={buttonHref}

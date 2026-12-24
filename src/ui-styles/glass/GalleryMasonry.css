@@ -1,0 +1,9 @@
+[data-mech][data-theme] {
+  --gm-bg: var(--g-ground);
+  --gm-fg: var(--g-ink);
+  --gm-muted: var(--g-muted);
+  --gm-line: var(--g-rim);
+  --gm-card: var(--g-pane);
+  --gm-soft: var(--g-fill);
+  background: var(--g-backdrop), var(--g-ground);
+}

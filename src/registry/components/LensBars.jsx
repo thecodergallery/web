@@ -167,6 +167,7 @@ export default function LensBars({
   if (!count)
     return (
       <div
+        data-m="pane"
         data-mech="lens-bars"
         data-theme={theme}
         className={'lbr-card ' + className}
@@ -181,7 +182,14 @@ export default function LensBars({
   }
   const value = current ?? count - 1;
   return (
-    <div id={id} className={'lbr-card ' + className} style={surface}>
+    <div
+      data-m="pane"
+      data-mech="lens-bars"
+      data-theme={theme}
+      id={id}
+      className={'lbr-card ' + className}
+      style={surface}
+    >
       <div style={{ fontSize: 13, color: muted }}>{title}</div>
       <div className="lbr-total">
         <MechDrum text={String(format.format(total))} />
@@ -254,7 +262,6 @@ export default function LensBars({
           </strong>
         </div>
         <button
-          data-m="slab"
           type="button"
           className="lbr-best"
           onPointerEnter={() => set(best)}

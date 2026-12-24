@@ -114,7 +114,7 @@ export default function Terminal({
   const done = still ? rows.length : line;
 
   return (
-    <div id={anchor} ref={ref} className={`terminal ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
+    <div data-m="pane" data-mech="terminal" id={anchor} ref={ref} className={`terminal ${className}`} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--term-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <div className="terminal__bar">
         <span className="terminal__dots" aria-hidden="true">
           <i />

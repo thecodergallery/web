@@ -244,7 +244,7 @@ export default function VideoHero({
           {text && <p className="video-hero__text">{text}</p>}
           <div className="video-hero__actions">
             {primaryLabel && (
-              <a className="video-hero__primary" href={primaryHref}>
+              <a data-m="main" className="video-hero__primary" href={primaryHref}>
                 {primaryLabel}
                 <span aria-hidden="true">→</span>
               </a>

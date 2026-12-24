@@ -567,7 +567,7 @@ export default function RelayBoard({
   const now = crew[at];
   const centre = ((at + 0.5) / Math.max(1, crew.length)) * 100;
   return (
-    <section id={anchor}
+    <section data-mech="relay-board" id={anchor}
       ref={root}
       className={`relay-board-tw ${className}`}
       data-theme={theme}
@@ -584,7 +584,7 @@ export default function RelayBoard({
       }
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

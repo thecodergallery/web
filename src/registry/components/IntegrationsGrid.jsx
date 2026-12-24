@@ -200,7 +200,12 @@ export default function IntegrationsGrid({
           </div>
 
           {current && (
-            <div className="integrations-grid__caption" aria-live={paused ? 'polite' : 'off'} key={current.name}>
+            <div
+              data-m="pane"
+              className="integrations-grid__caption"
+              aria-live={paused ? 'polite' : 'off'}
+              key={current.name}
+            >
               <span
                 data-m="lamp"
                 className="integrations-grid__dot"

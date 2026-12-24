@@ -317,6 +317,7 @@ export default function ContourCTA({
     >
       <style>{STYLES}</style>
       <div
+        data-m="pane"
         ref={cardRef}
         data-cc-card
         className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[var(--cg-section-max,1240px)] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]"
@@ -360,6 +361,7 @@ export default function ContourCTA({
         <div className="flex flex-wrap gap-3">
           {primaryLabel && (
             <a
+              data-m="main"
               className="group inline-flex h-[54px] items-center gap-2.5 rounded-[10px] border border-transparent bg-[var(--cc-ink)] shadow-[0_4px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:[translate:0_3px] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]"
               href={primaryHref}
             >
@@ -371,6 +373,7 @@ export default function ContourCTA({
           )}
           {secondaryLabel && (
             <a
+              data-m="plain"
               className="inline-flex h-[54px] items-center rounded-[10px] border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]"
               href={secondaryHref}
             >

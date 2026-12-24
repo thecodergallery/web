@@ -964,7 +964,7 @@ export default function GlobeReach({
           ) : null}
         </div>
 
-        <div className={C.lists}>
+        <div data-m="pane" className={C.lists}>
           <div className={C.block}>
             <h3 id={uid + '-cities'} className={C.label}>
               {listTitle} <span className={C.count}><MechDrum text={String(cities.length)} /></span>
@@ -1005,7 +1005,7 @@ export default function GlobeReach({
               </h3>
               <ul className={C.routes} aria-labelledby={uid + '-routes'}>
                 {validRoutes.map((r, i) => (
-                  <li key={r.from + '-' + r.to + '-' + i} className={C.route}>
+                  <li data-m="tag" key={r.from + '-' + r.to + '-' + i} className={C.route}>
                     <span>{byId.get(r.from)?.name}</span>
                     <span className={C.arrow} aria-hidden="true">
                       →

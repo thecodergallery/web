@@ -462,18 +462,23 @@ export default function CodeDiff({
   );
 
   return (
-    <div id={id}
+    <div
+      id={id}
       data-mech="code-diff"
       className={'cg-cdiff ' + className}
       data-theme={theme}
       data-decoration={decoration}
       style={vars}
     >
-      <div className="cg-cdiff__card">
+      <div data-m="pane" className="cg-cdiff__card">
         <div className="cg-cdiff__head">
           <div className="cg-cdiff__info">
             {file && <span className="cg-cdiff__file">{file}</span>}
-            {(note ?? (sample ? 'Sample code' : '')) && <span className="cg-cdiff__note">{note ?? 'Sample code'}</span>}
+            {(note ?? (sample ? 'Sample code' : '')) && (
+              <span data-m="tag" className="cg-cdiff__note">
+                {note ?? 'Sample code'}
+              </span>
+            )}
             <span className="cg-cdiff__stats">
               <span className="cg-cdiff__stat" data-kind="add" aria-hidden="true">
                 +{adds}

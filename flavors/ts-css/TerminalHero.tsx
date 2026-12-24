@@ -155,7 +155,7 @@ export default function TerminalHero({
           {text && <p className="terminal-hero__text">{text}</p>}
           <div className="terminal-hero__actions">
             {primaryLabel && (
-              <a className="terminal-hero__btn terminal-hero__btn--primary" href={primaryHref}>
+              <a data-m="main" className="terminal-hero__btn terminal-hero__btn--primary" href={primaryHref}>
                 {primaryLabel}
                 <span className="terminal-hero__arrow" aria-hidden="true">
                   →

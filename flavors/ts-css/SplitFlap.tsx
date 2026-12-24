@@ -23,7 +23,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
   }, [cur, target, stepMs]);
 
   return (
-    <span className="split-flap__tile">
+    <span data-m="node" className="split-flap__tile">
       <span className="split-flap__half split-flap__half--top">
         <span className="split-flap__glyph">{cur}</span>
       </span>
@@ -116,7 +116,7 @@ export default function SplitFlap({
   }, [active, held, paused, reduced, index, list.length, stepMs, interval]);
 
   return (
-    <span
+    <span data-mech="split-flap"
       ref={ref}
       className={`split-flap ${className}`}
       style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': tileColor ?? 'var(--cg-card, #1b1b1f)', '--sf-text': textColor ?? 'var(--cg-fg, #f4f4f5)', '--sf-step': `${stepMs}ms` } as CSSProperties}

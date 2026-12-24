@@ -262,6 +262,7 @@ export default function KeycapCTA({
               <i key={i} className="w-[calc(var(--kc-size)*0.45)]" aria-hidden="true" />
             ) : (
               <span
+                data-m="keycap"
                 key={i}
                 data-kc-key
                 className="grid h-[var(--kc-size)] w-[var(--kc-size)] cursor-pointer touch-manipulation select-none place-items-center rounded-[calc(var(--kc-size)*0.2)] bg-[var(--kc-c)] text-[color:var(--kc-key-text)]"
@@ -283,6 +284,7 @@ export default function KeycapCTA({
           </p>
         )}
         <a
+          data-m="main"
           ref={linkRef}
           data-kc-enter
           className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[16px] px-7 text-base font-semibold text-[var(--cg-ink,#101011)] no-underline bg-[var(--kc-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--kc-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--kc-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] active:[translate:0_3px]"

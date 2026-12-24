@@ -451,12 +451,16 @@ export default function CaseStudyShowcase({
           </div>
           <div className="flex flex-col items-start gap-[18px]">
             {text && (
-              <p className="max-w-[26em] m-0 text-[color:var(--csh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]">
+              <p
+                data-m="pill"
+                className="max-w-[26em] m-0 text-[color:var(--csh-muted)] [font-size:clamp(1rem,1.5cqi,1.125rem)] leading-[1.55]"
+              >
                 {text}
               </p>
             )}
             {allLabel && (
               <a
+                data-m="plain"
                 data-csh-all=""
                 className="inline-flex items-center gap-[8px] p-[10px_18px] [border:1px_solid_var(--csh-line)] rounded-[10px] text-inherit [font-size:14px] font-medium no-underline [transition:background-color_0.2s,border-color_0.2s]"
                 href={allHref}

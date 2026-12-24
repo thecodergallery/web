@@ -22,7 +22,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
   }, [cur, target, stepMs]);
 
   return (
-    <span className="departure-hero__tile">
+    <span data-m="node" className="departure-hero__tile">
       <span className="departure-hero__half departure-hero__half--top">
         <span className="departure-hero__glyph">{cur}</span>
       </span>
@@ -183,7 +183,7 @@ export default function DepartureBoardHero({
           {text && <p className="departure-hero__text">{text}</p>}
           <div className="departure-hero__actions">
             {primaryLabel && (
-              <a className="departure-hero__btn departure-hero__btn--primary" href={primaryHref}>
+              <a data-m="main" className="departure-hero__btn departure-hero__btn--primary" href={primaryHref}>
                 {primaryLabel}
                 <span className="departure-hero__arrow" aria-hidden="true">
                   →

@@ -76,6 +76,7 @@ export default function TactileKeys({
 
   return (
     <div
+      data-mech="tactile-keys"
       id={id}
       className={`inline-flex flex-wrap gap-[var(--tk-gap)] pb-[var(--tk-depth)] ${className}`}
       style={{

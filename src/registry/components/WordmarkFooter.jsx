@@ -24,7 +24,7 @@ export default function WordmarkFooter({
       links: [{ label: 'Instagram' }, { label: 'GitHub' }, { label: 'YouTube' }, { label: 'Newsletter' }],
     },
   ],
-  note = undefined, // undefined: a copyright line with the current year; "" hides it
+  note,
   legal = [{ label: 'Privacy' }, { label: 'Terms' }],
   wordSize = undefined,
   clip = true,
@@ -146,7 +146,8 @@ export default function WordmarkFooter({
   }, [word, wordSize, clip]);
 
   return (
-    <footer id={id}
+    <footer
+      id={id}
       data-mech="wordmark-footer"
       ref={rootRef}
       className={`wordmark-footer ${className}`}
@@ -158,7 +159,7 @@ export default function WordmarkFooter({
       }}
     >
       <div className="wordmark-footer__inner">
-        <div className="wordmark-footer__top">
+        <div data-m="pane" className="wordmark-footer__top">
           {tagline && <p className="wordmark-footer__tagline">{tagline}</p>}
           <nav className="wordmark-footer__cols" aria-label="Footer">
             {columns.map((c) => (
@@ -186,7 +187,7 @@ export default function WordmarkFooter({
         <div className="wordmark-footer__bottom">
           {footNote && <span>{footNote}</span>}
           {legal.length > 0 && (
-            <span className="wordmark-footer__links">
+            <span data-m="pill" className="wordmark-footer__links">
               {legal.map((l) => (
                 <a key={l.label} href={l.href || '#'}>
                   {l.label}

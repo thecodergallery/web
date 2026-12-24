@@ -65,7 +65,7 @@ function Flap({ target, stepMs }: { target: string; stepMs: number }) {
   }, [cur, target, stepMs]);
 
   return (
-    <span data-sf-tile="" className="relative inline-block h-[1.22em] w-[0.94em] [perspective:3em]">
+    <span data-m="node" data-sf-tile="" className="relative inline-block h-[1.22em] w-[0.94em] [perspective:3em]">
       <span className={TOP}>
         <span className={GLYPH}>{cur}</span>
       </span>
@@ -158,7 +158,7 @@ export default function SplitFlap({
   }, [active, held, paused, reduced, index, list.length, stepMs, interval]);
 
   return (
-    <span
+    <span data-mech="split-flap"
       ref={ref}
       className={`inline-block font-mono font-semibold leading-none ${className}`}
       style={{ fontFamily: 'var(--cg-font-display, var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif))', '--sf-tile': tileColor ?? 'var(--cg-card, #1b1b1f)', '--sf-text': textColor ?? 'var(--cg-fg, #f4f4f5)', '--sf-step': `${stepMs}ms` } as CSSProperties}

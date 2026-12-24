@@ -338,7 +338,7 @@ export default function PromptHero({
             {text && <p className="cg-ph__text">{text}</p>}
           </header>
 
-          <form className="cg-ph__form" onSubmit={submit}>
+          <form data-m="pane" className="cg-ph__form" onSubmit={submit}>
             <div className="cg-ph__bar">
               <label htmlFor={fieldId} className="cg-ph__label">
                 {label}
@@ -385,7 +385,7 @@ export default function PromptHero({
               <p id={hintId} className="cg-ph__hint" data-error={empty || undefined}>
                 {empty ? 'Type a prompt first.' : 'Enter to send, Shift + Enter for a new line.'}
               </p>
-              <button type="submit" className="cg-ph__send">
+              <button data-m="main" type="submit" className="cg-ph__send">
                 <span>{submitLabel}</span>
                 <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M10 16V4M5 9l5-5 5 5" />
@@ -414,9 +414,9 @@ export default function PromptHero({
             </div>
           )}
 
-          <figure className="cg-ph__preview" aria-labelledby={uid + '-cap'}>
+          <figure data-m="pane" className="cg-ph__preview" aria-labelledby={uid + '-cap'}>
             <figcaption id={uid + '-cap'} className="cg-ph__cap">
-              <span className="cg-ph__badge">{sent !== null ? 'Sent' : previewLabel}</span>
+              <span data-m="tag" className="cg-ph__badge">{sent !== null ? 'Sent' : previewLabel}</span>
               <span className="cg-ph__note">{sent !== null ? note : previewNote}</span>
             </figcaption>
             {sent !== null ? (

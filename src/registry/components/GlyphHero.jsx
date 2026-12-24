@@ -329,7 +329,7 @@ export default function GlyphHero({
       <canvas ref={canvasRef} className="glyph-hero__canvas" aria-hidden="true" />
       <div className="glyph-hero__inner">
         {eyebrow && (
-          <span className="glyph-hero__eyebrow">
+          <span data-m="tag" className="glyph-hero__eyebrow">
             <i data-m="lamp" className="glyph-hero__dot" aria-hidden="true" />
             {eyebrow}
           </span>
@@ -359,7 +359,7 @@ export default function GlyphHero({
             {successText}
           </p>
         ) : (
-          <form className="glyph-hero__form" onSubmit={submit}>
+          <form data-m="pane" className="glyph-hero__form" onSubmit={submit}>
             <input
               data-m="well"
               style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
@@ -373,6 +373,7 @@ export default function GlyphHero({
               autoComplete="email"
             />
             <button
+              data-m="main"
               style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)' }}
               className="glyph-hero__btn"
               type="submit"

@@ -293,7 +293,7 @@ export default function MorphingDock({
     last.current?.focus();
   }
   return (
-    <div id={anchor} data-mech="morphing-dock" data-theme={theme}
+    <div data-m="pane" id={anchor} data-mech="morphing-dock" data-theme={theme}
       ref={root}
       className={'mdk-shell ' + className}
       style={{ ['--m-accent-prop' as string]: accent, 

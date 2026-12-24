@@ -487,6 +487,7 @@ export default function DayKeys({
   const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 };
   return (
     <section
+      data-mech="day-keys"
       id={anchor}
       className={`day-keys-tw ${className}`}
       data-theme={theme}
@@ -494,7 +495,7 @@ export default function DayKeys({
       style={{ '--m-accent-prop': accent, '--dk-weeks': weeks }}
     >
       <style>{styles}</style>
-      <div data-panel="">
+      <div data-panel="" data-m="pane">
         <div data-head="">
           <div>
             <h2>{title}</h2>

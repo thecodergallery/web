@@ -67,7 +67,7 @@ function Flap({ target, stepMs }) {
   }, [cur, target, stepMs]);
 
   return (
-    <span data-sf-tile="" className="relative inline-block h-[1.22em] w-[0.94em] [perspective:3em]">
+    <span data-m="node" data-sf-tile="" className="relative inline-block h-[1.22em] w-[0.94em] [perspective:3em]">
       <span className={TOP}>
         <span className={GLYPH}>{cur}</span>
       </span>
@@ -151,6 +151,7 @@ export default function SplitFlap({
 
   return (
     <span
+      data-mech="split-flap"
       ref={ref}
       className={`inline-block font-mono font-semibold leading-none ${className}`}
       style={{

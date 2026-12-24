@@ -316,6 +316,7 @@ export default function NotFoundPage({
 
         {search && (
           <form
+            data-m="pane"
             data-nf-search=""
             className="flex items-center gap-[6px] w-full max-w-[460px] mt-[28px] p-[6px_6px_6px_16px] [border:1px_solid_var(--nf-line)] rounded-[10px] [transition:border-color_0.2s]"
             role="search"
@@ -354,7 +355,7 @@ export default function NotFoundPage({
 
         <div className="flex flex-wrap justify-center gap-[12px] mt-[20px]">
           {primaryLabel && (
-            <a data-nf-primary="" href={primaryHref}>
+            <a data-m="main" data-nf-primary="" href={primaryHref}>
               <span aria-hidden="true">←</span>
               {primaryLabel}
             </a>

@@ -295,7 +295,7 @@ export default function HoverPreviewList({
         </header>
       )}
       {total > 0 ? (
-        <ul ref={listRef} className="cg-hpl__list" onPointerMove={onMove} onPointerLeave={onLeave} onFocus={onFocus} onBlur={onBlur} onKeyDown={onKey}>
+        <ul data-m="pane" ref={listRef} className="cg-hpl__list" onPointerMove={onMove} onPointerLeave={onLeave} onFocus={onFocus} onBlur={onBlur} onKeyDown={onKey}>
           {items.map((item, i) => {
             const inner = (
               <>

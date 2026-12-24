@@ -384,7 +384,7 @@ export default function BeforeAfterSlider({
         {changes.length > 0 && (
           <ul className="flex flex-wrap justify-center gap-[10px_28px] m-[28px_0_0] p-0 list-none">
             {changes.map((c) => (
-              <li key={c} className="flex items-center gap-[10px] [font-size:15px]">
+              <li data-m="tag" key={c} className="flex items-center gap-[10px] [font-size:15px]">
                 <svg
                   className="flex-none w-[22px] h-[22px] p-[3px] rounded-full bg-[var(--ba-accent)] fill-none [stroke:var(--cg-ink,#101011)] [stroke-width:2.4] [stroke-linecap:round] [stroke-linejoin:round]"
                   viewBox="0 0 24 24"

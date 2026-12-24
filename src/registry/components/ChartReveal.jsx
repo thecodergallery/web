@@ -353,6 +353,7 @@ export default function ChartReveal({
 
   return (
     <figure
+      data-m="pane"
       id={id}
       data-mech="chart-reveal"
       ref={rootRef}
@@ -364,7 +365,11 @@ export default function ChartReveal({
     >
       <figcaption className="cg-chrev__cap">
         <span className="cg-chrev__title">{title}</span>
-        {noteText && <span className="cg-chrev__note">{noteText}</span>}
+        {noteText && (
+          <span data-m="tag" className="cg-chrev__note">
+            {noteText}
+          </span>
+        )}
       </figcaption>
       {active >= 0 && (
         <div className="cg-chrev__big" aria-hidden="true">

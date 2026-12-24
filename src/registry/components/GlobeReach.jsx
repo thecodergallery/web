@@ -797,7 +797,7 @@ export default function GlobeReach({
           ) : null}
         </div>
 
-        <div className="cg-gr__lists">
+        <div data-m="pane" className="cg-gr__lists">
           <div className="cg-gr__block">
             <h3 id={uid + '-cities'} className="cg-gr__label">
               {listTitle}{' '}
@@ -845,7 +845,7 @@ export default function GlobeReach({
               </h3>
               <ul className="cg-gr__routes" aria-labelledby={uid + '-routes'}>
                 {validRoutes.map((r, i) => (
-                  <li key={r.from + '-' + r.to + '-' + i} className="cg-gr__route">
+                  <li data-m="tag" key={r.from + '-' + r.to + '-' + i} className="cg-gr__route">
                     <span>{byId.get(r.from)?.name}</span>
                     <span className="cg-gr__arrow" aria-hidden="true">
                       →

@@ -249,7 +249,7 @@ export default function KeycapCTA({
             c === ' ' ? (
               <i key={i} className="w-[calc(var(--kc-size)*0.45)]" aria-hidden="true" />
             ) : (
-              <span
+              <span data-m="keycap"
                 key={i}
                 data-kc-key className="grid h-[var(--kc-size)] w-[var(--kc-size)] cursor-pointer touch-manipulation select-none place-items-center rounded-[calc(var(--kc-size)*0.2)] bg-[var(--kc-c)] text-[color:var(--kc-key-text)]"
                 data-tone={firstSpace >= 0 && i > firstSpace ? 'accent' : undefined}
@@ -265,7 +265,7 @@ export default function KeycapCTA({
           )}
         </h2>
         {text && <p className="mb-0 mt-9 max-w-[30em] text-[clamp(1rem,1.6cqi,1.1875rem)] leading-[1.55] text-[color:var(--kc-muted)] [text-wrap:balance]">{text}</p>}
-        <a ref={linkRef} data-kc-enter className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[16px] px-7 text-base font-semibold text-[var(--cg-ink,#101011)] no-underline bg-[var(--kc-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--kc-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--kc-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref} data-down={enter || undefined} data-armed={armed || undefined}>
+        <a data-m="main" ref={linkRef} data-kc-enter className="mt-9 inline-flex h-[58px] items-center gap-3.5 rounded-[16px] px-7 text-base font-semibold text-[var(--cg-ink,#101011)] no-underline bg-[var(--kc-accent)] text-[color:var(--cg-on-accent,oklch(from_var(--kc-accent)_clamp(0,(0.64_-_l)_*_1000,1)_0_0))] border-transparent shadow-[0_4px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] hover:bg-[color-mix(in_oklab,var(--kc-accent),#fff_10%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--kc-accent),#000_48%)] active:[translate:0_3px]" href={primaryHref} data-down={enter || undefined} data-armed={armed || undefined}>
           {primaryLabel}
           <span className="text-[1.25em] opacity-70" aria-hidden="true">
             ↵

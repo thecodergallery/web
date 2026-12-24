@@ -484,6 +484,7 @@ export default function Sidebar({
         </button>
       ) : (
         <nav
+          data-m="pane"
           id={id}
           aria-label="Workspace"
           className="relative box-border max-w-full min-h-[578px] flex flex-col py-[9px] px-2 border border-solid rounded-[10px] motion-safe:transition-[width,transform] motion-safe:duration-[360ms] motion-safe:ease-[cubic-bezier(0.3,1.5,0.5,1)]"

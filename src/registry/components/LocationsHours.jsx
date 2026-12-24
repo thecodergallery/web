@@ -266,14 +266,14 @@ export default function LocationsHours({
             )}
 
             <div
-              data-m="flap"
+              data-m="flap pane"
               className="locations-hours__card"
               key={sel}
               role="tabpanel"
               id={id + '-panel'}
               aria-labelledby={id + '-tab-' + sel}
             >
-              <div className="locations-hours__status" data-open={st?.open || undefined}>
+              <div data-m="tag" className="locations-hours__status" data-open={st?.open || undefined}>
                 <span data-m="lamp" className="locations-hours__led" aria-hidden="true" />
                 {st ? st.text : 'Opening hours'}
               </div>
@@ -328,6 +328,7 @@ export default function LocationsHours({
 
               <div className="locations-hours__foot">
                 <a
+                  data-m="main"
                   className="locations-hours__button"
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`}
                   target="_blank"

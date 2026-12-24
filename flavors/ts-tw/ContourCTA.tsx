@@ -298,7 +298,7 @@ export default function ContourCTA({
   return (
     <section id={id} data-mech="contour-cta" data-contour-cta="" className={`bg-[var(--cc-bg)] p-[clamp(16px,4%,48px)] [container-type:inline-size] ${className}`} data-theme={theme} style={{ fontFamily: 'var(--cg-font-body, Geist Variable, Geist, ui-sans-serif, system-ui, sans-serif)', '--cc-accent': `var(--cg-accent, ${accent})` } as CSSProperties}>
       <style>{STYLES}</style>
-      <div ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[var(--cg-section-max,1240px)] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
+      <div data-m="pane" ref={cardRef} data-cc-card className="relative isolate mx-auto grid min-h-[clamp(360px,42cqi,500px)] max-w-[var(--cg-section-max,1240px)] content-center gap-9 overflow-hidden rounded-[clamp(16px,3cqi,16px)] bg-[var(--cc-card)] p-[clamp(32px,7cqi,88px)] text-[color:var(--cc-ink)]">
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true" />
         {showPause && <PauseButton held={held} onToggle={() => setHeld((h) => !h)} style={{ position: 'absolute', right: 16, top: 16, zIndex: 2 }} />}
         <div className="min-w-0">
@@ -308,7 +308,7 @@ export default function ContourCTA({
         </div>
         <div className="flex flex-wrap gap-3">
           {primaryLabel && (
-            <a className="group inline-flex h-[54px] items-center gap-2.5 rounded-[10px] border border-transparent bg-[var(--cc-ink)] shadow-[0_4px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:[translate:0_3px] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
+            <a data-m="main" className="group inline-flex h-[54px] items-center gap-2.5 rounded-[10px] border border-transparent bg-[var(--cc-ink)] shadow-[0_4px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:shadow-[0_1px_0_color-mix(in_oklab,var(--cc-accent),#000_48%)] active:[translate:0_3px] px-[26px] text-[15px] font-medium text-[color:var(--cc-card)] no-underline transition-colors focus-visible:transition-none duration-200 hover:border-[color:var(--cc-ink)] hover:bg-[var(--cc-card)] hover:text-[color:var(--cc-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={primaryHref}>
               {primaryLabel}
               <span className="transition-transform duration-[250ms] group-hover:translate-x-[3px]" aria-hidden="true">
                 →
@@ -316,7 +316,7 @@ export default function ContourCTA({
             </a>
           )}
           {secondaryLabel && (
-            <a className="inline-flex h-[54px] items-center rounded-[10px] border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
+            <a data-m="plain" className="inline-flex h-[54px] items-center rounded-[10px] border border-current bg-[var(--cc-card)] px-[26px] text-[15px] font-medium text-[color:inherit] no-underline transition-colors focus-visible:transition-none duration-200 hover:bg-[var(--cc-ink)] hover:text-[color:var(--cc-card)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[color:var(--cc-ink)]" href={secondaryHref}>
               {secondaryLabel}
             </a>
           )}
