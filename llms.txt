@@ -183,6 +183,13 @@
 - [Learn TypeScript](https://codergallery.com/learn/typescript): 37 lessons. Catch bugs early and write safer JavaScript with static types and generics.
 - [Playground](https://codergallery.com/playground): run JavaScript, React and TypeScript in the browser
 
+## About
+
+- [About CoderGallery](https://codergallery.com/about.md): who runs it, when it started and how it is licensed
+- [Saifullah Khan, founder](https://codergallery.com/founder.md): biography, work history and official profiles
+- [Press kit](https://codergallery.com/press): logo, founder photo and descriptions
+- [Contact](https://codergallery.com/contact): hello@codergallery.com
+
 ## Optional
 
 - [Blog](https://codergallery.com/blog/): articles on React, Next.js, JavaScript and AI coding tools
