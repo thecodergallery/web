@@ -28,6 +28,7 @@ export function SiteFooter() {
         { label: 'MCP server for AI', to: '/ai' },
         { label: 'Blog', to: '/blog/', external: true },
         { label: 'Instagram', to: INSTAGRAM, external: true },
+        { label: 'X', to: 'https://x.com/codergallery', external: true },
       ],
     },
   ];
