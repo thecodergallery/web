@@ -9,10 +9,9 @@ Last updated 26 December 2026. Page: https://codergallery.com/about
 - Team: One person
 - Based in: Hyderabad, India
 - Funding: Self-funded
-- Registration: In progress
+- Email: hello@codergallery.com
 - Instagram: 138K followers (December 2026)
 - License: MIT
-- Contact: hello@codergallery.com
 
 ## Story
 

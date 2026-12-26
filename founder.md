@@ -21,7 +21,7 @@ He has worked with more than 300 clients in the US, the UK, Canada and India. He
 
 CoderGallery is still his project alone. He pays for it and runs it by himself, and everything on it is free: 142 React components, sections and templates, 156 lessons, and a server that lets AI coding tools use them.
 
-When he is not working he plays Counter-Strike 2, Clash of Clans and chess, and watches Friends.
+When he is not working he plays Counter-Strike 2, Clash of Clans and chess, and watches Friends, Suits, Gotham and Arrow.
 
 ## Timeline
 
@@ -39,6 +39,9 @@ When he is not working he plays Counter-Strike 2, Clash of Clans and chess, and 
 
 - LinkedIn: https://www.linkedin.com/in/saifullahkhandev
 - Fiverr: https://www.fiverr.com/codergallery
+- X: https://x.com/codergallery
+- Revine Agency: https://revineagency.com
+- SleekKanvas: https://play.google.com/store/apps/details?id=com.sleekkanvas
 
 ## Questions
 
@@ -52,4 +55,4 @@ No. He holds an M.Com from Osmania University (2022) and taught himself to code,
 
 ### What else has he founded?
 
-Revine Agency, a web design agency he launched in August 2025. He also owns Sleekkanvas, an Android wallpaper app.
+Revine Agency, a web design agency he launched in August 2025. He also owns SleekKanvas, an Android wallpaper app on Google Play.
