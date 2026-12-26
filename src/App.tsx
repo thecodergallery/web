@@ -16,6 +16,10 @@ const Playground = lazy(() => import('@/pages/Playground'));
 import NotFound from '@/pages/NotFound';
 import Links from '@/pages/Links';
 import UseWithAI from '@/pages/UseWithAI';
+import Founder from '@/pages/Founder';
+import About from '@/pages/About';
+import Press from '@/pages/Press';
+import Contact from '@/pages/Contact';
 
 /** ui.codergallery.com used hash routes (#/components/<slug>). Its 301 keeps the hash, so finish the job here. */
 function LegacyHash() {
@@ -76,6 +80,10 @@ export default function App() {
           <Route path="/playground" element={<Suspense fallback={<div className="min-h-screen" />}><Playground /></Suspense>} />
           <Route path="/ai" element={<UseWithAI />} />
           <Route path="/links" element={<Links />} />
+          <Route path="/founder" element={<Founder />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/press" element={<Press />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

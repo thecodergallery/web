@@ -21,6 +21,10 @@ export function SiteFooter() {
     {
       title: 'CoderGallery',
       links: [
+        { label: 'About', to: '/about' },
+        { label: 'Founder', to: '/founder' },
+        { label: 'Press kit', to: '/press' },
+        { label: 'Contact', to: '/contact' },
         { label: 'MCP server for AI', to: '/ai' },
         { label: 'Blog', to: '/blog/', external: true },
         { label: 'Instagram', to: INSTAGRAM, external: true },
@@ -59,7 +63,7 @@ export function SiteFooter() {
       </div>
       <div className="container flex flex-col items-start justify-between gap-2 pb-6 text-xs text-fg-3 sm:flex-row">
         <span>© {year} CoderGallery. Components are free to use in personal and commercial projects.</span>
-        <span>Built by Saifullah Khan</span>
+        <span>Built by <Link to="/founder" className="underline underline-offset-4 transition hover:text-foreground">Saifullah Khan</Link></span>
       </div>
       <div className="foot-word" aria-hidden="true">
         {[...'CoderGallery'].map((letter, i) => <span key={i}>{letter}</span>)}
