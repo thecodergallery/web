@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '@/components/site/PageHeader';
 import { Facts, Faq, Profiles, Timeline, Updated } from '@/components/site/Company';
-import { agency, founder, founderFaq, founderProfiles, PHOTO, profiles } from '@/lib/company';
+import { agency, app, founder, founderFaq, PHOTO, profiles } from '@/lib/company';
 import { useSeo } from '@/lib/useSeo';
 
 export default function Founder() {
@@ -37,8 +37,8 @@ export default function Founder() {
       <section className="pg-block co-split" aria-labelledby="else-title">
         <h2 id="else-title" className="hm-title">Find him <span className="hm-quiet">elsewhere.</span></h2>
         <div>
-          <Profiles items={[...founderProfiles, agency]} />
-          <p className="co-note">CoderGallery has its own accounts. They are on the <Link to="/contact">contact page</Link>.</p>
+          <Profiles items={[profiles.linkedin, profiles.x, profiles.fiverr, agency, app]} />
+          <p className="co-note">CoderGallery is also on Instagram and GitHub. Both are on the <Link to="/contact">contact page</Link>.</p>
         </div>
       </section>
 

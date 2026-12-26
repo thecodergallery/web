@@ -24,6 +24,7 @@ export const companyProfiles = [profiles.instagram, profiles.x, profiles.github]
 export const founderProfiles = [profiles.linkedin, profiles.fiverr];
 
 export const agency = { name: 'Revine Agency', handle: 'revineagency.com', url: 'https://revineagency.com' };
+export const app = { name: 'SleekKanvas', handle: 'Android wallpaper app', url: 'https://play.google.com/store/apps/details?id=com.sleekkanvas' };
 
 type Fact = [label: string, value: string];
 export type Moment = { when: string; what: string; more?: string };
@@ -38,7 +39,7 @@ export const founder = {
     'That account brought his first paid work: shoutouts for tech apps and websites. He went on to freelance on Fiverr, then worked remotely as a WordPress developer for a web design agency in India and as a web designer for two agencies in Calgary, Canada. In August 2025 he launched his own, Revine Agency.',
     'He has worked with more than 300 clients in the US, the UK, Canada and India. He also holds an M.Com from Osmania University, and taught himself everything he knows about programming.',
     `CoderGallery is still his project alone. He pays for it and runs it by himself, and everything on it is free: ${counts.all} React components, sections and templates, ${counts.lessons} lessons, and a server that lets AI coding tools use them.`,
-    'When he is not working he plays Counter-Strike 2, Clash of Clans and chess, and watches Friends.',
+    'When he is not working he plays Counter-Strike 2, Clash of Clans and chess, and watches Friends, Suits, Gotham and Arrow.',
   ],
   facts: [
     ['Based in', 'Hyderabad, India'],
@@ -76,7 +77,7 @@ export const company = {
     ['Team', 'One person'],
     ['Based in', 'Hyderabad, India'],
     ['Funding', 'Self-funded'],
-    ['Registration', 'In progress'],
+    ['Email', EMAIL],
     ['Instagram', '138K followers (December 2026)'],
     ['License', 'MIT'],
   ] as Fact[],
@@ -92,7 +93,7 @@ export const company = {
 export const founderFaq: [string, string][] = [
   ['Who founded CoderGallery?', 'Saifullah Khan, a self-taught frontend developer in Hyderabad, India. He is the only founder.'],
   ['Did Saifullah Khan study programming?', 'No. He holds an M.Com from Osmania University (2022) and taught himself to code, starting in 2016.'],
-  ['What else has he founded?', 'Revine Agency, a web design agency he launched in August 2025. He also owns Sleekkanvas, an Android wallpaper app.'],
+  ['What else has he founded?', 'Revine Agency, a web design agency he launched in August 2025. He also owns SleekKanvas, an Android wallpaper app on Google Play.'],
 ];
 export const companyFaq: [string, string][] = [
   ['Is CoderGallery free?', 'Yes. The components, templates, lessons and MCP server are all free, and you do not need an account.'],

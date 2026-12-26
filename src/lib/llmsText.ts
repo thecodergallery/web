@@ -5,7 +5,7 @@ import { categoryPages, categoryPath, itemsIn, publishedCategoryPages, summaryOf
 import { agentSetup, MCP_URL } from '@/lib/agentSetup';
 import { aiFaq } from '@/lib/aiFaq';
 import { courseIndex, lessonCount, loadCourse } from '@/lib/learn';
-import { company, companyFaq, companyProfiles, EMAIL, founder, founderFaq, founderProfiles, UPDATED, type Moment } from '@/lib/company';
+import { agency, app, company, companyFaq, companyProfiles, EMAIL, founder, founderFaq, founderProfiles, profiles, UPDATED, type Moment } from '@/lib/company';
 import { SITE } from '@/lib/useSeo';
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ');
@@ -158,7 +158,7 @@ ${moments(founder.timeline)}
 
 ## Official profiles
 
-${links(founderProfiles)}
+${links([...founderProfiles, profiles.x, agency, app])}
 
 ## Questions
 
@@ -172,7 +172,6 @@ ${company.short}
 Last updated ${UPDATED.text}. Page: ${SITE}/about
 
 ${facts(company.facts)}
-- Contact: ${EMAIL}
 
 ## Story
 
