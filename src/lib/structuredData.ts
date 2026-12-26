@@ -3,11 +3,24 @@ import { getItem, installCommand, registry } from '@/registry';
 import { categoryQuestions, itemsIn, kindOf, publishedCategoryPages } from '@/lib/categoryPages';
 import { aiFaq } from '@/lib/aiFaq';
 import { courseIndex, flatLessons, getCourseIndex, lessonCount } from '@/lib/learn';
+import { company, companyFaq, companyProfiles, EMAIL, founder, founderFaq, founderProfiles, LOGO, PHOTO, UPDATED } from '@/lib/company';
 import { SITE, type Head } from '@/lib/useSeo';
 
 const REPO = 'https://github.com/thecodergallery/web';
 const LICENSE = `${REPO}/blob/main/LICENSE`;
 const ORG = { '@id': `${SITE}/#organization` };
+// Permanent identifiers: never change these two @ids, search engines use them to join the pages up.
+const FOUNDER = { '@type': 'Person', '@id': `${SITE}/#founder`, name: founder.name, url: `${SITE}/founder` };
+const WEBSITE = { '@id': `${SITE}/#website` };
+const orgNode = (): Node => ({
+  '@type': 'Organization',
+  ...ORG,
+  name: 'CoderGallery',
+  url: `${SITE}/`,
+  logo: SITE + LOGO,
+  founder: FOUNDER,
+  sameAs: companyProfiles.map((p) => p.url),
+});
 type Node = Record<string, unknown>;
 
 const crumbs = (...items: [name: string, path: string][]): Node => ({
@@ -32,7 +45,7 @@ export function structuredData(route: string, head: Head): Node | null {
 
   if (route === '/') {
     graph.push(
-      { '@type': 'Organization', ...ORG, name: 'CoderGallery', url: `${SITE}/`, logo: `${SITE}/codergallery-social.png`, sameAs: ['https://instagram.com/codergallery', 'https://github.com/thecodergallery'] },
+      orgNode(),
       { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'CoderGallery', url: `${SITE}/`, description: head.description, inLanguage: 'en', publisher: ORG },
     );
   } else if (route === '/components') {
@@ -72,6 +85,40 @@ export function structuredData(route: string, head: Head): Node | null {
       faq(aiFaq),
       crumbs(['Use with AI', '/ai']),
     );
+  } else if (route === '/founder') {
+    graph.push(
+      {
+        '@type': 'ProfilePage',
+        name: head.title,
+        url,
+        dateModified: UPDATED.iso,
+        isPartOf: WEBSITE,
+        mainEntity: {
+          ...FOUNDER,
+          jobTitle: founder.title,
+          description: founder.short,
+          image: SITE + PHOTO,
+          homeLocation: { '@type': 'Place', name: 'Hyderabad, India' },
+          alumniOf: { '@type': 'CollegeOrUniversity', name: 'Osmania University' },
+          knowsLanguage: founder.languages,
+          knowsAbout: founder.skills,
+          worksFor: { '@type': 'Organization', ...ORG, name: 'CoderGallery', url: `${SITE}/`, founder: { '@id': FOUNDER['@id'] } },
+          sameAs: founderProfiles.map((p) => p.url),
+        },
+      },
+      faq(founderFaq),
+      crumbs(['About', '/about'], [founder.name, '/founder']),
+    );
+  } else if (route === '/about') {
+    graph.push(
+      { '@type': 'AboutPage', name: head.title, description: head.description, url, dateModified: UPDATED.iso, isPartOf: WEBSITE, mainEntity: { ...orgNode(), description: company.short, foundingDate: '2016-09', location: { '@type': 'Place', name: 'Hyderabad, India' } } },
+      faq(companyFaq),
+      crumbs(['About', '/about']),
+    );
+  } else if (route === '/press') {
+    graph.push({ '@type': 'WebPage', name: head.title, description: head.description, url, dateModified: UPDATED.iso, isPartOf: WEBSITE, about: [{ ...orgNode(), email: EMAIL }, FOUNDER] }, crumbs(['About', '/about'], ['Press kit', '/press']));
+  } else if (route === '/contact') {
+    graph.push({ '@type': 'ContactPage', name: head.title, description: head.description, url, isPartOf: WEBSITE, mainEntity: { ...orgNode(), email: EMAIL } }, crumbs(['Contact', '/contact']));
   } else if (route === '/learn') {
     graph.push(list(courseIndex.map((c) => ({ name: c.title, path: `/learn/${c.slug}` }))), crumbs(['Learn', '/learn']));
   } else if (area === 'learn') {

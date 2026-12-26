@@ -5,6 +5,7 @@ import { categoryPages, categoryPath, itemsIn, publishedCategoryPages, summaryOf
 import { agentSetup, MCP_URL } from '@/lib/agentSetup';
 import { aiFaq } from '@/lib/aiFaq';
 import { courseIndex, lessonCount, loadCourse } from '@/lib/learn';
+import { company, companyFaq, companyProfiles, EMAIL, founder, founderFaq, founderProfiles, UPDATED, type Moment } from '@/lib/company';
 import { SITE } from '@/lib/useSeo';
 
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ');
@@ -84,6 +85,11 @@ const intro = `# CoderGallery
 - No account is needed for the components, the MCP server or the lessons.
 `;
 
+const facts = (items: [string, string][]) => items.map(([k, v]) => `- ${k}: ${v}`).join('\n');
+const moments = (items: Moment[]) => items.map((m) => `- ${m.when}: ${m.what}${m.more ? ` (${m.more})` : ''}`).join('\n');
+const answers = (items: [string, string][]) => items.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n');
+const links = (items: { name: string; url: string }[]) => items.map((p) => `- ${p.name}: ${p.url}`).join('\n');
+
 export async function textFiles(): Promise<Record<string, string>> {
   const files: Record<string, string> = {};
 
@@ -105,6 +111,13 @@ ${publishedCategoryPages
 ${courseIndex.map((c) => `- [Learn ${c.title}](${SITE}/learn/${c.slug}): ${lessonCount(c)} lessons. ${c.description}`).join('\n')}
 - [Playground](${SITE}/playground): run JavaScript, React and TypeScript in the browser
 
+## About
+
+- [About CoderGallery](${SITE}/about.md): who runs it, when it started and how it is licensed
+- [Saifullah Khan, founder](${SITE}/founder.md): biography, work history and official profiles
+- [Press kit](${SITE}/press): logo, founder photo and descriptions
+- [Contact](${SITE}/contact): ${EMAIL}
+
 ## Optional
 
 - [Blog](${SITE}/blog/): articles on React, Next.js, JavaScript and AI coding tools
@@ -125,6 +138,57 @@ ${setup}
 ## Questions
 
 ${aiFaq.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}
+`;
+
+  files['founder.md'] = `# ${founder.name}, founder of CoderGallery
+
+${founder.short}
+
+Last updated ${UPDATED.text}. Page: ${SITE}/founder
+
+${facts(founder.facts)}
+
+## Story
+
+${founder.story.join('\n\n')}
+
+## Timeline
+
+${moments(founder.timeline)}
+
+## Official profiles
+
+${links(founderProfiles)}
+
+## Questions
+
+${answers(founderFaq)}
+`;
+
+  files['about.md'] = `# About CoderGallery
+
+${company.short}
+
+Last updated ${UPDATED.text}. Page: ${SITE}/about
+
+${facts(company.facts)}
+- Contact: ${EMAIL}
+
+## Story
+
+${company.story.join('\n\n')}
+
+## Timeline
+
+${moments(company.timeline)}
+
+## Official accounts
+
+${links(companyProfiles)}
+
+## Questions
+
+${answers(companyFaq)}
 `;
 
   for (const r of registry) files[`components/${r.slug}.md`] = componentMd(r);

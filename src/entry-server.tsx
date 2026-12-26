@@ -27,6 +27,10 @@ export function routes(): string[] {
     '/playground',
     '/ai',
     '/links',
+    '/about',
+    '/founder',
+    '/press',
+    '/contact',
   ];
 }
 

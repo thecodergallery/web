@@ -6,6 +6,7 @@ import { loadCourse } from '@/lib/learn';
 import './index.css';
 import './system.css';
 import './pages/inner.css';
+import './pages/company.css';
 import './gallery.css';
 
 const root = document.getElementById('root')!;
