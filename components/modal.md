@@ -10,8 +10,8 @@ Modal is a free UI component for React from CoderGallery. It has no dependencies
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/modal.json
-npx shadcn@latest add https://codergallery.com/r/modal-ts-tw.json
+npx shadcn@latest add @codergallery/modal
+npx shadcn@latest add @codergallery/modal-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: modal-soft-ts-tw.

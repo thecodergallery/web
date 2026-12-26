@@ -10,8 +10,8 @@ Bento Features is a free page section for React from CoderGallery. It has no dep
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/bento-features.json
-npx shadcn@latest add https://codergallery.com/r/bento-features-ts-tw.json
+npx shadcn@latest add @codergallery/bento-features
+npx shadcn@latest add @codergallery/bento-features-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: bento-features-soft-ts-tw.

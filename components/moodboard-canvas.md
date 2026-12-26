@@ -10,8 +10,8 @@ Moodboard Canvas is a free scroll or cursor effect for React from CoderGallery. 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/moodboard-canvas.json
-npx shadcn@latest add https://codergallery.com/r/moodboard-canvas-ts-tw.json
+npx shadcn@latest add @codergallery/moodboard-canvas
+npx shadcn@latest add @codergallery/moodboard-canvas-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: moodboard-canvas-soft-ts-tw.

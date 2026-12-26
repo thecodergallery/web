@@ -10,8 +10,8 @@ Video Testimonials is a free page section for React from CoderGallery. It has no
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/video-testimonials.json
-npx shadcn@latest add https://codergallery.com/r/video-testimonials-ts-tw.json
+npx shadcn@latest add @codergallery/video-testimonials
+npx shadcn@latest add @codergallery/video-testimonials-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: video-testimonials-soft-ts-tw.

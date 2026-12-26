@@ -10,8 +10,8 @@ Dock is a free UI component for React from CoderGallery. It has no dependencies 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/dock.json
-npx shadcn@latest add https://codergallery.com/r/dock-ts-tw.json
+npx shadcn@latest add @codergallery/dock
+npx shadcn@latest add @codergallery/dock-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: dock-soft-ts-tw.

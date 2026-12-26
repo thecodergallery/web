@@ -10,8 +10,8 @@ Liquid Gradient is a free animated background for React from CoderGallery. It ha
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/liquid-gradient.json
-npx shadcn@latest add https://codergallery.com/r/liquid-gradient-ts-tw.json
+npx shadcn@latest add @codergallery/liquid-gradient
+npx shadcn@latest add @codergallery/liquid-gradient-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

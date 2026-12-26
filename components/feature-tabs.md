@@ -10,8 +10,8 @@ Feature Tabs is a free page section for React from CoderGallery. It has no depen
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/feature-tabs.json
-npx shadcn@latest add https://codergallery.com/r/feature-tabs-ts-tw.json
+npx shadcn@latest add @codergallery/feature-tabs
+npx shadcn@latest add @codergallery/feature-tabs-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: feature-tabs-soft-ts-tw.

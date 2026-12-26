@@ -10,8 +10,8 @@ Crew Dispatch is a free UI component for React from CoderGallery. It has no depe
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/crew-dispatch.json
-npx shadcn@latest add https://codergallery.com/r/crew-dispatch-ts-tw.json
+npx shadcn@latest add @codergallery/crew-dispatch
+npx shadcn@latest add @codergallery/crew-dispatch-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: crew-dispatch-soft-ts-tw.

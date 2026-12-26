@@ -10,8 +10,8 @@ A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon goin
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/not-found-page.json
-npx shadcn@latest add https://codergallery.com/r/not-found-page-ts-tw.json
+npx shadcn@latest add @codergallery/not-found-page
+npx shadcn@latest add @codergallery/not-found-page-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: not-found-page-soft-ts-tw.

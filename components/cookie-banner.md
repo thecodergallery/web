@@ -10,8 +10,8 @@ Cookie Banner is a free page section for React from CoderGallery. It has no depe
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/cookie-banner.json
-npx shadcn@latest add https://codergallery.com/r/cookie-banner-ts-tw.json
+npx shadcn@latest add @codergallery/cookie-banner
+npx shadcn@latest add @codergallery/cookie-banner-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: cookie-banner-soft-ts-tw.

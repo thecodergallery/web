@@ -10,8 +10,8 @@ Contour Map is a free animated background for React from CoderGallery. It has no
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/contour-map.json
-npx shadcn@latest add https://codergallery.com/r/contour-map-ts-tw.json
+npx shadcn@latest add @codergallery/contour-map
+npx shadcn@latest add @codergallery/contour-map-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

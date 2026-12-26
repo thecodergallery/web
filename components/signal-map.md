@@ -10,8 +10,8 @@ Signal Map is a free UI component for React from CoderGallery. It has no depende
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/signal-map.json
-npx shadcn@latest add https://codergallery.com/r/signal-map-ts-tw.json
+npx shadcn@latest add @codergallery/signal-map
+npx shadcn@latest add @codergallery/signal-map-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

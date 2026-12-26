@@ -10,8 +10,8 @@ Local Business Website is a free website template for React from CoderGallery. I
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/local-business-template.json
-npx shadcn@latest add https://codergallery.com/r/local-business-template-ts-tw.json
+npx shadcn@latest add @codergallery/local-business-template
+npx shadcn@latest add @codergallery/local-business-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

@@ -10,8 +10,8 @@ Fitness Studio Website is a free website template for React from CoderGallery. I
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/fitness-studio-template.json
-npx shadcn@latest add https://codergallery.com/r/fitness-studio-template-ts-tw.json
+npx shadcn@latest add @codergallery/fitness-studio-template
+npx shadcn@latest add @codergallery/fitness-studio-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

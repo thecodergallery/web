@@ -10,8 +10,8 @@ Construction Website is a free website template for React from CoderGallery. It 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/construction-template.json
-npx shadcn@latest add https://codergallery.com/r/construction-template-ts-tw.json
+npx shadcn@latest add @codergallery/construction-template
+npx shadcn@latest add @codergallery/construction-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

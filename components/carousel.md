@@ -10,8 +10,8 @@ Carousel is a free UI component for React from CoderGallery. It has no dependenc
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/carousel.json
-npx shadcn@latest add https://codergallery.com/r/carousel-ts-tw.json
+npx shadcn@latest add @codergallery/carousel
+npx shadcn@latest add @codergallery/carousel-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: carousel-soft-ts-tw.

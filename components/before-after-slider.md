@@ -10,8 +10,8 @@ Before and After Slider is a free page section for React from CoderGallery. It h
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/before-after-slider.json
-npx shadcn@latest add https://codergallery.com/r/before-after-slider-ts-tw.json
+npx shadcn@latest add @codergallery/before-after-slider
+npx shadcn@latest add @codergallery/before-after-slider-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: before-after-slider-soft-ts-tw.

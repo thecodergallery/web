@@ -10,8 +10,8 @@ Product Configurator is a free page section for React from CoderGallery. It has 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/product-configurator.json
-npx shadcn@latest add https://codergallery.com/r/product-configurator-ts-tw.json
+npx shadcn@latest add @codergallery/product-configurator
+npx shadcn@latest add @codergallery/product-configurator-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-configurator-soft-ts-tw.

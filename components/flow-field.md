@@ -10,8 +10,8 @@ Flow Field is a free animated background for React from CoderGallery. It has no 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/flow-field.json
-npx shadcn@latest add https://codergallery.com/r/flow-field-ts-tw.json
+npx shadcn@latest add @codergallery/flow-field
+npx shadcn@latest add @codergallery/flow-field-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: flow-field-soft-ts-tw.

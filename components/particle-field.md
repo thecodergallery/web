@@ -10,8 +10,8 @@ Particle Field is a free animated background for React from CoderGallery. It has
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/particle-field.json
-npx shadcn@latest add https://codergallery.com/r/particle-field-ts-tw.json
+npx shadcn@latest add @codergallery/particle-field
+npx shadcn@latest add @codergallery/particle-field-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

@@ -10,8 +10,8 @@ Wordmark Footer is a free page section for React from CoderGallery. It has no de
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/wordmark-footer.json
-npx shadcn@latest add https://codergallery.com/r/wordmark-footer-ts-tw.json
+npx shadcn@latest add @codergallery/wordmark-footer
+npx shadcn@latest add @codergallery/wordmark-footer-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: wordmark-footer-soft-ts-tw.

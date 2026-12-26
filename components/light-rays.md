@@ -10,8 +10,8 @@ Light Rays is a free animated background for React from CoderGallery. It has no 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/light-rays.json
-npx shadcn@latest add https://codergallery.com/r/light-rays-ts-tw.json
+npx shadcn@latest add @codergallery/light-rays
+npx shadcn@latest add @codergallery/light-rays-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: light-rays-soft-ts-tw.

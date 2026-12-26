@@ -10,8 +10,8 @@ Grotto 404 is a free page section for React from CoderGallery. It has no depende
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/grotto-404.json
-npx shadcn@latest add https://codergallery.com/r/grotto-404-ts-tw.json
+npx shadcn@latest add @codergallery/grotto-404
+npx shadcn@latest add @codergallery/grotto-404-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: grotto-404-soft-ts-tw.

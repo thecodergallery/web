@@ -10,8 +10,8 @@ Stack Scroll is a free scroll or cursor effect for React from CoderGallery. It h
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/stack-scroll.json
-npx shadcn@latest add https://codergallery.com/r/stack-scroll-ts-tw.json
+npx shadcn@latest add @codergallery/stack-scroll
+npx shadcn@latest add @codergallery/stack-scroll-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: stack-scroll-soft-ts-tw.

@@ -10,8 +10,8 @@ Usage Pricing is a free page section for React from CoderGallery. It has no depe
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/usage-pricing.json
-npx shadcn@latest add https://codergallery.com/r/usage-pricing-ts-tw.json
+npx shadcn@latest add @codergallery/usage-pricing
+npx shadcn@latest add @codergallery/usage-pricing-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: usage-pricing-soft-ts-tw.

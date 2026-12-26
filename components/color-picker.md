@@ -10,8 +10,8 @@ Color Picker is a free UI component for React from CoderGallery. It has no depen
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/color-picker.json
-npx shadcn@latest add https://codergallery.com/r/color-picker-ts-tw.json
+npx shadcn@latest add @codergallery/color-picker
+npx shadcn@latest add @codergallery/color-picker-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: color-picker-soft-ts-tw.

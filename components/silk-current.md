@@ -10,8 +10,8 @@ Silk Current is a free animated background for React from CoderGallery. It has n
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/silk-current.json
-npx shadcn@latest add https://codergallery.com/r/silk-current-ts-tw.json
+npx shadcn@latest add @codergallery/silk-current
+npx shadcn@latest add @codergallery/silk-current-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

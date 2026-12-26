@@ -10,8 +10,8 @@ Expanding Panels is a free UI component for React from CoderGallery. It has no d
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/expanding-panels.json
-npx shadcn@latest add https://codergallery.com/r/expanding-panels-ts-tw.json
+npx shadcn@latest add @codergallery/expanding-panels
+npx shadcn@latest add @codergallery/expanding-panels-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: expanding-panels-soft-ts-tw.

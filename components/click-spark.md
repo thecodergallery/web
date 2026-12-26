@@ -10,8 +10,8 @@ Click Spark is a free scroll or cursor effect for React from CoderGallery. It ha
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/click-spark.json
-npx shadcn@latest add https://codergallery.com/r/click-spark-ts-tw.json
+npx shadcn@latest add @codergallery/click-spark
+npx shadcn@latest add @codergallery/click-spark-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

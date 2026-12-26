@@ -10,8 +10,8 @@ Scroll Timeline is a free page section for React from CoderGallery. It has no de
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/scroll-timeline.json
-npx shadcn@latest add https://codergallery.com/r/scroll-timeline-ts-tw.json
+npx shadcn@latest add @codergallery/scroll-timeline
+npx shadcn@latest add @codergallery/scroll-timeline-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: scroll-timeline-soft-ts-tw.

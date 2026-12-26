@@ -10,8 +10,8 @@ Departure Board Hero is a free page section for React from CoderGallery. It has 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/departure-board-hero.json
-npx shadcn@latest add https://codergallery.com/r/departure-board-hero-ts-tw.json
+npx shadcn@latest add @codergallery/departure-board-hero
+npx shadcn@latest add @codergallery/departure-board-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: departure-board-hero-soft-ts-tw.

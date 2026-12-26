@@ -10,8 +10,8 @@ Keycap CTA is a free page section for React from CoderGallery. It has no depende
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/keycap-cta.json
-npx shadcn@latest add https://codergallery.com/r/keycap-cta-ts-tw.json
+npx shadcn@latest add @codergallery/keycap-cta
+npx shadcn@latest add @codergallery/keycap-cta-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: keycap-cta-soft-ts-tw.

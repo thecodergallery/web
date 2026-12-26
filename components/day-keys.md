@@ -10,8 +10,8 @@ Day Keys is a free UI component for React from CoderGallery. It has no dependenc
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/day-keys.json
-npx shadcn@latest add https://codergallery.com/r/day-keys-ts-tw.json
+npx shadcn@latest add @codergallery/day-keys
+npx shadcn@latest add @codergallery/day-keys-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: day-keys-soft-ts-tw.

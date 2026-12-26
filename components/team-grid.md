@@ -10,8 +10,8 @@ Team Grid is a free page section for React from CoderGallery. It has no dependen
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/team-grid.json
-npx shadcn@latest add https://codergallery.com/r/team-grid-ts-tw.json
+npx shadcn@latest add @codergallery/team-grid
+npx shadcn@latest add @codergallery/team-grid-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: team-grid-soft-ts-tw.

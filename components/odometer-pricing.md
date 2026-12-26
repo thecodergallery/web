@@ -10,8 +10,8 @@ Odometer Pricing is a free page section for React from CoderGallery. It has no d
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/odometer-pricing.json
-npx shadcn@latest add https://codergallery.com/r/odometer-pricing-ts-tw.json
+npx shadcn@latest add @codergallery/odometer-pricing
+npx shadcn@latest add @codergallery/odometer-pricing-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: odometer-pricing-soft-ts-tw.

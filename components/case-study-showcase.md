@@ -10,8 +10,8 @@ Case Study Showcase is a free page section for React from CoderGallery. It has n
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/case-study-showcase.json
-npx shadcn@latest add https://codergallery.com/r/case-study-showcase-ts-tw.json
+npx shadcn@latest add @codergallery/case-study-showcase
+npx shadcn@latest add @codergallery/case-study-showcase-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: case-study-showcase-soft-ts-tw.

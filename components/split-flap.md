@@ -10,8 +10,8 @@ Split Flap is a free text animation for React from CoderGallery. It has no depen
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/split-flap.json
-npx shadcn@latest add https://codergallery.com/r/split-flap-ts-tw.json
+npx shadcn@latest add @codergallery/split-flap
+npx shadcn@latest add @codergallery/split-flap-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: split-flap-soft-ts-tw.

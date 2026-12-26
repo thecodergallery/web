@@ -10,8 +10,8 @@ Locations and Hours is a free page section for React from CoderGallery. It has n
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/locations-hours.json
-npx shadcn@latest add https://codergallery.com/r/locations-hours-ts-tw.json
+npx shadcn@latest add @codergallery/locations-hours
+npx shadcn@latest add @codergallery/locations-hours-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: locations-hours-soft-ts-tw.

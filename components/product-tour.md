@@ -10,8 +10,8 @@ Product Tour is a free UI component for React from CoderGallery. It has no depen
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/product-tour.json
-npx shadcn@latest add https://codergallery.com/r/product-tour-ts-tw.json
+npx shadcn@latest add @codergallery/product-tour
+npx shadcn@latest add @codergallery/product-tour-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-tour-soft-ts-tw.

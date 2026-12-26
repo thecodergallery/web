@@ -10,8 +10,8 @@ Toast Stack is a free UI component for React from CoderGallery. It has no depend
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/toast-stack.json
-npx shadcn@latest add https://codergallery.com/r/toast-stack-ts-tw.json
+npx shadcn@latest add @codergallery/toast-stack
+npx shadcn@latest add @codergallery/toast-stack-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: toast-stack-soft-ts-tw.

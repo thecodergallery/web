@@ -3,8 +3,8 @@
 > CoderGallery (https://codergallery.com) is a free, MIT-licensed library of 142 animated React components, page sections and website templates, with an MCP server for AI coding tools and 156 free JavaScript, React and TypeScript lessons.
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
-- Install any component with the shadcn CLI: `npx shadcn@latest add https://codergallery.com/r/<slug>.json`. Add -ts, -tw or -ts-tw after the slug for the other versions.
-- Most components come in three UI styles: Mechanical (default), Glass and Soft. Add -glass or -soft right after the slug, before the version: https://codergallery.com/r/<slug>-soft-ts-tw.json.
+- Install any component with the shadcn CLI: `npx shadcn@latest add @codergallery/<slug>`. Add -ts, -tw or -ts-tw after the slug for the other versions. CoderGallery is in the shadcn registry directory, so no setup is needed. Each item is also a file: https://codergallery.com/r/<slug>.json.
+- Most components come in three UI styles: Mechanical (default), Glass and Soft. Add -glass or -soft right after the slug, before the version: @codergallery/<slug>-soft-ts-tw.
 - AI editors can search and install components through the free MCP server at https://mcp.codergallery.com/mcp.
 - No account is needed for the components, the MCP server or the lessons.
 
@@ -71,8 +71,8 @@ Product Configurator is a free page section for React from CoderGallery. It has 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/product-configurator.json
-npx shadcn@latest add https://codergallery.com/r/product-configurator-ts-tw.json
+npx shadcn@latest add @codergallery/product-configurator
+npx shadcn@latest add @codergallery/product-configurator-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-configurator-soft-ts-tw.
@@ -138,8 +138,8 @@ Podcast Player is a free page section for React from CoderGallery. It has no dep
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/podcast-player.json
-npx shadcn@latest add https://codergallery.com/r/podcast-player-ts-tw.json
+npx shadcn@latest add @codergallery/podcast-player
+npx shadcn@latest add @codergallery/podcast-player-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: podcast-player-soft-ts-tw.
@@ -205,8 +205,8 @@ Careers Board is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/careers-board.json
-npx shadcn@latest add https://codergallery.com/r/careers-board-ts-tw.json
+npx shadcn@latest add @codergallery/careers-board
+npx shadcn@latest add @codergallery/careers-board-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: careers-board-soft-ts-tw.
@@ -258,8 +258,8 @@ Event Schedule is a free page section for React from CoderGallery. It has no dep
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/event-schedule.json
-npx shadcn@latest add https://codergallery.com/r/event-schedule-ts-tw.json
+npx shadcn@latest add @codergallery/event-schedule
+npx shadcn@latest add @codergallery/event-schedule-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: event-schedule-soft-ts-tw.
@@ -317,8 +317,8 @@ Eclipse 404 is a free page section for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/eclipse-404.json
-npx shadcn@latest add https://codergallery.com/r/eclipse-404-ts-tw.json
+npx shadcn@latest add @codergallery/eclipse-404
+npx shadcn@latest add @codergallery/eclipse-404-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: eclipse-404-soft-ts-tw.
@@ -363,8 +363,8 @@ Video Testimonials is a free page section for React from CoderGallery. It has no
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/video-testimonials.json
-npx shadcn@latest add https://codergallery.com/r/video-testimonials-ts-tw.json
+npx shadcn@latest add @codergallery/video-testimonials
+npx shadcn@latest add @codergallery/video-testimonials-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: video-testimonials-soft-ts-tw.
@@ -418,8 +418,8 @@ Horizontal Showcase is a free page section for React from CoderGallery. It has n
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/horizontal-showcase.json
-npx shadcn@latest add https://codergallery.com/r/horizontal-showcase-ts-tw.json
+npx shadcn@latest add @codergallery/horizontal-showcase
+npx shadcn@latest add @codergallery/horizontal-showcase-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: horizontal-showcase-soft-ts-tw.
@@ -482,8 +482,8 @@ Globe Reach is a free page section for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/globe-reach.json
-npx shadcn@latest add https://codergallery.com/r/globe-reach-ts-tw.json
+npx shadcn@latest add @codergallery/globe-reach
+npx shadcn@latest add @codergallery/globe-reach-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: globe-reach-soft-ts-tw.
@@ -543,8 +543,8 @@ Ocean 404 is a free page section for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/ocean-404.json
-npx shadcn@latest add https://codergallery.com/r/ocean-404-ts-tw.json
+npx shadcn@latest add @codergallery/ocean-404
+npx shadcn@latest add @codergallery/ocean-404-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: ocean-404-soft-ts-tw.
@@ -589,8 +589,8 @@ Status Board is a free page section for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/status-board.json
-npx shadcn@latest add https://codergallery.com/r/status-board-ts-tw.json
+npx shadcn@latest add @codergallery/status-board
+npx shadcn@latest add @codergallery/status-board-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: status-board-soft-ts-tw.
@@ -645,8 +645,8 @@ Usage Pricing is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/usage-pricing.json
-npx shadcn@latest add https://codergallery.com/r/usage-pricing-ts-tw.json
+npx shadcn@latest add @codergallery/usage-pricing
+npx shadcn@latest add @codergallery/usage-pricing-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: usage-pricing-soft-ts-tw.
@@ -706,8 +706,8 @@ Waitlist Hero is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/waitlist-hero.json
-npx shadcn@latest add https://codergallery.com/r/waitlist-hero-ts-tw.json
+npx shadcn@latest add @codergallery/waitlist-hero
+npx shadcn@latest add @codergallery/waitlist-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: waitlist-hero-soft-ts-tw.
@@ -791,8 +791,8 @@ Grotto 404 is a free page section for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/grotto-404.json
-npx shadcn@latest add https://codergallery.com/r/grotto-404-ts-tw.json
+npx shadcn@latest add @codergallery/grotto-404
+npx shadcn@latest add @codergallery/grotto-404-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: grotto-404-soft-ts-tw.
@@ -837,8 +837,8 @@ Prompt Hero is a free page section for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/prompt-hero.json
-npx shadcn@latest add https://codergallery.com/r/prompt-hero-ts-tw.json
+npx shadcn@latest add @codergallery/prompt-hero
+npx shadcn@latest add @codergallery/prompt-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: prompt-hero-soft-ts-tw.
@@ -895,8 +895,8 @@ Directory 404 is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/directory-404.json
-npx shadcn@latest add https://codergallery.com/r/directory-404-ts-tw.json
+npx shadcn@latest add @codergallery/directory-404
+npx shadcn@latest add @codergallery/directory-404-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: directory-404-soft-ts-tw.
@@ -943,8 +943,8 @@ Event Horizon 404 is a free page section for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/event-horizon-404.json
-npx shadcn@latest add https://codergallery.com/r/event-horizon-404-ts-tw.json
+npx shadcn@latest add @codergallery/event-horizon-404
+npx shadcn@latest add @codergallery/event-horizon-404-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: event-horizon-404-soft-ts-tw.
@@ -989,8 +989,8 @@ Terminal Hero is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/terminal-hero.json
-npx shadcn@latest add https://codergallery.com/r/terminal-hero-ts-tw.json
+npx shadcn@latest add @codergallery/terminal-hero
+npx shadcn@latest add @codergallery/terminal-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: terminal-hero-soft-ts-tw.
@@ -1046,8 +1046,8 @@ Departure Board Hero is a free page section for React from CoderGallery. It has 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/departure-board-hero.json
-npx shadcn@latest add https://codergallery.com/r/departure-board-hero-ts-tw.json
+npx shadcn@latest add @codergallery/departure-board-hero
+npx shadcn@latest add @codergallery/departure-board-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: departure-board-hero-soft-ts-tw.
@@ -1098,8 +1098,8 @@ Glyph Hero is a free page section for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/glyph-hero.json
-npx shadcn@latest add https://codergallery.com/r/glyph-hero-ts-tw.json
+npx shadcn@latest add @codergallery/glyph-hero
+npx shadcn@latest add @codergallery/glyph-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: glyph-hero-soft-ts-tw.
@@ -1150,8 +1150,8 @@ Product Reveal Hero is a free page section for React from CoderGallery. It has n
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/product-reveal-hero.json
-npx shadcn@latest add https://codergallery.com/r/product-reveal-hero-ts-tw.json
+npx shadcn@latest add @codergallery/product-reveal-hero
+npx shadcn@latest add @codergallery/product-reveal-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-reveal-hero-soft-ts-tw.
@@ -1199,8 +1199,8 @@ Contour CTA Banner is a free page section for React from CoderGallery. It has no
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/contour-cta.json
-npx shadcn@latest add https://codergallery.com/r/contour-cta-ts-tw.json
+npx shadcn@latest add @codergallery/contour-cta
+npx shadcn@latest add @codergallery/contour-cta-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: contour-cta-soft-ts-tw.
@@ -1245,8 +1245,8 @@ Keycap CTA is a free page section for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/keycap-cta.json
-npx shadcn@latest add https://codergallery.com/r/keycap-cta-ts-tw.json
+npx shadcn@latest add @codergallery/keycap-cta
+npx shadcn@latest add @codergallery/keycap-cta-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: keycap-cta-soft-ts-tw.
@@ -1290,8 +1290,8 @@ Orbit Hero is a free page section for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/orbit-hero.json
-npx shadcn@latest add https://codergallery.com/r/orbit-hero-ts-tw.json
+npx shadcn@latest add @codergallery/orbit-hero
+npx shadcn@latest add @codergallery/orbit-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: orbit-hero-soft-ts-tw.
@@ -1340,8 +1340,8 @@ Bento Features is a free page section for React from CoderGallery. It has no dep
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/bento-features.json
-npx shadcn@latest add https://codergallery.com/r/bento-features-ts-tw.json
+npx shadcn@latest add @codergallery/bento-features
+npx shadcn@latest add @codergallery/bento-features-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: bento-features-soft-ts-tw.
@@ -1394,8 +1394,8 @@ Odometer Pricing is a free page section for React from CoderGallery. It has no d
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/odometer-pricing.json
-npx shadcn@latest add https://codergallery.com/r/odometer-pricing-ts-tw.json
+npx shadcn@latest add @codergallery/odometer-pricing
+npx shadcn@latest add @codergallery/odometer-pricing-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: odometer-pricing-soft-ts-tw.
@@ -1444,8 +1444,8 @@ Testimonial Columns is a free page section for React from CoderGallery. It has n
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/testimonial-columns.json
-npx shadcn@latest add https://codergallery.com/r/testimonial-columns-ts-tw.json
+npx shadcn@latest add @codergallery/testimonial-columns
+npx shadcn@latest add @codergallery/testimonial-columns-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: testimonial-columns-soft-ts-tw.
@@ -1493,8 +1493,8 @@ Scroll Timeline is a free page section for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/scroll-timeline.json
-npx shadcn@latest add https://codergallery.com/r/scroll-timeline-ts-tw.json
+npx shadcn@latest add @codergallery/scroll-timeline
+npx shadcn@latest add @codergallery/scroll-timeline-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: scroll-timeline-soft-ts-tw.
@@ -1539,8 +1539,8 @@ FAQ Stack is a free page section for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/faq-stack.json
-npx shadcn@latest add https://codergallery.com/r/faq-stack-ts-tw.json
+npx shadcn@latest add @codergallery/faq-stack
+npx shadcn@latest add @codergallery/faq-stack-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: faq-stack-soft-ts-tw.
@@ -1590,8 +1590,8 @@ Morphing Navbar is a free page section for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/morphing-navbar.json
-npx shadcn@latest add https://codergallery.com/r/morphing-navbar-ts-tw.json
+npx shadcn@latest add @codergallery/morphing-navbar
+npx shadcn@latest add @codergallery/morphing-navbar-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: morphing-navbar-soft-ts-tw.
@@ -1644,8 +1644,8 @@ Wordmark Footer is a free page section for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/wordmark-footer.json
-npx shadcn@latest add https://codergallery.com/r/wordmark-footer-ts-tw.json
+npx shadcn@latest add @codergallery/wordmark-footer
+npx shadcn@latest add @codergallery/wordmark-footer-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: wordmark-footer-soft-ts-tw.
@@ -1693,8 +1693,8 @@ Logo Marquee is a free page section for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/logo-marquee.json
-npx shadcn@latest add https://codergallery.com/r/logo-marquee-ts-tw.json
+npx shadcn@latest add @codergallery/logo-marquee
+npx shadcn@latest add @codergallery/logo-marquee-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: logo-marquee-soft-ts-tw.
@@ -1739,8 +1739,8 @@ Stats Band is a free page section for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/stats-band.json
-npx shadcn@latest add https://codergallery.com/r/stats-band-ts-tw.json
+npx shadcn@latest add @codergallery/stats-band
+npx shadcn@latest add @codergallery/stats-band-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: stats-band-soft-ts-tw.
@@ -1787,8 +1787,8 @@ Feature Tabs is a free page section for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/feature-tabs.json
-npx shadcn@latest add https://codergallery.com/r/feature-tabs-ts-tw.json
+npx shadcn@latest add @codergallery/feature-tabs
+npx shadcn@latest add @codergallery/feature-tabs-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: feature-tabs-soft-ts-tw.
@@ -1836,8 +1836,8 @@ Comparison Table is a free page section for React from CoderGallery. It has no d
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/comparison-table.json
-npx shadcn@latest add https://codergallery.com/r/comparison-table-ts-tw.json
+npx shadcn@latest add @codergallery/comparison-table
+npx shadcn@latest add @codergallery/comparison-table-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: comparison-table-soft-ts-tw.
@@ -1886,8 +1886,8 @@ Contact Section is a free page section for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/contact-section.json
-npx shadcn@latest add https://codergallery.com/r/contact-section-ts-tw.json
+npx shadcn@latest add @codergallery/contact-section
+npx shadcn@latest add @codergallery/contact-section-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: contact-section-soft-ts-tw.
@@ -1938,8 +1938,8 @@ Team Grid is a free page section for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/team-grid.json
-npx shadcn@latest add https://codergallery.com/r/team-grid-ts-tw.json
+npx shadcn@latest add @codergallery/team-grid
+npx shadcn@latest add @codergallery/team-grid-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: team-grid-soft-ts-tw.
@@ -1987,8 +1987,8 @@ Case Study Showcase is a free page section for React from CoderGallery. It has n
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/case-study-showcase.json
-npx shadcn@latest add https://codergallery.com/r/case-study-showcase-ts-tw.json
+npx shadcn@latest add @codergallery/case-study-showcase
+npx shadcn@latest add @codergallery/case-study-showcase-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: case-study-showcase-soft-ts-tw.
@@ -2043,8 +2043,8 @@ Before and After Slider is a free page section for React from CoderGallery. It h
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/before-after-slider.json
-npx shadcn@latest add https://codergallery.com/r/before-after-slider-ts-tw.json
+npx shadcn@latest add @codergallery/before-after-slider
+npx shadcn@latest add @codergallery/before-after-slider-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: before-after-slider-soft-ts-tw.
@@ -2093,8 +2093,8 @@ Integrations Grid is a free page section for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/integrations-grid.json
-npx shadcn@latest add https://codergallery.com/r/integrations-grid-ts-tw.json
+npx shadcn@latest add @codergallery/integrations-grid
+npx shadcn@latest add @codergallery/integrations-grid-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: integrations-grid-soft-ts-tw.
@@ -2145,8 +2145,8 @@ Newsletter Signup is a free page section for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/newsletter-signup.json
-npx shadcn@latest add https://codergallery.com/r/newsletter-signup-ts-tw.json
+npx shadcn@latest add @codergallery/newsletter-signup
+npx shadcn@latest add @codergallery/newsletter-signup-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: newsletter-signup-soft-ts-tw.
@@ -2197,8 +2197,8 @@ Blog Grid is a free page section for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/blog-grid.json
-npx shadcn@latest add https://codergallery.com/r/blog-grid-ts-tw.json
+npx shadcn@latest add @codergallery/blog-grid
+npx shadcn@latest add @codergallery/blog-grid-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: blog-grid-soft-ts-tw.
@@ -2247,8 +2247,8 @@ Changelog is a free page section for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/changelog.json
-npx shadcn@latest add https://codergallery.com/r/changelog-ts-tw.json
+npx shadcn@latest add @codergallery/changelog
+npx shadcn@latest add @codergallery/changelog-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: changelog-soft-ts-tw.
@@ -2301,8 +2301,8 @@ Sign-in Panel is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/sign-in-panel.json
-npx shadcn@latest add https://codergallery.com/r/sign-in-panel-ts-tw.json
+npx shadcn@latest add @codergallery/sign-in-panel
+npx shadcn@latest add @codergallery/sign-in-panel-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: sign-in-panel-soft-ts-tw.
@@ -2356,8 +2356,8 @@ How It Works Steps is a free page section for React from CoderGallery. It has no
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/how-it-works-steps.json
-npx shadcn@latest add https://codergallery.com/r/how-it-works-steps-ts-tw.json
+npx shadcn@latest add @codergallery/how-it-works-steps
+npx shadcn@latest add @codergallery/how-it-works-steps-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: how-it-works-steps-soft-ts-tw.
@@ -2405,8 +2405,8 @@ Booking Widget is a free page section for React from CoderGallery. It has no dep
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/booking-widget.json
-npx shadcn@latest add https://codergallery.com/r/booking-widget-ts-tw.json
+npx shadcn@latest add @codergallery/booking-widget
+npx shadcn@latest add @codergallery/booking-widget-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: booking-widget-soft-ts-tw.
@@ -2472,8 +2472,8 @@ Restaurant Menu is a free page section for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/restaurant-menu.json
-npx shadcn@latest add https://codergallery.com/r/restaurant-menu-ts-tw.json
+npx shadcn@latest add @codergallery/restaurant-menu
+npx shadcn@latest add @codergallery/restaurant-menu-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: restaurant-menu-soft-ts-tw.
@@ -2527,8 +2527,8 @@ Gallery Masonry is a free page section for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/gallery-masonry.json
-npx shadcn@latest add https://codergallery.com/r/gallery-masonry-ts-tw.json
+npx shadcn@latest add @codergallery/gallery-masonry
+npx shadcn@latest add @codergallery/gallery-masonry-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: gallery-masonry-soft-ts-tw.
@@ -2582,8 +2582,8 @@ A page-not-found screen: a giant 404 whose zero is a drawn ring with a moon goin
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/not-found-page.json
-npx shadcn@latest add https://codergallery.com/r/not-found-page-ts-tw.json
+npx shadcn@latest add @codergallery/not-found-page
+npx shadcn@latest add @codergallery/not-found-page-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: not-found-page-soft-ts-tw.
@@ -2640,8 +2640,8 @@ Cookie Banner is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/cookie-banner.json
-npx shadcn@latest add https://codergallery.com/r/cookie-banner-ts-tw.json
+npx shadcn@latest add @codergallery/cookie-banner
+npx shadcn@latest add @codergallery/cookie-banner-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: cookie-banner-soft-ts-tw.
@@ -2696,8 +2696,8 @@ Services Grid is a free page section for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/services-grid.json
-npx shadcn@latest add https://codergallery.com/r/services-grid-ts-tw.json
+npx shadcn@latest add @codergallery/services-grid
+npx shadcn@latest add @codergallery/services-grid-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: services-grid-soft-ts-tw.
@@ -2747,8 +2747,8 @@ Locations and Hours is a free page section for React from CoderGallery. It has n
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/locations-hours.json
-npx shadcn@latest add https://codergallery.com/r/locations-hours-ts-tw.json
+npx shadcn@latest add @codergallery/locations-hours
+npx shadcn@latest add @codergallery/locations-hours-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: locations-hours-soft-ts-tw.
@@ -2803,8 +2803,8 @@ Video Hero is a free page section for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/video-hero.json
-npx shadcn@latest add https://codergallery.com/r/video-hero-ts-tw.json
+npx shadcn@latest add @codergallery/video-hero
+npx shadcn@latest add @codergallery/video-hero-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: video-hero-soft-ts-tw.
@@ -2868,8 +2868,8 @@ Announcement Bar is a free page section for React from CoderGallery. It has no d
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/announcement-bar.json
-npx shadcn@latest add https://codergallery.com/r/announcement-bar-ts-tw.json
+npx shadcn@latest add @codergallery/announcement-bar
+npx shadcn@latest add @codergallery/announcement-bar-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: announcement-bar-soft-ts-tw.
@@ -2926,8 +2926,8 @@ SaaS Landing Page is a free website template for React from CoderGallery. It has
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/saas-template.json
-npx shadcn@latest add https://codergallery.com/r/saas-template-ts-tw.json
+npx shadcn@latest add @codergallery/saas-template
+npx shadcn@latest add @codergallery/saas-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -2969,8 +2969,8 @@ Agency Website is a free website template for React from CoderGallery. It has no
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/agency-template.json
-npx shadcn@latest add https://codergallery.com/r/agency-template-ts-tw.json
+npx shadcn@latest add @codergallery/agency-template
+npx shadcn@latest add @codergallery/agency-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3013,8 +3013,8 @@ Local Business Website is a free website template for React from CoderGallery. I
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/local-business-template.json
-npx shadcn@latest add https://codergallery.com/r/local-business-template-ts-tw.json
+npx shadcn@latest add @codergallery/local-business-template
+npx shadcn@latest add @codergallery/local-business-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3056,8 +3056,8 @@ Law Firm Website is a free website template for React from CoderGallery. It has 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/law-firm-template.json
-npx shadcn@latest add https://codergallery.com/r/law-firm-template-ts-tw.json
+npx shadcn@latest add @codergallery/law-firm-template
+npx shadcn@latest add @codergallery/law-firm-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3099,8 +3099,8 @@ Dental Clinic Website is a free website template for React from CoderGallery. It
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/dental-clinic-template.json
-npx shadcn@latest add https://codergallery.com/r/dental-clinic-template-ts-tw.json
+npx shadcn@latest add @codergallery/dental-clinic-template
+npx shadcn@latest add @codergallery/dental-clinic-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3143,8 +3143,8 @@ Construction Website is a free website template for React from CoderGallery. It 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/construction-template.json
-npx shadcn@latest add https://codergallery.com/r/construction-template-ts-tw.json
+npx shadcn@latest add @codergallery/construction-template
+npx shadcn@latest add @codergallery/construction-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3187,8 +3187,8 @@ Portfolio Website is a free website template for React from CoderGallery. It has
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/portfolio-template.json
-npx shadcn@latest add https://codergallery.com/r/portfolio-template-ts-tw.json
+npx shadcn@latest add @codergallery/portfolio-template
+npx shadcn@latest add @codergallery/portfolio-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3232,8 +3232,8 @@ Fitness Studio Website is a free website template for React from CoderGallery. I
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/fitness-studio-template.json
-npx shadcn@latest add https://codergallery.com/r/fitness-studio-template-ts-tw.json
+npx shadcn@latest add @codergallery/fitness-studio-template
+npx shadcn@latest add @codergallery/fitness-studio-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3276,8 +3276,8 @@ Beauty Salon Website is a free website template for React from CoderGallery. It 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/beauty-salon-template.json
-npx shadcn@latest add https://codergallery.com/r/beauty-salon-template-ts-tw.json
+npx shadcn@latest add @codergallery/beauty-salon-template
+npx shadcn@latest add @codergallery/beauty-salon-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3321,8 +3321,8 @@ Travel Agency Website is a free website template for React from CoderGallery. It
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/travel-agency-template.json
-npx shadcn@latest add https://codergallery.com/r/travel-agency-template-ts-tw.json
+npx shadcn@latest add @codergallery/travel-agency-template
+npx shadcn@latest add @codergallery/travel-agency-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3365,8 +3365,8 @@ Hotel Website is a free website template for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/hotel-template.json
-npx shadcn@latest add https://codergallery.com/r/hotel-template-ts-tw.json
+npx shadcn@latest add @codergallery/hotel-template
+npx shadcn@latest add @codergallery/hotel-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3409,8 +3409,8 @@ Event & Conference Website is a free website template for React from CoderGaller
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/event-template.json
-npx shadcn@latest add https://codergallery.com/r/event-template-ts-tw.json
+npx shadcn@latest add @codergallery/event-template
+npx shadcn@latest add @codergallery/event-template-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3459,8 +3459,8 @@ Light Rays is a free animated background for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/light-rays.json
-npx shadcn@latest add https://codergallery.com/r/light-rays-ts-tw.json
+npx shadcn@latest add @codergallery/light-rays
+npx shadcn@latest add @codergallery/light-rays-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: light-rays-soft-ts-tw.
@@ -3509,8 +3509,8 @@ Flow Field is a free animated background for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/flow-field.json
-npx shadcn@latest add https://codergallery.com/r/flow-field-ts-tw.json
+npx shadcn@latest add @codergallery/flow-field
+npx shadcn@latest add @codergallery/flow-field-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: flow-field-soft-ts-tw.
@@ -3560,8 +3560,8 @@ Silk Current is a free animated background for React from CoderGallery. It has n
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/silk-current.json
-npx shadcn@latest add https://codergallery.com/r/silk-current-ts-tw.json
+npx shadcn@latest add @codergallery/silk-current
+npx shadcn@latest add @codergallery/silk-current-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3601,8 +3601,8 @@ Liquid Gradient is a free animated background for React from CoderGallery. It ha
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/liquid-gradient.json
-npx shadcn@latest add https://codergallery.com/r/liquid-gradient-ts-tw.json
+npx shadcn@latest add @codergallery/liquid-gradient
+npx shadcn@latest add @codergallery/liquid-gradient-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3649,8 +3649,8 @@ Particle Field is a free animated background for React from CoderGallery. It has
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/particle-field.json
-npx shadcn@latest add https://codergallery.com/r/particle-field-ts-tw.json
+npx shadcn@latest add @codergallery/particle-field
+npx shadcn@latest add @codergallery/particle-field-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3692,8 +3692,8 @@ Grid Beams is a free animated background for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/grid-beams.json
-npx shadcn@latest add https://codergallery.com/r/grid-beams-ts-tw.json
+npx shadcn@latest add @codergallery/grid-beams
+npx shadcn@latest add @codergallery/grid-beams-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: grid-beams-soft-ts-tw.
@@ -3735,8 +3735,8 @@ Aurora is a free animated background for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/aurora.json
-npx shadcn@latest add https://codergallery.com/r/aurora-ts-tw.json
+npx shadcn@latest add @codergallery/aurora
+npx shadcn@latest add @codergallery/aurora-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3777,8 +3777,8 @@ Dot Matrix is a free animated background for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/dot-matrix.json
-npx shadcn@latest add https://codergallery.com/r/dot-matrix-ts-tw.json
+npx shadcn@latest add @codergallery/dot-matrix
+npx shadcn@latest add @codergallery/dot-matrix-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3827,8 +3827,8 @@ Wave Lines is a free animated background for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/wave-lines.json
-npx shadcn@latest add https://codergallery.com/r/wave-lines-ts-tw.json
+npx shadcn@latest add @codergallery/wave-lines
+npx shadcn@latest add @codergallery/wave-lines-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3877,8 +3877,8 @@ Contour Map is a free animated background for React from CoderGallery. It has no
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/contour-map.json
-npx shadcn@latest add https://codergallery.com/r/contour-map-ts-tw.json
+npx shadcn@latest add @codergallery/contour-map
+npx shadcn@latest add @codergallery/contour-map-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -3935,8 +3935,8 @@ Mask Reveal Text is a free text animation for React from CoderGallery. It has no
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/mask-reveal-text.json
-npx shadcn@latest add https://codergallery.com/r/mask-reveal-text-ts-tw.json
+npx shadcn@latest add @codergallery/mask-reveal-text
+npx shadcn@latest add @codergallery/mask-reveal-text-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: mask-reveal-text-soft-ts-tw.
@@ -3982,8 +3982,8 @@ Proximity Type is a free text animation for React from CoderGallery. It has no d
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/proximity-type.json
-npx shadcn@latest add https://codergallery.com/r/proximity-type-ts-tw.json
+npx shadcn@latest add @codergallery/proximity-type
+npx shadcn@latest add @codergallery/proximity-type-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: proximity-type-soft-ts-tw.
@@ -4030,8 +4030,8 @@ Split Text is a free text animation for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/split-text.json
-npx shadcn@latest add https://codergallery.com/r/split-text-ts-tw.json
+npx shadcn@latest add @codergallery/split-text
+npx shadcn@latest add @codergallery/split-text-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -4074,8 +4074,8 @@ Shiny Text is a free text animation for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/shiny-text.json
-npx shadcn@latest add https://codergallery.com/r/shiny-text-ts-tw.json
+npx shadcn@latest add @codergallery/shiny-text
+npx shadcn@latest add @codergallery/shiny-text-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: shiny-text-soft-ts-tw.
@@ -4114,8 +4114,8 @@ Scramble Text is a free text animation for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/scramble-text.json
-npx shadcn@latest add https://codergallery.com/r/scramble-text-ts-tw.json
+npx shadcn@latest add @codergallery/scramble-text
+npx shadcn@latest add @codergallery/scramble-text-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -4156,8 +4156,8 @@ Rotating Text is a free text animation for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/rotating-text.json
-npx shadcn@latest add https://codergallery.com/r/rotating-text-ts-tw.json
+npx shadcn@latest add @codergallery/rotating-text
+npx shadcn@latest add @codergallery/rotating-text-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -4200,8 +4200,8 @@ Number Ticker is a free text animation for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/number-ticker.json
-npx shadcn@latest add https://codergallery.com/r/number-ticker-ts-tw.json
+npx shadcn@latest add @codergallery/number-ticker
+npx shadcn@latest add @codergallery/number-ticker-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: number-ticker-soft-ts-tw.
@@ -4248,8 +4248,8 @@ Typewriter is a free text animation for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/typewriter.json
-npx shadcn@latest add https://codergallery.com/r/typewriter-ts-tw.json
+npx shadcn@latest add @codergallery/typewriter
+npx shadcn@latest add @codergallery/typewriter-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: typewriter-soft-ts-tw.
@@ -4294,8 +4294,8 @@ Split Flap is a free text animation for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/split-flap.json
-npx shadcn@latest add https://codergallery.com/r/split-flap-ts-tw.json
+npx shadcn@latest add @codergallery/split-flap
+npx shadcn@latest add @codergallery/split-flap-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: split-flap-soft-ts-tw.
@@ -4343,8 +4343,8 @@ Elastic Letters is a free text animation for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/elastic-letters.json
-npx shadcn@latest add https://codergallery.com/r/elastic-letters-ts-tw.json
+npx shadcn@latest add @codergallery/elastic-letters
+npx shadcn@latest add @codergallery/elastic-letters-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -4400,8 +4400,8 @@ Relay Board is a free UI component for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/relay-board.json
-npx shadcn@latest add https://codergallery.com/r/relay-board-ts-tw.json
+npx shadcn@latest add @codergallery/relay-board
+npx shadcn@latest add @codergallery/relay-board-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: relay-board-soft-ts-tw.
@@ -4444,8 +4444,8 @@ Patch Bay is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/patch-bay.json
-npx shadcn@latest add https://codergallery.com/r/patch-bay-ts-tw.json
+npx shadcn@latest add @codergallery/patch-bay
+npx shadcn@latest add @codergallery/patch-bay-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: patch-bay-soft-ts-tw.
@@ -4489,8 +4489,8 @@ Crew Dispatch is a free UI component for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/crew-dispatch.json
-npx shadcn@latest add https://codergallery.com/r/crew-dispatch-ts-tw.json
+npx shadcn@latest add @codergallery/crew-dispatch
+npx shadcn@latest add @codergallery/crew-dispatch-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: crew-dispatch-soft-ts-tw.
@@ -4534,8 +4534,8 @@ Model Dial is a free UI component for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/model-dial.json
-npx shadcn@latest add https://codergallery.com/r/model-dial-ts-tw.json
+npx shadcn@latest add @codergallery/model-dial
+npx shadcn@latest add @codergallery/model-dial-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: model-dial-soft-ts-tw.
@@ -4579,8 +4579,8 @@ Typing Deck is a free UI component for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/typing-deck.json
-npx shadcn@latest add https://codergallery.com/r/typing-deck-ts-tw.json
+npx shadcn@latest add @codergallery/typing-deck
+npx shadcn@latest add @codergallery/typing-deck-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: typing-deck-soft-ts-tw.
@@ -4626,8 +4626,8 @@ Quiz Deck is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/quiz-deck.json
-npx shadcn@latest add https://codergallery.com/r/quiz-deck-ts-tw.json
+npx shadcn@latest add @codergallery/quiz-deck
+npx shadcn@latest add @codergallery/quiz-deck-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: quiz-deck-soft-ts-tw.
@@ -4668,8 +4668,8 @@ Flip-dot Weather is a free UI component for React from CoderGallery. It has no d
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/flip-dot-weather.json
-npx shadcn@latest add https://codergallery.com/r/flip-dot-weather-ts-tw.json
+npx shadcn@latest add @codergallery/flip-dot-weather
+npx shadcn@latest add @codergallery/flip-dot-weather-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: flip-dot-weather-soft-ts-tw.
@@ -4713,8 +4713,8 @@ Strip Recorder is a free UI component for React from CoderGallery. It has no dep
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/strip-recorder.json
-npx shadcn@latest add https://codergallery.com/r/strip-recorder-ts-tw.json
+npx shadcn@latest add @codergallery/strip-recorder
+npx shadcn@latest add @codergallery/strip-recorder-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: strip-recorder-soft-ts-tw.
@@ -4762,8 +4762,8 @@ Piston Bars is a free UI component for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/piston-bars.json
-npx shadcn@latest add https://codergallery.com/r/piston-bars-ts-tw.json
+npx shadcn@latest add @codergallery/piston-bars
+npx shadcn@latest add @codergallery/piston-bars-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: piston-bars-soft-ts-tw.
@@ -4807,8 +4807,8 @@ Tick Dial is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/tick-dial.json
-npx shadcn@latest add https://codergallery.com/r/tick-dial-ts-tw.json
+npx shadcn@latest add @codergallery/tick-dial
+npx shadcn@latest add @codergallery/tick-dial-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: tick-dial-soft-ts-tw.
@@ -4852,8 +4852,8 @@ Day Keys is a free UI component for React from CoderGallery. It has no dependenc
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/day-keys.json
-npx shadcn@latest add https://codergallery.com/r/day-keys-ts-tw.json
+npx shadcn@latest add @codergallery/day-keys
+npx shadcn@latest add @codergallery/day-keys-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: day-keys-soft-ts-tw.
@@ -4897,8 +4897,8 @@ Command Palette is a free UI component for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/command-palette.json
-npx shadcn@latest add https://codergallery.com/r/command-palette-ts-tw.json
+npx shadcn@latest add @codergallery/command-palette
+npx shadcn@latest add @codergallery/command-palette-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: command-palette-soft-ts-tw.
@@ -4958,8 +4958,8 @@ Orbit Prints is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/orbit-prints.json
-npx shadcn@latest add https://codergallery.com/r/orbit-prints-ts-tw.json
+npx shadcn@latest add @codergallery/orbit-prints
+npx shadcn@latest add @codergallery/orbit-prints-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: orbit-prints-soft-ts-tw.
@@ -5004,8 +5004,8 @@ Sidebar is a free UI component for React from CoderGallery. It has no dependenci
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/sidebar.json
-npx shadcn@latest add https://codergallery.com/r/sidebar-ts-tw.json
+npx shadcn@latest add @codergallery/sidebar
+npx shadcn@latest add @codergallery/sidebar-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: sidebar-soft-ts-tw.
@@ -5059,8 +5059,8 @@ Signal Map is a free UI component for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/signal-map.json
-npx shadcn@latest add https://codergallery.com/r/signal-map-ts-tw.json
+npx shadcn@latest add @codergallery/signal-map
+npx shadcn@latest add @codergallery/signal-map-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -5120,8 +5120,8 @@ Morphing Dock is a free UI component for React from CoderGallery. It has no depe
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/morphing-dock.json
-npx shadcn@latest add https://codergallery.com/r/morphing-dock-ts-tw.json
+npx shadcn@latest add @codergallery/morphing-dock
+npx shadcn@latest add @codergallery/morphing-dock-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: morphing-dock-soft-ts-tw.
@@ -5159,8 +5159,8 @@ Pinboard Editions is a free UI component for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/pinboard-editions.json
-npx shadcn@latest add https://codergallery.com/r/pinboard-editions-ts-tw.json
+npx shadcn@latest add @codergallery/pinboard-editions
+npx shadcn@latest add @codergallery/pinboard-editions-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: pinboard-editions-soft-ts-tw.
@@ -5206,8 +5206,8 @@ Lens Bars is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/lens-bars.json
-npx shadcn@latest add https://codergallery.com/r/lens-bars-ts-tw.json
+npx shadcn@latest add @codergallery/lens-bars
+npx shadcn@latest add @codergallery/lens-bars-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: lens-bars-soft-ts-tw.
@@ -5247,8 +5247,8 @@ Morphing Modal Cards is a free UI component for React from CoderGallery. It has 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/morphing-modal-cards.json
-npx shadcn@latest add https://codergallery.com/r/morphing-modal-cards-ts-tw.json
+npx shadcn@latest add @codergallery/morphing-modal-cards
+npx shadcn@latest add @codergallery/morphing-modal-cards-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: morphing-modal-cards-soft-ts-tw.
@@ -5284,8 +5284,8 @@ Poll Card is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/poll-card.json
-npx shadcn@latest add https://codergallery.com/r/poll-card-ts-tw.json
+npx shadcn@latest add @codergallery/poll-card
+npx shadcn@latest add @codergallery/poll-card-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: poll-card-soft-ts-tw.
@@ -5349,8 +5349,8 @@ Drift Atlas is a free UI component for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/drift-atlas.json
-npx shadcn@latest add https://codergallery.com/r/drift-atlas-ts-tw.json
+npx shadcn@latest add @codergallery/drift-atlas
+npx shadcn@latest add @codergallery/drift-atlas-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: drift-atlas-soft-ts-tw.
@@ -5395,8 +5395,8 @@ Product Tour is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/product-tour.json
-npx shadcn@latest add https://codergallery.com/r/product-tour-ts-tw.json
+npx shadcn@latest add @codergallery/product-tour
+npx shadcn@latest add @codergallery/product-tour-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: product-tour-soft-ts-tw.
@@ -5455,8 +5455,8 @@ Code Diff is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/code-diff.json
-npx shadcn@latest add https://codergallery.com/r/code-diff-ts-tw.json
+npx shadcn@latest add @codergallery/code-diff
+npx shadcn@latest add @codergallery/code-diff-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: code-diff-soft-ts-tw.
@@ -5510,8 +5510,8 @@ Onboarding Checklist is a free UI component for React from CoderGallery. It has 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/onboarding-checklist.json
-npx shadcn@latest add https://codergallery.com/r/onboarding-checklist-ts-tw.json
+npx shadcn@latest add @codergallery/onboarding-checklist
+npx shadcn@latest add @codergallery/onboarding-checklist-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: onboarding-checklist-soft-ts-tw.
@@ -5582,8 +5582,8 @@ Passage Gallery is a free UI component for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/passage-gallery.json
-npx shadcn@latest add https://codergallery.com/r/passage-gallery-ts-tw.json
+npx shadcn@latest add @codergallery/passage-gallery
+npx shadcn@latest add @codergallery/passage-gallery-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: passage-gallery-soft-ts-tw.
@@ -5628,8 +5628,8 @@ Drum Strip is a free UI component for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/drum-strip.json
-npx shadcn@latest add https://codergallery.com/r/drum-strip-ts-tw.json
+npx shadcn@latest add @codergallery/drum-strip
+npx shadcn@latest add @codergallery/drum-strip-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: drum-strip-soft-ts-tw.
@@ -5674,8 +5674,8 @@ Kanban Board is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/kanban-board.json
-npx shadcn@latest add https://codergallery.com/r/kanban-board-ts-tw.json
+npx shadcn@latest add @codergallery/kanban-board
+npx shadcn@latest add @codergallery/kanban-board-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: kanban-board-soft-ts-tw.
@@ -5732,8 +5732,8 @@ Chart Reveal is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/chart-reveal.json
-npx shadcn@latest add https://codergallery.com/r/chart-reveal-ts-tw.json
+npx shadcn@latest add @codergallery/chart-reveal
+npx shadcn@latest add @codergallery/chart-reveal-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: chart-reveal-soft-ts-tw.
@@ -5787,8 +5787,8 @@ Step Form is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/step-form.json
-npx shadcn@latest add https://codergallery.com/r/step-form-ts-tw.json
+npx shadcn@latest add @codergallery/step-form
+npx shadcn@latest add @codergallery/step-form-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: step-form-soft-ts-tw.
@@ -5852,8 +5852,8 @@ Upload Dropzone is a free UI component for React from CoderGallery. It has no de
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/upload-dropzone.json
-npx shadcn@latest add https://codergallery.com/r/upload-dropzone-ts-tw.json
+npx shadcn@latest add @codergallery/upload-dropzone
+npx shadcn@latest add @codergallery/upload-dropzone-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: upload-dropzone-soft-ts-tw.
@@ -5914,8 +5914,8 @@ Toast Stack is a free UI component for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/toast-stack.json
-npx shadcn@latest add https://codergallery.com/r/toast-stack-ts-tw.json
+npx shadcn@latest add @codergallery/toast-stack
+npx shadcn@latest add @codergallery/toast-stack-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: toast-stack-soft-ts-tw.
@@ -5977,8 +5977,8 @@ Code Tabs is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/code-tabs.json
-npx shadcn@latest add https://codergallery.com/r/code-tabs-ts-tw.json
+npx shadcn@latest add @codergallery/code-tabs
+npx shadcn@latest add @codergallery/code-tabs-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: code-tabs-soft-ts-tw.
@@ -6030,8 +6030,8 @@ Carousel is a free UI component for React from CoderGallery. It has no dependenc
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/carousel.json
-npx shadcn@latest add https://codergallery.com/r/carousel-ts-tw.json
+npx shadcn@latest add @codergallery/carousel
+npx shadcn@latest add @codergallery/carousel-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: carousel-soft-ts-tw.
@@ -6074,8 +6074,8 @@ Modal is a free UI component for React from CoderGallery. It has no dependencies
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/modal.json
-npx shadcn@latest add https://codergallery.com/r/modal-ts-tw.json
+npx shadcn@latest add @codergallery/modal
+npx shadcn@latest add @codergallery/modal-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: modal-soft-ts-tw.
@@ -6118,8 +6118,8 @@ Kinetic Knot is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/kinetic-knot.json
-npx shadcn@latest add https://codergallery.com/r/kinetic-knot-ts-tw.json
+npx shadcn@latest add @codergallery/kinetic-knot
+npx shadcn@latest add @codergallery/kinetic-knot-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -6157,8 +6157,8 @@ Card is a free UI component for React from CoderGallery. It has no dependencies 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/card.json
-npx shadcn@latest add https://codergallery.com/r/card-ts-tw.json
+npx shadcn@latest add @codergallery/card
+npx shadcn@latest add @codergallery/card-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: card-soft-ts-tw.
@@ -6204,8 +6204,8 @@ Color Picker is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/color-picker.json
-npx shadcn@latest add https://codergallery.com/r/color-picker-ts-tw.json
+npx shadcn@latest add @codergallery/color-picker
+npx shadcn@latest add @codergallery/color-picker-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: color-picker-soft-ts-tw.
@@ -6250,8 +6250,8 @@ Spotlight Card is a free UI component for React from CoderGallery. It has no dep
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/spotlight-card.json
-npx shadcn@latest add https://codergallery.com/r/spotlight-card-ts-tw.json
+npx shadcn@latest add @codergallery/spotlight-card
+npx shadcn@latest add @codergallery/spotlight-card-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: spotlight-card-soft-ts-tw.
@@ -6290,8 +6290,8 @@ Tilt Card is a free UI component for React from CoderGallery. It has no dependen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/tilt-card.json
-npx shadcn@latest add https://codergallery.com/r/tilt-card-ts-tw.json
+npx shadcn@latest add @codergallery/tilt-card
+npx shadcn@latest add @codergallery/tilt-card-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: tilt-card-soft-ts-tw.
@@ -6339,8 +6339,8 @@ Border Beam is a free UI component for React from CoderGallery. It has no depend
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/border-beam.json
-npx shadcn@latest add https://codergallery.com/r/border-beam-ts-tw.json
+npx shadcn@latest add @codergallery/border-beam
+npx shadcn@latest add @codergallery/border-beam-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: border-beam-soft-ts-tw.
@@ -6382,8 +6382,8 @@ Dock is a free UI component for React from CoderGallery. It has no dependencies 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/dock.json
-npx shadcn@latest add https://codergallery.com/r/dock-ts-tw.json
+npx shadcn@latest add @codergallery/dock
+npx shadcn@latest add @codergallery/dock-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: dock-soft-ts-tw.
@@ -6426,8 +6426,8 @@ Card Stack is a free UI component for React from CoderGallery. It has no depende
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/card-stack.json
-npx shadcn@latest add https://codergallery.com/r/card-stack-ts-tw.json
+npx shadcn@latest add @codergallery/card-stack
+npx shadcn@latest add @codergallery/card-stack-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -6477,8 +6477,8 @@ Expanding Panels is a free UI component for React from CoderGallery. It has no d
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/expanding-panels.json
-npx shadcn@latest add https://codergallery.com/r/expanding-panels-ts-tw.json
+npx shadcn@latest add @codergallery/expanding-panels
+npx shadcn@latest add @codergallery/expanding-panels-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: expanding-panels-soft-ts-tw.
@@ -6523,8 +6523,8 @@ Tactile Keys is a free UI component for React from CoderGallery. It has no depen
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/tactile-keys.json
-npx shadcn@latest add https://codergallery.com/r/tactile-keys-ts-tw.json
+npx shadcn@latest add @codergallery/tactile-keys
+npx shadcn@latest add @codergallery/tactile-keys-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: tactile-keys-soft-ts-tw.
@@ -6575,8 +6575,8 @@ Terminal is a free UI component for React from CoderGallery. It has no dependenc
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/terminal.json
-npx shadcn@latest add https://codergallery.com/r/terminal-ts-tw.json
+npx shadcn@latest add @codergallery/terminal
+npx shadcn@latest add @codergallery/terminal-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: terminal-soft-ts-tw.
@@ -6633,8 +6633,8 @@ Moodboard Canvas is a free scroll or cursor effect for React from CoderGallery. 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/moodboard-canvas.json
-npx shadcn@latest add https://codergallery.com/r/moodboard-canvas-ts-tw.json
+npx shadcn@latest add @codergallery/moodboard-canvas
+npx shadcn@latest add @codergallery/moodboard-canvas-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: moodboard-canvas-soft-ts-tw.
@@ -6685,8 +6685,8 @@ Reading Progress TOC is a free scroll or cursor effect for React from CoderGalle
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/reading-progress-toc.json
-npx shadcn@latest add https://codergallery.com/r/reading-progress-toc-ts-tw.json
+npx shadcn@latest add @codergallery/reading-progress-toc
+npx shadcn@latest add @codergallery/reading-progress-toc-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: reading-progress-toc-soft-ts-tw.
@@ -6738,8 +6738,8 @@ Hover Preview List is a free scroll or cursor effect for React from CoderGallery
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/hover-preview-list.json
-npx shadcn@latest add https://codergallery.com/r/hover-preview-list-ts-tw.json
+npx shadcn@latest add @codergallery/hover-preview-list
+npx shadcn@latest add @codergallery/hover-preview-list-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: hover-preview-list-soft-ts-tw.
@@ -6787,8 +6787,8 @@ Lens Reveal is a free scroll or cursor effect for React from CoderGallery. It ha
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/lens-reveal.json
-npx shadcn@latest add https://codergallery.com/r/lens-reveal-ts-tw.json
+npx shadcn@latest add @codergallery/lens-reveal
+npx shadcn@latest add @codergallery/lens-reveal-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: lens-reveal-soft-ts-tw.
@@ -6839,8 +6839,8 @@ Magnet is a free scroll or cursor effect for React from CoderGallery. It has no 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/magnet.json
-npx shadcn@latest add https://codergallery.com/r/magnet-ts-tw.json
+npx shadcn@latest add @codergallery/magnet
+npx shadcn@latest add @codergallery/magnet-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -6879,8 +6879,8 @@ Click Spark is a free scroll or cursor effect for React from CoderGallery. It ha
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/click-spark.json
-npx shadcn@latest add https://codergallery.com/r/click-spark-ts-tw.json
+npx shadcn@latest add @codergallery/click-spark
+npx shadcn@latest add @codergallery/click-spark-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -6921,8 +6921,8 @@ Velocity Marquee is a free scroll or cursor effect for React from CoderGallery. 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/velocity-marquee.json
-npx shadcn@latest add https://codergallery.com/r/velocity-marquee-ts-tw.json
+npx shadcn@latest add @codergallery/velocity-marquee
+npx shadcn@latest add @codergallery/velocity-marquee-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: velocity-marquee-soft-ts-tw.
@@ -6966,8 +6966,8 @@ Scroll Highlight is a free scroll or cursor effect for React from CoderGallery. 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/scroll-highlight.json
-npx shadcn@latest add https://codergallery.com/r/scroll-highlight-ts-tw.json
+npx shadcn@latest add @codergallery/scroll-highlight
+npx shadcn@latest add @codergallery/scroll-highlight-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -7007,8 +7007,8 @@ Follow Cursor is a free scroll or cursor effect for React from CoderGallery. It 
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/follow-cursor.json
-npx shadcn@latest add https://codergallery.com/r/follow-cursor-ts-tw.json
+npx shadcn@latest add @codergallery/follow-cursor
+npx shadcn@latest add @codergallery/follow-cursor-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -7053,8 +7053,8 @@ Stack Scroll is a free scroll or cursor effect for React from CoderGallery. It h
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/stack-scroll.json
-npx shadcn@latest add https://codergallery.com/r/stack-scroll-ts-tw.json
+npx shadcn@latest add @codergallery/stack-scroll
+npx shadcn@latest add @codergallery/stack-scroll-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind. For another UI style, put -glass or -soft right after the slug: stack-scroll-soft-ts-tw.
@@ -7098,8 +7098,8 @@ Tile Trail is a free scroll or cursor effect for React from CoderGallery. It has
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/tile-trail.json
-npx shadcn@latest add https://codergallery.com/r/tile-trail-ts-tw.json
+npx shadcn@latest add @codergallery/tile-trail
+npx shadcn@latest add @codergallery/tile-trail-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
@@ -7143,8 +7143,8 @@ Zoom Reveal is a free scroll or cursor effect for React from CoderGallery. It ha
 ### Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/zoom-reveal.json
-npx shadcn@latest add https://codergallery.com/r/zoom-reveal-ts-tw.json
+npx shadcn@latest add @codergallery/zoom-reveal
+npx shadcn@latest add @codergallery/zoom-reveal-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

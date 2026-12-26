@@ -10,8 +10,8 @@ Scroll Highlight is a free scroll or cursor effect for React from CoderGallery. 
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/scroll-highlight.json
-npx shadcn@latest add https://codergallery.com/r/scroll-highlight-ts-tw.json
+npx shadcn@latest add @codergallery/scroll-highlight
+npx shadcn@latest add @codergallery/scroll-highlight-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

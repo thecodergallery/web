@@ -10,8 +10,8 @@ Tile Trail is a free scroll or cursor effect for React from CoderGallery. It has
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/tile-trail.json
-npx shadcn@latest add https://codergallery.com/r/tile-trail-ts-tw.json
+npx shadcn@latest add @codergallery/tile-trail
+npx shadcn@latest add @codergallery/tile-trail-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.

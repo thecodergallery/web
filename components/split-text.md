@@ -10,8 +10,8 @@ Split Text is a free text animation for React from CoderGallery. It has no depen
 ## Install
 
 ```sh
-npx shadcn@latest add https://codergallery.com/r/split-text.json
-npx shadcn@latest add https://codergallery.com/r/split-text-ts-tw.json
+npx shadcn@latest add @codergallery/split-text
+npx shadcn@latest add @codergallery/split-text-ts-tw
 ```
 
 The first command adds JavaScript with plain CSS, the second TypeScript with Tailwind CSS. Use the suffix -ts for TypeScript with CSS and -tw for JavaScript with Tailwind.
