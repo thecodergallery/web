@@ -103,15 +103,15 @@ test('every tool gives the UI style that was asked for', async t => {
       const suffix = has && style !== 'mechanical' ? '-' + style : '';
       for (const [flavor, end] of Object.entries(flavors)) {
         const out = await call('get_install_command', { slug: c.slug, style, flavor });
-        assert.ok(out.includes('/r/' + c.slug + suffix + end + '.json\n'), c.slug + style + flavor);
+        assert.ok(out.includes('add @codergallery/' + c.slug + suffix + end + '\n'), c.slug + style + flavor);
         assert.ok(json(c.slug + suffix + end).files.length);
       }
       const details = await call('get_component', { slug: c.slug, style });
       assert.equal(details.includes('has no separate'), !has, c.slug + style);
     }
   }
-  assert.match(await call('get_install_command', { slug: 'usage-pricing-soft-ts-tw' }), /usage-pricing-soft-ts-tw\.json/);
-  assert.match(await call('get_install_command', { slug: 'usage-pricing' }), /\/usage-pricing\.json/);
+  assert.match(await call('get_install_command', { slug: 'usage-pricing-soft-ts-tw' }), /@codergallery\/usage-pricing-soft-ts-tw\n/);
+  assert.match(await call('get_install_command', { slug: 'usage-pricing' }), /@codergallery\/usage-pricing\n/);
   assert.match(await call('get_component_code', { slug: 'kanban-board', style: 'soft' }), /--s-raise/);
   assert.match(await call('get_component_code', { slug: 'kanban-board', style: 'glass', flavor: 'ts-tw' }), /--g-pane/);
   assert.doesNotMatch(await call('get_component_code', { slug: 'kanban-board' }), /--s-raise|--g-pane/);
