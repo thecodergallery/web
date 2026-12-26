@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 
-export const VERSION = '1.6.1';
+export const VERSION = '1.6.2';
 const SITE = (process.env.CODERGALLERY_URL || 'https://codergallery.com').replace(/\/$/, '');
 const TTL = 10 * 60 * 1000; // re-read the catalog every 10 minutes
 
@@ -258,7 +258,8 @@ function rank(components, query, category) {
 
 const installCommand = (slug, flavor, pm = 'npx', style = 'mechanical') => {
   const runner = { npx: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx --bun' }[pm] ?? 'npx';
-  return `${runner} shadcn@latest add ${SITE}/r/${slug}${STYLES[style].suffix}${FLAVORS[flavor].suffix}.json`;
+  // @codergallery is in shadcn's registry directory, so the CLI resolves the name without any setup.
+  return `${runner} shadcn@latest add @codergallery/${slug}${STYLES[style].suffix}${FLAVORS[flavor].suffix}`;
 };
 
 export function createServer() {

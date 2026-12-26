@@ -17,8 +17,10 @@
 You need a React project with [shadcn/ui](https://ui.shadcn.com/docs/installation) set up.
 
 ```bash
-npx shadcn@latest add https://codergallery.com/r/usage-pricing.json
+npx shadcn@latest add @codergallery/usage-pricing
 ```
+
+CoderGallery is in the [shadcn registry directory](https://ui.shadcn.com/docs/directory), so there is nothing to set up first.
 
 Add an ending to the name to pick the version:
 

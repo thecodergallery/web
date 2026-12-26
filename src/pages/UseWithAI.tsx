@@ -191,10 +191,11 @@ export default function UseWithAI() {
         <h2 id="other-title" className="hm-title">No MCP? <span className="hm-quiet">Two other ways in.</span></h2>
         <div className="ai-other">
           <div>
-            <h3>Use it as a shadcn registry</h3>
-            <p className="muted">Add this to <code className="ic">components.json</code> and any component is one short command away. It also works with the shadcn MCP server.</p>
-            <Snippet code={COMPONENTS_JSON} label="components.json" />
+            <h3>Install by name with shadcn</h3>
+            <p className="muted">CoderGallery is in the <a className="h-link" href="https://ui.shadcn.com/docs/directory" target="_blank" rel="noreferrer">shadcn registry directory</a>, so any component is one short command away.</p>
             <Snippet code={`npx shadcn@latest add @codergallery/${example.slug}`} label="Terminal" prompt />
+            <p className="muted">Using the shadcn MCP server? Add CoderGallery to <code className="ic">components.json</code> so it can search the library.</p>
+            <Snippet code={COMPONENTS_JSON} label="components.json" />
           </div>
           <div>
             <h3>Paste a ready-made prompt</h3>

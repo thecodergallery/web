@@ -79,8 +79,8 @@ const intro = `# CoderGallery
 > CoderGallery (${SITE}) is a free, MIT-licensed library of ${registry.length} animated React components, page sections and website templates, with an MCP server for AI coding tools and ${total} free JavaScript, React and TypeScript lessons.
 
 - Components have no dependencies besides React. Each comes in JavaScript and TypeScript, with plain CSS or Tailwind CSS.
-- Install any component with the shadcn CLI: \`npx shadcn@latest add ${SITE}/r/<slug>.json\`. Add -ts, -tw or -ts-tw after the slug for the other versions.
-- Most components come in three UI styles: Mechanical (default), Glass and Soft. Add -glass or -soft right after the slug, before the version: ${SITE}/r/<slug>-soft-ts-tw.json.
+- Install any component with the shadcn CLI: \`npx shadcn@latest add @codergallery/<slug>\`. Add -ts, -tw or -ts-tw after the slug for the other versions. CoderGallery is in the shadcn registry directory, so no setup is needed. Each item is also a file: ${SITE}/r/<slug>.json.
+- Most components come in three UI styles: Mechanical (default), Glass and Soft. Add -glass or -soft right after the slug, before the version: @codergallery/<slug>-soft-ts-tw.
 - AI editors can search and install components through the free MCP server at ${MCP_URL}.
 - No account is needed for the components, the MCP server or the lessons.
 `;

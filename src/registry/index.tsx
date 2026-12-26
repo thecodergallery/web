@@ -5335,7 +5335,8 @@ export async function filesFor(item: RegistryItem, f: Flavor = DEFAULT_FLAVOR) {
 
 export type ComponentSource = Awaited<ReturnType<typeof filesFor>>;
 
-export const installCommand = (slug: string, f: Flavor = DEFAULT_FLAVOR) => `npx shadcn@latest add ${SITE_URL}/r/${slug}${flavorSuffix(f)}.json`;
+/** CoderGallery is in shadcn's registry directory, so the CLI finds @codergallery by itself. The same files are at /r/<name>.json. */
+export const installCommand = (slug: string, f: Flavor = DEFAULT_FLAVOR) => `npx shadcn@latest add @codergallery/${slug}${flavorSuffix(f)}`;
 
 export function aiPrompt(item: RegistryItem, { files: list, uses }: ComponentSource, f: Flavor = DEFAULT_FLAVOR, values = item.defaults) {
   const files = list.map((x) => `--- ${x.name} ---\n${x.code.trim()}`).join('\n\n');
@@ -5348,7 +5349,7 @@ What it is: ${item.tagline}
 
 1. It is built from ${sections.length} CoderGallery sections. Add each one first, in its own folder (for example src/components/${sections[0].file}/), so the '../Name/Name' imports work:
 
-${sections.map((r) => `   npx shadcn@latest add ${SITE_URL}/r/${r.slug}${flavorSuffix(f)}.json`).join('\n')}
+${sections.map((r) => `   ${installCommand(r.slug, f)}`).join('\n')}
 
    Or open each page (${sections.map((r) => `${SITE_URL}/components/${r.slug}`).join(', ')}) and copy its files.
 

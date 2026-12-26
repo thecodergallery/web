@@ -81,7 +81,7 @@ export const itemsIn = (category: string) => registry.filter((r) => r.category =
 /** Questions shown on a category page, and repeated word for word in its structured data. */
 export const categoryQuestions = (page: CategoryPage): [string, string][] => [
   page.what,
-  ['How do I install one?', 'Run npx shadcn@latest add with the link shown on the component page, or copy the files by hand. The code lands in your project and you own it.'],
+  ['How do I install one?', 'Run the install command shown on the component page, such as npx shadcn@latest add @codergallery/usage-pricing, or copy the files by hand. The code lands in your project and you own it.'],
   ['Do they support TypeScript and Tailwind CSS?', 'Yes. Every item comes in four versions: JavaScript or TypeScript, each with plain CSS or Tailwind CSS.'],
 ];
 
