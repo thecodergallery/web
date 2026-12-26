@@ -1,0 +1,81 @@
+# Installs components by their short @codergallery name in brand new projects. Test branch only.
+name: names-test
+on:
+  push:
+    branches: ['test/install-next-names']
+permissions:
+  contents: read
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [ts, js]
+        style: [mechanical, glass, soft]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: bash scripts/next-test.sh ${{ matrix.lang }} ${{ matrix.style }}
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vite project, Windows PowerShell 5 (powershell) and PowerShell 7 (pwsh), commands exactly as shown on the site
+        shell: powershell
+        run: |
+          $env:CI = '1'
+          cd $env:RUNNER_TEMP
+          npm create vite@latest app -- --template react-ts --no-interactive
+          cd app
+          npm i --no-audit --no-fund
+          npm i --no-audit --no-fund tailwindcss "@tailwindcss/vite"
+          npm i -D --no-audit --no-fund "@types/node"
+          [IO.File]::WriteAllText("$PWD/src/index.css", '@import "tailwindcss";')
+          [IO.File]::WriteAllText("$PWD/vite.config.ts", "import path from 'node:path'; import { defineConfig } from 'vite'; import react from '@vitejs/plugin-react'; import tailwindcss from '@tailwindcss/vite'; export default defineConfig({ plugins: [react(), tailwindcss()], resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } } });")
+          node -e "const fs=require('fs');for(const f of ['tsconfig.json','tsconfig.app.json']){let s=fs.readFileSync(f,'utf8');s=s.includes('compilerOptions')?s.replace(/.compilerOptions.:\s*{/,m=>m+' \u0022paths\u0022: {\u0022@/*\u0022:[\u0022./src/*\u0022]},'):s.replace('{','{ \u0022compilerOptions\u0022: {\u0022paths\u0022: {\u0022@/*\u0022:[\u0022./src/*\u0022]}},');fs.writeFileSync(f,s)}"
+          npx --yes shadcn@latest init --yes --defaults
+          npx shadcn@latest add @codergallery/usage-pricing-ts-tw --yes
+          echo "RESULT exit $LASTEXITCODE"
+          if (!(Test-Path src/components/UsagePricing/UsagePricing.tsx)) { echo 'RESULT MISSING powershell'; exit 1 }
+          echo 'RESULT powershell 5 ok'
+      - shell: pwsh
+        run: |
+          $env:CI = '1'
+          cd $env:RUNNER_TEMP/app
+          npx shadcn@latest add @codergallery/split-flap-ts --yes
+          if (!(Test-Path src/components/SplitFlap/SplitFlap.tsx)) { echo 'RESULT MISSING pwsh'; exit 1 }
+          echo 'RESULT powershell 7 ok'
+      - shell: cmd
+        run: |
+          set CI=1
+          cd /d %RUNNER_TEMP%\app
+          call npx shadcn@latest add @codergallery/faq-stack-soft-ts --yes
+          if not exist src\components\FaqStack echo RESULT MISSING cmd
+          dir /b src\components
+          echo RESULT cmd done
+  extras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          export CI=1; cd "$RUNNER_TEMP"
+          npx --yes create-next-app@latest app --ts --tailwind --app --src-dir --no-eslint --import-alias '@/*' --use-npm --yes >/dev/null
+          cd app; npx --yes shadcn@latest init --yes --defaults >/dev/null
+          npx shadcn@latest search @codergallery -q pricing | head -40 && echo 'RESULT search ok'
+          npx shadcn@latest view @codergallery/usage-pricing | head -c 400; echo; echo 'RESULT view ok'
+          npx shadcn@latest add @codergallery/usage-pricing --dry-run | tail -15 && echo 'RESULT dry-run ok'
+          npm i -g pnpm yarn bun >/dev/null 2>&1
+          pnpm dlx shadcn@latest add @codergallery/split-flap-ts --yes && echo 'RESULT pnpm ok'
+          bunx --bun shadcn@latest add @codergallery/faq-stack-ts --yes && echo 'RESULT bun ok'
+          curl -fsS https://ui.shadcn.com/r/registries.json -o /tmp/r.json
+          node -e "const a=require('/tmp/r.json');const l=Array.isArray(a)?a:a.registries||Object.values(a);const i=l.findIndex(x=>x.name==='@codergallery');console.log('RESULT position',i+1,'of',l.length,JSON.stringify(l[i]).slice(0,3000))"
